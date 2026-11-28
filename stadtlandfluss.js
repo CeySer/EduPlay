@@ -952,7 +952,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
         const neu = function (v) {
             if (v !== "slf") { stopTimer(); if (O.ref) { trenne(); breit(false); } }
             const r = orig.apply(this, arguments);
-            if (v === "spielen" || v === "menu") { einbauen(); beobachteOffene(true); }
+            if (v === "spielen" || v === "menu") { einbauen(); beobachteOffene(true); hinweiseVerschieben(v); }
             else if (v !== "slf") beobachteOffene(false);
             return r;
         };
@@ -960,6 +960,25 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
         window.switchView = neu;
         try { switchView = neu; } catch (x) { }
         return true;
+    }
+    // Einladungen / Wiedereinstieg (alle Spiele) auch in „Gegeneinander“ zeigen:
+    // die Hinweis-Boxen aus dem Hauptmenü wandern mit und zurück.
+    const HINWEISE = ["letzte-lobbies-card", "open-duels-list", "open-tv-list", "slf-banner-box"];
+    function hinweiseVerschieben(v) {
+        try {
+            HINWEISE.forEach(id => { const el = $(id); if (el && !$("slf-anker-" + id)) { const a = document.createElement("span"); a.id = "slf-anker-" + id; a.style.display = "none"; el.insertAdjacentElement("beforebegin", a); } });
+            if (v === "spielen") {
+                const sp = $("view-spielen"); if (!sp) return;
+                let h = $("slf-hinweise-spielen");
+                if (!h) { h = document.createElement("div"); h.id = "slf-hinweise-spielen"; h.className = "space-y-2"; const k = sp.firstElementChild; if (k) k.insertAdjacentElement("afterend", h); else sp.prepend(h); }
+                HINWEISE.forEach(id => { const el = $(id); if (el && el.parentElement !== h) h.appendChild(el); });
+                if (typeof watchForOpenDuel === "function") watchForOpenDuel();
+                if (typeof watchForOpenTVLobby === "function") watchForOpenTVLobby();
+                if (typeof renderLetzteLobbiesKarte === "function") renderLetzteLobbiesKarte();
+            } else {
+                HINWEISE.forEach(id => { const el = $(id), a = $("slf-anker-" + id); if (el && a && a.nextElementSibling !== el) a.insertAdjacentElement("afterend", el); });
+            }
+        } catch (x) { console.warn("SLF Hinweise", x); }
     }
     function init() { einbauen(); const a = haken(), b = hakenJoin(); if (!a || !b) setTimeout(init, 500); }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

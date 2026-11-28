@@ -1,2555 +1,3101 @@
-// Fun · spass_musik (150 Fragen)
+// Fun · spass_musik (172 Fragen) – überarbeitet 28.11.2026
 const SPASS_MUSIK_QUESTIONS = [
-  {
-    "id": "q1357",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Saiten hat eine klassische Gitarre üblicherweise?",
-    "answers": [
-      "6 Saiten",
-      "4 Saiten",
-      "8 Saiten",
-      "12 Saiten"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎸 Eine klassische Konzertgitarre besitzt sechs Saiten (E-A-d-g-h-e')."
-  },
-  {
-    "id": "q1358",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Tasteninstrument besitzt standardmäßig 88 schwarze und weiße Tasten?",
-    "answers": [
-      "Kirchenorgel (Pfeifen)",
-      "Klavier (Flügel)",
-      "Cembalo (Barock)",
-      "Keyboard (E-Piano)"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎹 Ein Standardklavier hat 88 Tasten: 52 weiße Ganztontasten und 36 schwarze Halbtontasten."
-  },
-  {
-    "id": "q1359",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt die Person, die ein großes Symphonieorchester mit dem Taktstock leitet?",
-    "answers": [
-      "Konzertmeister",
-      "Kapitän",
-      "Dirigent / Dirigentin",
-      "Orchesterdirektor"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Der Dirigent gibt Einsätze, Tempi und Dynamik des Orchesters vor."
-  },
-  {
-    "id": "q1360",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem karibischen Inselstaat stammt die Musikrichtung Reggae (bekannt durch Bob Marley)?",
-    "answers": [
-      "Kuba",
-      "Barbados",
-      "Dominikanische Republik",
-      "Jamaika"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🇯🇲 Reggae entstand Ende der 1960er-Jahre auf Jamaika."
-  },
-  {
-    "id": "q1361",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man den Intervallabstand von einem Ton zum nächsten gleichnamigen Ton (z. B. C bis C)?",
-    "answers": [
-      "Oktave",
-      "Quinte",
-      "Terz",
-      "Sexte"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎵 Eine Oktave umfasst acht Tonstufen einer diatonischen Tonleiter."
-  },
-  {
-    "id": "q1362",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches dieser Instrumente gehört eindeutig zur Familie der Schlaginstrumente?",
-    "answers": [
-      "Klarinette",
-      "Schlagzeug / Trommel",
-      "Querflöte",
-      "Cello"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🥁 Trommeln, Becken und Triangeln gehören zu den Schlaginstrumenten (Perkussion)."
-  },
-  {
-    "id": "q1363",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher berühmte Komponist schrieb das weltbekannte Werk 'Eine kleine Nachtmusik'?",
-    "answers": [
-      "Ludwig van Beethoven (Bonn)",
-      "Johann Sebastian Bach",
-      "Wolfgang Amadeus Mozart",
-      "Franz Peter Schubert"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Mozart komponierte die Serenade KV 525 im Jahr 1787 in Wien."
-  },
-  {
-    "id": "q1364",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Was versteht man in der Pop- und Rockmusik unter dem Begriff 'Refrain' (Chorus)?",
-    "answers": [
-      "Das Instrumental-Solo ganz am Ende des Stücks",
-      "Der allererste einzelne Ton der ersten Strophe",
-      "Die kurze Sprechgesang-Einlage im Mittelteil",
-      "Der sich wiederholende Hauptteil des Liedes"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎤 Der Refrain ist die zentrale musikalische und textliche Einhakstelle eines Songs."
-  },
-  {
-    "id": "q1365",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches dieser Instrumente wird traditionell mit einem Bogen aus Rosshaar gestrichen?",
-    "answers": [
-      "Violine (Geige)",
-      "Harfe (gezupft)",
-      "Gitarre (Zupf)",
-      "Trompete (Blech)"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎻 Die Geige gehört zu den Streichinstrumenten und wird mit einem Bogen gespielt."
-  },
-  {
-    "id": "q1366",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wofür steht die Abkürzung 'BPM' in der Musikproduktion und bei DJs?",
-    "answers": [
-      "Bass Per Meter",
-      "Beats Per Minute",
-      "Band Power Music",
-      "Bit Rate Performance"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⏱️ BPM gibt das Tempo eines Musikstücks in Schlägen pro Minute an."
-  },
-  {
-    "id": "q1367",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie bezeichnet man Gesang, der völlig ohne instrumentale Begleitung auskommt?",
-    "answers": [
-      "Playback",
-      "Karaoke",
-      "A cappella",
-      "Symphonisch"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🗣️ 'A cappella' stammt aus dem Italienischen und bedeutet Gesang ohne Instrumente."
-  },
-  {
-    "id": "q1368",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem südamerikanischen Land stammt der leidenschaftliche Tanz und Musikstil Tango?",
-    "answers": [
-      "Brasilien",
-      "Kolumbien",
-      "Chile",
-      "Argentinien"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "💃 Der Tango entstand Ende des 19. Jahrhunderts in den Hafengebieten von Buenos Aires."
-  },
-  {
-    "id": "q1369",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Beatles-Lied von Paul McCartney gilt laut Guinness-Buch als meistgecoverter Song der Welt?",
-    "answers": [
-      "Yesterday",
-      "Hey Jude",
-      "Let It Be",
-      "Help!"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎸 'Yesterday' (1965) wurde über 2.000 Mal von verschiedenen Künstlern neu aufgenommen."
-  },
-  {
-    "id": "q1370",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele verschiedene Töne (ohne die Oktave des Grundtons) hat eine Dur-Tonleiter?",
-    "answers": [
-      "5 Töne",
-      "7 Töne",
-      "8 Töne",
-      "12 Töne"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎵 Eine heptatonische Dur-Tonleiter besteht aus exakt 7 verschiedenen Tönen (z. B. C-D-E-F-G-A-H)."
-  },
-  {
-    "id": "q1371",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches der folgenden Instrumente gilt laut Archäologie als das älteste vom Menschen gebaute Musikinstrument?",
-    "answers": [
-      "Holztrommel",
-      "Mundharfe",
-      "Knochenflöte",
-      "Saiten-Leyer"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🦴 In Höhlen der Schwäbischen Alb wurden aus Mammutelfenbein und Schwanenknochen geschnitzte Flöten gefunden (ca. 40.000 Jahre alt)."
-  },
-  {
-    "id": "q1372",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Mitglieder hatte die weltberühmte schwedische Popgruppe ABBA?",
-    "answers": [
-      "3 Mitglieder",
-      "5 Mitglieder",
-      "6 Mitglieder",
-      "4 Mitglieder"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🇸🇪 ABBA bestand aus Agnetha, Björn, Benny und Anni-Frid."
-  },
-  {
-    "id": "q1373",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Album von Michael Jackson ist mit geschätzten 70 Millionen Verkäufen das meistverkaufte Musikalbum aller Zeiten?",
-    "answers": [
-      "Thriller",
-      "Bad",
-      "Dangerous",
-      "Off the Wall"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧟 'Thriller' erschien 1982 und hält unangefochten den Weltrekord."
-  },
-  {
-    "id": "q1121",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem Land stammt der schwungvolle Gesellschaftstanz im 3/4-Takt namens Walzer?",
-    "answers": [
-      "Frankreich",
-      "Österreich",
-      "Ungarn",
-      "Spanien"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎻 Der Wiener Walzer prägte die Tanzsäle im 18. und 19. Jahrhundert in Österreich."
-  },
-  {
-    "id": "q1122",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus wie vielen Musikern besteht ein klassischen Streichquartett?",
-    "answers": [
-      "3 Musiker",
-      "5 Musiker",
-      "4 Musiker",
-      "8 Musiker"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎻 Ein Streichquartett besteht aus 2 Violinen, 1 Bratsche (Viola) und 1 Violoncello."
-  },
-  {
-    "id": "q1124",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "In welcher US-amerikanischen Stadt entstand Anfang des 20. Jahrhunderts die Musikrichtung Jazz?",
-    "answers": [
-      "New York City",
-      "Chicago Illinois",
-      "Memphis Tennessee",
-      "New Orleans"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎷 New Orleans gilt als die Wiege des Jazz."
-  },
-  {
-    "id": "q_mu_021",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche deutsche Band landete 1983 mit '99 Luftballons' einen weltweiten Hit?",
-    "answers": [
-      "Nena",
-      "Münchener Freiheit",
-      "Kraftwerk",
-      "Scorpions"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎈 Nenas '99 Luftballons' stürmte die internationalen Charts und erreichte Platz 2 in den USA."
-  },
-  {
-    "id": "q_mu_022",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Komponist schuf die berühmte Vertonung der 'Ode an die Freude' in seiner 9. Sinfonie?",
-    "answers": [
-      "Johann Sebastian Bach",
-      "Ludwig van Beethoven",
-      "Richard Wagner",
-      "Felix Mendelssohn"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Beethovens 9. Sinfonie ist die heutige Hymne der Europäischen Union."
-  },
-  {
-    "id": "q_mu_023",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt der britische Singer-Songwriter von Hit-Songs wie 'Shape of You' und 'Perfect'?",
-    "answers": [
-      "Harry Styles",
-      "Shawn Mendes",
-      "Ed Sheeran",
-      "Sam Smith"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎸 Ed Sheeran stürmte mit seinen Alben '+', 'x', '÷', '=' weltweit die Spitze."
-  },
-  {
-    "id": "q_mu_024",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Holzblasinstrument wird aus Ebenholz gefertigt und hat eine Einfachrohrblatt-Mechanik?",
-    "answers": [
-      "Querflöte",
-      "Oboe",
-      "Fagott",
-      "Klarinette"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎷 Die Klarinette besitzt ein einfaches Rohrblatt am Mundstück."
-  },
-  {
-    "id": "q_mu_025",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Musiklegende wird als 'King of Rock 'n' Roll' bezeichnet?",
-    "answers": [
-      "Elvis Presley",
-      "Chuck Berry",
-      "Buddy Holly",
-      "Little Richard"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🕺 Elvis Presley prägte in den 1950ern die Popkultur nachhaltig."
-  },
-  {
-    "id": "q_mu_026",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man die leiseste Dynamikstufe in der klassischen Notenschrift?",
-    "answers": [
-      "Forte (f)",
-      "Pianissimo (pp)",
-      "Mezzoforte (mf)",
-      "Fortissimo (ff)"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎼 Piano bedeutet leise, Pianissimo bedeutet sehr leise."
-  },
-  {
-    "id": "q_mu_027",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche australische Hard-Rock-Band wurde durch Hits wie 'Back in Black' und 'Thunderstruck' bekannt?",
-    "answers": [
-      "Guns N' Roses",
-      "Metallica",
-      "AC/DC",
-      "Iron Maiden"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⚡ AC/DC wurde 1973 von den Brüdern Angus und Malcolm Young gegründet."
-  },
-  {
-    "id": "q_mu_028",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem Land stammt das berühmte Saiteninstrument Sitar?",
-    "answers": [
-      "China",
-      "Türkei",
-      "Griechenland",
-      "Indien"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🪕 Die Sitar ist das bekannteste gezupfte Langhalslauten-Instrument der nordindischen Musik."
-  },
-  {
-    "id": "q_mu_029",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Popikone sang den Titelsong zum James-Bond-Film 'Skyfall' (2012)?",
-    "answers": [
-      "Adele",
-      "Billie Eilish",
-      "Dua Lipa",
-      "Beyoncé"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎙️ Adele gewann für 'Skyfall' sowohl den Oscar als auch den Grammy."
-  },
-  {
-    "id": "q_mu_030",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt die tiefste Männer-Gesangsstimme im Operngesang?",
-    "answers": [
-      "Tenor",
-      "Bass",
-      "Bariton",
-      "Alt"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Die tiefste Männerstimme ist der Bass, gefolgt vom Bariton und Tenor."
-  },
-  {
-    "id": "q_mu_031",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Rockband veröffentlichte das legendäre Album 'The Dark Side of the Moon' (1973)?",
-    "answers": [
-      "Led Zeppelin",
-      "The Who",
-      "Pink Floyd",
-      "The Rolling Stones"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🌈 'The Dark Side of the Moon' von Pink Floyd gehört mit über 900 Wochen in den US-Charts zu den langlebigsten Alben."
-  },
-  {
-    "id": "q_mu_032",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Ventile besitzt eine herkömmliche moderne Jazztrompete?",
-    "answers": [
-      "4 Ventile",
-      "2 Ventile",
-      "5 Ventile",
-      "3 Ventile"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎺 Eine normale B-Trompete verfügt über drei Perinet- oder Drehventile."
-  },
-  {
-    "id": "q_mu_033",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Lied verhalf der schwedischen Band ABBA 1974 zum Sieg beim Eurovision Song Contest?",
-    "answers": [
-      "Waterloo",
-      "Dancing Queen",
-      "Mamma Mia",
-      "Super Trouper"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🇸🇪 Mit 'Waterloo' gelang ABBA der internationale Durchbruch."
-  },
-  {
-    "id": "q_mu_034",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Schlaginstrument besteht aus Holzstäben verschiedener Länge, die mit Klöppeln angeschlagen werden?",
-    "answers": [
-      "Glockenspiel",
-      "Xylophon",
-      "Cahón",
-      "Tamburin"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🪵 Xylophon stammt aus dem Griechischen ('Xylon' = Holz, 'Phone' = Klang)."
-  },
-  {
-    "id": "q_mu_035",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Popstar wurde mit Songs wie 'Bad Romance', 'Poker Face' und 'Shallow' berühmt?",
-    "answers": [
-      "Katy Perry",
-      "Rihanna",
-      "Lady Gaga",
-      "Britney Spears"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "👑 Lady Gaga (Stefani Germanotta) zeichnet sich durch außergewöhnliche Stimmgewalt und Performances aus."
-  },
-  {
-    "id": "q_mu_036",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches ist das größte und tiefste Holzblasinstrument in einem Symphonieorchester?",
-    "answers": [
-      "Tuba",
-      "Bassklarinette",
-      "Fagott",
-      "Kontrafagott"
-    ],
-    "correct": 3,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🎼 Das Kontrafagott klingt eine Oktave tiefer als das normale Fagott."
-  },
-  {
-    "id": "q_mu_037",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt der Frontmann und Sänger der britischen Rockband The Rolling Stones?",
-    "answers": [
-      "Mick Jagger",
-      "Keith Richards",
-      "Freddie Mercury",
-      "David Bowie"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "👅 Mick Jagger steht seit über 60 Jahren mit den Rolling Stones auf der Bühne."
-  },
-  {
-    "id": "q_mu_038",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "In welcher Epoche der Musikgeschichte lebten Komponisten wie Johann Sebastian Bach und Antonio Vivaldi?",
-    "answers": [
-      "Klassik",
-      "Barock",
-      "Romantik",
-      "Renaissance"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🏛️ Die Epoche des Barock dauerte etwa von 1600 bis 1750."
-  },
-  {
-    "id": "q_mu_039",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Gesang aus den Alpen springt schnell zwischen Brust- und Kopfstimme hin und her?",
-    "answers": [
-      "Rappen",
-      "Beatboxen",
-      "Kanon",
-      "Jodeln"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Früher riefen sich Hirten so über die Berge hinweg Nachrichten zu."
-  },
-  {
-    "id": "q_mu_040",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man ein Musikstück, das von genau zwei Sängern oder Instrumenten gemeinsam vorgetragen wird?",
-    "answers": [
-      "Trio",
-      "Solo",
-      "Quartett",
-      "Duett"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎵 Ein Duett besteht aus zwei Ausführenden."
-  },
-  {
-    "id": "q_mu_041",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Künstlerin veröffentlichte mit 'Eras Tour' die umsatzstärkste Konzerttournee der Geschichte?",
-    "answers": [
-      "Taylor Swift",
-      "Beyoncé Knowles",
-      "Madonna Ciccone",
-      "P!nk (Sängerin)"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎤 Taylor Swifts Eras Tour (2023–2024) spielte über zwei Milliarden US-Dollar ein – so viel wie keine Tour vor ihr."
-  },
-  {
-    "id": "q_mu_042",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher italienische Geigenbauer aus Cremona baute im 17. Jahrhundert die wertvollsten Geigen der Welt?",
-    "answers": [
-      "Guarnieri del Gesù",
-      "Antonio Stradivari",
-      "Amati",
-      "Gasparo da Salò"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎻 Eine original Stradivari-Geige bringt heute bei Auktionen zweistellige Millionenbeträge ein."
-  },
-  {
-    "id": "q_mu_043",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Instrument gehört trotz seiner metallischen Bauweise zu den Holzblasinstrumenten?",
-    "answers": [
-      "Trompete",
-      "Waldhorn",
-      "Saxophon",
-      "Posaune"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎷 Das Saxophon gehört wegen seines Holz-Rohrblatts am Mundstück zur Familie der Holzbläser."
-  },
-  {
-    "id": "q_mu_044",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Stück von Antonio Vivaldi gehört zu den bekanntesten Kompositionen des Barock?",
-    "answers": [
-      "Kaiserquartett",
-      "Zauberflöte",
-      "Boléro",
-      "Die vier Jahreszeiten"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎻 'Die vier Jahreszeiten' besteht aus vier Violin-Konzerten (Frühling, Sommer, Herbst, Winter)."
-  },
-  {
-    "id": "q_mu_045",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt der Reggae-Superstar, der mit Songs wie 'No Woman, No Cry' und 'One Love' zur Legende wurde?",
-    "answers": [
-      "Bob Marley",
-      "Peter Tosh",
-      "Jimmy Cliff",
-      "Ziggy Marley"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🇯🇲 Bob Marley machte Reggae und die Rastafari-Kultur weltweit berühmt."
-  },
-  {
-    "id": "q_mu_046",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Was bedeutet das musikalische Tempo-Anweisung 'Allegro'?",
-    "answers": [
-      "Sehr langsam und schwer",
-      "Schnell und lebhaft",
-      "Mäßig ruhig",
-      "Langsam ausklingend"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎼 Allegro bedeutet in der Musik munter, schnell und fröhlich."
-  },
-  {
-    "id": "q_mu_047",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Komponist schuf die berühmte Oper 'Die Zauberflöte'?",
-    "answers": [
-      "Gioachino Rossini",
-      "Giuseppe Fortunino Verdi",
-      "Wolfgang Amadeus Mozart",
-      "Giacomo Antonio Puccini"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎭 'Die Zauberflöte' wurde 1791 in Wien uraufgeführt (mit Papageno und der Königin der Nacht)."
-  },
-  {
-    "id": "q_mu_048",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Saiteninstrument ist das Nationalinstrument Irlands und ziert auch das Guinness-Logo?",
-    "answers": [
-      "Banjo",
-      "Fiddle",
-      "Mandoline",
-      "Harfe"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🇮🇪 Die Keltische Harfe (Gaelic Harp) ist das staatliche Wappen-Symbol Irlands."
-  },
-  {
-    "id": "q_mu_049",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt das größte Tasten- und Blasinstrument, das oft in Kirchen steht?",
-    "answers": [
-      "Pfeifenorgel",
-      "Harmonium",
-      "Cembalo",
-      "Akkordeon"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⛪ Die Orgel gilt wegen ihrer enormen Maße und Klangvielfalt als 'Königin der Instrumente'."
-  },
-  {
-    "id": "q_mu_050",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Singer-Songwriter schuf Klassiker wie 'Blowin' in the Wind' und erhielt 2016 den Nobelpreis für Literatur?",
-    "answers": [
-      "Johnny Cash",
-      "Bob Dylan",
-      "Neil Young",
-      "Paul Simon"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎸 Bob Dylan prägte die Folk- und Rockmusik seit den 1960ern prägend mit."
-  },
-  {
-    "id": "q_mu_051",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem Land stammt das traditionelle Instrument Dudelsack (Highland Bagpipe)?",
-    "answers": [
-      "Schweden",
-      "Irland",
-      "Schottland",
-      "Wales"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Der Dudelsack ist das weltbekannte Traditionsinstrument Schottlands."
-  },
-  {
-    "id": "q_mu_052",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche deutsche Band gilt als Pionier der elektronischen Musik und schuf Alben wie 'Autobahn' (1974)?",
-    "answers": [
-      "Tangerine Dream",
-      "Can",
-      "Neu!",
-      "Kraftwerk"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🤖 Kraftwerk aus Düsseldorf legte den Grundstein für Synthpop, Electro und Techno."
-  },
-  {
-    "id": "q_mu_053",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt die höchste Frauen-Gesangsstimme im klassischen Gesang?",
-    "answers": [
-      "Sopran",
-      "Alt",
-      "Mezzosopran",
-      "Tenor"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Die Frauenstimmen gliedern sich von hoch nach tief in Sopran, Mezzosopran und Alt."
-  },
-  {
-    "id": "q_mu_054",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche britische Band feierte mit 'Bohemian Rhapsody' und 'We Will Rock You' Welterfolge?",
-    "answers": [
-      "The Beatles",
-      "Queen",
-      "Oasis",
-      "Coldplay"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "👑 Queen mit Frontmann Freddie Mercury gehört zu den einflussreichsten Bands der Rockgeschichte."
-  },
-  {
-    "id": "q_mu_055",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Saiten hat ein klassischer Kontrabass in einem Orchester üblicherweise?",
-    "answers": [
-      "6 Saiten",
-      "5 Saiten",
-      "4 Saiten",
-      "3 Saiten"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎻 Der Kontrabass ist das tiefste Streichinstrument und hat meist vier Saiten (E-A-D-G)."
-  },
-  {
-    "id": "q_mu_056",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Pop-Superstar veröffentlichte 1984 das erfolgreiche Album und den Film 'Purple Rain'?",
-    "answers": [
-      "David Bowie",
-      "George Michael",
-      "Lionel Richie",
-      "Prince"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "💜 Prince (Prince Rogers Nelson) spielte fast alle Instrumente auf seinen Alben selbst ein."
-  },
-  {
-    "id": "q_mu_057",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche französische Musiksensation im Bereich House feierte Weltrekorde unter Sturzhelmen?",
-    "answers": [
-      "Daft Punk",
-      "Justice",
-      "David Guetta",
-      "Air"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🤖 Daft Punk (Thomas Bangalter & Guy-Manuel de Homem-Christo) traten stets mit Roboterhelmen auf."
-  },
-  {
-    "id": "q_mu_058",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Komponist schrieb die 'Mondscheinsonate' und verlor im Alter sein Gehör?",
-    "answers": [
-      "Franz Liszt",
-      "Ludwig van Beethoven",
-      "Frederic Chopin",
-      "Robert Schumann (De.)"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎹 Beethoven wurde fast völlig taub und komponierte trotzdem Meisterwerke wie die 9. Sinfonie."
-  },
-  {
-    "id": "q_mu_059",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Musikrichtung entstand Ende der 1970er in der New Yorker Bronx durch DJs und Breaker?",
-    "answers": [
-      "Rock 'n' Roll",
-      "Disco",
-      "Hip-Hop",
-      "Heavy Metal"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎤 DJ Kool Herc und Grandmaster Flash gelten als Wegbereiter der Hip-Hop-Kultur."
-  },
-  {
-    "id": "q_mu_060",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Was beschreibt der Begriff 'Crescendo' in der Notenschrift?",
-    "answers": [
-      "Allmählich leiser werden",
-      "Plötzlich anhalten",
-      "Das Tempo verdoppeln",
-      "Allmählich lauter werden"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Crescendo (Zeichen: <) bedeutet ein stetiges Ansteigen der Lautstärke."
-  },
-  {
-    "id": "q_mu_061",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Zupfinstrument hat die Form einer Birne und besitzt typischerweise 4 Doppelsaiten?",
-    "answers": [
-      "Mandoline",
-      "Ukulele",
-      "Banjo",
-      "Zither"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🪕 Die Mandoline stammt aus Italien und wird mit einem Plektrum gespielt."
-  },
-  {
-    "id": "q_mu_062",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche schwedische Band feierte in den 1990ern Welterfolge mit Hits wie 'The Sign' und 'All That She Wants'?",
-    "answers": [
-      "Roxette",
-      "Ace of Base",
-      "A-ha",
-      "Cardigans"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🇸🇪 Ace of Base war eine der erfolgreichsten Pop-Gruppen der 90er Jahre."
-  },
-  {
-    "id": "q_mu_063",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wer komponierte den berühmten 'Radetzky-Marsch'?",
-    "answers": [
-      "Johann Strauss (Sohn, Wien)",
-      "Joseph Haydn (Wien)",
-      "Johann Strauss (Vater)",
-      "Franz Lehar (Wien)"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🥁 Der Radetzky-Marsch bildet traditionell den Schlusspunkt des Wiener Neujahrskonzerts."
-  },
-  {
-    "id": "q_mu_064",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man die viersaitige kleine Zupfgitarre aus Hawaii?",
-    "answers": [
-      "Cavaquinho",
-      "Balalaika",
-      "Banjo",
-      "Ukulele"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏝️ 'Ukulele' bedeutet auf Hawaiisch übersetzt 'hüpfender Floh'."
-  },
-  {
-    "id": "q_mu_065",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Jahr gilt als Geburtsstunde des historischen Woodstock-Festivals?",
-    "answers": [
-      "1969",
-      "1975",
-      "1965",
-      "1972"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "☮️ Im August 1969 feierten rund 400.000 Menschen '3 Days of Peace & Music' in Bethel (NY)."
-  },
-  {
-    "id": "q_mu_066",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Punk-Rock-Pioniere feierten Klassiker wie 'Blitzkrieg Bop' mit dem Ruf 'Hey Ho, Let's Go!'?",
-    "answers": [
-      "The Offspring",
-      "Ramones",
-      "The Clash",
-      "Green Day"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎸 Die Ramones aus New York prägten den US-Punk ab 1974 nachhaltig."
-  },
-  {
-    "id": "q_mu_067",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Blasinstrument verändert seine Tonhöhe durch das Ausziehen eines U-förmigen Zuges?",
-    "answers": [
-      "Tuba (sehr großes Blech)",
-      "Trompete (Ventile)",
-      "Posaune (Zugposaune)",
-      "Kornett (Ventile)"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎺 Die Zugposaune besitzt keine Ventile, sondern verändert die Rohrlänge stufenlos per Zug."
-  },
-  {
-    "id": "q_mu_068",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Popstar wurde mit Songs wie 'Baby One More Time' und 'Toxic' zur 'Princess of Pop'?",
-    "answers": [
-      "Christina Aguilera",
-      "Avril Lavigne",
-      "Katy Perry",
-      "Britney Spears"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "👑 Britney Spears feierte 1998 ihren weltweiten Durchbruch."
-  },
-  {
-    "id": "q_mu_069",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche polnisch-französische Romantik-Legende komponierte fast ausschließlich Meisterwerke für das Klavier?",
-    "answers": [
-      "Frédéric Chopin",
-      "Franz Liszt",
-      "Johannes Brahms",
-      "Claude Debussy"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎹 Chopin gilt als einer der feinfühligsten Klavierkomponisten der Musikgeschichte."
-  },
-  {
-    "id": "q_mu_070",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher afroamerikanische Trompeter war eine Schlüsselfigur des Jazz und sang 'What a Wonderful World'?",
-    "answers": [
-      "Miles Davis",
-      "Louis Armstrong",
-      "Dizzy Gillespie",
-      "Chet Baker"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎺 Louis 'Satchmo' Armstrong verzauberte die Welt mit seiner Reibeisenstimme und Trompete."
-  },
-  {
-    "id": "q_mu_071",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus wie vielen Notenlinien besteht ein klassisches Notensystem?",
-    "answers": [
-      "4 Linien",
-      "6 Linien",
-      "5 Linien",
-      "3 Linien"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Ein Standard-Notensystem besteht aus fünf waagerechten parallelen Linien."
-  },
-  {
-    "id": "q_mu_072",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Hard-Rock-Legende sang im Song 'Paradise City' und 'Sweet Child O' Mine'?",
-    "answers": [
-      "Aerosmith (US)",
-      "Bon Jovi (US)",
-      "Motley Crue (US)",
-      "Guns N' Roses"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎸 Axl Rose und Gitarrist Slash prägten Guns N' Roses."
-  },
-  {
-    "id": "q_mu_073",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt das russische dreisaitige Zupfinstrument mit einem dreieckigen Korpus?",
-    "answers": [
-      "Balalaika",
-      "Sitar",
-      "Gusli",
-      "Domra"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🪕 Die Balalaika zeichnet sich durch ihren dreieckigen Resonanzkörper aus."
-  },
-  {
-    "id": "q_mu_074",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche schwedische Metal-Band ist bekannt für ihre epischen Songs über historische Schlachten?",
-    "answers": [
-      "In Flames",
-      "Sabaton",
-      "HammerFall",
-      "Ghost"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "⚔️ Sabaton behandelt in ihren Power-Metal-Songs Militärgeschichte."
-  },
-  {
-    "id": "q_mu_075",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Opernkomponist schuf Meisterwerke wie 'Aida', 'La Traviata' und 'Rigoletto'?",
-    "answers": [
-      "Giacomo Puccini",
-      "Gioachino Rossini",
-      "Giuseppe Verdi",
-      "Vincenzo Bellini"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎭 Giuseppe Verdi war der prägende italienische Opernkomponist des 19. Jahrhunderts."
-  },
-  {
-    "id": "q_mu_076",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man die Pause oder den Abstand zwischen zwei Strophen im Hip-Hop, wenn der Beat allein weiterläuft?",
-    "answers": [
-      "Bridge",
-      "Drop",
-      "Fadeout",
-      "Break / Beatbreak"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎧 Der Break ist die Stelle, an der B-Boys und B-Girls beim Breakdance tanzen."
-  },
-  {
-    "id": "q_mu_077",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches elektronische Musikinstrument erfand Leon Theremin 1920, das ganz ohne Berührung gespielt wird?",
-    "answers": [
-      "Theremin",
-      "Moog-Synthesizer",
-      "Mellotron",
-      "Vocoder"
-    ],
-    "correct": 0,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "📡 Das Theremin wird durch die Position der Hände in zwei elektromagnetischen Feldern gesteuert."
-  },
-  {
-    "id": "q_mu_078",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche kolumbianische Sängerin begeisterte die Welt mit Hits wie 'Hips Don't Lie' und 'Waka Waka'?",
-    "answers": [
-      "Jennifer Lopez",
-      "Shakira",
-      "Rosalía",
-      "Karol G"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "💃 Shakira ist eine der erfolgreichsten lateinamerikanischen Künstlerinnen."
-  },
-  {
-    "id": "q_mu_079",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Was versteht man unter dem Begriff 'Akkord' in der Musiklehre?",
-    "answers": [
-      "Das allerschnellste Solo-Spiel auf einer großen Trommel",
-      "Ein einzelner, sehr lang gezogener Ton auf der ganzen Bühne",
-      "Das Zusammenklingen von mindestens drei verschiedenen Tönen",
-      "Ein plötzlicher Rhythmuswechsel mitten im ganzen Takt"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎵 Dreiklänge (z. B. C-E-G) sind die häufigsten Grundakkorde."
-  },
-  {
-    "id": "q_mu_080",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher britische Superstar feierte Welterfolge mit 'Rocket Man', 'Your Song' und 'Candle in the Wind'?",
-    "answers": [
-      "David Bowie",
-      "Rod Stewart",
-      "Phil Collins",
-      "Elton John"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎹 Sir Elton John gehört mit über 300 Millionen verkauften Tonträgern zu den erfolgreichsten Künstlern aller Zeiten."
-  },
-  {
-    "id": "q_mu_081",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Band veröffentlichte 1991 das bahnbrechende Grunge-Album 'Nevermind' mit dem Song 'Smells Like Teen Spirit'?",
-    "answers": [
-      "Nirvana",
-      "Pearl Jam",
-      "Soundgarden",
-      "Alice in Chains"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎸 Nirvana um Kurt Cobain machte den Grunge-Sound von Seattle weltberühmt."
-  },
-  {
-    "id": "q_mu_082",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche italienische Band gewann 2021 den Eurovision Song Contest mit 'Zitti e buoni'?",
-    "answers": [
-      "Il Volo",
-      "Måneskin",
-      "Mahmood",
-      "Subsonica"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🇮🇹 Måneskin stürmte nach dem ESC-Sieg die weltweiten Rock-Charts."
-  },
-  {
-    "id": "q_mu_083",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem Land stammt das berühmte Schlaginstrument Djembe?",
-    "answers": [
-      "Brasilien",
-      "Indien",
-      "Westafrika",
-      "Australien"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🪘 Die kelchförmige Djembe wird traditionell mit den bloßen Händen gespielt."
-  },
-  {
-    "id": "q_mu_084",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher österreichische Musiker feierte als 'Falco' internationale Erfolge mit 'Rock Me Amadeus'?",
-    "answers": [
-      "Udo Jürgens",
-      "Peter Cornelius",
-      "Rainhard Fendrich",
-      "Johann Hölzel"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🇦🇹 Falco (Johann Hölzel) war der erste deutschsprachige Künstler auf Platz 1 der US-Billboard-Charts."
-  },
-  {
-    "id": "q_mu_085",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Zupfinstrument hat gewöhnlich 47 Saiten und 7 Pedale zur Tonhöhenverstellung?",
-    "answers": [
-      "Konzertharfe",
-      "Zither",
-      "Cembalo",
-      "Gitarre"
-    ],
-    "correct": 0,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🎼 Eine große Pedalharfe besitzt sieben Fußpedale zur Halbtonverstellung."
-  },
-  {
-    "id": "q_mu_086",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher deutsche Komponist schrieb die Musik zu 'Der König der Löwen' und 'Interstellar'?",
-    "answers": [
-      "John Williams",
-      "Howard Shore",
-      "Hans Zimmer",
-      "Klaus Doldinger"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Hans Zimmer stammt aus Frankfurt am Main und gewann für 'Der König der Löwen' einen Oscar."
-  },
-  {
-    "id": "q_mu_087",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "In welcher Stadt steht die berühmte Mailänder Scala, eines der bedeutendsten Opernhäuser der Welt?",
-    "answers": [
-      "Rom (Italien)",
-      "Venedig (Italien)",
-      "Mailand (Italien)",
-      "Florenz (Italien)"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎭 Teatro alla Scala wurde 1778 in Mailand eröffnet."
-  },
-  {
-    "id": "q_mu_088",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Tonart hat keine Vorzeichen (weder Kreuze noch B-Vorzeichen)?",
-    "answers": [
-      "G-Dur / e-Moll",
-      "F-Dur / d-Moll",
-      "D-Dur / h-Moll",
-      "C-Dur / a-Moll"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎹 Die Stammtonleiter C-Dur besteht nur aus den weißen Tasten C, D, E, F, G, A, H."
-  },
-  {
-    "id": "q_mu_089",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Lied der US-Band Linkin Park gehört zu den meistgehörten Rock-Songs der 2000er?",
-    "answers": [
-      "In the End",
-      "Numb",
-      "Crawling",
-      "Faint"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎸 'In the End' stammt vom Debütalbum 'Hybrid Theory' (2000)."
-  },
-  {
-    "id": "q_mu_090",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Instrument verwendet ein Toningenieur, um Frequenzen im Klangbild anzuheben oder abzusenken?",
-    "answers": [
-      "Kompressor (Dyn.)",
-      "Equalizer (EQ)",
-      "Reverb (Hall)",
-      "Limiter (Peak)"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🥽 Der Equalizer teilt das Frequenzspektrum in Bänder auf."
-  },
-  {
-    "id": "q_mu_091",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher deutsche Komponist schuf das vierteilige Opern-Epos 'Der Ring des Nibelungen'?",
-    "answers": [
-      "Johannes Brahms",
-      "Gustav Mahler",
-      "Richard Wagner",
-      "Richard Strauss"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎭 Wagners 'Ring' umfasst vier Opern und dauert insgesamt ca. 16 Stunden."
-  },
-  {
-    "id": "q_mu_092",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche DJ-Größe feierte riesige Hits mit 'Wake Me Up' und 'Levels'?",
-    "answers": [
-      "David Guetta",
-      "Calvin Harris",
-      "Martin Garrix",
-      "Avicii"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎧 Der schwedische Producer Avicii (Tim Bergling) prägte die EDM-Ära nachhaltig."
-  },
-  {
-    "id": "q_mu_093",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man im Jazz das spontane Erfinden von Melodien während des Spielens?",
-    "answers": [
-      "Improvisation",
-      "Transkription",
-      "Arrangement",
-      "Intonation"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎷 Die freie Improvisation gehört zu den wichtigsten Kernelementen des Jazz."
-  },
-  {
-    "id": "q_mu_094",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Blechblasinstrument ist bekannt für seinen kreisrund gewundenen Rohrverlauf und Trichter nach hinten?",
-    "answers": [
-      "Euphonium (tief)",
-      "Waldhorn (Horn)",
-      "Tuba (Blech)",
-      "Flügelhorn (Blech)"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📯 Das Waldhorn zeichnet sich durch seinen warmen, weichen Klang im Orchester aus."
-  },
-  {
-    "id": "q_mu_095",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Pop-Diva landete mit 'All I Want for Christmas Is You' den ultimativen Weihnachts-Hit?",
-    "answers": [
-      "Whitney Houston",
-      "Celine Dion",
-      "Mariah Carey",
-      "Cher"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎄 Mariah Careys Weihnachtssong von 1994 stürmt jedes Jahr aufs Neue weltweit Platz 1."
-  },
-  {
-    "id": "q_mu_096",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem Land stammt der traditionelle Flamenco-Gitarrenstil?",
-    "answers": [
-      "Portugal",
-      "Italien",
-      "Mexiko",
-      "Spanien"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🇪🇸 Der Flamenco wurzelt in Andalusien im Süden Spaniens."
-  },
-  {
-    "id": "q_mu_097",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher finnische Komponist schuf die berühmte Dichtung 'Finlandia'?",
-    "answers": [
-      "Jean Sibelius",
-      "Edvard Grieg (No.)",
-      "Carl Nielsen (Dk.)",
-      "Arvo Pärt"
-    ],
-    "correct": 0,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🎼 Jean Sibelius ist der bedeutendste Nationalkomponist Finnlands."
-  },
-  {
-    "id": "q_mu_098",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Heavy-Metal-Pioniere aus Birmingham veröffentlichten 1970 den Klassiker 'Paranoid'?",
-    "answers": [
-      "Deep Purple (UK)",
-      "Black Sabbath",
-      "Judas Priest (UK)",
-      "Motörhead (UK)"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎸 Black Sabbath mit Sänger Ozzy Osbourne gilt als Begründer des Heavy Metal."
-  },
-  {
-    "id": "q_mu_099",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Was versteht man unter einer 'Pentatonik'?",
-    "answers": [
-      "Eine Fünf-Saiten-Gitarre",
-      "Ein Gesang im Quintabstand",
-      "Eine Tonleiter aus 5 Tönen",
-      "Ein Fünf-Viertel-Takt"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎵 Die Fünftonreihe (Pentatonik) kommt in der Volksmusik weltweit und im Blues vor."
-  },
-  {
-    "id": "q_mu_100",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches weltberühmte Musical erzählt die Geschichte der Katzen von Grizabella und Rum Tum Tugger?",
-    "answers": [
-      "König der Löwen (Musical)",
-      "Starlight Express (Bochum)",
-      "Phantom der Oper (Webber)",
-      "Cats (Andrew Lloyd Webber)"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐱 'Cats' basiert auf Gedichten von T.S. Eliot und verzauberte Millionen Zuschauer."
-  },
-  {
-    "id": "q_mu_101",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt der bekannte Notenschlüssel, der den Ton G auf der zweiten Notenlinie festlegt?",
-    "answers": [
-      "Violinschlüssel",
-      "Bassschlüssel (F)",
-      "Altschlüssel (C)",
-      "Tenorschlüssel (C)"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Der Violinschlüssel wird auch G-Schlüssel genannt."
-  },
-  {
-    "id": "q_mu_102",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Popgruppe feierte in den 90ern als 'Spice Girls' globale Erfolge mit 'Wannabe'?",
-    "answers": [
-      "All Saints",
-      "Spice Girls",
-      "Destiny's Child",
-      "TLC"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🇬🇧 Die Spice Girls prägten mit 'Girl Power' die globale Popkultur."
-  },
-  {
-    "id": "q_mu_103",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Halbtöne umfasst eine Oktave auf der chromatischen Skala?",
-    "answers": [
-      "8 Halbtöne",
-      "10 Halbtöne",
-      "12 Halbtöne",
-      "14 Halbtöne"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎹 Eine Oktave unterteilt sich in 12 gleichstufig-temperierte Halbtöne."
-  },
-  {
-    "id": "q_mu_104",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wer schrieb die Musik zu 'Star Wars', 'Harry Potter' und 'Jurassic Park'?",
-    "answers": [
-      "Hans Zimmer",
-      "Ennio Morricone",
-      "John Williams",
-      "Danny Elfman"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "John Williams wurde über 50-mal für den Oscar nominiert – öfter als jeder andere lebende Mensch."
-  },
-  {
-    "id": "q_mu_105",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man ein Lied, bei dem mehrere Gruppen zeitversetzt dieselbe Melodie singen – wie 'Bruder Jakob'?",
-    "answers": [
-      "Refrain",
-      "Duett",
-      "Ballade",
-      "Kanon"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Die Stimmen setzen nacheinander ein und passen trotzdem zusammen."
-  },
-  {
-    "id": "q_mu_106",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem Land stammt das Blasinstrument Didgeridoo?",
-    "answers": [
-      "Neuseeland (Maori-Insel)",
-      "Australien (Aborigines)",
-      "Südafrika (Zulus)",
-      "Brasilien (Regenwald)"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🪈 Das Didgeridoo ist das traditionelle Blasinstrument der australischen Ureinwohner."
-  },
-  {
-    "id": "q_mu_107",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche US-Sängerin sang den Titelsong 'I Will Always Love You' im Film 'Bodyguard'?",
-    "answers": [
-      "Aretha Franklin",
-      "Tina Turner",
-      "Whitney Houston",
-      "Janet Jackson"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎤 Whitney Houstons Interpretation wurde zu einem der meistverkauften Singles der Geschichte."
-  },
-  {
-    "id": "q_mu_108",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Was versteht man unter dem Begriff 'Sampling' in der Musikproduktion?",
-    "answers": [
-      "Das ganz exakte, wiederholte Stimmen aller sechs Gitarrensaiten genau auf den Ton E",
-      "Das kurze, routinemäßige Testen sämtlicher Mikrofone gleich vor dem Konzert",
-      "Das direkte, völlig unbearbeitete Live-Mischen des Gesangs am Mischpult",
-      "Das Verwenden eines Ausschnitts einer bestehenden Tonaufnahme in einem neuen Song"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎛️ Sampling ist ein Kernelement der Hip-Hop- und Electronic-Musik."
-  },
-  {
-    "id": "q_mu_109",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Walzer-König komponierte 'An der schönen blauen Donau'?",
-    "answers": [
-      "Johann Strauss (Sohn)",
-      "Johann Strauss (Vater)",
-      "Franz Schubert",
-      "Joseph Lanner"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎻 Der Donauwalzer gilt als inoffizielle Hymne Österreichs."
-  },
-  {
-    "id": "q_mu_110",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Beatles-Mitglied schrieb das Friedenslied 'Imagine'?",
-    "answers": [
-      "George Harrison",
-      "John Lennon",
-      "Ringo Starr",
-      "Paul McCartney"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "'Imagine' erschien 1971, kurz nach der Trennung der Beatles, und gilt als eines der bekanntesten Friedenslieder."
-  },
-  {
-    "id": "q_mu_111",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man den Notenschlüssel, der vor allem für tiefe Instrumente wie Cello, E-Bass und Tuba genutzt wird?",
-    "answers": [
-      "Violinschlüssel (G-Schl.)",
-      "Altschlüssel (C auf Mittellinie)",
-      "Bassschlüssel (F-Schlüssel)",
-      "Tenorschlüssel (C-4)"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎼 Der Bassschlüssel zeigt die Position der F-Linie an."
-  },
-  {
-    "id": "q_mu_112",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher US-Star stieg mit 'Material Girl' und 'Vogue' zur 'Queen of Pop' auf?",
-    "answers": [
-      "Cyndi Lauper",
-      "Cher",
-      "Paula Abdul",
-      "Madonna"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "👑 Madonna prägte die Popmusik seit den 1980er-Jahren kontinuierlich."
-  },
-  {
-    "id": "q_mu_113",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man die Vorrichtung, die gleichmäßige Schläge in einem wählbaren Tempo zum Üben angibt?",
-    "answers": [
-      "Metronom",
-      "Stimmgerät",
-      "Kapodaster",
-      "Diapason"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⏱️ Das Metronom schlägt den gleichmäßigen Takt im gewünschten BPM-Tempo."
-  },
-  {
-    "id": "q_mu_114",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche legendäre Rockband nahm das Album 'Abbey Road' mit dem berühmten Zebrastreifen-Cover auf?",
-    "answers": [
-      "The Kinks",
-      "The Beatles",
-      "The Who",
-      "The Animals"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🚶‍♂️ Der Zebrastreifen vor den Abbey Road Studios in London ist heute Denkmal."
-  },
-  {
-    "id": "q_mu_115",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Komponist schuf den berühmten 'Schwanensee' und das Ballett 'Der Nussknacker'?",
-    "answers": [
-      "Sergei Wassiljewitsch Rachmaninow",
-      "Igor Strawinsky (Russl.)",
-      "Pjotr Iljitsch Tschaikowski",
-      "Dmitri Schostakowitsch"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🩰 Tschaikowski ist der Meister der russischen romantischen Ballettmusik."
-  },
-  {
-    "id": "q_mu_116",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Instrument wird beim Flamenco oft von Tänzerinnen in den Händen geklappert?",
-    "answers": [
-      "Maracas (Rasselei)",
-      "Bongos (Handtrommeln)",
-      "Schellenring (Rundtamb.)",
-      "Kastagnetten"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "💃 Kastagnetten bestehen aus zwei Holzschalen, die zusammengeschlagen werden."
-  },
-  {
-    "id": "q_mu_117",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt der berühmte Song von Survivor aus dem Film 'Rocky III'?",
-    "answers": [
-      "Eye of the Tiger",
-      "The Final Countdown",
-      "Jump",
-      "Burning Heart"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐯 'Eye of the Tiger' (1982) wurde zur ultimativen Trainings-Hymne."
-  },
-  {
-    "id": "q_mu_118",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche Musikrichtung kombiniert Elemente von Blues, Country und Gospel und entstand in den 1950ern?",
-    "answers": [
-      "Heavy Metal",
-      "Rock 'n' Roll",
-      "Reggae",
-      "Punkrock"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎸 Rock 'n' Roll revolutionierte die Jugendkultur im 20. Jahrhundert."
-  },
-  {
-    "id": "q_mu_119",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welche deutsche Elektro-Band erzielte mit Hits wie 'Radio' und 'Sun Is Shining' Charterfolge?",
-    "answers": [
-      "Scooter",
-      "Cascada",
-      "R.I.O.",
-      "Modjo"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎛️ R.I.O. prägte den deutschen Dance- und House-Pop Ende der 2000er."
-  },
-  {
-    "id": "q_mu_120",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Was bezeichnet der Begriff 'Pitch' in der Audiotechnik?",
-    "answers": [
-      "Die Lautstärke des Signals im Raum",
-      "Die Länge der Stille zwischen Tönen",
-      "Den künstlichen Raumhall-Effekt",
-      "Die Tonhöhe des Audiosignals"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎚️ Pitching bedeutet das Verändern der Tonhöhe (Tonfrequenz)."
-  },
-  {
-    "id": "q1374",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Aus welchem Material sind die Klangstäbe eines Metallophons?",
-    "answers": [
-      "Holz",
-      "Metall",
-      "Glas",
-      "Kunststoff"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Beim Xylophon sind die Stäbe aus Holz, beim Metallophon aus Metall – daher kommen die Namen."
-  },
-  {
-    "id": "q1376",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Instrument hat Tasten und einen Balg, den man auseinanderzieht und zusammendrückt?",
-    "answers": [
-      "Akkordeon",
-      "Klavier",
-      "Orgel",
-      "Mundharmonika"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der Balg pumpt Luft durch kleine Metallzungen – daher heißt das Akkordeon auch Zieh- oder Schifferklavier."
-  },
-  {
-    "id": "q1377",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Saiten hat eine Geige?",
-    "answers": [
-      "5",
-      "6",
-      "3",
-      "4"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Die vier Saiten sind auf die Töne G, D, A und E gestimmt."
-  },
-  {
-    "id": "q1378",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Punkte vergibt eine Jury beim Eurovision Song Contest höchstens an ein Land?",
-    "answers": [
-      "10",
-      "15",
-      "12",
-      "20"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "'Twelve points' ist die Höchstwertung. Danach folgen 10 und 8 Punkte."
-  },
-  {
-    "id": "q1379",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches kleine Instrument spielt man, indem man in die Löcher bläst und Luft hineinzieht?",
-    "answers": [
-      "Blockflöte",
-      "Okarina",
-      "Melodica",
-      "Mundharmonika"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Beim Blasen und beim Ziehen entstehen jeweils unterschiedliche Töne."
-  },
-  {
-    "id": "q1380",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Grifflöcher hat eine Sopran-Blockflöte auf der Vorderseite?",
-    "answers": [
-      "6",
-      "7",
-      "8",
-      "5"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Vorne sind sieben Löcher, hinten gibt es noch eines für den Daumen."
-  },
-  {
-    "id": "q1381",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man eine Gruppe aus genau drei Musikern?",
-    "answers": [
-      "Trio",
-      "Duett",
-      "Quartett",
-      "Quintett"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Bei vier Musikern spricht man von einem Quartett, bei fünf von einem Quintett."
-  },
-  {
-    "id": "q1382",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Achtelnoten passen zusammen in eine ganze Note?",
-    "answers": [
-      "8",
-      "4",
-      "2",
-      "16"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Eine ganze Note dauert so lang wie zwei halbe, vier Viertel oder acht Achtel."
-  },
-  {
-    "id": "q1383",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "In welchem Takt wird ein Walzer gespielt?",
-    "answers": [
-      "4/4-Takt",
-      "2/4-Takt",
-      "3/4-Takt",
-      "6/8-Takt"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Eins-zwei-drei, eins-zwei-drei – die Betonung liegt immer auf der Eins."
-  },
-  {
-    "id": "q1384",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man Musik ohne Gesang?",
-    "answers": [
-      "Instrumental",
-      "A cappella",
-      "Karaoke",
-      "Duett"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Umgekehrt bedeutet 'a cappella' Gesang ohne Instrumente."
-  },
-  {
-    "id": "q1386",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches ist das größte Streichinstrument im Orchester?",
-    "answers": [
-      "Cello",
-      "Bratsche",
-      "Harfe",
-      "Kontrabass"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der Kontrabass ist so groß, dass man ihn im Stehen oder auf einem hohen Hocker spielt."
-  },
-  {
-    "id": "q1387",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Mit welchem Instrument erzeugt man im Orchester einen Donner-Klang?",
-    "answers": [
-      "Triangel",
-      "Pauke",
-      "Xylophon",
-      "Kastagnetten"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Pauken kann man sogar auf bestimmte Töne stimmen – mit Pedalen oder Schrauben am Kessel."
-  },
-  {
-    "id": "q1388",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welcher Komponist trat schon mit sechs Jahren am Wiener Kaiserhof vor Maria Theresia auf?",
-    "answers": [
-      "Ludwig van Beethoven",
-      "Johann Sebastian Bach",
-      "Joseph Haydn",
-      "Wolfgang Amadeus Mozart"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Mozart war ein Wunderkind und reiste schon als Kind mit seinem Vater durch ganz Europa."
-  },
-  {
-    "id": "q1389",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Was macht ein 'Kapodaster' an der Gitarre?",
-    "answers": [
-      "Er stimmt die Gitarre",
-      "Er verstärkt den Klang",
-      "Er verkürzt alle Saiten gleichzeitig",
-      "Er dämpft eine einzelne Saite"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Mit dem Klemmbügel klingen alle Griffe höher – praktisch, um ein Lied an die eigene Stimme anzupassen."
-  },
-  {
-    "id": "q1390",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie geht das Kinderlied weiter: 'Alle meine Entchen schwimmen auf dem …'?",
-    "answers": [
-      "See",
-      "Teich",
-      "Meer",
-      "Bach"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Das Lied ist so einfach, dass man es oft als erstes auf der Blockflöte lernt."
-  },
-  {
-    "id": "q1391",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Lied wurde 1965 als erstes Lied im Weltall gespielt?",
-    "answers": [
-      "Happy Birthday",
-      "Stille Nacht",
-      "Jingle Bells",
-      "Rudolph the Red-Nosed Reindeer"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Die Gemini-6-Astronauten Wally Schirra und Tom Stafford spielten es auf einer Mundharmonika und kleinen Glöckchen."
-  },
-  {
-    "id": "q1392",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie geht das Kinderlied weiter: 'Hänschen klein ging allein in die weite …'?",
-    "answers": [
-      "Stadt hinein",
-      "Wald hinein",
-      "Welt hinein",
-      "Ferne fort"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Am Ende des Liedes kehrt Hänschen nach vielen Jahren nach Hause zurück."
-  },
-  {
-    "id": "q1393",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welchen Ton erzeugt eine Stimmgabel meistens?",
-    "answers": [
-      "Den Ton c",
-      "Den Kammerton a",
-      "Den Ton e",
-      "Den Ton g"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der Kammerton a schwingt 440-mal pro Sekunde – danach stimmen Orchester ihre Instrumente."
-  },
-  {
-    "id": "q1394",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches dieser Instrumente gehört zu den Blechblasinstrumenten?",
-    "answers": [
-      "Querflöte",
-      "Klarinette",
-      "Oboe",
-      "Tuba"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Die Querflöte ist zwar meist aus Metall, zählt aber zu den Holzblasinstrumenten."
-  },
-  {
-    "id": "q1395",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wer sang das Kinderlied 'Wie schön, dass du geboren bist'?",
-    "answers": [
-      "Rolf Zuckowski",
-      "Detlev Jöcker",
-      "Fredrik Vahle",
-      "Gerhard Schöne"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Das Lied wird heute auf unzähligen Kindergeburtstagen gesungen."
-  },
-  {
-    "id": "q1396",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Weihnachtslied wurde 1818 in Oberndorf bei Salzburg zum ersten Mal gesungen?",
-    "answers": [
-      "O Tannenbaum",
-      "O du fröhliche",
-      "Leise rieselt der Schnee",
-      "Stille Nacht, heilige Nacht"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Heute wird es in über 300 Sprachen und Dialekten gesungen."
-  },
-  {
-    "id": "q1120",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wer komponierte 'Peter und der Wolf', in dem jedes Tier ein Instrument hat?",
-    "answers": [
-      "Sergei Prokofjew",
-      "Pjotr Tschaikowski",
-      "Wolfgang Amadeus Mozart",
-      "Antonio Vivaldi"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der Vogel ist eine Querflöte, die Katze eine Klarinette und der Wolf erklingt mit drei Hörnern (1936)."
-  },
-  {
-    "id": "q1398",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Instrument spielt in 'Peter und der Wolf' die Ente?",
-    "answers": [
-      "Klarinette",
-      "Oboe",
-      "Fagott",
-      "Querflöte"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der Großvater wird vom tiefen Fagott gespielt, die Katze von der Klarinette."
-  },
-  {
-    "id": "q1123",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Lied von Rolf Zuckowski handelt vom Plätzchenbacken?",
-    "answers": [
-      "Jingle Bells",
-      "In der Weihnachtsbäckerei",
-      "Schneeflöckchen, Weißröckchen",
-      "Kling, Glöckchen, klingelingeling"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "In dem Lied geht beim Backen so einiges schief – am Ende ist die ganze Küche voller Mehl."
-  },
-  {
-    "id": "q1399",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wer komponierte 'Der Karneval der Tiere'?",
-    "answers": [
-      "Wolfgang Amadeus Mozart",
-      "Georges Bizet",
-      "Maurice Ravel",
-      "Camille Saint-Saëns"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Darin hört man unter anderem Löwen, Elefanten, Kängurus und einen Schwan (1886)."
-  },
-  {
-    "id": "q1125",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie viele Oktaven hat eine normale Gitarre?",
-    "answers": [
-      "4",
-      "3",
-      "6",
-      "5"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Eine Gitarre hat etwa 4 Oktaven – von tief E bis hoch E."
-  },
-  {
-    "id": "q1126",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Instrument wird oft mit dem Flamenco verbunden?",
-    "answers": [
-      "Flöte",
-      "Trompete",
-      "Gitarre",
-      "Cello"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Die Flamenco-Gitarre ist der Klassiker dieser spanischen Musik."
-  },
-  {
-    "id": "q1127",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie heißt die Musikshow, bei der Länder aus Europa und darüber hinaus um den Sieg singen?",
-    "answers": [
-      "The Voice",
-      "Deutschland sucht den Superstar",
-      "MTV Awards",
-      "Eurovision Song Contest"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Den Wettbewerb gibt es seit 1956 – Deutschland gewann zuletzt 2010 mit Lena und 'Satellite'."
-  },
-  {
-    "id": "q1128",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Welches Instrument besteht aus einem gebogenen Metallstab, den man mit einem Stäbchen anschlägt?",
-    "answers": [
-      "Gong",
-      "Triangel",
-      "Becken",
-      "Glockenspiel"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Die Triangel hat die Form eines Dreiecks, an einer Ecke ist sie offen."
-  },
-  {
-    "id": "q1129",
-    "category": "spass_musik",
-    "area": "spass",
-    "subject": "musik",
-    "question": "Wie nennt man die Musik, die einen Film begleitet?",
-    "answers": [
-      "Playlist",
-      "Jingle",
-      "Filmmusik (Soundtrack)",
-      "Hörspiel"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Gute Filmmusik merkt man oft gar nicht bewusst – sie macht Szenen aber spannender oder trauriger."
-  }
+    {
+        "id": "q1357",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Saiten hat eine normale Gitarre?",
+        "answers": [
+            "4",
+            "6",
+            "8",
+            "12"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎸 Eine normale Gitarre hat sechs Saiten – von dick (tief) bis dünn (hoch).",
+        "hint": "Zähl die Finger einer Hand – und nimm noch einen dazu."
+    },
+    {
+        "id": "q1358",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument hat 88 schwarze und weiße Tasten?",
+        "answers": [
+            "Orgel",
+            "Akkordeon",
+            "Klavier",
+            "Mundharmonika"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎹 Ein Klavier hat 88 Tasten: 52 weiße und 36 schwarze.",
+        "hint": "Es steht oft im Wohnzimmer oder in der Musikschule."
+    },
+    {
+        "id": "q1359",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt die Person, die ein Orchester mit einem kleinen Stab leitet?",
+        "answers": [
+            "Dirigent",
+            "Kapitän",
+            "Schiedsrichter",
+            "Trainer"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎼 Der Dirigent zeigt dem Orchester, wann wer einsetzt, wie schnell und wie laut gespielt wird.",
+        "hint": "Der kleine Stab heißt Taktstock."
+    },
+    {
+        "id": "q1360",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Land kommt die Musikrichtung Reggae?",
+        "answers": [
+            "Jamaika",
+            "Kuba",
+            "Brasilien",
+            "Mexiko"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🇯🇲 Reggae entstand Ende der 1960er-Jahre auf Jamaika.",
+        "hint": "Bob Marley kam von dort – eine Insel in der Karibik."
+    },
+    {
+        "id": "q1362",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument ist ein Schlaginstrument?",
+        "answers": [
+            "Klarinette",
+            "Trommel",
+            "Querflöte",
+            "Cello"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🥁 Schlaginstrumente spielt man mit Stöcken, Schlägeln oder den Händen.",
+        "hint": "Man spielt es mit Stöcken oder den Händen."
+    },
+    {
+        "id": "q1363",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Komponist schrieb 'Eine kleine Nachtmusik'?",
+        "answers": [
+            "Ludwig van Beethoven",
+            "Johann Sebastian Bach",
+            "Wolfgang Amadeus Mozart",
+            "Franz Schubert"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎼 Mozart komponierte die Serenade KV 525 im Jahr 1787 in Wien.",
+        "hint": "Er war ein Wunderkind aus Salzburg."
+    },
+    {
+        "id": "q1364",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man den Teil eines Liedes, der immer wiederkommt?",
+        "answers": [
+            "Refrain",
+            "Strophe",
+            "Solo",
+            "Intro"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎶 Der Refrain wiederholt sich – den kann meistens jeder mitsingen.",
+        "hint": "Den kann man meistens am besten mitsingen."
+    },
+    {
+        "id": "q1365",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument wird mit einem Bogen gespielt?",
+        "answers": [
+            "Harfe",
+            "Gitarre",
+            "Trompete",
+            "Geige"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎻 Die Geige gehört zu den Streichinstrumenten und wird mit einem Bogen gespielt.",
+        "hint": "Man klemmt es sich unters Kinn."
+    },
+    {
+        "id": "q1366",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wofür steht 'BPM' bei DJs?",
+        "answers": [
+            "Bass pro Meter",
+            "Band Power Music",
+            "Beats per Minute",
+            "Bits pro Minute"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⏱️ BPM sind die Schläge pro Minute – also das Tempo eines Songs.",
+        "hint": "Es geht um das Tempo eines Songs."
+    },
+    {
+        "id": "q1367",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man Gesang ganz ohne Instrumente?",
+        "answers": [
+            "Playback",
+            "A cappella",
+            "Karaoke",
+            "Instrumental"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🗣️ 'A cappella' stammt aus dem Italienischen und bedeutet Gesang ohne Instrumente.",
+        "hint": "Das Wort ist italienisch und hat mit einer Kapelle zu tun."
+    },
+    {
+        "id": "q1368",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Land stammt der Tango?",
+        "answers": [
+            "Brasilien",
+            "Argentinien",
+            "Spanien",
+            "Mexiko"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "💃 Der Tango entstand Ende des 19. Jahrhunderts in den Hafengebieten von Buenos Aires.",
+        "hint": "Die Hauptstadt heißt Buenos Aires."
+    },
+    {
+        "id": "q1369",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Beatles-Lied gilt als meistgecoverter Song der Welt?",
+        "answers": [
+            "Hey Jude",
+            "Let It Be",
+            "Help!",
+            "Yesterday"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎸 'Yesterday' (1965) wurde über 2.000 Mal von verschiedenen Künstlern neu aufgenommen.",
+        "hint": "Der Titel bedeutet 'Gestern'."
+    },
+    {
+        "id": "q1371",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was gilt als ältestes Musikinstrument der Menschheit?",
+        "answers": [
+            "Trommel aus Holz",
+            "Harfe aus Holz",
+            "Flöte aus Knochen",
+            "Rassel aus Ton"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🦴 In Höhlen auf der Schwäbischen Alb fand man Flöten aus Vogelknochen – rund 40.000 Jahre alt.",
+        "hint": "Man fand sie in einer Höhle – gebaut aus Tierresten."
+    },
+    {
+        "id": "q1372",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Mitglieder hatte die Band ABBA?",
+        "answers": [
+            "4",
+            "3",
+            "5",
+            "6"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🇸🇪 Jeder Buchstabe steht für einen Vornamen: Agnetha, Björn, Benny und Anni-Frid.",
+        "hint": "Jeder Buchstabe im Namen steht für eine Person."
+    },
+    {
+        "id": "q1373",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Album gilt als meistverkauftes Album aller Zeiten?",
+        "answers": [
+            "Abbey Road (Beatles)",
+            "Thriller (Michael Jackson)",
+            "Back in Black (AC/DC)",
+            "21 (Adele)"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🧟 'Thriller' erschien 1982 und hält unangefochten den Weltrekord.",
+        "hint": "Der Sänger wird 'King of Pop' genannt."
+    },
+    {
+        "id": "q1121",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Land stammt der Walzer?",
+        "answers": [
+            "Österreich",
+            "Frankreich",
+            "Ungarn",
+            "Spanien"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎻 Der Wiener Walzer prägte die Tanzsäle im 18. und 19. Jahrhundert in Österreich.",
+        "hint": "Denk an Wien."
+    },
+    {
+        "id": "q1122",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Musiker spielen in einem Streichquartett?",
+        "answers": [
+            "3",
+            "5",
+            "4",
+            "8"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎻 Ein Streichquartett besteht aus 2 Violinen, 1 Bratsche (Viola) und 1 Violoncello.",
+        "hint": "Die Zahl steckt im Wort 'Quartett'."
+    },
+    {
+        "id": "q1124",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "In welcher US-Stadt entstand der Jazz?",
+        "answers": [
+            "New Orleans",
+            "New York",
+            "Chicago",
+            "Los Angeles"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎷 New Orleans gilt als die Wiege des Jazz.",
+        "hint": "Die Stadt liegt im Süden am Mississippi."
+    },
+    {
+        "id": "q_mu_021",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang 1983 den Hit '99 Luftballons'?",
+        "answers": [
+            "Kraftwerk",
+            "Scorpions",
+            "Nena",
+            "Münchener Freiheit"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎈 Nenas '99 Luftballons' stürmte die internationalen Charts und erreichte Platz 2 in den USA.",
+        "hint": "Ein kurzer Name mit vier Buchstaben."
+    },
+    {
+        "id": "q_mu_022",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte die 'Ode an die Freude'?",
+        "answers": [
+            "Johann Sebastian Bach",
+            "Ludwig van Beethoven",
+            "Richard Wagner",
+            "Wolfgang Amadeus Mozart"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎼 Beethovens 9. Sinfonie ist die heutige Hymne der Europäischen Union.",
+        "hint": "Er wurde im Alter taub."
+    },
+    {
+        "id": "q_mu_023",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer singt die Hits 'Shape of You' und 'Perfect'?",
+        "answers": [
+            "Ed Sheeran",
+            "Harry Styles",
+            "Shawn Mendes",
+            "Sam Smith"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎸 Ed Sheeran stürmte mit seinen Alben '+', 'x', '÷', '=' weltweit die Spitze.",
+        "hint": "Er hat rote Haare."
+    },
+    {
+        "id": "q_mu_025",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer wird 'King of Rock 'n' Roll' genannt?",
+        "answers": [
+            "Elvis Presley",
+            "Chuck Berry",
+            "Buddy Holly",
+            "Little Richard"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🕺 Elvis Presley prägte in den 1950ern die Popkultur nachhaltig.",
+        "hint": "Sein Vorname beginnt mit E."
+    },
+    {
+        "id": "q_mu_027",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Rockband wurde mit 'Highway to Hell' und 'Thunderstruck' berühmt?",
+        "answers": [
+            "Guns N' Roses",
+            "Metallica",
+            "Iron Maiden",
+            "AC/DC"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⚡ AC/DC wurde 1973 von den Brüdern Angus und Malcolm Young gegründet.",
+        "hint": "Der Name kommt vom elektrischen Strom."
+    },
+    {
+        "id": "q_mu_028",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Land stammt das Saiteninstrument Sitar?",
+        "answers": [
+            "China",
+            "Türkei",
+            "Japan",
+            "Indien"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🪕 Die Sitar hat einen langen Hals und viele Saiten – sie klingt typisch indisch.",
+        "hint": "Von dort kommen auch die Bollywood-Filme."
+    },
+    {
+        "id": "q_mu_029",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang den James-Bond-Song 'Skyfall'?",
+        "answers": [
+            "Adele",
+            "Billie Eilish",
+            "Dua Lipa",
+            "Beyoncé"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎙️ Adele gewann für 'Skyfall' sowohl den Oscar als auch den Grammy.",
+        "hint": "Ihr Name hat nur fünf Buchstaben."
+    },
+    {
+        "id": "q_mu_030",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt die tiefste Männerstimme?",
+        "answers": [
+            "Tenor",
+            "Bass",
+            "Bariton",
+            "Alt"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎼 Die tiefste Männerstimme ist der Bass, gefolgt vom Bariton und Tenor.",
+        "hint": "So heißt auch die tiefe Gitarre in einer Band."
+    },
+    {
+        "id": "q_mu_031",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Band veröffentlichte 1973 das Album 'The Dark Side of the Moon'?",
+        "answers": [
+            "Led Zeppelin",
+            "The Who",
+            "The Rolling Stones",
+            "Pink Floyd"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🌈 'The Dark Side of the Moon' von Pink Floyd gehört mit über 900 Wochen in den US-Charts zu den langlebigsten Alben.",
+        "hint": "Im Namen steckt eine Farbe."
+    },
+    {
+        "id": "q_mu_032",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Ventile zum Drücken hat eine Trompete?",
+        "answers": [
+            "3",
+            "2",
+            "4",
+            "5"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎺 Mit den drei Ventilen und den Lippen kann man auf der Trompete alle Töne spielen.",
+        "hint": "So viele, wie ein Dreieck Ecken hat."
+    },
+    {
+        "id": "q_mu_033",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Mit welchem Lied gewann ABBA 1974 den Eurovision Song Contest?",
+        "answers": [
+            "Dancing Queen",
+            "Waterloo",
+            "Mamma Mia",
+            "Super Trouper"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🇸🇪 Mit 'Waterloo' gelang ABBA der internationale Durchbruch.",
+        "hint": "So heißt auch ein Ort einer berühmten Schlacht."
+    },
+    {
+        "id": "q_mu_034",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument hat Holzplättchen, auf die man mit Schlägeln haut?",
+        "answers": [
+            "Triangel",
+            "Tamburin",
+            "Xylophon",
+            "Blockflöte"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🪵 Xylophon stammt aus dem Griechischen ('Xylon' = Holz, 'Phone' = Klang).",
+        "hint": "Es beginnt mit einem seltenen Buchstaben: X."
+    },
+    {
+        "id": "q_mu_035",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer wurde mit 'Bad Romance' und 'Poker Face' berühmt?",
+        "answers": [
+            "Katy Perry",
+            "Rihanna",
+            "Lady Gaga",
+            "Britney Spears"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "👑 Lady Gaga (Stefani Germanotta) zeichnet sich durch außergewöhnliche Stimmgewalt und Performances aus.",
+        "hint": "Ihr Künstlername klingt wie ein Babylaut."
+    },
+    {
+        "id": "q_mu_037",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt der Sänger der Rolling Stones?",
+        "answers": [
+            "Keith Richards",
+            "Mick Jagger",
+            "Freddie Mercury",
+            "Bono"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "👅 Mick Jagger steht seit über 60 Jahren mit den Rolling Stones auf der Bühne.",
+        "hint": "Das Band-Logo ist ein Mund mit großen Lippen – wie seine."
+    },
+    {
+        "id": "q_mu_038",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "In welcher Epoche lebten Bach und Vivaldi?",
+        "answers": [
+            "Barock",
+            "Klassik",
+            "Romantik",
+            "Renaissance"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🏛️ Die Epoche des Barock dauerte etwa von 1600 bis 1750.",
+        "hint": "Aus dieser Zeit stammen auch prunkvolle Schlösser mit viel Gold."
+    },
+    {
+        "id": "q_mu_039",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Gesang aus den Alpen springt schnell zwischen hoher und tiefer Stimme?",
+        "answers": [
+            "Rappen",
+            "Beatboxen",
+            "Flüstern",
+            "Jodeln"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Früher riefen sich Hirten so über die Berge hinweg Nachrichten zu.",
+        "hint": "Holla-di-ri-di-ö!"
+    },
+    {
+        "id": "q_mu_040",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man ein Lied, das zwei Personen zusammen singen?",
+        "answers": [
+            "Trio",
+            "Duett",
+            "Solo",
+            "Quartett"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎵 Ein Duett besteht aus zwei Ausführenden.",
+        "hint": "'Du' und 'ich' singen zusammen."
+    },
+    {
+        "id": "q_mu_041",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer hatte mit der 'Eras Tour' die erfolgreichste Konzerttour der Geschichte?",
+        "answers": [
+            "Taylor Swift",
+            "Beyoncé",
+            "Madonna",
+            "Adele"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎤 Taylor Swifts Eras Tour (2023–2024) spielte über zwei Milliarden US-Dollar ein – so viel wie keine Tour vor ihr.",
+        "hint": "Ihre Fans nennen sich 'Swifties'."
+    },
+    {
+        "id": "q_mu_042",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Geigenbauer aus Italien baute die berühmtesten Geigen der Welt?",
+        "answers": [
+            "Guarneri",
+            "Amati",
+            "Antonio Stradivari",
+            "Steinway"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎻 Eine original Stradivari-Geige bringt heute bei Auktionen zweistellige Millionenbeträge ein.",
+        "hint": "Seine Geigen heißen genauso wie er."
+    },
+    {
+        "id": "q_mu_043",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument ist aus Metall, zählt aber zu den Holzblasinstrumenten?",
+        "answers": [
+            "Trompete",
+            "Saxophon",
+            "Posaune",
+            "Tuba"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎷 Entscheidend ist das Holzblättchen am Mundstück – nicht das Material.",
+        "hint": "Man bläst über ein Blättchen aus Schilfrohr."
+    },
+    {
+        "id": "q_mu_044",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches berühmte Stück schrieb Antonio Vivaldi?",
+        "answers": [
+            "Die vier Jahreszeiten",
+            "Die Zauberflöte",
+            "Der Nussknacker",
+            "Schwanensee"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎻 'Die vier Jahreszeiten' besteht aus vier Violin-Konzerten (Frühling, Sommer, Herbst, Winter).",
+        "hint": "Frühling, Sommer, Herbst und Winter."
+    },
+    {
+        "id": "q_mu_045",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang 'No Woman, No Cry' und 'One Love'?",
+        "answers": [
+            "Peter Tosh",
+            "Jimmy Cliff",
+            "Ziggy Marley",
+            "Bob Marley"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🇯🇲 Bob Marley machte Reggae und die Rastafari-Kultur weltweit berühmt.",
+        "hint": "Er trug Dreadlocks und kam aus Jamaika."
+    },
+    {
+        "id": "q_mu_047",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte die Oper 'Die Zauberflöte'?",
+        "answers": [
+            "Gioachino Rossini",
+            "Wolfgang Amadeus Mozart",
+            "Giuseppe Verdi",
+            "Giacomo Puccini"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎭 'Die Zauberflöte' wurde 1791 in Wien uraufgeführt (mit Papageno und der Königin der Nacht).",
+        "hint": "Er schrieb auch 'Eine kleine Nachtmusik'."
+    },
+    {
+        "id": "q_mu_048",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument ist das Wappen-Instrument Irlands?",
+        "answers": [
+            "Banjo",
+            "Harfe",
+            "Geige",
+            "Mandoline"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🇮🇪 Die Keltische Harfe (Gaelic Harp) ist das staatliche Wappen-Symbol Irlands.",
+        "hint": "Auf Bildern spielen Engel es oft."
+    },
+    {
+        "id": "q_mu_049",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches riesige Instrument mit Pfeifen steht oft in Kirchen?",
+        "answers": [
+            "Orgel",
+            "Harmonium",
+            "Cembalo",
+            "Akkordeon"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⛪ Die Orgel gilt wegen ihrer enormen Maße und Klangvielfalt als 'Königin der Instrumente'.",
+        "hint": "Es ist so groß, dass es oft fest in die Kirche gebaut ist."
+    },
+    {
+        "id": "q_mu_050",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Musiker bekam 2016 den Literatur-Nobelpreis?",
+        "answers": [
+            "Johnny Cash",
+            "Neil Young",
+            "Paul Simon",
+            "Bob Dylan"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎸 Bob Dylan prägte seit den 1960ern Folk und Rock – seine Liedtexte gelten als Dichtung.",
+        "hint": "Er sang 'Blowin' in the Wind'."
+    },
+    {
+        "id": "q_mu_051",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Land stammt der Dudelsack?",
+        "answers": [
+            "Schottland",
+            "Schweden",
+            "Italien",
+            "Spanien"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Der Dudelsack ist das weltbekannte Traditionsinstrument Schottlands.",
+        "hint": "Dort tragen Männer karierte Röcke – die Kilts."
+    },
+    {
+        "id": "q_mu_052",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche deutsche Band machte schon 1974 elektronische Musik mit 'Autobahn'?",
+        "answers": [
+            "Tangerine Dream",
+            "Scorpions",
+            "Rammstein",
+            "Kraftwerk"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🤖 Kraftwerk aus Düsseldorf legte den Grundstein für Synthpop, Electro und Techno.",
+        "hint": "Im Namen steckt, wo Strom erzeugt wird."
+    },
+    {
+        "id": "q_mu_053",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt die höchste Frauenstimme?",
+        "answers": [
+            "Alt",
+            "Sopran",
+            "Bass",
+            "Tenor"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎼 Die Frauenstimmen gliedern sich von hoch nach tief in Sopran, Mezzosopran und Alt.",
+        "hint": "Sie beginnt mit S."
+    },
+    {
+        "id": "q_mu_054",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Band sang 'Bohemian Rhapsody' und 'We Will Rock You'?",
+        "answers": [
+            "Queen",
+            "The Beatles",
+            "Oasis",
+            "Coldplay"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "👑 Queen mit Frontmann Freddie Mercury gehört zu den einflussreichsten Bands der Rockgeschichte.",
+        "hint": "Der Name bedeutet auf Deutsch 'Königin'."
+    },
+    {
+        "id": "q_mu_056",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer veröffentlichte 1984 das Album 'Purple Rain'?",
+        "answers": [
+            "David Bowie",
+            "George Michael",
+            "Prince",
+            "Lionel Richie"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "💜 Prince (Prince Rogers Nelson) spielte fast alle Instrumente auf seinen Alben selbst ein.",
+        "hint": "Sein Name bedeutet 'Prinz'."
+    },
+    {
+        "id": "q_mu_057",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches französische DJ-Duo trat immer mit Roboter-Helmen auf?",
+        "answers": [
+            "Justice",
+            "Daft Punk",
+            "David Guetta",
+            "Kraftwerk"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🤖 Daft Punk (Thomas Bangalter & Guy-Manuel de Homem-Christo) traten stets mit Roboterhelmen auf.",
+        "hint": "Im Namen steckt eine Musikrichtung mit P."
+    },
+    {
+        "id": "q_mu_058",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer schrieb die 'Mondscheinsonate' und wurde im Alter taub?",
+        "answers": [
+            "Franz Liszt",
+            "Frédéric Chopin",
+            "Robert Schumann",
+            "Ludwig van Beethoven"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎹 Beethoven wurde fast völlig taub und komponierte trotzdem Meisterwerke wie die 9. Sinfonie.",
+        "hint": "Er schrieb auch 'Für Elise'."
+    },
+    {
+        "id": "q_mu_059",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Musikrichtung entstand in den 1970ern in New York – mit Rap, Breakdance und DJs?",
+        "answers": [
+            "Rock 'n' Roll",
+            "Disco",
+            "Hip-Hop",
+            "Heavy Metal"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎤 DJ Kool Herc und Grandmaster Flash gelten als Wegbereiter der Hip-Hop-Kultur.",
+        "hint": "Dazu gehören auch Graffiti."
+    },
+    {
+        "id": "q_mu_062",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche schwedische Band sang in den 90ern 'The Sign' und 'All That She Wants'?",
+        "answers": [
+            "Ace of Base",
+            "Roxette",
+            "a-ha",
+            "The Cardigans"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🇸🇪 Ace of Base war eine der erfolgreichsten Pop-Gruppen der 90er Jahre.",
+        "hint": "Im Namen steckt ein Wort aus dem Kartenspiel: Ass."
+    },
+    {
+        "id": "q_mu_063",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte den 'Radetzky-Marsch'?",
+        "answers": [
+            "Johann Strauss (Vater)",
+            "Johann Strauss (Sohn)",
+            "Joseph Haydn",
+            "Franz Lehár"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🥁 Der Radetzky-Marsch bildet traditionell den Schlusspunkt des Wiener Neujahrskonzerts.",
+        "hint": "Beim Wiener Neujahrskonzert klatscht das Publikum dazu mit."
+    },
+    {
+        "id": "q_mu_064",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt die kleine viersaitige Gitarre aus Hawaii?",
+        "answers": [
+            "Banjo",
+            "Ukulele",
+            "Balalaika",
+            "Mandoline"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🏝️ 'Ukulele' bedeutet auf Hawaiisch übersetzt 'hüpfender Floh'.",
+        "hint": "Sie klingt nach Strand und Hula-Tanz."
+    },
+    {
+        "id": "q_mu_065",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "In welchem Jahr fand das berühmte Woodstock-Festival statt?",
+        "answers": [
+            "1969",
+            "1975",
+            "1965",
+            "1980"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "☮️ Im August 1969 feierten rund 400.000 Menschen '3 Days of Peace & Music' in Bethel (NY).",
+        "hint": "Im selben Jahr landeten Menschen zum ersten Mal auf dem Mond."
+    },
+    {
+        "id": "q_mu_066",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Punkband rief in 'Blitzkrieg Bop': 'Hey Ho, Let's Go!'?",
+        "answers": [
+            "Ramones",
+            "The Offspring",
+            "The Clash",
+            "Green Day"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎸 Die Ramones aus New York prägten den US-Punk ab 1974 nachhaltig.",
+        "hint": "Alle Bandmitglieder nannten sich mit Nachnamen gleich."
+    },
+    {
+        "id": "q_mu_067",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Bei welchem Blasinstrument schiebt man einen langen Zug vor und zurück?",
+        "answers": [
+            "Tuba",
+            "Posaune",
+            "Trompete",
+            "Waldhorn"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎺 Die Zugposaune besitzt keine Ventile, sondern verändert die Rohrlänge stufenlos per Zug.",
+        "hint": "Es beginnt mit P."
+    },
+    {
+        "id": "q_mu_068",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang '…Baby One More Time' und 'Toxic'?",
+        "answers": [
+            "Christina Aguilera",
+            "Avril Lavigne",
+            "Britney Spears",
+            "Katy Perry"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "👑 Britney Spears feierte 1998 ihren weltweiten Durchbruch.",
+        "hint": "Man nennt sie 'Princess of Pop'."
+    },
+    {
+        "id": "q_mu_069",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher polnische Komponist schrieb fast nur Musik für Klavier?",
+        "answers": [
+            "Franz Liszt",
+            "Johannes Brahms",
+            "Frédéric Chopin",
+            "Claude Debussy"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎹 Chopin gilt als einer der feinfühligsten Klavierkomponisten der Musikgeschichte.",
+        "hint": "Der Flughafen von Warschau ist nach ihm benannt."
+    },
+    {
+        "id": "q_mu_070",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Jazz-Trompeter sang 'What a Wonderful World'?",
+        "answers": [
+            "Miles Davis",
+            "Dizzy Gillespie",
+            "Chet Baker",
+            "Louis Armstrong"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎺 Louis 'Satchmo' Armstrong verzauberte die Welt mit seiner Reibeisenstimme und Trompete.",
+        "hint": "Sein Spitzname war 'Satchmo'."
+    },
+    {
+        "id": "q_mu_071",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Linien hat ein Notensystem?",
+        "answers": [
+            "4",
+            "5",
+            "6",
+            "3"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎼 Ein Standard-Notensystem besteht aus fünf waagerechten parallelen Linien.",
+        "hint": "So viele wie Finger an einer Hand."
+    },
+    {
+        "id": "q_mu_072",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Band sang 'Sweet Child O' Mine'?",
+        "answers": [
+            "Aerosmith",
+            "Guns N' Roses",
+            "Bon Jovi",
+            "Metallica"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎸 Axl Rose und Gitarrist Slash prägten Guns N' Roses.",
+        "hint": "Der Name heißt übersetzt 'Waffen und Rosen'."
+    },
+    {
+        "id": "q_mu_073",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt das russische Zupfinstrument mit dreieckigem Körper?",
+        "answers": [
+            "Sitar",
+            "Balalaika",
+            "Ukulele",
+            "Mandoline"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🪕 Die Balalaika zeichnet sich durch ihren dreieckigen Resonanzkörper aus.",
+        "hint": "Es klingt wie ein Kinderreim: Bala-…"
+    },
+    {
+        "id": "q_mu_075",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte die Opern 'Aida' und 'La Traviata'?",
+        "answers": [
+            "Giacomo Puccini",
+            "Giuseppe Verdi",
+            "Gioachino Rossini",
+            "Vincenzo Bellini"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎭 Giuseppe Verdi war der prägende italienische Opernkomponist des 19. Jahrhunderts.",
+        "hint": "Sein Nachname bedeutet auf Deutsch 'grün'."
+    },
+    {
+        "id": "q_mu_077",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument spielt man, ohne es zu berühren?",
+        "answers": [
+            "Synthesizer",
+            "Glasharfe",
+            "Vocoder",
+            "Theremin"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "📡 Beim Theremin bewegt man die Hände nur in der Nähe zweier Antennen – es klingt wie in alten Science-Fiction-Filmen.",
+        "hint": "Man bewegt die Hände nur in der Luft neben Antennen."
+    },
+    {
+        "id": "q_mu_078",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang 'Hips Don't Lie' und den WM-Song 'Waka Waka'?",
+        "answers": [
+            "Jennifer Lopez",
+            "Shakira",
+            "Rosalía",
+            "Beyoncé"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "💃 Shakira ist eine der erfolgreichsten lateinamerikanischen Künstlerinnen.",
+        "hint": "Sie kommt aus Kolumbien."
+    },
+    {
+        "id": "q_mu_079",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was ist ein Akkord?",
+        "answers": [
+            "Ein sehr langer einzelner Ton",
+            "Mehrere Töne, die gleichzeitig klingen",
+            "Ein schnelles Trommelsolo",
+            "Eine Pause im Lied"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎸 Bei einem Akkord klingen mindestens drei Töne zusammen – auf der Gitarre greift man dafür mehrere Saiten.",
+        "hint": "Auf der Gitarre greift man dafür mehrere Saiten auf einmal."
+    },
+    {
+        "id": "q_mu_080",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang 'Rocket Man' und 'Your Song'?",
+        "answers": [
+            "David Bowie",
+            "Elton John",
+            "Rod Stewart",
+            "Phil Collins"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎹 Sir Elton John gehört mit über 300 Millionen verkauften Tonträgern zu den erfolgreichsten Künstlern aller Zeiten.",
+        "hint": "Er trägt gern riesige, glitzernde Brillen."
+    },
+    {
+        "id": "q_mu_081",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Band sang 1991 'Smells Like Teen Spirit'?",
+        "answers": [
+            "Nirvana",
+            "Pearl Jam",
+            "Soundgarden",
+            "Green Day"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎸 Nirvana um Kurt Cobain machte den Grunge-Sound von Seattle weltberühmt.",
+        "hint": "Der Name kommt aus dem Buddhismus."
+    },
+    {
+        "id": "q_mu_082",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche italienische Rockband gewann 2021 den Eurovision Song Contest?",
+        "answers": [
+            "Il Volo",
+            "Mahmood",
+            "Måneskin",
+            "Lordi"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🇮🇹 Måneskin stürmte nach dem ESC-Sieg die weltweiten Rock-Charts.",
+        "hint": "Der Name ist dänisch und bedeutet 'Mondschein'."
+    },
+    {
+        "id": "q_mu_083",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Teil der Welt stammt die Trommel Djembe?",
+        "answers": [
+            "Westafrika",
+            "Südamerika",
+            "Indien",
+            "Australien"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🪘 Die kelchförmige Djembe wird traditionell mit den bloßen Händen gespielt.",
+        "hint": "Ein Kontinent, auf dem es Löwen und Elefanten gibt."
+    },
+    {
+        "id": "q_mu_084",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Sänger aus Österreich hatte mit 'Rock Me Amadeus' einen Welthit?",
+        "answers": [
+            "Udo Jürgens",
+            "Falco",
+            "DJ Ötzi",
+            "Peter Alexander"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎤 Falco war der erste deutschsprachige Sänger mit einer Nummer 1 in den USA (1986).",
+        "hint": "Sein Name klingt wie ein Raubvogel."
+    },
+    {
+        "id": "q_mu_086",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher deutsche Komponist schrieb die Musik zu 'Der König der Löwen'?",
+        "answers": [
+            "John Williams",
+            "Howard Shore",
+            "Klaus Doldinger",
+            "Hans Zimmer"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Hans Zimmer stammt aus Frankfurt am Main und gewann für 'Der König der Löwen' einen Oscar.",
+        "hint": "Sein Nachname ist ein Raum im Haus."
+    },
+    {
+        "id": "q_mu_087",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "In welcher Stadt steht das berühmte Opernhaus 'La Scala'?",
+        "answers": [
+            "Rom",
+            "Venedig",
+            "Florenz",
+            "Mailand"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎭 Teatro alla Scala wurde 1778 in Mailand eröffnet.",
+        "hint": "Die Stadt ist berühmt für Mode und die Fußballclubs AC und Inter."
+    },
+    {
+        "id": "q_mu_091",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte die Opern-Reihe 'Der Ring des Nibelungen'?",
+        "answers": [
+            "Johannes Brahms",
+            "Gustav Mahler",
+            "Richard Strauss",
+            "Richard Wagner"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎭 Wagners 'Ring' umfasst vier Opern und dauert insgesamt ca. 16 Stunden.",
+        "hint": "Sein Nachname klingt nach Fuhrwerk."
+    },
+    {
+        "id": "q_mu_092",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher DJ hatte riesige Hits mit 'Wake Me Up' und 'Levels'?",
+        "answers": [
+            "David Guetta",
+            "Calvin Harris",
+            "Robin Schulz",
+            "Avicii"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎧 Der schwedische Producer Avicii (Tim Bergling) prägte die EDM-Ära nachhaltig.",
+        "hint": "Er kam aus Schweden."
+    },
+    {
+        "id": "q_mu_093",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man es, wenn Musiker beim Spielen spontan Melodien erfinden?",
+        "answers": [
+            "Wiederholung",
+            "Begleitung",
+            "Probe",
+            "Improvisation"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎷 Die freie Improvisation gehört zu den wichtigsten Kernelementen des Jazz.",
+        "hint": "Man denkt sich alles im Moment aus."
+    },
+    {
+        "id": "q_mu_094",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches rund gewickelte Blechblasinstrument wurde früher bei der Jagd gespielt?",
+        "answers": [
+            "Tuba",
+            "Trompete",
+            "Waldhorn",
+            "Posaune"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📯 Das Waldhorn zeichnet sich durch seinen warmen, weichen Klang im Orchester aus.",
+        "hint": "Im Namen steckt, wo die Jäger unterwegs sind."
+    },
+    {
+        "id": "q_mu_095",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang den Weihnachtshit 'All I Want for Christmas Is You'?",
+        "answers": [
+            "Whitney Houston",
+            "Celine Dion",
+            "Mariah Carey",
+            "Cher"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎄 Mariah Careys Weihnachtssong von 1994 stürmt jedes Jahr aufs Neue weltweit Platz 1.",
+        "hint": "Ihr Vorname klingt wie Maria."
+    },
+    {
+        "id": "q_mu_096",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Land stammt der Flamenco?",
+        "answers": [
+            "Portugal",
+            "Italien",
+            "Spanien",
+            "Mexiko"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🇪🇸 Der Flamenco wurzelt in Andalusien im Süden Spaniens.",
+        "hint": "Dort gibt es auch Stierkampf und Paella."
+    },
+    {
+        "id": "q_mu_097",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher finnische Komponist schrieb 'Finlandia'?",
+        "answers": [
+            "Jean Sibelius",
+            "Edvard Grieg",
+            "Carl Nielsen",
+            "Arvo Pärt"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎼 Jean Sibelius ist der bedeutendste Nationalkomponist Finnlands.",
+        "hint": "Sein Vorname klingt wie eine Hose."
+    },
+    {
+        "id": "q_mu_098",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Heavy-Metal-Band veröffentlichte 1970 den Song 'Paranoid'?",
+        "answers": [
+            "Deep Purple",
+            "Black Sabbath",
+            "Judas Priest",
+            "Motörhead"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎸 Black Sabbath mit Sänger Ozzy Osbourne gilt als Begründer des Heavy Metal.",
+        "hint": "Im Namen steckt eine Farbe: Schwarz."
+    },
+    {
+        "id": "q_mu_100",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Musical handelt von Katzen?",
+        "answers": [
+            "König der Löwen",
+            "Cats",
+            "Starlight Express",
+            "Das Phantom der Oper"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🐱 'Cats' basiert auf Gedichten von T.S. Eliot und verzauberte Millionen Zuschauer.",
+        "hint": "So heißen die Tiere auf Englisch."
+    },
+    {
+        "id": "q_mu_101",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt der bekannteste Notenschlüssel mit dem großen Schnörkel?",
+        "answers": [
+            "Violinschlüssel",
+            "Gitarrenschlüssel",
+            "Trommelschlüssel",
+            "Haustürschlüssel"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎼 Der Violinschlüssel steht vor den meisten Noten – auch für Flöte, Klavier (rechte Hand) und Gesang.",
+        "hint": "Er ist nach einem Streichinstrument benannt."
+    },
+    {
+        "id": "q_mu_102",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Girlband sang 1996 'Wannabe'?",
+        "answers": [
+            "All Saints",
+            "Spice Girls",
+            "Destiny's Child",
+            "No Angels"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🇬🇧 Die Spice Girls prägten mit 'Girl Power' die globale Popkultur.",
+        "hint": "Im Namen steckt ein Wort für Gewürz."
+    },
+    {
+        "id": "q_mu_104",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer schrieb die Musik zu 'Star Wars', 'Harry Potter' und 'Jurassic Park'?",
+        "answers": [
+            "Hans Zimmer",
+            "Ennio Morricone",
+            "John Williams",
+            "Danny Elfman"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "John Williams wurde über 50-mal für den Oscar nominiert – öfter als jeder andere lebende Mensch.",
+        "hint": "Er ist Amerikaner und heißt mit Vornamen John."
+    },
+    {
+        "id": "q_mu_105",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man ein Lied, bei dem Gruppen versetzt dieselbe Melodie singen – wie 'Bruder Jakob'?",
+        "answers": [
+            "Refrain",
+            "Duett",
+            "Kanon",
+            "Ballade"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Die Stimmen setzen nacheinander ein und passen trotzdem zusammen.",
+        "hint": "Klingt fast wie eine alte Waffe auf Piratenschiffen."
+    },
+    {
+        "id": "q_mu_106",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Land stammt das Didgeridoo?",
+        "answers": [
+            "Neuseeland",
+            "Australien",
+            "Südafrika",
+            "Brasilien"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🪈 Das Didgeridoo ist das traditionelle Blasinstrument der australischen Ureinwohner.",
+        "hint": "Dort leben Kängurus."
+    },
+    {
+        "id": "q_mu_107",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang 'I Will Always Love You' im Film 'Bodyguard'?",
+        "answers": [
+            "Aretha Franklin",
+            "Tina Turner",
+            "Janet Jackson",
+            "Whitney Houston"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎤 Whitney Houstons Interpretation wurde zu einem der meistverkauften Singles der Geschichte.",
+        "hint": "Ihr Vorname beginnt mit W."
+    },
+    {
+        "id": "q_mu_108",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was bedeutet 'Sampling' in der Musik?",
+        "answers": [
+            "Ein Stück eines alten Songs im neuen verwenden",
+            "Alle Gitarrensaiten neu stimmen",
+            "Mikrofone vor dem Konzert testen",
+            "Den Gesang live abmischen"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎛️ Beim Sampling wird ein kurzer Ausschnitt einer Aufnahme in einen neuen Song eingebaut – typisch für Hip-Hop.",
+        "hint": "Es geht ums Wiederverwenden."
+    },
+    {
+        "id": "q_mu_109",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte 'An der schönen blauen Donau'?",
+        "answers": [
+            "Johann Strauss (Vater)",
+            "Johann Strauss (Sohn)",
+            "Franz Schubert",
+            "Wolfgang Amadeus Mozart"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎻 Der Donauwalzer gilt als inoffizielle Hymne Österreichs.",
+        "hint": "Man nannte ihn 'Walzerkönig' – sein Vater hieß genauso."
+    },
+    {
+        "id": "q_mu_110",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Beatle schrieb das Friedenslied 'Imagine'?",
+        "answers": [
+            "George Harrison",
+            "Ringo Starr",
+            "John Lennon",
+            "Paul McCartney"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "'Imagine' erschien 1971, kurz nach der Trennung der Beatles, und gilt als eines der bekanntesten Friedenslieder.",
+        "hint": "Er trug runde Brillen."
+    },
+    {
+        "id": "q_mu_112",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer wurde mit 'Material Girl' und 'Vogue' zur 'Queen of Pop'?",
+        "answers": [
+            "Cyndi Lauper",
+            "Madonna",
+            "Cher",
+            "Kylie Minogue"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "👑 Madonna prägte die Popmusik seit den 1980er-Jahren kontinuierlich.",
+        "hint": "Ihr Name ist auch ein Wort für Maria-Bilder in Kirchen."
+    },
+    {
+        "id": "q_mu_113",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt das Gerät, das beim Üben gleichmäßig den Takt tickt?",
+        "answers": [
+            "Metronom",
+            "Stimmgerät",
+            "Taktstock",
+            "Wecker"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⏱️ Das Metronom schlägt den gleichmäßigen Takt im gewünschten BPM-Tempo.",
+        "hint": "Es tickt wie eine Uhr, aber man kann das Tempo einstellen."
+    },
+    {
+        "id": "q_mu_114",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Band ging für das Cover von 'Abbey Road' über einen Zebrastreifen?",
+        "answers": [
+            "The Kinks",
+            "The Who",
+            "The Rolling Stones",
+            "The Beatles"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚶‍♂️ Der Zebrastreifen vor den Abbey Road Studios in London ist heute Denkmal.",
+        "hint": "Vier Jungs aus Liverpool."
+    },
+    {
+        "id": "q_mu_115",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte 'Schwanensee' und 'Der Nussknacker'?",
+        "answers": [
+            "Sergei Rachmaninow",
+            "Pjotr Tschaikowski",
+            "Igor Strawinsky",
+            "Wolfgang Amadeus Mozart"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🩰 Tschaikowski ist der Meister der russischen romantischen Ballettmusik.",
+        "hint": "Er kam aus Russland."
+    },
+    {
+        "id": "q_mu_116",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche kleinen Klapper-Instrumente halten Flamenco-Tänzerinnen in den Händen?",
+        "answers": [
+            "Maracas",
+            "Bongos",
+            "Triangel",
+            "Kastagnetten"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "💃 Kastagnetten bestehen aus zwei Holzschalen, die zusammengeschlagen werden.",
+        "hint": "Klingt ein bisschen wie Kastanien."
+    },
+    {
+        "id": "q_mu_117",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt der berühmte Song aus dem Film 'Rocky III'?",
+        "answers": [
+            "The Final Countdown",
+            "Jump",
+            "Eye of the Tiger",
+            "We Are the Champions"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🐯 'Eye of the Tiger' (1982) wurde zur ultimativen Trainings-Hymne.",
+        "hint": "Es geht um ein Tier mit Streifen."
+    },
+    {
+        "id": "q_mu_118",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Musikrichtung machte Elvis in den 1950ern berühmt?",
+        "answers": [
+            "Heavy Metal",
+            "Rock 'n' Roll",
+            "Reggae",
+            "Techno"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎸 Rock 'n' Roll revolutionierte die Jugendkultur im 20. Jahrhundert.",
+        "hint": "Rocken und Rollen."
+    },
+    {
+        "id": "q1374",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Womit spielt man ein Schlagzeug?",
+        "answers": [
+            "Mit Sticks",
+            "Mit einem Bogen",
+            "Mit einem Mundstück",
+            "Mit einem Kamm"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🥁 Die Trommelstöcke heißen Sticks – manche Schlagzeuger nehmen auch Besen.",
+        "hint": "Zwei Holzstöcke."
+    },
+    {
+        "id": "q1376",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument hat Tasten und einen Balg, den man auseinanderzieht?",
+        "answers": [
+            "Klavier",
+            "Orgel",
+            "Mundharmonika",
+            "Akkordeon"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Der Balg pumpt Luft durch kleine Metallzungen – daher heißt das Akkordeon auch Zieh- oder Schifferklavier.",
+        "hint": "Man trägt es vor dem Bauch."
+    },
+    {
+        "id": "q1377",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Saiten hat eine Geige?",
+        "answers": [
+            "5",
+            "6",
+            "3",
+            "4"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Die vier Saiten sind auf die Töne G, D, A und E gestimmt.",
+        "hint": "Weniger als eine Gitarre."
+    },
+    {
+        "id": "q1378",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Punkte gibt eine Jury beim Eurovision Song Contest höchstens?",
+        "answers": [
+            "10",
+            "12",
+            "15",
+            "20"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "'Twelve points' ist die Höchstwertung. Danach folgen 10 und 8 Punkte.",
+        "hint": "Ein Dutzend."
+    },
+    {
+        "id": "q1379",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches kleine Instrument spielt man durch Hineinblasen und Luftziehen?",
+        "answers": [
+            "Mundharmonika",
+            "Blockflöte",
+            "Okarina",
+            "Melodica"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Beim Blasen und beim Ziehen entstehen jeweils unterschiedliche Töne.",
+        "hint": "Es passt in jede Hosentasche."
+    },
+    {
+        "id": "q1380",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Grifflöcher hat eine Blockflöte auf der Vorderseite?",
+        "answers": [
+            "7",
+            "6",
+            "8",
+            "5"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Vorne sind sieben Löcher, hinten gibt es noch eines für den Daumen.",
+        "hint": "Dazu kommt noch ein Loch hinten für den Daumen."
+    },
+    {
+        "id": "q1381",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man eine Gruppe aus drei Musikern?",
+        "answers": [
+            "Duett",
+            "Quartett",
+            "Trio",
+            "Quintett"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Bei vier Musikern spricht man von einem Quartett, bei fünf von einem Quintett.",
+        "hint": "Klingt fast wie 'drei'."
+    },
+    {
+        "id": "q1383",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "In welchem Takt wird ein Walzer gespielt?",
+        "answers": [
+            "4/4-Takt",
+            "2/4-Takt",
+            "3/4-Takt",
+            "6/8-Takt"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Eins-zwei-drei, eins-zwei-drei – die Betonung liegt immer auf der Eins.",
+        "hint": "Eins-zwei-drei, eins-zwei-drei …"
+    },
+    {
+        "id": "q1384",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man Musik ohne Gesang?",
+        "answers": [
+            "A cappella",
+            "Karaoke",
+            "Instrumental",
+            "Duett"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Umgekehrt bedeutet 'a cappella' Gesang ohne Instrumente.",
+        "hint": "Es spielen nur die Instrumente."
+    },
+    {
+        "id": "q1386",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches ist das größte Streichinstrument im Orchester?",
+        "answers": [
+            "Cello",
+            "Bratsche",
+            "Harfe",
+            "Kontrabass"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Der Kontrabass ist so groß, dass man ihn im Stehen oder auf einem hohen Hocker spielt.",
+        "hint": "Man spielt es im Stehen – es ist größer als ein Mensch."
+    },
+    {
+        "id": "q1387",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Mit welchem Instrument macht man im Orchester einen Donner-Klang?",
+        "answers": [
+            "Pauke",
+            "Triangel",
+            "Xylophon",
+            "Kastagnetten"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Pauken kann man sogar auf bestimmte Töne stimmen – mit Pedalen oder Schrauben am Kessel.",
+        "hint": "Eine große Kesseltrommel."
+    },
+    {
+        "id": "q1388",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Komponist spielte schon mit sechs Jahren am Wiener Kaiserhof?",
+        "answers": [
+            "Ludwig van Beethoven",
+            "Johann Sebastian Bach",
+            "Joseph Haydn",
+            "Wolfgang Amadeus Mozart"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Mozart war ein Wunderkind und reiste schon als Kind mit seinem Vater durch ganz Europa.",
+        "hint": "Er war ein Wunderkind aus Salzburg."
+    },
+    {
+        "id": "q1390",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie geht das Kinderlied weiter: 'Alle meine Entchen schwimmen auf dem …'?",
+        "answers": [
+            "See",
+            "Teich",
+            "Meer",
+            "Bach"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Das Lied ist so einfach, dass man es oft als erstes auf der Blockflöte lernt.",
+        "hint": "Es reimt sich auf 'Höh''."
+    },
+    {
+        "id": "q1391",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Lied wurde 1965 als erstes im Weltall gespielt?",
+        "answers": [
+            "Jingle Bells",
+            "Happy Birthday",
+            "Stille Nacht",
+            "Rudolph the Red-Nosed Reindeer"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "Die Gemini-6-Astronauten Wally Schirra und Tom Stafford spielten es auf einer Mundharmonika und kleinen Glöckchen.",
+        "hint": "Ein Weihnachtslied mit Glöckchen."
+    },
+    {
+        "id": "q1392",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie geht das Kinderlied weiter: 'Hänschen klein ging allein in die weite …'?",
+        "answers": [
+            "Welt hinein",
+            "Stadt hinein",
+            "Wald hinein",
+            "Ferne fort"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Am Ende des Liedes kehrt Hänschen nach vielen Jahren nach Hause zurück.",
+        "hint": "Ganz weit weg – rund um den Globus."
+    },
+    {
+        "id": "q1394",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches dieser Instrumente ist ein Blechblasinstrument?",
+        "answers": [
+            "Tuba",
+            "Querflöte",
+            "Klarinette",
+            "Oboe"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎺 Die Tuba ist das größte und tiefste Blechblasinstrument im Orchester.",
+        "hint": "Es ist das tiefste und dickste davon."
+    },
+    {
+        "id": "q1395",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer schrieb das Geburtstagslied 'Wie schön, dass du geboren bist'?",
+        "answers": [
+            "Detlev Jöcker",
+            "Fredrik Vahle",
+            "Rolf Zuckowski",
+            "Gerhard Schöne"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Das Lied wird heute auf unzähligen Kindergeburtstagen gesungen.",
+        "hint": "Er schrieb auch 'In der Weihnachtsbäckerei'."
+    },
+    {
+        "id": "q1396",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Weihnachtslied wurde 1818 in Österreich zum ersten Mal gesungen?",
+        "answers": [
+            "O Tannenbaum",
+            "O du fröhliche",
+            "Leise rieselt der Schnee",
+            "Stille Nacht, heilige Nacht"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Heute wird es in über 300 Sprachen und Dialekten gesungen.",
+        "hint": "Es ist ganz ruhig in dieser Nacht."
+    },
+    {
+        "id": "q1120",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte 'Peter und der Wolf', in dem jedes Tier ein Instrument hat?",
+        "answers": [
+            "Pjotr Tschaikowski",
+            "Wolfgang Amadeus Mozart",
+            "Antonio Vivaldi",
+            "Sergei Prokofjew"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "Der Vogel ist eine Querflöte, die Katze eine Klarinette und der Wolf erklingt mit drei Hörnern (1936).",
+        "hint": "Ein Komponist aus Russland, Nachname mit P."
+    },
+    {
+        "id": "q1398",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument spielt in 'Peter und der Wolf' die Ente?",
+        "answers": [
+            "Oboe",
+            "Klarinette",
+            "Fagott",
+            "Querflöte"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "Der Großvater wird vom tiefen Fagott gespielt, die Katze von der Klarinette.",
+        "hint": "Ein Holzblasinstrument mit leicht quäkigem Klang."
+    },
+    {
+        "id": "q1123",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Lied von Rolf Zuckowski handelt vom Plätzchenbacken?",
+        "answers": [
+            "Jingle Bells",
+            "In der Weihnachtsbäckerei",
+            "Schneeflöckchen, Weißröckchen",
+            "Kling, Glöckchen"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "In dem Lied geht beim Backen so einiges schief – am Ende ist die ganze Küche voller Mehl.",
+        "hint": "Dort gibt es manche Leckerei."
+    },
+    {
+        "id": "q1399",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte 'Der Karneval der Tiere'?",
+        "answers": [
+            "Camille Saint-Saëns",
+            "Wolfgang Amadeus Mozart",
+            "Georges Bizet",
+            "Maurice Ravel"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "Darin hört man unter anderem Löwen, Elefanten, Kängurus und einen Schwan (1886).",
+        "hint": "Ein Franzose, sein Name klingt wie ein Heiliger."
+    },
+    {
+        "id": "q1127",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt die Musikshow, bei der Länder aus ganz Europa um den Sieg singen?",
+        "answers": [
+            "The Voice",
+            "Eurovision Song Contest",
+            "Deutschland sucht den Superstar",
+            "MTV Awards"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Den Wettbewerb gibt es seit 1956 – Deutschland gewann zuletzt 2010 mit Lena und 'Satellite'.",
+        "hint": "Im Namen steckt 'Euro'."
+    },
+    {
+        "id": "q1128",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument ist ein gebogener Metallstab, den man mit einem Stäbchen anschlägt?",
+        "answers": [
+            "Gong",
+            "Triangel",
+            "Becken",
+            "Glockenspiel"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Die Triangel hat die Form eines Dreiecks, an einer Ecke ist sie offen.",
+        "hint": "Es hat die Form eines Dreiecks."
+    },
+    {
+        "id": "q1129",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man die Musik zu einem Film?",
+        "answers": [
+            "Soundtrack",
+            "Playlist",
+            "Jingle",
+            "Hörspiel"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Gute Filmmusik merkt man oft gar nicht bewusst – sie macht Szenen aber spannender oder trauriger.",
+        "hint": "Ein englisches Wort mit 'Sound'."
+    },
+    {
+        "id": "mu2_001",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Tier spielt in 'Peter und der Wolf' die Querflöte?",
+        "answers": [
+            "Die Katze",
+            "Der Vogel",
+            "Die Ente",
+            "Der Wolf"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🐦 Die hohe, flinke Querflöte passt perfekt zum zwitschernden Vogel.",
+        "hint": "Es kann fliegen und zwitschert hoch."
+    },
+    {
+        "id": "mu2_002",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument lernen viele Kinder als erstes in der Grundschule?",
+        "answers": [
+            "Blockflöte",
+            "Trompete",
+            "Kontrabass",
+            "Harfe"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎵 Die Blockflöte ist klein, günstig und leicht zu lernen.",
+        "hint": "Man bläst hinein und hält Löcher mit den Fingern zu."
+    },
+    {
+        "id": "mu2_003",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt das Geburtstagslied auf Englisch?",
+        "answers": [
+            "Jingle Bells",
+            "Happy Birthday",
+            "Let It Go",
+            "Baby Shark"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎂 'Happy Birthday to You' wird auf der ganzen Welt gesungen.",
+        "hint": "'Happy' heißt 'fröhlich'."
+    },
+    {
+        "id": "mu2_004",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was macht man beim Karaoke?",
+        "answers": [
+            "Nur Instrumente spielen",
+            "Ohne Musik tanzen",
+            "Ganz leise Musik hören",
+            "Zur Musik singen und den Text ablesen"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎤 Karaoke kommt aus Japan – der Text läuft auf dem Bildschirm mit.",
+        "hint": "Man braucht ein Mikrofon und einen Bildschirm."
+    },
+    {
+        "id": "mu2_005",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Womit zupft man oft die Saiten einer Gitarre?",
+        "answers": [
+            "Plektrum",
+            "Bogen",
+            "Schlägel",
+            "Taktstock"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎸 Ein Plektrum ist ein kleines, flaches Plättchen aus Kunststoff.",
+        "hint": "Ein kleines Plättchen aus Kunststoff."
+    },
+    {
+        "id": "mu2_006",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Lied singt Elsa in 'Die Eiskönigin'?",
+        "answers": [
+            "Lass jetzt los",
+            "Hakuna Matata",
+            "Unter dem Meer",
+            "Ein Freund wie ich"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "❄️ 'Lass jetzt los' (englisch 'Let It Go') wurde zum Welthit.",
+        "hint": "Auf Englisch heißt es 'Let It Go'."
+    },
+    {
+        "id": "mu2_007",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Aus welchem Disney-Film stammt das Lied 'Hakuna Matata'?",
+        "answers": [
+            "Der König der Löwen",
+            "Das Dschungelbuch",
+            "Arielle",
+            "Aladdin"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🦁 Timon und Pumbaa singen es mit dem jungen Simba.",
+        "hint": "Ein Erdmännchen und ein Warzenschwein singen es."
+    },
+    {
+        "id": "mu2_008",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Bär singt im 'Dschungelbuch' 'Probier's mal mit Gemütlichkeit'?",
+        "answers": [
+            "Baghira",
+            "Kaa",
+            "Balu",
+            "Shir Khan"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🐻 Balu ist der gemütliche Bär, der Mogli das entspannte Leben zeigt.",
+        "hint": "Er ist ein großer, gemütlicher Bär."
+    },
+    {
+        "id": "mu2_009",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt das Lied aus 'Arielle', in dem die Meerestiere feiern?",
+        "answers": [
+            "Unter dem Meer",
+            "Lass jetzt los",
+            "Ein Freund wie ich",
+            "Hakuna Matata"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🦀 Die Krabbe Sebastian singt es, um Arielle im Meer zu halten.",
+        "hint": "Es spielt dort, wo die Fische wohnen."
+    },
+    {
+        "id": "mu2_010",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie viele Beine hat ein Konzertflügel?",
+        "answers": [
+            "4",
+            "3",
+            "2",
+            "6"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎹 Ein Flügel steht auf drei Beinen – so wackelt er nicht.",
+        "hint": "Weniger als ein Tisch."
+    },
+    {
+        "id": "mu2_011",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument besteht aus zwei Metallscheiben, die man aneinanderschlägt?",
+        "answers": [
+            "Becken",
+            "Gong",
+            "Triangel",
+            "Pauke"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "💥 Die Becken machen im Orchester und Schlagzeug das laute 'Tschhh'.",
+        "hint": "Es klingt wie 'Tschhh!'."
+    },
+    {
+        "id": "mu2_012",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Lied singt man beim Laternenumzug zu Sankt Martin?",
+        "answers": [
+            "Stille Nacht",
+            "Laterne, Laterne",
+            "Alle meine Entchen",
+            "Hänschen klein"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🏮 Beim Martinsumzug ziehen Kinder mit Laternen durch die Straßen und singen.",
+        "hint": "Was trägt man beim Umzug in der Hand?"
+    },
+    {
+        "id": "mu2_013",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was ist ein Chor?",
+        "answers": [
+            "Ein großes Instrument",
+            "Eine Gruppe, die zusammen singt",
+            "Ein schneller Tanz",
+            "Ein leises Lied"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎶 In einem Chor singen viele Menschen zusammen – oft in mehreren Stimmen.",
+        "hint": "Viele Stimmen auf einmal."
+    },
+    {
+        "id": "mu2_014",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was ist lauter: ein Schlagzeug oder eine Blockflöte?",
+        "answers": [
+            "Das Schlagzeug",
+            "Die Blockflöte",
+            "Beide sind gleich laut",
+            "Das hängt vom Wetter ab"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🥁 Ein Schlagzeug kann so laut sein wie ein Presslufthammer – Ohrenschutz hilft!",
+        "hint": "Denk an Trommeln und Becken."
+    },
+    {
+        "id": "mu2_015",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Tasten gibt es auf dem Klavier weniger?",
+        "answers": [
+            "Die weißen",
+            "Beide gleich viele",
+            "Die roten",
+            "Die schwarzen"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎹 52 weiße und 36 schwarze Tasten – zusammen 88.",
+        "hint": "Die kleineren Tasten oben."
+    },
+    {
+        "id": "mu2_016",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Womit hört ein DJ das nächste Lied vor, bevor das Publikum es hört?",
+        "answers": [
+            "Mit einem Mikrofon",
+            "Mit Kopfhörern",
+            "Mit einem Lautsprecher",
+            "Mit einer Fernbedienung"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎧 Über Kopfhörer passt der DJ das Tempo an, bevor er überblendet.",
+        "hint": "Er trägt sie auf den Ohren."
+    },
+    {
+        "id": "mu2_017",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie nennt man eine Show, bei der Musiker live auf der Bühne spielen?",
+        "answers": [
+            "Kino",
+            "Museum",
+            "Konzert",
+            "Zirkus"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎤 Bei einem Konzert spielt die Musik live – nicht vom Band.",
+        "hint": "Dafür kauft man ein Ticket für die Band."
+    },
+    {
+        "id": "mu2_018",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Gerät hält ein Sänger, damit ihn alle hören?",
+        "answers": [
+            "Kopfhörer",
+            "Mikrofon",
+            "Metronom",
+            "Plattenspieler"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎙️ Das Mikrofon nimmt die Stimme auf und schickt sie zu den Lautsprechern.",
+        "hint": "Er hält es vor den Mund."
+    },
+    {
+        "id": "mu2_019",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wofür steht der Musiksender-Name 'MTV'?",
+        "answers": [
+            "Mega TV",
+            "Movie Television",
+            "Mixed TV",
+            "Music Television"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📺 MTV startete 1981 in den USA – das erste Video war 'Video Killed the Radio Star'.",
+        "hint": "Das M steht für Musik."
+    },
+    {
+        "id": "mu2_020",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Musik-App hat ein grünes Logo mit drei Linien?",
+        "answers": [
+            "Netflix",
+            "WhatsApp",
+            "Spotify",
+            "Instagram"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎧 Spotify kommt aus Schweden und ist die größte Musik-Streaming-App.",
+        "hint": "Sie kommt aus Schweden."
+    },
+    {
+        "id": "mu2_021",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher deutsche Rapper hatte 2019 einen Hit mit 'Roller'?",
+        "answers": [
+            "Capital Bra",
+            "Cro",
+            "Apache 207",
+            "Sido"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🛵 'Roller' war wochenlang auf Platz 1 in Deutschland.",
+        "hint": "Sein Name ist ein Indianerstamm plus eine Zahl."
+    },
+    {
+        "id": "mu2_022",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher deutsche Rapper tritt immer mit einer Panda-Maske auf?",
+        "answers": [
+            "Sido",
+            "Cro",
+            "Apache 207",
+            "Marteria"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🐼 Cro trägt die Pandamaske, um privat unerkannt zu bleiben.",
+        "hint": "Sein Name hat nur drei Buchstaben."
+    },
+    {
+        "id": "mu2_023",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was ist eine Boyband?",
+        "answers": [
+            "Eine Band nur mit Schlagzeugern",
+            "Eine Popgruppe aus jungen Männern",
+            "Eine Musikschule für Kinder",
+            "Ein Orchester für Jungen"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🕺 Bekannte Boybands sind die Backstreet Boys, One Direction oder BTS.",
+        "hint": "'Boy' heißt Junge."
+    },
+    {
+        "id": "mu2_024",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer komponierte das Klavierstück 'Für Elise'?",
+        "answers": [
+            "Ludwig van Beethoven",
+            "Wolfgang Amadeus Mozart",
+            "Johann Sebastian Bach",
+            "Frédéric Chopin"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎹 'Für Elise' ist eines der bekanntesten Klavierstücke – viele lernen es im Unterricht.",
+        "hint": "Er wurde später taub."
+    },
+    {
+        "id": "mu2_025",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Popstar heißt eigentlich Stefani Germanotta?",
+        "answers": [
+            "Katy Perry",
+            "Madonna",
+            "Pink",
+            "Lady Gaga"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎤 Ihren Künstlernamen hat sie vom Queen-Song 'Radio Ga Ga'.",
+        "hint": "Ihr Name kommt von einem Queen-Song."
+    },
+    {
+        "id": "mu2_026",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt der wichtigste Musikpreis der USA – eine goldene Grammophon-Figur?",
+        "answers": [
+            "Grammy",
+            "Oscar",
+            "Emmy",
+            "Bambi"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🏆 Der Grammy ist nach dem Grammophon benannt – dem Urgroßvater des Plattenspielers.",
+        "hint": "Der Name klingt wie 'Grammophon'."
+    },
+    {
+        "id": "mu2_027",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "In welcher Stadt wurde Mozart geboren?",
+        "answers": [
+            "Salzburg",
+            "Wien",
+            "München",
+            "Prag"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎼 Mozart kam 1756 in Salzburg zur Welt – dort gibt es die berühmten Mozartkugeln.",
+        "hint": "Nach der Stadt sind auch Mozartkugeln bekannt."
+    },
+    {
+        "id": "mu2_028",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument machte Jimi Hendrix berühmt?",
+        "answers": [
+            "E-Gitarre",
+            "Schlagzeug",
+            "Saxophon",
+            "Klavier"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎸 Hendrix spielte die E-Gitarre so wild wie kaum jemand – sogar mit den Zähnen.",
+        "hint": "Sie hat Saiten und braucht Strom."
+    },
+    {
+        "id": "mu2_029",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie hieß der Sänger der Band Queen?",
+        "answers": [
+            "Brian May",
+            "Freddie Mercury",
+            "Mick Jagger",
+            "Elton John"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "👑 Freddie Mercury war für seine riesige Stimmkraft und Bühnenshow berühmt.",
+        "hint": "Sein Nachname ist auch ein Planet."
+    },
+    {
+        "id": "mu2_030",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was ist ein 'Cover' in der Musik?",
+        "answers": [
+            "Ein Lied, das ein anderer neu aufnimmt",
+            "Eine Hülle für die Gitarre",
+            "Ein Song ganz ohne Text",
+            "Der erste Song eines Albums"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔁 Bei einem Cover singt jemand ein Lied neu, das zuerst ein anderer veröffentlicht hat.",
+        "hint": "Jemand singt das Lied eines anderen."
+    },
+    {
+        "id": "mu2_031",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was ist ein 'Ohrwurm'?",
+        "answers": [
+            "Ein Tier, das im Ohr wohnt",
+            "Ein sehr leises Lied",
+            "Ein Lied, das einem nicht aus dem Kopf geht",
+            "Ein Kopfhörer für Kinder"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🐛 Ein Ohrwurm ist kein Tier – sondern eine Melodie, die man immer wieder im Kopf hört.",
+        "hint": "Es ist kein echtes Tier."
+    },
+    {
+        "id": "mu2_032",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument nennt man auch 'Schifferklavier'?",
+        "answers": [
+            "Harmonium",
+            "Akkordeon",
+            "Mundharmonika",
+            "Cembalo"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⚓ Seeleute nahmen das Akkordeon gern mit an Bord – es ist tragbar und laut.",
+        "hint": "Es hat einen Balg zum Ziehen und Drücken."
+    },
+    {
+        "id": "mu2_033",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt der Hit von Pharrell Williams, dessen Titel 'glücklich' bedeutet?",
+        "answers": [
+            "Smile",
+            "Happy",
+            "Sunshine",
+            "Lucky"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "😊 'Happy' lief 2014 überall – sogar im Film 'Ich – Einfach unverbesserlich 2'.",
+        "hint": "Auf Englisch heißt 'glücklich' …"
+    },
+    {
+        "id": "mu2_034",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welche Band hat die meisten Tonträger aller Zeiten verkauft?",
+        "answers": [
+            "Queen",
+            "ABBA",
+            "The Beatles",
+            "The Rolling Stones"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎶 Die Beatles haben geschätzt über 600 Millionen Tonträger verkauft.",
+        "hint": "Vier Jungs aus Liverpool."
+    },
+    {
+        "id": "mu2_035",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wie heißt die schwarze Scheibe, von der man vor der CD Musik hörte?",
+        "answers": [
+            "Diskette",
+            "Blu-ray",
+            "Minidisc",
+            "Schallplatte"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "💿 Schallplatten aus Vinyl sind heute wieder beliebt – mit typischem Knistern.",
+        "hint": "Eine Nadel fährt in Rillen entlang."
+    },
+    {
+        "id": "mu2_036",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was war ein 'Walkman'?",
+        "answers": [
+            "Ein Schrittzähler",
+            "Ein Tanzschritt",
+            "Ein tragbarer Kassettenspieler",
+            "Ein Funkgerät"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📼 Mit dem Walkman konnte man ab 1979 Musik unterwegs hören – frag mal deine Eltern!",
+        "hint": "Frag mal deine Eltern – damit hörten sie Kassetten."
+    },
+    {
+        "id": "mu2_037",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wo findet der Eurovision Song Contest normalerweise statt?",
+        "answers": [
+            "Immer in Deutschland",
+            "Im Land, das im Vorjahr gewonnen hat",
+            "Immer in London",
+            "Im Land mit den meisten Einwohnern"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🏆 Der Sieger darf den nächsten ESC ausrichten – ein großes Fest fürs ganze Land.",
+        "hint": "Es hängt vom Gewinner ab."
+    },
+    {
+        "id": "mu2_038",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Von welcher Karibikinsel stammt die Sängerin Rihanna?",
+        "answers": [
+            "Barbados",
+            "Jamaika",
+            "Kuba",
+            "Bahamas"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "☂️ Rihanna wuchs auf Barbados auf und wurde mit 'Umbrella' weltberühmt.",
+        "hint": "Der Name der Insel beginnt mit B."
+    },
+    {
+        "id": "mu2_039",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Womit macht man beim Beatboxen Musik?",
+        "answers": [
+            "Mit den Füßen",
+            "Mit den Händen",
+            "Mit den Ellbogen",
+            "Mit dem Mund"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "👄 Beim Beatboxen ahmt man Schlagzeug und Bass nur mit Mund und Stimme nach.",
+        "hint": "Bum-tschak, bum-tschak – ohne Instrument."
+    },
+    {
+        "id": "mu2_040",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument hat Tasten und braucht Strom?",
+        "answers": [
+            "Klavier",
+            "Flügel",
+            "Keyboard",
+            "Harfe"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔌 Ein Keyboard hat eingebaute Klänge – von Klavier bis Schlagzeug.",
+        "hint": "Es ist leicht und man kann es herumtragen."
+    },
+    {
+        "id": "mu2_041",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Instrument erfand der Belgier Adolphe Sax?",
+        "answers": [
+            "Sousaphon",
+            "Saxophon",
+            "Xylophon",
+            "Megaphon"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎷 Adolphe Sax erfand das Saxophon um 1840 – und benannte es nach sich selbst.",
+        "hint": "Das Instrument trägt seinen Namen."
+    },
+    {
+        "id": "mu2_042",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches dieser Instrumente bläst man?",
+        "answers": [
+            "Geige",
+            "Trommel",
+            "Gitarre",
+            "Trompete"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎺 Bei der Trompete summt man mit den Lippen ins Mundstück.",
+        "hint": "Es ist aus glänzendem Blech."
+    },
+    {
+        "id": "mu2_043",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welches Lied singt man an Weihnachten über einen Baum?",
+        "answers": [
+            "Laterne, Laterne",
+            "Alle meine Entchen",
+            "O Tannenbaum",
+            "Bruder Jakob"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎄 'O Tannenbaum' ist eines der ältesten deutschen Weihnachtslieder.",
+        "hint": "Der Baum hat grüne Nadeln."
+    },
+    {
+        "id": "mu2_044",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Wer sang den Fußball-WM-Song 2006 'Zeit, dass sich was dreht'?",
+        "answers": [
+            "Xavier Naidoo",
+            "Herbert Grönemeyer",
+            "Peter Maffay",
+            "Udo Lindenberg"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "⚽ Grönemeyer sang ihn zusammen mit Amadou & Mariam aus Mali.",
+        "hint": "Er sang auch 'Männer' und kommt aus Bochum."
+    },
+    {
+        "id": "mu2_045",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Welcher Sänger mit Hut sang 'Sonderzug nach Pankow'?",
+        "answers": [
+            "Herbert Grönemeyer",
+            "Peter Maffay",
+            "Marius Müller-Westernhagen",
+            "Udo Lindenberg"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🎩 Udo Lindenberg wohnt seit Jahrzehnten im Hotel Atlantic in Hamburg.",
+        "hint": "Er trägt fast immer einen Hut und eine Sonnenbrille."
+    },
+    {
+        "id": "mu2_046",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was hört Bruder Jakob im Kinderlied läuten?",
+        "answers": [
+            "Den Wecker",
+            "Das Telefon",
+            "Die Türklingel",
+            "Die Glocken"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🔔 'Hörst du nicht die Glocken? Ding, dang, dong!'",
+        "hint": "Ding, dang, dong!"
+    },
+    {
+        "id": "mu2_047",
+        "category": "spass_musik",
+        "area": "spass",
+        "subject": "musik",
+        "question": "Was reibt man auf den Bogen einer Geige, damit er gut klingt?",
+        "answers": [
+            "Butter",
+            "Baumharz",
+            "Wasser",
+            "Honig"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎻 Das Harz heißt Kolophonium – ohne würde der Bogen über die Saiten rutschen.",
+        "hint": "Es kommt von Bäumen und ist klebrig."
+    }
 ];
 
 if (typeof window !== "undefined") window.SPASS_MUSIK_QUESTIONS = SPASS_MUSIK_QUESTIONS;

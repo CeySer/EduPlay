@@ -123,17 +123,17 @@
     "category": "musik_wer_singt",
     "area": "musik",
     "subject": "wissen",
-    "question": "Wer singt 'Uptown Funk' (mit Bruno Mars)?",
+    "question": "Wer veröffentlichte 'Uptown Funk' zusammen mit Bruno Mars?",
     "answers": [
       "Mark Ronson",
-      "Pharrell",
+      "Pharrell Williams",
       "Justin Timberlake",
       "Robin Thicke"
     ],
     "correct": 0,
     "difficulty": "leicht",
     "points": 5,
-    "explanation": "Von 2014. Mark Ronson ist Produzent – gesungen hat Bruno Mars. Der Song lief 14 Wochen auf Platz eins in den USA."
+    "explanation": "Mark Ronson ist Produzent – Bruno Mars singt."
   },
   {
     "id": "musik_sing_009",
@@ -225,12 +225,12 @@
     "category": "musik_wer_singt",
     "area": "musik",
     "subject": "wissen",
-    "question": "Wer singt 'Despacito' (Original mit Luis Fonsi)?",
+    "question": "Wer singt 'Despacito'?",
     "answers": [
       "Luis Fonsi & Daddy Yankee",
-      "Enrique Iglesias & Shakira",
-      "Ricky Martin & J Balvin",
-      "Maluma & Nicky Jam"
+      "Shakira",
+      "Enrique Iglesias",
+      "J Balvin"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -548,7 +548,7 @@
     "category": "musik_wer_singt",
     "area": "musik",
     "subject": "wissen",
-    "question": "Wer singt 'Peaches' zusammen mit Daniel Caesar und Giveon?",
+    "question": "Wer singt 'Peaches' (2021)?",
     "answers": [
       "Justin Bieber",
       "The Weeknd",
@@ -969,23 +969,6 @@
     "explanation": "Von 1982. Kein Bandmitglied war zu dem Zeitpunkt je in Afrika gewesen."
   },
   {
-    "id": "musik_sing_059",
-    "category": "musik_wer_singt",
-    "area": "musik",
-    "subject": "wissen",
-    "question": "Aus welchem Jahrzehnt stammt 'Billie Jean'?",
-    "answers": [
-      "1980er",
-      "1970er",
-      "1990er",
-      "2000er"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Der Song erschien 1983 auf dem Album Thriller – also in den Achtzigern."
-  },
-  {
     "id": "musik_sing_060",
     "category": "musik_wer_singt",
     "area": "musik",
@@ -993,9 +976,9 @@
     "question": "Wer singt 'Yesterday'?",
     "answers": [
       "The Beatles",
-      "Paul McCartney solo",
-      "John Lennon solo",
-      "The Rolling Stones"
+      "Queen",
+      "The Rolling Stones",
+      "The Who"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1330,17 +1313,17 @@
     "category": "musik_wer_singt",
     "area": "musik",
     "subject": "wissen",
-    "question": "Wer hat 'Hallelujah' geschrieben und zuerst aufgenommen?",
+    "question": "Wer schrieb und sang das Original von 'Hallelujah'?",
     "answers": [
       "Leonard Cohen",
       "Jeff Buckley",
-      "Rufus Wainwright",
-      "Bob Dylan"
+      "Bob Dylan",
+      "Johnny Cash"
     ],
     "correct": 0,
     "difficulty": "leicht",
     "points": 5,
-    "explanation": "Cohens Fassung von 1984 blieb erst unbeachtet. Weltbekannt wurde das Lied durch die Coverversion von Jeff Buckley aus dem Jahr 1994."
+    "explanation": "Leonard Cohen veröffentlichte es 1984 – die bekannteste Cover-Version stammt von Jeff Buckley."
   },
   {
     "id": "musik_sing_081",
@@ -1585,7 +1568,7 @@
     "category": "musik_wer_singt",
     "area": "musik",
     "subject": "wissen",
-    "question": "Wer hatte 1992 den Welthit 'I Will Always Love You'?",
+    "question": "Wer sang 'I Will Always Love You' im Film 'Bodyguard'?",
     "answers": [
       "Whitney Houston",
       "Celine Dion",
@@ -1595,7 +1578,7 @@
     "correct": 0,
     "difficulty": "leicht",
     "points": 5,
-    "explanation": "Geschrieben und zuerst gesungen hat es Dolly Parton im Jahr 1973. Whitneys Fassung aus dem Film Bodyguard wurde zur meistverkauften Single einer Sängerin."
+    "explanation": "Das Original schrieb Dolly Parton – Whitney Houstons Version wurde ein Welthit."
   },
   {
     "id": "musik_sing_096",
@@ -1640,13 +1623,13 @@
     "answers": [
       "Wham!",
       "Mariah Carey",
-      "George Michael solo",
+      "Modern Talking",
       "Band Aid"
     ],
     "correct": 0,
     "difficulty": "leicht",
     "points": 5,
-    "explanation": "Von 1984. In Großbritannien reichte es erst 2021 zum ersten Platz."
+    "explanation": "Wham! war das Duo von George Michael und Andrew Ridgeley."
   },
   {
     "id": "musik_sing_099",

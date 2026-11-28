@@ -9,7 +9,7 @@
       "80 Minuten",
       "90 Minuten",
       "100 Minuten",
-      "60 Minuten netto"
+      "120 Minuten"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -89,7 +89,7 @@
     "category": "fussball_sport",
     "area": "fussball",
     "subject": "wissen",
-    "question": "In welchem Land fand die Fußball-Weltmeisterschaft im Jahr 2014 statt (Deutschland wurde Weltmeister)?",
+    "question": "In welchem Land wurde Deutschland 2014 Fußball-Weltmeister?",
     "answers": [
       "Südafrika",
       "Brasilien",
@@ -177,9 +177,9 @@
     "question": "Welches Kürzel trägt der Videoschiedsrichter im modernen Profifußball?",
     "answers": [
       "VAR",
-      "VARO",
-      "CEO",
-      "DFC"
+      "VSR",
+      "REF",
+      "TOR"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1007,10 +1007,10 @@
     "category": "fussball_sport",
     "area": "formel1",
     "subject": "wissen",
-    "question": "In welchem Fürstentum findet das berüchtigtste Stadtrennen der Formel 1 statt?",
+    "question": "In welchem kleinen Land findet das berühmteste Stadtrennen der Formel 1 statt?",
     "answers": [
       "Monaco",
-      "Lichtenstein",
+      "Liechtenstein",
       "Andorra",
       "San Marino"
     ],
@@ -1024,7 +1024,7 @@
     "category": "fussball_sport",
     "area": "fussball",
     "subject": "wissen",
-    "question": "Was war der 'Ersatz-Klub' von Cristiano Ronaldo nach Real Madrid im Jahr 2018?",
+    "question": "Zu welchem Klub wechselte Cristiano Ronaldo 2018 von Real Madrid?",
     "answers": [
       "Manchester United",
       "Juventus Turin",

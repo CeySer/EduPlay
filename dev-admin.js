@@ -282,6 +282,74 @@
         }
         window.loadDevFeedback = loadDevFeedback;
 
+        // ---------- Gemeldete Fragen (frage-melden.js) ----------
+        let devReportDocs = {};
+        let devReportKeys = [];
+        async function loadDevReports() {
+            const box = document.getElementById("dev-reports-out");
+            if (!box || !isDevAdmin()) return;
+            box.innerHTML = "<div class=\"text-xs text-gray-500\">Lädt …</div>";
+            try {
+                const snap = await db.collection("questionReports").orderBy("erstellt", "desc").limit(300).get();
+                if (snap.empty) {
+                    box.innerHTML = "<div class=\"text-xs text-gray-500\">Keine Meldungen. 🎉</div>";
+                    return;
+                }
+                const gruendeLabel = {};
+                (window.FRAGE_MELDEN_GRUENDE || []).forEach(function (g) { gruendeLabel[g.key] = g.label; });
+                const gruppen = {};
+                devReportDocs = {};
+                snap.forEach(function (doc) {
+                    const d = doc.data() || {};
+                    const k = d.qid || d.frage || doc.id;
+                    if (!gruppen[k]) gruppen[k] = { d: d, liste: [] };
+                    gruppen[k].liste.push(d);
+                    (devReportDocs[k] = devReportDocs[k] || []).push(doc.id);
+                });
+                const sortiert = Object.keys(gruppen).sort(function (a, b) { return gruppen[b].liste.length - gruppen[a].liste.length; });
+                devReportKeys = sortiert;
+                let html = "";
+                sortiert.forEach(function (k) {
+                    const g = gruppen[k], d = g.d;
+                    const ant = (d.antworten || []).map(function (a, i) {
+                        return "<div class=\"" + (i === d.richtig ? "text-emerald-300 font-bold" : "text-gray-400") + "\">" + (i === d.richtig ? "✓ " : "· ") + esc(a) + "</div>";
+                    }).join("");
+                    const gruende = g.liste.map(function (x) {
+                        const when = x.erstellt && x.erstellt.toDate ? x.erstellt.toDate().toLocaleDateString("de-DE") : "";
+                        return "<div class=\"text-[11px] text-amber-200\">" + esc(gruendeLabel[x.grund] || x.grund || "") + (x.text ? " – <span class=\"text-gray-300\">" + esc(x.text) + "</span>" : "") + (when ? " <span class=\"text-gray-600\">" + when + "</span>" : "") + "</div>";
+                    }).join("");
+                    html += "<details class=\"bg-white/5 rounded-xl overflow-hidden\">" +
+                        "<summary class=\"cursor-pointer px-3 py-2.5 text-sm text-white flex justify-between gap-2\">" +
+                        "<span class=\"font-bold\">" + esc(String(d.frage || "").slice(0, 70)) + "</span>" +
+                        "<span class=\"shrink-0 text-xs font-black text-amber-300\">" + g.liste.length + "×</span></summary>" +
+                        "<div class=\"px-3 pb-3 space-y-2 text-xs\">" +
+                        "<div class=\"text-gray-500\">" + esc((d.qid || "ohne ID") + " · " + (d.kategorie || "") + (d.stufe ? " · " + d.stufe : "")) + "</div>" +
+                        "<div class=\"text-gray-200\">" + esc(d.frage || "") + "</div>" + ant +
+                        "<div class=\"space-y-1 pt-1 border-t border-white/5\">" + gruende + "</div>" +
+                        "<button type=\"button\" class=\"text-[11px] font-bold text-emerald-300\" onclick=\"devReportErledigt(" + sortiert.indexOf(k) + ")\">✓ Erledigt (Meldungen löschen)</button>" +
+                        "</div></details>";
+                });
+                box.innerHTML = html;
+            } catch (e) {
+                box.innerHTML = "<div class=\"text-xs text-rose-400\">Lesen fehlgeschlagen. firestore.rules (questionReports) veröffentlicht?</div>";
+            }
+        }
+        window.loadDevReports = loadDevReports;
+
+        async function devReportErledigt(nr) {
+            if (!isDevAdmin()) return;
+            const k = devReportKeys[nr];
+            const ids = devReportDocs[k] || [];
+            try {
+                await Promise.all(ids.map(function (id) { return db.collection("questionReports").doc(id).delete(); }));
+                showToast("Erledigt ✓", "success");
+                loadDevReports();
+            } catch (e) {
+                showToast("Löschen fehlgeschlagen.", "error");
+            }
+        }
+        window.devReportErledigt = devReportErledigt;
+
         function markFeedbackSeen(id) {
             if (!id) return;
             let seen = [];

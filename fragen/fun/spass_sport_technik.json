@@ -74,8 +74,8 @@
     "subject": "wissen",
     "question": "Welche Komponente wird oft als das 'Gehirn' eines Computers bezeichnet?",
     "answers": [
-      "Grafikkarte (GPU)",
-      "Hauptprozessor (CPU)",
+      "Grafikkarte",
+      "Prozessor (CPU)",
       "Netzteil",
       "Mainboard"
     ],
@@ -106,12 +106,12 @@
     "category": "technik_gadgets",
     "area": "ki",
     "subject": "wissen",
-    "question": "Wofür steht die Abkürzung 'KI' bzw. im Englischen 'AI'?",
+    "question": "Wofür steht die Abkürzung 'KI'?",
     "answers": [
-      "Künstliche Intelligenz / Artificial Intelligence",
-      "Kombinierte Information / Advanced Information",
-      "Kabel-Infrastruktur / Automated Integration",
-      "Komplexe Informatik / Algorithmic Intelligence"
+      "Künstliche Intelligenz",
+      "Kombinierte Information",
+      "Komplexe Informatik",
+      "Kabel-Internet"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -245,8 +245,8 @@
     "question": "Welche Akku-Technologie kommt heute in fast allen Smartphones und Elektroautos zum Einsatz?",
     "answers": [
       "Blei-Säure-Akku",
-      "Nickel-Cadmium-Akku (NiCd)",
-      "Lithium-Ionen-Akku (Li-Ion)",
+      "Nickel-Cadmium-Akku",
+      "Lithium-Ionen-Akku",
       "Zink-Kohle-Akku"
     ],
     "correct": 2,

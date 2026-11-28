@@ -240,6 +240,26 @@ service cloud.firestore {
       allow update, delete: if istEntwickler();
     }
 
+    // --------------------------------------------------------
+    //  GEMELDETE FRAGEN (frage-melden.js)
+    //  Jeder angemeldete Nutzer darf melden, nur der Entwickler
+    //  darf lesen und erledigte Meldungen löschen.
+    // --------------------------------------------------------
+    match /questionReports/{doc} {
+      allow create: if angemeldet()
+                    && request.resource.data.keys().hasOnly(['qid', 'kategorie', 'frage', 'antworten', 'richtig', 'stufe', 'grund', 'text', 'erstellt'])
+                    && request.resource.data.grund is string
+                    && request.resource.data.grund.size() <= 20
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() <= 400
+                    && request.resource.data.frage is string
+                    && request.resource.data.frage.size() <= 500
+                    && request.resource.data.antworten is list
+                    && request.resource.data.antworten.size() <= 6;
+      allow read, list, delete: if istEntwickler();
+      allow update: if false;
+    }
+
     // Anmeldungszähler: nur echte Konten (keine Gäste) dürfen +1 zählen,
     // Lesen nur Entwickler. Ohne den Anonym-Ausschluss könnte jeder anonyme
     // Gast den Zähler beliebig hochtreiben.

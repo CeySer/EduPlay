@@ -458,7 +458,7 @@
                 addXP((typeof quizBelohnung === "function") ? quizBelohnung(q) : 10);
                 SFX.correct();
                 expBox.innerHTML =
-                    `<div class="font-black text-emerald-400 mb-1 flex items-center gap-2"><span class="text-2xl">✅</span> Super gemacht!</div><div class="text-gray-300 text-sm mt-2">${exp}</div>`;
+                    `<div class="font-black text-emerald-400 mb-1 flex items-center gap-2"><span class="text-2xl">✅</span> Super gemacht!</div><div class="text-gray-300 text-sm mt-2">${exp}</div>${typeof meldenKnopfHTML === "function" ? meldenKnopfHTML("meldeAktuelleQuizFrage()") : ""}`;
                 expBox.className =
                     "p-4 bg-white/5 border-l-4 border-emerald-500 rounded-xl text-left mt-5 shadow-inner block";
             } else {
@@ -466,7 +466,7 @@
                 SFX.wrong();
                 showToast("Leider falsch!", "error");
                 expBox.innerHTML =
-                    `<div class="font-black text-rose-400 mb-2 flex items-center gap-2"><span class="text-2xl">❌</span> Nicht ganz.</div><div class="text-white font-bold bg-rose-900/20 p-2 rounded-lg mb-3 border border-rose-500/30">Richtig ist: <span class="text-rose-300">${correctAnswerText}</span></div><div class="text-gray-300 text-sm">${exp || ""}</div>${window.ZEIGE_KI_COACH ? `<button type="button" id="ki-explain-btn" class="mt-3 w-full text-sm font-bold py-2.5 px-3 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-white border border-indigo-400/30">💡 Mehr erklären (Lerncoach)</button><div id="ki-explain-out" class="hidden mt-2 text-sm text-indigo-100 bg-indigo-950/40 p-3 rounded-lg border border-indigo-500/20"></div>` : ""}`;
+                    `<div class="font-black text-rose-400 mb-2 flex items-center gap-2"><span class="text-2xl">❌</span> Nicht ganz.</div><div class="text-white font-bold bg-rose-900/20 p-2 rounded-lg mb-3 border border-rose-500/30">Richtig ist: <span class="text-rose-300">${correctAnswerText}</span></div><div class="text-gray-300 text-sm">${exp || ""}</div>${window.ZEIGE_KI_COACH ? `<button type="button" id="ki-explain-btn" class="mt-3 w-full text-sm font-bold py-2.5 px-3 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-white border border-indigo-400/30">💡 Mehr erklären (Lerncoach)</button><div id="ki-explain-out" class="hidden mt-2 text-sm text-indigo-100 bg-indigo-950/40 p-3 rounded-lg border border-indigo-500/20"></div>` : ""}${typeof meldenKnopfHTML === "function" ? meldenKnopfHTML("meldeAktuelleQuizFrage()") : ""}`;
                 expBox.className =
                     "p-4 bg-white/5 border-l-4 border-rose-500 rounded-xl text-left mt-5 shadow-inner block";
                 const kiBtn = document.getElementById("ki-explain-btn");

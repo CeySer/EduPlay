@@ -1,2402 +1,2237 @@
-// Fun · spass_erfindungen (141 Fragen)
+// Fun · spass_erfindungen (124 Fragen) – überarbeitet 28.11.2026
 const SPASS_ERFINDUNGEN_QUESTIONS = [
-  {
-    "id": "q_er_001",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand um 1440 den Buchdruck mit beweglichen Metalllettern in Europa?",
-    "answers": [
-      "Johannes Gutenberg",
-      "Albrecht Dürer",
-      "Nikolaus Kopernikus",
-      "Martin Luther"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "📖 Johannes Gutenberg revolutionierte die Buchherstellung in Mainz mit gießbaren Metalllettern."
-  },
-  {
-    "id": "q_er_002",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Ingenieur meldete 1886 das erste praktische Automobil mit Verbrennungsmotor zum Patent an?",
-    "answers": [
-      "Gottlieb Daimler",
-      "Carl Benz",
-      "Wilhelm Maybach",
-      "Henry Ford"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🚗 Der 'Benz Patent-Motorwagen Nummer 1' gilt als die Geburtsstunde des modernen Automobils."
-  },
-  {
-    "id": "q_er_003",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer wird offiziell als Erfinder des Telefons patentiert (1876)?",
-    "answers": [
-      "Philipp Reis",
-      "Thomas Alva Edison",
-      "Alexander Graham Bell",
-      "Guglielmo Marconi"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "📞 Bell erhielt 1876 das US-Patent für das Telefon, obwohl auch Philipp Reis und Antonio Meucci wichtige Vorarbeiten leisteten."
-  },
-  {
-    "id": "q_er_004",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher schwedische Chemiker erfand das Dynamit und stiftete den nach ihm benannten Preis?",
-    "answers": [
-      "Svante Arrhenius",
-      "Jöns Jakob Berzelius",
-      "Anders Celsius",
-      "Alfred Nobel"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧨 Alfred Nobel erfand 1867 den stabilen Sprengstoff Dynamit und verfügte im Testament die Gründung der Nobelpreise."
-  },
-  {
-    "id": "q_er_005",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer entdeckte 1895 in Würzburg die nach ihm benannten Röntgenstrahlen?",
-    "answers": [
-      "Wilhelm Conrad Röntgen",
-      "Max Karl Ernst Planck",
-      "Albert Einstein (Physiker)",
-      "Heinrich Rudolf Hertz"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🩻 Röntgen erhielt für die Entdeckung der X-Strahlen 1901 den allerersten Nobelpreis für Physik."
-  },
-  {
-    "id": "q_er_006",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher britische Erfinder verbesserte die Dampfmaschine entscheidend und gab der Leistungseinheit ihren Namen?",
-    "answers": [
-      "George Stephenson",
-      "James Watt",
-      "Isambard Kingdom Brunel",
-      "Thomas Newcomen"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⚙️ James Watt entwickelte die separate Kondensatorkammer, was die Dampfmaschine effizient und universell einsetzbar machte."
-  },
-  {
-    "id": "q_er_007",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Brüder führten 1903 in Kitty Hawk den ersten gesteuerten Motorflug der Geschichte durch?",
-    "answers": [
-      "Brüder Montgolfier (Ballonpioniere)",
-      "Brüder Lumière (Kinopioniere)",
-      "Brüder Wright (Wilbur & Orville)",
-      "Brüder Dassault (Flugzeugbauer)"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "✈️ Der Wright Flyer stieg am 17. Dezember 1903 erstmals für 12 Sekunden aus eigener Kraft in die Luft."
-  },
-  {
-    "id": "q_er_008",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Erfinder baute 1941 mit dem 'Z3' den ersten vollautomatischen, programmgesteuerten Rechner der Welt?",
-    "answers": [
-      "Alan Turing",
-      "Charles Babbage",
-      "John von Neumann",
-      "Konrad Zuse"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "💻 Der Z3 arbeitete mit Relais und gilt als der erste funktionstüchtige Computer der Welt."
-  },
-  {
-    "id": "q_er_009",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer entwickelte 1989 am Kernforschungszentrum CERN die Grundlagen für das World Wide Web (WWW)?",
-    "answers": [
-      "Tim Berners-Lee",
-      "Steve Jobs (Apple)",
-      "Bill Gates",
-      "Vint Cerf"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🌐 Tim Berners-Lee erfand HTML, HTTP und den ersten Webbrowser, um den Informationsaustausch zu erleichtern."
-  },
-  {
-    "id": "q_er_010",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher schottische Bakteriologe entdeckte 1928 durch Zufall das Antibiotikum Penicillin?",
-    "answers": [
-      "Robert Koch (Berlin)",
-      "Alexander Fleming",
-      "Louis Pasteur",
-      "Paul Ehrlich"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧫 Schimmelpilze der Gattung Penicillium hatten Flemings Staphylokokken-Kulturen abgetötet."
-  },
-  {
-    "id": "q_er_011",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Ingenieur erfand den nach ihm benannten hocheffizienten Selbstzündungsmotor?",
-    "answers": [
-      "Nicolaus Otto",
-      "Felix Wankel",
-      "Rudolf Diesel",
-      "Wilhelm Maybach"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🚜 Rudolf Diesel patentierte seinen Motor 1892; er zündet Kraftstoff allein durch Verdichtungswärme."
-  },
-  {
-    "id": "q_er_012",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher Schweizer Ingenieur erfand den Klettverschluss nach dem Vorbild von Klettenfrüchten im Hundefell?",
-    "answers": [
-      "Carl Elsener",
-      "Jacques Piccard",
-      "Ferdinand Sauerbruch",
-      "George de Mestral"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "👟 George de Mestral erfand 1941 das Prinzip von Bionik-Haken und Schlaufen (Velcro)."
-  },
-  {
-    "id": "q_er_013",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches deutsche Forschungsinstitut spielte die Hauptrolle bei der Entwicklung des MP3-Audioformats?",
-    "answers": [
-      "Fraunhofer-Institut",
-      "Max-Planck-Institut",
-      "Leibniz-Gemeinschaft",
-      "Helmholtz-Zentrum"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎵 Unter Leitung von Karlheinz Brandenburg wurde am Fraunhofer IIS das MP3-Kompressionsverfahren erfunden."
-  },
-  {
-    "id": "q_er_014",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher italienische Physiker erfand um 1800 die erste chemische Batterie ('Voltasche Säule')?",
-    "answers": [
-      "Luigi Galvani",
-      "Alessandro Volta",
-      "Guglielmo Marconi",
-      "Enrico Fermi"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🔋 Die Voltasche Säule aus Zink- und Kupferscheiben war die erste kontinuierliche Stromquelle."
-  },
-  {
-    "id": "q_er_015",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wie heißt der Wikingerkönig, nach dessen Monogramm-Runen die Drahtlos-Technologie 'Bluetooth' benannt wurde?",
-    "answers": [
-      "Ragnar Lodbrok (Sagenfigur)",
-      "Erik der Rote (Grönland)",
-      "Harald Blauzahn (Blåtand)",
-      "Sven Gabelbart (König)"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "ᛒ Das Bluetooth-Logo setzt sich aus den nordischen Runen Hagall (ᛉ) und Bjarkan (ᛒ) zusammen."
-  },
-  {
-    "id": "q_er_016",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "In welchem alten Kulturvolk wurde das Papier aus Pflanzenfasern um 100 n. Chr. von Ts'ai Lun erfunden?",
-    "answers": [
-      "Ägypten",
-      "Griechenland",
-      "Mesopotamien",
-      "China"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "📜 In China wurde Papier aus Maulbeerbaumrinde, Hanf und Alttextilien geschöpft."
-  },
-  {
-    "id": "q_er_017",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Erfinder erfand 1817 die 'Laufmaschine' (Draisine), den Vorläufer des Fahrrads?",
-    "answers": [
-      "Karl Drais",
-      "Michaux",
-      "Starley",
-      "Gottlieb Daimler"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🚲 Karl Drais erfand das erste zweirädrige Lenkfahrzeug ohne Pedale in Mannheim."
-  },
-  {
-    "id": "q_er_018",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Dresdner Hausfrau erfand 1908 den Kaffeefilter aus Löschpapier?",
-    "answers": [
-      "Kathreiner",
-      "Melitta Bentz",
-      "Henriette Davidis",
-      "Maria Telkes"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "☕ Melitta Bentz durchlöcherte den Boden eines Messingtopfes und legte Löschpapier aus dem Schulheft ihres Sohnes ein."
-  },
-  {
-    "id": "q_er_019",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher ungarische Journalist erfand den modernen Kugelschreiber mit rollender Metallkugel?",
-    "answers": [
-      "Marcel Bich",
-      "John Loud",
-      "László Bíró",
-      "Slavoljub Penkala"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🖊️ Bíró entwickelte 1938 eine zähe Druckertinte, die über eine bewegliche Kugel dokumentenecht auftrug."
-  },
-  {
-    "id": "q_er_020",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Küchengerät wurde durch Zufall entdeckt, als ein Radaringenieur ein geschmolzenes Schokobrot bemerkte?",
-    "answers": [
-      "Toaster",
-      "Induktionskochfeld",
-      "Heißluftfriteuse",
-      "Mikrowellenherd"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🍿 Percy Spencer bemerkte 1945, dass das Radar-Magnetron Schokolade in seiner Tasche schmelzen ließ."
-  },
-  {
-    "id": "q_er_021",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1752 den Blitzableiter zum Schutz von Gebäuden?",
-    "answers": [
-      "Benjamin Franklin",
-      "Thomas Alva Edison",
-      "Michael Faraday (GB)",
-      "Nikola Tesla"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⚡ Benjamin Franklin wies mit seinem Drachenexperiment nach, dass Blitze elektrische Entladungen sind."
-  },
-  {
-    "id": "q_er_022",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher serbisch-amerikanische Erfinder entwickelte das Wechselstromsystem und die Induktionsmotoren?",
-    "answers": [
-      "Thomas Edison",
-      "Nikola Tesla",
-      "George Westinghouse",
-      "Samuel Morse"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⚡ Tesla setzte sich im 'Stromkrieg' mit seinem effizienten Wechselstrom gegen Edisons Gleichstrom durch."
-  },
-  {
-    "id": "q_er_023",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Amerikanerin erfand 1903 den mechanischen Scheibenwischer für Automobile?",
-    "answers": [
-      "Ada Lovelace (GB)",
-      "Bertha Benz",
-      "Mary Anderson",
-      "Marie Curie"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🚗 Mary Anderson beobachtete Straßenbahnfahrer bei Schneeregen und patentierte den handbetriebenen Scheibenwischer."
-  },
-  {
-    "id": "q_er_024",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche berühmte Erfindung stammt von Ferdinand Graf von Zeppelin?",
-    "answers": [
-      "Der lenkbare Zeppelin-Helikopter",
-      "Das erste deutsche Strahlflugzeug",
-      "Der große Zeppelin-Heißluftballon",
-      "Das starrwandige Lenkluftschiff"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎈 Zeppelin baute ab 1899 riesige Luftschiffe mit Aluminiumgerüst und Gaszellen."
-  },
-  {
-    "id": "q_er_025",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Erfinder erfand 1958 den spreizbaren Kunststoffdübel (Fischer-Dübel)?",
-    "answers": [
-      "Artur Fischer",
-      "Hugo Fischer",
-      "Ferdinand Porsche",
-      "Robert Bosch"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧱 Artur Fischer hielt über 1.100 Patente und erfand den grau-roten S-Dübel aus Nylon."
-  },
-  {
-    "id": "q_er_026",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Brüder führten 1783 in Paris die erste bemannte Fahrt mit einem Heißluftballon durch?",
-    "answers": [
-      "Brüder Wright (Wilbur & Orville, USA)",
-      "Brüder Montgolfier (Joseph & Étienne)",
-      "Brüder Lumière (Kinopioniere)",
-      "Brüder Grimm (Märchensammler)"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎈 Die 'Montgolfière' stieg mit heißer Luft über Paris auf."
-  },
-  {
-    "id": "q_er_027",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1837 das nach ihm benannte Morsealphabet und den elektrischen Telegrafen?",
-    "answers": [
-      "Alexander Graham Bell",
-      "Thomas Edison",
-      "Samuel Morse",
-      "Heinrich Hertz"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "📻 Morse entwickelte einen Code aus kurzen und langen Signalen (Punkten und Strichen)."
-  },
-  {
-    "id": "q_er_028",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche englische Mathematikerin gilt durch ihre Arbeit an Babbages 'Analytical Engine' als erste Programmiererin?",
-    "answers": [
-      "Grace Hopper",
-      "Marie Curie",
-      "Lise Meitner",
-      "Ada Lovelace"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "💻 Ada Lovelace schrieb 1843 den ersten Algorithmus zur Berechnung von Bernoulli-Zahlen."
-  },
-  {
-    "id": "q_er_029",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche berühmte Erfindung von Emil Berliner löste den Edison-Phonographenwalzen-Standard ab?",
-    "answers": [
-      "Grammophon und Schallplatte",
-      "Das Tonbandgerät",
-      "Die Kompaktkassette (MC)",
-      "Das klassische Radiogerät"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎵 Emil Berliner erfand 1887 die flache Schallplatte und das Grammophon für Vervielfältigungen."
-  },
-  {
-    "id": "q_er_030",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Physiker wies 1886 experimentell die von Maxwell vorhergesagten elektromagnetischen Wellen nach?",
-    "answers": [
-      "Max Planck",
-      "Heinrich Hertz",
-      "Albert Einstein",
-      "Wilhelm Röntgen"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📻 Ihm zu Ehren ist die Frequenz-Einheit Hertz (Hz) benannt."
-  },
-  {
-    "id": "q_er_031",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung von Chester Carlson ermöglichte ab 1938 moderne Fotokopiergeräte?",
-    "answers": [
-      "Der klassische Offsetdruck",
-      "Der moderne Thermodruck",
-      "Elektrofotografie (Xerografie)",
-      "Die feine Laser-Gravur (Technik)"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🖨️ Carlson erfand das trockene Kopierverfahren, aus dem das Unternehmen Xerox hervorging."
-  },
-  {
-    "id": "q_er_032",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher französische Chemiker entwickelte die Erwärmungsmethode zur Abtötung von Keimen in Milch und Wein?",
-    "answers": [
-      "Robert Koch",
-      "Antoine Lavoisier",
-      "Claude Bernard",
-      "Louis Pasteur"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🥛 Das 'Pasteurisieren' schützt flüssige Lebensmittel vor schnellem Verderben."
-  },
-  {
-    "id": "q_er_033",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher US-Computerpionier erfand 1964 die erste hölzerne Computer-Maus?",
-    "answers": [
-      "Douglas Engelbart",
-      "Alan Kay",
-      "Steve Wozniak",
-      "Bill Gates"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🖱️ Engelbart stellte 1968 in der 'Mother of All Demos' Maus, Hyperlinks und Fenstertechnik vor."
-  },
-  {
-    "id": "q_er_034",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1971 die E-Mail und wählte das '@'-Zeichen als Trenner zwischen Name und Host?",
-    "answers": [
-      "Vint Cerf",
-      "Ray Tomlinson",
-      "Tim Berners-Lee",
-      "Bob Kahn"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📧 Tomlinson verschickte die erste netzwerkübergreifende E-Mail im ARPANET."
-  },
-  {
-    "id": "q_er_035",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche zwei Konzerne aus den Niederlanden und Japan entwickelten 1982 gemeinsam die 'Compact Disc' (CD)?",
-    "answers": [
-      "Grundig und Telefunken",
-      "Apple und Microsoft",
-      "Philips und Sony",
-      "Panasonic und Pioneer"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "💿 Die digitale optische Speicherscheibe revoluionierte die Musikindustrie."
-  },
-  {
-    "id": "q_er_036",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Techniker entwickelte 1876 den ersten Viertakt-Gasmotor als Prototyp?",
-    "answers": [
-      "Rudolf Diesel",
-      "Gottlieb Daimler",
-      "Carl Benz",
-      "Nicolaus Otto"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏎️ Der 'Ottomotor' arbeitet nach dem Prinzip: Ansaugen, Verdichten, Arbeiten, Ausstoßen."
-  },
-  {
-    "id": "q_er_037",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Unternehmen brachte 1989 den legendären tragbaren 'Game Boy' auf den Markt?",
-    "answers": [
-      "Nintendo",
-      "Sega (Japan)",
-      "Atari",
-      "Sony"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎮 Der von Gunpei Yokoi entwickelte Game Boy wurde weltweit über 118 Millionen Mal verkauft."
-  },
-  {
-    "id": "q_er_038",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung verdanken wir dem französischen Arzt René Laennec 1816?",
-    "answers": [
-      "Das Fieberthermometer",
-      "Das Stethoskop",
-      "Die Spritze",
-      "Der Blutdruckmesser"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🩺 Laennec rollte ein Papierrohr auf, um Herzgeräusche von Patientinnen genauer zu hören."
-  },
-  {
-    "id": "q_er_039",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Navigationssystem basiert auf einem Netz von mindestens 24 US-Satelliten im All?",
-    "answers": [
-      "Galileo (europäisches System)",
-      "Glonass (russisches System)",
-      "GPS (Global Positioning System)",
-      "BeiDou (chinesisches Navi-System)"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🛰️ GPS berechnet durch Signallaufzeiten von Satelliten weltweit exakte Standortpositionen."
-  },
-  {
-    "id": "q_er_040",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung erzeugte 1960 durch Theodore Maiman erstmals gebündeltes, monochromes Licht?",
-    "answers": [
-      "Röntgenröhre",
-      "LED",
-      "Lichtwellenleiter",
-      "Laser"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🔦 LASER steht für 'Light Amplification by Stimulated Emission of Radiation'."
-  },
-  {
-    "id": "q_er_041",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher englische Naturforscher erfand 1796 den ersten funktionierenden Impfstoff (gegen Pocken)?",
-    "answers": [
-      "Edward Jenner",
-      "Louis Pasteur",
-      "Robert Koch",
-      "Alexander Fleming"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "💉 Jenner nutzte milde Kuhpockenviren, um Menschen gegen die tödlichen echten Pocken zu immunisieren."
-  },
-  {
-    "id": "q_er_042",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung ermöglichte 1829 George Stephenson mit der Lokomotive 'Rocket'?",
-    "answers": [
-      "Das erste seetaugliche Dampfschiff",
-      "Die kommerzielle Dampfeisenbahn",
-      "Das moderne Automobil (PKW)",
-      "Die alte Bergseilbahnanlage"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🚂 Stephensons Rocket setzte Maßstäbe für den modernen Schienenverkehr."
-  },
-  {
-    "id": "q_er_043",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Chemiker erfand 1903 die Thermoskanne (Vakuum-Isolierflasche)?",
-    "answers": [
-      "James Dewar",
-      "Justus von Liebig",
-      "Reinhold Burger",
-      "Carl von Linde"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "☕ Burger entwickelte das doppelwandige Glasgefäß von Dewar zu einer alltagstauglichen Thermosflasche weiter."
-  },
-  {
-    "id": "q_er_044",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer meldete 1879 ein kohlefadenbasiertes Patent für die kommerziell nutzbare Glühbirne an?",
-    "answers": [
-      "Heinrich Goebel",
-      "Joseph Swan",
-      "Nikola Tesla",
-      "Thomas Alva Edison"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "💡 Edison verbesserte die Lebensdauer des Kohlefadens und baute ein ganzes Stromnetz auf."
-  },
-  {
-    "id": "q_er_045",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher finnische Student veröffentlichte 1991 den quelloffenen Betriebssystem-Kernel 'Linux'?",
-    "answers": [
-      "Linus Torvalds",
-      "Richard Stallman",
-      "Steve Wozniak",
-      "Ken Thompson"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐧 Linux bildet heute das Herzstück von Android, Supercomputern und Millionen Servern."
-  },
-  {
-    "id": "q_er_046",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Physiker erfand 1904 das Telemobiloskop, den Vorläufer des Radars?",
-    "answers": [
-      "Robert Watson-Watt (GB)",
-      "Christian Hülsmeyer",
-      "Ferdinand Braun",
-      "Heinrich Hertz"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "📡 Hülsmeyer nutzte reflektierte Funkwellen zur Erkennung von Schiffen im Nebel."
-  },
-  {
-    "id": "q_er_047",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung verdanken wir den Chemikern Spencer Silver und Arthur Fry (3M) aus dem Jahr 1977?",
-    "answers": [
-      "Tesafilm",
-      "Sekundenkleber",
-      "Post-it Klebezettel",
-      "Uhu-Klebestift"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "📝 Ein schwach haftender Klebstoff wurde zufällig erfunden und als entfernbarer Merkzettel zum WeltHit."
-  },
-  {
-    "id": "q_er_048",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1895 die Kinematografie (Filmkamera und Projektor) und veranstaltete die erste Kino-Vorführung?",
-    "answers": [
-      "Thomas Edison (USA-Pionier)",
-      "Georges Méliès (Filmpionier)",
-      "Max Skladanowsky (Berliner Filmpionier)",
-      "Brüder Lumière (Auguste & Louis)"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎬 Die Brüder Lumière zeigten 1895 im Grand Café in Paris Kurzfilme vor Publikum."
-  },
-  {
-    "id": "q_er_049",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher US-amerikanische Erfinder entwickelte den Sicherheitsrasierer mit auswechselbarer Klinge?",
-    "answers": [
-      "King Camp Gillette",
-      "Jacob Schick",
-      "Wilkinson",
-      "Braun"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🪒 Gillette erfand 1901 dünne, billig gestanzte Einwegklingen."
-  },
-  {
-    "id": "q_er_050",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Bauteil entwickelte Felix Wankel in den 1950er-Jahren als kolbenlosen Verbrennungsmotor?",
-    "answers": [
-      "Der klassische Boxermotor (PKW)",
-      "Rotationskolbenmotor (Wankelmotor)",
-      "Der schwere Sternmotor (Flugzeugbau)",
-      "Der einfache Gasmotor (Heizung)"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🚗 Der Wankelmotor hat einen kreisförmig rotierenden Läufer anstelle von Auf-und-Ab-Kolben."
-  },
-  {
-    "id": "q_er_051",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1809 die Konservendose zur Haltbarmachung von Verpflegung für Napoleons Armee?",
-    "answers": [
-      "Louis Pasteur",
-      "Justus von Liebig",
-      "Nicolas Appert / Peter Durand",
-      "Henri Nestlé"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🥫 Appert erfand das Hitzesterilisieren in Gläsern; Durand patentierte die Weißblechdose."
-  },
-  {
-    "id": "q_er_052",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher italienische Physiker erfand 1643 das Quecksilber-Barometer zur Luftdruckmessung?",
-    "answers": [
-      "Galileo Galilei",
-      "Blaise Pascal",
-      "Christiaan Huygens (NL)",
-      "Evangelista Torricelli"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🌡️ Torricelli bewies mit der Quecksilbersäule die Existenz des atmosphärischen Luftdrucks."
-  },
-  {
-    "id": "q_er_053",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Verfahren zur industriellen Ammoniak-Herstellung erfanden Fritz Haber und Carl Bosch?",
-    "answers": [
-      "Haber-Bosch-Verfahren",
-      "Ostwald-Verfahren",
-      "Kontaktverfahren",
-      "Solvay-Verfahren"
-    ],
-    "correct": 0,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🌱 Das Haber-Bosch-Verfahren erzeugt Kunstdünger und ernährt bis heute Milliarden Menschen."
-  },
-  {
-    "id": "q_er_054",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung revolutionierte ab 1984 das Prototyping und wird als '3D-Druck' bezeichnet?",
-    "answers": [
-      "Der klassische Faser-Laser (Technik)",
-      "Stereolithografie (Chuck Hull)",
-      "Das übliche CNC-Fräsen",
-      "Der klassische Spritzguss"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🖨️ Chuck Hull patentierte 1984 den schichtweisen Aufbau von Objekten mittels UV-Laser und Harz."
-  },
-  {
-    "id": "q_er_055",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher tschechische Schriftsteller prägte 1920 in seinem Theaterstück 'R.U.R.' das Wort 'Roboter'?",
-    "answers": [
-      "Isaac Asimov",
-      "Stanisław Lem",
-      "Karel Čapek",
-      "Arthur C. Clarke"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🤖 Das Wort stammt vom slawischen 'robota' für Fronarbeit oder Zwangsarbeit ab."
-  },
-  {
-    "id": "q_er_056",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1901 den elektrischen Staubsauger mit Saugmotor auf Rädern?",
-    "answers": [
-      "James Dyson",
-      "William Hoover",
-      "Carl Miele",
-      "Hubert Cecil Booth"
-    ],
-    "correct": 3,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🧹 Booths erste Staubsauger 'Puffing Billy' waren so riesig, dass sie von Pferden gezogen wurden."
-  },
-  {
-    "id": "q_er_057",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung von Robert Watson-Watt half Großbritannien 1940 bei der Luftschlacht um England?",
-    "answers": [
-      "Chain Home Radar-System",
-      "Das Sonar-System (U-Boot)",
-      "Das Abhör-System Enigma",
-      "Das neue Düsentriebwerk"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📡 Das britische Radarnetz warnte frühzeitig vor anfliegenden feindlichen Flugzeugformationen."
-  },
-  {
-    "id": "q_er_058",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche US-Erfinderin patentierte 1886 die erste mechanische Geschirrspülmaschine?",
-    "answers": [
-      "Melitta Bentz",
-      "Josephine Cochrane",
-      "Ruth Handler",
-      "Ada Lovelace"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🍽️ Cochrane wollte ihr feines Porzellan vor dem Zerbrechen beim Handspülen schützen."
-  },
-  {
-    "id": "q_er_059",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher Niederländer gilt durch die Verbesserung des Mikroskops als 'Vater der Mikrobiologie'?",
-    "answers": [
-      "Robert Hooke",
-      "Zacharias Janssen (NL)",
-      "Antoni van Leeuwenhoek",
-      "Christiaan Huygens (NL)"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🔬 Leeuwenhoek schliff winzige Hochleistungs-Linsen und entdeckte erstmals Bakterien und Protozoen."
-  },
-  {
-    "id": "q_er_060",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches erste unbemannte künstliche Raumfahrzeug schickte die Sowjetunion 1957 ins All?",
-    "answers": [
-      "Wostok 1",
-      "Explorer 1",
-      "Salyut 1",
-      "Sputnik 1"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🛰️ Der Piepsender von Sputnik 1 läutete das Zeitalter der Raumfahrt ein."
-  },
-  {
-    "id": "q_er_061",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Physiker erfand 1931 das Elektronenmikroskop (Nobelpreis 1986)?",
-    "answers": [
-      "Ernst Ruska",
-      "Max Knoll",
-      "Robert Koch",
-      "Paul Ehrlich"
-    ],
-    "correct": 0,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🔬 Elektronenstrahlen ermöglichen millionenfache Vergrößerungen weit über Lichtmikroskope hinaus."
-  },
-  {
-    "id": "q_er_062",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1938 das Teflon (Polytetrafluorethylen) bei DuPont durch Zufall?",
-    "answers": [
-      "Wallace Carothers",
-      "Roy Plunkett",
-      "Charles Goodyear",
-      "Leo Baekeland"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🍳 Plunkett erforschte Kältemittel; das weiße Teflon erwies sich als extrem hitze- und reibungsbeständig."
-  },
-  {
-    "id": "q_er_063",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher belgisch-amerikanische Chemiker erfand 1907 den ersten voll-synthetischen Kunststoff 'Bakelit'?",
-    "answers": [
-      "Hermann Staudinger",
-      "Fritz Hofmann",
-      "Leo Baekeland",
-      "Otto Bayer"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📞 Bakelit war hitzebeständig, isolierend und formte Gehäuse für Telefone und Radios."
-  },
-  {
-    "id": "q_er_064",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung revolutionierte 1839 die Gummiverarbeitung durch Vulkanisation?",
-    "answers": [
-      "John Dunlop",
-      "Edouard Michelin",
-      "Robert William Thomson",
-      "Charles Goodyear"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🛞 Durch Erhitzen von Kautschuk mit Schwefel entstand elastischer, nicht klebender Gummi."
-  },
-  {
-    "id": "q_er_065",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer meldete 1888 das Patent für den pneumatischen Luftreifen für Fahrräder an?",
-    "answers": [
-      "John Boyd Dunlop",
-      "Charles Goodyear",
-      "André Michelin",
-      "Karl Benz"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🚲 Dunlop wollte seinem Sohn das Dreiradfahren auf Pflastersteinen komfortabler machen."
-  },
-  {
-    "id": "q_er_066",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches optische Gerät erfand Hans Lippershey 1608 und Galileo Galilei nutzte es für Sternenbeobachtungen?",
-    "answers": [
-      "Das klassische Mikroskop",
-      "Fernrohr",
-      "Der nautische Sextant",
-      "Das optische Prisma"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🔭 Galilei entdeckte mit dem Fernrohr die vier größten Jupitermonde."
-  },
-  {
-    "id": "q_er_067",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher Erfinder baute 1900 das erste funktionstüchtige Hybridauto ('Lohner-Porsche')?",
-    "answers": [
-      "Henry Ford",
-      "Ransom Eli Olds",
-      "Ferdinand Porsche",
-      "Gottlieb Daimler"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🏎️ Der Lohner-Porsche besaß Radnaben-Elektromotoren und einen Benzingenerator."
-  },
-  {
-    "id": "q_er_068",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche französische Tiefsee-Legende erfand 1943 zusammen mit Émile Gagnan den Lungenautomaten (Aqua-Lung)?",
-    "answers": [
-      "Auguste Piccard",
-      "Jules Verne",
-      "Robert Ballard",
-      "Jacques-Yves Cousteau"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🥽 Das Aqua-Lung ermöglichte Tauchern freies Atmen unter Wasser ohne Schlauchverbindung."
-  },
-  {
-    "id": "q_er_069",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1913 das Fließband für die Automobilproduktion (Ford Modell T)?",
-    "answers": [
-      "Henry Ford",
-      "Olds",
-      "Walter Chrysler",
-      "Alfred Sloan"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏭 Die Fließbandfertigung senkte die Bauzeit der 'Tin Lizzie' drastisch von 12 Stunden auf 93 Minuten."
-  },
-  {
-    "id": "q_er_070",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher US-Pionier erfand 1831 den mechanischen Mähdrescher / Balkenmäher?",
-    "answers": [
-      "John Deere (USA)",
-      "Cyrus McCormick",
-      "Eli Whitney",
-      "Robert Fulton"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🌾 Die McCormick-Getreidemähmaschine mechanisierte die Landwirtschaft weltweit."
-  },
-  {
-    "id": "q_er_071",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung verdanken wir Eli Whitney aus dem Jahr 1793?",
-    "answers": [
-      "Die mechanische Steppstich-Nähmaschine (Singer)",
-      "Die mechanische Ringspinnmaschine (Spinning Jenny)",
-      "Die Baumwoll-Entkernungsmaschine (Cotton Gin)",
-      "Die automatische Dampfwebstuhlanlage (Cartwright)"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🧵 Die Cotton Gin trennte Baumwollfasern blitzschnell von Samen."
-  },
-  {
-    "id": "q_er_072",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1846 die Doppelsteppstich-Nähmaschine mit Öhrnadel?",
-    "answers": [
-      "Balthasar Krems",
-      "Josef Madersperger",
-      "Walter Hunt",
-      "Elias Howe / Isaac Singer"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🪡 Howe patentierte das Prinzip der Nadel mit dem Öhr an der Spitze."
-  },
-  {
-    "id": "q_er_073",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Bauteil entwickelte Gabriel Fahrenheit 1714 zur präzisen Temperaturmessung?",
-    "answers": [
-      "Quecksilber-Thermometer",
-      "Das Alkohol-Thermometer",
-      "Der Bimetall-Streifen",
-      "Der Infrarot-Sensor (modern)"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🌡️ Fahrenheit nutzte Quecksilber wegen dessen gleichmäßiger Wärmeausdehnung."
-  },
-  {
-    "id": "q_er_074",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Kommunikationskabel wurde 1858 erstmals erfolgreich durch den Atlantik verlegt?",
-    "answers": [
-      "Das Glaskabel für Telefonie",
-      "Transatlantisches Telegrafenkabel",
-      "Das Koaxialkabel für Fernsehen",
-      "Das übliche Stromkabel"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🌐 Cyrus Field organisierte das Kabelprojekt zwischen Irland und Neufundland."
-  },
-  {
-    "id": "q_er_075",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1906 den Trioden-Verstärker (Audion-Röhre) für die Rundfunktechnik?",
-    "answers": [
-      "John Ambrose Fleming",
-      "Guglielmo Marconi",
-      "Lee de Forest",
-      "Edwin Armstrong"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "📻 Die Elektronenröhre ermöglichte erst die Verstärkung von Radio- und Telefonsignalen."
-  },
-  {
-    "id": "q_er_076",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Laborgerät ist nach dem Chemiker Robert Bunsen benannt?",
-    "answers": [
-      "Lötlampe",
-      "Petroleumlampe",
-      "Gaslicht",
-      "Bunsenbrenner"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🔥 Der Bunsenbrenner erzeugt eine heiß fast rußfreie Flamme zur Stoffanalyse."
-  },
-  {
-    "id": "q_er_077",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Unternehmen erfand 1963 die Audio-Kompaktkassette (MC)?",
-    "answers": [
-      "Philips",
-      "Sony (Japan)",
-      "Maxell",
-      "TDK"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📻 Lou Ottens leitete das Team bei Philips, das die Musikkassette zum Weltstandard machte."
-  },
-  {
-    "id": "q_er_078",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1979 den legendären mobilen Kassettenabspieler 'Walkman'?",
-    "answers": [
-      "Panasonic (japanischer Elektronikkonzern)",
-      "Sony (Akio Morita & Nobutoshi Kihara)",
-      "Aiwa (japanischer Hersteller)",
-      "Toshiba (japanischer Konzern)"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎧 Der Walkman veränderte den Musikgenuss unterwegs von Grund auf."
-  },
-  {
-    "id": "q_er_079",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Wissenschaftlerinnen erhielten 2020 den Chemie-Nobelpreis für die CRISPR-Cas9 Gen-Schere?",
-    "answers": [
-      "Rosalind Franklin & Marie Curie",
-      "Ada Yonath & Frances Arnold",
-      "Emmanuelle Charpentier & Jennifer Doudna",
-      "Donna Strickland & Andrea Ghez"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🧬 CRISPR-Cas9 ermöglicht präzises Schneiden und Editieren von DNA-Sequenzen."
-  },
-  {
-    "id": "q_er_080",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher schwedische Erfinder erfand 1959 den Drei-Punkt-Sicherheitsgurt für Volvo?",
-    "answers": [
-      "Alfred Nobel",
-      "Gustaf de Laval",
-      "John Ericsson",
-      "Nils Bohlin"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🛡️ Volvo stellte das Patent kostenlos allen Autoherstellern zur Verfügung, um Leben zu retten."
-  },
-  {
-    "id": "q_er_081",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche deutsche Erfindung verhinderte ab 1978 das Blockieren der Räder bei Vollbremsungen?",
-    "answers": [
-      "ABS (Anti-Blockier-System)",
-      "Das ASR-Antriebssystem (Schlupf)",
-      "Das ESP-Stabilitätssystem",
-      "Der klassische Airbag"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🛑 Das gemeinsam von Bosch und Mercedes-Benz serienreife ABS hält Fahrzeuge lenkbar."
-  },
-  {
-    "id": "q_er_082",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher britische Ingenieur baute 1937 das erste funktionstüchtige Strahltriebwerk (Düsenjet)?",
-    "answers": [
-      "Hans von Ohain",
-      "Frank Whittle",
-      "Wernher von Braun",
-      "Willy Messerschmitt"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "✈️ Whittle in Großbritannien und Hans von Ohain in Deutschland erfanden das Strahltriebwerk unabhängig voneinander."
-  },
-  {
-    "id": "q_er_083",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer baute 1939 das erste strahlgetriebene Flugzeug der Welt (Heinkel He 178)?",
-    "answers": [
-      "Frank Whittle & Boeing",
-      "Messerschmitt & Junkers (DE)",
-      "Hans von Ohain & Ernst Heinkel",
-      "Igor Sikorsky"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "✈️ Die Heinkel He 178 flog am 27. August 1939 als erstes Düsenflugzeug der Welt."
-  },
-  {
-    "id": "q_er_084",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Erste-Hilfe-Gerät gibt bei Herzflimmern gezielte Stromstöße ab und rettet Leben?",
-    "answers": [
-      "Herzschrittmacher (Puls)",
-      "Beatmungsgerät",
-      "Das EKG-Gerät",
-      "Defibrillator (AED)"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "❤️ Automatische Externe Defibrillatoren leiten Laien Schritt für Schritt durch die Rettung."
-  },
-  {
-    "id": "q_er_085",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Technologie erfand Nick Holonyak 1962 als Halbleiter-Lichtquelle?",
-    "answers": [
-      "LED (Lichtemittierende Diode)",
-      "Die klassische Laserdiode (Technik)",
-      "Die frühe OLED-Anzeigetechnik",
-      "Die alte Glimmlampe (Neon)"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "💡 Holonyak entwickelte bei General Electric die erste praktisch nutzbare rote LED."
-  },
-  {
-    "id": "q_er_086",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher Erfinder gilt durch sein Patent von 1893 als Erfinder des Reißverschlusses?",
-    "answers": [
-      "Elias Howe",
-      "Whitcomb Judson / Gideon Sundbäck",
-      "Isaac Singer",
-      "Levi Strauss"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Zipper: Judson erfand den 'Klemmöffner'; Sundbäck perfektionierte ihn 1913 zum heutigen Reißverschluss."
-  },
-  {
-    "id": "q_er_087",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1849 die Sicherheitsnadel aus einem einzelnen Stück Messingdraht?",
-    "answers": [
-      "Elias Howe",
-      "Charles Goodyear",
-      "Walter Hunt",
-      "Christopher Sholes"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🧷 Hunt verkaufte das Patent für 400 Dollar, um eine Schuld zu begleichen."
-  },
-  {
-    "id": "q_er_088",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche deutsche Firma erfand 1936 den durchsichtigen Klebefilm 'Tesafilm'?",
-    "answers": [
-      "Henkel (deutscher Konzern)",
-      "3M (US-amerikanischer Konzern)",
-      "Uhu (deutsche Klebstoffmarke)",
-      "Beiersdorf (Hugo Kirchberg)"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "📦 Hugo Kirchberg erfand den Abroller und gab dem Film den Namen Tesa."
-  },
-  {
-    "id": "q_er_089",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Erste-Hilfe-Instrument zur Herztätigkeitsmessung entwickelte Willem Einthoven (Nobelpreis 1924)?",
-    "answers": [
-      "Elektrokardiogramm (EKG)",
-      "Elektroenzephalogramm (EEG)",
-      "Röntgengerät",
-      "Pulsoximeter"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🫀 Einthoven zeichnete mit dem Saitengalvanometer die elektrischen Herzimpulse auf."
-  },
-  {
-    "id": "q_er_090",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1958 den ersten implantierbaren Herzschrittmacher in Schweden?",
-    "answers": [
-      "Wilson Greatbatch & William Chardack",
-      "Rune Elmqvist & Åke Senning",
-      "Paul Zoll & Earl Bakken",
-      "Willem Einthoven & Hans Berger"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "❤️ Der schwedische Patient Arne Larsson lebte dank Schrittmacher noch über 40 Jahre."
-  },
-  {
-    "id": "q_er_091",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Bildgebungsverfahren erfanden Godfrey Hounsfield und Allan Cormack (Nobelpreis 1979)?",
-    "answers": [
-      "Magnetresonanztomographie (MRT)",
-      "Ultraschall",
-      "Computertomographie (CT)",
-      "PET-Scan"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🧠 Das CT berechnet aus Röntgenstrahlen detaillierte Querschnittsbilder des Körpers."
-  },
-  {
-    "id": "q_er_092",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher Schotte erfand 1823 die wasserdichte Regenbekleidung aus Kautschuk?",
-    "answers": [
-      "Thomas Burberry",
-      "John Barbour",
-      "Charles Goodyear",
-      "Charles Macintosh"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧥 Nach ihm sind die klassischen Regenmäntel ('Macintosh') benannt."
-  },
-  {
-    "id": "q_er_093",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Unternehmen stellte 1976 den ersten betriebsbereiten Personal Computer 'Apple I' vor?",
-    "answers": [
-      "Apple (Steve Wozniak & Steve Jobs)",
-      "IBM (Großrechner-Konzern, USA-weit)",
-      "Commodore (Heimcomputer, USA)",
-      "Microsoft (Softwarekonzern)"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "💻 Wozniak entwickelte die Platine in der elterlichen Garage von Steve Jobs."
-  },
-  {
-    "id": "q_er_094",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Heimcomputer-Modell von Commodore wurde ab 1982 der meistverkaufte Computer der Welt?",
-    "answers": [
-      "Amiga 500",
-      "Commodore 64 (C64)",
-      "Atari 2600",
-      "Sinclair ZX Spectrum"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🕹️ Der C64 verkaufte sich schätzungsweise über 12 bis 17 Millionen Mal."
-  },
-  {
-    "id": "q_er_095",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Standard-Schnittstellensystem erfanden Intel und andere Konzerne 1996 für Zubehör?",
-    "answers": [
-      "FireWire (Apple-Schnittstelle)",
-      "Thunderbolt (Intel-Norm)",
-      "USB (Universal Serial Bus)",
-      "SCSI (alte Schnittstelle)"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🔌 USB ersetzte Dutzende unhandlicher Steckverbindungen an Computern."
-  },
-  {
-    "id": "q_er_096",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Erste-Hilfe-Mittel erfand der Amerikaner Earle Dickson 1920 für Johnson & Johnson?",
-    "answers": [
-      "Der Wundverband",
-      "Desinfektionsspray",
-      "Heftpflaster ohne Wundauflage",
-      "Das Pflaster"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🩹 Dickson erfand fertige Verbandstreifen für seine Frau, die sich beim Kochen oft schnitt."
-  },
-  {
-    "id": "q_er_097",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche bahnbrechende Erfindung ermöglichte ab 1947 bei Bell Labs den Ersatz klobiger Elektronenröhren?",
-    "answers": [
-      "Transistor",
-      "Mikroprozessor",
-      "Kondensator",
-      "Integrierter Schaltkreis"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📻 Bardeen, Brattain und Shockley erhielten für die Erfindung des Transistors den Nobelpreis."
-  },
-  {
-    "id": "q_er_098",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher US-Konzern stellte 1971 den ersten kommerziellen Mikroprozessor 'Intel 4004' her?",
-    "answers": [
-      "AMD",
-      "Intel",
-      "IBM",
-      "Texas Instruments"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "💻 Der Intel 4004 vereinte erstmals eine komplette CPU auf einem einzigen Siliziumchip."
-  },
-  {
-    "id": "q_er_099",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer baute 1672 das erste Spiegelteleskop (Reflektor), um Farbfehler von Linsen zu vermeiden?",
-    "answers": [
-      "Galileo Galilei",
-      "Johannes Kepler",
-      "Isaac Newton",
-      "William Herschel"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🔭 Newton nutzte einen geschliffenen Metallspiegel zur Lichtbündelung."
-  },
-  {
-    "id": "q_er_100",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher Erfinder baute 1769 den ersten fahrbaren Dampfwagen (Fardier) der Welt?",
-    "answers": [
-      "James Watt",
-      "Carl Benz",
-      "George Stephenson",
-      "Nicholas Cugnot"
-    ],
-    "correct": 3,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🚗 Cugnots dreirädriger Dampfwagen sollte schwere Kanonen transportieren."
-  },
-  {
-    "id": "q_er_101",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher US-Wissenschaftler prägte 1956 auf der Dartmouth-Konferenz den Begriff 'Künstliche Intelligenz'?",
-    "answers": [
-      "John McCarthy",
-      "Marvin Minsky",
-      "Alan Turing",
-      "Claude Shannon"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🧠 McCarthy legte den Grundstein für die akademische Forschung der Artificial Intelligence."
-  },
-  {
-    "id": "q_er_102",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Jahr gilt mit dem Start des ersten 'iPhone' durch Steve Jobs als Wendepunkt der Smartphone-Ära?",
-    "answers": [
-      "2001",
-      "2007",
-      "2004",
-      "2010"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "📱 Das iPhone kombinierte iPod, Telefon und mobilen Internet-Browser mit Multi-Touch."
-  },
-  {
-    "id": "q_er_103",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Schweizer Unternehmen erfand 1937 den löslich gemachten Pulverkaffee ('Nescafé')?",
-    "answers": [
-      "Jacobs (Kaffeerösterei, DE)",
-      "Tchibo (Kaffeehandel)",
-      "Nestlé (Max Morgenthaler)",
-      "Illy (Kaffeemarke, Italien)"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "☕ Morgenthaler erfand eine Methode, Kaffeextrakt haltbar in löslicher Pulverform zu trocknen."
-  },
-  {
-    "id": "q_er_104",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wofür ist der Chemiker Justus von Liebig in der Küche bekannt?",
-    "answers": [
-      "Für seinen Fleischextrakt, einen Vorläufer des Brühwürfels",
-      "Für die Erfindung des Kühlschranks",
-      "Für das erste Backpulver-Patent",
-      "Für den Schnellkochtopf"
-    ],
-    "correct": 0,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🍲 Liebigs Fleischextrakt wurde ab 1865 in großen Mengen hergestellt – heute nutzt man Brühwürfel."
-  },
-  {
-    "id": "q_er_105",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher Deutsche erfand 1895 die verflüssigte Luft durch das Linde-Verfahren?",
-    "answers": [
-      "Carl von Linde",
-      "Justus von Liebig",
-      "Fritz Haber",
-      "Walther Nernst"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "❄️ Das Linde-Verfahren ermöglichte moderne Kältetechnik und die TIEF-Kühlung."
-  },
-  {
-    "id": "q_er_106",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer gründete die Firma, deren Teddybären einen 'Knopf im Ohr' tragen?",
-    "answers": [
-      "Margarete Steiff",
-      "Käthe Kruse",
-      "Melitta Bentz",
-      "Bertha Benz"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧸 Ihr Neffe Richard Steiff entwarf 1902 einen Bären mit beweglichen Armen und Beinen – den Vorläufer des Teddys."
-  },
-  {
-    "id": "q_er_0107",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1827 die ersten funktionierenden Reibzündhölzer (Streichhölzer)?",
-    "answers": [
-      "Gustav Kammerer",
-      "Robert Bunsen",
-      "John Walker",
-      "Michael Faraday"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🕯️ Walkers Zündhölzer entflammten durch Reiben an Sandpapier."
-  },
-  {
-    "id": "q_er_108",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche deutsche Erfindung von Otto Hahn, Lise Meitner und Fritz Straßmann erschütterte 1938 die Welt?",
-    "answers": [
-      "Die Entdeckung der Radioaktivität",
-      "Die Erfindung des Lasers",
-      "Die Entdeckung der Röntgenstrahlung",
-      "Entdeckung der Kernspaltung von Uran"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "⚛️ Sie wiesen nach, dass Uranatome durch Neutronenbeschuss gespalten werden können."
-  },
-  {
-    "id": "q_er_109",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher russische Flugpionier erfand 1939 den ersten modernen Hubschrauber mit Heckrotor (VS-300)?",
-    "answers": [
-      "Igor Sikorsky",
-      "Heinrich Focke",
-      "Etienne Oehmichen",
-      "Juan de la Cierva"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🚁 Sikorskys Heckrotor-Konstruktion ist bis heute die Standardbauweise für Helikopter."
-  },
-  {
-    "id": "q_er_110",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher britische Mathematiker knackte im Zweiten Weltkrieg die Enigma-Maschine in Bletchley Park?",
-    "answers": [
-      "John von Neumann",
-      "Alan Turing",
-      "Gordon Welchman",
-      "Tommy Flowers"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧩 Turing entwickelte die 'Bombe'-Kryptomaschine und gilt als Vater der theoretischen Informatik."
-  },
-  {
-    "id": "q_er_111",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Jahr markiert den Erstflug der Überschall-Passagiermaschine 'Concorde'?",
-    "answers": [
-      "1955",
-      "1976",
-      "1969",
-      "1981"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "✈️ Die Concorde flog mit doppelter Schallgeschwindigkeit (Mach 2) über den Atlantik."
-  },
-  {
-    "id": "q_er_112",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher deutsche Techniker erfand 1861 das erste funktionierende Telefon, dessen Satz 'Das Pferd frisst keinen Gurkensalat' lautete?",
-    "answers": [
-      "Alexander Graham Bell",
-      "Werner von Siemens",
-      "Heinrich Hertz",
-      "Philipp Reis"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📞 Reis demonstrierte seine 'Fernsprecheinrichtung' 1861 dem Physikalischen Verein in Frankfurt."
-  },
-  {
-    "id": "q_er_113",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche deutsche Erfindung begründete 1847 die moderne Elektrotechnik (Zeigertelegraf)?",
-    "answers": [
-      "Werner von Siemens & Johann Georg Halske",
-      "Robert Bosch & Gottlieb Daimler",
-      "Carl Zeiss & Ernst Abbe",
-      "Emil Rathenau & Oskar von Miller"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "⚡ Siemens verbesserte den Telegrafen und gründete das Weltunternehmen Siemens & Halske."
-  },
-  {
-    "id": "q_er_114",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1816 den Heißluftmotor (Stirlingmotor) als sichere Alternative zur Dampfmaschine?",
-    "answers": [
-      "James Watt (Erfinder)",
-      "Robert Stirling",
-      "Rudolf Diesel",
-      "Sadi Carnot"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "⚙️ Der Stirlingmotor arbeitet mit geschlossener Gasfüllung durch externe Erwärmung."
-  },
-  {
-    "id": "q_er_115",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Süßigkeit machte der Bonner Hans Riegel ab 1922 berühmt?",
-    "answers": [
-      "Lakritzschnecken",
-      "Brausepulver",
-      "Kaugummi",
-      "Gummibärchen"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐻 Aus HAns RIegel BOnn wurde der Firmenname Haribo."
-  },
-  {
-    "id": "q_er_116",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Schauspielerin erfand im Zweiten Weltkrieg das Frequenzsprungverfahren, die Basis für WLAN & Bluetooth?",
-    "answers": [
-      "Marlene Dietrich",
-      "Grace Kelly",
-      "Audrey Hepburn",
-      "Hedy Lamarr"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📻 Hedy Lamarr entwickelte mit George Antheil eine funkgesteuerte Torpedolenkung."
-  },
-  {
-    "id": "q_er_117",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welche Erfindung revolutionierte ab 1973 durch Paul Lauterbur und Peter Mansfield die strahlenfreie Körperdiagnostik?",
-    "answers": [
-      "Magnetresonanztomographie (MRT / Kernspin)",
-      "Die Computertomographie (CT-Röntgenverfahren)",
-      "Der klassische Ultraschall (Sonografie)",
-      "Das übliche klassische Röntgenverfahren"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🧲 Das MRT nutzt starke Magnetfelder und Radioimpedanzwellen ohne Röntgenstrahlung."
-  },
-  {
-    "id": "q_er_118",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Spielzeug ließ sich die dänische Firma LEGO 1958 in seiner heutigen Form patentieren?",
-    "answers": [
-      "Den Zauberwürfel",
-      "Die Modelleisenbahn",
-      "Den Klemmbaustein mit Noppen",
-      "Die Barbiepuppe"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧱 Die Röhren auf der Unterseite sorgen dafür, dass die Steine fest zusammenhalten."
-  },
-  {
-    "id": "q_er_119",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1908 das Glasverfahren zur Herstellung von durchsichtigem Cellophan?",
-    "answers": [
-      "Leo Baekeland",
-      "Otto Bayer",
-      "Jacques E. Brandenberger",
-      "Roy Plunkett"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🍬 Der Schweizer Chemiker erfand die durchsichtige Verpackungsfolie aus Zellulose."
-  },
-  {
-    "id": "q_er_120",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches bahnbrechende Weltraumteleskop schickte die NASA 1990 in eine Erdumlaufbahn?",
-    "answers": [
-      "James Webb-Teleskop",
-      "Kepler-Teleskop",
-      "Spitzer-Teleskop",
-      "Hubble-Weltraumteleskop"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🔭 Hubble lieferte dank der Position außerhalb der Erdatmosphäre gestochen scharfe Bilder des Universums."
-  },
-  {
-    "id": "q1435",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand 1974 den bunten Zauberwürfel?",
-    "answers": [
-      "Hans Beck",
-      "Ole Kirk Christiansen",
-      "Alexei Paschitnow",
-      "Ernő Rubik"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🧊 Der ungarische Architekt wollte damit eigentlich Studenten räumliches Denken beibringen."
-  },
-  {
-    "id": "q1436",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wofür steht 'WWW'?",
-    "answers": [
-      "Wireless Web World",
-      "Web Work Widget",
-      "World Web Window",
-      "World Wide Web"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Tim Berners-Lee entwickelte es 1989 am CERN."
-  },
-  {
-    "id": "q1437",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Was war der Zweck der ersten Glühbirne?",
-    "answers": [
-      "Wärme für kalte Wohnräume erzeugen",
-      "Elektrisches Licht ohne offene Flamme",
-      "Töne über weite Strecken hörbar verstärken",
-      "Getränke kühl halten"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Thomas Edison machte sie ab 1879 alltagstauglich."
-  },
-  {
-    "id": "q1438",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Gerät wandelt Sonnenlicht direkt in Strom um?",
-    "answers": [
-      "Die Batterie",
-      "Der Dynamo",
-      "Die Turbine",
-      "Solarzelle"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "In der Photovoltaik entsteht Strom durch den photoelektrischen Effekt."
-  },
-  {
-    "id": "q1439",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wofür steht 'GPS'?",
-    "answers": [
-      "General Power Supply System",
-      "Global Positioning System",
-      "Global Point Scanner",
-      "Global Phone Service"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Satelliten bestimmen die Position über Laufzeitmessung."
-  },
-  {
-    "id": "q1440",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Was war die Aufgabe des ersten Computers ENIAC (1945)?",
-    "answers": [
-      "Ballistische Berechnungen",
-      "Wettervorhersagen im Fernsehen",
-      "Musik abspielen",
-      "Videospiele"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der ENIAC füllte einen ganzen Raum und wog etwa 27 Tonnen."
-  },
-  {
-    "id": "q1441",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand die Playmobil-Figuren?",
-    "answers": [
-      "Ernő Rubik",
-      "Hans Beck",
-      "Margarete Steiff",
-      "Artur Fischer"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🙂 Die ersten Figuren kamen 1974 auf den Markt – 7,5 cm groß und mit lächelndem Gesicht."
-  },
-  {
-    "id": "q1442",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Was macht ein 3D-Drucker?",
-    "answers": [
-      "Er baut Gegenstände Schicht für Schicht auf",
-      "Er erfasst Vorlagen und speichert sie digital",
-      "Er scannt Dokumente ein",
-      "Er druckt besonders farbtreue Fotos aus"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Dieses Verfahren nennt man additive Fertigung."
-  },
-  {
-    "id": "q1443",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Vorbild aus der Natur hat der Klettverschluss?",
-    "answers": [
-      "Fischschuppen",
-      "Spinnennetze",
-      "Klettfrüchte",
-      "Vogelfedern"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Ein Beispiel für Bionik: Natur als Vorbild für Technik."
-  },
-  {
-    "id": "q1444",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Was ist ein Akku im Unterschied zur Batterie?",
-    "answers": [
-      "Er ist immer größer",
-      "Er ist wiederaufladbar",
-      "Er ist immer kleiner",
-      "Er hält ewig"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Batterien sind Primärzellen (einmalig), Akkus Sekundärzellen (wiederaufladbar)."
-  },
-  {
-    "id": "q1445",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Mit welcher Erfindung führte Martin Cooper 1973 auf einer Straße in New York ein Telefonat?",
-    "answers": [
-      "Mit dem ersten Funkgerät",
-      "Mit dem ersten Schnurlostelefon",
-      "Mit dem ersten Handy",
-      "Mit dem ersten Smartphone"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📱 Das Gerät von Motorola wog etwa ein Kilogramm und hielt rund 30 Minuten durch."
-  },
-  {
-    "id": "q1160",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer erfand den ersten funktionierenden Dampfmotor?",
-    "answers": [
-      "Thomas Newcomen",
-      "James Watt",
-      "Nikola Tesla",
-      "George Stephenson"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Thomas Newcomen erfand den ersten Dampfmotor, aber Watt verbesserte ihn."
-  },
-  {
-    "id": "q1161",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welcher Erfinder führte 1926 in London eines der ersten Fernsehbilder vor?",
-    "answers": [
-      "Thomas Edison",
-      "Alexander Graham Bell",
-      "Guglielmo Marconi",
-      "John Logie Baird"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📺 Sein mechanisches Fernsehen nutzte eine sich drehende Lochscheibe."
-  },
-  {
-    "id": "q1162",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Gerät misst die Temperatur?",
-    "answers": [
-      "Das Hydrometer",
-      "Thermometer",
-      "Das Barometer",
-      "Das Tachometer"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Das Thermometer misst die Temperatur – das Barometer den Luftdruck."
-  },
-  {
-    "id": "q1163",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wie heißt der erste elektronische Universalrechner der USA (1945)?",
-    "answers": [
-      "ENIAC",
-      "Apple I",
-      "IBM 360",
-      "Commodore 64"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der ENIAC war 1945 der erste elektronische Universalrechner."
-  },
-  {
-    "id": "q1164",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Welches Material wird für die Herstellung von Glasfaser verwendet?",
-    "answers": [
-      "Quarzsand",
-      "Eisen",
-      "Aluminium",
-      "Kupfer"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Glasfaser besteht aus Quarzsand und wird für Datenübertragung genutzt."
-  },
-  {
-    "id": "q1165",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Was ist das schnellste Verkehrsmittel der Welt?",
-    "answers": [
-      "Auto",
-      "Flugzeug",
-      "Rakete",
-      "Hochgeschwindigkeitszug"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Raketen erreichen Geschwindigkeiten von über 40.000 km/h im All."
-  },
-  {
-    "id": "q1166",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wer schickte 1901 als Erster Funksignale über den Atlantik?",
-    "answers": [
-      "Heinrich Hertz",
-      "Nikola Tesla",
-      "Samuel Morse",
-      "Guglielmo Marconi"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "📡 Das Signal war der Morsebuchstabe S – drei kurze Töne."
-  },
-  {
-    "id": "q1167",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Was ließ Bertha Benz 1888 auf der ersten Fernfahrt mit einem Auto ganz nebenbei anfertigen?",
-    "answers": [
-      "Einen Scheibenwischer",
-      "Einen Sicherheitsgurt",
-      "Einen Rückspiegel",
-      "Bremsbeläge aus Leder"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🚗 Ein Schuster nagelte Leder auf die Bremsklötze – so erfand sie nebenbei den Bremsbelag."
-  },
-  {
-    "id": "q1168",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Was ist die sicherste Art zu reisen?",
-    "answers": [
-      "Das Schiff",
-      "Das Auto",
-      "Flugzeug",
-      "Der Zug"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Das Flugzeug ist statistisch das sicherste Verkehrsmittel."
-  },
-  {
-    "id": "q1169",
-    "category": "spass_erfindungen",
-    "area": "spass",
-    "subject": "erfindungen",
-    "question": "Wie hieß das erste Säugetier, das 1996 aus einer Körperzelle geklont wurde?",
-    "answers": [
-      "Das Schaf Dolly",
-      "Die Hündin Laika",
-      "Die Kuh Elsa",
-      "Das Schwein Babe"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🐑 Dolly kam in Schottland zur Welt und wurde über sechs Jahre alt."
-  }
+    {
+        "id": "q_er_001",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer erfand um 1440 den Buchdruck mit beweglichen Buchstaben?",
+        "answers": [
+            "Albrecht Dürer",
+            "Martin Luther",
+            "Johannes Gutenberg",
+            "Nikolaus Kopernikus"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📖 Johannes Gutenberg revolutionierte die Buchherstellung in Mainz mit gießbaren Metalllettern.",
+        "hint": "Er kam aus Mainz – sein Nachname klingt nach 'gutem Berg'."
+    },
+    {
+        "id": "q_er_002",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer meldete 1886 das erste Auto mit Benzinmotor zum Patent an?",
+        "answers": [
+            "Gottlieb Daimler",
+            "Henry Ford",
+            "Ferdinand Porsche",
+            "Carl Benz"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚗 Der 'Benz Patent-Motorwagen Nummer 1' gilt als die Geburtsstunde des modernen Automobils.",
+        "hint": "Sein Name steckt heute noch in einer Automarke mit Stern."
+    },
+    {
+        "id": "q_er_003",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer ließ sich 1876 das Telefon patentieren?",
+        "answers": [
+            "Thomas Edison",
+            "Alexander Graham Bell",
+            "Philipp Reis",
+            "Guglielmo Marconi"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📞 Bell erhielt 1876 das US-Patent für das Telefon, obwohl auch Philipp Reis und Antonio Meucci wichtige Vorarbeiten leisteten.",
+        "hint": "Sein Nachname bedeutet auf Englisch 'Klingel'."
+    },
+    {
+        "id": "q_er_004",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer erfand das Dynamit und stiftete einen berühmten Preis?",
+        "answers": [
+            "Alfred Nobel",
+            "Anders Celsius",
+            "Albert Einstein",
+            "Carl von Linde"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🧨 Alfred Nobel erfand 1867 den stabilen Sprengstoff Dynamit und verfügte im Testament die Gründung der Nobelpreise.",
+        "hint": "Nach ihm ist der wichtigste Wissenschaftspreis der Welt benannt."
+    },
+    {
+        "id": "q_er_005",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer entdeckte 1895 Strahlen, mit denen man in den Körper schauen kann?",
+        "answers": [
+            "Wilhelm Conrad Röntgen",
+            "Max Planck",
+            "Albert Einstein",
+            "Heinrich Hertz"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🩻 Röntgen erhielt für die Entdeckung der X-Strahlen 1901 den allerersten Nobelpreis für Physik.",
+        "hint": "Beim Arzt sagt man heute noch seinen Namen, wenn man die Knochen sehen will."
+    },
+    {
+        "id": "q_er_006",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer verbesserte die Dampfmaschine – und nach wem ist die Einheit 'Watt' benannt?",
+        "answers": [
+            "George Stephenson",
+            "Thomas Newcomen",
+            "Isaac Newton",
+            "James Watt"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⚙️ James Watt entwickelte die separate Kondensatorkammer, was die Dampfmaschine effizient und universell einsetzbar machte.",
+        "hint": "Die Antwort steckt fast schon in der Frage."
+    },
+    {
+        "id": "q_er_007",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Brüder flogen 1903 als Erste mit einem Motorflugzeug?",
+        "answers": [
+            "Die Brüder Wright",
+            "Die Brüder Montgolfier",
+            "Die Brüder Lumière",
+            "Die Brüder Grimm"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "✈️ Der Wright Flyer stieg am 17. Dezember 1903 erstmals für 12 Sekunden aus eigener Kraft in die Luft.",
+        "hint": "Ihr Name klingt wie das englische Wort für 'richtig'."
+    },
+    {
+        "id": "q_er_008",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Deutsche baute 1941 den ersten programmierbaren Computer, den 'Z3'?",
+        "answers": [
+            "Alan Turing",
+            "Konrad Zuse",
+            "Charles Babbage",
+            "Bill Gates"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "💻 Der Z3 arbeitete mit Relais und gilt als der erste funktionstüchtige Computer der Welt.",
+        "hint": "Sein Nachname beginnt mit Z – wie sein Computer."
+    },
+    {
+        "id": "q_er_009",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer erfand 1989 das World Wide Web?",
+        "answers": [
+            "Steve Jobs",
+            "Bill Gates",
+            "Mark Zuckerberg",
+            "Tim Berners-Lee"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🌐 Tim Berners-Lee erfand HTML, HTTP und den ersten Webbrowser, um den Informationsaustausch zu erleichtern.",
+        "hint": "Ein Brite, der am Forschungszentrum CERN arbeitete."
+    },
+    {
+        "id": "q_er_010",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer entdeckte 1928 durch Zufall das Penicillin gegen Bakterien?",
+        "answers": [
+            "Robert Koch",
+            "Alexander Fleming",
+            "Louis Pasteur",
+            "Marie Curie"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🧫 Schimmelpilze der Gattung Penicillium hatten Flemings Staphylokokken-Kulturen abgetötet.",
+        "hint": "Auf einer vergessenen Schale wuchs Schimmel – das war sein Glück."
+    },
+    {
+        "id": "q_er_011",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Nach welchem Erfinder ist ein bekannter Motor für Lkw und Autos benannt?",
+        "answers": [
+            "Nicolaus Otto",
+            "Felix Wankel",
+            "Rudolf Diesel",
+            "Wilhelm Maybach"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚜 Rudolf Diesel patentierte seinen Motor 1892; er zündet Kraftstoff allein durch Verdichtungswärme.",
+        "hint": "Man tankt ihn an der Zapfsäule."
+    },
+    {
+        "id": "q_er_012",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Ein Schweizer sah Kletten im Hundefell – was erfand er daraufhin?",
+        "answers": [
+            "Den Reißverschluss",
+            "Die Sicherheitsnadel",
+            "Den Druckknopf",
+            "Den Klettverschluss"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "👟 George de Mestral erfand 1941 das Prinzip von Bionik-Haken und Schlaufen (Velcro).",
+        "hint": "Ratsch – er hält an Schuhen und Jacken."
+    },
+    {
+        "id": "q_er_014",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Nach welchem Erfinder der Batterie ist die Einheit 'Volt' benannt?",
+        "answers": [
+            "Luigi Galvani",
+            "Guglielmo Marconi",
+            "Enrico Fermi",
+            "Alessandro Volta"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔋 Die Voltasche Säule aus Zink- und Kupferscheiben war die erste kontinuierliche Stromquelle.",
+        "hint": "Ein Italiener – sein Nachname klingt fast wie die Einheit."
+    },
+    {
+        "id": "q_er_015",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Nach wem ist 'Bluetooth' benannt?",
+        "answers": [
+            "Nach einem Zahnarzt",
+            "Nach einem blauen Fisch",
+            "Nach dem Wikingerkönig Harald Blauzahn",
+            "Nach dem Erfinder Bill Bluetooth"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🦷 Harald Blauzahn vereinte Dänemark und Norwegen – so wie Bluetooth Geräte verbindet.",
+        "hint": "Ein Wikinger mit einem verfärbten Zahn."
+    },
+    {
+        "id": "q_er_016",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "In welchem Land wurde das Papier erfunden?",
+        "answers": [
+            "Ägypten",
+            "China",
+            "Griechenland",
+            "Italien"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📜 In China wurde Papier aus Maulbeerbaumrinde, Hanf und Alttextilien geschöpft.",
+        "hint": "Von dort kommen auch Porzellan und Feuerwerk."
+    },
+    {
+        "id": "q_er_017",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was erfand Karl Drais 1817 – den Vorläufer des Fahrrads?",
+        "answers": [
+            "Das Dreirad",
+            "Die Laufmaschine",
+            "Den Roller",
+            "Das Einrad"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚲 Die Laufmaschine hatte keine Pedale – man stieß sich mit den Füßen ab, wie beim Laufrad.",
+        "hint": "Wie ein Laufrad für Kinder – ohne Pedale."
+    },
+    {
+        "id": "q_er_018",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Frau aus Dresden erfand 1908 den Kaffeefilter?",
+        "answers": [
+            "Bertha Benz",
+            "Melitta Bentz",
+            "Margarete Steiff",
+            "Marie Curie"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "☕ Melitta Bentz durchlöcherte den Boden eines Messingtopfes und legte Löschpapier aus dem Schulheft ihres Sohnes ein.",
+        "hint": "Ihr Vorname ist heute eine Kaffeefilter-Marke."
+    },
+    {
+        "id": "q_er_019",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer erfand den Kugelschreiber?",
+        "answers": [
+            "Marcel Bich",
+            "Johannes Gutenberg",
+            "László Bíró",
+            "Carl Benz"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🖊️ In vielen Ländern heißt der Kugelschreiber deshalb einfach 'Biro'.",
+        "hint": "In England heißt ein Kuli nach ihm einfach 'Biro'."
+    },
+    {
+        "id": "q_er_020",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Ein Schokoriegel schmolz in der Tasche eines Forschers. Was wurde so erfunden?",
+        "answers": [
+            "Der Toaster",
+            "Die Mikrowelle",
+            "Der Kühlschrank",
+            "Die Heißluftfritteuse"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🍿 Percy Spencer bemerkte 1945, dass das Radar-Magnetron Schokolade in seiner Tasche schmelzen ließ.",
+        "hint": "Damit wärmt man Essen in wenigen Minuten auf."
+    },
+    {
+        "id": "q_er_021",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer erfand den Blitzableiter?",
+        "answers": [
+            "Thomas Edison",
+            "Nikola Tesla",
+            "Isaac Newton",
+            "Benjamin Franklin"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⚡ Benjamin Franklin wies mit seinem Drachenexperiment nach, dass Blitze elektrische Entladungen sind.",
+        "hint": "Er ist auf dem 100-Dollar-Schein abgebildet."
+    },
+    {
+        "id": "q_er_022",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Nach welchem Erfinder ist eine bekannte Elektroauto-Marke benannt?",
+        "answers": [
+            "Nikola Tesla",
+            "Thomas Edison",
+            "Samuel Morse",
+            "James Watt"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⚡ Tesla setzte sich im 'Stromkrieg' mit seinem effizienten Wechselstrom gegen Edisons Gleichstrom durch.",
+        "hint": "Er erfand den Wechselstrom aus unserer Steckdose."
+    },
+    {
+        "id": "q_er_023",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Frau erfand 1903 den Scheibenwischer fürs Auto?",
+        "answers": [
+            "Bertha Benz",
+            "Marie Curie",
+            "Ada Lovelace",
+            "Mary Anderson"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🚗 Mary Anderson beobachtete Straßenbahnfahrer bei Schneeregen und patentierte den handbetriebenen Scheibenwischer.",
+        "hint": "Eine Amerikanerin mit einem sehr häufigen Vornamen."
+    },
+    {
+        "id": "q_er_024",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was erfand Graf Ferdinand von Zeppelin?",
+        "answers": [
+            "Ein lenkbares Luftschiff",
+            "Einen Hubschrauber",
+            "Ein Düsenflugzeug",
+            "Einen Heißluftballon"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎈 Zeppelin baute ab 1899 riesige Luftschiffe mit Aluminiumgerüst und Gaszellen.",
+        "hint": "Es ist zigarrenförmig und mit Gas gefüllt."
+    },
+    {
+        "id": "q_er_025",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Teil, das man in die Wand steckt, erfand Artur Fischer?",
+        "answers": [
+            "Den Nagel",
+            "Den Dübel",
+            "Die Schraube",
+            "Den Haken"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔩 Artur Fischer meldete über 1.100 Patente an – auch das Fischertechnik-Spielzeug stammt von ihm.",
+        "hint": "Ohne ihn hält die Schraube nicht in der Wand."
+    },
+    {
+        "id": "q_er_026",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Brüder starteten 1783 mit dem ersten Heißluftballon mit Menschen an Bord?",
+        "answers": [
+            "Die Brüder Wright",
+            "Die Brüder Montgolfier",
+            "Die Brüder Lumière",
+            "Die Brüder Grimm"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎈 Die 'Montgolfière' stieg mit heißer Luft über Paris auf.",
+        "hint": "Franzosen – ihr Name enthält das Wort 'Berg' auf Französisch: Mont."
+    },
+    {
+        "id": "q_er_027",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer erfand das Alphabet aus Punkten und Strichen?",
+        "answers": [
+            "Alexander Graham Bell",
+            "Thomas Edison",
+            "Samuel Morse",
+            "Louis Braille"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📻 Morse entwickelte einen Code aus kurzen und langen Signalen (Punkten und Strichen).",
+        "hint": "S-O-S: ··· – – – ···"
+    },
+    {
+        "id": "q_er_028",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Engländerin gilt als erste Programmiererin der Welt?",
+        "answers": [
+            "Marie Curie",
+            "Grace Hopper",
+            "Ada Lovelace",
+            "Lise Meitner"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "💻 Ada Lovelace schrieb 1843 den ersten Algorithmus zur Berechnung von Bernoulli-Zahlen.",
+        "hint": "Sie war die Tochter des Dichters Lord Byron."
+    },
+    {
+        "id": "q_er_032",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Franzose fand heraus, dass Erhitzen Milch länger haltbar macht?",
+        "answers": [
+            "Robert Koch",
+            "Antoine Lavoisier",
+            "Louis Pasteur",
+            "Alexander Fleming"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🥛 Das 'Pasteurisieren' schützt flüssige Lebensmittel vor schnellem Verderben.",
+        "hint": "Auf der Milchpackung steht heute 'pasteurisiert'."
+    },
+    {
+        "id": "q_er_033",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Woraus war die erste Computermaus von 1964?",
+        "answers": [
+            "Aus Glas",
+            "Aus Metall",
+            "Aus Holz",
+            "Aus Gummi"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🖱️ Douglas Engelbarts erste Maus war ein Holzkästchen mit zwei Rädchen.",
+        "hint": "Aus einem Material, das von Bäumen kommt."
+    },
+    {
+        "id": "q_er_034",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Zeichen wählte der Erfinder der E-Mail 1971 für die Adresse?",
+        "answers": [
+            "#",
+            "@",
+            "&",
+            "%"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "📧 Ray Tomlinson nahm das @, weil es in Namen nie vorkommt.",
+        "hint": "Man spricht es 'ät' aus."
+    },
+    {
+        "id": "q_er_035",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Firmen entwickelten zusammen die CD?",
+        "answers": [
+            "Apple und Microsoft",
+            "Grundig und Telefunken",
+            "Samsung und LG",
+            "Philips und Sony"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "💿 Die digitale optische Speicherscheibe revoluionierte die Musikindustrie.",
+        "hint": "Eine Firma aus den Niederlanden und eine aus Japan."
+    },
+    {
+        "id": "q_er_037",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Firma brachte 1989 den Game Boy heraus?",
+        "answers": [
+            "Nintendo",
+            "Sega",
+            "Sony",
+            "Atari"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎮 Der von Gunpei Yokoi entwickelte Game Boy wurde weltweit über 118 Millionen Mal verkauft.",
+        "hint": "Von ihr kommen auch Mario und Zelda."
+    },
+    {
+        "id": "q_er_038",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Gerät hört ein Arzt mit an deinem Herzen ab?",
+        "answers": [
+            "Stethoskop",
+            "Thermometer",
+            "Spritze",
+            "Pflaster"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🩺 René Laennec erfand 1816 das erste Stethoskop – damals ein einfaches Holzrohr.",
+        "hint": "Der Arzt steckt es sich in beide Ohren."
+    },
+    {
+        "id": "q_er_039",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wofür steht die Abkürzung 'GPS'?",
+        "answers": [
+            "General Power Supply",
+            "Global Positioning System",
+            "Global Phone Service",
+            "Great Path Search"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🛰️ GPS berechnet durch Signallaufzeiten von Satelliten weltweit exakte Standortpositionen.",
+        "hint": "Es zeigt, wo du gerade bist – 'Position'."
+    },
+    {
+        "id": "q_er_041",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer entwickelte 1796 die erste Impfung – gegen Pocken?",
+        "answers": [
+            "Louis Pasteur",
+            "Robert Koch",
+            "Alexander Fleming",
+            "Edward Jenner"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "💉 Jenner nutzte milde Kuhpockenviren, um Menschen gegen die tödlichen echten Pocken zu immunisieren.",
+        "hint": "Er nutzte Kuhpocken – 'vacca' heißt Kuh, daher 'Vakzin'."
+    },
+    {
+        "id": "q_er_042",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wie hieß die berühmte Dampflok von George Stephenson aus dem Jahr 1829?",
+        "answers": [
+            "Rocket",
+            "Thunder",
+            "Express",
+            "Lightning"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚂 Stephensons Rocket setzte Maßstäbe für den modernen Schienenverkehr.",
+        "hint": "Der Name bedeutet auf Deutsch 'Rakete'."
+    },
+    {
+        "id": "q_er_043",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Erfindung hält Tee stundenlang heiß?",
+        "answers": [
+            "Der Wasserkocher",
+            "Die Mikrowelle",
+            "Der Tauchsieder",
+            "Die Thermoskanne"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "☕ Die Thermoskanne hat doppelte Wände mit luftleerem Raum dazwischen – so geht kaum Wärme verloren.",
+        "hint": "'Thermo' bedeutet Wärme."
+    },
+    {
+        "id": "q_er_044",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer machte die Glühbirne 1879 für alle nutzbar?",
+        "answers": [
+            "Nikola Tesla",
+            "Alexander Graham Bell",
+            "Thomas Edison",
+            "Benjamin Franklin"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "💡 Edison verbesserte die Lebensdauer des Kohlefadens und baute ein ganzes Stromnetz auf.",
+        "hint": "Er hatte über 1.000 Patente – auch eins für den Phonographen."
+    },
+    {
+        "id": "q_er_045",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Betriebssystem schrieb der Finne Linus Torvalds 1991?",
+        "answers": [
+            "Windows",
+            "macOS",
+            "Android",
+            "Linux"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🐧 Linux bildet heute das Herzstück von Android, Supercomputern und Millionen Servern.",
+        "hint": "Der Name klingt wie sein Vorname."
+    },
+    {
+        "id": "q_er_047",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche gelben Klebezettel wurden 1977 erfunden?",
+        "answers": [
+            "Tesafilm",
+            "Post-its",
+            "Briefmarken",
+            "Etiketten"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📝 Ein schwach haftender Klebstoff wurde zufällig erfunden und als entfernbarer Merkzettel zum WeltHit.",
+        "hint": "Man klebt sie an den Kühlschrank oder Bildschirm."
+    },
+    {
+        "id": "q_er_048",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Brüder zeigten 1895 die erste Kinovorführung?",
+        "answers": [
+            "Die Brüder Wright",
+            "Die Brüder Montgolfier",
+            "Die Brüder Grimm",
+            "Die Brüder Lumière"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎬 Die Brüder Lumière zeigten 1895 im Grand Café in Paris Kurzfilme vor Publikum.",
+        "hint": "Ihr Name bedeutet auf Französisch 'Licht'."
+    },
+    {
+        "id": "q_er_049",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Nach welchem Erfinder ist eine bekannte Rasierer-Marke benannt?",
+        "answers": [
+            "Henry Ford",
+            "Thomas Edison",
+            "Werner von Siemens",
+            "King Camp Gillette"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🪒 Gillette erfand 1901 dünne, billig gestanzte Einwegklingen.",
+        "hint": "Die Marke wirbt mit 'Für das Beste im Mann'."
+    },
+    {
+        "id": "q_er_050",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Motor ist nach Felix Wankel benannt?",
+        "answers": [
+            "Der Dieselmotor",
+            "Der Ottomotor",
+            "Der Wankelmotor",
+            "Der Elektromotor"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🚗 Der Wankelmotor hat einen kreisförmig rotierenden Läufer anstelle von Auf-und-Ab-Kolben.",
+        "hint": "Die Antwort steckt in seinem Namen."
+    },
+    {
+        "id": "q_er_051",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Erfindung sollte ab 1809 Napoleons Soldaten mit Essen versorgen?",
+        "answers": [
+            "Der Kühlschrank",
+            "Die Thermoskanne",
+            "Die Konservendose",
+            "Die Brotdose"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🥫 Nicolas Appert erhitzte Essen in verschlossenen Gläsern – daraus wurde die Konserve.",
+        "hint": "Darin ist Essen jahrelang haltbar."
+    },
+    {
+        "id": "q_er_055",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Aus welcher Sprache stammt das Wort 'Roboter'?",
+        "answers": [
+            "Englisch",
+            "Tschechisch",
+            "Japanisch",
+            "Russisch"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🤖 'Robota' heißt auf Tschechisch Fronarbeit – Karel Čapek benutzte es 1920 in einem Theaterstück.",
+        "hint": "Aus einem Nachbarland von Deutschland."
+    },
+    {
+        "id": "q_er_058",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Küchengerät erfand Josephine Cochrane 1886?",
+        "answers": [
+            "Den Kühlschrank",
+            "Den Mixer",
+            "Den Toaster",
+            "Die Spülmaschine"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🍽️ Sie war genervt, dass ihr Personal Geschirr zerbrach – also erfand sie die Spülmaschine selbst.",
+        "hint": "Danach ist das Geschirr sauber."
+    },
+    {
+        "id": "q_er_060",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wie hieß der erste Satellit im All (1957)?",
+        "answers": [
+            "Apollo",
+            "Hubble",
+            "Explorer",
+            "Sputnik"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🛰️ Der Piepsender von Sputnik 1 läutete das Zeitalter der Raumfahrt ein.",
+        "hint": "Er kam aus der Sowjetunion und piepte."
+    },
+    {
+        "id": "q_er_065",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Nach welchem Erfinder des luftgefüllten Reifens ist eine Reifenmarke benannt?",
+        "answers": [
+            "Charles Goodyear",
+            "Henry Ford",
+            "Carl Benz",
+            "John Boyd Dunlop"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚲 Dunlop wollte seinem Sohn das Dreiradfahren auf Pflastersteinen komfortabler machen.",
+        "hint": "Er wollte, dass sein Sohn bequemer Dreirad fährt."
+    },
+    {
+        "id": "q_er_066",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Gerät benutzte Galileo Galilei, um die Monde des Jupiter zu entdecken?",
+        "answers": [
+            "Ein Mikroskop",
+            "Eine Lupe",
+            "Ein Fernrohr",
+            "Einen Kompass"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔭 Galilei entdeckte mit dem Fernrohr die vier größten Jupitermonde.",
+        "hint": "Damit schaut man in die Ferne."
+    },
+    {
+        "id": "q_er_068",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Franzose erfand das Tauchgerät, mit dem man unter Wasser atmet?",
+        "answers": [
+            "Jules Verne",
+            "Jacques-Yves Cousteau",
+            "Auguste Piccard",
+            "Louis Pasteur"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🥽 Das Aqua-Lung ermöglichte Tauchern freies Atmen unter Wasser ohne Schlauchverbindung.",
+        "hint": "Er trug eine rote Mütze und drehte Unterwasserfilme."
+    },
+    {
+        "id": "q_er_069",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer machte das Auto mit dem Fließband für viele bezahlbar?",
+        "answers": [
+            "Carl Benz",
+            "Ferdinand Porsche",
+            "Henry Ford",
+            "Enzo Ferrari"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🏭 Die Fließbandfertigung senkte die Bauzeit der 'Tin Lizzie' drastisch von 12 Stunden auf 93 Minuten.",
+        "hint": "Sein 'Modell T' gab es nur in Schwarz."
+    },
+    {
+        "id": "q_er_073",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Nach welchem Erfinder ist eine Temperatur-Einheit in den USA benannt?",
+        "answers": [
+            "Anders Celsius",
+            "Gabriel Fahrenheit",
+            "Lord Kelvin",
+            "Isaac Newton"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🌡️ Fahrenheit nutzte Quecksilber wegen dessen gleichmäßiger Wärmeausdehnung.",
+        "hint": "In den USA misst man nicht in Celsius, sondern in …"
+    },
+    {
+        "id": "q_er_076",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Gasbrenner im Chemieunterricht ist nach einem Forscher benannt?",
+        "answers": [
+            "Bunsenbrenner",
+            "Teslabrenner",
+            "Edisonbrenner",
+            "Nobelbrenner"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔥 Der Bunsenbrenner erzeugt eine heiß fast rußfreie Flamme zur Stoffanalyse.",
+        "hint": "Robert … war ein Chemiker aus Heidelberg."
+    },
+    {
+        "id": "q_er_077",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Firma erfand 1963 die Musikkassette?",
+        "answers": [
+            "Sony",
+            "Apple",
+            "Philips",
+            "Nintendo"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "📻 Lou Ottens leitete das Team bei Philips, das die Musikkassette zum Weltstandard machte.",
+        "hint": "Eine Firma aus den Niederlanden."
+    },
+    {
+        "id": "q_er_078",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Firma erfand 1979 den Walkman?",
+        "answers": [
+            "Sony",
+            "Panasonic",
+            "Philips",
+            "Samsung"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🎧 Der Walkman veränderte den Musikgenuss unterwegs von Grund auf.",
+        "hint": "Von ihr kommt auch die PlayStation."
+    },
+    {
+        "id": "q_er_080",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Für welche Automarke wurde 1959 der Dreipunkt-Sicherheitsgurt erfunden?",
+        "answers": [
+            "Mercedes",
+            "Volvo",
+            "VW",
+            "Ford"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚗 Volvo gab das Patent frei – damit alle Hersteller den Gurt einbauen konnten.",
+        "hint": "Eine Automarke aus Schweden."
+    },
+    {
+        "id": "q_er_081",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches System verhindert, dass beim Vollbremsen die Räder blockieren?",
+        "answers": [
+            "ESP",
+            "GPS",
+            "ABS",
+            "USB"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🛑 Das gemeinsam von Bosch und Mercedes-Benz serienreife ABS hält Fahrzeuge lenkbar.",
+        "hint": "Anti-Blockier-System."
+    },
+    {
+        "id": "q_er_084",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Gerät rettet mit Stromstößen Leben, wenn das Herz flimmert?",
+        "answers": [
+            "Herzschrittmacher",
+            "Fieberthermometer",
+            "Blutdruckmesser",
+            "Defibrillator"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "💚 Einen Defibrillator (AED) darf jeder benutzen – er sagt dir per Stimme, was zu tun ist.",
+        "hint": "Er hängt oft grün markiert in Bahnhöfen und Schulen."
+    },
+    {
+        "id": "q_er_086",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Verschluss wurde 1893 erfunden und ist heute an fast jeder Jacke?",
+        "answers": [
+            "Der Klettverschluss",
+            "Der Reißverschluss",
+            "Der Druckknopf",
+            "Die Sicherheitsnadel"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Zipper: Judson erfand den 'Klemmöffner'; Sundbäck perfektionierte ihn 1913 zum heutigen Reißverschluss.",
+        "hint": "Ratsch – rauf und runter."
+    },
+    {
+        "id": "q_er_087",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was erfand Walter Hunt 1849 aus einem einzigen gebogenen Draht?",
+        "answers": [
+            "Die Sicherheitsnadel",
+            "Die Büroklammer",
+            "Den Kleiderbügel",
+            "Die Haarnadel"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🧷 Hunt verkaufte das Patent für 400 Dollar, um eine Schuld zu begleichen.",
+        "hint": "Sie hat eine Kappe, damit man sich nicht sticht."
+    },
+    {
+        "id": "q_er_088",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher durchsichtige Klebestreifen wurde 1936 in Hamburg erfunden?",
+        "answers": [
+            "Post-it",
+            "Pflaster",
+            "Tesafilm",
+            "Sekundenkleber"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📦 Hugo Kirchberg erfand den Abroller und gab dem Film den Namen Tesa.",
+        "hint": "Er kommt von der Firma, die auch Nivea macht."
+    },
+    {
+        "id": "q_er_092",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Schotte gab der wasserdichten Regenjacke seinen Namen?",
+        "answers": [
+            "Thomas Burberry",
+            "Levi Strauss",
+            "Charles Macintosh",
+            "Charles Goodyear"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🧥 Nach ihm sind die klassischen Regenmäntel ('Macintosh') benannt.",
+        "hint": "So heißen in England Regenmäntel – und auch Computer von Apple."
+    },
+    {
+        "id": "q_er_093",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer gründete 1976 die Firma Apple?",
+        "answers": [
+            "Bill Gates und Paul Allen",
+            "Larry Page und Sergey Brin",
+            "Mark Zuckerberg und Elon Musk",
+            "Steve Jobs und Steve Wozniak"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "💻 Wozniak entwickelte die Platine in der elterlichen Garage von Steve Jobs.",
+        "hint": "Beide hießen mit Vornamen Steve."
+    },
+    {
+        "id": "q_er_094",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Heimcomputer war in den 1980ern der meistverkaufte der Welt?",
+        "answers": [
+            "Commodore 64",
+            "Amiga 500",
+            "Atari 2600",
+            "Apple II"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🕹️ Der C64 verkaufte sich schätzungsweise über 12 bis 17 Millionen Mal.",
+        "hint": "Frag deine Eltern – im Namen steckt eine Zahl."
+    },
+    {
+        "id": "q_er_095",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Stecker verbindet seit 1996 Maus, Tastatur und Handy mit dem Computer?",
+        "answers": [
+            "HDMI",
+            "WLAN",
+            "USB",
+            "SCART"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔌 USB ersetzte Dutzende unhandlicher Steckverbindungen an Computern.",
+        "hint": "Drei Buchstaben – am Handy heute oft 'Typ C'."
+    },
+    {
+        "id": "q_er_096",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was erfand Earle Dickson 1920, weil sich seine Frau oft in der Küche schnitt?",
+        "answers": [
+            "Das Pflaster",
+            "Den Verband",
+            "Das Desinfektionsspray",
+            "Den Fingerhut"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🩹 Dickson erfand fertige Verbandstreifen für seine Frau, die sich beim Kochen oft schnitt.",
+        "hint": "Man klebt es auf kleine Wunden."
+    },
+    {
+        "id": "q_er_102",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "In welchem Jahr stellte Steve Jobs das erste iPhone vor?",
+        "answers": [
+            "2001",
+            "2007",
+            "2004",
+            "2010"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📱 Das iPhone kombinierte iPod, Telefon und mobilen Internet-Browser mit Multi-Touch.",
+        "hint": "Ein paar Jahre vor 2010."
+    },
+    {
+        "id": "q_er_103",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Firma erfand 1938 den Pulverkaffee?",
+        "answers": [
+            "Jacobs",
+            "Tchibo",
+            "Melitta",
+            "Nestlé"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "☕ Morgenthaler erfand eine Methode, Kaffeextrakt haltbar in löslicher Pulverform zu trocknen.",
+        "hint": "Eine Schweizer Firma – der Kaffee heißt 'Nes-café'."
+    },
+    {
+        "id": "q_er_104",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wofür ist der Chemiker Justus von Liebig in der Küche bekannt?",
+        "answers": [
+            "Für den Kühlschrank",
+            "Für den Fleischextrakt, Vorläufer des Brühwürfels",
+            "Für das Backpulver",
+            "Für den Schnellkochtopf"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🍲 Liebigs Fleischextrakt wurde ab 1865 in großen Mengen hergestellt – heute nutzt man Brühwürfel.",
+        "hint": "Daraus macht man schnell eine Suppe."
+    },
+    {
+        "id": "q_er_106",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Teddybären haben einen 'Knopf im Ohr'?",
+        "answers": [
+            "Steiff-Teddys",
+            "Lego-Teddys",
+            "Playmobil-Teddys",
+            "Haribo-Teddys"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🧸 Ihr Neffe Richard Steiff entwarf 1902 einen Bären mit beweglichen Armen und Beinen – den Vorläufer des Teddys.",
+        "hint": "Margarete … hat sie erfunden."
+    },
+    {
+        "id": "q_er_0107",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Erfindung von 1827 macht Feuer mit einem kurzen Ratsch?",
+        "answers": [
+            "Das Feuerzeug",
+            "Das Streichholz",
+            "Die Kerze",
+            "Der Bunsenbrenner"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🕯️ Walkers Zündhölzer entflammten durch Reiben an Sandpapier.",
+        "hint": "Es ist aus Holz und hat einen roten Kopf."
+    },
+    {
+        "id": "q_er_110",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Brite knackte im Zweiten Weltkrieg die Geheimcodes der Enigma?",
+        "answers": [
+            "Isaac Newton",
+            "Charles Darwin",
+            "Stephen Hawking",
+            "Alan Turing"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🧩 Turing entwickelte die 'Bombe'-Kryptomaschine und gilt als Vater der theoretischen Informatik.",
+        "hint": "Ein Test für künstliche Intelligenz ist nach ihm benannt."
+    },
+    {
+        "id": "q_er_112",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welcher Deutsche baute schon 1861 ein Telefon – mit dem Satz 'Das Pferd frisst keinen Gurkensalat'?",
+        "answers": [
+            "Alexander Graham Bell",
+            "Werner von Siemens",
+            "Philipp Reis",
+            "Carl Benz"
+        ],
+        "correct": 2,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "📞 Reis demonstrierte seine 'Fernsprecheinrichtung' 1861 dem Physikalischen Verein in Frankfurt.",
+        "hint": "Sein Nachname ist auch ein Getreide aus Asien."
+    },
+    {
+        "id": "q_er_115",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Süßigkeit erfand Hans Riegel aus Bonn?",
+        "answers": [
+            "Gummibärchen",
+            "Lakritze",
+            "Brausepulver",
+            "Kaugummi"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🧸 Hans Riegel aus Bonn – daraus wurde der Name HA-RI-BO.",
+        "hint": "Bunt, weich und in Bärenform."
+    },
+    {
+        "id": "q_er_116",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welche Schauspielerin erfand eine Technik, auf der WLAN und Bluetooth aufbauen?",
+        "answers": [
+            "Hedy Lamarr",
+            "Marilyn Monroe",
+            "Marlene Dietrich",
+            "Audrey Hepburn"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "📻 Hedy Lamarr entwickelte mit George Antheil eine funkgesteuerte Torpedolenkung.",
+        "hint": "Sie kam aus Wien und war ein Hollywood-Star der 1940er."
+    },
+    {
+        "id": "q_er_118",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was ließ sich die Firma LEGO 1958 patentieren?",
+        "answers": [
+            "Den Zauberwürfel",
+            "Den Baustein mit Noppen",
+            "Die Modelleisenbahn",
+            "Die Barbiepuppe"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🧱 Die Röhren auf der Unterseite sorgen dafür, dass die Steine fest zusammenhalten.",
+        "hint": "Man steckt die Steine aufeinander."
+    },
+    {
+        "id": "q_er_120",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches berühmte Weltraumteleskop startete 1990?",
+        "answers": [
+            "James Webb",
+            "Kepler",
+            "Sputnik",
+            "Hubble"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔭 Hubble lieferte dank der Position außerhalb der Erdatmosphäre gestochen scharfe Bilder des Universums.",
+        "hint": "Benannt nach einem Astronomen mit Vornamen Edwin."
+    },
+    {
+        "id": "q1435",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer erfand 1974 den bunten Zauberwürfel?",
+        "answers": [
+            "Hans Beck",
+            "Ernő Rubik",
+            "Ole Kirk Christiansen",
+            "Alexei Paschitnow"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🧊 Der ungarische Architekt wollte damit eigentlich Studenten räumliches Denken beibringen.",
+        "hint": "Auf Englisch heißt der Würfel nach ihm 'Rubik's Cube'."
+    },
+    {
+        "id": "q1436",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wofür steht 'WWW'?",
+        "answers": [
+            "Wireless Web World",
+            "Web Work Widget",
+            "World Wide Web",
+            "World Web Window"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Tim Berners-Lee entwickelte es 1989 am CERN.",
+        "hint": "'Weltweites Netz' auf Englisch."
+    },
+    {
+        "id": "q1437",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was war das Tolle an der Glühbirne?",
+        "answers": [
+            "Sie machte die Zimmer warm",
+            "Sie spielte Musik",
+            "Licht ohne offene Flamme",
+            "Sie hielt Getränke kühl"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Thomas Edison machte sie ab 1879 alltagstauglich.",
+        "hint": "Vorher hatte man Kerzen und Öllampen."
+    },
+    {
+        "id": "q1438",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Gerät macht aus Sonnenlicht Strom?",
+        "answers": [
+            "Batterie",
+            "Solarzelle",
+            "Dynamo",
+            "Windrad"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "In der Photovoltaik entsteht Strom durch den photoelektrischen Effekt.",
+        "hint": "Sie liegt oft auf Hausdächern."
+    },
+    {
+        "id": "q1439",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was macht ein Navi mit GPS?",
+        "answers": [
+            "Es zeigt, wo man ist und wie man fährt",
+            "Es misst die Geschwindigkeit des Windes",
+            "Es spielt Radio ab",
+            "Es lädt das Handy auf"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Satelliten bestimmen die Position über Laufzeitmessung.",
+        "hint": "Es sagt: 'Jetzt links abbiegen.'"
+    },
+    {
+        "id": "q1441",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer erfand die Playmobil-Figuren?",
+        "answers": [
+            "Ernő Rubik",
+            "Margarete Steiff",
+            "Hans Beck",
+            "Artur Fischer"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🙂 Die ersten Figuren kamen 1974 auf den Markt – 7,5 cm groß und mit lächelndem Gesicht.",
+        "hint": "Ein Schreiner aus Deutschland – Vorname Hans."
+    },
+    {
+        "id": "q1442",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was macht ein 3D-Drucker?",
+        "answers": [
+            "Er druckt besonders bunte Fotos",
+            "Er baut Gegenstände Schicht für Schicht",
+            "Er scannt Dokumente ein",
+            "Er macht Bilder dreidimensional auf Papier"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "Dieses Verfahren nennt man additive Fertigung.",
+        "hint": "Am Ende kann man das Ding in die Hand nehmen."
+    },
+    {
+        "id": "q1443",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Welches Vorbild aus der Natur hat der Klettverschluss?",
+        "answers": [
+            "Fischschuppen",
+            "Spinnennetze",
+            "Vogelfedern",
+            "Klettfrüchte"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Ein Beispiel für Bionik: Natur als Vorbild für Technik.",
+        "hint": "Sie bleiben beim Spaziergang an der Hose hängen."
+    },
+    {
+        "id": "q1444",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was kann ein Akku, was eine normale Batterie nicht kann?",
+        "answers": [
+            "Man kann ihn wieder aufladen",
+            "Er ist immer größer",
+            "Er leuchtet",
+            "Er hält ewig"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Batterien sind Primärzellen (einmalig), Akkus Sekundärzellen (wiederaufladbar).",
+        "hint": "Das Handy hängt dafür am Ladekabel."
+    },
+    {
+        "id": "q1445",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Was benutzte Martin Cooper 1973 in New York als Erster?",
+        "answers": [
+            "Ein Funkgerät",
+            "Ein Smartphone",
+            "Ein Faxgerät",
+            "Ein Handy"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📱 Das Gerät von Motorola wog etwa ein Kilogramm und hielt rund 30 Minuten durch.",
+        "hint": "Es war so groß wie ein Ziegelstein."
+    },
+    {
+        "id": "q1161",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer zeigte 1926 in London eines der ersten Fernsehbilder?",
+        "answers": [
+            "Thomas Edison",
+            "Alexander Graham Bell",
+            "Guglielmo Marconi",
+            "John Logie Baird"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "📺 Sein mechanisches Fernsehen nutzte eine sich drehende Lochscheibe.",
+        "hint": "Ein Schotte – sein Nachname klingt wie 'Bart' auf Englisch."
+    },
+    {
+        "id": "q1162",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Mit welchem Gerät misst man Fieber?",
+        "answers": [
+            "Barometer",
+            "Tachometer",
+            "Thermometer",
+            "Kompass"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "Das Thermometer misst die Temperatur – das Barometer den Luftdruck.",
+        "hint": "'Thermo' bedeutet Wärme."
+    },
+    {
+        "id": "q1163",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wie viel wog der erste elektronische Großrechner ENIAC von 1945 ungefähr?",
+        "answers": [
+            "27 Tonnen",
+            "27 Kilogramm",
+            "2,7 Tonnen",
+            "270 Gramm"
+        ],
+        "correct": 0,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "🖥️ ENIAC füllte einen ganzen Saal – heute steckt viel mehr Rechenkraft in jedem Handy.",
+        "hint": "So schwer wie mehrere Elefanten."
+    },
+    {
+        "id": "q1166",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wer schickte 1901 als Erster Funksignale über den Atlantik?",
+        "answers": [
+            "Heinrich Hertz",
+            "Nikola Tesla",
+            "Samuel Morse",
+            "Guglielmo Marconi"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📡 Das Signal war der Morsebuchstabe S – drei kurze Töne.",
+        "hint": "Ein Italiener – ohne ihn gäbe es kein Radio."
+    },
+    {
+        "id": "q1167",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Bertha Benz fuhr 1888 als Erste eine lange Strecke mit dem Auto. Wo tankte sie?",
+        "answers": [
+            "An einer Tankstelle",
+            "Beim Bäcker",
+            "In einer Apotheke",
+            "In einer Kirche"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⛽ Tankstellen gab es noch nicht – Benzin verkauften Apotheken als Reinigungsmittel. Die Stadtapotheke Wiesloch gilt als erste Tankstelle der Welt.",
+        "hint": "Dort gab es Benzin damals als Fleckenentferner."
+    },
+    {
+        "id": "q1169",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "erfindungen",
+        "question": "Wie hieß das erste geklonte Säugetier (1996)?",
+        "answers": [
+            "Die Hündin Laika",
+            "Die Kuh Elsa",
+            "Das Schaf Dolly",
+            "Das Schwein Babe"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🐑 Dolly kam in Schottland zur Welt und wurde über sechs Jahre alt.",
+        "hint": "Es machte 'Mäh'."
+    },
+    {
+        "id": "er2_001",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was wurde zuerst erfunden – das Rad oder das Auto?",
+        "answers": [
+            "Das Auto",
+            "Beide gleichzeitig",
+            "Das Rad",
+            "Keins von beiden"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🛞 Das Rad gibt es seit über 5.000 Jahren – das Auto erst seit 1886.",
+        "hint": "Ein Auto braucht das andere, um zu fahren."
+    },
+    {
+        "id": "er2_002",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was benutzten die Menschen vor der Glühbirne für Licht?",
+        "answers": [
+            "Taschenlampen",
+            "Kerzen und Öllampen",
+            "Handys",
+            "Leuchtstäbe"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🕯️ Lange Zeit war Licht teuer – viele gingen einfach mit der Sonne schlafen.",
+        "hint": "Dafür braucht man eine Flamme."
+    },
+    {
+        "id": "er2_003",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung aus Deutschland stammt aus dem Jahr 1879 und fährt mit Strom?",
+        "answers": [
+            "Das Elektroauto",
+            "Die Straßenbahn mit Pferden",
+            "Die elektrische Eisenbahn",
+            "Das E-Bike"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚆 Werner von Siemens zeigte 1879 in Berlin die erste elektrische Lok.",
+        "hint": "Werner von Siemens zeigte sie in Berlin – sie fährt auf Schienen."
+    },
+    {
+        "id": "er2_004",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Wofür hat man den Kühlschrank erfunden?",
+        "answers": [
+            "Damit Getränke warm werden",
+            "Damit Brot schneller backt",
+            "Damit Essen länger frisch bleibt",
+            "Damit Pflanzen wachsen"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🧊 Vorher kühlte man mit Eisblöcken aus Seen oder in kalten Kellern.",
+        "hint": "Milch und Wurst kommen hinein."
+    },
+    {
+        "id": "er2_005",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was ist ein Patent?",
+        "answers": [
+            "Ein Preis für die beste Erfindung",
+            "Ein Werkzeug für Erfinder",
+            "Ein Schutz, damit niemand die Erfindung kopiert",
+            "Ein Buch über Erfindungen"
+        ],
+        "correct": 2,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "📜 Mit einem Patent darf nur der Erfinder seine Idee eine Zeit lang verkaufen.",
+        "hint": "Es schützt die Idee vor Nachmachern."
+    },
+    {
+        "id": "er2_006",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welches Spielzeug kommt aus Dänemark und besteht aus bunten Steinen?",
+        "answers": [
+            "Playmobil",
+            "Barbie",
+            "Monopoly",
+            "LEGO"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🧱 'LEGO' kommt vom Dänischen 'leg godt' – 'spiel gut'.",
+        "hint": "Man steckt Steine mit Noppen zusammen."
+    },
+    {
+        "id": "er2_007",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Wer erfand die Blindenschrift aus fühlbaren Punkten?",
+        "answers": [
+            "Louis Braille",
+            "Samuel Morse",
+            "Johannes Gutenberg",
+            "Helen Keller"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "⠃ Louis Braille war selbst blind und erfand die Schrift mit nur 15 Jahren.",
+        "hint": "Er war selbst blind und erst 15 Jahre alt."
+    },
+    {
+        "id": "er2_008",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung von 1885 ist der Vorläufer des Motorrads?",
+        "answers": [
+            "Das Hochrad",
+            "Der Reitwagen von Gottlieb Daimler",
+            "Die Vespa",
+            "Der Tretroller"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🏍️ Daimlers Reitwagen hatte Holzräder und fuhr etwa 12 km/h.",
+        "hint": "Ein Holzgestell mit Motor – man saß darauf wie auf einem Pferd."
+    },
+    {
+        "id": "er2_009",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was erfand der Däne Ole Kirk Christiansen?",
+        "answers": [
+            "Den Zauberwürfel",
+            "Playmobil",
+            "LEGO",
+            "Die Modelleisenbahn"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🧱 Ole Kirk Christiansen war Tischler und baute zuerst Holzspielzeug.",
+        "hint": "Bunte Steine mit Noppen."
+    },
+    {
+        "id": "er2_010",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welches Getränk wurde 1886 von einem Apotheker als Medizin erfunden?",
+        "answers": [
+            "Fanta",
+            "Apfelschorle",
+            "Coca-Cola",
+            "Eistee"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🥤 John Pemberton verkaufte Coca-Cola zuerst in einer Apotheke gegen Kopfschmerzen.",
+        "hint": "Eine braune Limo mit rotem Etikett."
+    },
+    {
+        "id": "er2_011",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung aus Japan isst man oft schnell und heiß aus dem Becher?",
+        "answers": [
+            "Sushi",
+            "Instant-Nudeln",
+            "Reiswaffeln",
+            "Tofu"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🍜 Momofuku Ando erfand 1958 die Instant-Nudeln – heute isst man weltweit über 100 Milliarden Portionen im Jahr.",
+        "hint": "Nur heißes Wasser drüber – fertig."
+    },
+    {
+        "id": "er2_012",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welches Fahrzeug fährt mit nur einem Rad?",
+        "answers": [
+            "Das Tandem",
+            "Das Einrad",
+            "Das Dreirad",
+            "Der Roller"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🎪 Einradfahren sieht man oft im Zirkus – man braucht viel Gleichgewicht.",
+        "hint": "Im Namen steckt die Zahl."
+    },
+    {
+        "id": "er2_013",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was erfand der Deutsche Karl Benz NICHT?",
+        "answers": [
+            "Ein Auto mit Motor",
+            "Das Fahrrad",
+            "Einen Benzinmotor",
+            "Ein Auto mit drei Rädern"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚲 Das Fahrrad geht auf Karl Drais zurück – Benz' erstes Auto hatte übrigens drei Räder.",
+        "hint": "Das hatte ein anderer Karl erfunden: Karl Drais."
+    },
+    {
+        "id": "er2_014",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Woraus waren die ersten Zahnbürsten?",
+        "answers": [
+            "Aus Plastik",
+            "Aus Gummi",
+            "Aus Tierborsten und Knochen",
+            "Aus Metall"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🪥 Lange nutzte man Schweineborsten – Kunststoffborsten gibt es erst seit 1938.",
+        "hint": "Plastik gab es damals noch nicht."
+    },
+    {
+        "id": "er2_015",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Wofür wurde das Smartphone mit Touchscreen berühmt?",
+        "answers": [
+            "Man bedient es mit Tasten",
+            "Man bedient es mit dem Finger",
+            "Man bedient es mit einem Joystick",
+            "Man bedient es nur mit der Stimme"
+        ],
+        "correct": 1,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "📱 2007 machte das iPhone den Touchscreen für alle normal.",
+        "hint": "Wischen und tippen."
+    },
+    {
+        "id": "er2_016",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung hilft Autos, nachts zu sehen, was vorne ist?",
+        "answers": [
+            "Scheinwerfer",
+            "Rückspiegel",
+            "Hupe",
+            "Scheibenwischer"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "💡 Die ersten Autolampen waren Kerzen oder Gaslampen.",
+        "hint": "Sie leuchten vorne am Auto."
+    },
+    {
+        "id": "er2_017",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was zeigt ein Kompass an?",
+        "answers": [
+            "Die Himmelsrichtung Norden",
+            "Die Uhrzeit",
+            "Die Temperatur",
+            "Die Geschwindigkeit"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🧭 Die Nadel richtet sich nach dem Magnetfeld der Erde aus – erfunden wurde der Kompass in China.",
+        "hint": "Die Nadel zeigt immer in dieselbe Richtung."
+    },
+    {
+        "id": "er2_018",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung bringt dich im Hochhaus nach oben, ohne Treppe?",
+        "answers": [
+            "Die Rolltreppe",
+            "Die Seilbahn",
+            "Der Kran",
+            "Der Aufzug"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🛗 Elisha Otis erfand 1853 eine Bremse, damit Aufzüge nicht abstürzen – erst dann gab es Hochhäuser.",
+        "hint": "Man drückt einen Knopf mit der Stockwerk-Zahl."
+    },
+    {
+        "id": "er2_019",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was braucht ein Windrad, um Strom zu machen?",
+        "answers": [
+            "Regen",
+            "Sonne",
+            "Schnee",
+            "Wind"
+        ],
+        "correct": 3,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🌬️ Der Wind dreht die Flügel – ein Generator macht daraus Strom.",
+        "hint": "Die Antwort steckt im Namen."
+    },
+    {
+        "id": "er2_020",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was hat ein Toaster, damit das Brot von selbst hochspringt?",
+        "answers": [
+            "Einen Magneten",
+            "Einen Ventilator",
+            "Einen Motor",
+            "Eine Feder"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🍞 Eine Feder und eine Zeitschaltung lassen das Brot hochspringen.",
+        "hint": "Sie springt zurück, wenn man sie loslässt."
+    },
+    {
+        "id": "er2_021",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welches Land hat die meisten Patente angemeldet?",
+        "answers": [
+            "Deutschland",
+            "Japan",
+            "Frankreich",
+            "China"
+        ],
+        "correct": 3,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "📈 China meldet heute mehr Patente an als jedes andere Land – vor den USA und Japan.",
+        "hint": "Das Land mit der Chinesischen Mauer."
+    },
+    {
+        "id": "er2_022",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was ist ein Prototyp?",
+        "answers": [
+            "Ein besonders teures Auto",
+            "Das erste Testmodell einer Erfindung",
+            "Ein Preis für Erfinder",
+            "Eine Bauanleitung"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🛠️ Am Prototyp testet man, ob die Idee funktioniert – danach wird verbessert.",
+        "hint": "Erst testen, dann bauen."
+    },
+    {
+        "id": "er2_023",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welcher Flaschenverschluss aus Metall wurde 1892 erfunden?",
+        "answers": [
+            "Der Glasstöpsel",
+            "Der Kronkorken",
+            "Der Naturkorken",
+            "Der Holzdeckel"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🍾 Der Kronkorken wurde 1892 vom Amerikaner William Painter erfunden – er hat 21 Zacken.",
+        "hint": "Er hat viele kleine Zacken am Rand."
+    },
+    {
+        "id": "er2_024",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Mit welchem Gerät flog man zuerst ohne Motor durch die Luft – wie Otto Lilienthal?",
+        "answers": [
+            "Mit einem Hubschrauber",
+            "Mit einem Gleitflieger",
+            "Mit einem Fallschirm",
+            "Mit einer Rakete"
+        ],
+        "correct": 1,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🪽 Otto Lilienthal machte ab 1891 über 2.000 Gleitflüge – er war ein Vorbild für die Brüder Wright.",
+        "hint": "Man springt von einem Hügel und gleitet."
+    },
+    {
+        "id": "er2_025",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung von Thomas Edison konnte zum ersten Mal Töne aufnehmen?",
+        "answers": [
+            "Das Telefon",
+            "Das Radio",
+            "Das Mikrofon",
+            "Der Phonograph"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🔊 1877 nahm Edison 'Mary had a little lamb' auf – die erste Tonaufnahme, die man wieder abspielen konnte.",
+        "hint": "'Phono' heißt Ton, 'graph' heißt schreiben."
+    },
+    {
+        "id": "er2_026",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was schützt Radfahrer am Kopf?",
+        "answers": [
+            "Der Helm",
+            "Die Mütze",
+            "Die Sonnenbrille",
+            "Der Schal"
+        ],
+        "correct": 0,
+        "difficulty": "leicht",
+        "points": 10,
+        "explanation": "🚴 Ein Helm schützt bei Stürzen den Kopf – Pflicht ist er in Deutschland nicht, aber sehr schlau.",
+        "hint": "Man trägt ihn auf dem Kopf und er ist hart."
+    },
+    {
+        "id": "er2_027",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung kann ohne Fahrer fahren und wird gerade getestet?",
+        "answers": [
+            "Die Dampflok",
+            "Das Hoverboard",
+            "Der Roller",
+            "Das selbstfahrende Auto"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🤖 Selbstfahrende Autos nutzen Kameras, Radar und Computer, um die Straße zu erkennen.",
+        "hint": "Kameras und Computer steuern es."
+    },
+    {
+        "id": "er2_028",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung hilft dir, im Dunkeln Fotos von Tieren zu machen?",
+        "answers": [
+            "Die Wildkamera",
+            "Die Lupe",
+            "Das Fernglas",
+            "Der Kompass"
+        ],
+        "correct": 0,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "📷 Wildkameras lösen durch Bewegung aus und machen Fotos mit unsichtbarem Infrarotlicht.",
+        "hint": "Sie hängt am Baum und löst bei Bewegung aus."
+    },
+    {
+        "id": "er2_029",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welche Erfindung wurde zuerst gemacht?",
+        "answers": [
+            "Das Telefon",
+            "Die Brille",
+            "Die Glühbirne",
+            "Das Fahrrad"
+        ],
+        "correct": 1,
+        "difficulty": "schwer",
+        "points": 15,
+        "explanation": "👓 Brillen gibt es schon seit etwa 1280 in Italien.",
+        "hint": "Sie ist über 700 Jahre alt."
+    },
+    {
+        "id": "er2_030",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Was misst ein Tachometer im Auto?",
+        "answers": [
+            "Den Reifendruck",
+            "Die Temperatur draußen",
+            "Die Geschwindigkeit",
+            "Den Ölstand"
+        ],
+        "correct": 2,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🚗 Der Tacho zeigt, wie schnell man fährt – in km/h.",
+        "hint": "Er zeigt km/h an."
+    },
+    {
+        "id": "er2_031",
+        "category": "spass_erfindungen",
+        "area": "spass",
+        "subject": "wissen",
+        "question": "Welches Material erfanden Chemiker, aus dem heute viele Spielzeuge sind?",
+        "answers": [
+            "Stahl",
+            "Keramik",
+            "Bronze",
+            "Kunststoff (Plastik)"
+        ],
+        "correct": 3,
+        "difficulty": "mittel",
+        "points": 10,
+        "explanation": "🧪 Kunststoff ist leicht und billig – aber schwer abbaubar. Deshalb ist Recycling so wichtig.",
+        "hint": "Daraus sind auch LEGO-Steine."
+    }
 ];
 
 if (typeof window !== "undefined") window.SPASS_ERFINDUNGEN_QUESTIONS = SPASS_ERFINDUNGEN_QUESTIONS;

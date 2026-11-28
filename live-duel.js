@@ -329,12 +329,19 @@
                 if (typeof hinweisFragenPoolDuennt === "function") hinweisFragenPoolDuennt(questions.length, qCount);
                 if (questions.length < 3) showToast("Nur " + questions.length + " Fragen gefunden – Runde wird kürzer.", "error");
                 if (typeof merkeThemaStreak === "function" && keys) merkeThemaStreak(keys);
+                let questionsByLevel = null;
+                if (ldAltersModusGewaehlt()) {
+                    questionsByLevel = ldBaueStufenFragen(keys, qCount);
+                    if (!questionsByLevel) showToast("Dieses Thema hat keine Altersstufen – alle bekommen dieselben Fragen.", "info");
+                }
                 lobbyData = {
                     type: "quiz",
                     status: "waiting",
                     category: keys[0],
                     categories: keys,
-                    questions,
+                    altersModus: !!questionsByLevel,
+                    questionsByLevel: questionsByLevel,
+                    questions: questionsByLevel ? questionsByLevel.mittel : questions,
                     currentIndex: 0,
                     answerSeconds: parseInt(document.getElementById("live-duel-speed").value) || 20,
                     createdBy: activePlayerKey,
@@ -343,6 +350,7 @@
             }
             lobbyData.players[activePlayerKey] = {
                 name: currentPlayer.name,
+                stufe: ldStufeFuerProfil(currentPlayer),
                 score: 0,
                 hasAnswered: false,
                 lastAnswer: null,
@@ -385,6 +393,7 @@
                     const joinUpdate = {
                         [`players.${activePlayerKey}`]: {
                             name: currentPlayer.name,
+                            stufe: ldStufeFuerProfil(currentPlayer),
                             score: 0,
                             hasAnswered: false,
                             lastAnswer: null,
@@ -884,8 +893,97 @@
                             </div>`;
         }
 
+        // ============================================================
+        // FRAGEN NACH ALTER (optional, beim Erstellen auswählbar)
+        // Jeder Spieler bekommt Fragen seiner Stufe: bis 9 Jahre leicht,
+        // 10–13 mittel, ab 14 schwer. Alle spielen dasselbe Thema und
+        // dieselbe Anzahl Fragen. Ohne Altersmodus: wie bisher.
+        // ============================================================
+        const LD_STUFEN = ["leicht", "mittel", "schwer"];
+        const LD_STUFE_TEXT = { leicht: "🟢 leicht", mittel: "🟡 mittel", schwer: "🔴 schwer" };
+
+        function ldStufeFuerProfil(p) {
+            if (!p) return "mittel";
+            let alter = (typeof ageFromBirthday === "function") ? ageFromBirthday(p.birthday) : null;
+            if (alter === null && p.ageType === "alter") {
+                const a = parseInt(p.age, 10);
+                if (!isNaN(a)) alter = a;
+            }
+            if (alter === null) {
+                const g = (typeof playerGrade === "function") ? playerGrade(p) : null;
+                if (g) alter = g + 5; // Klasse 1 ≈ 6 Jahre
+            }
+            if (alter === null) return p.profileRole === "eltern" ? "schwer" : "mittel";
+            if (alter <= 9) return "leicht";
+            if (alter <= 13) return "mittel";
+            return "schwer";
+        }
+        window.ldStufeFuerProfil = ldStufeFuerProfil;
+
+        // Baut für jede Stufe gleich viele Fragen. Fehlen Fragen einer Stufe,
+        // wird mit der Nachbarstufe aufgefüllt (leicht ← mittel ← schwer).
+        // Rückgabe null, wenn das Thema gar keine Stufen-Unterschiede hat.
+        function ldBaueStufenFragen(keys, qCount) {
+            const pool = (typeof buildMixedQuestions === "function")
+                ? buildMixedQuestions(keys, 9999)
+                : prepareQuestions((questionsForKey(keys[0]) || []).slice().sort(() => Math.random() - 0.5));
+            const nachStufe = { leicht: [], mittel: [], schwer: [] };
+            pool.forEach(function (q) {
+                const d = LD_STUFEN.indexOf(q.difficulty) >= 0 ? q.difficulty : "mittel";
+                nachStufe[d].push(q);
+            });
+            const belegt = LD_STUFEN.filter(function (s) { return nachStufe[s].length > 0; });
+            if (belegt.length < 2) return null;
+            const reihenfolge = {
+                leicht: ["leicht", "mittel", "schwer"],
+                mittel: ["mittel", "leicht", "schwer"],
+                schwer: ["schwer", "mittel", "leicht"]
+            };
+            const out = {};
+            LD_STUFEN.forEach(function (s) {
+                const liste = [];
+                const gesehen = new Set();
+                reihenfolge[s].forEach(function (quelle) {
+                    nachStufe[quelle].forEach(function (q) {
+                        if (liste.length >= qCount) return;
+                        const k = q.id || q.question;
+                        if (gesehen.has(k)) return;
+                        gesehen.add(k);
+                        liste.push(q);
+                    });
+                });
+                out[s] = liste;
+            });
+            const n = Math.min(out.leicht.length, out.mittel.length, out.schwer.length);
+            if (n < 1) return null;
+            LD_STUFEN.forEach(function (s) { out[s] = out[s].slice(0, n); });
+            return out;
+        }
+
+        function ldSpielerStufe(data, key) {
+            const p = data && data.players && data.players[key];
+            const s = p && p.stufe;
+            return LD_STUFEN.indexOf(s) >= 0 ? s : "mittel";
+        }
+
+        // Die Frage, die DIESER Spieler gerade sieht.
+        function ldFrageFuer(data, key) {
+            if (!data) return null;
+            const i = data.currentIndex || 0;
+            if (data.altersModus && data.questionsByLevel) {
+                const liste = data.questionsByLevel[ldSpielerStufe(data, key)];
+                if (Array.isArray(liste) && liste[i]) return liste[i];
+            }
+            return data.questions ? data.questions[i] : null;
+        }
+        window.ldFrageFuer = ldFrageFuer;
+
+        function ldAltersModusGewaehlt() {
+            return !!(document.getElementById("live-duel-alters-modus") || {}).checked;
+        }
+
         function renderLiveDuelQuizPlay(data) {
-            const q = data.questions && data.questions[data.currentIndex];
+            const q = ldFrageFuer(data, activePlayerKey);
             if (!q || !Array.isArray(q.answers)) {
                 document.getElementById("live-duel-play-content").innerHTML =
                     `<div class="glass-card p-5 text-center text-sm text-gray-300">Fragen werden geladen …</div>`;
@@ -901,7 +999,7 @@
             const ruleHtml = (data.currentIndex === 0) ? `<p class="text-[11px] text-gray-500">Regel: Schnell und richtig tippen – Erster bekommt Bonus.</p>` : "";
             document.getElementById("live-duel-play-content").innerHTML = `
                             <div class="glass-card p-5 text-center space-y-4 shadow-lg">
-                                <div class="text-xs text-gray-400 font-bold">Frage ${data.currentIndex + 1}/${data.questions.length}</div>
+                                <div class="text-xs text-gray-400 font-bold">Frage ${data.currentIndex + 1}/${data.questions.length}${data.altersModus ? ` · ${LD_STUFE_TEXT[ldSpielerStufe(data, activePlayerKey)]}` : ""}</div>
                                 ${ruleHtml}${awayHtml}
                                 ${(q.grafik && String(q.grafik).indexOf("<svg") === 0)
                                     ? `<div class="mx-auto max-w-xs">${q.grafik}</div>`
@@ -1636,12 +1734,14 @@
             if (data.type === "quiz") {
                 const q = data.questions[data.currentIndex];
                 const correct = q.correct;
+                const korrektFuer = function (k) { const fq = ldFrageFuer(data, k); return fq ? fq.correct : correct; };
                 const wrongNames = [];
+                const falschNachFrage = {};
 
                 let firstKey = null, firstAt = Infinity;
                 Object.keys(players).forEach(key => {
                     if (players[key].pending) return;
-                    if (players[key].lastAnswer === correct && players[key].answeredAt && players[key].answeredAt < firstAt) {
+                    if (players[key].lastAnswer === korrektFuer(key) && players[key].answeredAt && players[key].answeredAt < firstAt) {
                         firstAt = players[key].answeredAt;
                         firstKey = key;
                     }
@@ -1649,7 +1749,7 @@
 
                 Object.keys(players).forEach(key => {
                     if (players[key].pending) return;
-                    const isRight = players[key].lastAnswer === correct;
+                    const isRight = players[key].lastAnswer === korrektFuer(key);
                     if (isRight) {
                         players[key].answerStreak = (players[key].answerStreak || 0) + 1;
                         const isFirst = (key === firstKey);
@@ -1665,18 +1765,23 @@
                         players[key].lastRoundPoints = 0;
                         players[key].lastRoundDetail = "";
                         wrongNames.push(players[key].name);
+                        const fq = ldFrageFuer(data, key) || q;
+                        const fk = fq.id || fq.question;
+                        if (!falschNachFrage[fk]) falschNachFrage[fk] = { q: fq, names: [] };
+                        falschNachFrage[fk].names.push(players[key].name);
                     }
                 });
 
                 const review = Array.isArray(data.review) ? data.review : [];
-                if (wrongNames.length > 0) {
+                Object.keys(falschNachFrage).forEach(function (fk) {
+                    const e = falschNachFrage[fk];
                     review.push({
-                        question: q.question,
-                        correctAnswer: q.answers[correct],
-                        explanation: q.explanation || "",
-                        wrongNames
+                        question: e.q.question,
+                        correctAnswer: e.q.answers[e.q.correct],
+                        explanation: e.q.explanation || "",
+                        wrongNames: e.names
                     });
-                }
+                });
                 const okQ = await ldSicherUpdate({
                     status: "reveal",
                     players,
@@ -1802,10 +1907,10 @@
             } catch (e) { }
 
             let rowsHtml = "";
-            const qReveal = isQuiz ? data.questions[data.currentIndex] : null;
-            Object.values(data.players).filter(p => !p.pending).sort((a, b) => (b.lastRoundPoints || 0) - (a.lastRoundPoints || 0)).forEach(p => {
+            Object.keys(data.players).map(k => Object.assign({ _k: k }, data.players[k])).filter(p => !p.pending).sort((a, b) => (b.lastRoundPoints || 0) - (a.lastRoundPoints || 0)).forEach(p => {
                 let icon, detail = "";
                 if (isQuiz) {
+                    const qReveal = ldFrageFuer(data, p._k);
                     icon = p.lastRoundPoints > 0 ? "✅" : "❌";
                     const labs = ["A", "B", "C", "D"];
                     if (qReveal && p.lastAnswer != null && qReveal.answers[p.lastAnswer] != null) {
@@ -1843,7 +1948,7 @@
 
             let solutionHtml = "";
             if (isQuiz) {
-                const q = data.questions[data.currentIndex];
+                const q = ldFrageFuer(data, activePlayerKey);
                 if (q) {
                     const wasRight = myData && myData.lastRoundPoints > 0;
                     solutionHtml = `
@@ -1851,7 +1956,9 @@
                     <div class="text-xs text-gray-400 font-bold mb-1">${q.question}</div>
                     <div class="text-white font-bold text-sm mb-2">Richtig war: <span class="${wasRight ? "text-emerald-300" : "text-rose-300"}">${q.answers[q.correct]}</span></div>
                     <div class="text-gray-300 text-xs">${q.explanation || ""}</div>
+                    ${typeof meldenKnopfHTML === "function" ? meldenKnopfHTML("meldeAktuelleDuellFrage()") : ""}
                 </div>`;
+                    window._ldLetzteFrage = q;
                 }
             } else if (data.currentLetters || data.currentSolution) {
                 const rack = (data.currentLetters && data.currentLetters.length && typeof scrabbleTilesHTML === "function")
@@ -2080,14 +2187,18 @@
                     if (pool.length < 3) {
                         pool = (typeof QUESTIONS_DATABASE !== "undefined" ? QUESTIONS_DATABASE : []);
                     }
-                    const questions = prepareQuestions(
+                    const _anzahl = (parseInt((document.getElementById("live-duel-count") || {}).value) || 10);
+                    const questionsByLevel = data.altersModus ? ldBaueStufenFragen([category], _anzahl) : null;
+                    const questions = questionsByLevel ? questionsByLevel.mittel : prepareQuestions(
                         pool.slice().sort(function () { return Math.random() - 0.5; })
-                            .slice(0, (parseInt((document.getElementById("live-duel-count") || {}).value) || 10))
+                            .slice(0, _anzahl)
                     );
                     if (questions.length < 3) return showToast("Zu wenige Fragen für dieses Thema!", "error");
                     await ldSicherUpdate({
                         status: "playing",
                         category,
+                        altersModus: !!questionsByLevel,
+                        questionsByLevel: questionsByLevel,
                         questions,
                         currentIndex: 0,
                         answerDeadline: null,
@@ -2454,6 +2565,7 @@
                     const questions = buildLiveVocabQuestions(checked, dir, 10);
                     if (questions.length < 3) return showToast("Zu wenige Vokabeln für diese Auswahl!", "error");
                     update = {
+                        altersModus: false, questionsByLevel: null,
                         type: "quiz", subject: "vokabel", vocabGroups: checked, vocabDir: dir, status: "playing",
                         questions, currentIndex: 0, answerDeadline: null, correctAnswer: null, players, review: [],
                         word: null, guessed: [], roundOver: false, currentLetters: null, currentSolution: null
@@ -2471,6 +2583,7 @@
                     );
                     if (questions.length < 3) return showToast("Zu wenige Fragen für dieses Thema!", "error");
                     update = {
+                        altersModus: false, questionsByLevel: null,
                         type: "quiz", subject: null, category, status: "playing", questions, currentIndex: 0,
                         answerDeadline: null, correctAnswer: null, players, review: []
                     };
@@ -3019,12 +3132,19 @@
                 if (typeof hinweisFragenPoolDuennt === "function") hinweisFragenPoolDuennt(questions.length, qCount);
                 if (questions.length < 3) showToast("Nur " + questions.length + " Fragen gefunden – Runde wird kürzer.", "error");
                 if (typeof merkeThemaStreak === "function" && keys) merkeThemaStreak(keys);
+                let questionsByLevel = null;
+                if (ldAltersModusGewaehlt()) {
+                    questionsByLevel = ldBaueStufenFragen(keys, qCount);
+                    if (!questionsByLevel) showToast("Dieses Thema hat keine Altersstufen – alle bekommen dieselben Fragen.", "info");
+                }
                 lobbyData = {
                     type: "quiz",
                     status: "waiting",
                     category: keys[0],
                     categories: keys,
-                    questions,
+                    altersModus: !!questionsByLevel,
+                    questionsByLevel: questionsByLevel,
+                    questions: questionsByLevel ? questionsByLevel.mittel : questions,
                     currentIndex: 0,
                     answerSeconds: parseInt(document.getElementById("live-duel-speed").value) || 20,
                     createdBy: activePlayerKey,
@@ -3033,6 +3153,7 @@
             }
             lobbyData.players[activePlayerKey] = {
                 name: currentPlayer.name,
+                stufe: ldStufeFuerProfil(currentPlayer),
                 score: 0,
                 hasAnswered: false,
                 lastAnswer: null,
@@ -3307,14 +3428,18 @@
                     if (pool.length < 3) {
                         pool = (typeof QUESTIONS_DATABASE !== "undefined" ? QUESTIONS_DATABASE : []);
                     }
-                    const questions = prepareQuestions(
+                    const _anzahl = (parseInt((document.getElementById("live-duel-count") || {}).value) || 10);
+                    const questionsByLevel = data.altersModus ? ldBaueStufenFragen([category], _anzahl) : null;
+                    const questions = questionsByLevel ? questionsByLevel.mittel : prepareQuestions(
                         pool.slice().sort(function () { return Math.random() - 0.5; })
-                            .slice(0, (parseInt((document.getElementById("live-duel-count") || {}).value) || 10))
+                            .slice(0, _anzahl)
                     );
                     if (questions.length < 3) return showToast("Zu wenige Fragen für dieses Thema!", "error");
                     await ldSicherUpdate({
                         status: "playing",
                         category,
+                        altersModus: !!questionsByLevel,
+                        questionsByLevel: questionsByLevel,
                         questions,
                         currentIndex: 0,
                         answerDeadline: null,

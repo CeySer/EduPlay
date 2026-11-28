@@ -56,7 +56,7 @@
             return '<button type="button" data-grund="' + g.key + '" class="fm-grund w-full text-left p-3 rounded-xl bg-white/5 border border-white/10 font-bold text-sm text-white">' + escH(g.label) + '</button>';
         }).join("");
         wrap.innerHTML =
-            '<div class="glass-card w-full max-w-md p-5 space-y-3 rounded-2xl" style="background:var(--bg-card, #1e1b4b);">' +
+            '<div class="glass-card w-full max-w-md p-5 space-y-3 rounded-2xl" style="background:var(--bg-card, #1e1b4b);height:auto;max-height:92vh;overflow-y:auto;align-self:center;">' +
             '<div class="flex items-center justify-between"><div class="font-black text-white">⚠️ Frage melden</div>' +
             '<button type="button" id="fm-zu" class="text-gray-400 text-xl leading-none px-2">×</button></div>' +
             '<div class="text-xs text-gray-400 bg-black/20 rounded-lg p-2">' + escH(q.question) + '</div>' +

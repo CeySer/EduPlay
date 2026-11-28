@@ -104,6 +104,8 @@
         function reportCurrentQuestion() {
             const q = (typeof currentQuestions !== "undefined" && typeof qIndex !== "undefined")
                 ? currentQuestions[qIndex] : null;
+            // Neuer Schnell-Dialog (frage-melden.js) – bleibt im Quiz
+            if (q && typeof meldeFrage === "function") return meldeFrage(q);
             openFeedback('quiz');
             const typeSel = document.getElementById("feedback-type");
             if (typeSel) typeSel.value = "Frage";

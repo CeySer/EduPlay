@@ -12,7 +12,7 @@
 //  würde ihn nur stören.
 // ============================================================
 
-const CACHE = 'eduplay-v129';
+const CACHE = 'eduplay-v130';
 
 // Alles, was die App zum Starten braucht. Die Fragen-Dateien landen
 // beim ersten Laden automatisch im Cache (siehe unten), damit diese
@@ -33,6 +33,7 @@ const GRUNDGERUEST = [
     './ui-common.js',
     './frage-melden.js',
     './quiz-core.js',
+    './eddi.js',
     './vocab.js',
     './duel-scrabble.js',
     './wortraten.js',

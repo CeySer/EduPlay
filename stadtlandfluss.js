@@ -37,6 +37,31 @@
     }
     const INDEX = {};
     Object.keys(WL).forEach(k => { const m = new Map(); WL[k].forEach(w => m.set(norm(w), w)); INDEX[k] = m; });
+    const FAKTEN = window.SLF_FAKTEN || {};
+    // (2) Wörter, die per Abstimmung gegolten haben, merkt sich das Familienkonto
+    let eigeneGeladen = false;
+    function eigeneRef() { return db.collection("parents").doc(currentParentUser.uid).collection("slf_eigene"); }
+    function ladeEigene() {
+        if (eigeneGeladen || typeof db === "undefined" || typeof currentParentUser === "undefined" || !currentParentUser || (typeof isAnonGuest !== "undefined" && isAnonGuest)) return;
+        eigeneGeladen = true;
+        try { eigeneRef().get().then(snap => snap.forEach(doc => {
+            const k = doc.id, l = (doc.data() || {}).woerter || [];
+            if (INDEX[k]) l.forEach(w => { if (!INDEX[k].has(norm(w))) INDEX[k].set(norm(w), w); });
+        })).catch(() => { eigeneGeladen = false; }); } catch (x) { eigeneGeladen = false; }
+    }
+    function merkeEigene(liste) {   // liste: [{kat, wort}]
+        if (!liste.length || typeof db === "undefined" || !currentParentUser || (typeof isAnonGuest !== "undefined" && isAnonGuest)) return;
+        const nachKat = {};
+        liste.forEach(x => { if (!INDEX[x.kat] || gesperrt(x.wort)) return; const w = String(x.wort).trim().replace(/^./, c => c.toUpperCase()); INDEX[x.kat].set(norm(w), w); (nachKat[x.kat] = nachKat[x.kat] || []).push(w); });
+        Object.keys(nachKat).forEach(k => eigeneRef().doc(k).set({ woerter: firebase.firestore.FieldValue.arrayUnion.apply(null, nachKat[k]) }, { merge: true }).catch(() => { }));
+    }
+    function faktFuer(woerter, kats) {
+        const mit = woerter.filter(w => FAKTEN[w]);
+        if (mit.length) { const w = rnd(mit); return { wort: w, text: FAKTEN[w] }; }
+        const pool = Object.keys(FAKTEN).filter(w => (kats || []).some(k => (WL[k] || []).indexOf(w) >= 0));
+        const w = rnd(pool.length ? pool : Object.keys(FAKTEN)); return w ? { wort: w, text: FAKTEN[w] } : null;
+    }
+    function faktHtml(f) { return f ? `<div class="slf-karte slf-fakt"><div style="font-size:1.6rem">💡</div><div><b>Wusstest du?</b><br>${e(f.text)}</div></div>` : ""; }
     function woerterMit(kat, b) { return (WL[kat] || []).filter(w => anfang(w) === b); }
     function lev(a, b) {
         if (Math.abs(a.length - b.length) > 2) return 9;
@@ -153,6 +178,11 @@
 #view-slf-tv .slf-tab{font-size:1.25rem}#view-slf-tv .slf-tab th{font-size:1rem}
 .slf-tvzeit{font-size:4rem;font-weight:900;text-align:center;color:var(--text-primary)}
 #slf-root>*+*{margin-top:14px}
+.slf-rv tr[data-rv]{visibility:hidden}.slf-rv tr.zeigen{visibility:visible}.slf-rv tr.zeigen td{animation:slfPop .45s both}
+@keyframes slfPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.slf-teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.slf-team{border:3px solid;border-radius:14px;padding:8px;text-align:center;font-weight:800;color:var(--text-primary);background:var(--bg-elevated)}.slf-team b{font-size:1.6rem}
+.slf-fakt{display:flex;gap:12px;align-items:flex-start;color:var(--text-primary);font-size:.95rem;line-height:1.4}
 .slf-leiter{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 @media(min-width:760px){.slf-leiter{grid-template-columns:minmax(0,3fr) minmax(220px,1fr)}#view-slf .slf-leiter .slf-buchstabe.slf-gross{width:220px;height:220px;font-size:8rem;border-radius:46px}#view-slf .slf-leiter .slf-tab{font-size:1.05rem}}
 .slf-qr-box{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
@@ -194,7 +224,7 @@
 
     // ---------- Startseite ----------
     function oeffne() {
-        einbauen();
+        einbauen(); ladeEigene();
         stopTimer();
         if (typeof switchView === "function") switchView("slf");
         startSeite();
@@ -245,7 +275,7 @@
 
     // ---------- Lokales Spiel ----------
     function neuLokal(modus, spieler) {
-        S = { modus, spieler, stufe: cfg.stufe, kats: katsGeordnet(), sek: cfg.sek, runden: cfg.runden, runde: 0, benutzt: [], summe: {}, verlauf: [] };
+        S = { modus, spieler, stufe: cfg.stufe, kats: katsGeordnet(), sek: cfg.sek, runden: cfg.runden, runde: 0, benutzt: [], summe: {}, verlauf: [], gespielt: [] };
         spieler.forEach(k => S.summe[k] = 0);
         naechsteRundeLokal();
     }
@@ -290,7 +320,7 @@
         const iv = setInterval(() => {
             const el = r.querySelector("#slf-rad"); if (!el) return clearInterval(iv);
             el.textContent = rnd(basis); sfx("tick");
-            if (++n > 16) { clearInterval(iv); el.textContent = b; el.classList.remove("dreht"); sfx("correct"); sprich("Buchstabe " + b); setTimeout(fertig, 900); }
+            if (++n > 16) { clearInterval(iv); el.textContent = b; el.classList.remove("dreht"); sfx("correct"); if (O.rolle !== "spieler") sprich("Buchstabe " + b); setTimeout(fertig, 900); }
         }, 90);
     }
     function formular(kats, b, opt, antw, praefix) {
@@ -359,12 +389,14 @@ ${S.offen.map((o, i) => `<div class="slf-zeile"><span><small style="color:var(--
     function ent(i, v) { S.offen[i].ent = v; pruefeLokal(); }
     function pruefFertig() {
         S.offen.forEach(o => { S.zeilen[o.k][o.kat].gilt = o.ent; S.zeilen[o.k][o.kat].status = o.ent ? "geprueft" : "abgelehnt"; });
+        merkeEigene(S.offen.filter(o => o.ent).map(o => ({ kat: o.kat, wort: o.wort })));
         rundeLokalErgebnis();
     }
     function rundeLokalErgebnis() {
         const pkt = punkte(S.zeilen, S.kats);
         Object.keys(pkt).forEach(k => S.summe[k] += pkt[k]);
         S.verlauf.push({ b: S.b, pkt });
+        S.spieler.forEach(k => k !== EDDI && S.kats.forEach(kat => { const z = S.zeilen[k][kat]; if (z && z.gilt) S.gespielt.push(z.wort); }));
         const letzte = S.runde >= S.runden;
         const r = root();
         r.innerHTML = `<div class="slf-karte"><div class="slf-kopf"><span>Runde ${S.runde}/${S.runden}</span><span>Buchstabe ${S.b}</span></div>
@@ -379,8 +411,9 @@ ${tabelle(S.zeilen, S.kats, S.spieler.map(k => ({ k, name: profilName(k) })), pk
     function endeLokal() {
         const liste = S.spieler.map(k => ({ k, name: profilName(k), p: S.summe[k] })).sort((a, b) => b.p - a.p);
         liste.forEach((x, i) => { if (x.k !== EDDI && typeof awardXPToProfile === "function") { try { awardXPToProfile(x.k, i === 0 ? 15 : 5); } catch (y) { } } });
-        zeige(siegerHtml(liste, '<button class="slf-btn" onclick="SLF._nochmalLokal()">🔁 Nochmal</button><button class="slf-btn grau" style="margin-top:8px" onclick="SLF._startSeite()">Zur Auswahl</button>'));
+        zeige(siegerHtml(liste, '<button class="slf-btn" onclick="SLF._nochmalLokal()">🔁 Nochmal</button><button class="slf-btn grau" style="margin-top:8px" onclick="SLF._startSeite()">Zur Auswahl</button>') + faktHtml(faktFuer(S.gespielt, S.kats)));
         jubel(liste[0].k !== EDDI);
+        sprich(liste[0].k === EDDI ? "Eddi gewinnt! Beim nächsten Mal schaffst du es!" : liste[0].name + " gewinnt!");
     }
     function nochmalLokal() { neuLokal(S.modus, S.spieler); }
     function jubel(gross) { sfx("win"); try { if (gross && typeof confetti === "function") confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch (x) { } }
@@ -393,17 +426,32 @@ ${tabelle(S.zeilen, S.kats, S.spieler.map(k => ({ k, name: profilName(k) })), pk
         const sym = z.gilt ? "" : (ZEICHEN[z.status] || "✗") + " ";
         return `<span style="${z.gilt ? "" : "text-decoration:line-through;color:var(--text-muted)"}">${sym}${w}</span><br><span class="slf-pkt p${z.pkt || 0}">${z.pkt || 0}</span>`;
     }
-    function tabelle(zeilen, kats, spieler, pkt, summe) {
-        return `<div style="overflow-x:auto"><table class="slf-tab"><tr><th></th>${spieler.map(s => `<th>${e(s.name)}</th>`).join("")}</tr>
-${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);white-space:nowrap">${e(KAT[k])}</td>${spieler.map(s => `<td>${zelle((zeilen[s.k] || {})[k])}</td>`).join("")}</tr>`).join("")}
-<tr><td style="font-weight:900">Runde</td>${spieler.map(s => `<td style="font-weight:900">+${pkt[s.k] || 0}</td>`).join("")}</tr>
-<tr><td style="font-weight:900">Gesamt</td>${spieler.map(s => `<td style="font-weight:900;color:var(--accent)">${summe[s.k] || 0}</td>`).join("")}</tr></table></div>
+    function tabelle(zeilen, kats, spieler, pkt, summe, opt) {
+        opt = opt || {};
+        const zelleD = (i) => ` style="animation-delay:${(i * 0.3).toFixed(1)}s"`;
+        return `<div style="overflow-x:auto"><table class="slf-tab ${opt.rv ? "slf-rv" : ""}"><tr><th></th>${spieler.map(s => `<th>${e(s.name)}</th>`).join("")}</tr>
+${kats.map((k, ki) => `<tr data-rv="${ki}"><td style="font-weight:800;color:var(--text-secondary);white-space:nowrap">${e(KAT[k])}</td>${spieler.map((s, i) => `<td${zelleD(i)}>${zelle((zeilen[s.k] || {})[k])}</td>`).join("")}</tr>`).join("")}
+<tr data-rv="${kats.length}"><td style="font-weight:900">Runde</td>${spieler.map(s => `<td style="font-weight:900">+${pkt[s.k] || 0}${opt.bonus === s.k ? " ⚡" : ""}</td>`).join("")}</tr>
+<tr data-rv="${kats.length}"><td style="font-weight:900">Gesamt</td>${spieler.map(s => `<td style="font-weight:900;color:var(--accent)">${summe[s.k] || 0}</td>`).join("")}</tr></table></div>
+${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-weight:800">⚡ ${e(opt.bonusName)} war als Erstes fertig und hatte alles richtig: +2 Tempo-Bonus</div>` : ""}
 <div class="slf-sub" style="margin-top:6px">⚠️ falscher Buchstabe / zu kurz · 🚫 nicht erlaubt · ✗ abgelehnt</div>`;
     }
-    function siegerHtml(liste, knoepfe) {
+    const TEAMS = { rot: { name: "Team Rot", icon: "🔴", farbe: "#ef4444" }, blau: { name: "Team Blau", icon: "🔵", farbe: "#3b82f6" } };
+    function teamStand(d, abzug) {
+        const t = { rot: 0, blau: 0 }; let an = false;
+        Object.keys(d.players || {}).forEach(k => { const tm = d.players[k].team; if (TEAMS[tm]) { an = true; t[tm] += (d.players[k].punkte || 0) - ((abzug || {})[k] || 0); } });
+        return an ? t : null;
+    }
+    function teamSieger(t) { return t.rot === t.blau ? null : (t.rot > t.blau ? "rot" : "blau"); }
+    function teamHtml(t, gross) {
+        if (!t) return "";
+        const s = teamSieger(t);
+        return `<div class="slf-teams">${["rot", "blau"].map(k => `<div class="slf-team" style="border-color:${TEAMS[k].farbe};${gross && s === k ? "box-shadow:0 0 0 3px " + TEAMS[k].farbe : ""}"><div>${TEAMS[k].icon} ${TEAMS[k].name}</div><b>${t[k]}</b></div>`).join("")}</div>`;
+    }
+    function siegerHtml(liste, knoepfe, titel) {
         const med = ["🥇", "🥈", "🥉"];
-        return `<div class="slf-karte" style="text-align:center"><div style="font-size:3rem">🏆</div><div class="slf-h">${e(liste[0].name)} gewinnt!</div>
-<div style="margin:14px 0">${liste.map((x, i) => `<div class="slf-zeile"><span>${med[i] || (i + 1) + "."} ${e(x.name)}</span><span>${x.p} P.</span></div>`).join("")}</div>${knoepfe || ""}</div>`;
+        return `<div class="slf-karte" style="text-align:center"><div style="font-size:3rem">🏆</div><div class="slf-h">${e(titel || (liste[0].name + " gewinnt!"))}</div>
+<div style="margin:14px 0">${liste.map((x, i) => `<div class="slf-zeile"><span>${med[i] || (i + 1) + "."} ${x.team && TEAMS[x.team] ? TEAMS[x.team].icon + " " : ""}${e(x.name)}</span><span>${x.p} P.</span></div>`).join("")}</div>${knoepfe || ""}</div>`;
     }
 
     // ============================================================
@@ -443,6 +491,7 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
             else { code = neuerCode(); ref = lobbyRef(code); await ref.set(bau(code)); }
             try { localStorage.setItem("slfLeiter", code); } catch (x) { }
             if (!gast()) zeiger().doc(code).set({ code, createdByName: name, createdAt: Date.now(), hostLastSeen: Date.now(), status: "lobby" }).catch(() => { });
+            ladeEigene();
             verbinde(ref, "leiter");
         } catch (x) { console.warn(x); toast("Runde konnte nicht erstellt werden.", "error"); }
     }
@@ -498,7 +547,8 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
     }
     function trenne() {
         if (O.unsub) { try { O.unsub(); } catch (x) { } }
-        [O.beat, O.tick].forEach(t => t && clearInterval(t));
+        [O.beat, O.tick, O.rvTimer].forEach(t => t && clearInterval(t));
+        O.rvTimer = null; O.rvRunde = null;
         if (O.sync) clearTimeout(O.sync);
         O.unsub = O.beat = O.tick = O.sync = null;
         O.ref = null; O.data = null; O.rolle = null;
@@ -543,6 +593,7 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
         await sendePuffer();
         const d = O.data; if (!d) return;
         const u = {}; u["players." + ich() + ".fertig"] = true;
+        if (d.stoppAn === false && !d.erster) u.erster = ich();
         if (!d.stopp && d.stoppAn !== false) { u.stopp = { name: (d.players[ich()] || {}).name || "", zeit: Date.now() }; u.deadline = Math.min(d.deadline, Date.now() + STOPP_REST_MS); }
         O.ref.update(u).catch(() => { });
     }
@@ -550,7 +601,7 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
         const d = O.data; if (!d) return;
         if (!aktiveSpieler(d).length) return toast("Es ist noch niemand beigetreten.", "error");
         const b = waehleBuchstaben(d.stufe, d.kats, d.benutzt || []);
-        const u = { status: "schreiben", runde: (d.runde || 0) + 1, buchstabe: b, benutzt: (d.benutzt || []).concat([b]), deadline: Date.now() + d.sek * 1000 + 3000, stopp: null, optionen: d.stufe === "klein" ? bauOptionen(d.kats, b) : null, ergebnis: null, pruefliste: null };
+        const u = { status: "schreiben", runde: (d.runde || 0) + 1, buchstabe: b, benutzt: (d.benutzt || []).concat([b]), deadline: Date.now() + d.sek * 1000 + 3000, stopp: null, erster: null, optionen: d.stufe === "klein" ? bauOptionen(d.kats, b) : null, ergebnis: null, pruefliste: null };
         Object.keys(d.players).forEach(k => { u["players." + k + ".antworten"] = {}; u["players." + k + ".fertig"] = false; u["players." + k + ".stimmen"] = {}; });
         await O.ref.update(u).catch(x => console.warn(x));
     }
@@ -604,20 +655,25 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
             c.gilt = ja >= nein; c.status = c.gilt ? "geprueft" : "abgelehnt";
         }));
         const pkt = punkte(z, d.kats);
-        const u = { status: "ergebnis", ergebnisZeit: Date.now(), ergebnis: { buchstabe: d.buchstabe, zeilen: z, pkt } };
+        let bonus = null;
+        if (d.stoppAn === false && d.erster && z[d.erster] && d.kats.every(k => z[d.erster][k].gilt)) { bonus = d.erster; pkt[bonus] += 2; }
+        const neuGespielt = [];
+        Object.keys(z).forEach(k => d.kats.forEach(kat => { if (z[k][kat].gilt) neuGespielt.push(z[k][kat].wort); }));
+        if (mitStimmen && O.rolle === "leiter") merkeEigene(Object.keys(z).reduce((a, k) => a.concat(d.kats.filter(kat => z[k][kat].status === "geprueft").map(kat => ({ kat, wort: z[k][kat].wort }))), []));
+        const u = { status: "ergebnis", ergebnisZeit: Date.now(), ergebnis: { buchstabe: d.buchstabe, zeilen: z, pkt, bonus }, gespielt: (d.gespielt || []).concat(neuGespielt).slice(-200) };
         Object.keys(pkt).forEach(k => { if (d.players[k]) u["players." + k + ".punkte"] = (d.players[k].punkte || 0) + pkt[k]; });
         await O.ref.update(u);
     }
     async function onlineWeiter() {
         const d = O.data; if (!d) return;
-        if (d.runde >= d.runden) await O.ref.update({ status: "ende" });
+        if (d.runde >= d.runden) await O.ref.update({ status: "ende", fakt: faktFuer(d.gespielt || [], d.kats) });
         else await onlineStart();
     }
     async function pruefenBeenden() { const d = O.data; if (d && d.status === "pruefen") await berechne(d, true); }
     async function rundeBeenden() { const d = O.data; if (d && d.status === "schreiben") await O.ref.update({ deadline: Date.now() - 1600 }); }
     async function onlineNochmal() {
         const d = O.data; if (!d) return;
-        const u = { status: "lobby", runde: 0, benutzt: [], ergebnis: null, pruefliste: null, stopp: null };
+        const u = { status: "lobby", runde: 0, benutzt: [], ergebnis: null, pruefliste: null, stopp: null, gespielt: [], fakt: null, erster: null };
         Object.keys(d.players).forEach(k => { u["players." + k + ".punkte"] = 0; u["players." + k + ".antworten"] = {}; u["players." + k + ".fertig"] = false; });
         await O.ref.update(u);
     }
@@ -626,7 +682,20 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
         const u = {}; u["players." + ich() + ".stimmen." + id] = v;
         O.ref.update(u).catch(() => { });
     }
-    function rangliste(d) { return Object.keys(d.players).sort((a, b) => (d.players[b].punkte || 0) - (d.players[a].punkte || 0)).map(k => ({ k, name: d.players[k].name, p: d.players[k].punkte || 0 })); }
+    function rangliste(d, abzug) { return Object.keys(d.players).map(k => ({ k, name: d.players[k].name, team: d.players[k].team || null, p: (d.players[k].punkte || 0) - ((abzug || {})[k] || 0) })).sort((a, b) => b.p - a.p); }
+    function endTitel(d, liste) { const t = teamStand(d); if (t) { const s = teamSieger(t); return s ? TEAMS[s].name + " gewinnt!" : "Unentschieden!"; } return liste[0] ? liste[0].name + " gewinnt!" : ""; }
+    function team(k) {
+        const d = O.data; if (!d || d.status !== "lobby" || !d.players[k]) return;
+        const jetzt = d.players[k].team || null, neu = jetzt === null ? "rot" : (jetzt === "rot" ? "blau" : null);
+        const u = {}; u["players." + k + ".team"] = neu; O.ref.update(u).catch(() => { }); sfx("tap");
+    }
+    function teamsMischen() {
+        const d = O.data; if (!d || d.status !== "lobby") return;
+        const ks = mische(Object.keys(d.players)), u = {};
+        ks.forEach((k, i) => u["players." + k + ".team"] = i % 2 ? "blau" : "rot");
+        O.ref.update(u).catch(() => { });
+    }
+    function teamsAus() { const d = O.data; if (!d) return; const u = {}; Object.keys(d.players).forEach(k => u["players." + k + ".team"] = null); O.ref.update(u).catch(() => { }); }
     // Nur neu zeichnen, wenn sich wirklich etwas geändert hat (kein Flackern)
     function zeigeOnline(html) { if (O.letztesHtml === html) return; O.letztesHtml = html; zeige(html); }
 
@@ -641,7 +710,8 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
             return zeigeOnline(kopf + `<div class="slf-karte" style="text-align:center;padding:30px 16px"><div style="font-size:3rem">🎡</div><div class="slf-h">Du bist dabei!</div>
 <div class="slf-sub" style="margin:8px 0">${e(STUFEN[d.stufe].label)} · ${d.runden} Runden · ${d.sek} s · Stopp ${d.stoppAn !== false ? "an" : "aus"}</div>
 <div class="slf-sub">Schau auf den Bildschirm der Spielleitung – gleich dreht sich das Glücksrad …</div>
-<div style="margin-top:14px">${Object.keys(d.players).map(k => `<span class="slf-chip an" style="display:inline-block;margin:3px">${e(d.players[k].name)}</span>`).join("")}</div></div>`);
+${me.team && TEAMS[me.team] ? `<div class="slf-h" style="color:${TEAMS[me.team].farbe};margin-top:10px">${TEAMS[me.team].icon} Du bist in ${TEAMS[me.team].name}</div>` : ""}
+<div style="margin-top:14px">${Object.keys(d.players).map(k => `<span class="slf-chip an" style="display:inline-block;margin:3px">${d.players[k].team && TEAMS[d.players[k].team] ? TEAMS[d.players[k].team].icon + " " : ""}${e(d.players[k].name)}</span>`).join("")}</div></div>`);
         }
         if (d.status === "schreiben") {
             const schl = d.runde + d.buchstabe;
@@ -693,20 +763,26 @@ ${z ? d.kats.map(k => `<div class="slf-zeile"><span><small style="color:var(--te
             const schl = O.ref.id + ":" + d.createdAt + ":" + (d.benutzt || []).join("");
             if (O.xpGegeben !== schl) {
                 O.xpGegeben = schl;
-                const platz = liste.findIndex(x => x.k === ich());
+                const t = teamStand(d), meinTeam = (d.players[ich()] || {}).team;
+                const platz = (t && meinTeam) ? (teamSieger(t) === meinTeam ? 0 : 1) : liste.findIndex(x => x.k === ich());
                 if (!gast() && typeof awardXPToProfile === "function") { try { awardXPToProfile(ich(), platz === 0 ? 15 : 5); } catch (x) { } }
                 jubel(platz === 0);
             }
-            zeigeOnline(kopf + siegerHtml(liste, '<div class="slf-sub">Die Spielleitung kann eine neue Runde starten.</div>'));
+            zeigeOnline(kopf + teamHtml(teamStand(d), true) + siegerHtml(liste, '<div class="slf-sub">Die Spielleitung kann eine neue Runde starten.</div>', endTitel(d, liste)) + faktHtml(d.fakt));
         }
     }
 
     // ---------- Spielleiter-Bildschirm ----------
     function renderLeiter(d) {
         const code = d.code || O.ref.id;
-        const liste = rangliste(d);
+        const aufdecken = d.status === "ergebnis" && d.ergebnis && !(O.rvRunde === rvKey(d) && O.rvSchritt > d.kats.length);
+        const abzug = aufdecken ? (d.ergebnis.pkt || {}) : null;
+        const liste = rangliste(d, abzug);
+        const ts = teamStand(d, abzug);
         const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="SLF._verlassen()">Runde beenden</button><span class="text-sm font-bold text-gray-400">🏙️ Spielleitung · Code <b style="color:var(--text-primary);letter-spacing:.12em">${e(code)}</b></span></div>`;
-        const stand = `<div class="slf-karte slf-seite"><div class="slf-lbl" style="margin-top:0">Spieler (${liste.length}/12)</div>${liste.length ? liste.map((x, i) => `<div class="slf-zeile"><span>${d.status !== "lobby" ? (["🥇", "🥈", "🥉"][i] || "") + " " : ""}${e(x.name)} ${anwesend(d.players[x.k]) ? "" : "⚪"}</span><span>${d.status === "schreiben" ? (d.players[x.k].fertig ? "✅" : "✍️") : (d.status === "lobby" ? "🟢" : x.p)}</span></div>`).join("") : '<div class="slf-sub">Noch niemand da …</div>'}
+        const lob = d.status === "lobby";
+        const stand = `<div class="slf-karte slf-seite">${teamHtml(ts)}<div class="slf-lbl" style="margin-top:0">Spieler (${liste.length}/12)</div>${liste.length ? liste.map((x, i) => `<div class="slf-zeile" ${lob ? `style="cursor:pointer" onclick="SLF._team('${e(x.k)}')"` : ""}><span>${!lob ? (["🥇", "🥈", "🥉"][i] || "") + " " : ""}${x.team && TEAMS[x.team] ? TEAMS[x.team].icon + " " : ""}${e(x.name)} ${anwesend(d.players[x.k]) ? "" : "⚪"}</span><span>${d.status === "schreiben" ? (d.players[x.k].fertig ? "✅" : "✍️") : (lob ? (x.team ? "" : "🟢") : x.p)}</span></div>`).join("") : '<div class="slf-sub">Noch niemand da …</div>'}
+${lob && liste.length > 1 ? `<div class="slf-sub" style="margin:8px 0 6px">👆 Spieler antippen: 🔴 Rot → 🔵 Blau → ohne Team</div><div class="slf-grid2"><button class="slf-chip" onclick="SLF._teamsMischen()">🎲 Teams mischen</button><button class="slf-chip" onclick="SLF._teamsAus()">Ohne Teams</button></div>` : ""}
 ${d.status !== "ende" ? `<div class="slf-sub" style="margin-top:10px">Später dazu? Code <b>${e(code)}</b></div>` : ""}</div>`;
         let mitte = "";
         if (d.status !== "schreiben") stopTimer();
@@ -746,14 +822,39 @@ ${(d.pruefliste || []).map(it => { const stimmen = sp.filter(k => k !== it.key &
         } else if (d.status === "ergebnis" && d.ergebnis) {
             const sp = Object.keys(d.ergebnis.zeilen).map(k => ({ k, name: (d.players[k] || {}).name || k }));
             const summe = {}; sp.forEach(s => summe[s.k] = (d.players[s.k] || {}).punkte || 0);
-            if (O.ergKey !== d.runde) { O.ergKey = d.runde; sfx("coin"); }
-            mitte = `<div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span>Buchstabe ${d.ergebnis.buchstabe}</span></div>${tabelle(d.ergebnis.zeilen, d.kats, sp, d.ergebnis.pkt, summe)}
-<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineWeiter()">${d.runde >= d.runden ? "🏆 Endergebnis" : "🎡 Nächste Runde"}</button>`;
+            if (O.rvRunde !== rvKey(d)) starteAufdecken(d, sp.length);
+            const bonusName = d.ergebnis.bonus && d.players[d.ergebnis.bonus] ? d.players[d.ergebnis.bonus].name : "";
+            mitte = `<div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span>Buchstabe ${d.ergebnis.buchstabe}</span></div>${tabelle(d.ergebnis.zeilen, d.kats, sp, d.ergebnis.pkt, summe, { rv: aufdecken, bonus: aufdecken ? null : d.ergebnis.bonus, bonusName })}
+${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF._rvAlles()">⏩ Alles zeigen</button>` : `<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineWeiter()">${d.runde >= d.runden ? "🏆 Endergebnis" : "🎡 Nächste Runde"}</button>`}`;
         } else if (d.status === "ende") {
-            if (O.xpGegeben !== "leiter" + d.createdAt + d.runde) { O.xpGegeben = "leiter" + d.createdAt + d.runde; jubel(true); }
-            mitte = siegerHtml(liste.length ? liste : [{ name: "–", p: 0 }], '<button class="slf-btn" onclick="SLF._onlineNochmal()">🔁 Nochmal (gleiche Spieler)</button>');
+            const titel = endTitel(d, liste);
+            if (O.xpGegeben !== "leiter" + d.createdAt + d.runde) { O.xpGegeben = "leiter" + d.createdAt + d.runde; jubel(true); setTimeout(() => sprich(titel + (d.fakt ? " Wusstest du? " + d.fakt.text : "")), 700); }
+            mitte = siegerHtml(liste.length ? liste : [{ name: "–", p: 0 }], '<button class="slf-btn" onclick="SLF._onlineNochmal()">🔁 Nochmal (gleiche Spieler)</button>', titel) + faktHtml(d.fakt);
         }
         zeigeOnline(kopf + `<div class="slf-leiter"><div class="slf-karte">${mitte}</div>${stand}</div>`);
+        rvAnwenden();
+    }
+    // (9) Ergebnis Kategorie für Kategorie aufdecken
+    function starteAufdecken(d, nSpieler) {
+        if (O.rvTimer) clearInterval(O.rvTimer);
+        O.rvRunde = rvKey(d); O.rvSchritt = 0;
+        const n = d.kats.length;
+        const schritt = () => {
+            O.rvSchritt++; rvAnwenden();
+            sfx(O.rvSchritt > n ? "coin" : "tap");
+            if (O.rvSchritt > n) { clearInterval(O.rvTimer); O.rvTimer = null; O.letztesHtml = ""; setTimeout(() => { if (O.data) renderLeiter(O.data); }, 900); }
+        };
+        setTimeout(() => { if (O.rvRunde === rvKey(d) && O.rvSchritt === 0) schritt(); }, 500);
+        O.rvTimer = setInterval(schritt, 900 + Math.min(12, nSpieler) * 300);
+    }
+    function rvKey(d) { return (d.benutzt || []).join("") + ":" + d.runde; }
+    function rvAnwenden() {
+        const r = root(); if (!r) return;
+        r.querySelectorAll(".slf-rv tr[data-rv]").forEach(tr => tr.classList.toggle("zeigen", +tr.getAttribute("data-rv") < (O.rvSchritt || 0)));
+    }
+    function rvAlles() {
+        if (O.rvTimer) { clearInterval(O.rvTimer); O.rvTimer = null; }
+        O.rvSchritt = 999; O.letztesHtml = ""; if (O.data) renderLeiter(O.data);
     }
     function teilen(code) {
         const link = joinLink(code), text = "Spiel mit bei Stadt-Land-Fluss! Code " + code;
@@ -833,7 +934,7 @@ ${(d.pruefliste || []).map(it => { const stimmen = sp.filter(k => k !== it.key &
         _fertigLokal: fertigLokal, _ent: ent, _pruefFertig: pruefFertig, _weiterLokal: weiterLokal, _nochmalLokal: nochmalLokal,
         _code: (c) => beitreteCode(c || ($("slf-code-in") || {}).value), _verlassen: verlassen, _onlineStart: onlineStart, _onlineFertig: onlineFertig,
         _onlineWeiter: onlineWeiter, _onlineNochmal: onlineNochmal, _stimme: stimme, _teilen: teilen, _leitungFortsetzen: leitungFortsetzen,
-        _rundeBeenden: rundeBeenden, _pruefenBeenden: pruefenBeenden,
+        _rundeBeenden: rundeBeenden, _pruefenBeenden: pruefenBeenden, _team: team, _teamsMischen: teamsMischen, _teamsAus: teamsAus, _rvAlles: rvAlles,
         _test: { pruefe, punkte, norm, waehleBuchstaben, bauOptionen, eddiAntworten }
     };
 })();

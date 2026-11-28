@@ -326,6 +326,20 @@
     };
     const FACH_ORDER = ["mathe", "deutsch", "sachunterricht", "englisch"];
     const SPEICHER = "eduplay_videos_gesehen";
+    const OFFEN_SPEICHER = "eduplay_videos_offen";
+    function offeneGruppen() {
+        try { return JSON.parse(localStorage.getItem(OFFEN_SPEICHER) || "{}") || {}; } catch (e) { return {}; }
+    }
+    // Pfeil dreht sich beim Aufklappen
+    (function () {
+        try {
+            const st = document.createElement("style");
+            st.textContent = "details.video-gruppe>summary::-webkit-details-marker{display:none}"
+                + "details.video-gruppe[open]>summary .video-pfeil{transform:rotate(180deg)}"
+                + ".video-pfeil{transition:transform .2s}";
+            document.head.appendChild(st);
+        } catch (e) { /* */ }
+    })();
 
     let filterKlasse = 0;       // 0 = alle
     let aktuellesVideo = null;
@@ -380,14 +394,45 @@
         chips.innerHTML = chip(0, "Alle") + klassen.map(function (k) { return chip(k, "Klasse " + k); }).join("");
         const g = gesehen();
         const liste = VIDEOS.filter(function (v) { return !filterKlasse || v.klasse === filterKlasse; });
-        const html = FACH_ORDER.map(function (f) {
-            const imFach = liste.filter(function (v) { return v.fach === f; });
-            if (!imFach.length) return "";
-            const lab = FACH[f] || { icon: "🎬", label: f };
-            return '<div class="space-y-2"><div class="text-sm font-black text-white px-1 pt-1">' + lab.icon + ' ' + esc(lab.label) + '</div>'
-                + '<div class="space-y-2">' + imFach.map(function (v) { return karte(v, g); }).join("") + '</div></div>';
-        }).join("");
+        const offen = offeneGruppen();
+        // Einklappbare Gruppe; schluessel z. B. "k3|mathe" bzw. "k3"
+        function gruppe(schluessel, titelHtml, videos, inhaltHtml, klein) {
+            const fertig = videos.filter(function (v) { return g[v.id]; }).length;
+            const istOffen = offen[schluessel] === true;
+            return '<details class="video-gruppe rounded-2xl bg-white/5 border border-white/10 overflow-hidden" data-gruppe="' + esc(schluessel) + '"' + (istOffen ? " open" : "") + '>'
+                + '<summary class="cursor-pointer select-none list-none flex items-center justify-between gap-2 px-4 py-3 ' + (klein ? "text-sm" : "text-base") + ' font-black text-white">'
+                + '<span>' + titelHtml + '</span>'
+                + '<span class="shrink-0 text-xs font-bold text-gray-400">' + videos.length + ' Videos' + (fertig ? ' · ' + fertig + ' ✅' : '') + ' <span class="video-pfeil inline-block ml-1">▾</span></span>'
+                + '</summary><div class="px-3 pb-3 space-y-2">' + inhaltHtml + '</div></details>';
+        }
+        function faecherHtml(videos, praefix) {
+            const vorhanden = FACH_ORDER.filter(function (f) { return videos.some(function (v) { return v.fach === f; }); });
+            return vorhanden.map(function (f) {
+                const imFach = videos.filter(function (v) { return v.fach === f; });
+                const lab = FACH[f] || { icon: "🎬", label: f };
+                const key = praefix + "|" + f;
+                if (vorhanden.length === 1 && offen[key] === undefined) offen[key] = true;
+                return gruppe(key, lab.icon + ' ' + esc(lab.label), imFach, imFach.map(function (v) { return karte(v, g); }).join(""), true);
+            }).join("");
+        }
+        let html;
+        if (filterKlasse) {
+            html = faecherHtml(liste, "k" + filterKlasse);
+        } else {
+            const klassen = Array.from(new Set(liste.map(function (v) { return v.klasse; }))).sort(function (a, b) { return a - b; });
+            html = klassen.map(function (k) {
+                const vk = liste.filter(function (v) { return v.klasse === k; });
+                return gruppe("alle|k" + k, "🎓 Klasse " + k, vk, faecherHtml(vk, "alle|k" + k), false);
+            }).join("");
+        }
         wrap.innerHTML = html || '<p class="text-center text-xs text-gray-400 py-3">Für diese Klasse gibt es noch keine Videos.</p>';
+        wrap.querySelectorAll("details.video-gruppe").forEach(function (d) {
+            d.addEventListener("toggle", function () {
+                const o = offeneGruppen();
+                o[d.getAttribute("data-gruppe")] = d.open;
+                try { localStorage.setItem(OFFEN_SPEICHER, JSON.stringify(o)); } catch (e) { /* */ }
+            });
+        });
         const anz = document.getElementById("videos-anzahl");
         if (anz) anz.innerText = Object.keys(g).filter(function (id) { return VIDEOS.some(function (v) { return v.id === id; }); }).length + " von " + VIDEOS.length + " angesehen";
     }

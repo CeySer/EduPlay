@@ -152,13 +152,20 @@
 #view-slf-tv .slf-buchstabe{width:240px;height:240px;font-size:9rem;border-radius:50px}
 #view-slf-tv .slf-tab{font-size:1.25rem}#view-slf-tv .slf-tab th{font-size:1rem}
 .slf-tvzeit{font-size:4rem;font-weight:900;text-align:center;color:var(--text-primary)}
+#slf-root>*+*{margin-top:14px}
+.slf-leiter{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:760px){.slf-leiter{grid-template-columns:minmax(0,3fr) minmax(220px,1fr)}#view-slf .slf-leiter .slf-buchstabe.slf-gross{width:220px;height:220px;font-size:8rem;border-radius:46px}#view-slf .slf-leiter .slf-tab{font-size:1.05rem}}
+.slf-qr-box{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.slf-qr-box img{width:200px;height:200px;border-radius:14px;background:#fff;padding:6px}
+.slf-code{font-size:3rem;font-weight:900;letter-spacing:.25em;color:var(--text-primary);margin:6px 0}
+.slf-leiter-rad .slf-buchstabe{width:200px;height:200px;font-size:7rem}
 `;
     function einbauen() {
         if ($("view-slf")) return;
         const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
         const spielen = $("view-spielen");
         const eltern = spielen ? spielen.parentNode : document.body;
-        ["slf", "slf-tv"].forEach(id => {
+        ["slf"].forEach(id => {
             const d = document.createElement("div");
             d.id = "view-" + id; d.className = "view hidden space-y-3";
             d.innerHTML = '<div id="' + id + '-root"></div>';
@@ -173,7 +180,7 @@
     }
 
     // ---------- Zustand ----------
-    let cfg = { stufe: "kinder", kats: STANDARD_KATS.slice(), sek: 120, runden: 3, reihum: [] };
+    let cfg = { stufe: "kinder", kats: STANDARD_KATS.slice(), sek: 120, runden: 3, reihum: [], stopp: true };
     try { const g = JSON.parse(localStorage.getItem("slfCfg") || "null"); if (g && g.kats) cfg = Object.assign(cfg, g); } catch (x) { }
     const merkeCfg = () => { try { localStorage.setItem("slfCfg", JSON.stringify(cfg)); } catch (x) { } };
     let S = null;          // lokales Spiel (solo / reihum)
@@ -212,15 +219,17 @@
  <div class="slf-lbl">Kategorien (3–6)</div><div class="slf-grid2">${katChips}</div>
  <div class="slf-lbl">Zeit pro Runde</div><div class="slf-grid2" style="grid-template-columns:repeat(4,1fr)">${zeiten}</div>
  <div class="slf-lbl">Runden</div><div class="slf-grid3">${runden}</div>
+ <div class="slf-lbl">„Stopp!“ (am eigenen Handy)</div><div class="slf-grid2"><div class="slf-chip ${cfg.stopp !== false ? "an" : ""}" onclick="SLF.set('stopp',true)">⏰ An – wer fertig ist, ruft Stopp, die anderen haben noch 10 s</div><div class="slf-chip ${cfg.stopp === false ? "an" : ""}" onclick="SLF.set('stopp',false)">⏳ Aus – alle haben die volle Zeit</div></div>
 </div>
 <div class="slf-karte">
  <div class="slf-lbl" style="margin-top:0">Wie wollt ihr spielen?</div>
+ <button class="slf-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="SLF.erstelle()"><span class="i">📱</span><span>Jeder am eigenen Handy<small>Dieses Gerät wird Spielleitung mit QR-Code – gespielt wird am Handy</small></span></button>
+ <div style="display:flex;gap:8px;margin:-2px 0 12px"><input id="slf-code-in" maxlength="4" placeholder="Code" autocapitalize="characters" style="flex:1;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:1rem"><button class="slf-btn" style="width:auto;padding:11px 16px;font-size:.9rem" onclick="SLF._code()">Beitreten</button></div>
  <button class="slf-modus" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)" onclick="SLF.solo()"><span class="i">🤖</span><span>Allein gegen Eddi<small>Üben, auch ohne Internet</small></span></button>
  <button class="slf-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="SLF.reihumStart()"><span class="i">🔄</span><span>Ein Handy reihum<small>Gleicher Buchstabe für alle, Handy wird weitergegeben</small></span></button>
  <div class="slf-grid2" style="margin:-2px 0 10px">${spieler || '<div class="slf-sub">Keine Profile</div>'}</div>
- <button class="slf-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="SLF.erstelle()"><span class="i">📱</span><span>Jeder am eigenen Handy<small>Runde eröffnen – die Familie tritt bei</small></span></button>
 </div>
-<div class="slf-sub" style="padding:0 8px 8px">Punkte: 10 für ein Wort · 5 wenn jemand dasselbe hat · 20 wenn nur du etwas hast. Unbekannte Wörter prüfen die Mitspieler.</div>`);
+<div class="slf-sub" style="padding:0 8px 8px">Punkte: 10 für ein Wort · 5 wenn jemand dasselbe hat · 20 wenn nur du etwas hast. Unbekannte Wörter prüfen die Mitspieler. Mitspielen per QR-Code geht auch ohne eigenes Konto.</div>`);
         renderOffene();
     }
     function kat(k) {
@@ -398,87 +407,127 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
     }
 
     // ============================================================
-    //  ONLINE (Familienkonto)
+    //  ONLINE mit Code / QR  (lobbies/{CODE}, auch für Gäste)
+    //  Das Gerät, das die Runde eröffnet, ist der SPIELLEITER: es
+    //  zeigt Buchstabe, Zeit, QR und Ergebnisse (gut für Fernseher /
+    //  Tablet) und spielt selbst NICHT mit. Gespielt wird am Handy.
     // ============================================================
-    function koll() { return db.collection("parents").doc(currentParentUser.uid).collection("slf_runden"); }
+    const LEITER = "leiter";
     function online() { return typeof db !== "undefined" && typeof currentParentUser !== "undefined" && currentParentUser; }
     function ich() { return (typeof activePlayerKey !== "undefined") ? activePlayerKey : null; }
+    function gast() { return typeof isAnonGuest !== "undefined" && isAnonGuest; }
+    function authUid() { try { return firebase.auth().currentUser.uid; } catch (x) { return currentParentUser && currentParentUser.uid; } }
+    function lobbyRef(code) { return db.collection("lobbies").doc(code); }
+    function zeiger() { return db.collection("parents").doc(currentParentUser.uid).collection("slf_runden"); }
     function anwesend(p) { return p && (!p.lastSeen || Date.now() - p.lastSeen < HOST_STALE); }
-    function binHost(d) { return d && d.createdBy === ich(); }
     function aktiveSpieler(d) { return Object.keys(d.players || {}).filter(k => anwesend(d.players[k])).sort(); }
+    // Wer rechnet (Runden auswerten)? Normalerweise der Spielleiter.
+    function binRechner(d) { return !!d && ((d.createdBy === LEITER && O.rolle === "leiter") || (d.createdBy === ich() && O.rolle === "spieler")); }
+    function joinLink(code) {
+        if (typeof buildInviteLink === "function") { try { return buildInviteLink(code, "join"); } catch (x) { } }
+        return (location.origin || "") + (location.pathname || "/") + "?join=" + encodeURIComponent(code);
+    }
+    function neuerCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = ""; for (let i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
 
     async function erstelle() {
         if (!online()) return toast("Dafür brauchst du Internet und ein Konto.", "error");
-        if (typeof currentPlayer === "undefined" || !currentPlayer || !ich()) return toast("Bitte zuerst oben deinen Spieler auswählen!", "error");
-        if (window.ensureProfileSessionLock && !(await window.ensureProfileSessionLock(true))) return;
-        const ref = koll().doc();
-        const d = {
-            type: "slf", status: "lobby", stufe: cfg.stufe, kats: katsGeordnet(), sek: cfg.sek, runden: cfg.runden, runde: 0, benutzt: [],
-            createdBy: ich(), createdByName: currentPlayer.name, createdAt: Date.now(), hostLastSeen: Date.now(), players: {}
-        };
-        d.players[ich()] = { name: currentPlayer.name, punkte: 0, lastSeen: Date.now(), antworten: {}, fertig: false, stimmen: {} };
-        try { await ref.set(d); verbinde(ref); } catch (x) { console.warn(x); toast("Runde konnte nicht erstellt werden.", "error"); }
+        const name = (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Spielleitung";
+        const bau = (code) => ({
+            code, type: "slf", status: "lobby", hostUid: authUid(), createdBy: LEITER, createdByName: name,
+            stufe: cfg.stufe, kats: katsGeordnet(), sek: cfg.sek, runden: cfg.runden, runde: 0, benutzt: [], stoppAn: cfg.stopp !== false,
+            createdAt: Date.now(), hostLastSeen: Date.now(), players: {}
+        });
+        try {
+            let ref, code;
+            if (typeof reserveAndCreateLobby === "function") ({ ref, code } = await reserveAndCreateLobby(bau));
+            else { code = neuerCode(); ref = lobbyRef(code); await ref.set(bau(code)); }
+            try { localStorage.setItem("slfLeiter", code); } catch (x) { }
+            if (!gast()) zeiger().doc(code).set({ code, createdByName: name, createdAt: Date.now(), hostLastSeen: Date.now(), status: "lobby" }).catch(() => { });
+            verbinde(ref, "leiter");
+        } catch (x) { console.warn(x); toast("Runde konnte nicht erstellt werden.", "error"); }
     }
-    async function beitreten(id) {
-        if (!online()) return;
+    async function beitreteCode(code) {
+        code = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (code.length !== 4) return toast("Bitte den 4-stelligen Code eingeben.", "error");
+        if (!online()) return toast("Dafür brauchst du Internet.", "error");
         if (typeof currentPlayer === "undefined" || !currentPlayer || !ich()) return toast("Bitte zuerst oben deinen Spieler auswählen!", "error");
-        if (window.ensureProfileSessionLock && !(await window.ensureProfileSessionLock(true))) return;
-        const ref = koll().doc(id);
+        const ref = lobbyRef(code);
         try {
             const s = await ref.get();
-            if (!s.exists || s.data().status === "ende") return toast("Diese Runde ist schon vorbei.", "error");
-            const d = s.data(), up = {};
-            if (d.players && d.players[ich()]) up["players." + ich() + ".lastSeen"] = Date.now();
-            else up["players." + ich()] = { name: currentPlayer.name, punkte: 0, lastSeen: Date.now(), antworten: {}, fertig: false, stimmen: {} };
-            await ref.update(up);
+            if (!s.exists || s.data().type !== "slf") return toast("Diese Runde gibt es nicht (mehr).", "error");
+            const d = s.data();
+            if (d.status === "ende") return toast("Diese Runde ist schon vorbei.", "error");
+            if (Object.keys(d.players || {}).length >= 12 && !(d.players || {})[ich()]) return toast("Die Runde ist voll (12 Spieler).", "error");
+            const u = {};
+            if (d.players && d.players[ich()]) u["players." + ich() + ".lastSeen"] = Date.now();
+            else u["players." + ich()] = { name: currentPlayer.name, punkte: 0, lastSeen: Date.now(), antworten: {}, fertig: false, stimmen: {} };
+            await ref.update(u);
             toast("Du bist dabei! 🎉");
-            verbinde(ref);
+            verbinde(ref, "spieler");
         } catch (x) { console.warn(x); toast("Beitreten hat nicht geklappt.", "error"); }
     }
-    function verbinde(ref) {
-        trenne(false);
+    function verbinde(ref, rolle) {
+        trenne();
         einbauen();
         if (typeof switchView === "function") switchView("slf");
-        O.ref = ref; O.animB = ""; O.xpGegeben = "";
+        O.ref = ref; O.rolle = rolle; O.animB = ""; O.animFertig = ""; O.xpGegeben = ""; O.letztesHtml = ""; O.beats = 0;
+        breit(rolle === "leiter");
         O.unsub = ref.onSnapshot(s => {
-            if (!s.exists) { trenne(true); toast("🚪 Die Runde wurde beendet"); return startSeite(); }
+            if (!s.exists || s.data().type !== "slf") {
+                const war = O.rolle; trenne(); breit(false);
+                toast("🚪 Die Runde wurde beendet");
+                if (war === "spieler" && gast()) return switchView("guest-join");
+                return startSeite();
+            }
             O.data = s.data(); renderOnline();
         }, () => { });
         const beat = () => {
-            if (!O.ref || !ich()) return;
-            const u = {}; u["players." + ich() + ".lastSeen"] = Date.now();
-            if (binHost(O.data)) u.hostLastSeen = Date.now();
-            O.ref.update(u).catch(() => { });
+            if (!O.ref || !O.data) return;
+            const d = O.data, u = {};
+            if (O.rolle === "spieler" && ich()) u["players." + ich() + ".lastSeen"] = Date.now();
+            if (binRechner(d)) u.hostLastSeen = Date.now();
+            if (Object.keys(u).length) O.ref.update(u).catch(() => { });
+            if (O.rolle === "leiter" && !gast() && (O.beats++ % 5 === 0)) zeiger().doc(O.ref.id).set({ hostLastSeen: Date.now(), status: d.status }, { merge: true }).catch(() => { });
         };
-        beat(); O.beat = setInterval(beat, 12000);
-        O.tick = setInterval(hostPruefung, 1000);
+        setTimeout(beat, 500); O.beat = setInterval(beat, 12000);
+        O.tick = setInterval(rechnerPruefung, 1000);
     }
-    function trenne(auchDaten) {
+    function breit(an) {
+        const shell = $("app-shell"); if (!shell) return;
+        shell.classList.toggle("max-w-md", !an); shell.classList.toggle("max-w-none", !!an);
+    }
+    function trenne() {
         if (O.unsub) { try { O.unsub(); } catch (x) { } }
         [O.beat, O.tick].forEach(t => t && clearInterval(t));
         if (O.sync) clearTimeout(O.sync);
         O.unsub = O.beat = O.tick = O.sync = null;
-        O.ref = null; O.data = null;
+        O.ref = null; O.data = null; O.rolle = null;
         stopTimer();
     }
     async function verlassen() {
-        const ref = O.ref, d = O.data, k = ich();
-        trenne(true);
-        if (ref && d && k) {
+        const ref = O.ref, d = O.data, rolle = O.rolle, k = ich();
+        if (rolle === "leiter") {
+            const ok = typeof appConfirm === "function" ? await appConfirm("Die Runde wird für alle beendet.", { titel: "Runde beenden?", icon: "🏙️", okText: "Beenden", abbrechenText: "Weiterspielen" }) : true;
+            if (!ok) return;
+        }
+        trenne(); breit(false);
+        if (ref && d) {
             try {
-                const rest = aktiveSpieler(d).filter(x => x !== k);
-                if (!rest.length) await ref.delete();
-                else {
+                if (rolle === "leiter") {
+                    await ref.delete();
+                    try { localStorage.removeItem("slfLeiter"); } catch (x) { }
+                    if (!gast()) zeiger().doc(ref.id).delete().catch(() => { });
+                } else if (k) {
                     const u = {}; u["players." + k] = firebase.firestore.FieldValue.delete();
-                    if (d.createdBy === k) { u.createdBy = rest[0]; u.hostLastSeen = Date.now(); }
                     await ref.update(u);
                 }
             } catch (x) { }
         }
+        if (rolle === "spieler" && gast()) return switchView("guest-join");
         startSeite();
     }
     function onlineEingabe(kat, wert, sofort) {
-        if (!O.ref || !O.data || O.data.status !== "schreiben") return;
+        if (!O.ref || !O.data || O.data.status !== "schreiben" || O.rolle !== "spieler") return;
         O.puffer = O.puffer || {}; O.puffer[kat] = wert;
         if (O.sync) clearTimeout(O.sync);
         O.sync = setTimeout(sendePuffer, sofort ? 0 : 700);
@@ -494,38 +543,40 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
         await sendePuffer();
         const d = O.data; if (!d) return;
         const u = {}; u["players." + ich() + ".fertig"] = true;
-        // Stopp! – die anderen haben noch 10 Sekunden
-        if (!d.stopp) { u.stopp = { name: (d.players[ich()] || {}).name || "", zeit: Date.now() }; u.deadline = Math.min(d.deadline, Date.now() + STOPP_REST_MS); }
+        if (!d.stopp && d.stoppAn !== false) { u.stopp = { name: (d.players[ich()] || {}).name || "", zeit: Date.now() }; u.deadline = Math.min(d.deadline, Date.now() + STOPP_REST_MS); }
         O.ref.update(u).catch(() => { });
     }
     async function onlineStart() {
-        const d = O.data; if (!d || !binHost(d)) return;
+        const d = O.data; if (!d) return;
+        if (!aktiveSpieler(d).length) return toast("Es ist noch niemand beigetreten.", "error");
         const b = waehleBuchstaben(d.stufe, d.kats, d.benutzt || []);
         const u = { status: "schreiben", runde: (d.runde || 0) + 1, buchstabe: b, benutzt: (d.benutzt || []).concat([b]), deadline: Date.now() + d.sek * 1000 + 3000, stopp: null, optionen: d.stufe === "klein" ? bauOptionen(d.kats, b) : null, ergebnis: null, pruefliste: null };
-        aktiveSpieler(d).forEach(k => { u["players." + k + ".antworten"] = {}; u["players." + k + ".fertig"] = false; u["players." + k + ".stimmen"] = {}; });
+        Object.keys(d.players).forEach(k => { u["players." + k + ".antworten"] = {}; u["players." + k + ".fertig"] = false; u["players." + k + ".stimmen"] = {}; });
         await O.ref.update(u).catch(x => console.warn(x));
     }
-    let hostArbeit = false;
-    async function hostPruefung() {
-        const d = O.data; if (!d || !O.ref || hostArbeit) return;
-        // Host weg? Erster anwesender Spieler übernimmt.
-        if (!binHost(d) && Date.now() - (d.hostLastSeen || 0) > HOST_STALE && aktiveSpieler(d)[0] === ich()) {
+    let rechnerArbeit = false;
+    async function rechnerPruefung() {
+        const d = O.data; if (!d || !O.ref || rechnerArbeit) return;
+        // Spielleiter weg (Handy aus)? Erster anwesender Spieler übernimmt das Rechnen.
+        if (O.rolle === "spieler" && !binRechner(d) && Date.now() - (d.hostLastSeen || 0) > HOST_STALE + 5000 && aktiveSpieler(d)[0] === ich()) {
             O.ref.update({ createdBy: ich(), hostLastSeen: Date.now() }).catch(() => { });
             return;
         }
-        if (!binHost(d)) return;
+        if (!binRechner(d)) return;
         try {
-            hostArbeit = true;
+            rechnerArbeit = true;
             const sp = aktiveSpieler(d);
             if (d.status === "schreiben") {
                 const alleFertig = sp.length && sp.every(k => d.players[k].fertig);
-                if (Date.now() > d.deadline + 1500 || (alleFertig && Date.now() > (d.letzterFertig || 0))) await auswerten(d);
+                if (Date.now() > d.deadline + 1500 || alleFertig) await auswerten(d);
             } else if (d.status === "pruefen") {
                 const liste = d.pruefliste || [];
                 const alleAbgestimmt = liste.every(it => sp.filter(k => k !== it.key).every(k => (d.players[k].stimmen || {})[it.id] !== undefined));
                 if (alleAbgestimmt || Date.now() > (d.pruefDeadline || 0)) await berechne(d, true);
+            } else if (d.status === "ergebnis" && O.rolle === "spieler" && d.createdBy === ich() && Date.now() - (d.ergebnisZeit || 0) > 20000) {
+                await onlineWeiter();   // ohne Spielleiter: automatisch weiter
             }
-        } finally { hostArbeit = false; }
+        } finally { rechnerArbeit = false; }
     }
     function zeilenAus(d) {
         const z = {};
@@ -553,62 +604,62 @@ ${kats.map(k => `<tr><td style="font-weight:800;color:var(--text-secondary);whit
             c.gilt = ja >= nein; c.status = c.gilt ? "geprueft" : "abgelehnt";
         }));
         const pkt = punkte(z, d.kats);
-        const u = { status: d.runde >= d.runden ? "ergebnis" : "ergebnis", ergebnis: { buchstabe: d.buchstabe, zeilen: z, pkt } };
+        const u = { status: "ergebnis", ergebnisZeit: Date.now(), ergebnis: { buchstabe: d.buchstabe, zeilen: z, pkt } };
         Object.keys(pkt).forEach(k => { if (d.players[k]) u["players." + k + ".punkte"] = (d.players[k].punkte || 0) + pkt[k]; });
         await O.ref.update(u);
     }
     async function onlineWeiter() {
-        const d = O.data; if (!d || !binHost(d)) return;
+        const d = O.data; if (!d) return;
         if (d.runde >= d.runden) await O.ref.update({ status: "ende" });
         else await onlineStart();
     }
+    async function pruefenBeenden() { const d = O.data; if (d && d.status === "pruefen") await berechne(d, true); }
+    async function rundeBeenden() { const d = O.data; if (d && d.status === "schreiben") await O.ref.update({ deadline: Date.now() - 1600 }); }
     async function onlineNochmal() {
-        const d = O.data; if (!d || !binHost(d)) return;
+        const d = O.data; if (!d) return;
         const u = { status: "lobby", runde: 0, benutzt: [], ergebnis: null, pruefliste: null, stopp: null };
         Object.keys(d.players).forEach(k => { u["players." + k + ".punkte"] = 0; u["players." + k + ".antworten"] = {}; u["players." + k + ".fertig"] = false; });
         await O.ref.update(u);
     }
     function stimme(id, v) {
         if (!O.ref) return;
-        const u = {}; u["players." + ich() + ".stimmen." + id.replace(/\./g, "_")] = v;
-        // id-Format "spieler|kat" – Punkte in Schlüsseln wären Pfade, daher oben ersetzt
+        const u = {}; u["players." + ich() + ".stimmen." + id] = v;
         O.ref.update(u).catch(() => { });
     }
-    function onlineSpielerListe(d) { return Object.keys(d.players).sort((a, b) => (d.players[b].punkte || 0) - (d.players[a].punkte || 0)).map(k => ({ k, name: d.players[k].name, p: d.players[k].punkte || 0 })); }
+    function rangliste(d) { return Object.keys(d.players).sort((a, b) => (d.players[b].punkte || 0) - (d.players[a].punkte || 0)).map(k => ({ k, name: d.players[k].name, p: d.players[k].punkte || 0 })); }
+    // Nur neu zeichnen, wenn sich wirklich etwas geändert hat (kein Flackern)
+    function zeigeOnline(html) { if (O.letztesHtml === html) return; O.letztesHtml = html; zeige(html); }
 
     function renderOnline() {
         const d = O.data; if (!d) return;
+        if (O.rolle === "leiter") return renderLeiter(d);
         const me = d.players[ich()];
-        if (!me) { trenne(true); toast("Du bist nicht mehr in der Runde."); return startSeite(); }
-        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="SLF._verlassen()">Verlassen</button><button class="btn-secondary text-sm py-2.5 px-3" onclick="SLF.tv('${O.ref.id}')">📺 Großer Bildschirm</button></div>`;
-        const host = binHost(d);
+        if (!me) { trenne(); toast("Du bist nicht mehr in der Runde."); return gast() ? switchView("guest-join") : startSeite(); }
+        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="SLF._verlassen()">Verlassen</button><span class="text-sm font-bold text-gray-400">🏙️ ${e(me.name)} · ${me.punkte || 0} P.</span></div>`;
         if (d.status !== "schreiben") stopTimer();
         if (d.status === "lobby") {
-            const sp = Object.keys(d.players).map(k => `<div class="slf-zeile"><span>${k === d.createdBy ? "👑 " : ""}${e(d.players[k].name)}</span><span>${anwesend(d.players[k]) ? "🟢" : "⚪"}</span></div>`).join("");
-            zeige(kopf + `<div class="slf-karte"><div class="slf-h">🏙️ Warten auf Mitspieler</div>
-<div class="slf-sub" style="margin-bottom:10px">${e(STUFEN[d.stufe].label)} · ${d.kats.length} Kategorien · ${d.runden} Runden · ${d.sek} s</div>${sp}
-<div class="slf-sub" style="margin:8px 0">Die anderen öffnen auf ihrem Handy „Gegeneinander“ und tippen auf das blaue Feld.</div>
-${host ? `<button class="slf-btn" ${Object.keys(d.players).length < 1 ? "disabled" : ""} onclick="SLF._onlineStart()">🎡 Glücksrad drehen!</button>` : `<div class="slf-sub">${e(d.players[d.createdBy] ? d.players[d.createdBy].name : "Der Host")} startet gleich …</div>`}</div>`);
-            return;
+            return zeigeOnline(kopf + `<div class="slf-karte" style="text-align:center;padding:30px 16px"><div style="font-size:3rem">🎡</div><div class="slf-h">Du bist dabei!</div>
+<div class="slf-sub" style="margin:8px 0">${e(STUFEN[d.stufe].label)} · ${d.runden} Runden · ${d.sek} s · Stopp ${d.stoppAn !== false ? "an" : "aus"}</div>
+<div class="slf-sub">Schau auf den Bildschirm der Spielleitung – gleich dreht sich das Glücksrad …</div>
+<div style="margin-top:14px">${Object.keys(d.players).map(k => `<span class="slf-chip an" style="display:inline-block;margin:3px">${e(d.players[k].name)}</span>`).join("")}</div></div>`);
         }
         if (d.status === "schreiben") {
             const schl = d.runde + d.buchstabe;
             if (O.animB !== schl) {
-                O.animB = schl; O.puffer = null;
-                const r = root(); r.innerHTML = kopf + '<div id="slf-rad-box"></div>';
+                O.animB = schl; O.puffer = null; O.letztesHtml = "";
+                root().innerHTML = kopf + '<div id="slf-rad-box"></div>';
                 animiereBuchstabe(d.buchstabe, () => { O.animFertig = schl; renderOnline(); }, $("slf-rad-box"));
                 return;
             }
             if (O.animFertig !== schl) return;
             if (!$("slf-on-form") || $("slf-on-form").getAttribute("data-r") !== schl) {
-                const antw = Object.assign({}, me.antworten || {});
+                O.letztesHtml = "";
                 zeige(kopf + `<div class="slf-karte" id="slf-on-form" data-r="${schl}">
  <div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span id="slf-zeit" class="slf-zeit"></span></div>
  <div class="slf-buchstabe" style="width:80px;height:80px;font-size:2.8rem;border-radius:22px;margin:8px auto 12px">${d.buchstabe}</div>
  <div id="slf-stopp" class="slf-sub" style="font-weight:900;color:var(--danger);margin-bottom:8px"></div>
- ${formular(d.kats, d.buchstabe, d.optionen, antw, "slf-on")}
- <button id="slf-fertig-btn" class="slf-btn gruen" onclick="SLF._onlineFertig()">✋ Stopp! Ich bin fertig</button>
- <div id="slf-wer" class="slf-sub" style="margin-top:8px"></div></div>`);
+ ${formular(d.kats, d.buchstabe, d.optionen, Object.assign({}, me.antworten || {}), "slf-on")}
+ <button id="slf-fertig-btn" class="slf-btn gruen" onclick="SLF._onlineFertig()">${d.stoppAn !== false ? "✋ Stopp! Ich bin fertig" : "✅ Ich bin fertig"}</button></div>`);
                 stopTimer();
                 timer = setInterval(() => {
                     const dd = O.data; if (!dd || dd.status !== "schreiben") return stopTimer();
@@ -619,115 +670,149 @@ ${host ? `<button class="slf-btn" ${Object.keys(d.players).length < 1 ? "disable
                 }, 1000);
             }
             const st = $("slf-stopp"); if (st) st.textContent = d.stopp ? "⏰ " + d.stopp.name + " hat Stopp gerufen – noch 10 Sekunden!" : "";
-            const fb = $("slf-fertig-btn"); if (fb && me.fertig) { fb.disabled = true; fb.textContent = "✅ Fertig – warte auf die anderen"; root().querySelectorAll("input,.slf-opt button").forEach(x => x.disabled = true); }
-            const wer = $("slf-wer"); if (wer) wer.textContent = aktiveSpieler(d).map(k => (d.players[k].fertig ? "✅ " : "✍️ ") + d.players[k].name).join("   ");
+            const fb = $("slf-fertig-btn"); if (fb && me.fertig && !fb.disabled) { fb.disabled = true; fb.textContent = "✅ Fertig – warte auf die anderen"; root().querySelectorAll("input,.slf-opt button").forEach(x => x.disabled = true); }
             return;
         }
         if (d.status === "pruefen") {
             const liste = (d.pruefliste || []).filter(it => it.key !== ich());
             const meine = me.stimmen || {};
-            zeige(kopf + `<div class="slf-karte"><div class="slf-h">🤔 Gilt das?</div><div class="slf-sub" style="margin-bottom:12px">Eddi kennt diese Wörter nicht. Stimmt ab!</div>
-${liste.length ? liste.map(it => { const id = it.id.replace(/\./g, "_"); const v = meine[id]; return `<div class="slf-zeile"><span><small style="color:var(--text-secondary)">${e(it.name)} · ${e(KAT[it.kat])}</small><br>${e(it.wort)}</span><span style="display:flex;gap:6px"><button class="slf-ja ${v === true ? "an" : ""}" onclick="SLF._stimme('${e(it.id)}',true)">✓</button><button class="slf-nein ${v === false ? "an" : ""}" onclick="SLF._stimme('${e(it.id)}',false)">✗</button></span></div>`; }).join("") : '<div class="slf-sub">Die anderen prüfen gerade deine Wörter …</div>'}
-<div class="slf-sub" id="slf-pruef-zeit"></div></div>`);
-            return;
+            return zeigeOnline(kopf + `<div class="slf-karte"><div class="slf-h">🤔 Gilt das?</div><div class="slf-sub" style="margin-bottom:12px">Eddi kennt diese Wörter nicht. Stimmt ab!</div>
+${liste.length ? liste.map(it => { const v = meine[it.id]; return `<div class="slf-zeile"><span><small style="color:var(--text-secondary)">${e(it.name)} · ${e(KAT[it.kat])}</small><br>${e(it.wort)}</span><span style="display:flex;gap:6px"><button class="slf-ja ${v === true ? "an" : ""}" onclick="SLF._stimme('${e(it.id)}',true)">✓</button><button class="slf-nein ${v === false ? "an" : ""}" onclick="SLF._stimme('${e(it.id)}',false)">✗</button></span></div>`; }).join("") : '<div class="slf-sub">Die anderen prüfen gerade deine Wörter …</div>'}</div>`);
         }
         if (d.status === "ergebnis" && d.ergebnis) {
-            const er = d.ergebnis;
-            const sp = Object.keys(er.zeilen).map(k => ({ k, name: (d.players[k] || {}).name || k }));
-            const summe = {}; sp.forEach(s => summe[s.k] = (d.players[s.k] || {}).punkte || 0);
-            const letzte = d.runde >= d.runden;
+            const z = d.ergebnis.zeilen[ich()];
             if (O.ergKey !== d.runde) { O.ergKey = d.runde; sfx("coin"); }
-            zeige(kopf + `<div class="slf-karte"><div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span>Buchstabe ${er.buchstabe}</span></div>
-${tabelle(er.zeilen, d.kats, sp, er.pkt, summe)}
-${host ? `<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineWeiter()">${letzte ? "🏆 Endergebnis" : "🎡 Nächste Runde"}</button>` : `<div class="slf-sub" style="margin-top:10px">Warten auf ${e((d.players[d.createdBy] || {}).name || "den Host")} …</div>`}</div>`);
-            return;
+            const meinePkt = (d.ergebnis.pkt || {})[ich()] || 0;
+            return zeigeOnline(kopf + `<div class="slf-karte" style="text-align:center"><div class="slf-sub">Runde ${d.runde}/${d.runden} · Buchstabe ${d.ergebnis.buchstabe}</div>
+<div style="font-size:2.6rem;font-weight:900;color:var(--accent);margin:6px 0">+${meinePkt}</div>
+${z ? d.kats.map(k => `<div class="slf-zeile"><span><small style="color:var(--text-secondary)">${e(KAT[k])}</small><br>${zelle(z[k])}</span></div>`).join("") : ""}
+<div class="slf-sub" style="margin-top:8px">Die ganze Tabelle siehst du bei der Spielleitung.</div></div>`);
         }
         if (d.status === "ende") {
-            const liste = onlineSpielerListe(d);
+            const liste = rangliste(d);
             const schl = O.ref.id + ":" + d.createdAt + ":" + (d.benutzt || []).join("");
             if (O.xpGegeben !== schl) {
                 O.xpGegeben = schl;
                 const platz = liste.findIndex(x => x.k === ich());
-                if (typeof awardXPToProfile === "function") { try { awardXPToProfile(ich(), platz === 0 ? 15 : 5); } catch (x) { } }
+                if (!gast() && typeof awardXPToProfile === "function") { try { awardXPToProfile(ich(), platz === 0 ? 15 : 5); } catch (x) { } }
                 jubel(platz === 0);
             }
-            zeige(kopf + siegerHtml(liste, host ? '<button class="slf-btn" onclick="SLF._onlineNochmal()">🔁 Nochmal spielen</button>' : '<div class="slf-sub">Der Host kann eine neue Runde starten.</div>'));
+            zeigeOnline(kopf + siegerHtml(liste, '<div class="slf-sub">Die Spielleitung kann eine neue Runde starten.</div>'));
         }
     }
 
-    // ---------- offene Runden (Banner + Liste) ----------
+    // ---------- Spielleiter-Bildschirm ----------
+    function renderLeiter(d) {
+        const code = d.code || O.ref.id;
+        const liste = rangliste(d);
+        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="SLF._verlassen()">Runde beenden</button><span class="text-sm font-bold text-gray-400">🏙️ Spielleitung · Code <b style="color:var(--text-primary);letter-spacing:.12em">${e(code)}</b></span></div>`;
+        const stand = `<div class="slf-karte slf-seite"><div class="slf-lbl" style="margin-top:0">Spieler (${liste.length}/12)</div>${liste.length ? liste.map((x, i) => `<div class="slf-zeile"><span>${d.status !== "lobby" ? (["🥇", "🥈", "🥉"][i] || "") + " " : ""}${e(x.name)} ${anwesend(d.players[x.k]) ? "" : "⚪"}</span><span>${d.status === "schreiben" ? (d.players[x.k].fertig ? "✅" : "✍️") : (d.status === "lobby" ? "🟢" : x.p)}</span></div>`).join("") : '<div class="slf-sub">Noch niemand da …</div>'}
+${d.status !== "ende" ? `<div class="slf-sub" style="margin-top:10px">Später dazu? Code <b>${e(code)}</b></div>` : ""}</div>`;
+        let mitte = "";
+        if (d.status !== "schreiben") stopTimer();
+        if (d.status === "lobby") {
+            const link = joinLink(code);
+            mitte = `<div class="slf-h" style="font-size:1.8rem">🏙️ Stadt · Land · Fluss</div>
+<div class="slf-sub" style="margin-bottom:12px">${e(STUFEN[d.stufe].label)} · ${d.kats.map(k => e(KAT[k])).join(" · ")} · ${d.runden} Runden · ${d.sek} s · Stopp ${d.stoppAn !== false ? "an" : "aus"}</div>
+<div class="slf-qr-box"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(link)}">
+<div><div class="slf-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="slf-code">${e(code)}</div>
+<button class="btn-secondary text-sm py-2 px-3" onclick="SLF._teilen('${e(code)}')">🔗 Link teilen</button></div></div>
+<div class="slf-sub" style="margin:12px 0">Dieser Bildschirm spielt nicht mit – stell ihn so hin, dass alle ihn sehen (z. B. Tablet oder Fernseher).</div>
+<button class="slf-btn" ${aktiveSpieler(d).length ? "" : "disabled"} onclick="SLF._onlineStart()">🎡 Glücksrad drehen!</button>`;
+        } else if (d.status === "schreiben") {
+            const schl = d.runde + d.buchstabe;
+            if (O.animB !== schl) {
+                O.animB = schl; O.letztesHtml = "";
+                root().innerHTML = kopf + '<div id="slf-rad-box" class="slf-leiter-rad"></div>';
+                animiereBuchstabe(d.buchstabe, () => { O.animFertig = schl; O.letztesHtml = ""; renderLeiter(O.data); }, $("slf-rad-box"));
+                return;
+            }
+            if (O.animFertig !== schl) return;
+            mitte = `<div class="slf-sub" style="font-size:1rem">Runde ${d.runde}/${d.runden}</div><div class="slf-buchstabe slf-gross">${d.buchstabe}</div><div id="slf-leiter-zeit" class="slf-tvzeit"></div>
+<div style="font-size:1.15rem;font-weight:800;color:var(--text-primary);text-align:center">${d.kats.map(k => e(KAT[k])).join(" · ")}</div>
+${d.stopp ? `<div style="font-size:1.4rem;font-weight:900;color:var(--danger);text-align:center;margin-top:10px">⏰ ${e(d.stopp.name)} hat Stopp gerufen!</div>` : ""}
+<button class="slf-btn grau" style="margin-top:16px" onclick="SLF._rundeBeenden()">⏹ Runde jetzt beenden</button>`;
+            if (!timer) timer = setInterval(() => {
+                const dd = O.data; if (!dd || dd.status !== "schreiben") return stopTimer();
+                const r = Math.max(0, Math.ceil((dd.deadline - Date.now()) / 1000));
+                const el = $("slf-leiter-zeit"); if (el) { el.textContent = r + " s"; el.style.color = r <= 10 ? "var(--danger)" : ""; }
+                if (r <= 10 && r > 0) sfx("tick");
+            }, 500);
+        } else if (d.status === "pruefen") {
+            const sp = aktiveSpieler(d);
+            mitte = `<div class="slf-h">🤔 Die Spieler stimmen ab …</div><div class="slf-sub" style="margin-bottom:10px">Eddi kennt diese Wörter nicht.</div>
+${(d.pruefliste || []).map(it => { const stimmen = sp.filter(k => k !== it.key && (d.players[k].stimmen || {})[it.id] !== undefined).length; return `<div class="slf-zeile"><span><small style="color:var(--text-secondary)">${e(it.name)} · ${e(KAT[it.kat])}</small><br>${e(it.wort)}</span><span>${stimmen}/${Math.max(0, sp.filter(k => k !== it.key).length)} 🗳️</span></div>`; }).join("")}
+<button class="slf-btn grau" style="margin-top:12px" onclick="SLF._pruefenBeenden()">Abstimmung beenden</button>`;
+        } else if (d.status === "ergebnis" && d.ergebnis) {
+            const sp = Object.keys(d.ergebnis.zeilen).map(k => ({ k, name: (d.players[k] || {}).name || k }));
+            const summe = {}; sp.forEach(s => summe[s.k] = (d.players[s.k] || {}).punkte || 0);
+            if (O.ergKey !== d.runde) { O.ergKey = d.runde; sfx("coin"); }
+            mitte = `<div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span>Buchstabe ${d.ergebnis.buchstabe}</span></div>${tabelle(d.ergebnis.zeilen, d.kats, sp, d.ergebnis.pkt, summe)}
+<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineWeiter()">${d.runde >= d.runden ? "🏆 Endergebnis" : "🎡 Nächste Runde"}</button>`;
+        } else if (d.status === "ende") {
+            if (O.xpGegeben !== "leiter" + d.createdAt + d.runde) { O.xpGegeben = "leiter" + d.createdAt + d.runde; jubel(true); }
+            mitte = siegerHtml(liste.length ? liste : [{ name: "–", p: 0 }], '<button class="slf-btn" onclick="SLF._onlineNochmal()">🔁 Nochmal (gleiche Spieler)</button>');
+        }
+        zeigeOnline(kopf + `<div class="slf-leiter"><div class="slf-karte">${mitte}</div>${stand}</div>`);
+    }
+    function teilen(code) {
+        const link = joinLink(code), text = "Spiel mit bei Stadt-Land-Fluss! Code " + code;
+        if (navigator.share) navigator.share({ title: "EduPlay Hub", text, url: link }).catch(() => { });
+        else { try { navigator.clipboard.writeText(link); toast("Link kopiert!"); } catch (x) { } }
+    }
+
+    // ---------- offene Familien-Runden (Banner) + Code-Eingabe ----------
     let offene = [];
     function beobachteOffene(an) {
         if (O.offenUnsub) { try { O.offenUnsub(); } catch (x) { } O.offenUnsub = null; }
-        if (!an || !online()) { offene = []; renderOffene(); return; }
-        O.offenUnsub = koll().where("status", "in", ["lobby", "schreiben", "pruefen", "ergebnis"]).onSnapshot(s => {
-            offene = s.docs.map(x => Object.assign({ id: x.id }, x.data())).filter(d => Date.now() - (d.hostLastSeen || 0) < 4 * 3600000 && Date.now() - (d.hostLastSeen || 0) < 120000);
+        if (!an || !online() || gast()) { offene = []; renderOffene(); return; }
+        O.offenUnsub = zeiger().onSnapshot(s => {
+            offene = s.docs.map(x => Object.assign({ id: x.id }, x.data())).filter(d => d.status !== "ende" && Date.now() - (d.hostLastSeen || 0) < 180000);
             renderOffene();
         }, () => { });
     }
     function renderOffene() {
-        const html = offene.map(d => {
-            const dabei = d.players && d.players[ich()];
-            return `<div class="slf-banner" onclick="SLF._beitreten('${d.id}')"><span style="font-size:1.6rem">🏙️</span><span style="flex:1">${e(d.createdByName || "Jemand")} spielt Stadt-Land-Fluss<br><small style="font-weight:600;opacity:.85">${Object.keys(d.players || {}).length} Spieler · ${dabei ? "weiterspielen" : "jetzt mitspielen"}</small></span><span onclick="event.stopPropagation();SLF.tv('${d.id}')" title="Großer Bildschirm" style="font-size:1.3rem">📺</span></div>`;
-        }).join("");
+        let leiterCode = null; try { leiterCode = localStorage.getItem("slfLeiter"); } catch (x) { }
+        const html = offene.map(d => d.id === leiterCode
+            ? `<div class="slf-banner" style="background:linear-gradient(135deg,#f97316,#ec4899)" onclick="SLF._leitungFortsetzen('${e(d.id)}')"><span style="font-size:1.6rem">🏙️</span><span style="flex:1">Deine Stadt-Land-Fluss-Runde läuft<br><small style="font-weight:600;opacity:.85">Spielleitung wieder öffnen</small></span></div>`
+            : `<div class="slf-banner" onclick="SLF._code('${e(d.id)}')"><span style="font-size:1.6rem">🏙️</span><span style="flex:1">${e(d.createdByName || "Jemand")} hat Stadt-Land-Fluss eröffnet<br><small style="font-weight:600;opacity:.85">Code ${e(d.id)} · jetzt mitspielen</small></span></div>`).join("");
         const a = $("slf-offen"); if (a) a.innerHTML = html;
         const b = $("slf-banner-box"); if (b) b.innerHTML = html;
     }
+    async function leitungFortsetzen(code) {
+        try {
+            const ref = lobbyRef(code), s = await ref.get();
+            if (!s.exists || s.data().type !== "slf") { try { localStorage.removeItem("slfLeiter"); } catch (x) { } zeiger().doc(code).delete().catch(() => { }); return toast("Die Runde gibt es nicht mehr.", "error"); }
+            verbinde(ref, "leiter");
+        } catch (x) { toast("Hat nicht geklappt.", "error"); }
+    }
 
-    // ---------- Großer Bildschirm ----------
-    function tv(id) {
-        if (!online()) return;
-        einbauen();
-        if (O.tvUnsub) { try { O.tvUnsub(); } catch (x) { } }
-        if (typeof switchView === "function") switchView("slf-tv");
-        const shell = $("app-shell"); if (shell) { shell.classList.remove("max-w-md"); shell.classList.add("max-w-none"); }
-        O.tvAnim = "";
-        O.tvUnsub = koll().doc(id).onSnapshot(s => { if (!s.exists) { tvRender(null); return; } tvRender(s.data()); }, () => { });
-        if (O.tvTick) clearInterval(O.tvTick);
-        O.tvTick = setInterval(() => { const el = $("slf-tvzeit"); if (el && O.tvData && O.tvData.status === "schreiben") { const r = Math.max(0, Math.ceil((O.tvData.deadline - Date.now()) / 1000)); el.textContent = r + " s"; el.style.color = r <= 10 ? "var(--danger)" : ""; } }, 500);
-    }
-    function tvAus() {
-        if (O.tvUnsub) { try { O.tvUnsub(); } catch (x) { } O.tvUnsub = null; }
-        if (O.tvTick) { clearInterval(O.tvTick); O.tvTick = null; }
-        const shell = $("app-shell"); if (shell) { shell.classList.add("max-w-md"); shell.classList.remove("max-w-none"); }
-    }
-    function tvRender(d) {
-        O.tvData = d;
-        const r = $("slf-tv-root"); if (!r) return;
-        const zurueck = `<button class="btn-secondary text-sm py-2.5 px-4" onclick="SLF._tvZurueck()">Zurück</button>`;
-        if (!d) { r.innerHTML = zurueck + '<div class="slf-karte" style="text-align:center"><div class="slf-h">Die Runde ist beendet.</div></div>'; return; }
-        const liste = onlineSpielerListe(d);
-        const stand = `<div class="slf-karte">${liste.map((x, i) => `<div class="slf-zeile" style="font-size:1.3rem"><span>${["🥇", "🥈", "🥉"][i] || ""} ${e(x.name)}</span><span>${x.p}</span></div>`).join("")}</div>`;
-        let mitte = "";
-        if (d.status === "lobby") mitte = `<div class="slf-h" style="font-size:2.4rem">🏙️ Stadt · Land · Fluss</div><div class="slf-sub" style="font-size:1.2rem">Gleich geht's los …</div>`;
-        else if (d.status === "schreiben") {
-            const schl = d.runde + d.buchstabe;
-            if (O.tvAnim !== schl) {
-                O.tvAnim = schl;
-                const box = document.createElement("div"); r.innerHTML = zurueck; r.appendChild(box);
-                animiereBuchstabe(d.buchstabe, () => tvRender(O.tvData), box);
-                return;
+    // QR / ?join=CODE und Code-Eingabe bei „Mit Freunden spielen“:
+    // gehört der Code zu Stadt-Land-Fluss, übernimmt dieses Modul.
+    function hakenJoin() {
+        if (typeof window.joinCodedLobby !== "function" || window.joinCodedLobby._slf) return !!(window.joinCodedLobby && window.joinCodedLobby._slf);
+        const orig = window.joinCodedLobby;
+        const neu = async function () {
+            const inp = $("coded-lobby-join-code");
+            const code = (inp ? inp.value : "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+            if (code.length === 4 && online()) {
+                try { const s = await lobbyRef(code).get(); if (s.exists && s.data().type === "slf") return beitreteCode(code); } catch (x) { }
             }
-            const wer = aktiveSpieler(d).map(k => `<span style="margin:0 12px">${d.players[k].fertig ? "✅" : "✍️"} ${e(d.players[k].name)}</span>`).join("");
-            mitte = `<div class="slf-sub" style="font-size:1.2rem">Runde ${d.runde}/${d.runden}</div><div class="slf-buchstabe">${d.buchstabe}</div><div id="slf-tvzeit" class="slf-tvzeit"></div>
-<div style="font-size:1.3rem;font-weight:800;color:var(--text-primary);text-align:center">${d.kats.map(k => e(KAT[k])).join(" · ")}</div>
-${d.stopp ? `<div style="font-size:1.6rem;font-weight:900;color:var(--danger);text-align:center;margin-top:10px">⏰ ${e(d.stopp.name)} hat Stopp gerufen!</div>` : ""}<div style="text-align:center;margin-top:14px;font-size:1.2rem;color:var(--text-secondary)">${wer}</div>`;
-        } else if (d.status === "pruefen") mitte = `<div class="slf-h" style="font-size:2.2rem">🤔 Die Spieler prüfen Wörter …</div>${(d.pruefliste || []).map(it => `<div class="slf-zeile" style="font-size:1.3rem"><span>${e(it.name)} · ${e(KAT[it.kat])}</span><span>${e(it.wort)}</span></div>`).join("")}`;
-        else if (d.status === "ergebnis" && d.ergebnis) {
-            const sp = Object.keys(d.ergebnis.zeilen).map(k => ({ k, name: (d.players[k] || {}).name || k }));
-            const summe = {}; sp.forEach(s => summe[s.k] = (d.players[s.k] || {}).punkte || 0);
-            mitte = `<div class="slf-h" style="font-size:2rem">Runde ${d.runde} · Buchstabe ${d.ergebnis.buchstabe}</div>${tabelle(d.ergebnis.zeilen, d.kats, sp, d.ergebnis.pkt, summe)}`;
-        } else if (d.status === "ende") mitte = `<div style="font-size:5rem;text-align:center">🏆</div><div class="slf-h" style="font-size:2.6rem">${e(liste[0] ? liste[0].name : "")} gewinnt!</div>`;
-        r.innerHTML = zurueck + `<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;margin-top:10px"><div class="slf-karte">${mitte}</div>${stand}</div>`;
+            return orig.apply(this, arguments);
+        };
+        neu._slf = true;
+        window.joinCodedLobby = neu;
+        try { joinCodedLobby = neu; } catch (x) { }
+        try { if (typeof GUEST_ALLOWED_VIEWS !== "undefined" && GUEST_ALLOWED_VIEWS.indexOf("slf") < 0) GUEST_ALLOWED_VIEWS.push("slf"); } catch (x) { }
+        return true;
     }
 
     // ---------- Ansichtswechsel abfangen ----------
     function haken() {
-        if (typeof window.switchView !== "function" || window.switchView._slf) return false;
+        if (typeof window.switchView !== "function" || window.switchView._slf) return !!(window.switchView && window.switchView._slf);
         const orig = window.switchView;
         const neu = function (v) {
-            if (v !== "slf" && v !== "slf-tv") { stopTimer(); if (O.ref) trenne(false); }
-            if (v !== "slf-tv") tvAus();
+            if (v !== "slf") { stopTimer(); if (O.ref) { trenne(); breit(false); } }
             const r = orig.apply(this, arguments);
             if (v === "spielen") { einbauen(); beobachteOffene(true); }
             else if (v !== "slf") beobachteOffene(false);
@@ -738,17 +823,17 @@ ${d.stopp ? `<div style="font-size:1.6rem;font-weight:900;color:var(--danger);te
         try { switchView = neu; } catch (x) { }
         return true;
     }
-    function init() { einbauen(); if (!haken()) setTimeout(init, 500); }
+    function init() { einbauen(); const a = haken(), b = hakenJoin(); if (!a || !b) setTimeout(init, 500); }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
     window.SLF = {
-        oeffne, kat, stufe, set, reihumSpieler, solo, reihumStart, erstelle, tv,
+        oeffne, kat, stufe, set, reihumSpieler, solo, reihumStart, erstelle,
         raus: () => { stopTimer(); switchView("spielen"); },
         _startSeite: startSeite, _los: (k) => dreheUndSchreibe(k), _lies: lies, _tipp: tipp, _eingabe: eingabe,
         _fertigLokal: fertigLokal, _ent: ent, _pruefFertig: pruefFertig, _weiterLokal: weiterLokal, _nochmalLokal: nochmalLokal,
-        _beitreten: (id) => { if (O.ref && O.ref.id === id) return; beitreten(id); }, _verlassen: verlassen, _onlineStart: onlineStart, _onlineFertig: onlineFertig,
-        _onlineWeiter: onlineWeiter, _onlineNochmal: onlineNochmal, _stimme: stimme,
-        _tvZurueck: () => { tvAus(); if (O.ref) { switchView("slf"); renderOnline(); } else switchView("spielen"); },
+        _code: (c) => beitreteCode(c || ($("slf-code-in") || {}).value), _verlassen: verlassen, _onlineStart: onlineStart, _onlineFertig: onlineFertig,
+        _onlineWeiter: onlineWeiter, _onlineNochmal: onlineNochmal, _stimme: stimme, _teilen: teilen, _leitungFortsetzen: leitungFortsetzen,
+        _rundeBeenden: rundeBeenden, _pruefenBeenden: pruefenBeenden,
         _test: { pruefe, punkte, norm, waehleBuchstaben, bauOptionen, eddiAntworten }
     };
 })();

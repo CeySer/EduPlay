@@ -155,7 +155,7 @@
             sage("Hu-huu! Ein Tipp kostet " + PREIS + " 🪙 – du hast " + coins + ". Spar noch ein bisschen!", 3500);
             return;
         }
-        const art = q.hint ? "einen Tipp" : "zwei falsche Antworten wegnehmen";
+        const art = q.hint ? "dir einen Tipp geben" : "zwei falsche Antworten wegnehmen";
         sage("Soll ich dir helfen? Ich kann " + art + "."
             + "<br><button type='button' class='eddi-knopf eddi-ja' id='eddi-ja'>Ja! (" + (hatSpieler ? PREIS + " 🪙" : "gratis") + ")</button>"
             + "<button type='button' class='eddi-knopf eddi-nein' id='eddi-nein'>Nein danke</button>");
@@ -264,6 +264,13 @@
             haken();
             const an = sichtbar();
             eddiEl.classList.toggle("eddi-weg", !an);
+            // Am breiten Bildschirm an die App-Spalte heften, nicht an den Fensterrand
+            if (an) {
+                const m = document.querySelector("main");
+                const links = m ? Math.max(12, Math.round(m.getBoundingClientRect().left) + 8) : 12;
+                eddiEl.style.left = links + "px";
+                blaseEl.style.left = (links + 2) + "px";
+            }
             if (!an && !blaseEl.classList.contains("eddi-weg")) schweige();
         }, 400);
     }

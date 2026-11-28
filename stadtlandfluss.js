@@ -191,7 +191,7 @@
 .slf-leiter-rad .slf-buchstabe{width:200px;height:200px;font-size:7rem}
 `;
     function einbauen() {
-        if ($("view-slf")) return;
+        if ($("view-slf")) return knoepfeEinbauen();
         const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
         const spielen = $("view-spielen");
         const eltern = spielen ? spielen.parentNode : document.body;
@@ -201,11 +201,48 @@
             d.innerHTML = '<div id="' + id + '-root"></div>';
             eltern.appendChild(d);
         });
-        if (spielen && !$("slf-menu-btn")) {
-            const box = document.createElement("div");
-            box.innerHTML = '<div id="slf-banner-box"></div><button id="slf-menu-btn" class="slf-start-btn" onclick="SLF.oeffne()"><span style="font-size:1.6rem">🏙️</span> Stadt · Land · Fluss</button>';
-            const kopf = spielen.firstElementChild;
-            if (kopf && kopf.nextSibling) spielen.insertBefore(box, kopf.nextSibling); else spielen.appendChild(box);
+        knoepfeEinbauen();
+    }
+
+    // Kachel neben „Kopfrechen-Duell“ (wird von kopf-duell.js eingefügt) +
+    // Kachel bei „Ein Handy reihum“ + Hinweis im Hauptmenü wie bei den anderen Spielen
+    let knopfVersuche = 0;
+    const KACHEL = "p-4 rounded-2xl text-white font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02]";
+    function knoepfeEinbauen() {
+        if (!$("slf-menu-btn")) {
+            const kd = $("kd-menu-btn");
+            const wr = document.querySelector("#view-spielen button[onclick=\"openLiveDuelSetup('wortraten')\"]");
+            if (kd || (wr && knopfVersuche > 10)) {
+                const grid = document.createElement("div");
+                grid.className = "grid grid-cols-2 gap-3";
+                grid.id = "slf-kachel-grid";
+                const b = document.createElement("button");
+                b.id = "slf-menu-btn"; b.className = KACHEL; b.setAttribute("onclick", "SLF.oeffne()");
+                b.style.background = "linear-gradient(135deg,#f97316,#ec4899)";
+                b.innerHTML = '<span class="text-2xl">🏙️</span> Stadt-Land-Fluss';
+                if (kd) {
+                    kd.insertAdjacentElement("beforebegin", grid);
+                    kd.className = KACHEL;
+                    kd.innerHTML = '<span class="text-2xl">🧮</span> Kopfrechen-Duell';
+                    grid.appendChild(kd);
+                } else wr.parentElement.insertAdjacentElement("afterend", grid);
+                grid.style.marginTop = "12px";
+                grid.appendChild(b);
+            } else if (knopfVersuche++ < 20) { setTimeout(knoepfeEinbauen, 300); }
+        }
+        const wrLokal = document.querySelector("#view-spielen button[onclick=\"openWortratenSetup()\"]");
+        if (wrLokal && !$("slf-reihum-btn")) {
+            const g = wrLokal.parentElement;
+            g.classList.remove("grid-cols-3"); g.classList.add("grid-cols-2");
+            const b = document.createElement("button");
+            b.id = "slf-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "SLF.oeffne()");
+            b.innerHTML = '<span class="text-xl">🏙️</span> Stadt-Land-Fluss';
+            g.appendChild(b);
+        }
+        const tv = $("open-tv-list");
+        if (tv && !$("slf-banner-box")) {
+            const d = document.createElement("div"); d.id = "slf-banner-box"; d.className = "space-y-2";
+            tv.insertAdjacentElement("afterend", d);
         }
     }
 
@@ -915,7 +952,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
         const neu = function (v) {
             if (v !== "slf") { stopTimer(); if (O.ref) { trenne(); breit(false); } }
             const r = orig.apply(this, arguments);
-            if (v === "spielen") { einbauen(); beobachteOffene(true); }
+            if (v === "spielen" || v === "menu") { einbauen(); beobachteOffene(true); }
             else if (v !== "slf") beobachteOffene(false);
             return r;
         };

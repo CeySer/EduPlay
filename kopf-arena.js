@@ -145,7 +145,7 @@
     }
     function root() { return $("ka-root"); }
     function zeige(h) { const r = root(); if (r) r.innerHTML = h; }
-    function breit(an) { const s = $("app-shell"); if (!s) return; s.classList.toggle("max-w-md", !an); s.classList.toggle("max-w-none", !!an); }
+    function breit(an) { if (!an && window.EduVollbild && document.body.classList.contains("leiter-vollbild")) EduVollbild.aus(); const s = $("app-shell"); if (!s) return; s.classList.toggle("max-w-md", !an); s.classList.toggle("max-w-none", !!an); }
 
     // ============================================================
     //  STARTSEITE
@@ -762,7 +762,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
     // ---------- Spielleitung: Bildschirm ----------
     function renderLeiter(d) {
         const code = d.code || O.ref.id;
-        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="KopfArena._verlassen()">Runde beenden</button><span class="text-sm font-bold text-gray-400">🧮 Spielleitung · Code <b style="color:var(--text-primary);letter-spacing:.12em">${e(code)}</b></span></div>`;
+        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="KopfArena._verlassen()">Runde beenden</button><span class="text-sm font-bold text-gray-400">🧮 Spielleitung · Code <b style="color:var(--text-primary);letter-spacing:.12em">${e(code)}</b></span>${window.EduVollbild ? EduVollbild.knopf() : ""}</div>`;
         const liste = rangliste(d);
         const seite = `<div class="ka-karte"><div class="ka-lbl" style="margin-top:0">Spieler (${liste.length}/12)</div>${liste.length ? liste.map((x, i) => `<div class="ka-zeile"><span>${d.status !== "lobby" ? (["🥇", "🥈", "🥉"][i] || "") + " " : ""}${e(x.name)} ${anwesend(d.players[x.k]) ? "" : "⚪"}<br><small class="ka-sub">${e(stufeName(d.players[x.k].stufe))}</small></span><span>${d.status === "lobby" ? "🟢" : x.p}</span></div>`).join("") : '<div class="ka-sub">Noch niemand da …</div>'}
 ${d.status !== "ende" ? `<div class="ka-sub" style="margin-top:10px">Später dazu? Code <b>${e(code)}</b></div>` : ""}</div>`;
@@ -862,6 +862,7 @@ ${d.modus === "buzzer" ? `<div class="ka-buzz" id="ka-buzz-text">${buzzText}</di
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(init, 50)); else setTimeout(init, 50);
 
     window.KopfArena = {
+        tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(); },
         oeffne, t: taste,
         _set: set, _start: () => { stoppAlles(); startSeite(); }, _stufeNehmen: stufeNehmen, _alt: alt,
         _solo: solo, _soloWeiter: () => soloRunde(), _abbrechen: () => { stoppAlles(); startSeite(); },

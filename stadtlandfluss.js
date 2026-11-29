@@ -178,6 +178,8 @@
 #view-slf-tv .slf-tab{font-size:1.25rem}#view-slf-tv .slf-tab th{font-size:1rem}
 .slf-tvzeit{font-size:4rem;font-weight:900;text-align:center;color:var(--text-primary)}
 #slf-root>*+*{margin-top:14px}
+body.leiter-vollbild #header-menu,body.leiter-vollbild #header-familyhub,body.leiter-vollbild #fabContainer{display:none!important}
+body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-area-inset-top)}
 .slf-rv tr[data-rv]{visibility:hidden}.slf-rv tr.zeigen{visibility:visible}.slf-rv tr.zeigen td{animation:slfPop .45s both}
 @keyframes slfPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 .slf-teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -191,7 +193,7 @@
 .slf-leiter-rad .slf-buchstabe{width:200px;height:200px;font-size:7rem}
 `;
     function einbauen() {
-        if ($("view-slf")) return knoepfeEinbauen();
+        if ($("view-slf")) { tvKnoepfe(); return knoepfeEinbauen(); }
         const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
         const spielen = $("view-spielen");
         const eltern = spielen ? spielen.parentNode : document.body;
@@ -201,7 +203,7 @@
             d.innerHTML = '<div id="' + id + '-root"></div>';
             eltern.appendChild(d);
         });
-        knoepfeEinbauen();
+        knoepfeEinbauen(); tvKnoepfe();
     }
 
     // Kachel neben „Kopfrechen-Duell“ (wird von kopf-duell.js eingefügt) +
@@ -244,6 +246,32 @@
             const d = document.createElement("div"); d.id = "slf-banner-box"; d.className = "space-y-2";
             tv.insertAdjacentElement("afterend", d);
         }
+    }
+
+    // Vollbild für Spielleitungen (SLF, Kopfrechen-Arena, Bingo). Auf dem iPhone
+    // gibt es kein echtes Vollbild – dann werden wenigstens Kopfzeile und FAB versteckt.
+    function vollbild(an) {
+        const d = document, el = d.documentElement;
+        if (an === undefined) an = !d.body.classList.contains("leiter-vollbild");
+        d.body.classList.toggle("leiter-vollbild", !!an);
+        try {
+            if (an && !d.fullscreenElement) { const f = el.requestFullscreen || el.webkitRequestFullscreen; if (f) { const p = f.call(el); if (p && p.catch) p.catch(() => { }); } try { screen.orientation.lock("landscape").catch(() => { }); } catch (x) { } }
+            if (!an && d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(() => { });
+        } catch (x) { }
+        document.querySelectorAll(".vollbild-knopf").forEach(b => b.textContent = an ? "✕ Vollbild aus" : "⛶ Vollbild");
+    }
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) { document.body.classList.remove("leiter-vollbild"); document.querySelectorAll(".vollbild-knopf").forEach(b => b.textContent = "⛶ Vollbild"); } });
+    window.EduVollbild = { an: () => vollbild(true), aus: () => vollbild(false), umschalten: () => vollbild(), knopf: () => `<button class="btn-secondary text-sm py-2.5 px-3 vollbild-knopf" onclick="EduVollbild.umschalten()">${document.body.classList.contains("leiter-vollbild") ? "✕ Vollbild aus" : "⛶ Vollbild"}</button>` };
+    // Knöpfe im Fernseher-Modus (TV-Quiz → Spiel erstellen)
+    function tvKnoepfe() {
+        const q = $("tvmode-quiz"); if (!q) return;
+        const nav = q.parentElement;
+        [["tvmode-slf", "🏙️ Stadt-Land-Fluss", "SLF.tvStart()"], ["tvmode-bingo", "🎱 Bingo", "Bingo.tvStart()"], ["tvmode-arena", "🚀 Kopfrechen-Rennen", "KopfArena.tvStart()"]].forEach(([id, t, f]) => {
+            if ($(id)) return;
+            const b = document.createElement("button"); b.id = id; b.textContent = t; b.setAttribute("onclick", f); nav.appendChild(b);
+        });
+        const hin = $("tvmode-hinweis");
+        if (!hin) { const p = document.createElement("p"); p.id = "tvmode-hinweis"; p.className = "text-xs text-gray-400"; p.style.marginTop = "-12px"; p.style.marginBottom = "14px"; p.textContent = "Stadt-Land-Fluss, Bingo und Kopfrechen-Rennen starten direkt mit QR-Code im Vollbild."; nav.insertAdjacentElement("afterend", p); }
     }
 
     // ---------- Zustand ----------
@@ -580,6 +608,7 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
         O.tick = setInterval(rechnerPruefung, 1000);
     }
     function breit(an) {
+        if (!an && document.body.classList.contains("leiter-vollbild")) vollbild(false);
         const shell = $("app-shell"); if (!shell) return;
         shell.classList.toggle("max-w-md", !an); shell.classList.toggle("max-w-none", !!an);
     }
@@ -709,6 +738,19 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
     }
     async function pruefenBeenden() { const d = O.data; if (d && d.status === "pruefen") await berechne(d, true); }
     async function rundeBeenden() { const d = O.data; if (d && d.status === "schreiben") await O.ref.update({ deadline: Date.now() - 1600 }); }
+    function lobbySet(f, v) {
+        const d = O.data; if (!d || d.status !== "lobby" || O.rolle !== "leiter") return;
+        const u = {};
+        if (f === "kat") {
+            const k = d.kats.slice(), i = k.indexOf(v);
+            if (i >= 0) { if (k.length <= 3) return toast("Mindestens 3 Kategorien.", "error"); k.splice(i, 1); }
+            else { if (k.length >= 6) return toast("Höchstens 6 Kategorien.", "error"); k.push(v); }
+            u.kats = Object.keys(KAT).filter(x => k.indexOf(x) >= 0); cfg.kats = u.kats;
+        } else if (f === "stufe") { u.stufe = v; u.sek = STUFEN[v].sek; cfg.stufe = v; cfg.sek = u.sek; }
+        else { u[f] = v; cfg[f === "stoppAn" ? "stopp" : f] = v; }
+        merkeCfg(); sfx("tap");
+        O.ref.update(u).catch(() => { });
+    }
     async function onlineNochmal() {
         const d = O.data; if (!d) return;
         const u = { status: "lobby", runde: 0, benutzt: [], ergebnis: null, pruefliste: null, stopp: null, gespielt: [], fakt: null, erster: null };
@@ -817,7 +859,7 @@ ${z ? d.kats.map(k => `<div class="slf-zeile"><span><small style="color:var(--te
         const abzug = aufdecken ? (d.ergebnis.pkt || {}) : null;
         const liste = rangliste(d, abzug);
         const ts = teamStand(d, abzug);
-        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="SLF._verlassen()">Runde beenden</button><span class="text-sm font-bold text-gray-400">🏙️ Spielleitung · Code <b style="color:var(--text-primary);letter-spacing:.12em">${e(code)}</b></span></div>`;
+        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="SLF._verlassen()">Runde beenden</button><span class="text-sm font-bold text-gray-400">🏙️ Spielleitung · Code <b style="color:var(--text-primary);letter-spacing:.12em">${e(code)}</b></span>${EduVollbild.knopf()}</div>`;
         const lob = d.status === "lobby";
         const stand = `<div class="slf-karte slf-seite">${teamHtml(ts)}<div class="slf-lbl" style="margin-top:0">Spieler (${liste.length}/12)</div>${liste.length ? liste.map((x, i) => `<div class="slf-zeile" ${lob ? `style="cursor:pointer" onclick="SLF._team('${e(x.k)}')"` : ""}><span>${!lob ? (["🥇", "🥈", "🥉"][i] || "") + " " : ""}${x.team && TEAMS[x.team] ? TEAMS[x.team].icon + " " : ""}${e(x.name)} ${anwesend(d.players[x.k]) ? "" : "⚪"}</span><span>${d.status === "schreiben" ? (d.players[x.k].fertig ? "✅" : "✍️") : (lob ? (x.team ? "" : "🟢") : x.p)}</span></div>`).join("") : '<div class="slf-sub">Noch niemand da …</div>'}
 ${lob && liste.length > 1 ? `<div class="slf-sub" style="margin:8px 0 6px">👆 Spieler antippen: 🔴 Rot → 🔵 Blau → ohne Team</div><div class="slf-grid2"><button class="slf-chip" onclick="SLF._teamsMischen()">🎲 Teams mischen</button><button class="slf-chip" onclick="SLF._teamsAus()">Ohne Teams</button></div>` : ""}
@@ -827,7 +869,10 @@ ${d.status !== "ende" ? `<div class="slf-sub" style="margin-top:10px">Später da
         if (d.status === "lobby") {
             const link = joinLink(code);
             mitte = `<div class="slf-h" style="font-size:1.8rem">🏙️ Stadt · Land · Fluss</div>
-<div class="slf-sub" style="margin-bottom:12px">${e(STUFEN[d.stufe].label)} · ${d.kats.map(k => e(KAT[k])).join(" · ")} · ${d.runden} Runden · ${d.sek} s · Stopp ${d.stoppAn !== false ? "an" : "aus"}</div>
+<div class="slf-lbl">Stufe</div><div class="slf-grid3">${Object.keys(STUFEN).map(k => `<div class="slf-chip ${d.stufe === k ? "an" : ""}" onclick="SLF._lobbySet('stufe','${k}')">${e(STUFEN[k].label.split(" – ")[0])}</div>`).join("")}</div>
+<div class="slf-lbl">Kategorien (3–6)</div><div class="slf-grid3" style="grid-template-columns:repeat(5,1fr)">${Object.keys(KAT).map(k => `<div class="slf-chip ${d.kats.indexOf(k) >= 0 ? "an" : ""}" onclick="SLF._lobbySet('kat','${k}')">${e(KAT[k])}</div>`).join("")}</div>
+<div class="slf-lbl">Zeit · Runden · Stopp</div><div class="slf-grid3" style="grid-template-columns:repeat(4,1fr)">${[60, 90, 120, 180].map(z => `<div class="slf-chip ${d.sek === z ? "an" : ""}" onclick="SLF._lobbySet('sek',${z})">${z < 120 ? z + " s" : z / 60 + " min"}</div>`).join("")}</div>
+<div class="slf-grid3" style="grid-template-columns:repeat(5,1fr);margin:6px 0 12px">${[3, 5, 7].map(z => `<div class="slf-chip ${d.runden === z ? "an" : ""}" onclick="SLF._lobbySet('runden',${z})">${z} Runden</div>`).join("")}<div class="slf-chip ${d.stoppAn !== false ? "an" : ""}" onclick="SLF._lobbySet('stoppAn',true)">⏰ Stopp an</div><div class="slf-chip ${d.stoppAn === false ? "an" : ""}" onclick="SLF._lobbySet('stoppAn',false)">⏳ Stopp aus</div></div>
 <div class="slf-qr-box"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(link)}">
 <div><div class="slf-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="slf-code">${e(code)}</div>
 <button class="btn-secondary text-sm py-2 px-3" onclick="SLF._teilen('${e(code)}')">🔗 Link teilen</button></div></div>
@@ -964,7 +1009,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
     }
     // Einladungen / Wiedereinstieg (alle Spiele) auch in „Gegeneinander“ zeigen:
     // die Hinweis-Boxen aus dem Hauptmenü wandern mit und zurück.
-    const HINWEISE = ["letzte-lobbies-card", "open-duels-list", "open-tv-list", "slf-banner-box", "ka-banner-box"];
+    const HINWEISE = ["letzte-lobbies-card", "open-duels-list", "open-tv-list", "slf-banner-box", "ka-banner-box", "bingo-banner-box"];
     function hinweiseVerschieben(v) {
         try {
             HINWEISE.forEach(id => { const el = $(id); if (el && !$("slf-anker-" + id)) { const a = document.createElement("span"); a.id = "slf-anker-" + id; a.style.display = "none"; el.insertAdjacentElement("beforebegin", a); } });
@@ -991,6 +1036,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
         _fertigLokal: fertigLokal, _ent: ent, _pruefFertig: pruefFertig, _weiterLokal: weiterLokal, _nochmalLokal: nochmalLokal,
         _code: (c) => beitreteCode(c || ($("slf-code-in") || {}).value), _verlassen: verlassen, _onlineStart: onlineStart, _onlineFertig: onlineFertig,
         _onlineWeiter: onlineWeiter, _onlineNochmal: onlineNochmal, _stimme: stimme, _teilen: teilen, _leitungFortsetzen: leitungFortsetzen,
+        _lobbySet: lobbySet, tvStart: () => { vollbild(true); erstelle(); },
         _rundeBeenden: rundeBeenden, _pruefenBeenden: pruefenBeenden, _team: team, _teamsMischen: teamsMischen, _teamsAus: teamsAus, _rvAlles: rvAlles,
         _test: { pruefe, punkte, norm, waehleBuchstaben, bauOptionen, eddiAntworten }
     };

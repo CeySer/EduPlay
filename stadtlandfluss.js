@@ -963,7 +963,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
     }
     // Einladungen / Wiedereinstieg (alle Spiele) auch in „Gegeneinander“ zeigen:
     // die Hinweis-Boxen aus dem Hauptmenü wandern mit und zurück.
-    const HINWEISE = ["letzte-lobbies-card", "open-duels-list", "open-tv-list", "slf-banner-box"];
+    const HINWEISE = ["letzte-lobbies-card", "open-duels-list", "open-tv-list", "slf-banner-box", "ka-banner-box"];
     function hinweiseVerschieben(v) {
         try {
             HINWEISE.forEach(id => { const el = $(id); if (el && !$("slf-anker-" + id)) { const a = document.createElement("span"); a.id = "slf-anker-" + id; a.style.display = "none"; el.insertAdjacentElement("beforebegin", a); } });

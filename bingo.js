@@ -51,6 +51,11 @@
     function online() { return typeof db !== "undefined" && typeof currentParentUser !== "undefined" && currentParentUser; }
     function authUid() { try { return firebase.auth().currentUser.uid; } catch (x) { return currentParentUser && currentParentUser.uid; } }
     function frageText(t) { return window.KOPF_FRAGE ? KOPF_FRAGE(t) : t + " = ?"; }
+    function rufWort(n) { return Number(n) === 9 ? "TOMBOLA" : "BINGO"; }
+    function rufName(n) { return Number(n) === 9 ? "Tombola" : "Bingo"; }
+    function kRuf() { return K && K.tombola ? 9 : 0; }
+    const FARBEN = ["#ef4444", "#f97316", "#f59e0b", "#84cc16", "#10b981", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899"];
+    function farbe(z) { z = Math.abs(Math.round(Number(z) || 0)); return FARBEN[Math.min(8, Math.floor(Math.max(0, z === 90 ? 89 : z) / 10)) % 9]; }
     function bingoBuchstabe(n) { return "BINGO"[Math.min(4, Math.floor((n - 1) / 15))]; }
 
     // ---------- Stufen ----------
@@ -135,7 +140,7 @@
             pool = mische(pool);
         }
         // Leerfelder gelten als „markiert“, damit volle Reihen/Karte einfach prüfbar sind
-        return { art, n: 9, frei: -1, tombola: true, werte, mark: werte.map(v => v === null), pool, stufe: st };
+        return { art, n: 9, frei: -1, tombola: true, nr: String(Math.floor(1000 + Math.random() * 9000)), werte, mark: werte.map(v => v === null), pool, stufe: st };
     }
     function markiertAnzahl(K) { return K.werte.filter((v, i) => v !== null && K.mark[i]).length; }
     function reihen(K) {
@@ -182,19 +187,29 @@
 .bg-zelle:active{transform:scale(.93)}
 .bg-zelle.an{background:linear-gradient(135deg,#f59e0b,#ef4444);border-color:#f59e0b;color:#fff}
 .bg-zelle.an::after{content:"";position:absolute;inset:18%;border-radius:50%;border:3px solid rgba(255,255,255,.75)}
-.bg-tombola{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;padding:6px;border-radius:12px;background:#fff;border:3px solid #dc2626}
-.bg-tombola .bg-zelle{aspect-ratio:.8;border-radius:6px;border:1px solid #fecaca;background:#fff;color:#dc2626;font-size:1.15rem}
-.bg-tombola .bg-zelle.leer{background:#dc2626;border-color:#dc2626;cursor:default}
-.bg-tombola .bg-zelle.an{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-color:#f59e0b}
-.bg-tombola .bg-zelle.an::after{inset:12%}
+.bg-tombola{position:relative;display:grid;grid-template-columns:repeat(9,1fr);gap:4px;padding:28px 8px 10px;border-radius:18px;border:3px solid transparent;background:linear-gradient(var(--bg-card),var(--bg-card)) padding-box,linear-gradient(135deg,#06b6d4,#8b5cf6,#ec4899) border-box;box-shadow:0 10px 30px rgba(139,92,246,.25)}
+.bg-tombola::before{content:"🎟️ TOMBOLA";position:absolute;top:7px;left:12px;font-size:.68rem;font-weight:900;letter-spacing:.22em;color:var(--text-secondary)}
+.bg-tombola::after{content:attr(data-nr);position:absolute;top:7px;right:12px;font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--text-muted)}
+.bg-tombola .bg-zelle{aspect-ratio:.82;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-size:1.12rem;box-shadow:inset 0 -3px 0 var(--c)}
+.bg-tombola .bg-zelle.leer{background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 5px,transparent 5px 10px);border:1px dashed rgba(255,255,255,.08);box-shadow:none;cursor:default}
+.bg-tombola .bg-zelle.an{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35) 0 12%,var(--c) 13% 100%);color:#fff;border-color:var(--c);box-shadow:0 0 12px var(--c)}
+.bg-tombola .bg-zelle.an::after{inset:10%;border-width:2px}
+.bg-zelle.an{animation:bgStempel .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bgStempel{0%{transform:scale(.6)}100%{transform:none}}
+.bg-handkugel{width:96px;height:96px;margin:2px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 9%,var(--c) 10% 62%,#0b1020 120%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px var(--c)}
+.bg-handkugel span{width:60%;height:60%;border-radius:50%;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.9rem;line-height:1}
+.bg-handkugel small,.bg-pill small{font-size:.45em;opacity:.7;display:block}
+.bg-pill{display:inline-block;padding:8px 24px;border-radius:999px;border:3px solid var(--c);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0));font-size:2rem;font-weight:900;color:var(--text-primary);box-shadow:0 0 18px var(--c)}
+.pop{animation:bgPop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bgPop{0%{transform:scale(.2) rotate(-120deg);opacity:0}100%{transform:none;opacity:1}}
 .bg-zelle.frei{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;font-size:1.3rem}
 .bg-zelle.tipp{box-shadow:0 0 0 3px #fcd34d;animation:bgTipp .7s infinite alternate}
 .bg-zelle.nein{animation:bgWackel .3s}
 @keyframes bgTipp{to{box-shadow:0 0 0 6px rgba(252,211,77,.4)}}
 @keyframes bgWackel{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.bg-kugel{width:110px;height:110px;margin:6px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#f59e0b 13% 60%,#b45309 100%);display:flex;align-items:center;justify-content:center;color:#111;font-weight:900;font-size:2.4rem;box-shadow:0 10px 30px rgba(245,158,11,.35)}
+.bg-kugel{--c:#f59e0b;width:110px;height:110px;margin:6px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,var(--c) 11% 62%,#0b1020 125%);display:flex;align-items:center;justify-content:center;color:#111;font-weight:900;font-size:2.4rem;box-shadow:0 10px 40px var(--c)}
 .bg-kugel span{background:#fff;border-radius:50%;width:62%;height:62%;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1}
-.bg-kugel small{font-size:.4em;color:#b45309}
+.bg-kugel small{font-size:.4em;color:var(--c)}
 .bg-kugel.rollt{animation:bgRoll .9s ease-out}
 @keyframes bgRoll{0%{transform:translateX(-120%) rotate(-360deg);opacity:0}100%{transform:none;opacity:1}}
 .bg-aufgabe{font-size:2rem;font-weight:900;text-align:center;color:var(--text-primary)}
@@ -206,7 +221,7 @@
 .bg-qr img{width:200px;height:200px;border-radius:14px;background:#fff;padding:6px}
 .bg-code{font-size:3rem;font-weight:900;letter-spacing:.25em;color:var(--text-primary);margin:6px 0}
 .bg-verlauf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
-.bg-verlauf span{min-width:34px;padding:4px 6px;border-radius:99px;background:var(--bg-elevated);font-weight:800;font-size:.85rem;text-align:center;color:var(--text-primary)}
+.bg-verlauf span{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;color:#fff;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5) 0 10%,var(--c,#64748b) 11%);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .bg-gross-bingo{font-size:3rem;font-weight:900;text-align:center;letter-spacing:.2em;background:linear-gradient(90deg,#ef4444,#f59e0b,#10b981,#06b6d4,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:kaPuls .6s infinite alternate}
 `;
     function einbauen() {
@@ -222,7 +237,7 @@
             b.id = "bingo-menu-btn"; b.setAttribute("onclick", "Bingo.oeffne()");
             b.className = "w-full flex items-center justify-center gap-2 text-center p-4 rounded-2xl text-white font-black shadow-lg text-sm transition hover:scale-[1.02]";
             b.style.background = "linear-gradient(135deg,#06b6d4,#8b5cf6)"; b.style.marginTop = "12px";
-            b.innerHTML = '<span class="text-xl">🎱</span> Bingo / Tombola · am Fernseher';
+            b.innerHTML = '<span class="text-xl">🎱</span> Bingo / Tombola';
             tvBtn.insertAdjacentElement("afterend", b);
         }
         const tv = $("open-tv-list");
@@ -277,8 +292,8 @@
     let tippT = null;
     function karteHtml(K) {
         if (K.tombola) {
-            return `<div class="bg-tombola">${K.werte.map((v, i) => v === null ? `<div class="bg-zelle leer"></div>`
-                : `<div class="bg-zelle ${K.mark[i] ? "an" : ""}" data-i="${i}" onclick="Bingo._tipp(${i})">${zahl(v)}</div>`).join("")}</div>`;
+            return `<div class="bg-tombola" data-nr="Nr. ${K.nr || "0001"}">${K.werte.map((v, i) => v === null ? `<div class="bg-zelle leer"></div>`
+                : `<div class="bg-zelle ${K.mark[i] ? "an" : ""}" style="--c:${FARBEN[i % 9]}" data-i="${i}" onclick="Bingo._tipp(${i})">${zahl(v)}</div>`).join("")}</div>`;
         }
         const n = K.n, fs = n === 3 ? "1.8rem" : (n === 4 ? "1.4rem" : "1.1rem");
         return `<div class="bg-feld" style="grid-template-columns:repeat(${n},1fr)">${K.werte.map((v, i) => i === K.frei
@@ -292,7 +307,13 @@
         const p = K.pool[(G.gez || 0) - 1]; return p ? frageText(p.t) : "";
     }
     function zeigeKugel() {
-        const el = $("bg-aufgabe"); if (el) el.textContent = aktuelleAufgabe() || "Gleich kommt die erste Kugel …";
+        const el = $("bg-aufgabe");
+        if (el) {
+            const a = aktuelleKugel(K, G.gez), txt = aktuelleAufgabe();
+            if (!a) el.innerHTML = '<span class="bg-sub" style="font-size:1rem">Gleich kommt die erste Kugel …</span>';
+            else if (K.art === "zahlen") el.innerHTML = `<div class="bg-handkugel pop" style="--c:${farbe(a.v)}"><span>${K.n === 5 ? `<small>${bingoBuchstabe(a.v)}</small>` : ""}${a.v}</span></div>`;
+            else el.innerHTML = `<div class="bg-pill pop" style="--c:${FARBEN[(a.nr - 1) % 9]}"><small>Kugel ${a.nr}</small>${e(txt)}</div>`;
+        }
         const nr = $("bg-nr"); if (nr) nr.textContent = K.art === "zahlen" ? (G.gez || []).length : (G.gez || 0);
         document.querySelectorAll("#bg-karte-box .bg-zelle.tipp").forEach(z => z.classList.remove("tipp"));
         const tp = $("bg-tipp-btn"); if (tp) tp.style.visibility = "hidden";
@@ -330,7 +351,7 @@
         if (Date.now() < (G.gesperrtBis || 0)) return;
         if (!hatBingo(K, G.ziel)) {
             G.gesperrtBis = Date.now() + SPERRE_MS; sfx("wrong");
-            if (fb) fb.textContent = "❌ Noch kein Bingo (" + ZIELE[G.ziel] + ") – 5 Sekunden Pause!";
+            if (fb) fb.textContent = "❌ Noch kein " + rufName(kRuf()) + " (" + ZIELE[G.ziel] + ") – 5 Sekunden Pause!";
             const b = $("bg-bingo-btn"); if (b) { b.disabled = true; setTimeout(() => knopfAktualisieren(), SPERRE_MS); }
             return;
         }
@@ -345,9 +366,9 @@
         if (!b) return;
         if (G.ende) { b.disabled = true; b.textContent = "Spiel vorbei"; }
         else if (G.fertigGewonnen) { b.disabled = true; b.textContent = "🎉 Du hast schon gewonnen!"; }
-        else if (G.wartet) { b.disabled = true; b.textContent = "🎉 BINGO! …"; }
+        else if (G.wartet) { b.disabled = true; b.textContent = "🎉 " + rufWort(kRuf()) + "! …"; }
         else if (Date.now() < (G.gesperrtBis || 0)) b.disabled = true;
-        else { b.disabled = false; b.textContent = "BINGO!"; }
+        else { b.disabled = false; b.textContent = rufWort(kRuf()) + "!"; }
     }
     function spielHtml(kopf, oben) {
         return `${kopf}${oben || ""}
@@ -358,7 +379,7 @@
  <button id="bg-tipp-btn" class="btn-secondary text-xs py-1.5 px-3" style="visibility:hidden" onclick="Bingo._tippZeigen()">💡 Tipp</button>
 </div>
 <div id="bg-karte-box">${karteHtml(K)}</div>
-<button id="bg-bingo-btn" class="bg-bingo-btn" onclick="Bingo._bingo()">BINGO!</button>`;
+<button id="bg-bingo-btn" class="bg-bingo-btn" onclick="Bingo._bingo()">${rufWort(kRuf())}!</button>`;
     }
     function verpasstHtml() {
         const v = K && G ? verpasst(K, G.gez) : [];
@@ -432,7 +453,7 @@
         const gewonnen = wer === "ich";
         if (!gewonnen) sfx("timeUp");
         if (gewonnen && typeof awardXPToProfile === "function" && ich()) { try { awardXPToProfile(ich(), 10); } catch (x) { } }
-        sprich(gewonnen ? S.name + " hat Bingo!" : (wer ? "Eddi hat Bingo!" : "Keine Kugeln mehr!"));
+        sprich(gewonnen ? S.name + " hat " + rufName(cfg.groesse) + "!" : (wer ? "Eddi hat " + rufName(cfg.groesse) + "!" : "Keine Kugeln mehr!"));
         const liste = gewonnen ? [{ name: S.name, bingo: 1 }, { name: "Eddi 🤖", info: volleReihen(S.eddi) + " Reihe(n)" }]
             : [{ name: "Eddi 🤖", bingo: wer ? 1 : 0, info: volleReihen(S.eddi) + " Reihe(n)" }, { name: S.name, info: volleReihen(K) + " Reihe(n)" }];
         const gw = S.ziele.length > 1 ? `<div class="bg-karte">${gewinneHtml(S.gewinne, cfg, k => k === EDDI_K ? "Eddi 🤖" : S.name)}</div>` : "";
@@ -641,9 +662,9 @@ ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="inp
     }
     function renderLeiter(d) {
         const code = d.code || O.ref.id;
-        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="Bingo._verlassen()">Bingo beenden</button><span class="text-sm font-bold text-gray-400">🎱 Spielleitung · Code <b style="color:var(--text-primary);letter-spacing:.12em">${e(code)}</b></span>${window.EduVollbild ? EduVollbild.knopf() : ""}</div>`;
+        const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="Bingo._verlassen()">${rufName(d.groesse)} beenden</button><span class="text-sm font-bold text-gray-400">🎱 Spielleitung · Code <b style="color:var(--text-primary);letter-spacing:.12em">${e(code)}</b></span>${window.EduVollbild ? EduVollbild.knopf() : ""}</div>`;
         const liste = rangliste(d);
-        const seite = `<div class="bg-karte"><div class="bg-lbl" style="margin-top:0">Spieler (${liste.length}/12)</div>${liste.length ? liste.map(x => `<div class="bg-zeile"><span>${x.bingo ? "🎉 " : ""}${e(x.name)} ${anwesend(d.players[x.k]) ? "" : "⚪"}${d.art === "rechnen" && d.status !== "lobby" ? `<br><small class="bg-sub">${e(stufeName(d.players[x.k].stufe))}</small>` : ""}</span><span style="font-size:.8rem">${d.status === "lobby" ? "🟢" : (x.bingo ? "BINGO!" : x.info)}</span></div>`).join("") : '<div class="bg-sub">Noch niemand da …</div>'}
+        const seite = `<div class="bg-karte"><div class="bg-lbl" style="margin-top:0">Spieler (${liste.length}/12)</div>${liste.length ? liste.map(x => `<div class="bg-zeile"><span>${x.bingo ? "🎉 " : ""}${e(x.name)} ${anwesend(d.players[x.k]) ? "" : "⚪"}${d.art === "rechnen" && d.status !== "lobby" ? `<br><small class="bg-sub">${e(stufeName(d.players[x.k].stufe))}</small>` : ""}</span><span style="font-size:.8rem">${d.status === "lobby" ? "🟢" : (x.bingo ? rufWort(d.groesse) + "!" : x.info)}</span></div>`).join("") : '<div class="bg-sub">Noch niemand da …</div>'}
 ${d.status !== "ende" ? `<div class="bg-sub" style="margin-top:10px">Später dazu? Code <b>${e(code)}</b></div>` : ""}</div>`;
         let mitte = "";
         if (d.status === "lobby") {
@@ -671,21 +692,22 @@ ${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIE
             }
             const kugelInhalt = d.art === "zahlen" ? (letzte ? `<span>${d.groesse === 5 ? `<small>${bingoBuchstabe(letzte)}</small>` : ""}${letzte}</span>` : "<span>?</span>") : `<span><small>Kugel</small>${anzahl || "?"}</span>`;
             const aufgaben = d.art === "rechnen" && anzahl ? `<div style="margin-top:10px">${Object.keys(d.players).map(k => `<div class="bg-zeile"><span>${e(d.players[k].name)}</span><span class="bg-aufgabe" style="font-size:1.3rem">${e(d.players[k].aufgabe || "…")}</span></div>`).join("")}</div>` : "";
-            const verlauf = d.art === "zahlen" && !d.aufpassen ? `<div class="bg-verlauf">${gz.slice(-30).reverse().map(z => `<span>${z}</span>`).join("")}</div>` : "";
+            const verlauf = d.art === "zahlen" && !d.aufpassen ? `<div class="bg-verlauf">${gz.slice(-30).reverse().map((z, i) => `<span style="--c:${farbe(z)};${i === 0 ? "transform:scale(1.15)" : ""}">${z}</span>`).join("")}</div>` : "";
+            const kugelFarbe = d.art === "zahlen" ? (letzte ? farbe(letzte) : "#64748b") : FARBEN[((anzahl || 1) - 1) % 9];
             const gewinne = d.gewinne || [];
-            gewinne.forEach((g, i) => { if (O.bingoAnsage[d.rundeId + ":" + i]) return; O.bingoAnsage[d.rundeId + ":" + i] = 1; sfx("win"); const nm = g.ks.map(k => (d.players[k] || {}).name || "").join(" und "); setTimeout(() => sprich("Bingo! " + nm + " " + (g.ks.length > 1 ? "haben " : "hat ") + preisName(d, g.idx).replace(/^\S+\s/, "")), 500); try { if (typeof confetti === "function") confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } }); } catch (x) { } });
+            gewinne.forEach((g, i) => { if (O.bingoAnsage[d.rundeId + ":" + i]) return; O.bingoAnsage[d.rundeId + ":" + i] = 1; sfx("win"); const nm = g.ks.map(k => (d.players[k] || {}).name || "").join(" und "); setTimeout(() => sprich(rufName(d.groesse) + "! " + nm + " " + (g.ks.length > 1 ? "haben " : "hat ") + preisName(d, g.idx).replace(/^\S+\s/, "")), 500); try { if (typeof confetti === "function") confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } }); } catch (x) { } });
             const letzterGew = gewinne[gewinne.length - 1], frisch = letzterGew && Date.now() - (letzterGew.ts || 0) < 6000;
             const gew = frisch ? letzterGew.ks.map(k => (d.players[k] || {}).name).filter(Boolean) : [];
-            mitte = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="bg-sub">${ARTEN[d.art].icon} ${ARTEN[d.art].titel}${d.aufpassen ? " · 👀 Aufpassen" : ""}</span><span id="bg-leiter-zeit" class="bg-sub" style="font-weight:800"></span></div>
+            mitte = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="bg-sub">${Number(d.groesse) === 9 ? "🎟️ " + (d.art === "rechnen" ? "Rechen-Tombola" : "Tombola") : ARTEN[d.art].icon + " " + ARTEN[d.art].titel}${d.aufpassen ? " · 👀 Aufpassen" : ""}</span><span id="bg-leiter-zeit" class="bg-sub" style="font-weight:800"></span></div>
 <div class="bg-h" style="font-size:1.4rem;margin:6px 0">Jetzt geht's um: ${preisName(d, d.stufeIdx || 0)}</div>
-${d.claimTs ? `<div class="bg-h" style="color:#fcd34d">🔔 BINGO gerufen – wird geprüft …</div>` : ""}
-${gew.length ? `<div class="bg-gross-bingo">BINGO!</div><div class="bg-h">🎉 ${gew.map(e).join(", ")} · ${preisName(d, letzterGew.idx)}</div>` : ""}
+${d.claimTs ? `<div class="bg-h" style="color:#fcd34d">🔔 ${rufWort(d.groesse)} gerufen – wird geprüft …</div>` : ""}
+${gew.length ? `<div class="bg-gross-bingo">${rufWort(d.groesse)}!</div><div class="bg-h">🎉 ${gew.map(e).join(", ")} · ${preisName(d, letzterGew.idx)}</div>` : ""}
 ${d.stufen && gewinne.length ? gewinneHtml(gewinne, d, k => (d.players[k] || {}).name || "") : ""}
-<div class="bg-kugel ${neu ? "rollt" : ""}">${kugelInhalt}</div>
+<div class="bg-kugel ${neu ? "rollt" : ""}" style="--c:${kugelFarbe}">${kugelInhalt}</div>
 ${aufgaben}${verlauf}
 <div class="bg-grid3" style="margin-top:14px"><button class="bg-btn grau" onclick="Bingo._pause()">${d.pause ? "▶️ Weiter" : "⏸ Pause"}</button><button class="bg-btn grau" onclick="Bingo._jetzt()">🎱 Nächste Kugel</button><button class="bg-btn grau" onclick="Bingo._beenden()">🏁 Beenden</button></div>`;
         } else if (d.status === "ende") {
-            if (O.endeAnsage !== d.rundeId) { O.endeAnsage = d.rundeId; if (liste[0] && liste[0].bingo) setTimeout(() => sprich(liste[0].name + " gewinnt das Bingo!"), 600); }
+            if (O.endeAnsage !== d.rundeId) { O.endeAnsage = d.rundeId; if (liste[0] && liste[0].bingo) setTimeout(() => sprich(liste[0].name + " gewinnt die " + (Number(d.groesse) === 9 ? "Tombola" : "Bingo-Runde") + "!"), 600); }
             mitte = siegerHtml(liste, '<button class="bg-btn" onclick="Bingo._nochmal()">🔁 Nochmal (gleiche Spieler)</button>') + (d.stufen ? gewinneHtml(d.gewinne, d, k => (d.players[k] || {}).name || "") : "");
         }
         zeigeO(kopf + `<div class="bg-leiter"><div class="bg-karte">${mitte}</div>${seite}</div>`);

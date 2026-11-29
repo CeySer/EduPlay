@@ -16,8 +16,8 @@
     };
     const TIPPS = window.SLF_TIPPS || {};
     const TIPP_MAX = 3, TIPP_AB = 20, TIPP_ABZUG = 3;
-    const HILFE = { klein: { icon: "🐣", name: "Karten ziehen" }, eddi: { icon: "🦉", name: "Eddi hilft" }, "": { icon: "✍️", name: "Normal" } };
-    function hilfeArt(h) { return h === true || h === "klein" ? "klein" : (h === "eddi" ? "eddi" : ""); }
+    const HILFE = { klein: { icon: "🐣", name: "Karten ziehen" }, silbe: { icon: "🧩", name: "Silben" }, eddi: { icon: "🦉", name: "Eddi hilft" }, "": { icon: "✍️", name: "Normal" } };
+    function hilfeArt(h) { return h === true || h === "klein" ? "klein" : (h === "eddi" || h === "silbe" ? h : ""); }
     function hIcon(h) { const a = hilfeArt(h); return a ? HILFE[a].icon + " " : ""; }
     const STANDARD_KATS = ["stadt", "land", "tier", "name"];
     const STOPP_REST_MS = 10000;
@@ -126,16 +126,62 @@
         const o = {};
         kats.forEach(k => {
             const r = woerterMit(k, b), richtig = r.length ? [rnd(r)] : [];
+            const eigene = {}; (WL[k] || []).forEach(w => eigene[norm(w)] = 1);
+            const fallen = Object.keys(WL).filter(o => o !== k).reduce((a, o) => a.concat(WL[o].filter(w => anfang(w) === b && !eigene[norm(w)] && w.length <= 14)), []);
+            const falle = fallen.length ? [rnd(fallen)] : [];
             const gesehen = {};
-            const falsch = mische((WL[k] || []).filter(w => anfang(w) !== b)).filter(w => { const a = anfang(w); if (gesehen[a]) return false; gesehen[a] = 1; return true; }).slice(0, 4 - richtig.length);
+            const falsch = mische((WL[k] || []).filter(w => anfang(w) !== b)).filter(w => { const a = anfang(w); if (gesehen[a]) return false; gesehen[a] = 1; return true; }).slice(0, 4 - richtig.length - falle.length);
             const zonen = mische([[2, 4], [52, 4], [2, 54], [52, 54]]);
-            o[k] = mische(richtig.concat(falsch)).map((w, i) => ({ w, x: zonen[i][0] + Math.random() * 6, y: zonen[i][1] + Math.random() * 8, r: Math.round(Math.random() * 14 - 7) }));
+            o[k] = mische(richtig.concat(falle, falsch)).map((w, i) => ({ w, x: zonen[i][0] + Math.random() * 6, y: zonen[i][1] + Math.random() * 8, r: Math.round(Math.random() * 14 - 7) }));
         });
+        return o;
+    }
+    // Silben (einfache deutsche Trennregeln, reicht für Kinder)
+    function silben(w) {
+        const t = [], l = w.toLowerCase(), VOK = "aeiouäöüy";
+        for (let i = 0; i < w.length;) {
+            const z3 = l.substr(i, 3), z2 = l.substr(i, 2);
+            let n = 1, v = VOK.indexOf(l[i]) >= 0;
+            if (z3 === "sch") { n = 3; v = false; }
+            else if (["ch", "ck", "ph", "qu", "th"].indexOf(z2) >= 0) { n = 2; v = false; }
+            else if (["ei", "ie", "au", "eu", "äu", "ai", "aa", "ee", "oo"].indexOf(z2) >= 0) { n = 2; v = true; }
+            t.push({ s: w.substr(i, n), v }); i += n;
+        }
+        const vi = t.map((x, i) => x.v ? i : -1).filter(i => i >= 0);
+        if (vi.length < 2) return [w];
+        const schnitt = [];
+        for (let j = 0; j < vi.length - 1; j++) {
+            const kons = vi[j + 1] - vi[j] - 1;
+            schnitt.push(kons <= 0 ? vi[j + 1] : vi[j + 1] - 1);
+        }
+        const teile = []; let von = 0;
+        schnitt.forEach(c => { teile.push(t.slice(von, c).map(x => x.s).join("")); von = c; });
+        teile.push(t.slice(von).map(x => x.s).join(""));
+        return teile.filter(x => x);
+    }
+    const nurBuchst = w => /^[A-Za-zÄÖÜäöüß]+$/.test(w);
+    function bauSilben(kats, b) {
+        const o = {};
+        kats.forEach(k => {
+            const kand = woerterMit(k, b).filter(nurBuchst).map(w => ({ w, s: silben(w) }));
+            const gut = kand.filter(x => x.s.length >= 2 && x.s.length <= 3 && x.s.every(y => y.length >= 2));
+            const pick = gut.length ? rnd(gut) : (kand.length ? rnd(kand) : null);
+            const richtig = pick ? pick.s : [];
+            const andere = mische((WL[k] || []).filter(w => nurBuchst(w) && anfang(w) !== b)).slice(0, 12).map(silben).filter(s => s.length >= 2);
+            const falsch = [], drin = {}; richtig.forEach(x => drin[x.toLowerCase()] = 1);
+            const nimm = (x) => { if (x && !drin[x.toLowerCase()] && x.length >= 2) { drin[x.toLowerCase()] = 1; falsch.push(x); } };
+            if (andere[0]) nimm(andere[0][0]);                       // eine falsche Anfangssilbe (groß)
+            andere.slice(1).forEach(s => { if (falsch.length < 3) nimm(s[1 + Math.floor(Math.random() * (s.length - 1))]); });
+            const alle = mische(richtig.concat(falsch.slice(0, Math.max(2, 6 - richtig.length))));
+            const zonen = mische([[2, 4], [35, 4], [68, 4], [2, 54], [35, 54], [68, 54]]);
+            o[k] = alle.map((w, i) => ({ w, x: zonen[i % 6][0] + Math.random() * 5, y: zonen[i % 6][1] + Math.random() * 8, r: Math.round(Math.random() * 12 - 6) }));
+        });
+        o._silbe = true;
         return o;
     }
     // Hilfe für kleine Kinder: pro Spieler (Alter oder selbst gewählt)
     function alterKlein(k) {
-        try { const p = ALL_PROFILES[k]; const g = (p && window.KopfDuell && KopfDuell._klasse) ? KopfDuell._klasse(p) : 0; return !g ? "" : (g <= 2 ? "klein" : (g <= 5 ? "eddi" : "")); } catch (x) { return ""; }
+        try { const p = ALL_PROFILES[k]; const g = (p && window.KopfDuell && KopfDuell._klasse) ? KopfDuell._klasse(p) : 0; return !g ? "" : (g <= 1 ? "klein" : (g <= 2 ? "silbe" : (g <= 5 ? "eddi" : ""))); } catch (x) { return ""; }
     }
     function hilfeVon(k) { return cfg.hilfe && k in cfg.hilfe ? hilfeArt(cfg.hilfe[k]) : alterKlein(k); }
     function eddiAntworten(kats, b, stufe) {
@@ -183,6 +229,8 @@
 .slf-ziel .ph{color:var(--text-muted);font-weight:800;font-size:.85rem}.slf-ziel .slf-wk~.ph{display:none}
 .slf-ziel .slf-wk{position:static;transform:none;border-color:var(--success);background:var(--success-soft)}
 .slf-wiese{position:relative;height:104px;margin-top:6px}
+.slf-hf.silbe .slf-ziel{gap:2px;flex-wrap:wrap}.slf-hf.silbe .slf-wk{max-width:31%;padding:9px 10px}.slf-hf.silbe .slf-ziel .slf-wk{max-width:none;border-radius:8px}
+.slf-wort{color:var(--success);font-weight:900;font-size:.9rem}
 .slf-wk{position:absolute;max-width:46%;box-sizing:border-box;padding:9px 12px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:900;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(var(--r));touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 3px 8px rgba(0,0,0,.18)}
 .slf-wk.weg{opacity:.25}
 .slf-wk.geist{position:fixed;z-index:9999;pointer-events:none;max-width:none;transform:rotate(0) scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.35);border-color:var(--accent);opacity:.95}
@@ -374,7 +422,7 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
  <div class="slf-lbl">Kategorien (3–6)</div><div class="slf-grid2">${katChips}</div>
  <div class="slf-lbl">Zeit pro Runde</div><div class="slf-grid2" style="grid-template-columns:repeat(4,1fr)">${zeiten}</div>
  <div class="slf-lbl">Runden</div><div class="slf-grid3">${runden}</div>
- <div class="slf-lbl">Hilfe pro Spieler</div><div class="slf-sub" style="margin-bottom:6px">🐣 Karten ziehen (Kl. 1–2) · 🦉 Eddi gibt bis zu 3 Tipps, je −3 Punkte (Kl. 3–5) · ✍️ Normal. Nach Alter vorgewählt – antippen zum Wechseln.</div><div class="slf-grid2">${hilfeChips || '<div class="slf-sub">Keine Profile</div>'}</div>
+ <div class="slf-lbl">Hilfe pro Spieler</div><div class="slf-sub" style="margin-bottom:6px">🐣 Karten ziehen (Kl. 1) · 🧩 Wort aus Silben bauen (Kl. 2) · 🦉 Eddi gibt bis zu 3 Tipps, je −3 Punkte (Kl. 3–5) · ✍️ Normal. Nach Alter vorgewählt – antippen zum Wechseln.</div><div class="slf-grid2">${hilfeChips || '<div class="slf-sub">Keine Profile</div>'}</div>
  <div class="slf-lbl">„Stopp!“ (am eigenen Handy)</div><div class="slf-grid2"><div class="slf-chip ${cfg.stopp !== false ? "an" : ""}" onclick="SLF.set('stopp',true)">⏰ An – wer fertig ist, ruft Stopp, die anderen haben noch 10 s</div><div class="slf-chip ${cfg.stopp === false ? "an" : ""}" onclick="SLF.set('stopp',false)">⏳ Aus – alle haben die volle Zeit</div></div>
 </div>
 <div class="slf-karte">
@@ -397,8 +445,8 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
     }
     function stufe(k) { cfg.stufe = k; cfg.sek = STUFEN[k].sek; merkeCfg(); startSeite(); }
     function set(f, v) { cfg[f] = v; merkeCfg(); startSeite(); }
-    const HILFE_REIHE = ["klein", "eddi", ""];
-    function hilfe(k) { cfg.hilfe[k] = HILFE_REIHE[(HILFE_REIHE.indexOf(hilfeVon(k)) + 1) % 3]; merkeCfg(); sfx("tap"); startSeite(); }
+    const HILFE_REIHE = ["klein", "silbe", "eddi", ""];
+    function hilfe(k) { cfg.hilfe[k] = HILFE_REIHE[(HILFE_REIHE.indexOf(hilfeVon(k)) + 1) % HILFE_REIHE.length]; merkeCfg(); sfx("tap"); startSeite(); }
     function reihumSpieler(k) { const i = cfg.reihum.indexOf(k); if (i >= 0) cfg.reihum.splice(i, 1); else cfg.reihum.push(k); merkeCfg(); startSeite(); }
     function katsGeordnet() { return Object.keys(KAT).filter(k => cfg.kats.indexOf(k) >= 0); }
 
@@ -422,7 +470,7 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
         S.b = waehleBuchstaben(S.stufe, S.kats, S.benutzt); S.benutzt.push(S.b);
         S.opt = {};
         S.tipps = {};
-        S.spieler.forEach(k => { S.tipps[k] = {}; if (k !== EDDI && hilfeVon(k) === "klein") S.opt[k] = bauOptionen(S.kats, S.b); });
+        S.spieler.forEach(k => { S.tipps[k] = {}; if (k !== EDDI && hilfeVon(k) === "klein") S.opt[k] = bauOptionen(S.kats, S.b); if (k !== EDDI && hilfeVon(k) === "silbe") S.opt[k] = bauSilben(S.kats, S.b); });
         S.antw = {}; S.zug = 0;
         S.spieler.forEach(k => S.antw[k] = {});
         if (S.spieler.indexOf(EDDI) >= 0) S.antw[EDDI] = eddiAntworten(S.kats, S.b, S.stufe);
@@ -457,6 +505,13 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
     function karteHtml(o, i, imZiel) { return `<div class="slf-wk" data-w="${e(o.w)}" data-i="${i}" data-xy="${o.x}%,${o.y}%" style="${imZiel ? "" : `left:${o.x}%;top:${o.y}%;`}--r:${o.r}deg">${e(o.w)}</div>`; }
     function formular(kats, b, opt, antw, praefix, tipps) {
         if (opt) ziehAn();
+        if (opt && opt._silbe) return `<div class="slf-sub" style="text-align:center;margin-bottom:8px">🧩 Bau das Wort aus Silben – zieh sie der Reihe nach ins Feld!</div>` + kats.map(k => {
+            const os = opt[k] || [];
+            const extra = antw[k] ? `<div class="slf-wk" data-w="${e(antw[k])}" data-i="-1" style="--r:0deg">${e(antw[k])}</div>` : "";
+            return `<div class="slf-feld slf-hf silbe"><label><span>${e(KAT[k])}</span><span class="slf-wort" data-k="${k}">${e(antw[k] || "")}</span></label>
+<div class="slf-ziel" data-k="${k}">${extra}<span class="ph">${b} … Silben hierher ziehen</span></div>
+<div class="slf-wiese" data-k="${k}">${os.map((o, i) => karteHtml(o, i)).join("")}</div></div>`;
+        }).join("");
         if (opt) return `<div class="slf-sub" style="text-align:center;margin-bottom:8px">🐣 Zieh das richtige Wort in das Feld!</div>` + kats.map(k => {
             const os = opt[k] || [], drin = os.findIndex(o => o.w === antw[k]);
             const extra = antw[k] && drin < 0 ? `<div class="slf-wk" data-w="${e(antw[k])}" data-i="-1" style="--r:0deg">${e(antw[k])}</div>` : "";
@@ -590,6 +645,20 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
         const k = ziel.getAttribute("data-k");
         const drauf = ev.type !== "pointercancel" && ev.clientX >= r.left - 10 && ev.clientX <= r.right + 10 && ev.clientY >= r.top - 14 && ev.clientY <= r.bottom + 14;
         const warDrin = karte.parentNode === ziel;
+        if (feld.classList.contains("silbe")) {
+            if (drauf) {
+                const andere = Array.from(ziel.querySelectorAll(".slf-wk")).filter(x => x !== karte);
+                const vor = warDrin ? andere.find(x => { const q = x.getBoundingClientRect(); return ev.clientX < q.left + q.width / 2; }) : null;
+                karte.style.left = ""; karte.style.top = "";
+                ziel.insertBefore(karte, vor || ziel.querySelector(".ph"));
+                sfx(warDrin ? "tap" : "correct");
+            } else if (warDrin) { zurWiese(karte); sfx("tap"); }
+            else { karte.classList.add("wackel"); setTimeout(() => karte.classList.remove("wackel"), 450); return; }
+            const wort = Array.from(ziel.querySelectorAll(".slf-wk")).map(x => x.getAttribute("data-w")).join("");
+            const anz = feld.querySelector(".slf-wort"); if (anz) anz.textContent = wort;
+            setzeAntwort(k, wort);
+            return;
+        }
         if (drauf && !warDrin) {
             ziel.querySelectorAll(".slf-wk").forEach(alt => zurWiese(alt));
             karte.style.left = ""; karte.style.top = "";
@@ -825,10 +894,10 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
         if (rolle === "spieler" && gast()) return switchView("guest-join");
         startSeite();
     }
-    function hilfeOpt(d, schl) {
-        O.hilfeOpt = O.hilfeOpt || {};
-        if (!O.hilfeOpt[schl]) O.hilfeOpt = { [schl]: bauOptionen(d.kats, d.buchstabe) };
-        return O.hilfeOpt[schl];
+    function hilfeOpt(d, schl, art) {
+        O.hilfeOpt = O.hilfeOpt || {}; const key = schl + art;
+        if (!O.hilfeOpt[key]) O.hilfeOpt = { [key]: art === "silbe" ? bauSilben(d.kats, d.buchstabe) : bauOptionen(d.kats, d.buchstabe) };
+        return O.hilfeOpt[key];
     }
     function hilfeOnline(neu) {
         const d = O.data; if (!d || !O.ref || !d.players[ich()]) return;
@@ -996,7 +1065,7 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
 <div class="slf-sub" style="text-align:center;margin-bottom:6px">Die anderen scannen den QR-Code oder geben den Code ein.</div>
 ${lobbyBlock(d, O.ref.id)}
 <div class="slf-lbl">Dabei (${Object.keys(d.players).length})</div><div>${Object.keys(d.players).map(k => `<span class="slf-chip an" style="display:inline-block;margin:3px">${hIcon(d.players[k].hilfe)}${e(d.players[k].name)}</span>`).join("")}</div>
-<div class="slf-lbl">Meine Hilfe</div><div class="slf-grid3">${HILFE_REIHE.map(h => `<div class="slf-chip ${hilfeArt(me.hilfe) === h ? "an" : ""}" onclick="SLF._hilfeOnline('${h}')">${HILFE[h].icon}<br><small>${HILFE[h].name}</small></div>`).join("")}</div>
+<div class="slf-lbl">Meine Hilfe</div><div class="slf-grid3" style="grid-template-columns:repeat(4,1fr)">${HILFE_REIHE.map(h => `<div class="slf-chip ${hilfeArt(me.hilfe) === h ? "an" : ""}" onclick="SLF._hilfeOnline('${h}')">${HILFE[h].icon}<br><small>${HILFE[h].name}</small></div>`).join("")}</div>
 <button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineStart()">🎡 Glücksrad drehen!</button></div>`);
         }
         if (d.status === "lobby") {
@@ -1005,7 +1074,7 @@ ${lobbyBlock(d, O.ref.id)}
 <div class="slf-sub">${ohneTV ? "Warte auf " + e(hostName) + " – gleich dreht sich das Glücksrad …" : "Schau auf den Bildschirm der Spielleitung – gleich dreht sich das Glücksrad …"}</div>
 ${me.team && TEAMS[me.team] ? `<div class="slf-h" style="color:${TEAMS[me.team].farbe};margin-top:10px">${TEAMS[me.team].icon} Du bist in ${TEAMS[me.team].name}</div>` : ""}
 <div style="margin-top:14px">${Object.keys(d.players).map(k => `<span class="slf-chip an" style="display:inline-block;margin:3px">${d.players[k].team && TEAMS[d.players[k].team] ? TEAMS[d.players[k].team].icon + " " : ""}${hIcon(d.players[k].hilfe)}${e(d.players[k].name)}</span>`).join("")}</div>
-<div class="slf-lbl">Meine Hilfe</div><div class="slf-grid3">${HILFE_REIHE.map(h => `<div class="slf-chip ${hilfeArt(me.hilfe) === h ? "an" : ""}" onclick="SLF._hilfeOnline('${h}')">${HILFE[h].icon}<br><small>${HILFE[h].name}</small></div>`).join("")}</div></div>`);
+<div class="slf-lbl">Meine Hilfe</div><div class="slf-grid3" style="grid-template-columns:repeat(4,1fr)">${HILFE_REIHE.map(h => `<div class="slf-chip ${hilfeArt(me.hilfe) === h ? "an" : ""}" onclick="SLF._hilfeOnline('${h}')">${HILFE[h].icon}<br><small>${HILFE[h].name}</small></div>`).join("")}</div></div>`);
         }
         if (d.status === "schreiben") {
             const schl = d.runde + d.buchstabe;
@@ -1022,7 +1091,7 @@ ${me.team && TEAMS[me.team] ? `<div class="slf-h" style="color:${TEAMS[me.team].
  <div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span id="slf-zeit" class="slf-zeit">${restS(d.deadline)}</span></div>
  <div class="slf-buchstabe" style="width:80px;height:80px;font-size:2.8rem;border-radius:22px;margin:8px auto 12px">${d.buchstabe}</div>
  <div id="slf-stopp" class="slf-sub" style="font-weight:900;color:var(--danger);margin-bottom:8px"></div>
- ${formular(d.kats, d.buchstabe, hilfeArt(me.hilfe) === "klein" ? hilfeOpt(d, schl) : null, Object.assign({}, me.antworten || {}), "slf-on", hilfeArt(me.hilfe) === "eddi" ? (O.tipps = Object.assign({}, me.tipps || {})) : null)}
+ ${formular(d.kats, d.buchstabe, (hilfeArt(me.hilfe) === "klein" || hilfeArt(me.hilfe) === "silbe") ? hilfeOpt(d, schl, hilfeArt(me.hilfe)) : null, Object.assign({}, me.antworten || {}), "slf-on", hilfeArt(me.hilfe) === "eddi" ? (O.tipps = Object.assign({}, me.tipps || {})) : null)}
  <button id="slf-fertig-btn" class="slf-btn gruen" onclick="SLF._onlineFertig()">${d.stoppAn !== false ? "✋ Stopp! Ich bin fertig" : "✅ Ich bin fertig"}</button></div>`);
                 eddiTick();
                 stopTimer();

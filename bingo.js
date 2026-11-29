@@ -270,7 +270,8 @@
 </div>
 <div class="bg-karte">
  <div class="bg-lbl" style="margin-top:0">Wie wollt ihr spielen?</div>
- <button class="bg-modus" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)" onclick="Bingo._erstelle()"><span class="i">📺</span><span>Jeder am eigenen Handy<small>Dieses Gerät zieht die Kugeln (Fernseher/Tablet) – die Karten sind auf den Handys</small></span></button>
+ <button class="bg-modus" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)" onclick="Bingo._erstelle(false)"><span class="i">📱</span><span>Jeder am eigenen Handy<small>Du eröffnest und spielst mit – die anderen kommen per Code oder QR dazu</small></span></button>
+ <button class="bg-chip" style="width:100%;margin:-2px 0 10px" onclick="Bingo.tvStart()">📺 Auf dem Fernseher spielen (Gerät zieht die Kugeln, spielt nicht mit)</button>
  <div style="display:flex;gap:8px;margin:-2px 0 12px"><input id="bingo-code-in" maxlength="4" placeholder="Code" autocapitalize="characters" style="flex:1;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:1rem"><button class="bg-btn" style="width:auto;padding:11px 16px;font-size:.9rem" onclick="Bingo._code()">Beitreten</button></div>
  <button class="bg-modus" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)" onclick="Bingo._solo()"><span class="i">🤖</span><span>Allein gegen Eddi<small>Üben, auch ohne Internet</small></span></button>
 </div>`);
@@ -473,17 +474,20 @@
     function neuerCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = ""; for (let i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
     function gezAus(d) { return d.art === "zahlen" ? (d.gezogen || []) : (d.kugel || 0); }
 
-    async function erstelle() {
+    async function erstelle(mitTV) {
         if (!online()) return toast("Dafür brauchst du Internet und ein Konto.", "error");
+        if (!mitTV && (typeof currentPlayer === "undefined" || !currentPlayer || !ich())) return toast("Bitte zuerst oben deinen Spieler auswählen!", "error");
         const name = (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Spielleitung";
-        const bau = (code) => ({ code, type: "bingo", status: "lobby", hostUid: authUid(), createdBy: LEITER, createdByName: name, art: cfg.art, groesse: cfg.groesse, ziel: cfg.ziel, tempo: cfg.tempo, stufen: !!cfg.stufen, einGewinn: !!cfg.einGewinn, aufpassen: !!cfg.aufpassen, createdAt: Date.now(), hostLastSeen: Date.now(), players: {} });
+        const spieler = {};
+        if (!mitTV) spieler[ich()] = { name: currentPlayer.name, stufe: holeStufe(), lastSeen: Date.now(), bingo: null, markiert: 0, reihen: 0, aufgabe: "" };
+        const bau = (code) => ({ code, type: "bingo", status: "lobby", hostUid: authUid(), createdBy: mitTV ? LEITER : ich(), createdByName: name, mitLeitung: !!mitTV, art: cfg.art, groesse: cfg.groesse, ziel: cfg.ziel, tempo: cfg.tempo, stufen: !!cfg.stufen, einGewinn: !!cfg.einGewinn, aufpassen: !!cfg.aufpassen, createdAt: Date.now(), hostLastSeen: Date.now(), players: spieler });
         try {
             let ref, code;
             if (typeof reserveAndCreateLobby === "function") ({ ref, code } = await reserveAndCreateLobby(bau));
             else { code = neuerCode(); ref = lobbyRef(code); await ref.set(bau(code)); }
-            try { localStorage.setItem("bgLeiter", code); } catch (x) { }
+            if (mitTV) try { localStorage.setItem("bgLeiter", code); } catch (x) { }
             if (!gast()) zeiger().doc(code).set({ code, createdByName: name, createdAt: Date.now(), hostLastSeen: Date.now(), status: "lobby" }).catch(() => { });
-            verbinde(ref, "leiter");
+            verbinde(ref, mitTV ? "leiter" : "spieler");
         } catch (x) { console.warn(x); toast("Runde konnte nicht erstellt werden.", "error"); }
     }
     async function beitreten(code) {
@@ -590,7 +594,21 @@
     }
     function pause() { const d = O.data; if (!d) return; O.ref.update({ pause: !d.pause, naechsteTs: Date.now() + 1500 }).catch(() => { }); }
     function jetztZiehen() { const d = O.data; if (!d) return; O.ref.update({ naechsteTs: 0 }).catch(() => { }); }
-    function lobbySet(f, v) { const d = O.data; if (!d || d.status !== "lobby") return; const u = {}; if (f === "groesse" && Number(v) !== 9) { u.bingoGroesse = Number(v); cfg.bingoGroesse = Number(v); } u[f] = (f === "art") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); O.ref.update(u).catch(() => { }); cfg[f] = u[f]; merkeCfg(); }
+    function istHost(d) { return !!d && O.rolle === "spieler" && d.createdBy === ich(); }
+    function lobbyBlock(d, code) {
+        const ch = (f, obj) => Object.keys(obj).map(k => `<div class="bg-chip ${String(d[f]) === k ? "an" : ""}" onclick="Bingo._lobbySet('${f}','${k}')">${obj[k]}</div>`).join("");
+        return `<div class="bg-lbl">Spiel</div>${spielWahl(d, "Bingo._lobbySet")}
+${Number(d.groesse) === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOLA_TEXT}</div>` : `<div class="bg-lbl">Karte</div><div class="bg-grid3">${ch("groesse", KARTEN)}</div>`}
+<div class="bg-lbl">Art</div><div class="bg-grid2">${Object.keys(ARTEN).map(k => `<div class="bg-chip ${d.art === k ? "an" : ""}" onclick="Bingo._lobbySet('art','${k}')">${ARTEN[k].icon} ${ARTEN[k].titel}</div>`).join("")}</div>
+<div class="bg-sub" style="margin:6px 0">${e(ARTEN[d.art].text)}</div>
+<div class="bg-lbl">Gewonnen bei · Tempo</div>
+${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIELE)}</div>`}<div class="bg-grid3" style="margin-top:6px">${ch("tempo", TEMPI)}</div>
+<div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(d, "Bingo._lobbySet")}</div>
+<div class="bg-qr" style="margin-top:14px"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(joinLink(code))}">
+<div><div class="bg-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="bg-code">${e(code)}</div></div></div>
+`;
+    }
+    function lobbySet(f, v) { const d = O.data; if (!d || d.status !== "lobby" || !(O.rolle === "leiter" || istHost(d))) return; const u = {}; if (f === "groesse" && Number(v) !== 9) { u.bingoGroesse = Number(v); cfg.bingoGroesse = Number(v); } u[f] = (f === "art") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); O.ref.update(u).catch(() => { }); cfg[f] = u[f]; merkeCfg(); }
     async function nochmal() { const d = O.data; if (!d) return; const u = { status: "lobby", gezogen: [], kugel: 0, gewinner: [], gewinne: [], stufeIdx: 0, claimTs: null }; Object.keys(d.players).forEach(k => { u["players." + k + ".bingo"] = null; u["players." + k + ".claim"] = null; u["players." + k + ".gw"] = []; }); await O.ref.update(u); }
     function leiterUhr(d) {
         const el = $("bg-leiter-zeit"); if (!el || d.status !== "spiel") return;
@@ -611,13 +629,24 @@
         const me = d.players[ich()];
         if (!me) { trenne(); toast("Du bist nicht mehr in der Runde."); return gast() ? switchView("guest-join") : startSeite(); }
         const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="Bingo._verlassen()">Verlassen</button><span class="text-sm font-bold text-gray-400">🎱 ${e(me.name)}</span></div>`;
+        const host = istHost(d), ohneTV = !d.mitLeitung;
+        const hostName = (d.players[d.createdBy] || {}).name || d.createdByName || "der Gastgeber";
+        if (d.status === "lobby" && host) {
+            O.rundeId = "";
+            return zeigeO(kopf + `<div class="bg-karte"><div class="bg-h">🎱 Deine Runde</div>
+<div class="bg-sub" style="text-align:center;margin-bottom:6px">Die anderen scannen den QR-Code oder geben den Code ein.</div>
+${lobbyBlock(d, O.ref.id)}
+${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(me.stufe || holeStufe())}</select>` : ""}
+<div class="bg-lbl">Dabei (${Object.keys(d.players).length})</div><div>${Object.keys(d.players).map(k => `<span class="bg-chip an" style="display:inline-block;margin:3px">${e(d.players[k].name)}</span>`).join("")}</div>
+<button class="bg-btn" style="margin-top:12px" onclick="Bingo._starten()">🎱 Los geht's!</button></div>`);
+        }
         if (d.status === "lobby") {
             O.rundeId = "";
             return zeigeO(kopf + `<div class="bg-karte" style="text-align:center;padding:26px 16px"><div style="font-size:3rem">🎱</div><div class="bg-h">Du bist dabei!</div>
 <div class="bg-sub" style="margin:8px 0">${ARTEN[d.art].icon} ${ARTEN[d.art].titel} · ${kartenName(d.groesse)} · ${ZIELE[d.ziel]}</div>
 <div class="bg-sub" style="margin-bottom:12px">${e(ARTEN[d.art].text)}</div>
 ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(me.stufe || holeStufe())}</select>` : ""}
-<div class="bg-sub" style="margin-top:12px">Schau auf den Fernseher – gleich rollt die erste Kugel!</div></div>`);
+<div class="bg-sub" style="margin-top:12px">${ohneTV ? "Warte auf " + e(hostName) + " – gleich rollt die erste Kugel!" : "Schau auf den Fernseher – gleich rollt die erste Kugel!"}</div></div>`);
         }
         if (d.status === "spiel") {
             if (O.rundeId !== d.rundeId) {
@@ -630,7 +659,7 @@ ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="inp
                 merke();
                 G.beiMarkierung = () => { merke(); const u = {}; u["players." + ich() + ".markiert"] = markiertAnzahl(K); u["players." + ich() + ".reihen"] = volleReihen(K); O.ref.update(u).catch(() => { }); };
                 G.beiBingo = () => { const u = {}; u["players." + ich() + ".claim"] = { idx: O.data.stufeIdx || 0, ts: Date.now() }; O.ref.update(u).catch(() => { }); };
-                zeige(spielHtml(kopf, ""));
+                zeige(spielHtml(kopf, host ? `<div class="bg-grid3" style="margin-bottom:8px"><button class="bg-chip" onclick="Bingo._pause()">⏯ Pause</button><button class="bg-chip" onclick="Bingo._jetzt()">🎱 Nächste</button><button class="bg-chip" onclick="Bingo._beenden()">🏁 Ende</button></div>` : ""));
                 zeigeKugel(); O.letzteGez = JSON.stringify(G.gez); O.gewSeen = (d.gewinne || []).length;
             }
             // Stand der Gewinne / Knopf
@@ -648,6 +677,7 @@ ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="inp
             const gz = gezAus(d);
             if (JSON.stringify(gz) !== O.letzteGez) {
                 O.letzteGez = JSON.stringify(gz); G.gez = gz; zeigeKugel(); sfx("tap");
+                if (host && ohneTV && d.art === "zahlen" && gz.length) { const z = gz[gz.length - 1]; sprich((d.groesse === 5 ? bingoBuchstabe(z) + " " : "") + z); }
                 if (d.art === "rechnen") { const u = {}; u["players." + ich() + ".aufgabe"] = aktuelleAufgabe(); O.ref.update(u).catch(() => { }); }
             }
             return;
@@ -657,7 +687,7 @@ ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="inp
             const schl = d.rundeId;
             if (G) G.ende = true;
             if (O.xp !== schl) { O.xp = schl; const ich_ = liste.find(x => x.k === ich()) || {}; const xp = ich_.bi === stufenListe(d).length - 1 ? 15 : (ich_.bingo ? 10 : 5); if (!gast() && typeof awardXPToProfile === "function") { try { awardXPToProfile(ich(), xp); } catch (x) { } } if (ich_.bingo) sfx("win"); }
-            return zeigeO(kopf + siegerHtml(liste, '<div class="bg-sub">Die Spielleitung kann eine neue Runde starten.</div>') + (d.stufen ? `<div class="bg-karte">${gewinneHtml(d.gewinne, d, k => (d.players[k] || {}).name || "")}</div>` : "") + verpasstHtml());
+            return zeigeO(kopf + siegerHtml(liste, host ? '<button class="bg-btn" onclick="Bingo._nochmal()">🔁 Nochmal</button>' : '<div class="bg-sub">' + (ohneTV ? e(hostName) : "Die Spielleitung") + ' kann eine neue Runde starten.</div>') + (d.stufen ? `<div class="bg-karte">${gewinneHtml(d.gewinne, d, k => (d.players[k] || {}).name || "")}</div>` : "") + verpasstHtml());
         }
     }
     function renderLeiter(d) {
@@ -670,15 +700,7 @@ ${d.status !== "ende" ? `<div class="bg-sub" style="margin-top:10px">Später daz
         if (d.status === "lobby") {
             const ch = (f, obj) => Object.keys(obj).map(k => `<div class="bg-chip ${String(d[f]) === k ? "an" : ""}" onclick="Bingo._lobbySet('${f}','${k}')">${obj[k]}</div>`).join("");
             mitte = `<div class="bg-h" style="font-size:1.8rem">🎱 Bingo / Tombola</div>
-<div class="bg-lbl">Spiel</div>${spielWahl(d, "Bingo._lobbySet")}
-${Number(d.groesse) === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOLA_TEXT}</div>` : `<div class="bg-lbl">Karte</div><div class="bg-grid3">${ch("groesse", KARTEN)}</div>`}
-<div class="bg-lbl">Art</div><div class="bg-grid2">${Object.keys(ARTEN).map(k => `<div class="bg-chip ${d.art === k ? "an" : ""}" onclick="Bingo._lobbySet('art','${k}')">${ARTEN[k].icon} ${ARTEN[k].titel}</div>`).join("")}</div>
-<div class="bg-sub" style="margin:6px 0">${e(ARTEN[d.art].text)}</div>
-<div class="bg-lbl">Gewonnen bei · Tempo</div>
-${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIELE)}</div>`}<div class="bg-grid3" style="margin-top:6px">${ch("tempo", TEMPI)}</div>
-<div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(d, "Bingo._lobbySet")}</div>
-<div class="bg-qr" style="margin-top:14px"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(joinLink(code))}">
-<div><div class="bg-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="bg-code">${e(code)}</div></div></div>
+${lobbyBlock(d, code)}
 <div class="bg-sub" style="margin:12px 0;text-align:center">Dieser Bildschirm zieht die Kugeln und spielt nicht mit.</div>
 <button class="bg-btn" ${aktive(d).length ? "" : "disabled"} onclick="Bingo._starten()">🎱 Los geht's!</button>`;
         } else if (d.status === "spiel") {
@@ -765,7 +787,7 @@ ${aufgaben}${verlauf}
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(init, 100)); else setTimeout(init, 100);
 
     window.Bingo = {
-        tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(); },
+        tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(true); },
         oeffne, _set: set, _start: () => { stoppAlles(); startSeite(); }, _stufe: (id) => { setzeStufe(id); if (O.ref && O.rolle === "spieler") { const u = {}; u["players." + ich() + ".stufe"] = id; O.ref.update(u).catch(() => { }); } },
         _solo: solo, _erstelle: erstelle, _code: (c) => beitreten(c || ($("bingo-code-in") || {}).value), _verlassen: verlassen,
         _tipp: tipp, _tippZeigen: tippZeigen, _bingo: bingoRufen, _starten: starten, _pause: pause, _jetzt: jetztZiehen,

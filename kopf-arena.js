@@ -174,7 +174,8 @@
 </div>
 <div class="ka-karte">
  <div class="ka-lbl" style="margin-top:0">Wie wollt ihr spielen?</div>
- <button class="ka-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="KopfArena._erstelle()"><span class="i">📱</span><span>Jeder am eigenen Handy<small>Dieses Gerät wird Spielleitung mit QR-Code und Rennstrecke – gespielt wird am Handy</small></span></button>
+ <button class="ka-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="KopfArena._erstelle(false)"><span class="i">📱</span><span>Jeder am eigenen Handy<small>Du eröffnest und spielst mit – die anderen kommen per Code oder QR dazu</small></span></button>
+ <button class="ka-chip" style="width:100%;margin:-2px 0 10px" onclick="KopfArena.tvStart()">📺 Auf dem Fernseher spielen (Rennstrecke, Gerät spielt nicht mit)</button>
  <div style="display:flex;gap:8px;margin:-2px 0 12px"><input id="ka-code-in" maxlength="4" placeholder="Code" autocapitalize="characters" style="flex:1;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:1rem"><button class="ka-btn" style="width:auto;padding:11px 16px;font-size:.9rem" onclick="KopfArena._code()">Beitreten</button></div>
  <button class="ka-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="KopfArena._reihum()"><span class="i">🔄</span><span>Ein Handy reihum<small>Jeder rechnet nacheinander in seiner Stufe – Handy wird weitergegeben</small></span></button>
  <div class="ka-grid2" style="margin:-2px 0 12px">${reihumChips()}</div>
@@ -581,17 +582,20 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
     function joinLink(code) { if (typeof buildInviteLink === "function") { try { return buildInviteLink(code, "join"); } catch (x) { } } return (location.origin || "") + (location.pathname || "/") + "?join=" + encodeURIComponent(code); }
     function neuerCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = ""; for (let i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)]; return c; }
 
-    async function erstelle() {
+    async function erstelle(mitTV) {
         if (!online()) return toast("Dafür brauchst du Internet und ein Konto.", "error");
+        if (!mitTV && (typeof currentPlayer === "undefined" || !currentPlayer || !ich())) return toast("Bitte zuerst oben deinen Spieler auswählen!", "error");
         const name = (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Spielleitung";
-        const bau = (code) => ({ code, type: "kopfarena", status: "lobby", hostUid: authUid(), createdBy: LEITER, createdByName: name, modus: cfg.modus, sek: cfg.sek, runden: cfg.runden, runde: 0, createdAt: Date.now(), hostLastSeen: Date.now(), players: {} });
+        const spieler = {};
+        if (!mitTV) spieler[ich()] = { name: currentPlayer.name, stufe: holeStufe(), punkte: 0, lastSeen: Date.now(), r: null, spaet: null };
+        const bau = (code) => ({ code, type: "kopfarena", status: "lobby", hostUid: authUid(), createdBy: mitTV ? LEITER : ich(), createdByName: name, mitLeitung: !!mitTV, modus: cfg.modus, sek: cfg.sek, runden: cfg.runden, runde: 0, createdAt: Date.now(), hostLastSeen: Date.now(), players: spieler });
         try {
             let ref, code;
             if (typeof reserveAndCreateLobby === "function") ({ ref, code } = await reserveAndCreateLobby(bau));
             else { code = neuerCode(); ref = lobbyRef(code); await ref.set(bau(code)); }
-            try { localStorage.setItem("kaLeiter", code); } catch (x) { }
+            if (mitTV) try { localStorage.setItem("kaLeiter", code); } catch (x) { }
             if (!gast()) zeiger().doc(code).set({ code, createdByName: name, createdAt: Date.now(), hostLastSeen: Date.now(), status: "lobby" }).catch(() => { });
-            verbinde(ref, "leiter");
+            verbinde(ref, mitTV ? "leiter" : "spieler");
         } catch (x) { console.warn(x); toast("Runde konnte nicht erstellt werden.", "error"); }
     }
     async function beitreten(code) {
@@ -755,7 +759,18 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         Object.keys(d.players).forEach(k => { u["players." + k + ".punkte"] = 0; u["players." + k + ".r"] = null; u["players." + k + ".bPkt"] = 0; });
         await O.ref.update(u);
     }
-    function setModusLobby(f, v) { const d = O.data; if (!d || d.status !== "lobby") return; const u = {}; u[f] = v; O.ref.update(u).catch(() => { }); cfg[f] = v; merkeCfg(); }
+    function istHost(d) { return !!d && O.rolle === "spieler" && d.createdBy === ich(); }
+    function lobbyBlock(d, code) {
+        const link = joinLink(code);
+        return `<div class="ka-lbl">Spielart</div><div class="ka-grid3">${Object.keys(MODI).map(k => `<div class="ka-chip ${d.modus === k ? "an" : ""}" onclick="KopfArena._lobbySet('modus','${k}')">${MODI[k].icon} ${MODI[k].titel}</div>`).join("")}</div>
+<div class="ka-sub" style="margin:6px 0">${e(MODI[d.modus].text)}</div>
+${MODI[d.modus].zeit ? `<div class="ka-grid3">${[30, 60, 90].map(z => `<div class="ka-chip ${d.sek === z ? "an" : ""}" onclick="KopfArena._lobbySet('sek',${z})">${z} s</div>`).join("")}</div>` : ""}
+<div class="ka-grid2" style="margin-top:8px">${[[1, "1 Runde"], [3, "Best of 3"]].map(([z, t]) => `<div class="ka-chip ${d.runden === z ? "an" : ""}" onclick="KopfArena._lobbySet('runden',${z})">${t}</div>`).join("")}</div>
+<div class="ka-qr" style="margin-top:14px"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(link)}">
+<div><div class="ka-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="ka-code">${e(code)}</div></div></div>
+`;
+    }
+    function setModusLobby(f, v) { const d = O.data; if (!d || d.status !== "lobby" || !(O.rolle === "leiter" || istHost(d))) return; const u = {}; u[f] = v; O.ref.update(u).catch(() => { }); cfg[f] = v; merkeCfg(); }
     function leiterUhr(d) {
         const el = $("ka-leiter-zeit"); if (!el) return;
         const start = O.leiterStart || (d.rundeTs + VORLAUF), now = Date.now();
@@ -776,12 +791,22 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         if (!me) { trenne(); toast("Du bist nicht mehr in der Runde."); return gast() ? switchView("guest-join") : startSeite(); }
         const kopf = `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="KopfArena._verlassen()">Verlassen</button><span class="text-sm font-bold text-gray-400">${MODI[d.modus].icon} ${e(me.name)} · ${me.punkte || 0} P.</span></div>`;
         if (d.status !== "spiel") { if (R && O.rundeId) { const rr = R; stoppRunde(); O.letztesR = rr; } O.rundeId = ""; }
+        const host = istHost(d), ohneTV = !d.mitLeitung;
+        const hostName = (d.players[d.createdBy] || {}).name || d.createdByName || "der Gastgeber";
+        if (d.status === "lobby" && host) {
+            return zeigeO(kopf + `<div class="ka-karte"><div class="ka-h">🧮 Deine Runde</div>
+<div class="ka-sub" style="text-align:center;margin-bottom:6px">Die anderen scannen den QR-Code oder geben den Code ein.</div>
+${lobbyBlock(d, O.ref.id)}
+<div class="ka-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="KopfArena._stufeNehmen(this.value)">${optionen(me.stufe || holeStufe())}</select>
+<div class="ka-lbl">Dabei (${Object.keys(d.players).length})</div><div>${Object.keys(d.players).map(k => `<span class="ka-chip an" style="display:inline-block;margin:3px">${e(d.players[k].name)}</span>`).join("")}</div>
+<button class="ka-btn" style="margin-top:12px" onclick="KopfArena._rundeStarten()">🚀 Los geht's!</button></div>`);
+        }
         if (d.status === "lobby") {
             return zeigeO(kopf + `<div class="ka-karte" style="text-align:center;padding:26px 16px"><div style="font-size:3rem">🧮</div><div class="ka-h">Du bist dabei!</div>
 <div class="ka-sub" style="margin:8px 0">${MODI[d.modus].icon} ${MODI[d.modus].titel}${MODI[d.modus].zeit ? " · " + d.sek + " s" : ""}${d.runden > 1 ? " · Best of " + d.runden : ""}</div>
 <div class="ka-sub" style="margin-bottom:12px">${e(MODI[d.modus].text)}</div>
 <div class="ka-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="KopfArena._stufeNehmen(this.value)">${optionen(me.stufe || holeStufe())}</select>
-<div class="ka-sub" style="margin-top:12px">Schau auf den Bildschirm der Spielleitung – gleich geht's los!</div></div>`);
+<div class="ka-sub" style="margin-top:12px">${ohneTV ? "Warte auf " + e(hostName) + " – gleich geht's los!" : "Schau auf den Bildschirm der Spielleitung – gleich geht's los!"}</div></div>`);
         }
         if (d.status === "spiel") {
             if (me.spaet === d.rundeId) return zeigeO(kopf + `<div class="ka-karte" style="text-align:center;padding:30px"><div style="font-size:3rem">⏳</div><div class="ka-h">Gleich bist du dran!</div><div class="ka-sub">Die Runde läuft schon – in der nächsten rechnest du mit.</div></div>`);
@@ -814,8 +839,9 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
                 const liste = rangliste(d);
                 const schl = d.createdAt + ":" + d.rundeId;
                 if (O.xp !== schl) { O.xp = schl; const platz = liste.findIndex(x => x.k === ich()); if (!gast() && typeof awardXPToProfile === "function") { try { awardXPToProfile(ich(), platz === 0 ? 15 : 5); } catch (x) { } } if (platz === 0) jubel(); }
-                html += siegerHtml(liste, '<div class="ka-sub">Die Spielleitung kann eine neue Runde starten.</div>');
-            } else html += `<div class="ka-karte" style="text-align:center"><div class="ka-sub">Runde ${d.runde}/${d.runden}</div><div style="font-size:2.6rem;font-weight:900;color:var(--accent)">+${pk}</div><div class="ka-sub">Gesamt: ${me.punkte || 0} Punkte · warte auf die nächste Runde …</div></div>`;
+                html += siegerHtml(liste, host ? '<button class="ka-btn" onclick="KopfArena._nochmal()">🔁 Nochmal</button>' : '<div class="ka-sub">' + (ohneTV ? e(hostName) : "Die Spielleitung") + ' kann eine neue Runde starten.</div>');
+            } else html += `<div class="ka-karte" style="text-align:center"><div class="ka-sub">Runde ${d.runde}/${d.runden}</div><div style="font-size:2.6rem;font-weight:900;color:var(--accent)">+${pk}</div><div class="ka-sub">Gesamt: ${me.punkte || 0} Punkte${host ? "" : " · warte auf die nächste Runde …"}</div>${host ? `<button class="ka-btn" style="margin-top:10px" onclick="KopfArena._rundeStarten()">🚀 Nächste Runde</button>` : ""}</div>`;
+            if (ohneTV && d.ergebnis) { const er = d.ergebnis; html += `<div class="ka-karte"><div class="ka-lbl" style="margin-top:0">Alle in dieser Runde</div>${Object.keys(er.pk).sort((a, b) => er.pk[b] - er.pk[a]).map(k => `<div class="ka-zeile"><span>${e((d.players[k] || {}).name || "")}<br><small class="ka-sub">${(er.res[k] || {}).richtig || 0} richtig</small></span><span>+${er.pk[k]} · ${(d.players[k] || {}).punkte || 0}</span></div>`).join("")}</div>`; }
             if (r) { if (!O.rekordHtml || O.rekordFuer !== d.rundeId) { O.rekordFuer = d.rundeId; O.rekordHtml = rekordHtml(d.modus, r.startStufe, d.sek, r); } html += O.rekordHtml + fehlerHtml(r); }
             return zeigeO(html);
         }
@@ -847,12 +873,7 @@ ${d.status !== "ende" ? `<div class="ka-sub" style="margin-top:10px">Später daz
         if (d.status === "lobby") {
             const link = joinLink(code);
             mitte = `<div class="ka-h" style="font-size:1.8rem">🧮 Kopfrechen-Duell</div>
-<div class="ka-lbl">Spielart</div><div class="ka-grid3">${Object.keys(MODI).map(k => `<div class="ka-chip ${d.modus === k ? "an" : ""}" onclick="KopfArena._lobbySet('modus','${k}')">${MODI[k].icon} ${MODI[k].titel}</div>`).join("")}</div>
-<div class="ka-sub" style="margin:6px 0">${e(MODI[d.modus].text)}</div>
-${MODI[d.modus].zeit ? `<div class="ka-grid3">${[30, 60, 90].map(z => `<div class="ka-chip ${d.sek === z ? "an" : ""}" onclick="KopfArena._lobbySet('sek',${z})">${z} s</div>`).join("")}</div>` : ""}
-<div class="ka-grid2" style="margin-top:8px">${[[1, "1 Runde"], [3, "Best of 3"]].map(([z, t]) => `<div class="ka-chip ${d.runden === z ? "an" : ""}" onclick="KopfArena._lobbySet('runden',${z})">${t}</div>`).join("")}</div>
-<div class="ka-qr" style="margin-top:14px"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(link)}">
-<div><div class="ka-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="ka-code">${e(code)}</div></div></div>
+${lobbyBlock(d, code)}
 <div class="ka-sub" style="margin:12px 0;text-align:center">Dieser Bildschirm spielt nicht mit – jeder wählt am Handy seine Stufe.</div>
 <button class="ka-btn" ${aktive(d).length ? "" : "disabled"} onclick="KopfArena._rundeStarten()">🚀 Los geht's!</button>`;
         } else if (d.status === "spiel") {
@@ -939,7 +960,7 @@ ${d.modus === "buzzer" ? `<div class="ka-buzz" id="ka-buzz-text">${buzzText}</di
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(init, 50)); else setTimeout(init, 50);
 
     window.KopfArena = {
-        tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(); },
+        tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(true); },
         oeffne, t: taste,
         _set: set, _start: () => { stoppAlles(); startSeite(); }, _stufeNehmen: stufeNehmen, _alt: alt,
         _solo: solo, _soloWeiter: () => soloRunde(), _abbrechen: () => { stoppAlles(); RH = null; startSeite(); },

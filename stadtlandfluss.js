@@ -273,12 +273,12 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
     function tvKnoepfe() {
         const q = $("tvmode-quiz"); if (!q) return;
         const nav = q.parentElement;
-        [["tvmode-slf", "🏙️ Stadt-Land-Fluss", "SLF.tvStart()"], ["tvmode-bingo", "🎱 Bingo", "Bingo.tvStart()"], ["tvmode-arena", "🚀 Kopfrechen-Rennen", "KopfArena.tvStart()"]].forEach(([id, t, f]) => {
+        [["tvmode-slf", "🏙️ Stadt-Land-Fluss", "SLF.tvStart()"], ["tvmode-bingo", "🎱 Bingo / Tombola", "Bingo.tvStart()"], ["tvmode-arena", "🚀 Kopfrechen-Rennen", "KopfArena.tvStart()"]].forEach(([id, t, f]) => {
             if ($(id)) return;
             const b = document.createElement("button"); b.id = id; b.textContent = t; b.setAttribute("onclick", f); nav.appendChild(b);
         });
         const hin = $("tvmode-hinweis");
-        if (!hin) { const p = document.createElement("p"); p.id = "tvmode-hinweis"; p.className = "text-xs text-gray-400"; p.style.marginTop = "-12px"; p.style.marginBottom = "14px"; p.textContent = "Stadt-Land-Fluss, Bingo und Kopfrechen-Rennen starten direkt mit QR-Code im Vollbild."; nav.insertAdjacentElement("afterend", p); }
+        if (!hin) { const p = document.createElement("p"); p.id = "tvmode-hinweis"; p.className = "text-xs text-gray-400"; p.style.marginTop = "-12px"; p.style.marginBottom = "14px"; p.textContent = "Stadt-Land-Fluss, Bingo / Tombola und Kopfrechen-Rennen starten direkt mit QR-Code im Vollbild."; nav.insertAdjacentElement("afterend", p); }
     }
 
     // ---------- Zustand ----------

@@ -18,7 +18,13 @@
     const ZIELE = { 1: "1 Reihe", 2: "2 Reihen", 9: "Volle Karte" };
     const BEREICH = { 3: 30, 4: 50, 5: 75, 9: 90 };
     // 9 = „Tombola“: Lotto-Schein mit 3 Reihen × 9 Spalten, je Reihe 5 Zahlen, Spalten nach Zehnern (1–9, 10–19 … 80–90)
-    const KARTEN = { 3: "3 × 3", 4: "4 × 4", 5: "5 × 5", 9: "🎟️ Tombola" };
+    const KARTEN = { 3: "3 × 3", 4: "4 × 4", 5: "5 × 5" };
+    const TOMBOLA_TEXT = "🎟️ Tombola: der klassische Lotto-Schein aus Italien – 3 Reihen, je 5 Zahlen von 1 bis 90. Gewonnen wird mit vollen Reihen.";
+    // Auswahl Bingo ↔ Tombola: Tombola = Karte 9, Bingo = zuletzt gewählte Größe
+    function spielWahl(x, fn) {
+        const t = Number(x.groesse) === 9;
+        return `<div class="bg-grid2"><div class="bg-chip ${t ? "" : "an"}" style="font-size:1rem;padding:12px" onclick="${fn}('groesse','${x.bingoGroesse || 3}')">🎱 Bingo</div><div class="bg-chip ${t ? "an" : ""}" style="font-size:1rem;padding:12px" onclick="${fn}('groesse','9')">🎟️ Tombola</div></div>`;
+    }
     function poolGroesse(n) { return n === 9 ? 30 : 2 * n * n; }
     function kartenName(n) { return n === 9 ? "Tombola-Schein (3 Reihen)" : "Karte " + n + " × " + n; }
     function tombolaMaske() {
@@ -216,7 +222,7 @@
             b.id = "bingo-menu-btn"; b.setAttribute("onclick", "Bingo.oeffne()");
             b.className = "w-full flex items-center justify-center gap-2 text-center p-4 rounded-2xl text-white font-black shadow-lg text-sm transition hover:scale-[1.02]";
             b.style.background = "linear-gradient(135deg,#06b6d4,#8b5cf6)"; b.style.marginTop = "12px";
-            b.innerHTML = '<span class="text-xl">🎱</span> Bingo · Kugeln am Fernseher';
+            b.innerHTML = '<span class="text-xl">🎱</span> Bingo / Tombola · am Fernseher';
             tvBtn.insertAdjacentElement("afterend", b);
         }
         const tv = $("open-tv-list");
@@ -233,15 +239,15 @@
     function startSeite() {
         breit(false);
         const chips = (feld, obj) => Object.keys(obj).map(k => `<div class="bg-chip ${String(cfg[feld]) === k ? "an" : ""}" onclick="Bingo._set('${feld}','${k}')">${obj[k]}</div>`).join("");
-        zeige(`<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('spielen')">Zurück</button><span class="text-sm font-bold text-gray-400">🎱 Bingo</span></div>
+        zeige(`<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('spielen')">Zurück</button><span class="text-sm font-bold text-gray-400">🎱 Bingo / Tombola</span></div>
 <div id="bingo-offen"></div>
 <div class="bg-karte">
- <div class="bg-h">🎱 Bingo</div>
+ <div class="bg-h">🎱 Bingo / Tombola</div>
  <div class="bg-sub" style="text-align:center">Kugeln am Fernseher – Karte auf dem Handy</div>
+ <div class="bg-lbl" style="margin-top:8px">Spiel</div>${spielWahl(cfg, "Bingo._set")}
+ ${cfg.groesse === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOLA_TEXT}</div>` : `<div class="bg-lbl">Karte</div><div class="bg-grid3">${chips("groesse", KARTEN)}</div>`}
  <div class="bg-lbl">Art</div><div class="bg-grid2">${Object.keys(ARTEN).map(k => `<div class="bg-chip ${cfg.art === k ? "an" : ""}" onclick="Bingo._set('art','${k}')">${ARTEN[k].icon} ${ARTEN[k].titel}</div>`).join("")}</div>
  <div class="bg-sub" style="margin-top:8px">${e(ARTEN[cfg.art].text)}</div>
- <div class="bg-lbl">Karte</div><div class="bg-grid2" style="grid-template-columns:repeat(4,1fr)">${chips("groesse", KARTEN)}</div>
- ${cfg.groesse === 9 ? `<div class="bg-sub" style="margin-top:6px">🎟️ Tombola: der klassische Lotto-Schein aus Italien – 3 Reihen, je 5 Zahlen von 1 bis 90. Gewonnen wird mit vollen Reihen.</div>` : ""}
  ${cfg.stufen ? "" : `<div class="bg-lbl">Gewonnen bei</div><div class="bg-grid3">${chips("ziel", ZIELE)}</div>`}
  <div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(cfg, "Bingo._set")}</div>
  <div class="bg-lbl">Neue Kugel alle</div><div class="bg-grid3">${chips("tempo", TEMPI)}</div>
@@ -255,7 +261,7 @@
 </div>`);
         renderOffene();
     }
-    function set(f, v) { cfg[f] = (f === "art" || f === "eddi") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); merkeCfg(); startSeite(); }
+    function set(f, v) { if (f === "groesse" && Number(v) !== 9) cfg.bingoGroesse = Number(v); cfg[f] = (f === "art" || f === "eddi") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); merkeCfg(); startSeite(); }
     function schalterHtml(x, fn) {
         const sw = (f, an, aus) => `<div class="bg-chip ${x[f] ? "an" : ""}" onclick="${fn}('${f}','${x[f] ? 0 : 1}')">${x[f] ? an : aus}</div>`;
         return sw("stufen", "🏅 Teilgewinne an", "🏅 Teilgewinne aus")
@@ -563,7 +569,7 @@
     }
     function pause() { const d = O.data; if (!d) return; O.ref.update({ pause: !d.pause, naechsteTs: Date.now() + 1500 }).catch(() => { }); }
     function jetztZiehen() { const d = O.data; if (!d) return; O.ref.update({ naechsteTs: 0 }).catch(() => { }); }
-    function lobbySet(f, v) { const d = O.data; if (!d || d.status !== "lobby") return; const u = {}; u[f] = (f === "art") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); O.ref.update(u).catch(() => { }); cfg[f] = u[f]; merkeCfg(); }
+    function lobbySet(f, v) { const d = O.data; if (!d || d.status !== "lobby") return; const u = {}; if (f === "groesse" && Number(v) !== 9) { u.bingoGroesse = Number(v); cfg.bingoGroesse = Number(v); } u[f] = (f === "art") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); O.ref.update(u).catch(() => { }); cfg[f] = u[f]; merkeCfg(); }
     async function nochmal() { const d = O.data; if (!d) return; const u = { status: "lobby", gezogen: [], kugel: 0, gewinner: [], gewinne: [], stufeIdx: 0, claimTs: null }; Object.keys(d.players).forEach(k => { u["players." + k + ".bingo"] = null; u["players." + k + ".claim"] = null; u["players." + k + ".gw"] = []; }); await O.ref.update(u); }
     function leiterUhr(d) {
         const el = $("bg-leiter-zeit"); if (!el || d.status !== "spiel") return;
@@ -642,10 +648,12 @@ ${d.status !== "ende" ? `<div class="bg-sub" style="margin-top:10px">Später daz
         let mitte = "";
         if (d.status === "lobby") {
             const ch = (f, obj) => Object.keys(obj).map(k => `<div class="bg-chip ${String(d[f]) === k ? "an" : ""}" onclick="Bingo._lobbySet('${f}','${k}')">${obj[k]}</div>`).join("");
-            mitte = `<div class="bg-h" style="font-size:1.8rem">🎱 Bingo</div>
+            mitte = `<div class="bg-h" style="font-size:1.8rem">🎱 Bingo / Tombola</div>
+<div class="bg-lbl">Spiel</div>${spielWahl(d, "Bingo._lobbySet")}
+${Number(d.groesse) === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOLA_TEXT}</div>` : `<div class="bg-lbl">Karte</div><div class="bg-grid3">${ch("groesse", KARTEN)}</div>`}
 <div class="bg-lbl">Art</div><div class="bg-grid2">${Object.keys(ARTEN).map(k => `<div class="bg-chip ${d.art === k ? "an" : ""}" onclick="Bingo._lobbySet('art','${k}')">${ARTEN[k].icon} ${ARTEN[k].titel}</div>`).join("")}</div>
 <div class="bg-sub" style="margin:6px 0">${e(ARTEN[d.art].text)}</div>
-<div class="bg-lbl">Karte · Gewonnen bei · Tempo</div><div class="bg-grid2" style="grid-template-columns:repeat(4,1fr)">${ch("groesse", KARTEN)}</div>
+<div class="bg-lbl">Gewonnen bei · Tempo</div>
 ${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIELE)}</div>`}<div class="bg-grid3" style="margin-top:6px">${ch("tempo", TEMPI)}</div>
 <div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(d, "Bingo._lobbySet")}</div>
 <div class="bg-qr" style="margin-top:14px"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(joinLink(code))}">

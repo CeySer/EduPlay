@@ -298,7 +298,7 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
                 grid.className = "grid grid-cols-2 gap-3";
                 grid.id = "slf-kachel-grid";
                 const b = document.createElement("button");
-                b.id = "slf-menu-btn"; b.className = KACHEL; b.setAttribute("onclick", "SLF.oeffne()");
+                b.id = "slf-menu-btn"; b.className = KACHEL; b.setAttribute("onclick", "SLF.oeffne('online')");
                 b.style.background = "linear-gradient(135deg,#f97316,#ec4899)";
                 b.innerHTML = '<span class="text-2xl">🏙️</span> Stadt-Land-Fluss';
                 if (kd) {
@@ -317,19 +317,19 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
             const g = wrLokal.parentElement;
             g.classList.remove("grid-cols-3"); g.classList.add("grid-cols-2");
             const b = document.createElement("button");
-            b.id = "slf-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "SLF.oeffne()");
+            b.id = "slf-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "SLF.oeffne('reihum')");
             b.innerHTML = '<span class="text-xl">🏙️</span> Stadt-Land-Fluss';
             g.appendChild(b);
         }
         if (wrLokal && !$("bg-reihum-btn")) {
             const b = document.createElement("button");
-            b.id = "bg-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "Bingo.oeffne()");
+            b.id = "bg-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "Bingo.oeffne('reihum')");
             b.innerHTML = '<span class="text-xl">🎱</span> Bingo / Tombola';
             wrLokal.parentElement.appendChild(b);
         }
         if (wrLokal && !$("ka-reihum-btn")) {
             const b = document.createElement("button");
-            b.id = "ka-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "KopfArena.oeffne()");
+            b.id = "ka-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "KopfArena.oeffne('reihum')");
             b.innerHTML = '<span class="text-xl">🧮</span> Kopfrechnen';
             wrLokal.parentElement.appendChild(b);
         }
@@ -395,7 +395,9 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
     function profilName(k) { return k === EDDI ? "Eddi 🤖" : ((typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]) ? ALL_PROFILES[k].name : k); }
 
     // ---------- Startseite ----------
-    function oeffne() {
+    let SEITE = null;   // "online" | "reihum" | null (alles zeigen)
+    function oeffne(modus) {
+        SEITE = modus === "online" || modus === "reihum" ? modus : null;
         einbauen(); ladeEigene();
         stopTimer();
         if (typeof switchView === "function") switchView("slf");
@@ -423,19 +425,27 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
  <div class="slf-lbl">Zeit pro Runde</div><div class="slf-grid2" style="grid-template-columns:repeat(4,1fr)">${zeiten}</div>
  <div class="slf-lbl">Runden</div><div class="slf-grid3">${runden}</div>
  <div class="slf-lbl">Hilfe pro Spieler</div><div class="slf-sub" style="margin-bottom:6px">🐣 Karten ziehen (Kl. 1) · 🧩 Wort aus Silben bauen (Kl. 2) · 🦉 Eddi gibt bis zu 3 Tipps, je −3 Punkte (Kl. 3–5) · ✍️ Normal. Nach Alter vorgewählt – antippen zum Wechseln.</div><div class="slf-grid2">${hilfeChips || '<div class="slf-sub">Keine Profile</div>'}</div>
- <div class="slf-lbl">„Stopp!“ (am eigenen Handy)</div><div class="slf-grid2"><div class="slf-chip ${cfg.stopp !== false ? "an" : ""}" onclick="SLF.set('stopp',true)">⏰ An – wer fertig ist, ruft Stopp, die anderen haben noch 10 s</div><div class="slf-chip ${cfg.stopp === false ? "an" : ""}" onclick="SLF.set('stopp',false)">⏳ Aus – alle haben die volle Zeit</div></div>
+ ${SEITE === "reihum" ? "" : `<div class="slf-lbl">„Stopp!“ (am eigenen Handy)</div><div class="slf-grid2"><div class="slf-chip ${cfg.stopp !== false ? "an" : ""}" onclick="SLF.set('stopp',true)">⏰ An – wer fertig ist, ruft Stopp, die anderen haben noch 10 s</div><div class="slf-chip ${cfg.stopp === false ? "an" : ""}" onclick="SLF.set('stopp',false)">⏳ Aus – alle haben die volle Zeit</div></div>`}
 </div>
-<div class="slf-karte">
- <div class="slf-lbl" style="margin-top:0">Wie wollt ihr spielen?</div>
- <button class="slf-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="SLF.erstelle(false)"><span class="i">📱</span><span>Jeder am eigenen Handy<small>Du eröffnest und spielst mit – die anderen kommen per Code oder QR dazu</small></span></button>
- <button class="slf-chip" style="width:100%;margin:-2px 0 10px" onclick="SLF.tvStart()">📺 Auf dem Fernseher spielen (Gerät zeigt alles, spielt nicht mit)</button>
- <div style="display:flex;gap:8px;margin:-2px 0 12px"><input id="slf-code-in" maxlength="4" placeholder="Code" autocapitalize="characters" style="flex:1;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:1rem"><button class="slf-btn" style="width:auto;padding:11px 16px;font-size:.9rem" onclick="SLF._code()">Beitreten</button></div>
- <button class="slf-modus" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)" onclick="SLF.solo()"><span class="i">🤖</span><span>Allein gegen Eddi<small>Üben, auch ohne Internet</small></span></button>
- <button class="slf-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="SLF.reihumStart()"><span class="i">🔄</span><span>Ein Handy reihum<small>Gleicher Buchstabe für alle, Handy wird weitergegeben</small></span></button>
- <div class="slf-grid2" style="margin:-2px 0 10px">${spieler || '<div class="slf-sub">Keine Profile</div>'}</div>
-</div>
+${spielKarte(spieler)}
 <div class="slf-sub" style="padding:0 8px 8px">Punkte: 10 für ein Wort · 5 wenn jemand dasselbe hat · 20 wenn nur du etwas hast. Unbekannte Wörter prüfen die Mitspieler. Mitspielen per QR-Code geht auch ohne eigenes Konto.</div>`);
         renderOffene();
+    }
+    function spielKarte(spieler) {
+        const online = `<button class="slf-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="SLF.erstelle(false)"><span class="i">🎮</span><span>Spiel starten<small>Du eröffnest und spielst mit – die anderen kommen per QR-Code oder Code dazu</small></span></button>`;
+        const lokal = `<div class="slf-lbl" style="margin-top:0">Wer spielt mit?</div><div class="slf-grid2" style="margin-bottom:6px">${spieler || '<div class="slf-sub">Keine Profile</div>'}</div>
+<div class="slf-sub" style="margin-bottom:10px">Nur einer ausgewählt? Dann spielst du gegen Eddi 🤖</div>
+<button class="slf-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="SLF._startLokal()"><span class="i">🎮</span><span>Spiel starten<small>Gleicher Buchstabe für alle – das Handy wird weitergegeben</small></span></button>`;
+        if (SEITE === "online") return `<div class="slf-karte">${online}</div>`;
+        if (SEITE === "reihum") return `<div class="slf-karte">${lokal}</div>`;
+        return `<div class="slf-karte"><div class="slf-lbl" style="margin-top:0">Jeder am eigenen Handy</div>${online}
+<button class="slf-chip" style="width:100%;margin:-2px 0 14px" onclick="SLF.tvStart()">📺 Auf dem Fernseher spielen</button>${lokal}</div>`;
+    }
+    function startLokal() {
+        const sp = cfg.reihum.filter(k => typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]);
+        if (!sp.length) return toast("Bitte mindestens einen Spieler antippen.", "error");
+        if (sp.length === 1) return solo(sp[0]);
+        neuLokal("reihum", sp);
     }
     function kat(k) {
         const i = cfg.kats.indexOf(k);
@@ -456,8 +466,8 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
         spieler.forEach(k => S.summe[k] = 0);
         naechsteRundeLokal();
     }
-    function solo() {
-        const k = (typeof activePlayerKey !== "undefined" && activePlayerKey) ? activePlayerKey : ((typeof ALL_PROFILES !== "undefined" && Object.keys(ALL_PROFILES)[0]) || "ich");
+    function solo(wer) {
+        const k = wer && typeof wer === "string" ? wer : (typeof activePlayerKey !== "undefined" && activePlayerKey) ? activePlayerKey : ((typeof ALL_PROFILES !== "undefined" && Object.keys(ALL_PROFILES)[0]) || "ich");
         neuLokal("solo", [k, EDDI]);
     }
     function reihumStart() {
@@ -1317,7 +1327,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
     window.SLF = {
-        oeffne, kat, stufe, set, reihumSpieler, solo, reihumStart, erstelle,
+        oeffne, kat, stufe, set, reihumSpieler, solo, reihumStart, erstelle, _startLokal: startLokal,
         raus: () => { stopTimer(); switchView("spielen"); },
         _startSeite: startSeite, _los: (k) => dreheUndSchreibe(k), hilfe, _hilfeOnline: hilfeOnline, _eddiTipp: eddiTipp, _eingabe: eingabe,
         _fertigLokal: fertigLokal, _ent: ent, _pruefFertig: pruefFertig, _weiterLokal: weiterLokal, _nochmalLokal: nochmalLokal,

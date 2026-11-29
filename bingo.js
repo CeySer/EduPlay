@@ -238,7 +238,7 @@
         const tvBtn = $("menu-tv-quiz-btn");
         if (tvBtn && !$("bingo-menu-btn")) {
             const b = document.createElement("button");
-            b.id = "bingo-menu-btn"; b.setAttribute("onclick", "Bingo.oeffne()");
+            b.id = "bingo-menu-btn"; b.setAttribute("onclick", "Bingo.oeffne('online')");
             b.className = "w-full flex items-center justify-center gap-2 text-center p-4 rounded-2xl text-white font-black shadow-lg text-sm transition hover:scale-[1.02]";
             b.style.background = "linear-gradient(135deg,#06b6d4,#8b5cf6)"; b.style.marginTop = "12px";
             b.innerHTML = '<span class="text-xl">🎱</span> Bingo / Tombola';
@@ -254,7 +254,24 @@
     // ============================================================
     //  STARTSEITE
     // ============================================================
-    function oeffne() { einbauen(); stoppAlles(); if (typeof switchView === "function") switchView("bingo"); startSeite(); beobachteOffene(true); }
+    let SEITE = null;
+    function spielKarte() {
+        const online = `<button class="bg-modus" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)" onclick="Bingo._erstelle(false)"><span class="i">🎮</span><span>Spiel starten<small>Du eröffnest und spielst mit – die anderen kommen per QR-Code oder Code dazu</small></span></button>`;
+        const lokal = `<div class="bg-lbl" style="margin-top:0">Wer spielt mit? (1–4)</div><div class="bg-grid2" style="margin-bottom:6px">${multiChips()}</div>
+<div class="bg-sub" style="margin-bottom:10px">Nur einer ausgewählt? Dann spielst du gegen Eddi 🤖</div>
+<button class="bg-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="Bingo._startLokal()"><span class="i">🎮</span><span>Spiel starten<small>Alle Karten auf einem Gerät (gut mit Tablet)</small></span></button>`;
+        if (SEITE === "online") return `<div class="bg-karte">${online}</div>`;
+        if (SEITE === "reihum") return `<div class="bg-karte">${lokal}</div>`;
+        return `<div class="bg-karte"><div class="bg-lbl" style="margin-top:0">Jeder am eigenen Handy</div>${online}
+<button class="bg-chip" style="width:100%;margin:-2px 0 14px" onclick="Bingo.tvStart()">📺 Auf dem Fernseher spielen</button>${lokal}</div>`;
+    }
+    function startLokal() {
+        const sp = cfg.reihum.filter(k => typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]);
+        if (!sp.length) return toast("Bitte mindestens einen Spieler antippen.", "error");
+        if (sp.length === 1) return solo(sp[0]);
+        multiStart();
+    }
+    function oeffne(modus) { SEITE = modus === "online" || modus === "reihum" ? modus : null; einbauen(); stoppAlles(); if (typeof switchView === "function") switchView("bingo"); startSeite(); beobachteOffene(true); }
     function startSeite() {
         breit(false);
         const chips = (feld, obj) => Object.keys(obj).map(k => `<div class="bg-chip ${String(cfg[feld]) === k ? "an" : ""}" onclick="Bingo._set('${feld}','${k}')">${obj[k]}</div>`).join("");
@@ -272,15 +289,7 @@
  <div class="bg-lbl">Neue Kugel alle</div><div class="bg-grid3">${chips("tempo", TEMPI)}</div>
  ${cfg.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(holeStufe())}</select>` : ""}
 </div>
-<div class="bg-karte">
- <div class="bg-lbl" style="margin-top:0">Wie wollt ihr spielen?</div>
- <button class="bg-modus" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)" onclick="Bingo._erstelle(false)"><span class="i">📱</span><span>Jeder am eigenen Handy<small>Du eröffnest und spielst mit – die anderen kommen per Code oder QR dazu</small></span></button>
- <button class="bg-chip" style="width:100%;margin:-2px 0 10px" onclick="Bingo.tvStart()">📺 Auf dem Fernseher spielen (Gerät zieht die Kugeln, spielt nicht mit)</button>
- <div style="display:flex;gap:8px;margin:-2px 0 12px"><input id="bingo-code-in" maxlength="4" placeholder="Code" autocapitalize="characters" style="flex:1;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:1rem"><button class="bg-btn" style="width:auto;padding:11px 16px;font-size:.9rem" onclick="Bingo._code()">Beitreten</button></div>
- <button class="bg-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="Bingo._multi()"><span class="i">🔄</span><span>Ein Handy für alle<small>2–4 Spieler, alle Karten auf einem Gerät (gut mit Tablet)</small></span></button>
- <div class="bg-grid2" style="margin:-2px 0 12px">${multiChips()}</div>
- <button class="bg-modus" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)" onclick="Bingo._solo()"><span class="i">🤖</span><span>Allein gegen Eddi<small>Üben, auch ohne Internet</small></span></button>
-</div>`);
+${spielKarte()}`);
         renderOffene();
     }
     function set(f, v) { if (f === "groesse" && Number(v) !== 9) cfg.bingoGroesse = Number(v); cfg[f] = (f === "art" || f === "eddi") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); merkeCfg(); startSeite(); }
@@ -416,10 +425,13 @@
     //  ALLEIN GEGEN EDDI
     // ============================================================
     let S = null, sTick = null;
-    function solo() {
+    let soloWer = null;
+    function solo(wer) {
+        if (typeof wer === "string") soloWer = wer;
+        const k = soloWer && typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[soloWer] ? soloWer : null;
         stoppAlles();
-        const name = (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Du";
-        const st = holeStufe();
+        const name = k ? ((ALL_PROFILES[k] || {}).name || "Du") : ((typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Du");
+        const st = k ? stufeVon(k) : holeStufe();
         K = neueKarte(cfg.art, cfg.groesse, st);
         const eddi = neueKarte(cfg.art, cfg.groesse, st);
         let zahlenFolge = cfg.art === "zahlen" ? mische(Array.from({ length: BEREICH[cfg.groesse] }, (_, i) => i + 1)) : null;
@@ -907,7 +919,7 @@ ${aufgaben}${verlauf}
         _multi: multiStart, _multiSpieler: multiSpieler, _tippM: tippM, _bingoM: bingoM,
         _multiPause: () => { if (M) { M.pause = !M.pause; M.naechste = Date.now() + 1500; toast(M.pause ? "⏸ Pause" : "▶️ Weiter"); } },
         _multiJetzt: () => { if (M) { M.naechste = 0; M.pause = false; } },
-        _solo: solo, _erstelle: erstelle, _code: (c) => beitreten(c || ($("bingo-code-in") || {}).value), _verlassen: verlassen,
+        _solo: solo, _startLokal: startLokal, _erstelle: erstelle, _code: (c) => beitreten(c || ($("bingo-code-in") || {}).value), _verlassen: verlassen,
         _tipp: tipp, _tippZeigen: tippZeigen, _bingo: bingoRufen, _starten: starten, _pause: pause, _jetzt: jetztZiehen,
         _beenden: () => { if (O.data) beenden(O.data); }, _nochmal: nochmal, _lobbySet: lobbySet, _leitung: leitungFortsetzen,
         _test: { neueKarte, darfMarkieren, hatBingo, volleReihen, K: () => K, G: () => G, S: () => S }

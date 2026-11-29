@@ -255,6 +255,7 @@
     let timer = null;
 
     function root() { return $("slf-root"); }
+    function restS(ende) { return Math.max(0, Math.ceil((ende - Date.now()) / 1000)) + " s"; }
     function zeige(html) { const r = root(); if (r) r.innerHTML = html; }
     function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
     function profilName(k) { return k === EDDI ? "Eddi 🤖" : ((typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]) ? ALL_PROFILES[k].name : k); }
@@ -373,7 +374,7 @@
         S.aktuell = k;
         const ende = Date.now() + S.sek * 1000; S.ende = ende;
         zeige(`<div class="slf-karte">
- <div class="slf-kopf"><span>Runde ${S.runde}/${S.runden} · ${e(profilName(k))}</span><span id="slf-zeit" class="slf-zeit"></span></div>
+ <div class="slf-kopf"><span>Runde ${S.runde}/${S.runden} · ${e(profilName(k))}</span><span id="slf-zeit" class="slf-zeit">${restS(ende)}</span></div>
  <div class="slf-buchstabe" style="width:80px;height:80px;font-size:2.8rem;border-radius:22px;margin:8px auto 12px">${S.b}</div>
  ${formular(S.kats, S.b, S.opt, S.antw[k], "slf-in")}
  <button class="slf-btn gruen" onclick="SLF._fertigLokal()">✋ Fertig!</button></div>`);
@@ -762,7 +763,7 @@ ${me.team && TEAMS[me.team] ? `<div class="slf-h" style="color:${TEAMS[me.team].
             if (!$("slf-on-form") || $("slf-on-form").getAttribute("data-r") !== schl) {
                 O.letztesHtml = "";
                 zeige(kopf + `<div class="slf-karte" id="slf-on-form" data-r="${schl}">
- <div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span id="slf-zeit" class="slf-zeit"></span></div>
+ <div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span id="slf-zeit" class="slf-zeit">${restS(d.deadline)}</span></div>
  <div class="slf-buchstabe" style="width:80px;height:80px;font-size:2.8rem;border-radius:22px;margin:8px auto 12px">${d.buchstabe}</div>
  <div id="slf-stopp" class="slf-sub" style="font-weight:900;color:var(--danger);margin-bottom:8px"></div>
  ${formular(d.kats, d.buchstabe, d.optionen, Object.assign({}, me.antworten || {}), "slf-on")}
@@ -841,7 +842,7 @@ ${d.status !== "ende" ? `<div class="slf-sub" style="margin-top:10px">Später da
                 return;
             }
             if (O.animFertig !== schl) return;
-            mitte = `<div class="slf-sub" style="font-size:1rem">Runde ${d.runde}/${d.runden}</div><div class="slf-buchstabe slf-gross">${d.buchstabe}</div><div id="slf-leiter-zeit" class="slf-tvzeit"></div>
+            mitte = `<div class="slf-sub" style="font-size:1rem">Runde ${d.runde}/${d.runden}</div><div class="slf-buchstabe slf-gross">${d.buchstabe}</div><div id="slf-leiter-zeit" class="slf-tvzeit">${restS(d.deadline)}</div>
 <div style="font-size:1.15rem;font-weight:800;color:var(--text-primary);text-align:center">${d.kats.map(k => e(KAT[k])).join(" · ")}</div>
 ${d.stopp ? `<div style="font-size:1.4rem;font-weight:900;color:var(--danger);text-align:center;margin-top:10px">⏰ ${e(d.stopp.name)} hat Stopp gerufen!</div>` : ""}
 <button class="slf-btn grau" style="margin-top:16px" onclick="SLF._rundeBeenden()">⏹ Runde jetzt beenden</button>`;

@@ -184,9 +184,7 @@ ${spielKarte(tempo)}`);
         const online = `<button class="ka-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="KopfArena._erstelle(false)"><span class="i">🎮</span><span>Spiel starten<small>Du eröffnest und spielst mit – die anderen kommen per QR-Code oder Code dazu</small></span></button>
  <div class="ka-lbl">Wie bisher</div>
  <div class="ka-grid2"><button class="ka-chip" onclick="KopfArena._alt('live')">⚔️ Familien-Duell</button><button class="ka-chip" onclick="KopfArena._alt('tv')">📺 TV-Quiz</button></div>`;
-        const lokal = `<div class="ka-lbl" style="margin-top:0">Wer spielt mit?</div><div class="ka-grid2" style="margin-bottom:6px">${reihumChips()}</div>
-<div class="ka-sub" style="margin-bottom:6px">Nur einer ausgewählt? Dann rechnest du gegen Eddi 🤖 – so schnell ist er:</div>
-<div class="ka-grid3" style="margin-bottom:12px">${tempo}</div>
+        const lokal = `<div class="ka-lbl" style="margin-top:0">Wer spielt mit?</div><div class="ka-grid2" style="margin-bottom:12px">${reihumChips()}</div>
 <button class="ka-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="KopfArena._startLokal()"><span class="i">🎮</span><span>Spiel starten<small>Jeder rechnet nacheinander in seiner Stufe – Handy wird weitergegeben</small></span></button>`;
         if (SEITE === "online") return `<div class="ka-karte">${online}</div>`;
         if (SEITE === "reihum") return `<div class="ka-karte">${lokal}</div>`;
@@ -195,8 +193,6 @@ ${spielKarte(tempo)}`);
     }
     function startLokal() {
         const sp = cfg.reihum.filter(k => typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]);
-        if (!sp.length) return toast("Bitte mindestens einen Spieler antippen.", "error");
-        if (sp.length === 1) return solo(sp[0]);
         reihumStart();
     }
     function reihumChips() {
@@ -650,7 +646,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
             if (O.rolle === "spieler") u["players." + ich() + ".lastSeen"] = Date.now();
             if (binRechner(O.data)) u.hostLastSeen = Date.now();
             if (Object.keys(u).length) O.ref.update(u).catch(() => { });
-            if (O.rolle === "leiter" && !gast()) zeiger().doc(O.ref.id).set({ hostLastSeen: Date.now(), status: O.data.status }, { merge: true }).catch(() => { });
+            if ((O.rolle === "leiter" || (O.data && O.data.createdBy === ich())) && !gast()) zeiger().doc(O.ref.id).set({ hostLastSeen: Date.now(), status: O.data.status }, { merge: true }).catch(() => { });
         };
         setTimeout(beat, 500); O.beat = setInterval(beat, 12000);
         O.tick = setInterval(rechner, 500);
@@ -666,14 +662,15 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
     function stoppAlles() { stoppRunde(); S = null; RH = null; }
     async function verlassen() {
         const ref = O.ref, d = O.data, rolle = O.rolle, k = ich();
-        if (rolle === "leiter") {
+        const ersteller = rolle === "leiter" || (d && d.createdBy === k && rolle === "spieler");
+        if (ersteller) {
             const ok = typeof appConfirm === "function" ? await appConfirm("Die Runde wird für alle beendet.", { titel: "Runde beenden?", icon: "🧮", okText: "Beenden", abbrechenText: "Weiterspielen" }) : true;
             if (!ok) return;
         }
         trenne(); breit(false);
         if (ref && d) {
             try {
-                if (rolle === "leiter") { await ref.delete(); try { localStorage.removeItem("kaLeiter"); } catch (x) { } if (!gast()) zeiger().doc(ref.id).delete().catch(() => { }); }
+                if (ersteller) { await ref.delete(); try { localStorage.removeItem("kaLeiter"); } catch (x) { } if (!gast()) zeiger().doc(ref.id).delete().catch(() => { }); }
                 else if (k) { const u = {}; u["players." + k] = firebase.firestore.FieldValue.delete(); await ref.update(u); }
             } catch (x) { }
         }
@@ -926,11 +923,16 @@ ${d.modus === "buzzer" ? `<div class="ka-buzz" id="ka-buzz-text">${buzzText}</di
     function beobachteOffene(an) {
         if (offenUnsub) { try { offenUnsub(); } catch (x) { } offenUnsub = null; }
         if (!an || !online() || gast()) { offene = []; return renderOffene(); }
-        offenUnsub = zeiger().onSnapshot(s => { offene = s.docs.map(x => Object.assign({ id: x.id }, x.data())).filter(d => d.status !== "ende" && Date.now() - (d.hostLastSeen || 0) < 180000); renderOffene(); }, () => { });
+        offenUnsub = zeiger().onSnapshot(s => { offene = s.docs.map(x => Object.assign({ id: x.id }, x.data())); renderOffene(); }, () => { });
     }
+    const OFFEN_MS = 120000;
+    setInterval(() => { try { if (offene && offene.length) renderOffene(); } catch (x) { } }, 20000);
     function renderOffene() {
+        const jetzt = Date.now();
+        offene.forEach(d => { if (d.id && jetzt - (d.hostLastSeen || d.createdAt || 0) > 3600000 && !d._weg && online() && !gast()) { d._weg = 1; zeiger().doc(d.id).delete().catch(() => { }); } });
+        const liste = offene.filter(d => d.status !== "ende" && jetzt - (d.hostLastSeen || 0) < OFFEN_MS);
         let lc = null; try { lc = localStorage.getItem("kaLeiter"); } catch (x) { }
-        const html = offene.map(d => d.id === lc
+        const html = liste.map(d => d.id === lc
             ? `<div class="slf-banner" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" onclick="KopfArena._leitung('${e(d.id)}')"><span style="font-size:1.6rem">🧮</span><span style="flex:1">Deine Kopfrechen-Runde läuft<br><small style="font-weight:600;opacity:.85">Spielleitung wieder öffnen</small></span></div>`
             : `<div class="slf-banner" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" onclick="KopfArena._code('${e(d.id)}')"><span style="font-size:1.6rem">🧮</span><span style="flex:1">${e(d.createdByName || "Jemand")} hat ein Kopfrechen-Duell eröffnet<br><small style="font-weight:600;opacity:.85">Code ${e(d.id)} · jetzt mitrechnen</small></span></div>`).join("");
         const a = $("ka-offen"); if (a) a.innerHTML = html;

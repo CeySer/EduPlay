@@ -44,7 +44,7 @@
     const sfx = (n) => { try { if (typeof SFX !== "undefined" && SFX[n]) SFX[n](); } catch (x) { } };
     const mische = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
     const zufall = (a, b) => a + Math.random() * (b - a);
-    function sprich(t) { try { if (typeof speakText === "function") speakText(t); else { const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (x) { } }
+    function sprich(t) { if (O.rolle !== "leiter") return; try { if (typeof speakText === "function") speakText(t); else { const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (x) { } }
     function zahl(n) { return (Math.round(n * 1000) / 1000).toString().replace(".", ",").replace("-", "−"); }
     function ich() { return (typeof activePlayerKey !== "undefined" && activePlayerKey) || ""; }
     function gast() { return typeof isAnonGuest !== "undefined" && isAnonGuest; }
@@ -257,8 +257,7 @@
     let SEITE = null;
     function spielKarte() {
         const online = `<button class="bg-modus" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)" onclick="Bingo._erstelle(false)"><span class="i">🎮</span><span>Spiel starten<small>Du eröffnest und spielst mit – die anderen kommen per QR-Code oder Code dazu</small></span></button>`;
-        const lokal = `<div class="bg-lbl" style="margin-top:0">Wer spielt mit? (1–4)</div><div class="bg-grid2" style="margin-bottom:6px">${multiChips()}</div>
-<div class="bg-sub" style="margin-bottom:10px">Nur einer ausgewählt? Dann spielst du gegen Eddi 🤖</div>
+        const lokal = `<div class="bg-lbl" style="margin-top:0">Wer spielt mit? (2–4)</div><div class="bg-grid2" style="margin-bottom:12px">${multiChips()}</div>
 <button class="bg-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="Bingo._startLokal()"><span class="i">🎮</span><span>Spiel starten<small>Alle Karten auf einem Gerät (gut mit Tablet)</small></span></button>`;
         if (SEITE === "online") return `<div class="bg-karte">${online}</div>`;
         if (SEITE === "reihum") return `<div class="bg-karte">${lokal}</div>`;
@@ -267,8 +266,6 @@
     }
     function startLokal() {
         const sp = cfg.reihum.filter(k => typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]);
-        if (!sp.length) return toast("Bitte mindestens einen Spieler antippen.", "error");
-        if (sp.length === 1) return solo(sp[0]);
         multiStart();
     }
     function oeffne(modus) { SEITE = modus === "online" || modus === "reihum" ? modus : null; einbauen(); stoppAlles(); if (typeof switchView === "function") switchView("bingo"); startSeite(); beobachteOffene(true); }
@@ -652,7 +649,7 @@ ${M.sp.map(k => `<div class="bg-karte" style="padding:10px"><div class="bg-multi
             if (O.rolle === "spieler") u["players." + ich() + ".lastSeen"] = Date.now();
             if (binRechner(O.data)) u.hostLastSeen = Date.now();
             if (Object.keys(u).length) O.ref.update(u).catch(() => { });
-            if (O.rolle === "leiter" && !gast()) zeiger().doc(O.ref.id).set({ hostLastSeen: Date.now(), status: O.data.status }, { merge: true }).catch(() => { });
+            if ((O.rolle === "leiter" || (O.data && O.data.createdBy === ich())) && !gast()) zeiger().doc(O.ref.id).set({ hostLastSeen: Date.now(), status: O.data.status }, { merge: true }).catch(() => { });
         };
         setTimeout(beat, 500); O.beat = setInterval(beat, 12000);
         O.tick = setInterval(rechner, 400);
@@ -666,11 +663,12 @@ ${M.sp.map(k => `<div class="bg-karte" style="padding:10px"><div class="bg-multi
     function stoppAlles() { if (sTick) { clearInterval(sTick); sTick = null; } if (mTick) { clearInterval(mTick); mTick = null; } S = null; M = null; if (tippT) { clearTimeout(tippT); tippT = null; } }
     async function verlassen() {
         const ref = O.ref, d = O.data, rolle = O.rolle, k = ich();
-        if (rolle === "leiter") { const ok = typeof appConfirm === "function" ? await appConfirm("Das Bingo wird für alle beendet.", { titel: "Bingo beenden?", icon: "🎱", okText: "Beenden", abbrechenText: "Weiterspielen" }) : true; if (!ok) return; }
+        const ersteller = rolle === "leiter" || (d && d.createdBy === k && rolle === "spieler");
+        if (ersteller) { const ok = typeof appConfirm === "function" ? await appConfirm("Das Bingo wird für alle beendet.", { titel: "Bingo beenden?", icon: "🎱", okText: "Beenden", abbrechenText: "Weiterspielen" }) : true; if (!ok) return; }
         trenne(); breit(false);
         if (ref && d) {
             try {
-                if (rolle === "leiter") { await ref.delete(); try { localStorage.removeItem("bgLeiter"); } catch (x) { } if (!gast()) zeiger().doc(ref.id).delete().catch(() => { }); }
+                if (ersteller) { await ref.delete(); try { localStorage.removeItem("bgLeiter"); } catch (x) { } if (!gast()) zeiger().doc(ref.id).delete().catch(() => { }); }
                 else if (k) { const u = {}; u["players." + k] = firebase.firestore.FieldValue.delete(); await ref.update(u); }
             } catch (x) { }
         }
@@ -868,11 +866,16 @@ ${aufgaben}${verlauf}
     function beobachteOffene(an) {
         if (offenUnsub) { try { offenUnsub(); } catch (x) { } offenUnsub = null; }
         if (!an || !online() || gast()) { offene = []; return renderOffene(); }
-        offenUnsub = zeiger().onSnapshot(s => { offene = s.docs.map(x => Object.assign({ id: x.id }, x.data())).filter(d => d.status !== "ende" && Date.now() - (d.hostLastSeen || 0) < 180000); renderOffene(); }, () => { });
+        offenUnsub = zeiger().onSnapshot(s => { offene = s.docs.map(x => Object.assign({ id: x.id }, x.data())); renderOffene(); }, () => { });
     }
+    const OFFEN_MS = 120000;
+    setInterval(() => { try { if (offene && offene.length) renderOffene(); } catch (x) { } }, 20000);
     function renderOffene() {
+        const jetzt = Date.now();
+        offene.forEach(d => { if (d.id && jetzt - (d.hostLastSeen || d.createdAt || 0) > 3600000 && !d._weg && online() && !gast()) { d._weg = 1; zeiger().doc(d.id).delete().catch(() => { }); } });
+        const liste = offene.filter(d => d.status !== "ende" && jetzt - (d.hostLastSeen || 0) < OFFEN_MS);
         let lc = null; try { lc = localStorage.getItem("bgLeiter"); } catch (x) { }
-        const html = offene.map(d => d.id === lc
+        const html = liste.map(d => d.id === lc
             ? `<div class="slf-banner" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)" onclick="Bingo._leitung('${e(d.id)}')"><span style="font-size:1.6rem">🎱</span><span style="flex:1">Dein Bingo läuft<br><small style="font-weight:600;opacity:.85">Spielleitung wieder öffnen</small></span></div>`
             : `<div class="slf-banner" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)" onclick="Bingo._code('${e(d.id)}')"><span style="font-size:1.6rem">🎱</span><span style="flex:1">${e(d.createdByName || "Jemand")} hat Bingo eröffnet<br><small style="font-weight:600;opacity:.85">Code ${e(d.id)} · jetzt mitspielen</small></span></div>`).join("");
         const a = $("bingo-offen"); if (a) a.innerHTML = html;

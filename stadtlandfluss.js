@@ -289,7 +289,48 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
     // Kachel bei „Ein Handy reihum“ + Hinweis im Hauptmenü wie bei den anderen Spielen
     let knopfVersuche = 0;
     const KACHEL = "p-4 rounded-2xl text-white font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02]";
+    // Gegeneinander-Seite: Kacheln nach Art gruppieren (Knöpfe bleiben dieselben, nur umgehängt)
+    let gruppVersuche = 0;
+    function gruppieren() {
+        const sp = $("view-spielen"), tv = $("menu-tv-quiz-btn"); if (!sp || !tv) return;
+        const q = (sel) => sp.querySelector(sel);
+        const k = {
+            quiz: q("button[onclick=\"openLiveDuelSetup('quiz')\"]"), vokabel: q("button[onclick=\"openLiveDuelSetup('vokabel')\"]"),
+            wort: q("button[onclick=\"openLiveDuelSetup('scrabble')\"]"), raetsel: q("button[onclick=\"openLiveDuelSetup('wortraten')\"]"),
+            slf: $("slf-menu-btn"), kopf: $("kd-menu-btn"), bingo: $("bingo-menu-btn")
+        };
+        if (Object.keys(k).some(x => !k[x])) { if (gruppVersuche++ < 30) setTimeout(gruppieren, 400); return; }
+        let box = $("gg-gruppen");
+        if (!box) { box = document.createElement("div"); box.id = "gg-gruppen"; box.className = "space-y-2"; tv.insertAdjacentElement("afterend", box); }
+        else if (box.getAttribute("data-fertig")) return;
+        const alteGrids = new Set();
+        const gruppe = (titel, liste) => {
+            const h = document.createElement("div"); h.className = "flex items-center gap-2 px-1 pt-2";
+            h.innerHTML = '<span class="text-xs font-bold text-gray-500 uppercase tracking-wider">' + titel + "</span>";
+            const g = document.createElement("div"); g.className = "grid grid-cols-2 gap-3";
+            liste.forEach((b, i) => {
+                if (b.parentElement && b.parentElement !== box) alteGrids.add(b.parentElement);
+                b.className = KACHEL; b.style.marginTop = "";
+                b.classList.toggle("col-span-2", liste.length % 2 === 1 && i === liste.length - 1);
+                g.appendChild(b);
+            });
+            box.appendChild(h); box.appendChild(g);
+        };
+        k.wort.classList.add("text-slate-950");
+        k.bingo.style.background = "linear-gradient(135deg,#06b6d4,#8b5cf6)";
+        k.bingo.innerHTML = '<span class="text-2xl">🎱</span> Bingo / Tombola';
+        gruppe("🧠 Quiz & Wissen", [k.quiz, k.vokabel]);
+        gruppe("🔤 Wörter", [k.wort, k.raetsel, k.slf]);
+        gruppe("🧮 Rechnen & Glück", [k.kopf, k.bingo]);
+        k.wort.classList.remove("text-white"); k.wort.classList.add("text-slate-950");
+        alteGrids.forEach(g => { if (g && g.id !== "view-spielen" && !g.children.length) g.remove(); });
+        box.setAttribute("data-fertig", "1");
+        // Ein Handy reihum: 6 Kacheln in 2 Reihen à 3
+        const wr = sp.querySelector("button[onclick=\"openWortratenSetup()\"]");
+        if (wr) { wr.parentElement.classList.remove("grid-cols-2"); wr.parentElement.classList.add("grid-cols-3"); }
+    }
     function knoepfeEinbauen() {
+        setTimeout(gruppieren, 0);
         if (!$("slf-menu-btn")) {
             const kd = $("kd-menu-btn");
             const wr = document.querySelector("#view-spielen button[onclick=\"openLiveDuelSetup('wortraten')\"]");
@@ -433,8 +474,7 @@ ${spielKarte(spieler)}
     }
     function spielKarte(spieler) {
         const online = `<button class="slf-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="SLF.erstelle(false)"><span class="i">🎮</span><span>Spiel starten<small>Du eröffnest und spielst mit – die anderen kommen per QR-Code oder Code dazu</small></span></button>`;
-        const lokal = `<div class="slf-lbl" style="margin-top:0">Wer spielt mit?</div><div class="slf-grid2" style="margin-bottom:6px">${spieler || '<div class="slf-sub">Keine Profile</div>'}</div>
-<div class="slf-sub" style="margin-bottom:10px">Nur einer ausgewählt? Dann spielst du gegen Eddi 🤖</div>
+        const lokal = `<div class="slf-lbl" style="margin-top:0">Wer spielt mit?</div><div class="slf-grid2" style="margin-bottom:12px">${spieler || '<div class="slf-sub">Keine Profile</div>'}</div>
 <button class="slf-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="SLF._startLokal()"><span class="i">🎮</span><span>Spiel starten<small>Gleicher Buchstabe für alle – das Handy wird weitergegeben</small></span></button>`;
         if (SEITE === "online") return `<div class="slf-karte">${online}</div>`;
         if (SEITE === "reihum") return `<div class="slf-karte">${lokal}</div>`;
@@ -443,9 +483,7 @@ ${spielKarte(spieler)}
     }
     function startLokal() {
         const sp = cfg.reihum.filter(k => typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]);
-        if (!sp.length) return toast("Bitte mindestens einen Spieler antippen.", "error");
-        if (sp.length === 1) return solo(sp[0]);
-        neuLokal("reihum", sp);
+        reihumStart();
     }
     function kat(k) {
         const i = cfg.kats.indexOf(k);
@@ -863,7 +901,7 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
             if (O.rolle === "spieler" && ich()) u["players." + ich() + ".lastSeen"] = Date.now();
             if (binRechner(d)) u.hostLastSeen = Date.now();
             if (Object.keys(u).length) O.ref.update(u).catch(() => { });
-            if (O.rolle === "leiter" && !gast() && (O.beats++ % 5 === 0)) zeiger().doc(O.ref.id).set({ hostLastSeen: Date.now(), status: d.status }, { merge: true }).catch(() => { });
+            if ((O.rolle === "leiter" || (O.data && O.data.createdBy === ich())) && !gast() && (O.beats++ % 5 === 0)) zeiger().doc(O.ref.id).set({ hostLastSeen: Date.now(), status: d.status }, { merge: true }).catch(() => { });
         };
         setTimeout(beat, 500); O.beat = setInterval(beat, 12000);
         O.tick = setInterval(rechnerPruefung, 1000);
@@ -884,14 +922,15 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
     }
     async function verlassen() {
         const ref = O.ref, d = O.data, rolle = O.rolle, k = ich();
-        if (rolle === "leiter") {
+        const ersteller = rolle === "leiter" || (d && d.createdBy === k && rolle === "spieler");
+        if (ersteller) {
             const ok = typeof appConfirm === "function" ? await appConfirm("Die Runde wird für alle beendet.", { titel: "Runde beenden?", icon: "🏙️", okText: "Beenden", abbrechenText: "Weiterspielen" }) : true;
             if (!ok) return;
         }
         trenne(); breit(false);
         if (ref && d) {
             try {
-                if (rolle === "leiter") {
+                if (ersteller) {
                     await ref.delete();
                     try { localStorage.removeItem("slfLeiter"); } catch (x) { }
                     if (!gast()) zeiger().doc(ref.id).delete().catch(() => { });
@@ -1248,13 +1287,18 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
         if (O.offenUnsub) { try { O.offenUnsub(); } catch (x) { } O.offenUnsub = null; }
         if (!an || !online() || gast()) { offene = []; renderOffene(); return; }
         O.offenUnsub = zeiger().onSnapshot(s => {
-            offene = s.docs.map(x => Object.assign({ id: x.id }, x.data())).filter(d => d.status !== "ende" && Date.now() - (d.hostLastSeen || 0) < 180000);
+            offene = s.docs.map(x => Object.assign({ id: x.id }, x.data()));
             renderOffene();
         }, () => { });
     }
+    const OFFEN_MS = 120000;
+    setInterval(() => { try { if (offene && offene.length) renderOffene(); } catch (x) { } }, 20000);
     function renderOffene() {
+        const jetzt = Date.now();
+        offene.forEach(d => { if (d.id && jetzt - (d.hostLastSeen || d.createdAt || 0) > 3600000 && !d._weg && online() && !gast()) { d._weg = 1; zeiger().doc(d.id).delete().catch(() => { }); } });
+        const liste = offene.filter(d => d.status !== "ende" && jetzt - (d.hostLastSeen || 0) < OFFEN_MS);
         let leiterCode = null; try { leiterCode = localStorage.getItem("slfLeiter"); } catch (x) { }
-        const html = offene.map(d => d.id === leiterCode
+        const html = liste.map(d => d.id === leiterCode
             ? `<div class="slf-banner" style="background:linear-gradient(135deg,#f97316,#ec4899)" onclick="SLF._leitungFortsetzen('${e(d.id)}')"><span style="font-size:1.6rem">🏙️</span><span style="flex:1">Deine Stadt-Land-Fluss-Runde läuft<br><small style="font-weight:600;opacity:.85">Spielleitung wieder öffnen</small></span></div>`
             : `<div class="slf-banner" onclick="SLF._code('${e(d.id)}')"><span style="font-size:1.6rem">🏙️</span><span style="flex:1">${e(d.createdByName || "Jemand")} hat Stadt-Land-Fluss eröffnet<br><small style="font-weight:600;opacity:.85">Code ${e(d.id)} · jetzt mitspielen</small></span></div>`).join("");
         const a = $("slf-offen"); if (a) a.innerHTML = html;

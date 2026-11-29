@@ -16,7 +16,20 @@
         zahlen: { icon: "🔢", titel: "Zahlen-Bingo", text: "Klassisch: Die gezogene Zahl auf der Karte antippen." }
     };
     const ZIELE = { 1: "1 Reihe", 2: "2 Reihen", 9: "Volle Karte" };
-    const BEREICH = { 3: 30, 4: 50, 5: 75 };
+    const BEREICH = { 3: 30, 4: 50, 5: 75, 9: 90 };
+    // 9 = „Tombola“: Lotto-Schein mit 3 Reihen × 9 Spalten, je Reihe 5 Zahlen, Spalten nach Zehnern (1–9, 10–19 … 80–90)
+    const KARTEN = { 3: "3 × 3", 4: "4 × 4", 5: "5 × 5", 9: "🎟️ Tombola" };
+    function poolGroesse(n) { return n === 9 ? 30 : 2 * n * n; }
+    function kartenName(n) { return n === 9 ? "Tombola-Schein (3 Reihen)" : "Karte " + n + " × " + n; }
+    function tombolaMaske() {
+        // je Reihe 5 von 9 Spalten, jede Spalte 1–3 Zahlen
+        for (let v = 0; v < 500; v++) {
+            const reihen = [0, 1, 2].map(() => mische([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 5));
+            const anz = Array(9).fill(0); reihen.forEach(r => r.forEach(c => anz[c]++));
+            if (anz.every(x => x >= 1)) { const m = Array(27).fill(false); reihen.forEach((r, ri) => r.forEach(c => m[ri * 9 + c] = true)); return m; }
+        }
+        return Array.from({ length: 27 }, (_, i) => (i % 9) % 2 === Math.floor(i / 9) % 2 || i % 9 === 4);
+    }
     const TEMPI = { 8: "🐇 8 s", 12: "🙂 12 s", 18: "🐢 18 s" };
 
     const $ = (id) => document.getElementById(id);
@@ -47,7 +60,11 @@
     }
     function setzeStufe(id) { try { localStorage.setItem("bgStufe:" + ich(), id); } catch (x) { } }
 
-    let cfg = { art: "rechnen", groesse: 3, ziel: 1, tempo: 12, eddi: "mittel" };
+    let cfg = { art: "rechnen", groesse: 3, ziel: 1, tempo: 12, eddi: "mittel", stufen: false, einGewinn: true, aufpassen: false };
+    const SCHALTER = ["stufen", "einGewinn", "aufpassen"];
+    const PREIS = { 1: "🥉 1 Reihe", 2: "🥈 2 Reihen", 9: "🏆 Volle Karte" };
+    function stufenListe(x) { return x.stufen ? [1, 2, 9] : [Number(x.ziel) || 1]; }
+    function preisName(x, idx) { const l = stufenListe(x); return x.stufen ? PREIS[l[idx]] : "🏆 " + ZIELE[l[idx]]; }
     try { const g = JSON.parse(localStorage.getItem("bgCfg") || "null"); if (g && ARTEN[g.art]) cfg = Object.assign(cfg, g); } catch (x) { }
     const merkeCfg = () => { try { localStorage.setItem("bgCfg", JSON.stringify(cfg)); } catch (x) { } };
 
@@ -57,6 +74,7 @@
     // ein Feld mit Wert v darf markiert werden, solange es mehr gezogene Aufgaben
     // mit Ergebnis v gibt als schon markierte Felder mit v.
     function neueKarte(art, n, st) {
+        if (n === 9) return tombolaKarte(art, st);
         const frei = n === 5 ? 12 : -1;
         if (art === "zahlen") {
             let werte;
@@ -81,14 +99,41 @@
         const anz = typeof gez === "number" ? gez : 0;
         return K.pool.slice(0, anz).map(p => p.l);
     }
-    function darfMarkieren(K, i, gez) {
+    function aktuelleKugel(K, gez) {
+        if (K.art === "zahlen") { const l = gez || []; return l.length ? { nr: l.length, v: l[l.length - 1] } : null; }
+        const n = gez || 0, p = K.pool[n - 1]; return p ? { nr: n, v: p.l } : null;
+    }
+    function darfMarkieren(K, i, gez, aufpassen) {
         if (K.mark[i] || i === K.frei) return false;
+        if (aufpassen) { const a = aktuelleKugel(K, gez); return !!a && !(K.genutzt || {})[a.nr] && Math.abs(a.v - K.werte[i]) < 1e-9; }
         const v = K.werte[i], alle = gezogeneWerte(K, gez);
         const gezogen = alle.filter(x => Math.abs(x - v) < 1e-9).length;
         const schon = K.werte.filter((x, j) => K.mark[j] && j !== K.frei && x !== null && Math.abs(x - v) < 1e-9).length;
         return gezogen > schon;
     }
+    function tombolaKarte(art, st) {
+        const maske = tombolaMaske(), werte = Array(27).fill(null);
+        let pool = null;
+        if (art === "zahlen") {
+            for (let c = 0; c < 9; c++) {
+                const zeilen = [0, 1, 2].filter(r => maske[r * 9 + c]);
+                const lo = c === 0 ? 1 : c * 10, hi = c === 8 ? 90 : c * 10 + 9;
+                const z = mische(Array.from({ length: hi - lo + 1 }, (_, i) => lo + i)).slice(0, zeilen.length).sort((a, b) => a - b);
+                zeilen.forEach((r, i) => werte[r * 9 + c] = z[i]);
+            }
+        } else {
+            pool = []; const gesehen = {}; let v = 0;
+            while (pool.length < 30 && v++ < 400) { const a = gen(st); if (gesehen[a.t] && v < 300) continue; gesehen[a.t] = 1; pool.push({ t: a.t, l: a.l }); }
+            const wahl = mische(pool.map((p, i) => i)).slice(0, 15); let j = 0;
+            maske.forEach((an, i) => { if (an) werte[i] = pool[wahl[j++]].l; });
+            pool = mische(pool);
+        }
+        // Leerfelder gelten als „markiert“, damit volle Reihen/Karte einfach prüfbar sind
+        return { art, n: 9, frei: -1, tombola: true, werte, mark: werte.map(v => v === null), pool, stufe: st };
+    }
+    function markiertAnzahl(K) { return K.werte.filter((v, i) => v !== null && K.mark[i]).length; }
     function reihen(K) {
+        if (K.tombola) return [0, 1, 2].map(r => Array.from({ length: 9 }, (_, c) => r * 9 + c));
         const n = K.n, L = [];
         for (let r = 0; r < n; r++) L.push(Array.from({ length: n }, (_, c) => r * n + c));
         for (let c = 0; c < n; c++) L.push(Array.from({ length: n }, (_, r) => r * n + c));
@@ -131,6 +176,11 @@
 .bg-zelle:active{transform:scale(.93)}
 .bg-zelle.an{background:linear-gradient(135deg,#f59e0b,#ef4444);border-color:#f59e0b;color:#fff}
 .bg-zelle.an::after{content:"";position:absolute;inset:18%;border-radius:50%;border:3px solid rgba(255,255,255,.75)}
+.bg-tombola{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;padding:6px;border-radius:12px;background:#fff;border:3px solid #dc2626}
+.bg-tombola .bg-zelle{aspect-ratio:.8;border-radius:6px;border:1px solid #fecaca;background:#fff;color:#dc2626;font-size:1.15rem}
+.bg-tombola .bg-zelle.leer{background:#dc2626;border-color:#dc2626;cursor:default}
+.bg-tombola .bg-zelle.an{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-color:#f59e0b}
+.bg-tombola .bg-zelle.an::after{inset:12%}
 .bg-zelle.frei{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;font-size:1.3rem}
 .bg-zelle.tipp{box-shadow:0 0 0 3px #fcd34d;animation:bgTipp .7s infinite alternate}
 .bg-zelle.nein{animation:bgWackel .3s}
@@ -190,8 +240,10 @@
  <div class="bg-sub" style="text-align:center">Kugeln am Fernseher – Karte auf dem Handy</div>
  <div class="bg-lbl">Art</div><div class="bg-grid2">${Object.keys(ARTEN).map(k => `<div class="bg-chip ${cfg.art === k ? "an" : ""}" onclick="Bingo._set('art','${k}')">${ARTEN[k].icon} ${ARTEN[k].titel}</div>`).join("")}</div>
  <div class="bg-sub" style="margin-top:8px">${e(ARTEN[cfg.art].text)}</div>
- <div class="bg-lbl">Karte</div><div class="bg-grid3">${chips("groesse", { 3: "3 × 3", 4: "4 × 4", 5: "5 × 5" })}</div>
- <div class="bg-lbl">Gewonnen bei</div><div class="bg-grid3">${chips("ziel", ZIELE)}</div>
+ <div class="bg-lbl">Karte</div><div class="bg-grid2" style="grid-template-columns:repeat(4,1fr)">${chips("groesse", KARTEN)}</div>
+ ${cfg.groesse === 9 ? `<div class="bg-sub" style="margin-top:6px">🎟️ Tombola: der klassische Lotto-Schein aus Italien – 3 Reihen, je 5 Zahlen von 1 bis 90. Gewonnen wird mit vollen Reihen.</div>` : ""}
+ ${cfg.stufen ? "" : `<div class="bg-lbl">Gewonnen bei</div><div class="bg-grid3">${chips("ziel", ZIELE)}</div>`}
+ <div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(cfg, "Bingo._set")}</div>
  <div class="bg-lbl">Neue Kugel alle</div><div class="bg-grid3">${chips("tempo", TEMPI)}</div>
  ${cfg.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(holeStufe())}</select>` : ""}
 </div>
@@ -203,7 +255,13 @@
 </div>`);
         renderOffene();
     }
-    function set(f, v) { cfg[f] = (f === "art" || f === "eddi") ? v : Number(v); merkeCfg(); startSeite(); }
+    function set(f, v) { cfg[f] = (f === "art" || f === "eddi") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); merkeCfg(); startSeite(); }
+    function schalterHtml(x, fn) {
+        const sw = (f, an, aus) => `<div class="bg-chip ${x[f] ? "an" : ""}" onclick="${fn}('${f}','${x[f] ? 0 : 1}')">${x[f] ? an : aus}</div>`;
+        return sw("stufen", "🏅 Teilgewinne an", "🏅 Teilgewinne aus")
+            + (x.stufen ? sw("einGewinn", "👤 Jeder nur 1 Gewinn", "👥 Mehrere Gewinne erlaubt") : "")
+            + sw("aufpassen", "👀 Aufpassen an", "👀 Aufpassen aus");
+    }
 
     // ============================================================
     //  KARTE AUF DEM HANDY (gemeinsam für Eddi-Spiel und online)
@@ -212,6 +270,10 @@
     let G = null;            // Zustand: {gez (Zahl-Liste oder Kugel-Anzahl), ziel, letzteKugelTs, gesperrtBis, bingo}
     let tippT = null;
     function karteHtml(K) {
+        if (K.tombola) {
+            return `<div class="bg-tombola">${K.werte.map((v, i) => v === null ? `<div class="bg-zelle leer"></div>`
+                : `<div class="bg-zelle ${K.mark[i] ? "an" : ""}" data-i="${i}" onclick="Bingo._tipp(${i})">${zahl(v)}</div>`).join("")}</div>`;
+        }
         const n = K.n, fs = n === 3 ? "1.8rem" : (n === 4 ? "1.4rem" : "1.1rem");
         return `<div class="bg-feld" style="grid-template-columns:repeat(${n},1fr)">${K.werte.map((v, i) => i === K.frei
             ? `<div class="bg-zelle frei">⭐</div>`
@@ -241,39 +303,50 @@
         if (fb) fb.textContent = "💡 " + (window.KOPF_LOESUNG ? KOPF_LOESUNG(p.t, p.l) : zahl(p.l));
     }
     function tipp(i) {
-        if (!K || !G || G.bingo || G.aus) return;
+        if (!K || !G || G.ende) return;
         const z = document.querySelector('#bg-karte-box .bg-zelle[data-i="' + i + '"]');
         const fb = $("bg-fb");
         if (K.mark[i]) { return; }
-        if (!darfMarkieren(K, i, G.gez)) {
+        if (!darfMarkieren(K, i, G.gez, G.aufpassen)) {
             sfx("wrong"); if (z) { z.classList.remove("nein"); void z.offsetWidth; z.classList.add("nein"); }
-            if (fb) fb.textContent = K.art === "zahlen" ? "Diese Zahl war noch nicht dran." : "Das Ergebnis passt noch zu keiner Aufgabe.";
+            if (fb) fb.textContent = G.aufpassen ? "👀 Nur die aktuelle Kugel zählt!" : (K.art === "zahlen" ? "Diese Zahl war noch nicht dran." : "Das Ergebnis passt noch zu keiner Aufgabe.");
             return;
         }
+        if (G.aufpassen) { const a = aktuelleKugel(K, G.gez); K.genutzt = K.genutzt || {}; K.genutzt[a.nr] = true; }
         K.mark[i] = true; sfx("tap");
         if (z) { z.classList.add("an"); z.classList.remove("tipp"); }
         if (fb) fb.textContent = volleReihen(K) ? "🔥 " + volleReihen(K) + " Reihe" + (volleReihen(K) > 1 ? "n" : "") + " voll!" : "";
         if (G.beiMarkierung) G.beiMarkierung();
     }
     function bingoRufen() {
-        if (!K || !G || G.bingo) return;
+        if (!K || !G || G.ende || G.wartet || G.fertigGewonnen) return;
         const fb = $("bg-fb");
         if (Date.now() < (G.gesperrtBis || 0)) return;
         if (!hatBingo(K, G.ziel)) {
             G.gesperrtBis = Date.now() + SPERRE_MS; sfx("wrong");
             if (fb) fb.textContent = "❌ Noch kein Bingo (" + ZIELE[G.ziel] + ") – 5 Sekunden Pause!";
-            const b = $("bg-bingo-btn"); if (b) { b.disabled = true; setTimeout(() => { const bb = $("bg-bingo-btn"); if (bb && !G.bingo) bb.disabled = false; }, SPERRE_MS); }
+            const b = $("bg-bingo-btn"); if (b) { b.disabled = true; setTimeout(() => knopfAktualisieren(), SPERRE_MS); }
             return;
         }
-        G.bingo = Date.now(); sfx("win");
+        G.wartet = true; sfx("win");
         try { if (typeof confetti === "function") confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch (x) { }
-        const b = $("bg-bingo-btn"); if (b) { b.disabled = true; b.textContent = "🎉 BINGO!"; }
+        knopfAktualisieren();
         if (G.beiBingo) G.beiBingo();
+    }
+    function knopfAktualisieren() {
+        const b = $("bg-bingo-btn"), z = $("bg-ziel"); if (!G) return;
+        if (z) z.textContent = "Jetzt: " + G.preis;
+        if (!b) return;
+        if (G.ende) { b.disabled = true; b.textContent = "Spiel vorbei"; }
+        else if (G.fertigGewonnen) { b.disabled = true; b.textContent = "🎉 Du hast schon gewonnen!"; }
+        else if (G.wartet) { b.disabled = true; b.textContent = "🎉 BINGO! …"; }
+        else if (Date.now() < (G.gesperrtBis || 0)) b.disabled = true;
+        else { b.disabled = false; b.textContent = "BINGO!"; }
     }
     function spielHtml(kopf, oben) {
         return `${kopf}${oben || ""}
 <div class="bg-karte" style="text-align:center;padding:12px">
- <div class="bg-sub">Kugel <b id="bg-nr">0</b> · ${ZIELE[G.ziel]} gewinnt</div>
+ <div class="bg-sub">Kugel <b id="bg-nr">0</b> · <b id="bg-ziel">Jetzt: ${G.preis}</b>${G.aufpassen ? " · 👀 nur aktuelle Kugel" : ""}</div>
  <div id="bg-aufgabe" class="bg-aufgabe"></div>
  <div id="bg-fb" class="bg-sub" style="min-height:18px;font-weight:800"></div>
  <button id="bg-tipp-btn" class="btn-secondary text-xs py-1.5 px-3" style="visibility:hidden" onclick="Bingo._tippZeigen()">💡 Tipp</button>
@@ -286,10 +359,14 @@
         if (!v.length) return "";
         return `<div class="bg-karte"><div class="bg-lbl" style="margin-top:0">🔍 Verpasst (${v.length})</div>${v.slice(0, 12).map(p => `<div class="bg-zeile"><span>${e(frageText(p.t).replace(/\?\s*$/, ""))}</span><b style="color:#6ee7b7">${zahl(p.l)}</b></div>`).join("")}</div>`;
     }
+    function gewinneHtml(gewinne, x, name) {
+        if (!gewinne || !gewinne.length) return "";
+        return `<div style="margin-top:8px">${gewinne.map(g => `<div class="bg-zeile"><span>${preisName(x, g.idx)}</span><span>${g.ks.map(k => e(name(k))).join(", ")}</span></div>`).join("")}</div>`;
+    }
     function siegerHtml(liste, knoepfe) {
         const med = ["🥇", "🥈", "🥉"];
         return `<div class="bg-karte" style="text-align:center"><div style="font-size:3rem">🏆</div><div class="bg-h">${e(liste[0] ? liste[0].name + " gewinnt!" : "Kein Bingo")}</div>
-<div style="margin:14px 0">${liste.map((x, i) => `<div class="bg-zeile"><span>${x.bingo ? (med[i] || (i + 1) + ".") : "·"} ${e(x.name)}</span><span>${x.bingo ? "BINGO! 🎉" : x.info || ""}</span></div>`).join("")}</div>${knoepfe || ""}</div>`;
+<div style="margin:14px 0">${liste.map((x, i) => `<div class="bg-zeile"><span>${x.bingo ? (med[i] || (i + 1) + ".") : "·"} ${e(x.name)}</span><span>${x.bingo ? (x.preis || "BINGO! 🎉") : x.info || ""}</span></div>`).join("")}</div>${knoepfe || ""}</div>`;
     }
 
     // ============================================================
@@ -303,9 +380,10 @@
         K = neueKarte(cfg.art, cfg.groesse, st);
         const eddi = neueKarte(cfg.art, cfg.groesse, st);
         let zahlenFolge = cfg.art === "zahlen" ? mische(Array.from({ length: BEREICH[cfg.groesse] }, (_, i) => i + 1)) : null;
-        G = { gez: cfg.art === "zahlen" ? [] : 0, ziel: cfg.ziel };
-        S = { name, eddi, zahlenFolge, eddiPlan: [], naechste: Date.now() + VORLAUF, ende: false, tempo: cfg.tempo };
-        G.beiBingo = () => soloEnde("ich");
+        const ziele = stufenListe(cfg);
+        G = { gez: cfg.art === "zahlen" ? [] : 0, ziel: ziele[0], preis: preisName(cfg, 0), aufpassen: !!cfg.aufpassen };
+        S = { name, eddi, zahlenFolge, eddiPlan: [], naechste: Date.now() + VORLAUF, ende: false, tempo: cfg.tempo, idx: 0, ziele, gewinne: [] };
+        G.beiBingo = () => soloStufe("ich");
         zeige(spielHtml(`<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="Bingo._start()">Beenden</button><span class="text-sm font-bold text-gray-400">🎱 ${ARTEN[cfg.art].titel} gegen Eddi</span></div>`,
             `<div class="bg-karte" style="padding:10px 12px;display:flex;justify-content:space-between;font-weight:800"><span>🤖 Eddi: <span id="bg-eddi">0</span> Felder</span><span id="bg-eddi-reihen"></span></div>`));
         zeigeKugel();
@@ -318,28 +396,41 @@
         if (cfg.art === "zahlen") sprich((cfg.groesse === 5 ? bingoBuchstabe(G.gez[G.gez.length - 1]) + " " : "") + G.gez[G.gez.length - 1]);
         // Eddi: eigene Karte – bei Rechen-Bingo zieht er seine eigene Aufgabe Nr. k
         const ed = S.eddi;
-        for (let i = 0; i < ed.werte.length; i++) if (darfMarkieren(ed, i, G.gez)) { if (Math.random() < 0.9) S.eddiPlan.push({ i, ts: Date.now() + zufall(2000, S.tempo * 800) }); break; }
+        for (let i = 0; i < ed.werte.length; i++) if (darfMarkieren(ed, i, G.gez, false)) { if (Math.random() < (G.aufpassen ? 0.8 : 0.9)) S.eddiPlan.push({ i, ts: Date.now() + zufall(2000, S.tempo * (G.aufpassen ? 600 : 800)) }); break; }
     }
     function soloTick() {
         if (!S || S.ende) return;
         const now = Date.now();
         if (now >= S.naechste) { S.naechste = now + S.tempo * 1000; soloZiehen(); }
         S.eddiPlan = S.eddiPlan.filter(p => { if (now < p.ts) return true; S.eddi.mark[p.i] = true; return false; });
-        const en = $("bg-eddi"); if (en) en.textContent = S.eddi.mark.filter(Boolean).length - (S.eddi.frei >= 0 ? 1 : 0);
+        const en = $("bg-eddi"); if (en) en.textContent = markiertAnzahl(S.eddi);
         const er = $("bg-eddi-reihen"); if (er) er.textContent = volleReihen(S.eddi) ? "🔥 " + volleReihen(S.eddi) + " Reihe(n)" : "";
-        if (hatBingo(S.eddi, G.ziel) && !G.bingo) soloEnde(EDDI_K);
+        if (hatBingo(S.eddi, G.ziel) && !G.wartet) soloStufe(EDDI_K);
+    }
+    function soloStufe(wer) {
+        if (!S || S.ende) return;
+        S.gewinne.push({ idx: S.idx, ks: [wer] });
+        const nm = wer === EDDI_K ? "Eddi" : S.name;
+        sfx(wer === EDDI_K ? "wrong" : "win");
+        if (S.idx >= S.ziele.length - 1) return soloEnde(wer);
+        sprich(nm + " hat " + preisName(cfg, S.idx).replace(/^\S+\s/, "") + "!");
+        const fb = $("bg-fb"); if (fb) fb.textContent = (wer === EDDI_K ? "🤖 Eddi" : "🎉 Du") + " " + (wer === EDDI_K ? "hat" : "hast") + " " + preisName(cfg, S.idx) + "! Weiter geht's.";
+        S.idx++; G.ziel = S.ziele[S.idx]; G.preis = preisName(cfg, S.idx); G.wartet = false;
+        knopfAktualisieren();
     }
     const EDDI_K = "__eddi";
     function soloEnde(wer) {
         if (S.ende) return; S.ende = true;
         if (sTick) { clearInterval(sTick); sTick = null; }
+        G.ende = true;
         const gewonnen = wer === "ich";
         if (!gewonnen) sfx("timeUp");
         if (gewonnen && typeof awardXPToProfile === "function" && ich()) { try { awardXPToProfile(ich(), 10); } catch (x) { } }
         sprich(gewonnen ? S.name + " hat Bingo!" : (wer ? "Eddi hat Bingo!" : "Keine Kugeln mehr!"));
         const liste = gewonnen ? [{ name: S.name, bingo: 1 }, { name: "Eddi 🤖", info: volleReihen(S.eddi) + " Reihe(n)" }]
             : [{ name: "Eddi 🤖", bingo: wer ? 1 : 0, info: volleReihen(S.eddi) + " Reihe(n)" }, { name: S.name, info: volleReihen(K) + " Reihe(n)" }];
-        setTimeout(() => zeige(siegerHtml(liste, `<button class="bg-btn" onclick="Bingo._solo()">🔁 Nochmal</button><button class="bg-btn grau" style="margin-top:8px" onclick="Bingo._start()">Zur Auswahl</button>`) + verpasstHtml()), gewonnen ? 1500 : 600);
+        const gw = S.ziele.length > 1 ? `<div class="bg-karte">${gewinneHtml(S.gewinne, cfg, k => k === EDDI_K ? "Eddi 🤖" : S.name)}</div>` : "";
+        setTimeout(() => zeige(siegerHtml(liste, `<button class="bg-btn" onclick="Bingo._solo()">🔁 Nochmal</button><button class="bg-btn grau" style="margin-top:8px" onclick="Bingo._start()">Zur Auswahl</button>`) + gw + verpasstHtml()), gewonnen ? 1500 : 600);
     }
 
     // ============================================================
@@ -358,7 +449,7 @@
     async function erstelle() {
         if (!online()) return toast("Dafür brauchst du Internet und ein Konto.", "error");
         const name = (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Spielleitung";
-        const bau = (code) => ({ code, type: "bingo", status: "lobby", hostUid: authUid(), createdBy: LEITER, createdByName: name, art: cfg.art, groesse: cfg.groesse, ziel: cfg.ziel, tempo: cfg.tempo, createdAt: Date.now(), hostLastSeen: Date.now(), players: {} });
+        const bau = (code) => ({ code, type: "bingo", status: "lobby", hostUid: authUid(), createdBy: LEITER, createdByName: name, art: cfg.art, groesse: cfg.groesse, ziel: cfg.ziel, tempo: cfg.tempo, stufen: !!cfg.stufen, einGewinn: !!cfg.einGewinn, aufpassen: !!cfg.aufpassen, createdAt: Date.now(), hostLastSeen: Date.now(), players: {} });
         try {
             let ref, code;
             if (typeof reserveAndCreateLobby === "function") ({ ref, code } = await reserveAndCreateLobby(bau));
@@ -434,14 +525,14 @@
         const d = O.data; if (!d) return;
         if (!aktive(d).length) return toast("Es ist noch niemand beigetreten.", "error");
         const id = "b" + Date.now().toString(36);
-        const u = { status: "spiel", rundeId: id, gezogen: [], kugel: 0, folge: d.art === "zahlen" ? mische(Array.from({ length: BEREICH[d.groesse] }, (_, i) => i + 1)) : null, naechsteTs: Date.now() + VORLAUF, pause: false, gewinner: [] };
-        Object.keys(d.players).forEach(k => { u["players." + k + ".bingo"] = null; u["players." + k + ".markiert"] = 0; u["players." + k + ".reihen"] = 0; u["players." + k + ".aufgabe"] = ""; });
+        const u = { status: "spiel", rundeId: id, gezogen: [], kugel: 0, folge: d.art === "zahlen" ? mische(Array.from({ length: BEREICH[d.groesse] }, (_, i) => i + 1)) : null, naechsteTs: Date.now() + VORLAUF, pause: false, gewinner: [], stufeIdx: 0, gewinne: [], claimTs: null };
+        Object.keys(d.players).forEach(k => { u["players." + k + ".bingo"] = null; u["players." + k + ".claim"] = null; u["players." + k + ".gw"] = []; u["players." + k + ".markiert"] = 0; u["players." + k + ".reihen"] = 0; u["players." + k + ".aufgabe"] = ""; });
         await O.ref.update(u).catch(x => console.warn(x));
     }
     async function ziehen(d) {
         const u = { naechsteTs: Date.now() + d.tempo * 1000 };
         if (d.art === "zahlen") { const f = d.folge || [], g = d.gezogen || []; if (g.length >= f.length) return beenden(d); u.gezogen = g.concat([f[g.length]]); }
-        else { const max = 2 * d.groesse * d.groesse; if ((d.kugel || 0) >= max) return beenden(d); u.kugel = (d.kugel || 0) + 1; }
+        else { const max = poolGroesse(d.groesse); if ((d.kugel || 0) >= max) return beenden(d); u.kugel = (d.kugel || 0) + 1; }
         await O.ref.update(u);
     }
     async function beenden(d) { await O.ref.update({ status: "ende" }); }
@@ -453,15 +544,27 @@
         if (!binRechner(d) || d.status !== "spiel") return;
         try {
             rechnet = true;
-            const sp = aktive(d);
-            if (sp.length && sp.every(k => d.players[k].bingo)) return await beenden(d);
-            if (!d.pause && Date.now() >= (d.naechsteTs || 0)) await ziehen(d);
+            const sp = aktive(d), idx = d.stufeIdx || 0, ziele = stufenListe(d), now = Date.now();
+            const claims = Object.keys(d.players).filter(k => d.players[k].claim && d.players[k].claim.idx === idx);
+            if (claims.length) {
+                // kurz warten, damit fast gleichzeitige Bingos auch zählen
+                if (!d.claimTs) return await O.ref.update({ claimTs: now, naechsteTs: now + 5000 });
+                if (now - d.claimTs < 2500) return;
+                const u = { gewinne: (d.gewinne || []).concat([{ idx, ks: claims, ts: now }]), claimTs: null, naechsteTs: now + 4000 };
+                claims.forEach(k => { u["players." + k + ".gw"] = (d.players[k].gw || []).concat([idx]); u["players." + k + ".bingo"] = d.players[k].bingo || now; });
+                u.gewinner = (d.gewinner || []).concat(claims.filter(k => (d.gewinner || []).indexOf(k) < 0));
+                if (idx >= ziele.length - 1) u.status = "ende"; else u.stufeIdx = idx + 1;
+                return await O.ref.update(u);
+            }
+            // Nur ein Gewinn pro Spieler: keiner mehr übrig → Ende
+            if (d.stufen && d.einGewinn && sp.length && sp.every(k => (d.players[k].gw || []).length)) return await beenden(d);
+            if (!d.pause && now >= (d.naechsteTs || 0)) await ziehen(d);
         } finally { rechnet = false; }
     }
     function pause() { const d = O.data; if (!d) return; O.ref.update({ pause: !d.pause, naechsteTs: Date.now() + 1500 }).catch(() => { }); }
     function jetztZiehen() { const d = O.data; if (!d) return; O.ref.update({ naechsteTs: 0 }).catch(() => { }); }
-    function lobbySet(f, v) { const d = O.data; if (!d || d.status !== "lobby") return; const u = {}; u[f] = (f === "art") ? v : Number(v); O.ref.update(u).catch(() => { }); cfg[f] = u[f]; merkeCfg(); }
-    async function nochmal() { const d = O.data; if (!d) return; const u = { status: "lobby", gezogen: [], kugel: 0, gewinner: [] }; Object.keys(d.players).forEach(k => { u["players." + k + ".bingo"] = null; }); await O.ref.update(u); }
+    function lobbySet(f, v) { const d = O.data; if (!d || d.status !== "lobby") return; const u = {}; u[f] = (f === "art") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); O.ref.update(u).catch(() => { }); cfg[f] = u[f]; merkeCfg(); }
+    async function nochmal() { const d = O.data; if (!d) return; const u = { status: "lobby", gezogen: [], kugel: 0, gewinner: [], gewinne: [], stufeIdx: 0, claimTs: null }; Object.keys(d.players).forEach(k => { u["players." + k + ".bingo"] = null; u["players." + k + ".claim"] = null; u["players." + k + ".gw"] = []; }); await O.ref.update(u); }
     function leiterUhr(d) {
         const el = $("bg-leiter-zeit"); if (!el || d.status !== "spiel") return;
         if (d.pause) { el.textContent = "⏸"; return; }
@@ -471,8 +574,9 @@
     // ---------- Anzeige ----------
     function zeigeO(h) { if (O.html === h) return; O.html = h; zeige(h); }
     function rangliste(d) {
-        return Object.keys(d.players).map(k => { const p = d.players[k]; return { k, name: p.name, bingo: p.bingo || 0, info: (p.reihen ? "🔥 " + p.reihen + " Reihe" + (p.reihen > 1 ? "n" : "") + " · " : "") + (p.markiert || 0) + " Felder", markiert: p.markiert || 0, reihen: p.reihen || 0 }; })
-            .sort((a, b) => (a.bingo && b.bingo) ? a.bingo - b.bingo : (a.bingo ? -1 : (b.bingo ? 1 : (b.reihen - a.reihen) || (b.markiert - a.markiert))));
+        const best = {}; (d.gewinne || []).forEach(g => g.ks.forEach(k => { if (best[k] === undefined || g.idx > best[k].idx) best[k] = { idx: g.idx, ts: g.ts }; }));
+        return Object.keys(d.players).map(k => { const p = d.players[k]; return { k, name: p.name, bingo: best[k] ? 1 : 0, bi: best[k] ? best[k].idx : -1, bts: best[k] ? best[k].ts : 0, preis: best[k] ? preisName(d, best[k].idx) : "", info: (p.reihen ? "🔥 " + p.reihen + " Reihe" + (p.reihen > 1 ? "n" : "") + " · " : "") + (p.markiert || 0) + " Felder", markiert: p.markiert || 0, reihen: p.reihen || 0 }; })
+            .sort((a, b) => (b.bi - a.bi) || (a.bts - b.bts) || (b.reihen - a.reihen) || (b.markiert - a.markiert));
     }
     function render() {
         const d = O.data; if (!d) return;
@@ -483,7 +587,7 @@
         if (d.status === "lobby") {
             O.rundeId = "";
             return zeigeO(kopf + `<div class="bg-karte" style="text-align:center;padding:26px 16px"><div style="font-size:3rem">🎱</div><div class="bg-h">Du bist dabei!</div>
-<div class="bg-sub" style="margin:8px 0">${ARTEN[d.art].icon} ${ARTEN[d.art].titel} · Karte ${d.groesse} × ${d.groesse} · ${ZIELE[d.ziel]}</div>
+<div class="bg-sub" style="margin:8px 0">${ARTEN[d.art].icon} ${ARTEN[d.art].titel} · ${kartenName(d.groesse)} · ${ZIELE[d.ziel]}</div>
 <div class="bg-sub" style="margin-bottom:12px">${e(ARTEN[d.art].text)}</div>
 ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(me.stufe || holeStufe())}</select>` : ""}
 <div class="bg-sub" style="margin-top:12px">Schau auf den Fernseher – gleich rollt die erste Kugel!</div></div>`);
@@ -494,15 +598,26 @@ ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="inp
                 // Karte bei Neuladen wiederherstellen
                 let gespeichert = null; try { gespeichert = JSON.parse(localStorage.getItem("bgKarte:" + d.rundeId + ":" + ich()) || "null"); } catch (x) { }
                 K = gespeichert || neueKarte(d.art, d.groesse, me.stufe || holeStufe());
-                G = { gez: gezAus(d), ziel: d.ziel, bingo: me.bingo || null };
+                G = { gez: gezAus(d), ziel: stufenListe(d)[d.stufeIdx || 0], preis: preisName(d, d.stufeIdx || 0), aufpassen: !!d.aufpassen };
                 const merke = () => { try { localStorage.setItem("bgKarte:" + d.rundeId + ":" + ich(), JSON.stringify(K)); } catch (x) { } };
                 merke();
-                G.beiMarkierung = () => { merke(); const u = {}; u["players." + ich() + ".markiert"] = K.mark.filter(Boolean).length - (K.frei >= 0 ? 1 : 0); u["players." + ich() + ".reihen"] = volleReihen(K); O.ref.update(u).catch(() => { }); };
-                G.beiBingo = () => { const u = {}; u["players." + ich() + ".bingo"] = Date.now(); u.gewinner = firebase.firestore.FieldValue.arrayUnion ? firebase.firestore.FieldValue.arrayUnion(ich()) : (d.gewinner || []).concat([ich()]); O.ref.update(u).catch(() => { }); };
+                G.beiMarkierung = () => { merke(); const u = {}; u["players." + ich() + ".markiert"] = markiertAnzahl(K); u["players." + ich() + ".reihen"] = volleReihen(K); O.ref.update(u).catch(() => { }); };
+                G.beiBingo = () => { const u = {}; u["players." + ich() + ".claim"] = { idx: O.data.stufeIdx || 0, ts: Date.now() }; O.ref.update(u).catch(() => { }); };
                 zeige(spielHtml(kopf, ""));
-                zeigeKugel(); O.letzteGez = JSON.stringify(G.gez);
-                if (G.bingo) { const b = $("bg-bingo-btn"); if (b) { b.disabled = true; b.textContent = "🎉 BINGO!"; } }
+                zeigeKugel(); O.letzteGez = JSON.stringify(G.gez); O.gewSeen = (d.gewinne || []).length;
             }
+            // Stand der Gewinne / Knopf
+            const idx = d.stufeIdx || 0;
+            G.ziel = stufenListe(d)[idx]; G.preis = preisName(d, idx);
+            G.fertigGewonnen = !!(d.stufen && d.einGewinn && (me.gw || []).length);
+            G.wartet = !!(me.claim && me.claim.idx === idx);
+            if ((d.gewinne || []).length > (O.gewSeen || 0)) {
+                const g = d.gewinne[d.gewinne.length - 1]; O.gewSeen = d.gewinne.length;
+                const ichDabei = g.ks.indexOf(ich()) >= 0, fb = $("bg-fb");
+                if (fb) fb.textContent = ichDabei ? "🎉 Du hast " + preisName(d, g.idx) + "!" : "🎉 " + g.ks.map(k => (d.players[k] || {}).name).join(", ") + ": " + preisName(d, g.idx);
+                sfx(ichDabei ? "win" : "coin");
+            }
+            knopfAktualisieren();
             const gz = gezAus(d);
             if (JSON.stringify(gz) !== O.letzteGez) {
                 O.letzteGez = JSON.stringify(gz); G.gez = gz; zeigeKugel(); sfx("tap");
@@ -513,8 +628,9 @@ ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="inp
         if (d.status === "ende") {
             const liste = rangliste(d);
             const schl = d.rundeId;
-            if (O.xp !== schl) { O.xp = schl; const platz = liste.findIndex(x => x.k === ich()); if (!gast() && typeof awardXPToProfile === "function") { try { awardXPToProfile(ich(), platz === 0 && me.bingo ? 15 : 5); } catch (x) { } } if (platz === 0 && me.bingo) sfx("win"); }
-            return zeigeO(kopf + siegerHtml(liste, '<div class="bg-sub">Die Spielleitung kann eine neue Runde starten.</div>') + verpasstHtml());
+            if (G) G.ende = true;
+            if (O.xp !== schl) { O.xp = schl; const ich_ = liste.find(x => x.k === ich()) || {}; const xp = ich_.bi === stufenListe(d).length - 1 ? 15 : (ich_.bingo ? 10 : 5); if (!gast() && typeof awardXPToProfile === "function") { try { awardXPToProfile(ich(), xp); } catch (x) { } } if (ich_.bingo) sfx("win"); }
+            return zeigeO(kopf + siegerHtml(liste, '<div class="bg-sub">Die Spielleitung kann eine neue Runde starten.</div>') + (d.stufen ? `<div class="bg-karte">${gewinneHtml(d.gewinne, d, k => (d.players[k] || {}).name || "")}</div>` : "") + verpasstHtml());
         }
     }
     function renderLeiter(d) {
@@ -529,8 +645,9 @@ ${d.status !== "ende" ? `<div class="bg-sub" style="margin-top:10px">Später daz
             mitte = `<div class="bg-h" style="font-size:1.8rem">🎱 Bingo</div>
 <div class="bg-lbl">Art</div><div class="bg-grid2">${Object.keys(ARTEN).map(k => `<div class="bg-chip ${d.art === k ? "an" : ""}" onclick="Bingo._lobbySet('art','${k}')">${ARTEN[k].icon} ${ARTEN[k].titel}</div>`).join("")}</div>
 <div class="bg-sub" style="margin:6px 0">${e(ARTEN[d.art].text)}</div>
-<div class="bg-lbl">Karte · Gewonnen bei · Tempo</div><div class="bg-grid3">${ch("groesse", { 3: "3 × 3", 4: "4 × 4", 5: "5 × 5" })}</div>
-<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIELE)}</div><div class="bg-grid3" style="margin-top:6px">${ch("tempo", TEMPI)}</div>
+<div class="bg-lbl">Karte · Gewonnen bei · Tempo</div><div class="bg-grid2" style="grid-template-columns:repeat(4,1fr)">${ch("groesse", KARTEN)}</div>
+${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIELE)}</div>`}<div class="bg-grid3" style="margin-top:6px">${ch("tempo", TEMPI)}</div>
+<div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(d, "Bingo._lobbySet")}</div>
 <div class="bg-qr" style="margin-top:14px"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(joinLink(code))}">
 <div><div class="bg-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="bg-code">${e(code)}</div></div></div>
 <div class="bg-sub" style="margin:12px 0;text-align:center">Dieser Bildschirm zieht die Kugeln und spielt nicht mit.</div>
@@ -545,19 +662,23 @@ ${d.status !== "ende" ? `<div class="bg-sub" style="margin-top:10px">Später daz
                 setTimeout(() => sprich(d.art === "zahlen" ? (d.groesse === 5 ? bingoBuchstabe(letzte) + " " : "") + letzte : "Kugel " + anzahl), 300);
             }
             const kugelInhalt = d.art === "zahlen" ? (letzte ? `<span>${d.groesse === 5 ? `<small>${bingoBuchstabe(letzte)}</small>` : ""}${letzte}</span>` : "<span>?</span>") : `<span><small>Kugel</small>${anzahl || "?"}</span>`;
-            const aufgaben = d.art === "rechnen" && anzahl ? `<div style="margin-top:10px">${Object.keys(d.players).map(k => `<div class="bg-zeile"><span>${e(d.players[k].name)}</span><span class="bg-aufgabe" style="font-size:1.3rem">${d.players[k].bingo ? "🎉" : e(d.players[k].aufgabe || "…")}</span></div>`).join("")}</div>` : "";
-            const verlauf = d.art === "zahlen" ? `<div class="bg-verlauf">${gz.slice(-30).reverse().map(z => `<span>${z}</span>`).join("")}</div>` : "";
-            const bingoJetzt = (d.gewinner || []).filter(k => !O.bingoAnsage[d.rundeId + k]);
-            bingoJetzt.forEach(k => { O.bingoAnsage[d.rundeId + k] = 1; sfx("win"); setTimeout(() => sprich("Bingo! " + ((d.players[k] || {}).name || "")), 500); try { if (typeof confetti === "function") confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } }); } catch (x) { } });
-            const gew = (d.gewinner || []).map(k => (d.players[k] || {}).name).filter(Boolean);
-            mitte = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="bg-sub">${ARTEN[d.art].icon} ${ARTEN[d.art].titel} · ${ZIELE[d.ziel]}</span><span id="bg-leiter-zeit" class="bg-sub" style="font-weight:800"></span></div>
-${gew.length ? `<div class="bg-gross-bingo">BINGO!</div><div class="bg-h">🎉 ${gew.map(e).join(", ")}</div>` : ""}
+            const aufgaben = d.art === "rechnen" && anzahl ? `<div style="margin-top:10px">${Object.keys(d.players).map(k => `<div class="bg-zeile"><span>${e(d.players[k].name)}</span><span class="bg-aufgabe" style="font-size:1.3rem">${e(d.players[k].aufgabe || "…")}</span></div>`).join("")}</div>` : "";
+            const verlauf = d.art === "zahlen" && !d.aufpassen ? `<div class="bg-verlauf">${gz.slice(-30).reverse().map(z => `<span>${z}</span>`).join("")}</div>` : "";
+            const gewinne = d.gewinne || [];
+            gewinne.forEach((g, i) => { if (O.bingoAnsage[d.rundeId + ":" + i]) return; O.bingoAnsage[d.rundeId + ":" + i] = 1; sfx("win"); const nm = g.ks.map(k => (d.players[k] || {}).name || "").join(" und "); setTimeout(() => sprich("Bingo! " + nm + " " + (g.ks.length > 1 ? "haben " : "hat ") + preisName(d, g.idx).replace(/^\S+\s/, "")), 500); try { if (typeof confetti === "function") confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } }); } catch (x) { } });
+            const letzterGew = gewinne[gewinne.length - 1], frisch = letzterGew && Date.now() - (letzterGew.ts || 0) < 6000;
+            const gew = frisch ? letzterGew.ks.map(k => (d.players[k] || {}).name).filter(Boolean) : [];
+            mitte = `<div style="display:flex;justify-content:space-between;align-items:center"><span class="bg-sub">${ARTEN[d.art].icon} ${ARTEN[d.art].titel}${d.aufpassen ? " · 👀 Aufpassen" : ""}</span><span id="bg-leiter-zeit" class="bg-sub" style="font-weight:800"></span></div>
+<div class="bg-h" style="font-size:1.4rem;margin:6px 0">Jetzt geht's um: ${preisName(d, d.stufeIdx || 0)}</div>
+${d.claimTs ? `<div class="bg-h" style="color:#fcd34d">🔔 BINGO gerufen – wird geprüft …</div>` : ""}
+${gew.length ? `<div class="bg-gross-bingo">BINGO!</div><div class="bg-h">🎉 ${gew.map(e).join(", ")} · ${preisName(d, letzterGew.idx)}</div>` : ""}
+${d.stufen && gewinne.length ? gewinneHtml(gewinne, d, k => (d.players[k] || {}).name || "") : ""}
 <div class="bg-kugel ${neu ? "rollt" : ""}">${kugelInhalt}</div>
 ${aufgaben}${verlauf}
 <div class="bg-grid3" style="margin-top:14px"><button class="bg-btn grau" onclick="Bingo._pause()">${d.pause ? "▶️ Weiter" : "⏸ Pause"}</button><button class="bg-btn grau" onclick="Bingo._jetzt()">🎱 Nächste Kugel</button><button class="bg-btn grau" onclick="Bingo._beenden()">🏁 Beenden</button></div>`;
         } else if (d.status === "ende") {
             if (O.endeAnsage !== d.rundeId) { O.endeAnsage = d.rundeId; if (liste[0] && liste[0].bingo) setTimeout(() => sprich(liste[0].name + " gewinnt das Bingo!"), 600); }
-            mitte = siegerHtml(liste, '<button class="bg-btn" onclick="Bingo._nochmal()">🔁 Nochmal (gleiche Spieler)</button>');
+            mitte = siegerHtml(liste, '<button class="bg-btn" onclick="Bingo._nochmal()">🔁 Nochmal (gleiche Spieler)</button>') + (d.stufen ? gewinneHtml(d.gewinne, d, k => (d.players[k] || {}).name || "") : "");
         }
         zeigeO(kopf + `<div class="bg-leiter"><div class="bg-karte">${mitte}</div>${seite}</div>`);
         leiterUhr(d);

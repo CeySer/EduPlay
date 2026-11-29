@@ -63,26 +63,26 @@
     function setzeStufe(id) { if (!stufe(id)) return; meineStufe = id; try { localStorage.setItem("kaStufe:" + ich(), id); } catch (x) { } }
 
     // ---------- Einstellungen ----------
-    let cfg = { modus: "sprint", sek: 60, runden: 1, eddi: "mittel" };
+    let cfg = { modus: "sprint", sek: 60, runden: 1, eddi: "mittel", reihum: [] };
     try { const g = JSON.parse(localStorage.getItem("kaCfg") || "null"); if (g && MODI[g.modus]) cfg = Object.assign(cfg, g); } catch (x) { }
     const merkeCfg = () => { try { localStorage.setItem("kaCfg", JSON.stringify(cfg)); } catch (x) { } };
 
     // ---------- Rekorde ----------
-    function rekordSchluessel(modus, st, sek) { return "kaRekord:" + ich() + ":" + modus + ":" + st + (MODI[modus].zeit ? ":" + sek : ""); }
+    function rekordSchluessel(modus, st, sek, wer) { return "kaRekord:" + (wer || ich()) + ":" + modus + ":" + st + (MODI[modus].zeit ? ":" + sek : ""); }
     // liefert {neu:bool, alt, wert}
-    function pruefeRekord(modus, st, sek, r) {
+    function pruefeRekord(modus, st, sek, r, wer) {
         let wert, besser;
         if (modus === "ziel") { if (!r.zielZeit) return null; wert = r.zielZeit; besser = (a, b) => a < b; }
         else if (modus === "buzzer") return null;
         else { wert = modus === "treppe" ? r.hoehe : r.pkt; besser = (a, b) => a > b; }
-        const k = rekordSchluessel(modus, st, sek);
+        const k = rekordSchluessel(modus, st, sek, wer);
         let alt = null; try { alt = JSON.parse(localStorage.getItem(k) || "null"); } catch (x) { }
         const neu = alt === null ? wert > 0 || modus === "ziel" : besser(wert, alt);
         if (neu) try { localStorage.setItem(k, JSON.stringify(wert)); } catch (x) { }
         return { neu, alt, wert };
     }
-    function rekordHtml(modus, st, sek, r) {
-        const rk = pruefeRekord(modus, st, sek, r); if (!rk) return "";
+    function rekordHtml(modus, st, sek, r, wer) {
+        const rk = pruefeRekord(modus, st, sek, r, wer); if (!rk) return "";
         const f = (v) => modus === "ziel" ? mmss(v) : (modus === "treppe" ? (v > 0 ? "+" : "") + v + " Stufen" : v + " Punkte");
         let tipp = "";
         const stark = modus === "ziel" ? rk.wert < 45000 : (modus === "treppe" ? rk.wert >= 2 : (modus === "sprint" ? r.richtig >= Math.round(sek * 0.33) && r.falsch <= 2 : r.richtig >= 25));
@@ -176,6 +176,8 @@
  <div class="ka-lbl" style="margin-top:0">Wie wollt ihr spielen?</div>
  <button class="ka-modus" style="background:linear-gradient(135deg,#f43f5e,#f97316)" onclick="KopfArena._erstelle()"><span class="i">📱</span><span>Jeder am eigenen Handy<small>Dieses Gerät wird Spielleitung mit QR-Code und Rennstrecke – gespielt wird am Handy</small></span></button>
  <div style="display:flex;gap:8px;margin:-2px 0 12px"><input id="ka-code-in" maxlength="4" placeholder="Code" autocapitalize="characters" style="flex:1;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:1rem"><button class="ka-btn" style="width:auto;padding:11px 16px;font-size:.9rem" onclick="KopfArena._code()">Beitreten</button></div>
+ <button class="ka-modus" style="background:linear-gradient(135deg,#10b981,#0ea5e9)" onclick="KopfArena._reihum()"><span class="i">🔄</span><span>Ein Handy reihum<small>Jeder rechnet nacheinander in seiner Stufe – Handy wird weitergegeben</small></span></button>
+ <div class="ka-grid2" style="margin:-2px 0 12px">${reihumChips()}</div>
  <button class="ka-modus" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)" onclick="KopfArena._solo()"><span class="i">🤖</span><span>Allein gegen Eddi<small>Üben, auch ohne Internet</small></span></button>
  <div class="ka-grid3" style="margin:-2px 0 10px">${tempo}</div>
  <div class="ka-lbl">Wie bisher</div>
@@ -184,6 +186,13 @@
         renderOffene();
     }
     function set(f, v) { cfg[f] = v; merkeCfg(); startSeite(); }
+    function profile() { return typeof ALL_PROFILES !== "undefined" ? Object.keys(ALL_PROFILES) : []; }
+    function pName(k) { return (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]) ? ALL_PROFILES[k].name : k; }
+    function reihumChips() {
+        if (!cfg.reihum.length) cfg.reihum = profile().slice(0, 2);
+        return profile().map(k => `<div class="ka-chip ${cfg.reihum.indexOf(k) >= 0 ? "an" : ""}" onclick="KopfArena._reihumSpieler('${e(k)}')">${e(pName(k))}</div>`).join("") || '<div class="ka-sub">Keine Profile</div>';
+    }
+    function reihumSpieler(k) { const i = cfg.reihum.indexOf(k); if (i >= 0) cfg.reihum.splice(i, 1); else cfg.reihum.push(k); merkeCfg(); startSeite(); }
     function stufeNehmen(id, still) { setzeStufe(id); if (!still) toast("Stufe: " + stufeName(id)); if (O.ref && O.rolle === "spieler") { const u = {}; u["players." + ich() + ".stufe"] = id; O.ref.update(u).catch(() => { }); } }
     function alt(w) {
         if (w === "live") { if (typeof openLiveDuelSetup === "function") openLiveDuelSetup("kopf"); }
@@ -493,6 +502,74 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
     }
 
     // ============================================================
+    //  EIN HANDY REIHUM
+    // ============================================================
+    let RH = null;
+    function stufeVon(k) {
+        try { const m = localStorage.getItem("kaStufe:" + k); if (m && stufe(m)) return m; } catch (x) { }
+        const p = typeof ALL_PROFILES !== "undefined" ? ALL_PROFILES[k] : null;
+        const g = (p && KD()._klasse) ? KD()._klasse(p) : 0;
+        return g ? (({ 1: "k1_10", 2: "k1_20", 3: "k2_1x1", 4: "k3_mix", 5: "k4_zehner", 6: "k5_quadrat" })[g] || "duell_mix") : "k1_20";
+    }
+    function reihumStart() {
+        const sp = cfg.reihum.filter(k => typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[k]);
+        if (sp.length < 2) return toast("Bitte mindestens 2 Spieler antippen.", "error");
+        if (cfg.modus === "buzzer") return toast("Buzzer geht nur, wenn jeder ein eigenes Handy hat.", "error");
+        stoppAlles();
+        RH = { spieler: sp, modus: cfg.modus, sek: cfg.sek, runden: cfg.runden, runde: 1, idx: 0, summe: {}, erg: {} };
+        sp.forEach(k => RH.summe[k] = 0);
+        reihumUebergabe();
+    }
+    function rhKopf() { return `<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="KopfArena._abbrechen()">Beenden</button><span class="text-sm font-bold text-gray-400">${MODI[RH.modus].icon} ${MODI[RH.modus].titel}${RH.runden > 1 ? " · Runde " + RH.runde + "/" + RH.runden : ""}</span></div>`; }
+    function reihumUebergabe() {
+        const k = RH.spieler[RH.idx];
+        zeige(rhKopf() + `<div class="ka-karte" style="text-align:center;padding:30px 16px">
+<div style="font-size:3rem">📱➡️</div><div class="ka-h">Gib das Handy an</div>
+<div style="font-size:2rem;font-weight:900;color:var(--accent);margin:8px 0 14px">${e(pName(k))}</div>
+<div class="ka-lbl">Stufe von ${e(pName(k))}</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="KopfArena._rhStufe('${e(k)}',this.value)">${optionen(stufeVon(k))}</select>
+<div class="ka-sub" style="margin:12px 0">${e(MODI[RH.modus].text)}</div>
+<button class="ka-btn" onclick="KopfArena._rhLos()">Ich bin ${e(pName(k))} – los!</button></div>`);
+    }
+    function reihumLos() {
+        const k = RH.spieler[RH.idx];
+        RH.zugFertig = false;
+        neueRunde(RH.modus, RH.sek, stufeVon(k));
+        zeige(rhKopf() + `<div class="ka-sub" style="text-align:center;font-weight:800">${e(pName(k))} rechnet</div>` + spielHtml());
+        anzeigen(); overlay("");
+        beiAenderung = (was) => { if (was === "fertig") reihumZugEnde(); };
+        starteTicker(null);
+    }
+    function reihumZugEnde() {
+        if (!RH || RH.zugFertig || !R) return;
+        RH.zugFertig = true;
+        const k = RH.spieler[RH.idx], r = R;
+        if (rTick) { clearInterval(rTick); rTick = null; }
+        RH.erg[k] = { pkt: r.pkt, richtig: r.richtig, falsch: r.falsch, zielZeit: r.zielZeit, aus: r.aus, ausZeit: r.aus ? r.ausZeit : 0, hoehe: r.hoehe };
+        const letzter = RH.idx >= RH.spieler.length - 1;
+        const zusammen = RH.modus === "ziel" ? (r.zielZeit ? `🎯 ${ZIEL} richtig in ${mmss(r.zielZeit)}` : `${r.richtig} richtig`) : (RH.modus === "leben" ? `❤️ ${mmss(r.ausZeit || (Date.now() - r.start))} durchgehalten · ${r.richtig} richtig` : (RH.modus === "treppe" ? `🪜 ${(r.hoehe > 0 ? "+" : "") + r.hoehe} Stufen · ${r.richtig} richtig` : `${r.pkt} Punkte · ${r.richtig} richtig`));
+        const html = rhKopf() + `<div class="ka-karte" style="text-align:center"><div class="ka-h">${e(pName(k))}</div><div style="font-size:1.4rem;font-weight:900;color:var(--accent);margin:6px 0">${zusammen}</div><div class="ka-sub">${r.maxSerie >= 5 ? "🔥 Beste Serie: " + r.maxSerie : ""}</div></div>`
+            + rekordHtml(RH.modus, r.startStufe, RH.sek, r, k) + fehlerHtml(r)
+            + `<button class="ka-btn" onclick="KopfArena._rhWeiter()">${letzter ? "🏆 Ergebnis der Runde" : "Weiter an " + e(pName(RH.spieler[RH.idx + 1])) + " ➜"}</button>`;
+        setTimeout(() => { if (RH) zeige(html); }, 1300);
+    }
+    function reihumWeiter() {
+        stoppRunde();
+        if (RH.idx < RH.spieler.length - 1) { RH.idx++; return reihumUebergabe(); }
+        const pk = rundenPunkte(RH.modus, RH.erg);
+        Object.keys(pk).forEach(k => RH.summe[k] += pk[k]);
+        const liste = RH.spieler.map(k => ({ k, name: pName(k), p: RH.summe[k] })).sort((a, b) => b.p - a.p);
+        const runde = `<div class="ka-karte"><div class="ka-lbl" style="margin-top:0">Runde ${RH.runde}/${RH.runden}</div>${RH.spieler.slice().sort((a, b) => pk[b] - pk[a]).map(k => `<div class="ka-zeile"><span>${e(pName(k))}<br><small class="ka-sub">${RH.erg[k].richtig} richtig · ${RH.erg[k].falsch} falsch${RH.erg[k].zielZeit ? " · " + mmss(RH.erg[k].zielZeit) : ""}</small></span><span style="font-size:1.2rem">+${pk[k]}</span></div>`).join("")}</div>`;
+        if (RH.runde < RH.runden) {
+            zeige(rhKopf() + runde + `<div class="ka-karte">${liste.map((x, i) => `<div class="ka-zeile"><span>${["🥇", "🥈", "🥉"][i] || (i + 1) + "."} ${e(x.name)}</span><span>${x.p} P.</span></div>`).join("")}</div><button class="ka-btn" onclick="KopfArena._rhRunde()">Nächste Runde ➜</button>`);
+            sfx("coin"); return;
+        }
+        liste.forEach((x, i) => { if (typeof awardXPToProfile === "function") { try { awardXPToProfile(x.k, i === 0 ? 15 : 5); } catch (y) { } } });
+        zeige(siegerHtml(liste, `<button class="ka-btn" onclick="KopfArena._reihum()">🔁 Nochmal</button><button class="ka-btn grau" style="margin-top:8px" onclick="KopfArena._start()">Zur Auswahl</button>`) + runde);
+        jubel(); sprich(liste[0].name + " gewinnt!");
+        RH = null;
+    }
+
+    // ============================================================
     //  ONLINE: Spielleitung + Handys  (lobbies/{CODE}, type "kopfarena")
     // ============================================================
     const O = { ref: null, rolle: null, data: null, unsub: null, beat: null, tick: null, sendT: null, letzt: 0, html: "", rundeId: "" };
@@ -569,7 +646,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         stoppRunde();
     }
     function stoppRunde() { if (rTick) { clearInterval(rTick); rTick = null; } R = null; beiAenderung = null; }
-    function stoppAlles() { stoppRunde(); S = null; }
+    function stoppAlles() { stoppRunde(); S = null; RH = null; }
     async function verlassen() {
         const ref = O.ref, d = O.data, rolle = O.rolle, k = ich();
         if (rolle === "leiter") {
@@ -865,7 +942,10 @@ ${d.modus === "buzzer" ? `<div class="ka-buzz" id="ka-buzz-text">${buzzText}</di
         tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(); },
         oeffne, t: taste,
         _set: set, _start: () => { stoppAlles(); startSeite(); }, _stufeNehmen: stufeNehmen, _alt: alt,
-        _solo: solo, _soloWeiter: () => soloRunde(), _abbrechen: () => { stoppAlles(); startSeite(); },
+        _solo: solo, _soloWeiter: () => soloRunde(), _abbrechen: () => { stoppAlles(); RH = null; startSeite(); },
+        _reihum: reihumStart, _reihumSpieler: reihumSpieler, _rhLos: reihumLos, _rhWeiter: reihumWeiter,
+        _rhRunde: () => { RH.runde++; RH.idx = 0; RH.erg = {}; reihumUebergabe(); },
+        _rhStufe: (k, id) => { try { localStorage.setItem("kaStufe:" + k, id); } catch (x) { } },
         _erstelle: erstelle, _code: (c) => beitreten(c || ($("ka-code-in") || {}).value), _verlassen: verlassen,
         _rundeStarten: rundeStarten, _nochmal: nochmal, _lobbySet: setModusLobby, _leitung: leitungFortsetzen,
         _test: { rundenPunkte, gen, stufen, R: () => R, S: () => S }

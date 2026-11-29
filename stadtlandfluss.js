@@ -225,6 +225,7 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
                 if (kd) {
                     kd.insertAdjacentElement("beforebegin", grid);
                     kd.className = KACHEL;
+                    kd.style.background = "linear-gradient(135deg,#8b5cf6,#6366f1)";
                     kd.innerHTML = '<span class="text-2xl">🧮</span> Kopfrechen-Duell';
                     grid.appendChild(kd);
                 } else wr.parentElement.insertAdjacentElement("afterend", grid);
@@ -240,6 +241,12 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
             b.id = "slf-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "SLF.oeffne()");
             b.innerHTML = '<span class="text-xl">🏙️</span> Stadt-Land-Fluss';
             g.appendChild(b);
+        }
+        if (wrLokal && !$("ka-reihum-btn")) {
+            const b = document.createElement("button");
+            b.id = "ka-reihum-btn"; b.className = wrLokal.className; b.setAttribute("onclick", "KopfArena.oeffne()");
+            b.innerHTML = '<span class="text-xl">🧮</span> Kopfrechnen';
+            wrLokal.parentElement.appendChild(b);
         }
         const tv = $("open-tv-list");
         if (tv && !$("slf-banner-box")) {

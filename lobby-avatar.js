@@ -174,10 +174,30 @@
             await joinCodedLobby();
         }
 
+        // Gemerkte Lobbies im Hintergrund prüfen: beendete, gelöschte oder
+        // verwaiste Runden (Eröffner > 2 min weg) fliegen aus der Liste.
+        const _lobbyGeprueft = {};
+        function _pruefeLetzteLobbies(list) {
+            if (typeof codedLobbyRef !== "function") return;
+            const jetzt = Date.now();
+            list.forEach(e => {
+                if (_lobbyGeprueft[e.code] && jetzt - _lobbyGeprueft[e.code] < 30000) return;
+                _lobbyGeprueft[e.code] = jetzt;
+                codedLobbyRef(e.code).get().then(snap => {
+                    const d = snap.exists ? (snap.data() || {}) : null;
+                    const weg = !d || d.status === "finished" || d.status === "ende"
+                        || !(d.players && d.players[e.spielerKey])
+                        || (Date.now() - (d.hostLastSeen || d.createdAt || 0)) > 120000;
+                    if (weg) { vergissLobby(e.code); renderLetzteLobbiesKarte(); }
+                }).catch(() => { });
+            });
+        }
+        setInterval(() => { try { renderLetzteLobbiesKarte(); } catch (e) { } }, 30000);
         function renderLetzteLobbiesKarte() {
             const box = document.getElementById("letzte-lobbies-card");
             if (!box) return;
-            const list = gemerkteLobbies();
+            const list = gemerkteLobbies().filter(e => !(typeof liveDuelRef !== "undefined" && liveDuelRef && liveDuelRef.id === e.code));
+            _pruefeLetzteLobbies(list);
             if (!list.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
             const rows = list.map(e => {
                 const nm = esc(e.name || "Spieler");
@@ -283,6 +303,14 @@
             if (typeof setupCategorySelectors === "function") {
                 setupCategorySelectors("coded-lobby-area", "coded-lobby-category", mode);
             }
+            // „Klasse / Bereich“ mit nur einem Eintrag (Spaß-Quiz) ist überflüssig
+            const area = document.getElementById("coded-lobby-area");
+            if (area) {
+                const eins = area.options.length <= 1;
+                area.classList.toggle("hidden", eins);
+                const lbl = area.previousElementSibling;
+                if (lbl && lbl.tagName === "LABEL") lbl.classList.toggle("hidden", eins);
+            }
         }
 
         // type: "quiz" | "scrabble" | "wortraten" | "vokabel" → nur „Spiel starten“ für dieses Spiel
@@ -304,10 +332,20 @@
             if (artZeile) artZeile.classList.toggle("hidden", nurNeu);
             if (neu) {
                 const h = neu.querySelector("h2"), p = neu.querySelector("h2 + p");
-                if (h) { if (!h.dataset.alt) h.dataset.alt = h.textContent; h.textContent = nurNeu ? CODED_TITEL[type].replace(/^\S+\s/, "") : h.dataset.alt; }
+                if (h) {
+                    if (!h.dataset.alt) { h.dataset.alt = h.textContent; h.dataset.altKlasse = h.className; }
+                    h.textContent = nurNeu ? CODED_TITEL[type] : h.dataset.alt;
+                    h.className = nurNeu ? "text-2xl font-black text-white" : h.dataset.altKlasse;
+                }
                 if (p) { if (!p.dataset.alt) p.dataset.alt = p.textContent; p.textContent = nurNeu ? "Du spielst mit – die anderen kommen per QR-Code oder Code dazu, auch ohne Konto" : p.dataset.alt; }
                 const start = neu.querySelector('button[onclick^="createCodedLobby"]');
-                if (start) { if (!start.dataset.alt) start.dataset.alt = start.innerHTML; start.innerHTML = nurNeu ? "🎮 Spiel starten" : start.dataset.alt; }
+                if (start) {
+                    if (!start.dataset.alt) { start.dataset.alt = start.innerHTML; start.dataset.altKlasse = start.className; start.dataset.altStil = start.getAttribute("style") || ""; }
+                    const farbe = { quiz: "linear-gradient(135deg,#f43f5e,#f97316)", scrabble: "linear-gradient(135deg,#f59e0b,#f97316)", wortraten: "linear-gradient(135deg,#06b6d4,#3b82f6)", vokabel: "linear-gradient(135deg,#10b981,#0ea5e9)" };
+                    start.innerHTML = nurNeu ? "🎮 Spiel starten<small>Danach erscheint der QR-Code für die anderen</small>" : start.dataset.alt;
+                    start.className = nurNeu ? "wr-start" : start.dataset.altKlasse;
+                    start.setAttribute("style", nurNeu ? "background:" + (farbe[type] || farbe.quiz) : start.dataset.altStil);
+                }
             }
             if (kopf) {
                 const zur = kopf.querySelector("button"), t = kopf.querySelector("span");

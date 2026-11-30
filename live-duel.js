@@ -615,31 +615,33 @@
                     if (data.wordMode) modeBits.push(data.wordMode === "adult" ? "🎓 Erwachsene" : "👶 Kinder");
                     if (data.difficulty) modeBits.push(String(data.difficulty));
                     if (data.mode) modeBits.push(data.mode === "coop" ? "🤝 Team" : "⚔️ Duell");
-                    meta.innerHTML = typeLabel + (modeBits.length ? " · " + modeBits.join(" · ") : "");
-                    meta.classList.remove("hidden");
+                    // Spielname steht schon groß im Titel – hier nur noch die Einstellungen
+                    meta.innerHTML = modeBits.join(" · ");
+                    meta.classList.toggle("hidden", !modeBits.length);
                 }
                 const list = document.getElementById("live-duel-player-list");
                 if (list) {
                     const entries = Object.entries(data.players || {});
-                    let online = 0;
-                    const cards = entries.map(([key, p]) => {
+                    const chips = entries.map(([key, p]) => {
                         const da = typeof istAnwesend === "function" ? istAnwesend(p) : true;
-                        if (da) online++;
                         const isHost = (data.createdBy === key);
-                        const status = da
-                            ? '<span class="text-emerald-400">🟢 Online</span>'
-                            : '<span class="text-gray-500">⚪ Offline</span>';
-                        return `<div class="bg-white/5 border ${da ? "border-emerald-500/30" : "border-white/5"} rounded-xl p-3 text-center ${da ? "" : "opacity-50"}">
-                            <div class="text-2xl">${isHost ? "👑" : "🙋"}</div>
-                            <div class="font-bold text-white text-sm mt-1">${esc(p.name)}${isHost ? " <span class=\"text-[10px] text-amber-300\">Host</span>" : ""}</div>
-                            <div class="text-[10px] font-bold mt-0.5">${status}</div>
-                        </div>`;
+                        return `<span class="wr-chip ${da ? "" : "weg"}">${isHost ? "👑 " : ""}${esc(p.name)}${da ? "" : " ⚪"}</span>`;
                     }).join("");
-                    const hostOk = data.hostLastSeen && (Date.now() - data.hostLastSeen < 45000);
-                    const bar = `<div class="col-span-2 mb-1 rounded-lg px-3 py-2 text-center text-xs font-bold ${online === entries.length && entries.length ? "bg-emerald-500/15 text-emerald-300" : "bg-white/5 text-gray-300"}">
-                        📡 ${online}/${entries.length || 0} verbunden${entries.length && online < entries.length ? " · warte auf Mitspieler" : ""}${isLiveDuelCreator ? "" : (hostOk ? " · Host online" : " · Host ?")}
-                    </div>`;
-                    list.innerHTML = bar + (cards || `<p class="col-span-2 text-gray-500 text-sm text-center">Noch niemand…</p>`);
+                    list.innerHTML = `<div class="wr-chips">${chips || '<span class="wr-sub">Noch niemand da – teile den Code</span>'}</div>`;
+                    const dabei = document.getElementById("live-duel-dabei");
+                    if (dabei) dabei.textContent = "Dabei (" + entries.length + ")";
+                }
+                const titel = document.getElementById("live-duel-lobby-titel");
+                if (titel) titel.textContent = data.type === "kopf" ? "🧮 Kopfrechen-Duell" : data.type === "scrabble" ? "🔤 Wort-Duell"
+                    : data.type === "wortraten" ? "🧩 Wort-Rätsel" : data.subject === "vokabel" ? "📚 Vokabel-Duell" : "⚔️ Quiz-Duell";
+                const startBtn = document.getElementById("live-duel-start-btn");
+                if (startBtn) startBtn.style.background = data.type === "scrabble" ? "linear-gradient(135deg,#f59e0b,#f97316)"
+                    : data.type === "wortraten" ? "linear-gradient(135deg,#06b6d4,#3b82f6)" : data.subject === "vokabel" ? "linear-gradient(135deg,#10b981,#0ea5e9)"
+                    : data.type === "kopf" ? "linear-gradient(135deg,#8b5cf6,#6366f1)" : "";
+                const hinweis = document.getElementById("live-duel-wait-hint");
+                if (hinweis && !isLiveDuelCreator) {
+                    const hn = (data.players && data.players[data.createdBy] && data.players[data.createdBy].name) || data.createdByName || "den Host";
+                    hinweis.textContent = "Warte auf " + hn + " – gleich geht's los …";
                 }
                 if (window.KopfDuell) KopfDuell.lobby(data, liveDuelRef, list);
                 const _cs = document.getElementById("live-duel-conn-status");
@@ -649,7 +651,7 @@
                         return typeof istAnwesend === "function" ? istAnwesend(p) : true;
                     }).length;
                     _cs.textContent = "📡 " + _on + "/" + _n + " Spieler online" + (_n === 0 ? " – teile den Code" : "");
-                    _cs.className = "text-xs font-bold mt-2 " + (_on === _n && _n > 0 ? "text-emerald-300" : "text-indigo-300");
+                    _cs.className = "text-xs font-bold " + (_on === _n && _n > 0 ? "text-emerald-300" : "text-indigo-300");
                 }
                 document.getElementById("live-duel-start-btn").classList.toggle("hidden", !isLiveDuelCreator);
                 document.getElementById("live-duel-wait-hint").classList.toggle("hidden", isLiveDuelCreator);
@@ -661,7 +663,7 @@
                 if (qr && data.code) {
                     const joinUrl = (window.location.origin || "") + (window.location.pathname || "/") + "?join=" + encodeURIComponent(data.code);
                     const payload = encodeURIComponent(joinUrl);
-                    qr.innerHTML = '<img alt="QR" class="w-full h-full object-contain" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + payload + '">';
+                    qr.innerHTML = '<img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + payload + '">';
                 } else if (qr) {
                     qr.innerHTML = "";
                 }

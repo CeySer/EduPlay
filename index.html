@@ -40,6 +40,22 @@
     <meta name="apple-mobile-web-app-title" content="EduPlay">
     <meta name="description"
         content="Lernen und spielen für die ganze Familie: Quiz nach Klasse und Fach, Vokabeln, Wort-Duelle und TV-Quiz.">
+    <style id="wr-stil">
+        .wr-karte{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:16px}
+        .wr-h{font-weight:900;font-size:1.35rem;text-align:center;color:var(--text-primary)}
+        .wr-sub{font-size:.78rem;color:var(--text-secondary);text-align:center}
+        .wr-lbl{font-size:.72rem;font-weight:800;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em}
+        .wr-qr-box{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px;text-align:center}
+        .wr-qr{width:150px;height:150px;border-radius:14px;background:#fff;padding:6px;flex:none;overflow:hidden}
+        .wr-qr img{width:100%;height:100%;object-fit:contain}
+        .wr-code{font-size:2.6rem;font-weight:900;letter-spacing:.22em;color:var(--text-primary);margin:6px 0 8px}
+        .wr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+        .wr-chip{padding:8px 12px;border-radius:12px;border:2px solid var(--accent);background:var(--accent-soft-strong);color:var(--text-primary);font-weight:800;font-size:.85rem}
+        .wr-chip.weg{border-color:var(--border-color);background:var(--bg-elevated);opacity:.55}
+        .wr-start{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:14px;padding:14px;border:0;border-radius:16px;color:#fff;font-weight:900;font-size:1.15rem;cursor:pointer;background:linear-gradient(135deg,#f43f5e,#f97316);box-shadow:0 6px 22px rgba(244,63,94,.3)}
+        .wr-start.hidden{display:none}
+        .wr-start small{font-size:.75rem;font-weight:700;opacity:.85;margin-top:2px}
+    </style>
 </head>
 
 <body>
@@ -1470,33 +1486,27 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                     <span class="text-sm font-bold text-gray-400">Warteraum</span>
                     <span class="w-20"></span>
                 </div>
-                <div id="live-duel-lobby-code-wrap" class="hidden glass-card p-5 text-center"
-                    style="border-color:rgba(99,102,241,0.35);background:linear-gradient(180deg,rgba(99,102,241,0.12),rgba(14,22,40,0.4));">
-                    <p class="text-[11px] text-indigo-300 font-bold uppercase tracking-wider">Lobby-Code</p>
-                    <div id="live-duel-lobby-code"
-                        class="text-5xl font-black tracking-[0.28em] text-white mt-2 mb-1 select-all"></div>
-                    <div id="live-duel-lobby-qr"
-                        class="mx-auto my-3 w-36 h-36 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+                <div class="wr-karte">
+                    <div id="live-duel-lobby-titel" class="wr-h">⏳ Warteraum</div>
+                    <div id="live-duel-lobby-meta" class="hidden wr-sub"></div>
+                    <div id="live-duel-lobby-code-wrap" class="hidden wr-qr-box">
+                        <div id="live-duel-lobby-qr" class="wr-qr"></div>
+                        <div>
+                            <div class="wr-sub">Mit dem Handy scannen<br>oder unter „🔑 Mit Code beitreten“ eingeben:</div>
+                            <div id="live-duel-lobby-code" class="wr-code select-all"></div>
+                            <button type="button" onclick="shareLobbyCode()" class="btn-secondary text-sm py-2 px-3">🔗 Link teilen</button>
+                        </div>
                     </div>
-                    <p class="text-[11px] text-gray-400 mb-3">Freunde: Mit Freunden spielen → Code</p>
-                    <button type="button" onclick="shareLobbyCode()" class="btn-primary w-full text-sm py-3"
-                        style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">👥 Freunden empfehlen</button>
                 </div>
-                <div id="live-duel-lobby-meta"
-                    class="hidden glass-card p-3 text-center text-xs font-bold text-indigo-200"></div>
-                <div class="glass-card p-5 space-y-4">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">⏳</div>
-                        <h2 class="text-xl font-black text-white">Warte auf Mitspieler</h2>
-                        <p class="text-xs text-gray-400 mt-1">Sobald alle da sind, startet der Host</p>
-                        <p id="live-duel-conn-status" class="text-xs font-bold text-indigo-300 mt-2">📡 Verbindung wird geprüft…</p>
+                <div class="wr-karte">
+                    <div class="flex items-center justify-between gap-2">
+                        <div id="live-duel-dabei" class="wr-lbl">Dabei</div>
+                        <p id="live-duel-conn-status" class="text-xs font-bold text-indigo-300">📡 Verbindung wird geprüft…</p>
                     </div>
-                    <div id="live-duel-player-list" class="grid grid-cols-2 gap-2.5"></div>
+                    <div id="live-duel-player-list"></div>
                     <button id="live-duel-start-btn" onclick="startLiveDuelRound()"
-                        class="hidden btn-primary w-full text-center text-lg py-3.5"
-                        style="background:var(--gradient-amber);">Los geht's! 🚀</button>
-                    <p id="live-duel-wait-hint" class="text-xs text-gray-500 text-center">Warte, bis der Host startet…
-                    </p>
+                        class="hidden wr-start">🎮 Los geht's!<small>Starten, sobald alle da sind</small></button>
+                    <p id="live-duel-wait-hint" class="wr-sub" style="margin-top:14px">Warte, bis der Host startet…</p>
                 </div>
             </div>
 
@@ -2851,7 +2861,7 @@ VIEW: QUIZ SETUP
     <script src="duel-scrabble.js?v=9.6"></script>
     <script src="wortraten.js?v=9.7"></script>
     <script src="tv-cast.js?v=14.10"></script>
-    <script src="live-duel.js?v=10.21"></script>
+    <script src="live-duel.js?v=10.22"></script>
     <script src="slf-woerter.js?v=2"></script>
     <script src="slf-tipps.js?v=1"></script>
     <script src="stadtlandfluss.js?v=19"></script>
@@ -2860,10 +2870,10 @@ VIEW: QUIZ SETUP
     <script src="kopf-duell.js?v=5"></script>
     <script src="kopf-arena.js?v=6"></script>
     <script src="bingo.js?v=11"></script>
-    <script src="menue-chips.js?v=1"></script>
+    <script src="menue-chips.js?v=2"></script>
     <script src="karteikasten.js?v=3"></script>
     <script src="klassenarbeit.js?v=2"></script>
-    <script src="lobby-avatar.js?v=10.8"></script>
+    <script src="lobby-avatar.js?v=11.0"></script>
     <script src="duell-runden.js?v=1"></script>
     <script src="eltern-bereich.js?v=1"></script>
     <script src="konto-loeschen.js?v=8.8"></script>

@@ -20,6 +20,9 @@
         const st = document.createElement("style"); st.id = "mc-stil";
         st.textContent = `
 select.mc-weg{display:none!important}
+[id^="view-"][id$="-setup"] .dash-sub-nav{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;background:none!important;backdrop-filter:none!important;padding:0!important;border:0!important}
+[id^="view-"][id$="-setup"] .dash-sub-nav button{padding:10px 6px;border-radius:12px;border:2px solid var(--border-color)!important;background:var(--bg-elevated)!important;color:var(--text-primary)!important;font-weight:800;font-size:.85rem;box-shadow:none!important}
+[id^="view-"][id$="-setup"] .dash-sub-nav button.active{border-color:var(--accent)!important;background:var(--accent-soft-strong)!important}
 .mc-chips{display:grid;grid-template-columns:repeat(var(--mc-sp,2),minmax(0,1fr));gap:8px}
 .mc-chips.mc-aus{display:none}
 .mc-chip{padding:10px 6px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:800;font-size:.85rem;text-align:center;cursor:pointer;line-height:1.2;transition:border-color .12s,background .12s;-webkit-tap-highlight-color:transparent}

@@ -1662,11 +1662,9 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                         Handy</span>
                 </div>
 
-                <button onclick="openCodedLobbySetup()" data-needs-questions
-                    class="p-4 rounded-2xl text-white font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02] w-full"
-                    style="background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 4px 24px rgba(99,102,241,0.3);">
-                    <span class="text-2xl">👥</span> Mit Freunden spielen
-                    <span class="text-xs font-bold text-indigo-200 -mt-1">Code teilen · auch für Gäste</span>
+                <button onclick="openCodedLobbySetup('join')" id="menu-code-join-btn"
+                    class="btn-secondary w-full flex items-center justify-center gap-2 text-center py-3 font-black text-sm">
+                    <span class="text-lg">🔑</span> Mit Code beitreten
                 </button>
 
                 <button onclick="switchView('tv-quiz-setup')" data-needs-questions id="menu-tv-quiz-btn"
@@ -1675,12 +1673,12 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                 </button>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <button onclick="openLiveDuelSetup('quiz')" data-needs-questions
+                    <button onclick="openCodedLobbySetup('quiz')" data-needs-questions
                         class="p-4 rounded-2xl text-white font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02]"
                         style="background:linear-gradient(135deg,#f43f5e,#ec4899);">
                         <span class="text-2xl">⚔️</span> Quiz-Duell
                     </button>
-                    <button onclick="openLiveDuelSetup('scrabble')"
+                    <button onclick="openCodedLobbySetup('scrabble')"
                         class="p-4 rounded-2xl text-slate-950 font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02]"
                         style="background:linear-gradient(135deg,#f59e0b,#fbbf24);">
                         <span class="text-2xl">🔤</span> Wort-Duell
@@ -1688,12 +1686,12 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <button onclick="openLiveDuelSetup('vokabel')" data-needs-questions
+                    <button onclick="openCodedLobbySetup('vokabel')" data-needs-questions
                         class="p-4 rounded-2xl text-white font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02]"
                         style="background:linear-gradient(135deg,#10b981,#34d399);">
                         <span class="text-2xl">📚</span> Vokabel-Duell
                     </button>
-                    <button onclick="openLiveDuelSetup('wortraten')"
+                    <button onclick="openCodedLobbySetup('wortraten')"
                         class="p-4 rounded-2xl text-white font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02]"
                         style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">
                         <span class="text-2xl">🧩</span> Wort-Rätsel
@@ -2856,16 +2854,17 @@ VIEW: QUIZ SETUP
     <script src="live-duel.js?v=10.21"></script>
     <script src="slf-woerter.js?v=2"></script>
     <script src="slf-tipps.js?v=1"></script>
-    <script src="stadtlandfluss.js?v=18"></script>
+    <script src="stadtlandfluss.js?v=19"></script>
     <script src="app-misc.js?v=8.9"></script>
     <script src="kopfrechnen.js?v=4"></script>
-    <script src="kopf-duell.js?v=4"></script>
+    <script src="kopf-duell.js?v=5"></script>
     <script src="kopf-arena.js?v=6"></script>
     <script src="bingo.js?v=11"></script>
     <script src="menue-chips.js?v=1"></script>
     <script src="karteikasten.js?v=3"></script>
     <script src="klassenarbeit.js?v=2"></script>
-    <script src="lobby-avatar.js?v=10.7"></script>
+    <script src="lobby-avatar.js?v=10.8"></script>
+    <script src="duell-runden.js?v=1"></script>
     <script src="eltern-bereich.js?v=1"></script>
     <script src="konto-loeschen.js?v=8.8"></script>
     <script src="email-bestaetigung.js?v=8.8"></script>

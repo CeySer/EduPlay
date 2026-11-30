@@ -285,15 +285,49 @@
             }
         }
 
-        function openCodedLobbySetup() {
+        // type: "quiz" | "scrabble" | "wortraten" | "vokabel" → nur „Spiel starten“ für dieses Spiel
+        //       "join" → nur „Mit Code beitreten“ · ohne Angabe → alles wie bisher
+        const CODED_TITEL = { quiz: "⚔️ Quiz-Duell", scrabble: "🔤 Wort-Duell", wortraten: "🧩 Wort-Rätsel", vokabel: "📚 Vokabel-Duell", join: "🔑 Mit Code beitreten" };
+        let codedLobbyAusKachel = false;
+        function codedLobbyAnsicht(type) {
+            const v = document.getElementById("view-coded-lobby-setup"); if (!v) return;
+            const karten = v.querySelectorAll(":scope > .glass-card");
+            const trenner = v.querySelector(":scope > .flex.items-center.gap-3");
+            const kopf = v.querySelector(":scope > .flex.items-center.justify-between");
+            const join = karten[0], neu = karten[1];
+            const art = document.getElementById("coded-type-quiz");
+            const artZeile = art ? art.closest(".dash-sub-nav").parentElement : null;
+            const nurJoin = type === "join", nurNeu = !!type && !nurJoin;
+            if (join) join.classList.toggle("hidden", nurNeu);
+            if (neu) neu.classList.toggle("hidden", nurJoin);
+            if (trenner) trenner.classList.toggle("hidden", !!type);
+            if (artZeile) artZeile.classList.toggle("hidden", nurNeu);
+            if (neu) {
+                const h = neu.querySelector("h2"), p = neu.querySelector("h2 + p");
+                if (h) { if (!h.dataset.alt) h.dataset.alt = h.textContent; h.textContent = nurNeu ? CODED_TITEL[type].replace(/^\S+\s/, "") : h.dataset.alt; }
+                if (p) { if (!p.dataset.alt) p.dataset.alt = p.textContent; p.textContent = nurNeu ? "Du spielst mit – die anderen kommen per QR-Code oder Code dazu, auch ohne Konto" : p.dataset.alt; }
+                const start = neu.querySelector('button[onclick^="createCodedLobby"]');
+                if (start) { if (!start.dataset.alt) start.dataset.alt = start.innerHTML; start.innerHTML = nurNeu ? "🎮 Spiel starten" : start.dataset.alt; }
+            }
+            if (kopf) {
+                const zur = kopf.querySelector("button"), t = kopf.querySelector("span");
+                if (zur) zur.setAttribute("onclick", type ? "switchView('spielen')" : "switchView('menu')");
+                if (t) { if (!t.dataset.alt) t.dataset.alt = t.textContent; t.textContent = type ? CODED_TITEL[type] : t.dataset.alt; }
+            }
+        }
+        function openCodedLobbySetup(type) {
             if (!currentPlayer || !activePlayerKey) {
                 return showToast("Bitte zuerst oben deinen Spieler auswaehlen!", "error");
             }
+            type = (typeof type === "string" && CODED_TITEL[type]) ? type : null;
+            codedLobbyAusKachel = !!type && type !== "join";
             setCodedLobbyTopicMode(codedLobbyTopicMode);
             const inp = document.getElementById("coded-lobby-join-code");
             if (inp) inp.value = "";
-            setCodedLobbyType('quiz');
+            setCodedLobbyType(codedLobbyAusKachel ? type : 'quiz');
+            codedLobbyAnsicht(type);
             switchView("coded-lobby-setup");
+            if (type === "join" && inp) setTimeout(() => { try { inp.focus(); } catch (e) { } }, 150);
         }
 
         function setCodedLobbyType(type) {
@@ -455,7 +489,8 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
                 subscribeLiveDuel();
                 showToast("Lobby erstellt! Code: " + code);
                 // Einladung teilen (kein Chat – Link/Code)
-                setTimeout(function () {
+                // Aus der Spiel-Kachel: QR/Code stehen im Warteraum – kein Teilen-Fenster
+                if (!codedLobbyAusKachel) setTimeout(function () {
                     if (typeof inviteFriends === "function") inviteFriends();
                 }, 400);
             } catch (e) {

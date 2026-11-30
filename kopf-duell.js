@@ -619,7 +619,7 @@
     // ---------------- Einbau in die Oberfläche ----------------
     function einbauen() {
         // Menü-Knopf unter den Live-Duellen
-        const wr = document.querySelector("button[onclick=\"openLiveDuelSetup('wortraten')\"]");
+        const wr = document.querySelector("button[onclick=\"openCodedLobbySetup('wortraten')\"]");
         if (wr && !document.getElementById("kd-menu-btn")) {
             const b = document.createElement("button");
             b.id = "kd-menu-btn";

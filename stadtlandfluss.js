@@ -295,8 +295,8 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
         const sp = $("view-spielen"), tv = $("menu-tv-quiz-btn"); if (!sp || !tv) return;
         const q = (sel) => sp.querySelector(sel);
         const k = {
-            quiz: q("button[onclick=\"openLiveDuelSetup('quiz')\"]"), vokabel: q("button[onclick=\"openLiveDuelSetup('vokabel')\"]"),
-            wort: q("button[onclick=\"openLiveDuelSetup('scrabble')\"]"), raetsel: q("button[onclick=\"openLiveDuelSetup('wortraten')\"]"),
+            quiz: q("button[onclick=\"openCodedLobbySetup('quiz')\"]"), vokabel: q("button[onclick=\"openCodedLobbySetup('vokabel')\"]"),
+            wort: q("button[onclick=\"openCodedLobbySetup('scrabble')\"]"), raetsel: q("button[onclick=\"openCodedLobbySetup('wortraten')\"]"),
             slf: $("slf-menu-btn"), kopf: $("kd-menu-btn"), bingo: $("bingo-menu-btn")
         };
         if (Object.keys(k).some(x => !k[x])) { if (gruppVersuche++ < 30) setTimeout(gruppieren, 400); return; }
@@ -333,7 +333,7 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
         setTimeout(gruppieren, 0);
         if (!$("slf-menu-btn")) {
             const kd = $("kd-menu-btn");
-            const wr = document.querySelector("#view-spielen button[onclick=\"openLiveDuelSetup('wortraten')\"]");
+            const wr = document.querySelector("#view-spielen button[onclick=\"openCodedLobbySetup('wortraten')\"]");
             if (kd || (wr && knopfVersuche > 10)) {
                 const grid = document.createElement("div");
                 grid.className = "grid grid-cols-2 gap-3";

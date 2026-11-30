@@ -196,13 +196,15 @@
 .bg-tombola .bg-zelle.an::after{inset:10%;border-width:2px}
 .bg-zelle.an{animation:bgStempel .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bgStempel{0%{transform:scale(.6)}100%{transform:none}}
-.bg-handkugel{width:92px;height:92px;margin:4px auto;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.3)}
-.bg-handkugel span{width:60%;height:60%;border-radius:50%;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.9rem;line-height:1}
+.bg-handkugel{width:76px;height:76px;margin:2px auto;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.3)}
+.bg-handkugel span{width:60%;height:60%;border-radius:50%;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.6rem;line-height:1}
 .bg-handkugel small,.bg-pill small{font-size:.45em;opacity:.7;display:block}
 .bg-pill{display:inline-block;padding:8px 24px;border-radius:999px;border:3px solid var(--c);background:var(--bg-elevated);font-size:2rem;font-weight:900;color:var(--text-primary)}
 .pop{animation:bgPop .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bgPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
 .bg-hand-verlauf{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
+.bg-hand-verlauf:empty,#bg-fb:empty{display:none}
+#bg-karte-box .bg-feld{max-width:min(100%,calc(100vh - 400px));max-width:min(100%,calc(100dvh - 400px));min-width:min(100%,240px);margin:0 auto}
 .bg-hand-verlauf span{min-width:28px;height:28px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.78rem;color:#fff;background:var(--c,#475569)}
 .bg-hand-verlauf span.txt{background:var(--bg-elevated);color:var(--text-secondary);border:1px solid var(--border-color)}
 .bg-multi-kopf{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:900;color:var(--text-primary)}
@@ -333,9 +335,9 @@ ${spielKarte()}`);
         if (vl) vl.innerHTML = G.aufpassen || G.verlauf === false ? "" : verlaufHtml(K, G.gez);
         const nr = $("bg-nr"); if (nr) nr.textContent = K.art === "zahlen" ? (G.gez || []).length : (G.gez || 0);
         document.querySelectorAll("#bg-karte-box .bg-zelle.tipp").forEach(z => z.classList.remove("tipp"));
-        const tp = $("bg-tipp-btn"); if (tp) tp.style.visibility = "hidden";
+        const tp = $("bg-tipp-btn"); if (tp) tp.style.display = "none";
         if (tippT) clearTimeout(tippT);
-        tippT = setTimeout(() => { const t = $("bg-tipp-btn"); if (t && K.art === "rechnen") t.style.visibility = "visible"; }, TIPP_MS);
+        tippT = setTimeout(() => { const t = $("bg-tipp-btn"); if (t && K.art === "rechnen") t.style.display = ""; }, TIPP_MS);
     }
     function verlaufHtml(K, gez) {
         if (K.art === "zahlen") { const l = (gez || []).slice(0, -1).slice(-12).reverse(); return l.map(z => `<span style="--c:${farbe(z)}">${z}</span>`).join(""); }
@@ -393,12 +395,12 @@ ${spielKarte()}`);
     }
     function spielHtml(kopf, oben) {
         return `${kopf}${oben || ""}
-<div class="bg-karte" style="text-align:center;padding:12px">
+<div class="bg-karte" style="text-align:center;padding:10px 12px">
  <div class="bg-sub">Kugel <b id="bg-nr">0</b> · <b id="bg-ziel">Jetzt: ${G.preis}</b>${G.aufpassen ? " · 👀 nur aktuelle Kugel" : ""}</div>
  <div id="bg-aufgabe" class="bg-aufgabe"></div>
  <div id="bg-hand-verlauf" class="bg-hand-verlauf"></div>
- <div id="bg-fb" class="bg-sub" style="min-height:18px;font-weight:800"></div>
- <button id="bg-tipp-btn" class="btn-secondary text-xs py-1.5 px-3" style="visibility:hidden" onclick="Bingo._tippZeigen()">💡 Tipp</button>
+ <div id="bg-fb" class="bg-sub" style="font-weight:800;margin-top:4px"></div>
+ <button id="bg-tipp-btn" class="btn-secondary text-xs py-1.5 px-3" style="display:none;margin-top:6px" onclick="Bingo._tippZeigen()">💡 Tipp</button>
 </div>
 <div id="bg-karte-box">${karteHtml(K)}</div>
 <button id="bg-bingo-btn" class="bg-bingo-btn" onclick="Bingo._bingo()">${rufWort(kRuf())}!</button>`;

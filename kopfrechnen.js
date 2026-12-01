@@ -189,6 +189,18 @@
             if (t === 2) { const a = rnd(12, 98); return { t: a + " · 5", l: a * 5 }; }
             const a = rnd(11, 30); return { t: a + " · 9", l: a * 9 };
         } },
+        { id: "k5_addieren", kl: 5, icon: "➕", titel: "Geschickt addieren (Paare bündeln)", gen: function () {
+            const t = rnd(0, 2);
+            if (t === 0) { const a = rnd(11, 89), x = rnd(101, 899); return { t: a + " + " + x + " + " + (100 - a), l: 100 + x }; }
+            if (t === 1) { const a = rnd(11, 89), c = rnd(11, 89); return { t: a + " + " + c + " + " + (100 - a) + " + " + (100 - c), l: 200 }; }
+            const a = rnd(101, 899), x = rnd(11, 99); return { t: a + " + " + x + " + " + (1000 - a), l: 1000 + x };
+        } },
+        { id: "k5_ausklammern", kl: 5, icon: "🧲", titel: "Ausklammern & geschickt rechnen", gen: function () {
+            const t = rnd(0, 2), a = rnd(3, 15);
+            if (t === 0) { const s = pick([10, 20, 100]), b = rnd(1, s - 1); return { t: a + " · " + b + " + " + a + " · " + (s - b), l: a * s }; }
+            if (t === 1) { const d = pick([10, 20]), c = rnd(1, 30); return { t: a + " · " + (c + d) + " − " + a + " · " + c, l: a * d }; }
+            const s = pick([10, 20]), b = rnd(1, s - 1); return { t: b + " · " + a + " + " + (s - b) + " · " + a, l: a * s };
+        } },
         { id: "k6_dezimal", kl: 6, icon: "🔣", titel: "Dezimalzahlen im Kopf", gen: function () {
             const t = rnd(0, 3);
             if (t === 0) { const a = rnd(1, 9), b = rnd(1, 9); return { t: zahl(a / 10) + " + " + zahl(b / 10), l: (a + b) / 10 }; }

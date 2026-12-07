@@ -31,7 +31,7 @@ const KURSE = [
     { id: "diagramme_texte_k5", title: "Diagramme und Texte auswerten", icon: "📊", grade: 5, subject: "deutsch", beschreibung: "Informationen aus Schaubildern und kurzen Sachtexten herauslesen." },
     { id: "beschreiben_k5", title: "Beschreiben", icon: "🖊️", grade: 5, subject: "deutsch", beschreibung: "Wege, Gegenstände und Räume genau und verständlich beschreiben." },
     { id: "meinung_begruenden_k5", title: "Meinung begründen", icon: "💬", grade: 5, subject: "deutsch", beschreibung: "Die eigene Meinung mit Gründen und Beispielen überzeugend vertreten." },
-    { id: "textknacker_maerchen_k5", title: "Textknacker-Methode: Märchen", icon: "📖", grade: 5, subject: "deutsch", beschreibung: "Texte Schritt für Schritt erschließen – geübt an Märchen." },
+    { id: "textknacker_maerchen_k5", title: "Märchen", icon: "🏰", grade: 5, subject: "deutsch", beschreibung: "Märchen lesen, erkennen und selbst schreiben: Textknacker, Merkmale, Grimm & Co., Aufbau." },
     { id: "themenwortschatz_k5", title: "Themenwortschatz: Schule, Familie & Alltag", icon: "🗣️", grade: 5, subject: "englisch", beschreibung: "Wichtige Wörter zu Schule, Familie, Tagesablauf und Wohnort." },
     { id: "brueche_addieren_k5", title: "Brüche addieren & subtrahieren", icon: "➕", grade: 5, subject: "mathe", beschreibung: "Plus und minus mit Brüchen – gleichnamig und ungleichnamig." },
     { id: "dezimal_rechnen_k6", title: "Mit Dezimalzahlen rechnen", icon: "🧾", grade: 6, subject: "mathe", beschreibung: "Plus, minus, mal und geteilt mit Kommazahlen." },

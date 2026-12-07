@@ -1,4 +1,4 @@
-// Klasse 5 Zusatz: Ausklammern (terme_k5 L3), Möglichkeiten zählen, Briefe & E-Mails, Vorteilhaft addieren + Vorsicht bei Minus (01.12.2026)
+// Klasse 5 Zusatz: Ausklammern (terme_k5 L3), Möglichkeiten zählen, Briefe & E-Mails, Vorteilhaft addieren + Vorsicht bei Minus (01.12.2026), Märchen L2–L4 (07.12.2026)
 (function () {
     const extraKurse = [{"id": "kombinatorik_k5", "title": "Möglichkeiten zählen", "icon": "🌳", "grade": 5, "subject": "mathe", "beschreibung": "Baumdiagramm, Produktregel, Reihenfolgen und Zahlen aus Ziffern."}, {"id": "brief_email_k5", "title": "Briefe und E-Mails schreiben", "icon": "✉️", "grade": 5, "subject": "deutsch", "beschreibung": "Aufbau, Anrede, Grußformel und E-Mail mit Betreff – persönlich und höflich."}];
     const extraLektionen = [
@@ -3258,6 +3258,1401 @@
     "correct": 3,
     "explanation": "Bei Minus darf man nicht vertauschen.",
     "topic": "rechengesetze"
+   }
+  ],
+  "bestehenAb": 0.8
+ },
+ {
+  "id": "mk_k5_l2",
+  "kurs": "textknacker_maerchen_k5",
+  "order": 2,
+  "icon": "✨",
+  "title": "Merkmale von Märchen",
+  "kurz": "Woran erkennst du ein Märchen?",
+  "erklaerung": {
+   "intro": "Märchen sind <b>erfundene Geschichten</b>, die früher mündlich weitererzählt wurden. Typisch: Ort und Zeit sind <b>unbestimmt</b> („Es war einmal … in einem fernen Land“), <b>Gut und Böse</b> sind klar verteilt, es gibt <b>Zauber</b>, Verwandlungen und <b>sprechende Tiere</b>. Der Held muss <b>Prüfungen</b> bestehen, oft spielen <b>magische Zahlen</b> wie 3, 7 und 12 eine Rolle. Am Ende siegt das Gute – oft mit der <b>Schlussformel</b> „Und wenn sie nicht gestorben sind, dann leben sie noch heute.“",
+   "merksatz": "Es war einmal – Gut gegen Böse – Zauber – Prüfungen – magische Zahlen – glückliches Ende.",
+   "beispiele": [
+    "Anfangsformel: „Es war einmal …“",
+    "Magische Zahlen: drei Wünsche, sieben Zwerge, zwölf Feen",
+    "Verwandlung: Ein Königssohn wird in einen Frosch verzaubert."
+   ]
+  },
+  "uebung": {
+   "leicht": [
+    {
+     "id": "mkk5l2u_leicht_1",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Wie beginnen viele Märchen?",
+     "answers": [
+      "Es war einmal …",
+      "Am 3. Mai 2025 …",
+      "Gestern in der Schule …",
+      "Liebes Tagebuch …"
+     ],
+     "correct": 0,
+     "explanation": "„Es war einmal“ ist die typische Anfangsformel.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_leicht_2",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Wann spielt ein Märchen?",
+     "answers": [
+      "Im nächsten Sommer",
+      "Zu einer unbestimmten Zeit",
+      "Genau im Jahr 1812",
+      "Heute Morgen"
+     ],
+     "correct": 1,
+     "explanation": "Märchen nennen keine genaue Zeit: „Vor langer Zeit …“",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_leicht_3",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Welche Figur ist typisch für Märchen?",
+     "answers": [
+      "Ein Fußballtrainer",
+      "Eine Hexe",
+      "Ein Busfahrer",
+      "Eine Lehrerin"
+     ],
+     "correct": 1,
+     "explanation": "Hexen, Feen, Zwerge und Könige sind typische Märchenfiguren.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_leicht_4",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Wie gehen die meisten Märchen aus?",
+     "answers": [
+      "Es bleibt offen",
+      "Alle sind traurig",
+      "Das Gute siegt",
+      "Das Böse gewinnt"
+     ],
+     "correct": 2,
+     "explanation": "Märchen haben fast immer ein glückliches Ende.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_leicht_5",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Welche Zahl kommt in Märchen besonders oft vor?",
+     "answers": [
+      "4",
+      "3",
+      "10",
+      "100"
+     ],
+     "correct": 1,
+     "explanation": "Drei Wünsche, drei Prüfungen, drei Brüder – die 3 ist eine magische Zahl.",
+     "topic": "maerchen"
+    }
+   ],
+   "mittel": [
+    {
+     "id": "mkk5l2u_mittel_1",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Was passiert in Märchen oft mit Figuren?",
+     "answers": [
+      "Sie fahren in den Urlaub",
+      "Sie bekommen ein Handy",
+      "Sie gehen zum Arzt",
+      "Sie werden verzaubert oder verwandelt"
+     ],
+     "correct": 3,
+     "explanation": "Zum Beispiel wird ein Prinz zum Frosch.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_mittel_2",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Was heißt: Gut und Böse sind klar verteilt?",
+     "answers": [
+      "Man weiß sofort, wer Held und wer Bösewicht ist",
+      "Niemand ist böse",
+      "Die Guten verlieren immer",
+      "Alle Figuren sind gleich"
+     ],
+     "correct": 0,
+     "explanation": "Im Märchen gibt es kaum Zwischentöne: die gute Tochter, die böse Stiefmutter.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_mittel_3",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Wo spielen Märchen oft?",
+     "answers": [
+      "Im Supermarkt",
+      "Im Wald, im Schloss, in einem fernen Land",
+      "In einer genannten Straße mit Hausnummer",
+      "Auf dem Mond"
+     ],
+     "correct": 1,
+     "explanation": "Die Orte sind allgemein und nicht genau bestimmt.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_mittel_4",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Was muss der Held im Märchen oft tun?",
+     "answers": [
+      "Einkaufen gehen",
+      "Prüfungen oder schwierige Aufgaben bestehen",
+      "Hausaufgaben machen",
+      "Nichts, alles passiert von selbst"
+     ],
+     "correct": 1,
+     "explanation": "Erst nach den Prüfungen kommt das glückliche Ende.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_mittel_5",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Welche Schlussformel gehört zum Märchen?",
+     "answers": [
+      "Bis morgen in der Schule!",
+      "Und wenn sie nicht gestorben sind, dann leben sie noch heute.",
+      "Ende der Durchsage.",
+      "Fortsetzung folgt."
+     ],
+     "correct": 1,
+     "explanation": "Das ist die bekannteste Schlussformel.",
+     "topic": "maerchen"
+    }
+   ],
+   "schwer": [
+    {
+     "id": "mkk5l2u_schwer_1",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welcher Text ist am ehesten ein Märchen?",
+     "answers": [
+      "Ein Ritter kämpfte im Jahr 778 bei einem Pass in den Pyrenäen.",
+      "Die Feuerwehr löschte am Montag einen Brand in der Hauptstraße.",
+      "Ein Fuchs kommt nicht an die Trauben und sagt, sie seien sauer.",
+      "Ein armer Müllerssohn erbt einen sprechenden Kater, der ihm zu einem Schloss verhilft."
+     ],
+     "correct": 3,
+     "explanation": "Sprechendes Tier und Aufstieg vom Armen zum Reichen: typisch Märchen (Der gestiefelte Kater). Der Fuchs ist eine Fabel, der Ritter eine Sage, die Feuerwehr ein Bericht.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_schwer_2",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Was unterscheidet ein Märchen von einer Fabel?",
+     "answers": [
+      "In Fabeln gibt es Zauberer, in Märchen nie",
+      "Fabeln sind immer länger als Märchen",
+      "Es gibt keinen Unterschied",
+      "Die Fabel endet mit einer Lehre, das Märchen mit einem glücklichen Ende"
+     ],
+     "correct": 3,
+     "explanation": "Fabeln wollen belehren, Märchen erzählen von Zauber und Glück.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_schwer_3",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Was unterscheidet ein Märchen von einer Sage?",
+     "answers": [
+      "Märchen spielen immer in Deutschland",
+      "In Sagen passiert nie etwas Übernatürliches",
+      "Sagen beginnen immer mit „Es war einmal“",
+      "Eine Sage nennt echte Orte oder Personen, ein Märchen nicht"
+     ],
+     "correct": 3,
+     "explanation": "Sagen haben einen wahren Kern, Märchen sind frei erfunden.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_schwer_4",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Warum heißen Märchenfiguren oft nur „die Königstochter“ oder „der Müller“?",
+     "answers": [
+      "Weil es nur eine Königstochter gab",
+      "Weil die Namen vergessen wurden",
+      "Weil Namen verboten waren",
+      "Sie stehen für typische Eigenschaften, nicht für echte Menschen"
+     ],
+     "correct": 3,
+     "explanation": "Märchenfiguren sind Typen: arm, reich, gut, böse.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l2u_schwer_5",
+     "category": "kurs_mk_k5_l2",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welches Merkmal gehört NICHT zum Märchen?",
+     "answers": [
+      "Eine genaue Jahreszahl und Ortsangabe",
+      "Magische Zahlen",
+      "Sprechende Tiere",
+      "Zauberei"
+     ],
+     "correct": 0,
+     "explanation": "Märchen bleiben bei Zeit und Ort unbestimmt.",
+     "topic": "maerchen"
+    }
+   ]
+  },
+  "test": [
+   {
+    "id": "mkk5l2_test_1",
+    "category": "kurs_mk_k5_l2",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Mit welchen Worten enden viele Märchen?",
+    "answers": [
+     "„Fortsetzung folgt.“",
+     "„…, dann leben sie noch heute.“",
+     "„Ende gut, alles schlecht.“",
+     "„Und die Moral von der Geschicht’ …“"
+    ],
+    "correct": 1,
+    "explanation": "„Und wenn sie nicht gestorben sind, dann leben sie noch heute.“",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l2_test_2",
+    "category": "kurs_mk_k5_l2",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Welche Figur ist eine typische Helferfigur?",
+    "answers": [
+     "Eine gute Fee",
+     "Der Wolf",
+     "Die böse Stiefmutter",
+     "Die Hexe"
+    ],
+    "correct": 0,
+    "explanation": "Helfer unterstützen den Helden, oft mit Zauberkraft.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l2_test_3",
+    "category": "kurs_mk_k5_l2",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Welche magische Zahl findest du bei Schneewittchen?",
+    "answers": [
+     "3 Zwerge",
+     "12 Zwerge",
+     "7 Zwerge",
+     "5 Zwerge"
+    ],
+    "correct": 2,
+    "explanation": "Schneewittchen lebt bei den sieben Zwergen.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l2_test_4",
+    "category": "kurs_mk_k5_l2",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Was ist typisch für den Ort im Märchen?",
+    "answers": [
+     "Er wird mit genauer Adresse genannt",
+     "Es gibt nie einen Ort",
+     "Er ist unbestimmt, z. B. „in einem großen Wald“",
+     "Er liegt immer in einer Großstadt"
+    ],
+    "correct": 2,
+    "explanation": "Märchenorte sind allgemein: Wald, Schloss, Brunnen.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l2_test_5",
+    "category": "kurs_mk_k5_l2",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Was kommt in einem Märchen vor?",
+    "answers": [
+     "Ein Zeitungsbericht",
+     "Eine Wettervorhersage",
+     "Ein Kochrezept",
+     "Ein sprechender Frosch"
+    ],
+    "correct": 3,
+    "explanation": "Sprechende Tiere sind typisch.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l2_test_6",
+    "category": "kurs_mk_k5_l2",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Wie oft versucht der Held in Märchen meistens etwas?",
+    "answers": [
+     "Zehnmal",
+     "Nur einmal",
+     "Zweimal",
+     "Dreimal"
+    ],
+    "correct": 3,
+    "explanation": "Die Drei ist die wichtigste Märchenzahl.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l2_test_7",
+    "category": "kurs_mk_k5_l2",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Woran erkennst du die Bösen im Märchen?",
+    "answers": [
+     "Es gibt keine Bösen",
+     "Sie tragen immer Grün",
+     "Sie sind immer klein",
+     "Sie handeln gemein, neidisch oder grausam"
+    ],
+    "correct": 3,
+    "explanation": "Das Böse zeigt sich durch die Taten der Figur.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l2_test_8",
+    "category": "kurs_mk_k5_l2",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Was ist eine Verwandlung im Märchen?",
+    "answers": [
+     "Ein Baum wächst",
+     "Ein Kind wird älter",
+     "Ein Mann zieht um",
+     "Ein Prinz wird in einen Frosch verzaubert"
+    ],
+    "correct": 3,
+    "explanation": "Durch Zauber wird jemand zu etwas anderem.",
+    "topic": "maerchen"
+   }
+  ],
+  "bestehenAb": 0.8
+ },
+ {
+  "id": "mk_k5_l3",
+  "kurs": "textknacker_maerchen_k5",
+  "order": 3,
+  "icon": "📚",
+  "title": "Grimm, Andersen & Co.",
+  "kurz": "Bekannte Märchen und ihre Erzähler",
+  "erklaerung": {
+   "intro": "Die <b>Brüder Grimm</b> (Jacob und Wilhelm) sammelten vor über 200 Jahren Märchen, die man sich erzählte. 1812 erschien der erste Band ihrer „Kinder- und Hausmärchen“. Solche überlieferten Märchen heißen <b>Volksmärchen</b>, z. B. Rotkäppchen, Hänsel und Gretel, Schneewittchen. Märchen, die sich ein Dichter selbst ausgedacht hat, heißen <b>Kunstmärchen</b> – etwa von <b>Hans Christian Andersen</b> aus Dänemark („Die kleine Meerjungfrau“, „Das hässliche Entlein“) oder von <b>Wilhelm Hauff</b> („Der kleine Muck“, „Kalif Storch“).",
+   "merksatz": "Volksmärchen: überliefert und gesammelt (Grimm). Kunstmärchen: von einem Dichter erfunden (Andersen, Hauff).",
+   "beispiele": [
+    "Brüder Grimm: Rotkäppchen, Rapunzel, Frau Holle, Der Froschkönig",
+    "Andersen: Des Kaisers neue Kleider, Die Prinzessin auf der Erbse",
+    "Hauff: Der kleine Muck, Das kalte Herz"
+   ]
+  },
+  "uebung": {
+   "leicht": [
+    {
+     "id": "mkk5l3u_leicht_1",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Wer hat viele deutsche Märchen gesammelt?",
+     "answers": [
+      "Die Brüder Löwenherz",
+      "Die sieben Zwerge",
+      "Goethe und Schiller",
+      "Die Brüder Grimm"
+     ],
+     "correct": 3,
+     "explanation": "Jacob und Wilhelm Grimm sammelten die „Kinder- und Hausmärchen“.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_leicht_2",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Wer begegnet im Wald dem Wolf?",
+     "answers": [
+      "Rapunzel",
+      "Frau Holle",
+      "Rotkäppchen",
+      "Aschenputtel"
+     ],
+     "correct": 2,
+     "explanation": "Rotkäppchen trifft den Wolf auf dem Weg zur Großmutter.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_leicht_3",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Wer hat lange Haare und lebt in einem Turm?",
+     "answers": [
+      "Rapunzel",
+      "Gretel",
+      "Rotkäppchen",
+      "Schneewittchen"
+     ],
+     "correct": 0,
+     "explanation": "„Rapunzel, Rapunzel, lass dein Haar herunter!“",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_leicht_4",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "In welchem Märchen gibt es ein Lebkuchenhaus?",
+     "answers": [
+      "Frau Holle",
+      "Der Froschkönig",
+      "Rumpelstilzchen",
+      "Hänsel und Gretel"
+     ],
+     "correct": 3,
+     "explanation": "Die Hexe lockt die Kinder mit einem Haus aus Lebkuchen.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_leicht_5",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Was verliert Aschenputtel auf der Treppe?",
+     "answers": [
+      "Ihren Hut",
+      "Einen Apfel",
+      "Einen Schuh",
+      "Einen Ring"
+     ],
+     "correct": 2,
+     "explanation": "Am Schuh erkennt der Prinz sie später wieder.",
+     "topic": "maerchen"
+    }
+   ],
+   "mittel": [
+    {
+     "id": "mkk5l3u_mittel_1",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Was ist ein Volksmärchen?",
+     "answers": [
+      "Ein Märchen aus der Zeitung",
+      "Ein Märchen über ein Volk",
+      "Ein Märchen mit Liedern",
+      "Ein Märchen, das lange mündlich weitererzählt wurde"
+     ],
+     "correct": 3,
+     "explanation": "Volksmärchen kennt man nicht von einem bestimmten Dichter.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_mittel_2",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Was ist ein Kunstmärchen?",
+     "answers": [
+      "Ein Märchen, das sich ein Dichter ausgedacht hat",
+      "Ein Märchen über Kunst",
+      "Ein besonders altes Märchen",
+      "Ein gemaltes Märchen"
+     ],
+     "correct": 0,
+     "explanation": "Zum Beispiel die Märchen von Andersen oder Hauff.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_mittel_3",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Aus welchem Land kam Hans Christian Andersen?",
+     "answers": [
+      "Schweden",
+      "Dänemark",
+      "Deutschland",
+      "Frankreich"
+     ],
+     "correct": 1,
+     "explanation": "Andersen war ein dänischer Dichter.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_mittel_4",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Welcher Name muss im Märchen erraten werden?",
+     "answers": [
+      "Rumpelstilzchen",
+      "Rapunzel",
+      "Rotkäppchen",
+      "Dornröschen"
+     ],
+     "correct": 0,
+     "explanation": "Die Königin muss den Namen des Männchens erraten.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_mittel_5",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Wer schläft hundert Jahre lang?",
+     "answers": [
+      "Aschenputtel",
+      "Schneewittchen",
+      "Dornröschen",
+      "Gretel"
+     ],
+     "correct": 2,
+     "explanation": "Dornröschen sticht sich an einer Spindel und fällt in einen hundertjährigen Schlaf.",
+     "topic": "maerchen"
+    }
+   ],
+   "schwer": [
+    {
+     "id": "mkk5l3u_schwer_1",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Wann erschien der erste Band der Grimm’schen „Kinder- und Hausmärchen“?",
+     "answers": [
+      "1912",
+      "2012",
+      "1812",
+      "1612"
+     ],
+     "correct": 2,
+     "explanation": "1812 – vor über 200 Jahren.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_schwer_2",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welches Märchen ist von Andersen?",
+     "answers": [
+      "Rotkäppchen",
+      "Hänsel und Gretel",
+      "Frau Holle",
+      "Das hässliche Entlein"
+     ],
+     "correct": 3,
+     "explanation": "Die anderen drei sind Märchen der Brüder Grimm.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_schwer_3",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welches Märchen ist von Wilhelm Hauff?",
+     "answers": [
+      "Der kleine Muck",
+      "Rapunzel",
+      "Die kleine Meerjungfrau",
+      "Schneewittchen"
+     ],
+     "correct": 0,
+     "explanation": "„Der kleine Muck“ ist ein Kunstmärchen von Hauff.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_schwer_4",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Was bekommt das fleißige Mädchen bei Frau Holle zur Belohnung?",
+     "answers": [
+      "Einen Prinzen",
+      "Einen Pechregen",
+      "Ein Schloss",
+      "Einen Goldregen"
+     ],
+     "correct": 3,
+     "explanation": "Die faule Schwester wird dagegen mit Pech übergossen.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l3u_schwer_5",
+     "category": "kurs_mk_k5_l3",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welches Märchen ist ein Kunstmärchen?",
+     "answers": [
+      "Des Kaisers neue Kleider",
+      "Hänsel und Gretel",
+      "Der Froschkönig",
+      "Rotkäppchen"
+     ],
+     "correct": 0,
+     "explanation": "Andersen hat es sich ausgedacht – die anderen sind Volksmärchen.",
+     "topic": "maerchen"
+    }
+   ]
+  },
+  "test": [
+   {
+    "id": "mkk5l3_test_1",
+    "category": "kurs_mk_k5_l3",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Wer sammelte die „Kinder- und Hausmärchen“?",
+    "answers": [
+     "Jacob und Wilhelm Grimm",
+     "Hans Christian Andersen",
+     "Wilhelm Hauff",
+     "Max und Moritz"
+    ],
+    "correct": 0,
+    "explanation": "Die Brüder Grimm.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l3_test_2",
+    "category": "kurs_mk_k5_l3",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Womit wird Schneewittchen vergiftet?",
+    "answers": [
+     "Mit einem Apfel",
+     "Mit einer Traube",
+     "Mit einer Kirsche",
+     "Mit einer Birne"
+    ],
+    "correct": 0,
+    "explanation": "Die böse Königin bringt ihr einen vergifteten Apfel.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l3_test_3",
+    "category": "kurs_mk_k5_l3",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Was soll die Müllerstochter bei Rumpelstilzchen spinnen?",
+    "answers": [
+     "Stroh zu Gold",
+     "Gras zu Silber",
+     "Wolle zu Seide",
+     "Gold zu Stroh"
+    ],
+    "correct": 0,
+    "explanation": "Das Männchen spinnt für sie Stroh zu Gold.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l3_test_4",
+    "category": "kurs_mk_k5_l3",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Was holt der Frosch der Königstochter aus dem Brunnen?",
+    "answers": [
+     "Ihren Schuh",
+     "Ihren Ring",
+     "Ihre goldene Kugel",
+     "Ihre Krone"
+    ],
+    "correct": 2,
+    "explanation": "Dafür verlangt er, ihr Freund zu sein.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l3_test_5",
+    "category": "kurs_mk_k5_l3",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Welches Märchen stammt von Andersen?",
+    "answers": [
+     "Frau Holle",
+     "Rapunzel",
+     "Rumpelstilzchen",
+     "Die Prinzessin auf der Erbse"
+    ],
+    "correct": 3,
+    "explanation": "Andersen schrieb die Geschichte von der Erbse unter den Matratzen.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l3_test_6",
+    "category": "kurs_mk_k5_l3",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Volks- oder Kunstmärchen: „Der kleine Muck“?",
+    "answers": [
+     "Kunstmärchen von Wilhelm Hauff",
+     "Eine Fabel",
+     "Volksmärchen der Brüder Grimm",
+     "Eine Sage"
+    ],
+    "correct": 0,
+    "explanation": "Hauff hat es sich ausgedacht.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l3_test_7",
+    "category": "kurs_mk_k5_l3",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Wer frisst im Märchen die Großmutter?",
+    "answers": [
+     "Der Bär",
+     "Die Hexe",
+     "Der Wolf",
+     "Der Fuchs"
+    ],
+    "correct": 2,
+    "explanation": "In „Rotkäppchen“ frisst der Wolf die Großmutter – der Jäger rettet sie.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l3_test_8",
+    "category": "kurs_mk_k5_l3",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Was streuen Hänsel und Gretel beim zweiten Mal auf den Weg?",
+    "answers": [
+     "Brotkrumen",
+     "Kieselsteine",
+     "Erbsen",
+     "Blätter"
+    ],
+    "correct": 0,
+    "explanation": "Beim ersten Mal Kieselsteine, beim zweiten Mal Brot – das fressen die Vögel.",
+    "topic": "maerchen"
+   }
+  ],
+  "bestehenAb": 0.8
+ },
+ {
+  "id": "mk_k5_l4",
+  "kurs": "textknacker_maerchen_k5",
+  "order": 4,
+  "icon": "✍️",
+  "title": "Ein Märchen schreiben",
+  "kurz": "Aufbau, Zeitform, wörtliche Rede",
+  "erklaerung": {
+   "intro": "Ein Märchen hat einen typischen <b>Aufbau</b>: 1. <b>Einleitung</b> mit Anfangsformel, Held und Ausgangslage. 2. Eine <b>Aufgabe oder ein Problem</b>. 3. <b>Hauptteil</b> mit Prüfungen, Helfern und Gegenspielern – oft dreimal, damit die Spannung steigt. 4. <b>Lösung</b>: Das Gute siegt. 5. <b>Schluss</b> mit glücklichem Ende und Schlussformel. Erzählt wird im <b>Präteritum</b> (ging, sprach, war). <b>Wörtliche Rede</b> macht es lebendig: Der Frosch sprach: „Was weinst du?“",
+   "merksatz": "Einleitung – Problem – Prüfungen – Lösung – glückliches Ende. Im Präteritum, mit wörtlicher Rede.",
+   "beispiele": [
+    "Einleitung: „Es war einmal eine arme Bauerntochter, die lebte mit ihrer Mutter am Rande des Waldes.“",
+    "Präteritum: gehen → ging, sprechen → sprach, finden → fand",
+    "Wörtliche Rede: Da sprach die Fee: „Du hast drei Wünsche frei.“"
+   ]
+  },
+  "uebung": {
+   "leicht": [
+    {
+     "id": "mkk5l4u_leicht_1",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "In welcher Zeitform erzählt man ein Märchen?",
+     "answers": [
+      "Futur",
+      "Präsens",
+      "Perfekt",
+      "Präteritum"
+     ],
+     "correct": 3,
+     "explanation": "Märchen erzählt man in der Vergangenheit: ging, sprach, war.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_leicht_2",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Was gehört in die Einleitung?",
+     "answers": [
+      "Anfangsformel, Held und Ausgangslage",
+      "Das glückliche Ende",
+      "Die Schlussformel",
+      "Die Lösung"
+     ],
+     "correct": 0,
+     "explanation": "Die Einleitung stellt vor, wer wo lebt.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_leicht_3",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Wie heißt „gehen“ im Präteritum?",
+     "answers": [
+      "ist gegangen",
+      "wird gehen",
+      "ging",
+      "geht"
+     ],
+     "correct": 2,
+     "explanation": "gehen – ging – gegangen.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_leicht_4",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Was steht am Schluss eines Märchens?",
+     "answers": [
+      "Das glückliche Ende",
+      "Die Anfangsformel",
+      "Die erste Prüfung",
+      "Die Ausgangslage"
+     ],
+     "correct": 0,
+     "explanation": "Am Schluss siegt das Gute.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_leicht_5",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "leicht",
+     "points": 5,
+     "question": "Welcher Satz ist wörtliche Rede?",
+     "answers": [
+      "Der König war reich.",
+      "Der König rief: „Bringt mir das Gold!“",
+      "Das Gold lag im Schloss.",
+      "Der König wollte Gold."
+     ],
+     "correct": 1,
+     "explanation": "Wörtliche Rede steht in Anführungszeichen.",
+     "topic": "maerchen"
+    }
+   ],
+   "mittel": [
+    {
+     "id": "mkk5l4u_mittel_1",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Was kommt nach der Einleitung?",
+     "answers": [
+      "Eine Aufgabe oder ein Problem",
+      "Die Überschrift",
+      "Die Schlussformel",
+      "Das glückliche Ende"
+     ],
+     "correct": 0,
+     "explanation": "Erst gibt es ein Problem, dann die Prüfungen.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_mittel_2",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Wie heißt „sprechen“ im Präteritum?",
+     "answers": [
+      "sprich",
+      "sprechte",
+      "sprach",
+      "gesprochen"
+     ],
+     "correct": 2,
+     "explanation": "sprechen – sprach – gesprochen.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_mittel_3",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Welcher Satz ist richtig geschrieben?",
+     "answers": [
+      "Die Fee sagte: „Du hast drei Wünsche frei.“",
+      "Die Fee sagte: „du hast drei Wünsche frei“.",
+      "Die Fee sagte „Du hast drei Wünsche frei.“",
+      "Die Fee sagte: Du hast drei Wünsche frei."
+     ],
+     "correct": 0,
+     "explanation": "Doppelpunkt, Anführungszeichen, großer Anfang, Punkt vor dem Schlusszeichen.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_mittel_4",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Was passiert im Hauptteil?",
+     "answers": [
+      "Der Held besteht Prüfungen und trifft Helfer und Gegner",
+      "Die Geschichte endet",
+      "Man stellt nur die Figuren vor",
+      "Man schreibt die Überschrift"
+     ],
+     "correct": 0,
+     "explanation": "Im Hauptteil steigt die Spannung.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_mittel_5",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "mittel",
+     "points": 10,
+     "question": "Welcher Satz steht im Präteritum?",
+     "answers": [
+      "Der Prinz findet den Schlüssel.",
+      "Der Prinz wird den Schlüssel finden.",
+      "Der Prinz hat den Schlüssel gefunden.",
+      "Der Prinz fand den Schlüssel."
+     ],
+     "correct": 3,
+     "explanation": "fand ist Präteritum von finden.",
+     "topic": "maerchen"
+    }
+   ],
+   "schwer": [
+    {
+     "id": "mkk5l4u_schwer_1",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welche Reihenfolge hat der Aufbau eines Märchens?",
+     "answers": [
+      "Prüfungen – Problem – Schluss – Lösung – Einleitung",
+      "Schluss – Einleitung – Lösung – Problem – Prüfungen",
+      "Einleitung – Problem – Prüfungen – Lösung – Schluss",
+      "Problem – Schluss – Einleitung – Prüfungen – Lösung"
+     ],
+     "correct": 2,
+     "explanation": "Vom Anfang über das Problem und die Prüfungen zum glücklichen Ende.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_schwer_2",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welcher Satz macht ein Märchen spannender?",
+     "answers": [
+      "Die Tür war braun.",
+      "Es passierte etwas.",
+      "Dann war da eine Tür.",
+      "Plötzlich knarrte die Tür, und eine dunkle Gestalt trat ein."
+     ],
+     "correct": 3,
+     "explanation": "Geräusche, „plötzlich“ und genaue Bilder erzeugen Spannung.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_schwer_3",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Warum gibt es im Märchen oft drei Prüfungen?",
+     "answers": [
+      "Das ist reiner Zufall",
+      "Damit das Märchen kürzer wird",
+      "Die Spannung steigt bis zum Höhepunkt",
+      "Weil drei die kleinste Zahl ist"
+     ],
+     "correct": 2,
+     "explanation": "Jede Prüfung ist schwerer als die vorige.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_schwer_4",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welches Verb passt? Die Hexe ___ einen Zaubertrank.",
+     "answers": [
+      "brauen",
+      "braute",
+      "braut",
+      "hat gebraut"
+     ],
+     "correct": 1,
+     "explanation": "Präteritum: brauen – braute.",
+     "topic": "maerchen"
+    },
+    {
+     "id": "mkk5l4u_schwer_5",
+     "category": "kurs_mk_k5_l4",
+     "area": "schule",
+     "grade": 5,
+     "subject": "deutsch",
+     "difficulty": "schwer",
+     "points": 15,
+     "question": "Welcher Märchenanfang ist am besten?",
+     "answers": [
+      "Es war einmal ein mutiges Mädchen, das lebte allein am Rande eines dunklen Waldes.",
+      "Am 5. März 2024 ging Lisa in Moers einkaufen.",
+      "Heute erzähle ich ein Märchen.",
+      "Ein Mädchen."
+     ],
+     "correct": 0,
+     "explanation": "Anfangsformel, Heldin und Ausgangslage – ohne genaues Datum und Ort.",
+     "topic": "maerchen"
+    }
+   ]
+  },
+  "test": [
+   {
+    "id": "mkk5l4_test_1",
+    "category": "kurs_mk_k5_l4",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "In welcher Zeitform steht ein Märchen?",
+    "answers": [
+     "Plusquamperfekt",
+     "Präteritum",
+     "Futur",
+     "Präsens"
+    ],
+    "correct": 1,
+    "explanation": "Erzählt wird im Präteritum.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l4_test_2",
+    "category": "kurs_mk_k5_l4",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Womit beginnt die Einleitung oft?",
+    "answers": [
+     "Mit „Es war einmal …“",
+     "Mit der Lösung",
+     "Mit dem Wort „Ende“",
+     "Mit dem Datum"
+    ],
+    "correct": 0,
+    "explanation": "Die Anfangsformel.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l4_test_3",
+    "category": "kurs_mk_k5_l4",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Wie heißt „finden“ im Präteritum?",
+    "answers": [
+     "fand",
+     "findete",
+     "gefunden",
+     "findet"
+    ],
+    "correct": 0,
+    "explanation": "finden – fand – gefunden.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l4_test_4",
+    "category": "kurs_mk_k5_l4",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Was gehört NICHT in ein Märchen?",
+    "answers": [
+     "Eine Prüfung",
+     "Ein genaues Datum wie „am 3. Mai 2024“",
+     "Ein Schloss",
+     "Eine Zauberin"
+    ],
+    "correct": 1,
+    "explanation": "Märchen nennen keine genaue Zeit.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l4_test_5",
+    "category": "kurs_mk_k5_l4",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Welcher Teil enthält das glückliche Ende?",
+    "answers": [
+     "Die Einleitung",
+     "Die erste Prüfung",
+     "Das Problem",
+     "Der Schluss"
+    ],
+    "correct": 3,
+    "explanation": "Am Schluss siegt das Gute.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l4_test_6",
+    "category": "kurs_mk_k5_l4",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Welche Zeichen setzt du bei wörtlicher Rede?",
+    "answers": [
+     "Nur Kommas",
+     "Klammern",
+     "Doppelpunkt und Anführungszeichen",
+     "Bindestriche"
+    ],
+    "correct": 2,
+    "explanation": "Er rief: „Hilfe!“",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l4_test_7",
+    "category": "kurs_mk_k5_l4",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Wie heißt „kommen“ im Präteritum?",
+    "answers": [
+     "kommt",
+     "gekommen",
+     "kam",
+     "kommte"
+    ],
+    "correct": 2,
+    "explanation": "kommen – kam – gekommen.",
+    "topic": "maerchen"
+   },
+   {
+    "id": "mkk5l4_test_8",
+    "category": "kurs_mk_k5_l4",
+    "area": "schule",
+    "grade": 5,
+    "subject": "deutsch",
+    "difficulty": "mittel",
+    "points": 10,
+    "question": "Was macht eine Helferfigur im Märchen?",
+    "answers": [
+     "Sie ist der Bösewicht",
+     "Sie unterstützt den Helden, z. B. mit einem Zaubermittel",
+     "Sie erzählt nur den Schluss",
+     "Sie schreibt die Überschrift"
+    ],
+    "correct": 1,
+    "explanation": "Helfer sind z. B. Feen, Zwerge oder sprechende Tiere.",
+    "topic": "maerchen"
    }
   ],
   "bestehenAb": 0.8

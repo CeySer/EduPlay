@@ -2,7 +2,8 @@
 //  EduPlay Hub – Eddi-Run
 //  Lauf-Spiel im Stil eines Endlos-Läufers: Eddi rennt über eine
 //  Heftseite auf dem Schreibtisch. 3 Bahnen, Sterne sammeln,
-//  Radiergummis überspringen, Bücherstapeln ausweichen.
+//  Radiergummis überspringen, unter Linealen durchrutschen, Bücherstapeln ausweichen.
+//  „Nur spielen“ kostet Coins (PREIS Coins = MINUTEN Minuten Spielzeit).
 //  Modus „Lernen“: Kopfrechen-Aufgabe oben, Eddi läuft durch das
 //  Tor mit der richtigen Antwort (Aufgaben aus kopfrechnen.js).
 //  Modus „Nur spielen“: ohne Aufgaben, ohne XP.
@@ -66,7 +67,7 @@
             b.id = "er-kachel"; b.setAttribute("onclick", "EddiRun.oeffne()");
             b.className = kopf.className;
             b.style.background = "linear-gradient(140deg,#2f5d50,#3f7a63)";
-            b.innerHTML = `<span class="shrink-0" style="display:flex">${eule(40)}</span><span><span class="block text-base font-black">Eddi-Run</span><span class="block text-xs font-bold" style="color:rgba(255,255,255,.75)">Laufen, springen, durchs richtige Tor</span></span>`;
+            b.innerHTML = `<span class="shrink-0" style="display:flex">${eule(40)}</span><span><span class="block text-base font-black">Eddi-Run</span><span class="block text-xs font-bold" style="color:rgba(255,255,255,.75)">Laufen, springen, rutschen, rechnen</span></span>`;
             kopf.insertAdjacentElement("afterend", b);
         }
     }
@@ -94,6 +95,21 @@
         const s = l.find(x => x.kl === g) || l[0];
         return s ? s.id : null;
     }
+    const PREIS = 15, MINUTEN = 10;
+    const spieler = () => (typeof currentPlayer !== "undefined" && currentPlayer) ? currentPlayer : null;
+    function restMs() { const p = spieler(); if (!p) return 1; return Math.max(0, (Number(p.eddiRunBis) || 0) - Date.now()); }
+    function frei() { return restMs() > 0; }
+    function restText() { const m = Math.ceil(restMs() / 60000); return m <= 1 ? "weniger als 1 Minute" : m + " Minuten"; }
+    function kaufen() {
+        const p = spieler(); if (!p) return startSeite();
+        if ((p.coins || 0) < PREIS) { try { showToast("Dir fehlen noch " + (PREIS - (p.coins || 0)) + " Coins. Im Lernmodus verdienst du welche!", "error"); } catch (x) { } return; }
+        p.coins = (p.coins || 0) - PREIS;
+        p.eddiRunBis = Math.max(Date.now(), Number(p.eddiRunBis) || 0) + MINUTEN * 60000;
+        try { savePlayerProgress(); } catch (x) { }
+        try { if (typeof updateMenuGamification === "function") updateMenuGamification(); } catch (x) { }
+        sfx("coin");
+        startSeite();
+    }
     function rekordKey(modus, st) { return "eddiRun:" + ich() + ":" + modus + (modus === "lernen" ? ":" + st : ""); }
     function rekord(modus, st) { try { return Number(localStorage.getItem(rekordKey(modus, st))) || 0; } catch (x) { return 0; } }
 
@@ -114,17 +130,20 @@
 <div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('lernen')">Zurück</button><span class="text-sm font-bold text-gray-400">Eddi-Run</span></div>
 <div class="er-karte" style="background:linear-gradient(160deg,#2f5d50,#24493f);border-color:#3f7a63;color:#fff;display:flex;gap:14px;align-items:center">
  <div style="flex:none">${eule(78)}</div>
- <div><div class="er-h">Eddi-Run</div><div class="er-sub" style="color:rgba(255,255,255,.8);margin-top:6px">Lauf über die Heftseite, sammle Sterne und spring über Radiergummis.${cfg.modus === "lernen" ? " Lauf durch das Tor mit der richtigen Antwort." : ""}</div></div>
+ <div><div class="er-h">Eddi-Run</div><div class="er-sub" style="color:rgba(255,255,255,.8);margin-top:6px">Lauf über die Heftseite, sammle Sterne, spring über Radiergummis und rutsch unter Linealen durch.${cfg.modus === "lernen" ? " Lauf durch das Tor mit der richtigen Antwort." : ""}</div></div>
 </div>
 <div class="er-karte">
  <div class="er-grid2">
-  <div class="er-modus ${cfg.modus === "lernen" ? "an" : ""}" onclick="EddiRun._modus('lernen')">🧮 Lernen<small>Aufgaben lösen · gibt XP</small></div>
-  <div class="er-modus ${cfg.modus === "spielen" ? "an" : ""}" onclick="EddiRun._modus('spielen')">🎮 Nur spielen<small>ohne Aufgaben</small></div>
+  <div class="er-modus ${cfg.modus === "lernen" ? "an" : ""}" onclick="EddiRun._modus('lernen')">🧮 Lernen<small>Aufgaben lösen · gibt XP und Coins</small></div>
+  <div class="er-modus ${cfg.modus === "spielen" ? "an" : ""}" onclick="EddiRun._modus('spielen')">🎮 Nur spielen<small>kostet ${PREIS} 🪙 für ${MINUTEN} Min.</small></div>
  </div>
  ${cfg.modus === "lernen" ? `<div class="er-lbl">Aufgaben</div><div class="er-grid2">${l.map(s => `<div class="er-chip ${s.id === cfg.stufe ? "an" : ""}" onclick="EddiRun._stufe('${s.id}')">${s.icon} ${e(s.titel)}</div>`).join("")}</div>` : ""}
- <div class="er-sub" style="margin-top:14px">Wischen oder tippen: links oder rechts. Nach oben wischen: springen. Am PC mit den Pfeiltasten.</div>
+ <div class="er-sub" style="margin-top:14px">Wischen oder tippen: links oder rechts. Nach oben wischen: springen. Nach unten wischen: rutschen. Am PC mit den Pfeiltasten.</div>
  ${rek ? `<div class="er-sub" style="margin-top:6px;font-weight:800">🏆 Dein Rekord: ${rek.toLocaleString("de-DE")} Punkte</div>` : ""}
- <button class="er-start" onclick="EddiRun._los()">Los geht's!</button>
+ ${cfg.modus === "spielen" && spieler() ? (frei()
+    ? `<div class="er-sub" style="margin-top:6px;font-weight:800">⏱ Spielzeit übrig: ${restText()}</div><button class="er-start" onclick="EddiRun._los()">Los geht's!</button>`
+    : `<div class="er-sub" style="margin-top:6px;font-weight:800">🪙 Du hast ${(spieler().coins || 0).toLocaleString("de-DE")} Coins.</div><button class="er-start" onclick="EddiRun._kaufen()">${MINUTEN} Minuten für ${PREIS} 🪙 freischalten</button>`)
+  : `<button class="er-start" onclick="EddiRun._los()">Los geht's!</button>`}
 </div>`;
     }
 
@@ -134,6 +153,7 @@
     function los() {
         stopp();
         const lernen = cfg.modus === "lernen" && cfg.stufe && stufeVon(cfg.stufe);
+        if (!lernen && !frei()) return startSeite();
         root().innerHTML = `<div class="er-buehne" id="er-buehne"><canvas id="er-canvas"></canvas>
 <button class="er-knopf" style="right:10px" onclick="EddiRun._pause()" aria-label="Pause">⏸</button>
 <div id="er-ueber"></div></div>`;
@@ -148,7 +168,7 @@
             ctx, W, H, HY: H * 0.27, PY: H * 0.86, RB: W * 0.47,
             lernen: !!lernen, stufe: cfg.stufe, modus: lernen ? "lernen" : "spielen",
             speed: lernen ? 8 : 10, vmax: lernen ? 14 : 22, dist: 0, spawnIn: 14, frageIn: 18,
-            ents: [], lane: 0, laneX: 0, sprung: 0, herzen: 3, schutz: 0, sterne: 0, punkte: 0,
+            ents: [], lane: 0, laneX: 0, sprung: 0, rutsch: 0, herzen: 3, schutz: 0, sterne: 0, punkte: 0,
             richtig: 0, falsch: 0, frage: null, banner: null, zeit: 0, wackel: 0, pause: false, ende: false,
             kreide: kreideBild(W, H * 0.27), letzt: performance.now()
         };
@@ -172,6 +192,7 @@
             if (!aktiv || !G || G.pause || G.ende) return; aktiv = false;
             const dx = ev.clientX - sx, dy = ev.clientY - sy;
             if (Math.abs(dy) > Math.abs(dx) && dy < -25) return springen();
+            if (Math.abs(dy) > Math.abs(dx) && dy > 25) return rutschen();
             if (Math.abs(dx) > 25) return wechsel(dx > 0 ? 1 : -1);
             const r = c.getBoundingClientRect();
             if (Math.abs(dy) > 25) return;
@@ -184,12 +205,14 @@
                 if (ev.key === "ArrowLeft") { wechsel(-1); ev.preventDefault(); }
                 else if (ev.key === "ArrowRight") { wechsel(1); ev.preventDefault(); }
                 else if (ev.key === "ArrowUp" || ev.key === " ") { springen(); ev.preventDefault(); }
+ else if (ev.key === "ArrowDown") { rutschen(); ev.preventDefault(); }
                 else if (ev.key === "Escape" || ev.key === "p") pause();
             });
         }
     }
     function wechsel(r) { if (!G || G.pause) return; const n = Math.max(-1, Math.min(1, G.lane + r)); if (n !== G.lane) { G.lane = n; sfx("tap"); } }
-    function springen() { if (!G || G.pause || G.sprung > 0) return; G.sprung = 0.0001; }
+    function springen() { if (!G || G.pause || G.sprung > 0) return; G.rutsch = 0; G.sprung = 0.0001; }
+    function rutschen() { if (!G || G.pause || G.rutsch > 0) return; G.sprung = 0; G.rutsch = 0.0001; sfx("tap"); }
 
     // Aufgaben
     function neueFrage() {
@@ -212,7 +235,7 @@
     function spawnReihe() {
         const frei = [-1, 0, 1];
         const hindernis = pick(frei);
-        const art = Math.random() < 0.55 ? "radierer" : "buecher";
+        const zz = Math.random(), art = zz < 0.4 ? "radierer" : zz < 0.7 ? "lineal" : "buecher";
         G.ents.push({ typ: art, lane: hindernis, z: ZF });
         if (Math.random() < 0.35 && G.speed > 11) {
             const zweite = pick(frei.filter(x => x !== hindernis));
@@ -239,6 +262,7 @@
         g.dist += dz; g.punkte += dz * 1;
         g.laneX += (g.lane - g.laneX) * Math.min(1, dt * 14);
         if (g.sprung > 0) { g.sprung += dt / 0.72; if (g.sprung >= 1) g.sprung = 0; }
+        if (g.rutsch > 0) { g.rutsch += dt / 0.8; if (g.rutsch >= 1) g.rutsch = 0; }
         if (g.schutz > 0) g.schutz -= dt;
         if (g.wackel > 0) g.wackel -= dt;
         if (g.banner && g.banner.bis && g.zeit > g.banner.bis) g.banner = null;
@@ -260,6 +284,7 @@
         }
         // bewegen & treffen
         const springtHoch = g.sprung > 0.12 && g.sprung < 0.88;
+        const liegt = g.rutsch > 0.03 && g.rutsch < 0.95;
         const meine = Math.round(g.laneX);
         for (const x of g.ents) {
             x.z -= dz;
@@ -280,6 +305,7 @@
             if (x.lane !== meine) continue;
             if (x.typ === "stern") { x.erl = true; g.sterne++; g.punkte += 10; sfx("coin"); continue; }
             if (x.typ === "radierer" && springtHoch) { x.erl = true; continue; }
+            if (x.typ === "lineal" && liegt) { x.erl = true; continue; }
             if (x.z < 0.5) { x.erl = true; treffer(false); }
         }
         g.ents = g.ents.filter(x => x.z > -2 && !(x.erl && x.typ === "stern"));
@@ -363,6 +389,20 @@
             runde(ctx, cx - w / 2, y - h, w * 0.55, h, h * 0.25, F.radierer);
             runde(ctx, cx - w / 2 + w * 0.55, y - h, w * 0.45, h, h * 0.25, F.radiererBlau);
             ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(cx - w / 2 + 3, y - h + 3, w - 6, h * 0.18);
+        } else if (x.typ === "lineal") {
+            const cx = laneX(x.lane, p), w = U * 0.95, hS = U * 0.62, sw = U * 0.1;
+            ctx.fillStyle = "rgba(0,0,0,.12)"; ctx.beginPath(); ctx.ellipse(cx, y, w * 0.55, U * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+            for (const sx of [cx - w / 2 + sw * 0.6, cx + w / 2 - sw * 0.6]) {
+                ctx.fillStyle = F.stift; ctx.fillRect(sx - sw / 2, y - hS, sw, hS);
+                ctx.fillStyle = F.stiftDunkel; ctx.fillRect(sx - sw / 2, y - hS, sw * 0.3, hS);
+                ctx.fillStyle = "#c0c4cc"; ctx.fillRect(sx - sw / 2, y - hS - sw * 0.35, sw, sw * 0.35);
+                ctx.fillStyle = F.radierer; ctx.fillRect(sx - sw / 2, y - hS - sw * 0.8, sw, sw * 0.45);
+            }
+            const lh = U * 0.17, ly = y - hS - sw * 0.8 - lh;
+            runde(ctx, cx - w / 2 - U * 0.05, ly, w + U * 0.1, lh, lh * 0.2, "rgba(255,244,200,.97)");
+            ctx.strokeStyle = "#c9a227"; ctx.lineWidth = Math.max(1, U * 0.012); rr(ctx, cx - w / 2 - U * 0.05, ly, w + U * 0.1, lh, lh * 0.2); ctx.stroke();
+            ctx.strokeStyle = "#5b4a1a"; ctx.lineWidth = Math.max(0.6, U * 0.008);
+            for (let i = 0; i <= 20; i++) { const tx = cx - w / 2 + (w * i) / 20, th = i % 5 === 0 ? lh * 0.5 : lh * 0.25; ctx.beginPath(); ctx.moveTo(tx, ly); ctx.lineTo(tx, ly + th); ctx.stroke(); }
         } else if (x.typ === "buecher") {
             const cx = laneX(x.lane, p), w = U * 0.8;
             const farben = ["#e64980", "#4dabf7", "#51cf66", "#fab005"];
@@ -393,23 +433,36 @@
         if (g.schutz > 0 && Math.floor(g.zeit * 12) % 2 === 0) return;
         const cx = laneX(g.laneX, p), boden = proj(0).y;
         const hoch = g.sprung > 0 ? Math.sin(Math.PI * g.sprung) * g.H * 0.17 : 0;
-        const wipp = g.sprung > 0 ? 0 : Math.abs(Math.sin(g.zeit * 14)) * U * 0.05;
-        const s = U * 0.85, top = boden - s * 1.05 - hoch - wipp;
-        ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(cx, boden, s * 0.35 * (1 - hoch / g.H), s * 0.08, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.save(); ctx.translate(cx - s / 2, top); ctx.scale(s / 100, s / 100);
-        const bein = g.sprung > 0 ? 0 : Math.sin(g.zeit * 14) * 6;
-        ctx.fillStyle = F.schnabel;
-        el(ctx, 40, 103 + bein, 8, 4); el(ctx, 60, 103 - bein, 8, 4);
-        ctx.fillStyle = F.euleDunkel; tri(ctx, 22, 30, 18, 8, 36, 22); tri(ctx, 78, 30, 82, 8, 64, 22);
+        const liegt = g.rutsch > 0;
+        const lauf = g.sprung > 0 || liegt ? 0 : Math.sin(g.zeit * 14);
+        const wipp = g.sprung > 0 || liegt ? 0 : Math.abs(lauf) * U * 0.05;
+        const s = U * 0.85;
+        const sx = liegt ? 1.18 : 1, sy = liegt ? 0.5 : 1;
+        ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(cx, boden, s * 0.38 * sx * (1 - hoch / g.H), s * 0.08, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.translate(cx, boden - hoch - wipp); ctx.scale(s / 100 * sx, s / 100 * sy);
+        ctx.rotate((g.lane - g.laneX) * 0.25); ctx.translate(-50, -107);
+        // Füße
+        if (!liegt) { ctx.fillStyle = F.schnabel; el(ctx, 40, 104 + lauf * 5, 8, 4); el(ctx, 60, 104 - lauf * 5, 8, 4); }
+        // Schwanzfedern
+        ctx.fillStyle = F.euleDunkel; ctx.beginPath(); ctx.moveTo(38, 92); ctx.lineTo(50, 108); ctx.lineTo(62, 92); ctx.closePath(); ctx.fill();
+        // Ohrbüschel, Körper, Hinterkopf
+        tri(ctx, 22, 30, 18, 8, 36, 22); tri(ctx, 78, 30, 82, 8, 64, 22);
         ctx.fillStyle = F.eule; el(ctx, 50, 64, 36, 40);
-        ctx.fillStyle = F.euleDunkel; const fl = g.sprung > 0 ? -14 : Math.sin(g.zeit * 14) * 4;
-        el(ctx, 16, 66 + fl, 8, 20); el(ctx, 84, 66 - fl, 8, 20);
-        ctx.fillStyle = F.bauch; el(ctx, 50, 76, 22, 24);
-        ctx.fillStyle = "#c98a55"; el(ctx, 38, 47, 15, 15); el(ctx, 62, 47, 15, 15);
-        ctx.fillStyle = "#fff"; el(ctx, 38, 47, 11, 11); el(ctx, 62, 47, 11, 11);
-        ctx.fillStyle = "#2a1a10"; el(ctx, 39 + g.laneX * 2, 46, 6, 6); el(ctx, 63 + g.laneX * 2, 46, 6, 6);
-        ctx.fillStyle = F.schnabel; tri(ctx, 45, 57, 55, 57, 50, 66);
-        ctx.fillStyle = F.hut; ctx.beginPath(); ctx.moveTo(22, 22); ctx.lineTo(50, 10); ctx.lineTo(78, 22); ctx.lineTo(50, 34); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#9a5e33"; el(ctx, 50, 42, 30, 22);
+        // Federmuster auf dem Rücken
+        ctx.strokeStyle = "#c98a55"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+        for (const [fx, fy] of [[40, 66], [60, 66], [50, 76], [36, 84], [64, 84], [50, 90], [50, 58]]) { ctx.beginPath(); ctx.moveTo(fx - 5, fy - 3); ctx.lineTo(fx, fy + 2); ctx.lineTo(fx + 5, fy - 3); ctx.stroke(); }
+        // Flügel
+        const fl = g.sprung > 0 ? 0.9 : liegt ? 1.3 : lauf * 0.18;
+        ctx.fillStyle = F.euleDunkel;
+        ctx.save(); ctx.translate(18, 52); ctx.rotate(fl); el(ctx, 0, 14, 9, 22); ctx.restore();
+        ctx.save(); ctx.translate(82, 52); ctx.rotate(-fl); el(ctx, 0, 14, 9, 22); ctx.restore();
+        // Doktorhut von hinten mit Quaste
+        ctx.fillStyle = "#4f46e5"; runde(ctx, 34, 20, 32, 12, 4, "#4f46e5");
+        ctx.fillStyle = F.hut; ctx.beginPath(); ctx.moveTo(20, 20); ctx.lineTo(50, 9); ctx.lineTo(80, 20); ctx.lineTo(50, 27); ctx.closePath(); ctx.fill();
+        const q = Math.sin(g.zeit * 9) * 3 + (g.laneX - g.lane) * 18;
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(50, 17); ctx.lineTo(76 + q * 0.3, 22); ctx.lineTo(78 + q, 36); ctx.stroke();
+        ctx.fillStyle = "#facc15"; el(ctx, 78 + q, 38, 3, 5);
         ctx.restore();
     }
     function hud() {
@@ -469,7 +522,8 @@
  <div style="margin-top:12px;text-align:left">
   <div class="er-zeile"><span>Sterne</span><span>★ ${g.sterne}</span></div>
   ${g.lernen ? `<div class="er-zeile"><span>Richtige Tore</span><span>${g.richtig}</span></div><div class="er-zeile"><span>Falsche Tore</span><span>${g.falsch}</span></div>` : ""}
-  ${xp ? `<div class="er-zeile"><span>XP</span><span>+${xp}</span></div>` : ""}
+  ${xp ? `<div class="er-zeile"><span>XP und Coins</span><span>+${xp}</span></div>` : ""}
+  ${!g.lernen && spieler() ? `<div class="er-zeile"><span>Spielzeit übrig</span><span>${frei() ? restText() : "abgelaufen"}</span></div>` : ""}
  </div>
  <button class="er-start" onclick="EddiRun._los()">Nochmal</button>
  <button class="er-btn2" onclick="EddiRun._startSeite()">Zur Auswahl</button></div></div>`;
@@ -477,7 +531,7 @@
 
     window.EddiRun = {
         oeffne,
-        _startSeite: startSeite, _los: los, _pause: pause,
+        _startSeite: startSeite, _los: los, _pause: pause, _kaufen: kaufen,
         _modus: (m) => { cfg.modus = m; merke(); startSeite(); },
         _stufe: (id) => { cfg.stufe = id; merke(); startSeite(); },
         _test: () => G

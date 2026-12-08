@@ -14,6 +14,7 @@
     const $ = (id) => document.getElementById(id);
     const e = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     const sfx = (n) => { try { if (typeof SFX !== "undefined" && SFX[n]) SFX[n](); } catch (x) { } };
+    const PREIS = 15, MINUTEN = 10;
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const pick = (a) => a[Math.floor(Math.random() * a.length)];
     const zahl = (n) => (Math.round(n * 1000) / 1000).toLocaleString("de-DE");
@@ -61,14 +62,16 @@
             const d = document.createElement("div"); d.id = "view-eddirun"; d.className = "view hidden space-y-3"; d.innerHTML = '<div id="er-root"></div>';
             eltern.appendChild(d);
         }
-        const kopf = document.querySelector('#view-lernen button[onclick="kopfOeffnen()"]');
-        if (kopf && !$("er-kachel")) {
+        const alt = document.querySelector("#view-lernen #er-kachel"); if (alt) alt.remove();
+        const rw = $("view-rewards");
+        if (rw && !$("er-kachel")) {
             const b = document.createElement("button");
             b.id = "er-kachel"; b.setAttribute("onclick", "EddiRun.oeffne()");
-            b.className = kopf.className;
+            b.className = "w-full flex items-center gap-4 p-5 rounded-2xl text-white text-left shadow-lg transition hover:scale-[1.02]";
             b.style.background = "linear-gradient(140deg,#2f5d50,#3f7a63)";
-            b.innerHTML = `<span class="shrink-0" style="display:flex">${eule(40)}</span><span><span class="block text-base font-black">Eddi-Run</span><span class="block text-xs font-bold" style="color:rgba(255,255,255,.75)">Laufen, springen, rutschen, rechnen</span></span>`;
-            kopf.insertAdjacentElement("afterend", b);
+            b.innerHTML = `<span class="shrink-0" style="display:flex">${eule(44)}</span><span><span class="block text-lg font-black">Eddi-Run</span><span class="block text-xs font-bold" style="color:rgba(255,255,255,.8)">Rechnen und laufen: gratis · Nur spielen: ${MINUTEN} Min. für ${PREIS} 🪙</span></span>`;
+            const zurueck = rw.querySelector("button");
+            if (zurueck) zurueck.insertAdjacentElement("afterend", b); else rw.prepend(b);
         }
     }
 
@@ -95,7 +98,6 @@
         const s = l.find(x => x.kl === g) || l[0];
         return s ? s.id : null;
     }
-    const PREIS = 15, MINUTEN = 10;
     const spieler = () => (typeof currentPlayer !== "undefined" && currentPlayer) ? currentPlayer : null;
     function restMs() { const p = spieler(); if (!p) return 1; return Math.max(0, (Number(p.eddiRunBis) || 0) - Date.now()); }
     function frei() { return restMs() > 0; }
@@ -127,7 +129,7 @@
         if (cfg.stufe && !l.some(s => s.id === cfg.stufe)) { const s = stufeVon(cfg.stufe); if (s) l.unshift(s); }
         const rek = rekord(cfg.modus, cfg.stufe);
         root().innerHTML = `
-<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('lernen')">Zurück</button><span class="text-sm font-bold text-gray-400">Eddi-Run</span></div>
+<div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('rewards')">Zurück</button><span class="text-sm font-bold text-gray-400">Eddi-Run</span></div>
 <div class="er-karte" style="background:linear-gradient(160deg,#2f5d50,#24493f);border-color:#3f7a63;color:#fff;display:flex;gap:14px;align-items:center">
  <div style="flex:none">${eule(78)}</div>
  <div><div class="er-h">Eddi-Run</div><div class="er-sub" style="color:rgba(255,255,255,.8);margin-top:6px">Lauf über die Heftseite, sammle Sterne, spring über Radiergummis und rutsch unter Linealen durch.${cfg.modus === "lernen" ? " Lauf durch das Tor mit der richtigen Antwort." : ""}</div></div>

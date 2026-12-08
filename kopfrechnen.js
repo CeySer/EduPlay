@@ -53,6 +53,15 @@
             if (Math.random() < 0.5) { const n = pick([rnd(2, 25), rnd(10, 50)]); return { t: "Das Doppelte von " + n, l: 2 * n }; }
             const n = 2 * pick([rnd(1, 25), rnd(10, 50)]); return { t: "Die Hälfte von " + n, l: n / 2 };
         } },
+        { id: "k2_tafel", kl: 2, icon: "🔟", titel: "Hundertertafel: rechts, links, oben, unten", gen: function () {
+            for (;;) {
+                const n = rnd(1, 100), t = rnd(0, 3);
+                if (t === 0 && n % 10 !== 0) return { t: "Rechts neben " + n, l: n + 1 };
+                if (t === 1 && n % 10 !== 1) return { t: "Links neben " + n, l: n - 1 };
+                if (t === 2 && n <= 90) return { t: "Unter der " + n, l: n + 10 };
+                if (t === 3 && n > 10) return { t: "Über der " + n, l: n - 10 };
+            }
+        } },
         { id: "k2_nachbar", kl: 2, icon: "↔️", titel: "Vorgänger & Nachfolger", gen: function () {
             const t = rnd(0, 3), ueber = Math.random() < 0.35;
             if (t === 0) { const n = ueber ? rnd(1, 9) * 10 - 1 : rnd(1, 98); return { t: "Nachfolger von " + n, l: n + 1 }; }

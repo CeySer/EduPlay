@@ -73,7 +73,7 @@ window.FRAGEN_VERZEICHNIS = [
   { datei: "fragen/klasse1/questions_k1_englisch.js", name: "K1_ENGLISCH_QUESTIONS", n: 50, kat: ["k1_englisch"] },
   { datei: "fragen/klasse2/questions_k2_deutsch.js", name: "K2_DEUTSCH_QUESTIONS", n: 150, kat: ["k2_deutsch"] },
   { datei: "fragen/klasse2/questions_k2_englisch.js", name: "K2_ENGLISCH_QUESTIONS", n: 70, kat: ["k2_englisch"] },
-  { datei: "fragen/klasse2/questions_k2_mathe.js", name: "K2_MATHE_QUESTIONS", n: 130, kat: ["k2_mathe"] },
+  { datei: "fragen/klasse2/questions_k2_mathe.js", name: "K2_MATHE_QUESTIONS", n: 157, kat: ["k2_mathe"] },
   { datei: "fragen/klasse2/questions_k2_sachunterricht.js", name: "K2_SACHUNTERRICHT_QUESTIONS", n: 120, kat: ["k2_sachunterricht"] },
   { datei: "fragen/klasse3/questions_k3_deutsch.js", name: "K3_DEUTSCH_QUESTIONS", n: 145, kat: ["k3_deutsch"] },
   { datei: "fragen/klasse3/questions_k3_englisch.js", name: "K3_ENGLISCH_QUESTIONS", n: 140, kat: ["k3_englisch"] },

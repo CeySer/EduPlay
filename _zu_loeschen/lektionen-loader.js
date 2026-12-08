@@ -18,7 +18,7 @@
     // Reihenfolge zählt: lektionen.js legt KURSE und LEKTIONEN an,
     // die Zusatzdateien hängen danach nur noch an.
     var DATEIEN = [
-        "lektionen.js?v=3.37",
+        "lektionen.js?v=3.38",
         "lektionen_formen_k1k2.js?v=7",
         "lektionen_grundschule_k1k4.js?v=8",
         "lektionen_grundschule_k1k4_teil2.js?v=5",
@@ -104,6 +104,7 @@
         "lektionen_k5_rest_mathe.js?v=1",
         "lektionen_k5_rest_deutsch.js?v=1",
         "lektionen_k5_rest_englisch.js?v=1",
+        "lektionen_k5_zusatz.js?v=3",
         "lektionen_k6_neu_mathe.js?v=1",
         "lektionen_k6_neu_deutsch.js?v=1",
         "lektionen_k6_neu_englisch.js?v=1",

@@ -21,8 +21,12 @@
         senf: { m: "#e8b33f", d: "#cc9628", l: "#f4ca62", a: "#4fae9b" },
         rosa: { m: "#ef8fb0", d: "#d77299", l: "#f6aec7", a: "#7c6cf0" },
         gruen: { m: "#58b487", d: "#41976d", l: "#7bc9a1", a: "#f2906c" },
-        lila: { m: "#8f7cf0", d: "#7462d6", l: "#ab9cf6", a: "#ffcf3f" }
+        lila: { m: "#8f7cf0", d: "#7462d6", l: "#ab9cf6", a: "#ffcf3f" },
+        mint: { m: "#7cc4b0", d: "#5aa894", l: "#a3dccb", a: "#ef8fb0" },
+        weiss: { m: "#f1eee8", d: "#d3ccc0", l: "#fffaf0", a: "#7cc4b0" },
+        holz: { m: "#c98b5a", d: "#a8693d", l: "#dca677", a: "#ffcf3f" }
     };
+    const FARBFOLGE = ["mint", "rosa", "blau", "senf", "lila", "gruen", "weiss", "holz"];
     const HOLZ = "#c98b5a", HOLZD = "#a8693d", HOLZL = "#dca677";
 
     // ---------------- Zeichnungen ----------------
@@ -56,12 +60,12 @@ ${GLANZ("M14 64 Q25 58 36 64", 5)}${GLANZ("M264 64 Q275 58 286 64", 5)}`,
 
         stehlampe: () => `
 <defs><radialGradient id="mh-glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
-<ellipse class="mh-schein" cx="45" cy="110" rx="58" ry="52" fill="url(#mh-glow)"/>
+<ellipse class="mh-schein mh-an" cx="45" cy="110" rx="58" ry="52" fill="url(#mh-glow)"/>
 <ellipse cx="45" cy="262" rx="32" ry="8" fill="#5c5f73" ${S}/>
 <rect x="41" y="80" width="8" height="182" fill="#83869a" ${S3}/>
 <path d="M14 84 L76 84 L62 16 L28 16 Z" fill="#ffd98a" ${S}/>
 <path d="M33 22 L22 78" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
-<path d="M16 76 L74 76" stroke="#e8b85a" stroke-width="4"/>`,
+<path d="M16 76 L74 76" stroke="#e8b85a" stroke-width="4"/><path class="mh-aus" d="M14 84 L76 84 L62 16 L28 16 Z" fill="#3d2b29" opacity=".3"/>`,
 
         pflanze: () => {
             const blatt = (x, y, r, s) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0 C -34 -8 -44 -52 0 -78 C 44 -52 34 -8 0 0Z" fill="#3fa36c" ${S}/><path d="M0 -6 L0 -68 M0 -24 L-20 -36 M0 -40 L18 -52 M0 -52 L-14 -62" stroke="#2c7d51" stroke-width="3.5" stroke-linecap="round" fill="none"/></g>`;
@@ -95,8 +99,8 @@ ${GLANZ("M14 12 L14 228", 4)}`;
 <rect x="98" y="98" width="24" height="12" fill="#2c2f3a"/><rect x="80" y="108" width="60" height="9" rx="4" fill="#2c2f3a" ${S3}/>
 <rect x="34" y="8" width="152" height="94" rx="10" fill="#2c2f3a" ${S}/>
 <rect x="44" y="18" width="132" height="74" rx="5" fill="url(#mh-bild)"/>
-<g class="mh-tvbild"><ellipse cx="110" cy="62" rx="18" ry="20" fill="#a8693c"/><ellipse cx="110" cy="68" rx="11" ry="12" fill="#f3d9b1"/><circle cx="103" cy="54" r="6" fill="#fff"/><circle cx="117" cy="54" r="6" fill="#fff"/><circle cx="104" cy="55" r="3" fill="${K}"/><circle cx="118" cy="55" r="3" fill="${K}"/><path d="M107 61 L113 61 L110 66Z" fill="#f59e0b"/><path d="M92 44 L110 37 L128 44 L110 50Z" fill="#6366f1"/></g>
-<path d="M52 26 L78 26 L56 56" fill="#fff" opacity=".18"/>`,
+<g class="mh-tvbild mh-an"><ellipse cx="110" cy="62" rx="18" ry="20" fill="#a8693c"/><ellipse cx="110" cy="68" rx="11" ry="12" fill="#f3d9b1"/><circle cx="103" cy="54" r="6" fill="#fff"/><circle cx="117" cy="54" r="6" fill="#fff"/><circle cx="104" cy="55" r="3" fill="${K}"/><circle cx="118" cy="55" r="3" fill="${K}"/><path d="M107 61 L113 61 L110 66Z" fill="#f59e0b"/><path d="M92 44 L110 37 L128 44 L110 50Z" fill="#6366f1"/></g>
+<rect class="mh-aus" x="44" y="18" width="132" height="74" rx="5" fill="#23252e"/><path d="M52 26 L78 26 L56 56" fill="#fff" opacity=".18"/>`,
 
         teppich: () => `
 <path d="M8 24 h-8 M8 34 h-8 M8 44 h-8 M332 24 h8 M332 34 h8 M332 44 h8" stroke="#d6a94e" stroke-width="3"/>
@@ -130,7 +134,7 @@ ${GLANZ("M14 12 L14 228", 4)}`;
 <path d="M14 10 Q26 60 22 120 Q18 170 30 214 L60 214 Q52 160 56 110 Q60 50 52 10Z" fill="#ef8fb0" ${S}/>
 <path d="M206 10 Q194 60 198 120 Q202 170 190 214 L160 214 Q168 160 164 110 Q160 50 168 10Z" fill="#ef8fb0" ${S}/>
 <path d="M32 30 Q38 110 36 200 M188 30 Q182 110 184 200" stroke="#d77299" stroke-width="4" fill="none" stroke-linecap="round"/>
-<rect x="4" y="4" width="212" height="10" rx="5" fill="${HOLZD}" ${S3}/><circle cx="8" cy="9" r="7" fill="${HOLZ}" ${S3}/><circle cx="212" cy="9" r="7" fill="${HOLZ}" ${S3}/>`,
+<g class="mh-aus"><path d="M14 10 Q30 110 20 214 L112 214 Q104 110 110 10Z" fill="#ef8fb0" ${S}/><path d="M206 10 Q190 110 200 214 L108 214 Q116 110 110 10Z" fill="#ef8fb0" ${S}/><path d="M50 20 Q56 110 48 206 M80 20 Q84 110 78 206 M140 20 Q136 110 142 206 M170 20 Q164 110 172 206" stroke="#d77299" stroke-width="4" fill="none"/></g><rect x="4" y="4" width="212" height="10" rx="5" fill="${HOLZD}" ${S3}/><circle cx="8" cy="9" r="7" fill="${HOLZ}" ${S3}/><circle cx="212" cy="9" r="7" fill="${HOLZ}" ${S3}/>`,
 
         katze: () => `
 <g class="mh-atmen">
@@ -143,9 +147,9 @@ ${GLANZ("M14 12 L14 228", 4)}`;
 <path d="M14 30 q4 3 8 0 M30 30 q4 3 8 0" stroke="${K}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M23 36 l3 2 l3 -2" fill="#ef8fb0"/>
 </g>`,
 
-        kuehlschrank: () => `
+        kuehlschrank: (c) => `
 <rect x="18" y="248" width="14" height="10" fill="#9aa6b2" ${S3}/><rect x="98" y="248" width="14" height="10" fill="#9aa6b2" ${S3}/>
-<rect x="8" y="6" width="114" height="244" rx="16" fill="#eef3f7" ${S}/><path d="M8 92 H122" stroke="${K}" stroke-width="4"/>
+<rect x="8" y="6" width="114" height="244" rx="16" fill="${c.m}" ${S}/><path d="M8 92 H122" stroke="${K}" stroke-width="4"/>
 <rect x="100" y="30" width="9" height="42" rx="4" fill="#b8c4cf" ${S3}/><rect x="100" y="110" width="9" height="56" rx="4" fill="#b8c4cf" ${S3}/>
 ${GLANZ("M22 20 L22 80", 7)}${GLANZ("M22 106 L22 230", 7)}
 <rect x="30" y="120" width="34" height="40" fill="#fff6a8" ${S3} transform="rotate(-6 47 140)"/><path d="M38 132 h18 M38 142 h14" stroke="#5b8def" stroke-width="3" transform="rotate(-6 47 140)"/>
@@ -154,25 +158,31 @@ ${GLANZ("M22 20 L22 80", 7)}${GLANZ("M22 106 L22 230", 7)}
         herd: () => `
 <rect x="4" y="44" width="132" height="122" rx="8" fill="#eef3f7" ${S}/><rect x="0" y="36" width="140" height="14" rx="4" fill="#4a4d5a" ${S}/>
 <circle cx="24" cy="62" r="6" fill="#4a4d5a"/><circle cx="44" cy="62" r="6" fill="#4a4d5a"/><circle cx="96" cy="62" r="6" fill="#4a4d5a"/><circle cx="116" cy="62" r="6" fill="#4a4d5a"/>
-<rect x="18" y="78" width="104" height="72" rx="8" fill="#4a4d5a" ${S}/><rect x="30" y="90" width="80" height="44" rx="6" fill="#f5a25d" class="mh-ofen"/>
+<rect x="18" y="78" width="104" height="72" rx="8" fill="#4a4d5a" ${S}/><rect x="30" y="90" width="80" height="44" rx="6" fill="#f5a25d" class="mh-ofen"/><rect class="mh-aus" x="30" y="90" width="80" height="44" rx="6" fill="#2c2f3a"/>
 <rect x="38" y="82" width="64" height="6" rx="3" fill="#b8c4cf" ${S3}/>${GLANZ("M36 96 L48 96", 4)}
 <rect x="36" y="10" width="64" height="28" rx="7" fill="#e07a5f" ${S}/><rect x="30" y="4" width="76" height="9" rx="4" fill="#ec947a" ${S3}/><rect x="62" y="-2" width="12" height="7" rx="3" fill="${K}"/>
-<path class="mh-dampf" d="M52 -4 q-6 -8 0 -14 q6 -6 0 -12 M84 -4 q-6 -8 0 -14 q6 -6 0 -12" stroke="#c9d3dc" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+<path class="mh-dampf mh-an" d="M52 -4 q-6 -8 0 -14 q6 -6 0 -12 M84 -4 q-6 -8 0 -14 q6 -6 0 -12" stroke="#c9d3dc" stroke-width="4" fill="none" stroke-linecap="round"/>`,
 
-        spuele: () => `
-<rect x="4" y="50" width="182" height="116" rx="8" fill="#7cc4b0" ${S}/><path d="M95 58 V158" stroke="${K}" stroke-width="3.5"/>
-<rect x="14" y="60" width="72" height="90" rx="6" fill="none" stroke="#5aa894" stroke-width="4"/><rect x="104" y="60" width="72" height="90" rx="6" fill="none" stroke="#5aa894" stroke-width="4"/>
+        spuele: (c) => `
+<rect x="4" y="50" width="182" height="116" rx="8" fill="${c.m}" ${S}/><path d="M95 58 V158" stroke="${K}" stroke-width="3.5"/>
+<rect x="14" y="60" width="72" height="90" rx="6" fill="${c.l}" opacity=".35"/><rect x="14" y="60" width="72" height="90" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/><rect x="104" y="60" width="72" height="90" rx="6" fill="${c.l}" opacity=".35"/><rect x="104" y="60" width="72" height="90" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/>
 <circle cx="80" cy="104" r="5" fill="#fffaf0" ${S3}/><circle cx="110" cy="104" r="5" fill="#fffaf0" ${S3}/>
 <rect x="0" y="40" width="190" height="16" rx="5" fill="#ecd9bd" ${S}/>${GLANZ("M10 45 L180 45", 4)}
 <path d="M95 40 V12 Q95 2 106 2 Q118 2 118 14 V20" fill="none" stroke="#b8c4cf" stroke-width="9" stroke-linecap="round"/>
 <path d="M95 40 V12 Q95 2 106 2 Q118 2 118 14 V20" fill="none" stroke="${K}" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
-<rect x="86" y="32" width="18" height="10" rx="3" fill="#9aa6b2" ${S3}/><path class="mh-tropfen" d="M118 26 q-4 6 0 8 q4 -2 0 -8Z" fill="#7cc4e8"/>
+<rect x="86" y="32" width="18" height="10" rx="3" fill="#9aa6b2" ${S3}/><path class="mh-tropfen mh-aus" d="M118 26 q-4 6 0 8 q4 -2 0 -8Z" fill="#7cc4e8"/><path class="mh-an mh-strahl" d="M118 22 V56" stroke="#7cc4e8" stroke-width="6" stroke-linecap="round"/>
 <rect x="138" y="22" width="16" height="20" rx="4" fill="#ef8fb0" ${S3}/><rect x="142" y="16" width="8" height="7" fill="#fffaf0" ${S3}/>`,
 
-        haengeschrank: () => `
-<rect x="4" y="4" width="182" height="92" rx="8" fill="#7cc4b0" ${S}/><path d="M95 10 V90" stroke="${K}" stroke-width="3.5"/>
-<rect x="14" y="14" width="72" height="72" rx="6" fill="none" stroke="#5aa894" stroke-width="4"/><rect x="104" y="14" width="72" height="72" rx="6" fill="none" stroke="#5aa894" stroke-width="4"/>
+        haengeschrank: (c) => `
+<rect x="4" y="4" width="182" height="92" rx="8" fill="${c.m}" ${S}/><path d="M95 10 V90" stroke="${K}" stroke-width="3.5"/>
+<rect x="14" y="14" width="72" height="72" rx="6" fill="${c.l}" opacity=".35"/><rect x="14" y="14" width="72" height="72" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/><rect x="104" y="14" width="72" height="72" rx="6" fill="${c.l}" opacity=".35"/><rect x="104" y="14" width="72" height="72" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/>
 <rect x="78" y="70" width="6" height="14" rx="3" fill="#fffaf0" ${S3}/><rect x="106" y="70" width="6" height="14" rx="3" fill="#fffaf0" ${S3}/>${GLANZ("M14 10 L176 10", 4)}`,
+
+        unterschrank: (c) => `
+<rect x="4" y="50" width="132" height="116" rx="8" fill="${c.m}" ${S}/>
+<rect x="14" y="60" width="112" height="26" rx="6" fill="${c.l}" opacity=".35"/><rect x="14" y="60" width="112" height="26" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/><rect x="14" y="94" width="112" height="62" rx="6" fill="${c.l}" opacity=".35"/><rect x="14" y="94" width="112" height="62" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/>
+<rect x="58" y="69" width="24" height="7" rx="3.5" fill="#fffaf0" ${S3}/><rect x="58" y="104" width="24" height="7" rx="3.5" fill="#fffaf0" ${S3}/>
+<rect x="0" y="40" width="140" height="16" rx="5" fill="#ecd9bd" ${S}/>${GLANZ("M10 45 L130 45", 4)}`,
 
         esstisch: () => `
 <rect x="22" y="32" width="12" height="84" rx="4" fill="${HOLZD}" ${S3}/><rect x="176" y="32" width="12" height="84" rx="4" fill="${HOLZD}" ${S3}/>
@@ -195,7 +205,7 @@ ${GLANZ("M22 20 L22 80", 7)}${GLANZ("M22 106 L22 230", 7)}
         kaffee: () => `
 <rect x="6" y="4" width="54" height="16" rx="5" fill="#4a4d5a" ${S3}/><rect x="10" y="18" width="18" height="58" fill="#4a4d5a" ${S3}/>
 <rect x="6" y="74" width="54" height="10" rx="4" fill="#4a4d5a" ${S3}/><rect x="34" y="20" width="10" height="10" fill="#9aa6b2" ${S3}/>
-<path d="M32 48 L50 48 L48 72 L34 72Z" fill="#fffaf0" ${S3}/><circle cx="19" cy="40" r="4" fill="#58b487"/>`,
+<path class="mh-an mh-strahl" d="M39 30 V54" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/><path d="M32 48 L50 48 L48 72 L34 72Z" fill="#fffaf0" ${S3}/><circle class="mh-an" cx="19" cy="40" r="4" fill="#58b487"/><circle class="mh-aus" cx="19" cy="40" r="4" fill="#83869a"/>`,
 
         bett: (c) => `
 <rect x="10" y="130" width="12" height="20" fill="${HOLZD}" ${S3}/><rect x="258" y="130" width="12" height="20" fill="${HOLZD}" ${S3}/>
@@ -269,7 +279,7 @@ ${GLANZ("M14 9 L156 9", 3)}`,
         nachttisch: () => `
 <rect x="14" y="84" width="10" height="16" fill="${HOLZD}" ${S3}/><rect x="66" y="84" width="10" height="16" fill="${HOLZD}" ${S3}/>
 <rect x="6" y="46" width="78" height="42" rx="6" fill="${HOLZ}" ${S}/><rect x="14" y="56" width="62" height="22" rx="5" fill="${HOLZL}" ${S3}/><circle cx="45" cy="67" r="4" fill="${K}"/>
-<rect x="38" y="30" width="14" height="16" fill="#83869a" ${S3}/><path d="M24 32 L66 32 L58 4 L32 4Z" fill="#9fd3f0" ${S}/><path d="M36 8 L30 28" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round"/>`,
+<ellipse class="mh-an mh-schein" cx="45" cy="20" rx="40" ry="30" fill="url(#mh-glow)"/><rect x="38" y="30" width="14" height="16" fill="#83869a" ${S3}/><path d="M24 32 L66 32 L58 4 L32 4Z" fill="#9fd3f0" ${S}/><path class="mh-aus" d="M24 32 L66 32 L58 4 L32 4Z" fill="#3d2b29" opacity=".3"/><path d="M36 8 L30 28" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round"/>`,
 
         bild_regenbogen: () => `
 <rect x="4" y="4" width="112" height="86" rx="4" fill="#fffaf0" ${S}/>
@@ -283,7 +293,7 @@ ${stern5(22, 22, 7, "#ffcf3f")}${stern5(80, 108, 7, "#7ea8f6")}`,
 
         // --- Küche ---
         mikrowelle: () => `
-<rect x="4" y="4" width="92" height="56" rx="8" fill="#eef3f7" ${S}/><rect x="12" y="12" width="56" height="40" rx="5" fill="#4a4d5a" ${S3}/><rect x="18" y="18" width="44" height="28" rx="3" fill="#f5c46b" opacity=".85"/>
+<rect x="4" y="4" width="92" height="56" rx="8" fill="#eef3f7" ${S}/><rect x="12" y="12" width="56" height="40" rx="5" fill="#4a4d5a" ${S3}/><rect class="mh-an" x="18" y="18" width="44" height="28" rx="3" fill="#f5c46b" opacity=".85"/>
 <rect x="76" y="14" width="12" height="8" rx="2" fill="#58b487"/><circle cx="82" cy="34" r="4" fill="#4a4d5a"/><circle cx="82" cy="46" r="4" fill="#4a4d5a"/>${GLANZ("M16 16 L28 16", 3)}`,
 
         toaster: () => `
@@ -315,10 +325,10 @@ ${stern5(22, 22, 7, "#ffcf3f")}${stern5(80, 108, 7, "#7ea8f6")}`,
 <rect x="80" y="24" width="8" height="30" rx="3" fill="${HOLZD}" ${S3}/><ellipse cx="84" cy="68" rx="13" ry="16" fill="${HOLZ}" ${S3}/>
 <rect x="124" y="30" width="8" height="26" rx="3" fill="#e07a5f" ${S3}/><path d="M118 56 h20 l-2 34 h-16Z" fill="#b8c4cf" ${S3}/><path d="M122 64 v20 M128 64 v20 M134 64 v20" stroke="${K}" stroke-width="2"/>`,
 
-        kuecheninsel: () => `
-<rect x="8" y="46" width="204" height="100" rx="8" fill="#f2b880" ${S}/><path d="M76 54 V138 M144 54 V138" stroke="${K}" stroke-width="3"/>
-<rect x="20" y="56" width="46" height="74" rx="5" fill="none" stroke="#d99a62" stroke-width="4"/><rect x="154" y="56" width="46" height="74" rx="5" fill="none" stroke="#d99a62" stroke-width="4"/>
-<rect x="88" y="64" width="44" height="10" rx="5" fill="#fffaf0" ${S3}/>
+        kuecheninsel: (c) => `
+<rect x="8" y="46" width="204" height="100" rx="8" fill="${c.m}" ${S}/><path d="M76 54 V138 M144 54 V138" stroke="${K}" stroke-width="3.5"/>
+<rect x="16" y="54" width="52" height="84" rx="6" fill="${c.l}" opacity=".35"/><rect x="16" y="54" width="52" height="84" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/><rect x="152" y="54" width="52" height="84" rx="6" fill="${c.l}" opacity=".35"/><rect x="152" y="54" width="52" height="84" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/><rect x="84" y="54" width="52" height="36" rx="6" fill="${c.l}" opacity=".35"/><rect x="84" y="54" width="52" height="36" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/><rect x="84" y="96" width="52" height="42" rx="6" fill="${c.l}" opacity=".35"/><rect x="84" y="96" width="52" height="42" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/>
+<circle cx="62" cy="96" r="5" fill="#fffaf0" ${S3}/><circle cx="158" cy="96" r="5" fill="#fffaf0" ${S3}/><rect x="98" y="68" width="24" height="7" rx="3.5" fill="#fffaf0" ${S3}/><rect x="98" y="112" width="24" height="7" rx="3.5" fill="#fffaf0" ${S3}/>
 <rect x="0" y="36" width="220" height="14" rx="5" fill="#ecd9bd" ${S}/>${GLANZ("M10 41 L210 41", 3)}
 <rect x="30" y="28" width="66" height="10" rx="4" fill="${HOLZ}" ${S3}/><path d="M42 28 Q42 10 60 10 Q80 10 80 28Z" fill="#e3a65a" ${S3}/><path d="M50 18 l6 -4 M60 16 l6 -4 M70 18 l5 -3" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="150" cy="24" r="12" fill="#e66a6a" ${S3}/><circle cx="174" cy="26" r="10" fill="#ffcf3f" ${S3}/><path d="M150 12 l2 -6" stroke="#2c7d51" stroke-width="3" stroke-linecap="round"/>`,
@@ -490,57 +500,312 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
 <g><ellipse cx="62" cy="34" rx="11" ry="8" fill="#7ea8f6" ${S3}/><circle cx="56" cy="28" r="6" fill="#7ea8f6" ${S3}/><path d="M50 28 l-5 2 l5 2Z" fill="#f2906c"/><circle cx="55" cy="27" r="1.6" fill="${K}"/></g>`
     });
 
+    // ---------------- Noch mehr Zeichnungen ----------------
+    const pfote = (x, y, f) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="${f}" ${S3}/>`;
+    Object.assign(ART, {
+        // --- Wohnen ---
+        kamin: () => `
+<rect x="0" y="0" width="200" height="22" rx="6" fill="#fffaf0" ${S}/>
+<rect x="10" y="18" width="180" height="152" rx="6" fill="#e3a083" ${S}/>
+${[30, 58, 86, 114, 142].map((y, i) => `<path d="M10 ${y} H190" stroke="#c97f63" stroke-width="3"/>` + [0, 1, 2, 3].map(j => `<path d="M${20 + j * 46 + (i % 2) * 23} ${y - 28 + 28} V${y + 28 - 28}" stroke="#c97f63" stroke-width="3"/>`).join("")).join("")}
+<path d="M46 170 V96 Q46 60 100 60 Q154 60 154 96 V170Z" fill="#3d2b29" ${S}/>
+<path d="M66 160 L134 160" stroke="#8a5a3c" stroke-width="10" stroke-linecap="round"/><path d="M72 152 L126 166 M72 166 L126 152" stroke="#a8693d" stroke-width="9" stroke-linecap="round"/>
+<path class="mh-flamme mh-an" d="M100 150 Q76 134 88 108 Q92 124 100 120 Q96 100 108 88 Q110 110 120 116 Q130 138 100 150Z" fill="#ffb02e"/>
+<path class="mh-flamme mh-an" d="M100 150 Q88 140 94 126 Q100 134 106 128 Q114 140 100 150Z" fill="#ffe07a"/>
+<rect x="30" y="-10" width="22" height="12" rx="3" fill="#ef8fb0" ${S3}/><path d="M150 0 L158 -20 L166 0Z" fill="#58b487" ${S3}/>`,
+
+        klavier: () => `
+<rect x="14" y="132" width="12" height="28" fill="#2c2f3a" ${S3}/><rect x="174" y="132" width="12" height="28" fill="#2c2f3a" ${S3}/>
+<rect x="4" y="4" width="192" height="104" rx="8" fill="#3d3f4a" ${S}/><rect x="24" y="20" width="152" height="40" rx="4" fill="#4a4d5a"/>
+<rect x="56" y="24" width="40" height="30" rx="2" fill="#fffaf0" ${S3}/><path d="M62 34 h28 M62 40 h28 M62 46 h28" stroke="${K}" stroke-width="1.5"/>
+<rect x="0" y="100" width="200" height="38" rx="5" fill="#3d3f4a" ${S}/><rect x="10" y="106" width="180" height="22" fill="#fffaf0" ${S3}/>
+${Array.from({ length: 17 }, (_, i) => `<path d="M${10 + (i + 1) * 10.6} 106 V128" stroke="${K}" stroke-width="1.5"/>`).join("")}
+${[1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16].map(i => `<rect x="${10 + i * 10.6 - 3}" y="106" width="6" height="13" fill="${K}"/>`).join("")}
+${GLANZ("M14 14 L14 90", 4)}`,
+
+        couchtisch_rund: () => `
+<path d="M40 40 L30 92 M120 40 L130 92 M80 40 V96" stroke="#e0b24a" stroke-width="7" stroke-linecap="round"/><path d="M40 40 L30 92 M120 40 L130 92" stroke="${K}" stroke-width="2" opacity=".5"/>
+<ellipse cx="80" cy="36" rx="76" ry="14" fill="#cfeaf7" fill-opacity=".85" ${S}/>${GLANZ("M24 34 Q50 26 76 26", 4)}
+<path d="M104 30 Q100 6 112 2 Q124 6 120 30Z" fill="#ef8fb0" ${S3}/><path d="M112 2 V-10" stroke="#58b487" stroke-width="3"/><circle cx="112" cy="-12" r="5" fill="#ffcf3f" ${S3}/>`,
+
+        hocker: (c) => `
+<path d="M22 70 L16 92 M86 70 L92 92" stroke="${HOLZD}" stroke-width="7" stroke-linecap="round"/>
+<path d="M8 30 Q8 6 54 6 Q100 6 100 30 L98 70 Q54 82 10 70Z" fill="${c.m}" ${S}/><ellipse cx="54" cy="24" rx="40" ry="10" fill="${c.l}" ${S3}/>
+<path d="M20 44 Q54 56 88 44" stroke="${c.d}" stroke-width="4" fill="none"/>${GLANZ("M22 34 Q30 30 40 30", 4)}`,
+
+        polsterstuhl: (c) => `
+<path d="M16 96 L10 146 M76 96 L82 146" stroke="${HOLZD}" stroke-width="7" stroke-linecap="round"/>
+<path d="M14 4 Q46 -6 78 4 L74 84 L18 84Z" fill="${c.m}" ${S}/><path d="M28 18 Q46 12 64 18" stroke="${c.l}" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="34" cy="40" r="3" fill="${c.d}"/><circle cx="58" cy="40" r="3" fill="${c.d}"/><circle cx="46" cy="58" r="3" fill="${c.d}"/>
+<rect x="4" y="80" width="84" height="20" rx="9" fill="${c.l}" ${S}/>`,
+
+        haengesessel: (c) => `
+<path d="M100 300 L100 10 Q100 0 90 0 L40 0" fill="none" stroke="#4a4d5a" stroke-width="8" stroke-linecap="round"/><ellipse cx="100" cy="300" rx="46" ry="8" fill="#4a4d5a" ${S3}/>
+<path d="M40 0 V40" stroke="#83869a" stroke-width="4"/>
+<g class="mh-pendeln"><path d="M40 40 C -6 60 -6 210 40 220 C 86 210 86 60 40 40Z" fill="#f4e3c3" ${S}/>
+<path d="M12 110 Q40 90 68 110 M8 150 Q40 130 72 150 M14 190 Q40 172 66 190" stroke="#d9c39c" stroke-width="3" fill="none"/>
+<path d="M14 150 Q40 120 66 150 Q66 206 40 212 Q14 206 14 150Z" fill="${c.m}" ${S}/><ellipse cx="40" cy="138" rx="22" ry="12" fill="${c.l}" ${S3}/></g>`,
+
+        himmelbett: (c) => `
+<rect x="6" y="10" width="10" height="196" rx="4" fill="${HOLZL}" ${S3}/><rect x="254" y="10" width="10" height="196" rx="4" fill="${HOLZL}" ${S3}/>
+<path d="M0 10 Q135 -10 270 10 L270 22 Q135 4 0 22Z" fill="${c.m}" ${S}/>
+<path d="M2 20 Q30 90 18 150 L4 150Z M268 20 Q240 90 252 150 L266 150Z" fill="${c.l}" fill-opacity=".85" ${S3}/>
+<rect x="20" y="130" width="230" height="56" rx="12" fill="#fffaf0" ${S}/><rect x="30" y="112" width="58" height="32" rx="14" fill="#fffaf0" ${S}/>
+<path d="M80 128 Q160 116 248 132 L248 182 Q160 192 80 182Z" fill="${c.m}" ${S}/>
+${[110, 150, 190, 226].map(x => `<circle cx="${x}" cy="156" r="5" fill="${c.l}"/>`).join("")}
+<rect x="14" y="184" width="242" height="14" rx="5" fill="${HOLZL}" ${S3}/>${GLANZ("M90 134 Q160 124 240 138", 4)}`,
+
+        schminktisch: (c) => `
+<ellipse cx="80" cy="50" rx="40" ry="48" fill="#e0b24a" ${S}/><ellipse cx="80" cy="50" rx="31" ry="39" fill="#d4effc" ${S3}/>
+<path d="M64 36 L80 20 M64 56 L90 30" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<rect x="14" y="100" width="12" height="70" rx="4" fill="#fffaf0" ${S3}/><rect x="134" y="100" width="12" height="70" rx="4" fill="#fffaf0" ${S3}/>
+<rect x="6" y="94" width="148" height="44" rx="8" fill="${c.m}" ${S}/><rect x="20" y="104" width="54" height="24" rx="5" fill="none" stroke="${c.d}" stroke-width="4"/><rect x="86" y="104" width="54" height="24" rx="5" fill="none" stroke="${c.d}" stroke-width="4"/>
+<circle cx="47" cy="116" r="4" fill="#fffaf0" ${S3}/><circle cx="113" cy="116" r="4" fill="#fffaf0" ${S3}/>
+<rect x="28" y="80" width="12" height="16" rx="3" fill="#ef8fb0" ${S3}/><rect x="31" y="74" width="6" height="7" fill="#ffcf3f" ${S3}/><circle cx="128" cy="88" r="8" fill="#8f7cf0" ${S3}/>`,
+
+        // --- Wand ---
+        lichterkette: () => `
+<path d="M4 8 Q55 46 106 16 Q157 46 208 10" fill="none" stroke="#3fa36c" stroke-width="3"/>
+${[[20, 18, "#ffcf3f"], [42, 30, "#ef8fb0"], [64, 34, "#7ea8f6"], [86, 26, "#58b487"], [118, 22, "#ffcf3f"], [140, 34, "#ef8fb0"], [162, 34, "#7ea8f6"], [186, 24, "#e66a6a"]].map(([x, y, f], i) => `<g class="mh-funkeln" style="animation-delay:${(i % 4) * 0.4}s"><circle class="mh-an" cx="${x}" cy="${y + 8}" r="9" fill="${f}" opacity=".35"/><ellipse cx="${x}" cy="${y + 8}" rx="5" ry="7" fill="${f}" ${S3}/></g><rect x="${x - 3}" y="${y - 2}" width="6" height="5" fill="#4a4d5a"/>`).join("")}`,
+
+        wimpelkette: () => `
+<path d="M2 6 Q100 34 198 6" fill="none" stroke="${K}" stroke-width="2.5"/>
+${[12, 36, 60, 84, 108, 132, 156, 180].map((x, i) => { const y = 6 + Math.sin((x / 200) * Math.PI) * 20; return `<path d="M${x - 9} ${y} L${x + 9} ${y + 1} L${x} ${y + 26}Z" fill="${["#e66a6a", "#ffcf3f", "#58b487", "#7ea8f6", "#ef8fb0", "#8f7cf0"][i % 6]}" ${S3}/>`; }).join("")}`,
+
+        pinnwand: () => `
+<rect x="4" y="4" width="152" height="104" rx="6" fill="${HOLZ}" ${S}/><rect x="14" y="14" width="132" height="84" fill="#d9a877"/>
+<g transform="rotate(-6 46 46)"><rect x="24" y="22" width="44" height="40" fill="#fffaf0" ${S3}/><rect x="28" y="26" width="36" height="26" fill="#a9dcf5"/><circle cx="54" cy="34" r="5" fill="#ffcf3f"/><path d="M28 52 Q40 40 64 52Z" fill="#58b487"/></g>
+<g transform="rotate(5 104 48)"><rect x="80" y="24" width="48" height="40" fill="#fff6a8" ${S3}/><path d="M86 36 h34 M86 44 h28 M86 52 h30" stroke="#5b8def" stroke-width="3"/></g>
+<rect x="52" y="66" width="40" height="26" fill="#ffd6df" ${S3}/><path d="M66 79 c-6 -6 -2 -10 6 -4 c8 -6 12 -2 6 4 l-6 6Z" fill="#e66a6a"/>
+<circle cx="46" cy="22" r="4" fill="#e66a6a" ${S3}/><circle cx="104" cy="24" r="4" fill="#58b487" ${S3}/><circle cx="72" cy="66" r="4" fill="#7ea8f6" ${S3}/>`,
+
+        tafel: () => `
+<rect x="4" y="4" width="172" height="112" rx="6" fill="${HOLZ}" ${S}/><rect x="14" y="14" width="152" height="90" fill="#2f5d50"/>
+<text x="90" y="52" font-family="'Comic Sans MS','Chalkboard SE',sans-serif" font-weight="700" font-size="22" fill="#fffaf0" text-anchor="middle" opacity=".9">2 + 3 = 5</text>
+<path d="M34 78 q14 -14 28 0 M110 70 l10 10 l16 -18" stroke="#fffaf0" stroke-width="3" fill="none" opacity=".85" stroke-linecap="round"/>
+<rect x="40" y="104" width="100" height="8" fill="${HOLZD}" ${S3}/><rect x="60" y="98" width="18" height="6" rx="2" fill="#fffaf0"/><rect x="100" y="98" width="20" height="7" rx="2" fill="#ef8fb0"/>`,
+
+        mondlampe: () => `
+<circle cx="50" cy="50" r="40" fill="#fff3b8" opacity=".35" class="mh-schein mh-an"/>
+<path d="M62 14 A38 38 0 1 0 86 74 A30 30 0 1 1 62 14Z" fill="#ffe07a" ${S}/>
+<circle cx="40" cy="44" r="5" fill="#f4cc4f"/><circle cx="34" cy="66" r="4" fill="#f4cc4f"/>
+${stern5(82, 26, 7, "#fffaf0")}${stern5(90, 52, 5, "#fffaf0")}<path class="mh-aus" d="M62 14 A38 38 0 1 0 86 74 A30 30 0 1 1 62 14Z" fill="#3d2b29" opacity=".35"/>`,
+
+        // --- Küche ---
+        geschirrspueler: (c) => `
+<rect x="4" y="50" width="132" height="116" rx="8" fill="${c.m}" ${S}/>
+<rect x="14" y="60" width="112" height="16" rx="5" fill="#4a4d5a" ${S3}/><circle cx="28" cy="68" r="3" fill="#58b487"/><circle cx="40" cy="68" r="3" fill="#ffcf3f"/>
+<rect x="14" y="84" width="112" height="72" rx="6" fill="${c.l}" opacity=".35"/><rect x="14" y="84" width="112" height="72" rx="6" fill="none" stroke="${c.d}" stroke-width="4"/>
+<rect x="44" y="92" width="52" height="7" rx="3.5" fill="#fffaf0" ${S3}/>
+<rect x="0" y="40" width="140" height="16" rx="5" fill="#ecd9bd" ${S}/>${GLANZ("M10 45 L130 45", 4)}`,
+
+        barhocker: (c) => `
+<path d="M40 40 V150 M20 150 H60" stroke="#83869a" stroke-width="7" stroke-linecap="round"/><path d="M26 110 H54" stroke="#83869a" stroke-width="5" stroke-linecap="round"/>
+<path d="M6 26 Q6 10 40 10 Q74 10 74 26 L72 40 Q40 48 8 40Z" fill="${c.m}" ${S}/>${GLANZ("M18 22 Q28 16 40 16", 4)}`,
+
+        cupcakes: () => [[10, "#ef8fb0"], [38, "#7ea8f6"], [66, "#ffcf3f"]].map(([x, f]) => `
+<path d="M${x} 36 L${x + 26} 36 L${x + 22} 56 L${x + 4} 56Z" fill="#f2b880" ${S3}/><path d="M${x + 8} 38 V54 M${x + 13} 38 V54 M${x + 18} 38 V54" stroke="#d99a62" stroke-width="2"/>
+<path d="M${x - 2} 36 Q${x - 2} 20 ${x + 13} 18 Q${x + 28} 20 ${x + 28} 36Z" fill="${f}" ${S3}/><circle cx="${x + 13}" cy="16" r="4" fill="#e66a6a" ${S3}/>`).join(""),
+
+        pizza: () => `
+<ellipse cx="50" cy="40" rx="48" ry="16" fill="#e8b36a" ${S}/><ellipse cx="50" cy="38" rx="40" ry="11" fill="#e66a6a"/>
+${[[34, 36], [56, 32], [70, 40], [44, 44], [28, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#c2410c"/>`).join("")}
+<path d="M32 30 q4 4 8 0 M58 44 q4 3 8 0" stroke="#fff3b8" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M62 30 l4 -2 M38 44 l3 2" stroke="#3fa36c" stroke-width="3" stroke-linecap="round"/>`,
+
+        wasserkocher: () => `
+<path d="M56 24 Q76 26 70 52" fill="none" ${S} stroke-width="6"/>
+<path d="M14 14 L56 14 L62 64 L8 64Z" fill="#7ea8f6" ${S}/><rect x="4" y="62" width="62" height="10" rx="4" fill="#4a4d5a" ${S3}/>
+<path d="M14 14 L2 6 L18 8Z" fill="#7ea8f6" ${S3}/><rect x="24" y="6" width="22" height="9" rx="3" fill="#4a4d5a" ${S3}/>
+<rect x="24" y="30" width="8" height="24" rx="4" fill="#cfeaf7"/><path class="mh-dampf mh-an" d="M6 4 q-5 -6 0 -12 q5 -6 0 -12" stroke="#c9d3dc" stroke-width="4" fill="none" stroke-linecap="round"/>${GLANZ("M20 22 L18 54", 4)}`,
+
+        // --- Spielsachen ---
+        puppenhaus: () => `
+<path d="M4 64 L80 6 L156 64Z" fill="#ef8fb0" ${S}/><rect x="14" y="60" width="132" height="110" rx="4" fill="#fffaf0" ${S}/>
+<path d="M14 116 H146 M80 60 V170" stroke="${K}" stroke-width="3"/>
+<rect x="22" y="70" width="50" height="40" fill="#ffe8c2"/><rect x="88" y="70" width="50" height="40" fill="#d6f3df"/><rect x="22" y="122" width="50" height="42" fill="#d6e6fb"/><rect x="88" y="122" width="50" height="42" fill="#e6dcfb"/>
+<rect x="30" y="94" width="26" height="12" rx="4" fill="#5b8def" ${S3}/><rect x="96" y="88" width="14" height="18" fill="#7cc4b0" ${S3}/><rect x="30" y="146" width="34" height="12" rx="4" fill="#ef8fb0" ${S3}/><circle cx="116" cy="150" r="8" fill="#ffcf3f" ${S3}/>
+<circle cx="80" cy="40" r="9" fill="#a9dcf5" ${S3}/>`,
+
+        kaufladen: () => `
+<path d="M4 34 L180 34 L172 4 L12 4Z" fill="#fffaf0" ${S}/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${14 + i * 28} 4 L${10 + i * 28} 34 L${36 + i * 28} 34 L${40 + i * 28} 4Z" fill="#e66a6a" opacity="${i % 2 ? 0 : 1}"/>`).join("")}<path d="M4 34 L180 34 L172 4 L12 4Z" fill="none" ${S}/>
+<path d="M4 34 q11 12 22 0 q11 12 22 0 q11 12 22 0 q11 12 22 0 q11 12 22 0 q11 12 22 0 q11 12 22 0 q11 12 22 0" fill="#e66a6a" ${S3}/>
+<rect x="14" y="40" width="8" height="74" fill="${HOLZ}" ${S3}/><rect x="162" y="40" width="8" height="74" fill="${HOLZ}" ${S3}/>
+<rect x="6" y="110" width="172" height="60" rx="6" fill="${HOLZ}" ${S}/><rect x="16" y="122" width="152" height="38" rx="4" fill="${HOLZL}"/>
+<circle cx="40" cy="104" r="9" fill="#e66a6a" ${S3}/><circle cx="58" cy="104" r="9" fill="#8ccf5a" ${S3}/><path d="M80 112 Q90 90 104 112Z" fill="#ffcf3f" ${S3}/>
+<rect x="120" y="92" width="34" height="20" rx="3" fill="#7ea8f6" ${S3}/><rect x="126" y="96" width="22" height="7" fill="#cfeaf7"/>`,
+
+        dino: () => `
+<path d="M92 58 Q118 54 124 34 Q112 44 100 44" fill="#58b487" ${S3}/>
+<ellipse cx="66" cy="62" rx="40" ry="24" fill="#58b487" ${S}/>
+${[[40, 40], [56, 36], [72, 36], [88, 40]].map(([x, y]) => `<path d="M${x - 7} ${y + 4} L${x} ${y - 8} L${x + 7} ${y + 4}Z" fill="#ffcf3f" ${S3}/>`).join("")}
+<rect x="40" y="76" width="14" height="18" rx="6" fill="#58b487" ${S3}/><rect x="76" y="76" width="14" height="18" rx="6" fill="#58b487" ${S3}/>
+<path d="M34 56 Q12 52 10 30 Q12 10 30 12 Q46 16 44 38" fill="#58b487" ${S}/><ellipse cx="26" cy="36" rx="12" ry="8" fill="#a3dccb"/>
+<circle cx="28" cy="22" r="4" fill="${K}"/><circle cx="29" cy="21" r="1.4" fill="#fff"/><path d="M14 38 q6 4 12 0" stroke="${K}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+
+        hase_pluesch: () => `
+<ellipse cx="32" cy="22" rx="9" ry="22" fill="#f4ede2" ${S}/><ellipse cx="56" cy="22" rx="9" ry="22" fill="#f4ede2" ${S}/><ellipse cx="32" cy="24" rx="4" ry="14" fill="#ffd0dc"/><ellipse cx="56" cy="24" rx="4" ry="14" fill="#ffd0dc"/>
+<ellipse cx="44" cy="84" rx="28" ry="22" fill="#f4ede2" ${S}/><circle cx="44" cy="54" r="22" fill="#f4ede2" ${S}/>
+<circle cx="36" cy="52" r="3" fill="${K}"/><circle cx="52" cy="52" r="3" fill="${K}"/><path d="M41 60 l3 3 l3 -3Z" fill="#ef8fb0"/><ellipse cx="30" cy="60" rx="4" ry="2.5" fill="#ffd0dc"/><ellipse cx="58" cy="60" rx="4" ry="2.5" fill="#ffd0dc"/>
+<ellipse cx="30" cy="102" rx="10" ry="6" fill="#f4ede2" ${S3}/><ellipse cx="58" cy="102" rx="10" ry="6" fill="#f4ede2" ${S3}/><path d="M36 72 L44 80 L52 72" fill="#7ea8f6" ${S3}/>`,
+
+        xylophon: () => `
+<path d="M8 50 L112 38 M8 62 L112 70" stroke="${HOLZD}" stroke-width="5" stroke-linecap="round"/>
+${["#e66a6a", "#f2906c", "#ffcf3f", "#8ccf5a", "#58b487", "#7ea8f6", "#8f7cf0"].map((f, i) => `<rect x="${12 + i * 14}" y="${30 + i * 1.5}" width="11" height="${44 - i * 3}" rx="3" fill="${f}" ${S3}/>`).join("")}
+<path d="M96 14 L72 34 M110 18 L86 38" stroke="${HOLZ}" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="12" r="5" fill="#e66a6a" ${S3}/><circle cx="112" cy="16" r="5" fill="#e66a6a" ${S3}/>`,
+
+        // --- Tiere ---
+        hund: () => `
+<path d="M86 64 Q104 54 100 36" fill="none" stroke="#d9a06a" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="62" cy="70" rx="30" ry="22" fill="#d9a06a" ${S}/><ellipse cx="62" cy="76" rx="16" ry="12" fill="#f3d9b1"/>
+${pfote(46, 92, "#d9a06a")}${pfote(78, 92, "#d9a06a")}
+<g class="mh-atmen"><ellipse cx="20" cy="38" rx="10" ry="20" fill="#a8693c" ${S3} transform="rotate(18 20 38)"/><ellipse cx="68" cy="38" rx="10" ry="20" fill="#a8693c" ${S3} transform="rotate(-18 68 38)"/>
+<circle cx="44" cy="40" r="25" fill="#d9a06a" ${S}/><ellipse cx="44" cy="52" rx="13" ry="10" fill="#f3d9b1"/>
+<circle cx="35" cy="36" r="3.6" fill="${K}"/><circle cx="53" cy="36" r="3.6" fill="${K}"/><ellipse cx="44" cy="47" rx="5" ry="3.5" fill="${K}"/><path d="M44 51 q0 8 6 8" stroke="#e66a6a" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<rect x="30" y="62" width="30" height="7" rx="3" fill="#e66a6a" ${S3}/><circle cx="46" cy="72" r="4" fill="#ffcf3f" ${S3}/>`,
+
+        hasenstall: () => `
+<rect x="6" y="24" width="168" height="94" rx="6" fill="${HOLZ}" ${S}/><path d="M0 28 L90 2 L180 28Z" fill="#e66a6a" ${S}/>
+<rect x="18" y="36" width="90" height="72" rx="4" fill="#f4e3c3" ${S3}/>${[30, 44, 58, 72, 86, 100].map(x => `<path d="M${x} 36 V108" stroke="#9aa6b2" stroke-width="2"/>`).join("")}
+<rect x="116" y="36" width="48" height="72" rx="4" fill="#8a5a3c" ${S3}/>
+<g class="mh-atmen"><ellipse cx="52" cy="92" rx="20" ry="14" fill="#fffaf0" ${S3}/><circle cx="40" cy="80" r="11" fill="#fffaf0" ${S3}/><ellipse cx="34" cy="64" rx="4" ry="11" fill="#fffaf0" ${S3}/><ellipse cx="44" cy="64" rx="4" ry="11" fill="#fffaf0" ${S3}/><circle cx="37" cy="79" r="2" fill="${K}"/><circle cx="32" cy="83" r="2" fill="#ef8fb0"/></g>
+<path d="M76 104 l10 -14 l4 14Z" fill="#f2906c" ${S3}/><path d="M86 90 l-3 -6 M86 90 l3 -6" stroke="#3fa36c" stroke-width="2.5"/>
+<rect x="14" y="116" width="10" height="16" fill="${HOLZD}" ${S3}/><rect x="156" y="116" width="10" height="16" fill="${HOLZD}" ${S3}/>`,
+
+        vogelkaefig: () => `
+<path d="M50 4 V14" stroke="${K}" stroke-width="3"/><circle cx="50" cy="4" r="4" fill="#e0b24a" ${S3}/>
+<path d="M10 70 Q10 14 50 14 Q90 14 90 70" fill="#fff8e6" fill-opacity=".5" stroke="#e0b24a" stroke-width="4"/>
+${[22, 36, 50, 64, 78].map(x => `<path d="M${x} ${x === 50 ? 16 : 22} V130" stroke="#e0b24a" stroke-width="3"/>`).join("")}
+<path d="M14 100 H86" stroke="${HOLZ}" stroke-width="4"/>
+<g class="mh-atmen"><ellipse cx="54" cy="88" rx="12" ry="10" fill="#8ccf5a" ${S3}/><circle cx="46" cy="80" r="7" fill="#8ccf5a" ${S3}/><path d="M39 80 l-5 2 l5 2Z" fill="#f2906c"/><circle cx="45" cy="78" r="1.8" fill="${K}"/><path d="M64 92 l12 6" stroke="#58b487" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="6" y="126" width="88" height="14" rx="5" fill="#e0b24a" ${S}/><path d="M50 140 V196 M30 200 H70" stroke="#e0b24a" stroke-width="6" stroke-linecap="round"/>`,
+
+        aquarium: () => `
+<rect x="22" y="120" width="12" height="44" fill="#4a4d5a" ${S3}/><rect x="146" y="120" width="12" height="44" fill="#4a4d5a" ${S3}/><rect x="14" y="112" width="152" height="14" rx="4" fill="#4a4d5a" ${S}/>
+<rect x="10" y="10" width="160" height="102" rx="8" fill="#9fd8f7" fill-opacity=".9" ${S}/><rect x="10" y="10" width="160" height="18" rx="6" fill="#7cc8f2"/>
+<path d="M12 100 Q60 88 100 98 Q140 90 168 100 L168 110 L12 110Z" fill="#f2d58a"/>
+<path d="M40 104 Q34 80 44 66 M44 104 Q52 84 46 70 M130 104 Q124 76 134 60 M136 104 Q144 86 138 74" stroke="#3fa36c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g class="mh-fisch"><path d="M70 56 Q84 44 98 56 Q84 68 70 56Z M98 56 L108 48 L108 64Z" fill="#f2906c" ${S3}/><circle cx="78" cy="54" r="2" fill="${K}"/></g>
+<g class="mh-fisch2"><path d="M110 82 Q120 74 130 82 Q120 90 110 82Z M130 82 L138 76 L138 88Z" fill="#ffcf3f" ${S3}/><circle cx="116" cy="81" r="1.6" fill="${K}"/></g>
+<circle cx="60" cy="40" r="3" fill="#fff" opacity=".8"/><circle cx="64" cy="30" r="2" fill="#fff" opacity=".8"/>${GLANZ("M20 24 L20 96", 4)}`,
+
+        // --- Bad ---
+        dusche: () => `
+<path d="M30 4 V24 Q30 30 40 30 H60" fill="none" stroke="#b8c4cf" stroke-width="7" stroke-linecap="round"/><ellipse cx="66" cy="32" rx="12" ry="6" fill="#9aa6b2" ${S3}/>
+<g class="mh-wasser mh-an">${[56, 62, 68, 74].map((x, i) => `<path d="M${x} 42 V${150 + i * 6}" stroke="#7cc4e8" stroke-width="3" stroke-dasharray="8 10" opacity=".8"/>`).join("")}</g>
+<rect x="4" y="0" width="150" height="236" rx="6" fill="#cfeaf7" fill-opacity=".35" ${S}/>
+<path d="M78 0 V214" stroke="${K}" stroke-width="3"/><path d="M90 30 L108 12 M90 56 L126 20" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+<rect x="0" y="212" width="158" height="22" rx="6" fill="#fffaf0" ${S}/>`,
+
+        badschrank: (c) => `
+<rect x="4" y="4" width="112" height="140" rx="8" fill="${c.m}" ${S}/>
+<rect x="14" y="14" width="92" height="52" rx="5" fill="${c.l}" opacity=".35"/><rect x="14" y="14" width="92" height="52" rx="5" fill="none" stroke="${c.d}" stroke-width="4"/>
+<rect x="14" y="76" width="92" height="58" rx="5" fill="${c.l}" opacity=".35"/><rect x="14" y="76" width="92" height="58" rx="5" fill="none" stroke="${c.d}" stroke-width="4"/>
+<rect x="48" y="56" width="24" height="6" rx="3" fill="#fffaf0" ${S3}/><rect x="48" y="84" width="24" height="6" rx="3" fill="#fffaf0" ${S3}/>
+<rect x="18" y="146" width="12" height="12" fill="#9aa6b2" ${S3}/><rect x="90" y="146" width="12" height="12" fill="#9aa6b2" ${S3}/>`,
+
+        badematte: (c) => `<rect x="4" y="4" width="152" height="28" rx="14" fill="${c.m}" ${S}/><rect x="16" y="10" width="128" height="16" rx="8" fill="none" stroke="${c.l}" stroke-width="4" stroke-dasharray="6 6"/>`,
+
+        zahnputzbecher: () => `
+<path d="M14 24 L46 24 L42 66 L18 66Z" fill="#7cc4b0" ${S}/>
+<path d="M24 24 L18 2 M36 24 L40 0" stroke-width="5" stroke-linecap="round" stroke="#ef8fb0"/><path d="M24 24 L18 2 M36 24 L40 0" stroke-width="5" stroke-linecap="round" stroke="#7ea8f6" stroke-dasharray="0 0" opacity="0"/>
+<rect x="14" y="-6" width="9" height="12" rx="3" fill="#fffaf0" ${S3}/><rect x="36" y="-8" width="9" height="12" rx="3" fill="#fffaf0" ${S3}/>${GLANZ("M20 32 L22 58", 3)}`,
+
+        // --- Garten ---
+        trampolin: () => `
+<path d="M30 60 L20 96 M200 60 L210 96 M115 66 V100" stroke="#4a4d5a" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="115" cy="54" rx="110" ry="22" fill="#5b8def" ${S}/><ellipse cx="115" cy="52" rx="92" ry="15" fill="#2c2f3a"/>
+${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2; return `<path d="M${115 + Math.cos(a) * 92} ${52 + Math.sin(a) * 15} L${115 + Math.cos(a) * 104} ${54 + Math.sin(a) * 20}" stroke="#b8c4cf" stroke-width="2"/>`; }).join("")}`,
+
+        sonnenschirm: (c) => `
+<path d="M100 10 V170" stroke="#9aa6b2" stroke-width="6"/>
+<path d="M10 70 Q100 -20 190 70Z" fill="${c.m}" ${S}/>${[0, 1, 2, 3].map(i => `<path d="M100 14 Q${46 + i * 36} 36 ${28 + i * 48} 70" fill="none" stroke="${c.d}" stroke-width="3"/>`).join("")}
+<path d="M10 70 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0 q15 10 30 0" fill="${c.l}" ${S3}/>
+<ellipse cx="100" cy="128" rx="70" ry="12" fill="#fffaf0" ${S}/><path d="M50 136 L44 176 M150 136 L156 176" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/><path d="M50 136 L44 176 M150 136 L156 176" stroke="${K}" stroke-width="2" opacity=".4"/>
+<path d="M70 124 L76 108 L88 108 L92 124Z" fill="#ffd6df" ${S3}/><path d="M82 108 L86 96" stroke="#e66a6a" stroke-width="3"/>`,
+
+        grill: () => `
+<path d="M40 70 L24 132 M100 70 L116 132 M70 74 V126" stroke="#4a4d5a" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="134" r="7" fill="#4a4d5a" ${S3}/><circle cx="116" cy="134" r="7" fill="#4a4d5a" ${S3}/>
+<path d="M10 40 H130 Q128 80 70 82 Q12 80 10 40Z" fill="#e66a6a" ${S}/><rect x="6" y="34" width="128" height="10" rx="5" fill="#9aa6b2" ${S3}/>
+<rect x="30" y="24" width="30" height="12" rx="6" fill="#a8693d" ${S3}/><rect x="74" y="24" width="34" height="12" rx="6" fill="#c2410c" ${S3}/>
+<path class="mh-dampf mh-an" d="M46 18 q-5 -6 0 -12 q5 -6 0 -12 M92 18 q-5 -6 0 -12 q5 -6 0 -12" stroke="#c9d3dc" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+
+        teich: () => `
+<ellipse cx="120" cy="40" rx="116" ry="34" fill="#9a9389" ${S}/><ellipse cx="120" cy="38" rx="100" ry="26" fill="#6fbbe0"/>
+<path d="M70 34 q12 -6 24 0 M140 44 q12 -6 24 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+<ellipse cx="160" cy="28" rx="18" ry="7" fill="#58b487" ${S3}/><path d="M160 28 L172 24" stroke="#3fa36c" stroke-width="3"/>
+<g class="mh-atmen"><ellipse cx="160" cy="22" rx="11" ry="8" fill="#8ccf5a" ${S3}/><circle cx="155" cy="15" r="4" fill="#8ccf5a" ${S3}/><circle cx="165" cy="15" r="4" fill="#8ccf5a" ${S3}/><circle cx="155" cy="15" r="1.8" fill="${K}"/><circle cx="165" cy="15" r="1.8" fill="${K}"/></g>
+<path d="M30 30 Q26 6 34 -6 M38 30 Q42 8 36 -2" stroke="#3fa36c" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="31" y="-14" width="6" height="12" rx="3" fill="#8a5a3c"/>`,
+
+        fahrrad: () => `
+<circle cx="40" cy="70" r="30" fill="none" ${S} stroke-width="6"/><circle cx="150" cy="70" r="30" fill="none" ${S} stroke-width="6"/>
+<circle cx="40" cy="70" r="30" fill="none" stroke="#4a4d5a" stroke-width="3"/><circle cx="150" cy="70" r="30" fill="none" stroke="#4a4d5a" stroke-width="3"/>
+<path d="M40 70 L80 70 L116 32 L66 32 Z M80 70 L56 20 M116 32 L150 70 M116 32 L110 10 H126" fill="none" stroke="#ef8fb0" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="12" width="26" height="9" rx="4" fill="${K}"/><circle cx="80" cy="70" r="6" fill="#4a4d5a"/>
+<path d="M120 26 L148 22 L150 46 L124 46Z" fill="#fffaf0" ${S3}/>`,
+
+        laterne: () => `
+<path d="M30 60 V218 M14 220 H46" stroke="#3d3f4a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="30" cy="40" r="34" fill="#fff3b8" opacity=".35" class="mh-schein mh-an"/>
+<path d="M14 26 L46 26 L42 60 L18 60Z" fill="#ffe07a" ${S}/><path class="mh-aus" d="M14 26 L46 26 L42 60 L18 60Z" fill="#3d2b29" opacity=".4"/><path d="M10 26 L30 8 L50 26Z" fill="#3d3f4a" ${S3}/><rect x="16" y="58" width="28" height="8" rx="2" fill="#3d3f4a"/>`,
+
+        gartenzwerg: () => `
+<path d="M30 4 L12 44 L50 44Z" fill="#e66a6a" ${S}/><circle cx="31" cy="50" r="12" fill="#f3d9b1" ${S3}/>
+<path d="M18 52 Q31 82 44 52 Q38 62 31 60 Q24 62 18 52Z" fill="#fffaf0" ${S3}/><circle cx="27" cy="48" r="2" fill="${K}"/><circle cx="35" cy="48" r="2" fill="${K}"/><circle cx="31" cy="54" r="3" fill="#f2906c"/>
+<path d="M14 66 L48 66 L52 100 L10 100Z" fill="#5b8def" ${S}/><rect x="10" y="98" width="18" height="10" rx="4" fill="#8a5a3c" ${S3}/><rect x="34" y="98" width="18" height="10" rx="4" fill="#8a5a3c" ${S3}/>`
+    });
+
     // ---------------- Katalog ----------------
     // kat: boden (steht auf dem Boden), wand (hängt), teppich (liegt ganz unten), deko (klein, liegt oben)
     const KATALOG = [
-        { id: "sofa_blau", gruppe: "moebel", name: "Sofa Blau", art: "sofa", stoff: "blau", kat: "boden", w: 300, h: 160, preis: 0 },
-        { id: "sofa_senf", gruppe: "moebel", name: "Sofa Senf", art: "sofa", stoff: "senf", kat: "boden", w: 300, h: 160, preis: 120 },
-        { id: "sofa_rosa", gruppe: "moebel", name: "Sofa Rosa", art: "sofa", stoff: "rosa", kat: "boden", w: 300, h: 160, preis: 120 },
-        { id: "sessel_gruen", gruppe: "moebel", name: "Sessel Grün", art: "sessel", stoff: "gruen", kat: "boden", w: 170, h: 158, preis: 70 },
-        { id: "sessel_lila", gruppe: "moebel", name: "Sessel Lila", art: "sessel", stoff: "lila", kat: "boden", w: 170, h: 158, preis: 70 },
+        { id: "sofa_blau", gruppe: "moebel", name: "Sofa", art: "sofa", stoff: "blau", kat: "boden", w: 300, h: 160, preis: 0 },
+        { id: "sofa_senf", variante: true, gruppe: "moebel", name: "Sofa Senf", art: "sofa", stoff: "senf", kat: "boden", w: 300, h: 160, preis: 120 },
+        { id: "sofa_rosa", variante: true, gruppe: "moebel", name: "Sofa Rosa", art: "sofa", stoff: "rosa", kat: "boden", w: 300, h: 160, preis: 120 },
+        { id: "sessel_gruen", gruppe: "moebel", name: "Sessel", art: "sessel", stoff: "gruen", kat: "boden", w: 170, h: 158, preis: 70 },
+        { id: "sessel_lila", variante: true, gruppe: "moebel", name: "Sessel Lila", art: "sessel", stoff: "lila", kat: "boden", w: 170, h: 158, preis: 70 },
         { id: "couchtisch", gruppe: "moebel", name: "Couchtisch", art: "couchtisch", kat: "boden", w: 190, h: 98, preis: 0 },
-        { id: "stehlampe", gruppe: "moebel", name: "Stehlampe", art: "stehlampe", kat: "boden", w: 90, h: 272, preis: 0 },
+        { id: "stehlampe", schalt: true, gruppe: "moebel", name: "Stehlampe", art: "stehlampe", kat: "boden", w: 90, h: 272, preis: 0 },
         { id: "pflanze", gruppe: "deko", name: "Monstera", art: "pflanze", kat: "boden", w: 120, h: 192, preis: 40 },
         { id: "regal", gruppe: "moebel", name: "Bücherregal", art: "regal", kat: "boden", w: 160, h: 240, preis: 90 },
-        { id: "tv", gruppe: "moebel", name: "Fernseher", art: "tv", kat: "boden", w: 220, h: 180, preis: 110 },
+        { id: "tv", schalt: true, gruppe: "moebel", name: "Fernseher", art: "tv", kat: "boden", w: 220, h: 180, preis: 110 },
         { id: "teppich", gruppe: "deko", name: "Teppich", art: "teppich", kat: "teppich", w: 340, h: 68, preis: 0 },
-        { id: "katze", gruppe: "spiel", name: "Katze Mimi", art: "katze", kat: "boden", w: 108, h: 62, preis: 60 },
+        { id: "katze", gruppe: "tiere", name: "Katze Mimi", art: "katze", kat: "boden", w: 108, h: 62, preis: 60 },
         { id: "ball", gruppe: "spiel", name: "Ball", art: "ball", kat: "deko", w: 60, h: 60, preis: 15 },
-        { id: "fenster", gruppe: "wand", name: "Fenster", art: "fenster", kat: "wand", w: 220, h: 218, preis: 0 },
+        { id: "fenster", schalt: true, gruppe: "wand", name: "Fenster", art: "fenster", kat: "wand", w: 220, h: 218, preis: 0 },
         { id: "bild", gruppe: "wand", name: "Bild", art: "bild", kat: "wand", w: 130, h: 102, preis: 25 },
         { id: "uhr", gruppe: "wand", name: "Wanduhr", art: "uhr", kat: "wand", w: 80, h: 80, preis: 30 },
         { id: "sterne", gruppe: "wand", name: "Sternen-Mobile", art: "sterne", kat: "wand", w: 110, h: 90, preis: 25 },
-        { id: "kuehlschrank", gruppe: "kueche", name: "Kühlschrank", art: "kuehlschrank", kat: "boden", w: 130, h: 260, preis: 0 },
-        { id: "herd", gruppe: "kueche", name: "Herd", art: "herd", kat: "boden", w: 140, h: 170, preis: 0, oben: 30 },
-        { id: "spuele", gruppe: "kueche", name: "Spüle", art: "spuele", kat: "boden", w: 190, h: 168, preis: 0 },
-        { id: "haengeschrank", gruppe: "kueche", name: "Hängeschrank", art: "haengeschrank", kat: "wand", w: 190, h: 100, preis: 60 },
+        { id: "kuehlschrank", gruppe: "kueche", name: "Kühlschrank", art: "kuehlschrank", stoff: "weiss", kat: "boden", w: 130, h: 260, preis: 0 },
+        { id: "herd", schalt: true, gruppe: "kueche", name: "Herd", art: "herd", kat: "boden", w: 140, h: 170, preis: 0, oben: 30 },
+        { id: "spuele", schalt: true, startAus: true, gruppe: "kueche", name: "Spüle", art: "spuele", stoff: "mint", kat: "boden", w: 190, h: 168, preis: 0 },
+        { id: "haengeschrank", gruppe: "kueche", name: "Hängeschrank", art: "haengeschrank", stoff: "mint", kat: "wand", w: 190, h: 100, preis: 60 },
         { id: "esstisch", gruppe: "kueche", name: "Esstisch", art: "esstisch", kat: "boden", w: 210, h: 118, preis: 0 },
         { id: "stuhl", gruppe: "kueche", name: "Stuhl", art: "stuhl", kat: "boden", w: 80, h: 146, preis: 0 },
         { id: "obst", gruppe: "kueche", name: "Obstschale", art: "obst", kat: "deko", w: 90, h: 54, preis: 20 },
-        { id: "kaffee", gruppe: "kueche", name: "Kaffeemaschine", art: "kaffee", kat: "deko", w: 66, h: 88, preis: 35 },
-        { id: "bett_blau", gruppe: "moebel", name: "Bett Blau", art: "bett", stoff: "blau", kat: "boden", w: 280, h: 152, preis: 150 },
-        { id: "bett_rosa", gruppe: "moebel", name: "Bett Rosa", art: "bett", stoff: "rosa", kat: "boden", w: 280, h: 152, preis: 150 },
+        { id: "kaffee", schalt: true, startAus: true, gruppe: "kueche", name: "Kaffeemaschine", art: "kaffee", kat: "deko", w: 66, h: 88, preis: 35 },
+        { id: "bett_blau", variante: true, gruppe: "moebel", name: "Bett Blau", art: "bett", stoff: "blau", kat: "boden", w: 280, h: 152, preis: 150 },
+        { id: "bett_rosa", gruppe: "moebel", name: "Bett", art: "bett", stoff: "rosa", kat: "boden", w: 280, h: 152, preis: 150 },
         // Möbel
-        { id: "sofa_gruen", gruppe: "moebel", name: "Sofa Grün", art: "sofa", stoff: "gruen", kat: "boden", w: 300, h: 160, preis: 120 },
-        { id: "sessel_senf", gruppe: "moebel", name: "Sessel Senf", art: "sessel", stoff: "senf", kat: "boden", w: 170, h: 158, preis: 70 },
-        { id: "bett_lila", gruppe: "moebel", name: "Bett Lila", art: "bett", stoff: "lila", kat: "boden", w: 280, h: 152, preis: 150 },
+        { id: "sofa_gruen", variante: true, gruppe: "moebel", name: "Sofa Grün", art: "sofa", stoff: "gruen", kat: "boden", w: 300, h: 160, preis: 120 },
+        { id: "sessel_senf", variante: true, gruppe: "moebel", name: "Sessel Senf", art: "sessel", stoff: "senf", kat: "boden", w: 170, h: 158, preis: 70 },
+        { id: "bett_lila", variante: true, gruppe: "moebel", name: "Bett Lila", art: "bett", stoff: "lila", kat: "boden", w: 280, h: 152, preis: 150 },
         { id: "etagenbett", gruppe: "moebel", name: "Etagenbett", art: "etagenbett", stoff: "rosa", kat: "boden", w: 220, h: 248, preis: 180 },
-        { id: "kommode_mint", gruppe: "moebel", name: "Kommode Mint", art: "kommode", stoff: "gruen", kat: "boden", w: 170, h: 120, preis: 80 },
-        { id: "kommode_rosa", gruppe: "moebel", name: "Kommode Rosa", art: "kommode", stoff: "rosa", kat: "boden", w: 170, h: 120, preis: 80 },
+        { id: "kommode_mint", gruppe: "moebel", name: "Kommode", art: "kommode", stoff: "gruen", kat: "boden", w: 170, h: 120, preis: 80 },
+        { id: "kommode_rosa", variante: true, gruppe: "moebel", name: "Kommode Rosa", art: "kommode", stoff: "rosa", kat: "boden", w: 170, h: 120, preis: 80 },
         { id: "kleiderschrank", gruppe: "moebel", name: "Kleiderschrank", art: "kleiderschrank", kat: "boden", w: 170, h: 270, preis: 130 },
         { id: "schreibtisch", gruppe: "moebel", name: "Schreibtisch", art: "schreibtisch", kat: "boden", w: 200, h: 130, preis: 90, oben: 8 },
-        { id: "nachttisch", gruppe: "moebel", name: "Nachttisch", art: "nachttisch", kat: "boden", w: 90, h: 100, preis: 45 },
-        { id: "sitzsack_lila", gruppe: "moebel", name: "Sitzsack Lila", art: "sitzsack", stoff: "lila", kat: "boden", w: 130, h: 104, preis: 50 },
-        { id: "sitzsack_rosa", gruppe: "moebel", name: "Sitzsack Rosa", art: "sitzsack", stoff: "rosa", kat: "boden", w: 130, h: 104, preis: 50 },
+        { id: "nachttisch", schalt: true, gruppe: "moebel", name: "Nachttisch", art: "nachttisch", kat: "boden", w: 90, h: 100, preis: 45 },
+        { id: "sitzsack_lila", gruppe: "moebel", name: "Sitzsack", art: "sitzsack", stoff: "lila", kat: "boden", w: 130, h: 104, preis: 50 },
+        { id: "sitzsack_rosa", variante: true, gruppe: "moebel", name: "Sitzsack Rosa", art: "sitzsack", stoff: "rosa", kat: "boden", w: 130, h: 104, preis: 50 },
         // Wand
         { id: "spiegel", gruppe: "wand", name: "Spiegel", art: "spiegel", kat: "wand", w: 90, h: 136, preis: 40, oben: 8 },
         { id: "wandregal", gruppe: "wand", name: "Wandregal", art: "wandregal", kat: "wand", w: 170, h: 94, preis: 45 },
         { id: "bild_regenbogen", gruppe: "wand", name: "Regenbogen-Bild", art: "bild_regenbogen", kat: "wand", w: 120, h: 94, preis: 25 },
         { id: "poster_herz", gruppe: "wand", name: "Herz-Poster", art: "poster_herz", kat: "wand", w: 100, h: 128, preis: 25, oben: 8 },
         // Küche
-        { id: "kuecheninsel", gruppe: "kueche", name: "Kücheninsel", art: "kuecheninsel", kat: "boden", w: 220, h: 148, preis: 110 },
-        { id: "mikrowelle", gruppe: "kueche", name: "Mikrowelle", art: "mikrowelle", kat: "deko", w: 100, h: 64, preis: 35 },
-        { id: "toaster", gruppe: "kueche", name: "Toaster", art: "toaster", kat: "deko", w: 76, h: 58, preis: 25 },
+        { id: "unterschrank", gruppe: "kueche", name: "Küchenschrank", art: "unterschrank", stoff: "mint", kat: "boden", w: 140, h: 168, preis: 50 },
+        { id: "kuecheninsel", gruppe: "kueche", name: "Kücheninsel", art: "kuecheninsel", stoff: "mint", kat: "boden", w: 220, h: 148, preis: 110 },
+        { id: "mikrowelle", schalt: true, gruppe: "kueche", name: "Mikrowelle", art: "mikrowelle", kat: "deko", w: 100, h: 64, preis: 35 },
+        { id: "toaster", schalt: true, startAus: true, gruppe: "kueche", name: "Toaster", art: "toaster", kat: "deko", w: 76, h: 58, preis: 25 },
         { id: "kuchen", gruppe: "kueche", name: "Torte", art: "kuchen", kat: "deko", w: 80, h: 74, preis: 30, oben: 16 },
         { id: "teekanne", gruppe: "kueche", name: "Teekanne", art: "teekanne", kat: "deko", w: 90, h: 62, preis: 20 },
         { id: "kraeuter", gruppe: "kueche", name: "Kräuter", art: "kraeuter", kat: "deko", w: 100, h: 58, preis: 20 },
@@ -556,17 +821,17 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
         { id: "rakete", gruppe: "spiel", name: "Rakete", art: "rakete", kat: "boden", w: 70, h: 148, preis: 50 },
         { id: "tipi", gruppe: "spiel", name: "Tipi-Zelt", art: "tipi", kat: "boden", w: 184, h: 198, preis: 100, oben: 10 },
         { id: "staffelei", gruppe: "spiel", name: "Malstaffelei", art: "staffelei", kat: "boden", w: 110, h: 180, preis: 60 },
-        { id: "gitarre", gruppe: "spiel", name: "Gitarre", art: "gitarre", kat: "boden", w: 64, h: 150, preis: 50 },
+        { id: "gitarre", ton: "gitarre", gruppe: "spiel", name: "Gitarre", art: "gitarre", kat: "boden", w: 64, h: 150, preis: 50 },
         // Bad
         { id: "badewanne", gruppe: "bad", name: "Badewanne", art: "badewanne", kat: "boden", w: 260, h: 148, preis: 120 },
         { id: "waschbecken", gruppe: "bad", name: "Waschbecken", art: "waschbecken", kat: "boden", w: 110, h: 198, preis: 70 },
         { id: "toilette", gruppe: "bad", name: "Toilette", art: "toilette", kat: "boden", w: 100, h: 138, preis: 60 },
-        { id: "waschmaschine", gruppe: "bad", name: "Waschmaschine", art: "waschmaschine", kat: "boden", w: 120, h: 136, preis: 90 },
+        { id: "waschmaschine", schalt: true, gruppe: "bad", name: "Waschmaschine", art: "waschmaschine", kat: "boden", w: 120, h: 136, preis: 90 },
         { id: "handtuch", gruppe: "bad", name: "Handtuch", art: "handtuch", kat: "wand", w: 110, h: 104, preis: 20 },
         { id: "ente", gruppe: "bad", name: "Quietscheente", art: "ente", kat: "deko", w: 52, h: 46, preis: 10 },
         // Garten
         { id: "baum", gruppe: "garten", name: "Apfelbaum", art: "baum", kat: "boden", w: 260, h: 380, preis: 120 },
-        { id: "schaukel", gruppe: "garten", name: "Schaukel", art: "schaukel", kat: "boden", w: 220, h: 260, preis: 110 },
+        { id: "schaukel", schalt: true, gruppe: "garten", name: "Schaukel", art: "schaukel", kat: "boden", w: 220, h: 260, preis: 110 },
         { id: "rutsche", gruppe: "garten", name: "Rutsche", art: "rutsche", kat: "boden", w: 240, h: 200, preis: 110 },
         { id: "sandkasten", gruppe: "garten", name: "Sandkasten", art: "sandkasten", kat: "boden", w: 220, h: 78, preis: 70 },
         { id: "planschbecken", gruppe: "garten", name: "Planschbecken", art: "planschbecken", kat: "boden", w: 220, h: 70, preis: 60 },
@@ -574,10 +839,55 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
         { id: "gartenbank", gruppe: "garten", name: "Gartenbank", art: "gartenbank", kat: "boden", w: 200, h: 108, preis: 60 },
         { id: "hundehuette", gruppe: "garten", name: "Hundehütte", art: "hundehuette", kat: "boden", w: 170, h: 148, preis: 90 },
         { id: "zaun", gruppe: "garten", name: "Zaun", art: "zaun", kat: "boden", w: 246, h: 90, preis: 30 },
-        { id: "vogelhaus", gruppe: "garten", name: "Vogelhaus", art: "vogelhaus", kat: "boden", w: 80, h: 202, preis: 40 }
+        { id: "vogelhaus", gruppe: "garten", name: "Vogelhaus", art: "vogelhaus", kat: "boden", w: 80, h: 202, preis: 40 },
+        // Neu: Wohnen
+        { id: "kamin", schalt: true, gruppe: "moebel", name: "Kamin", art: "kamin", kat: "boden", w: 200, h: 170, preis: 140, oben: 22 },
+        { id: "klavier", ton: "klavier", gruppe: "moebel", name: "Klavier", art: "klavier", kat: "boden", w: 200, h: 160, preis: 150 },
+        { id: "couchtisch_rund", gruppe: "moebel", name: "Glastisch", art: "couchtisch_rund", kat: "boden", w: 160, h: 98, preis: 60, oben: 18 },
+        { id: "hocker", gruppe: "moebel", name: "Pouf", art: "hocker", stoff: "rosa", kat: "boden", w: 108, h: 94, preis: 30 },
+        { id: "polsterstuhl", gruppe: "moebel", name: "Polsterstuhl", art: "polsterstuhl", stoff: "senf", kat: "boden", w: 92, h: 148, preis: 45, oben: 4 },
+        { id: "haengesessel", schalt: true, gruppe: "moebel", name: "Hängesessel", art: "haengesessel", stoff: "lila", kat: "boden", w: 150, h: 310, preis: 120 },
+        { id: "himmelbett", gruppe: "moebel", name: "Himmelbett", art: "himmelbett", stoff: "rosa", kat: "boden", w: 270, h: 200, preis: 200, oben: 4 },
+        { id: "schminktisch", gruppe: "moebel", name: "Schminktisch", art: "schminktisch", stoff: "rosa", kat: "boden", w: 160, h: 170, preis: 110 },
+        // Neu: Wand
+        { id: "lichterkette", schalt: true, gruppe: "wand", name: "Lichterkette", art: "lichterkette", kat: "wand", w: 212, h: 52, preis: 35 },
+        { id: "wimpelkette", gruppe: "wand", name: "Wimpelkette", art: "wimpelkette", kat: "wand", w: 200, h: 46, preis: 25 },
+        { id: "pinnwand", gruppe: "wand", name: "Pinnwand", art: "pinnwand", kat: "wand", w: 160, h: 112, preis: 30 },
+        { id: "tafel", gruppe: "wand", name: "Tafel", art: "tafel", kat: "wand", w: 180, h: 120, preis: 40 },
+        { id: "mondlampe", schalt: true, gruppe: "wand", name: "Mond-Lampe", art: "mondlampe", kat: "wand", w: 100, h: 100, preis: 35 },
+        // Neu: Küche
+        { id: "geschirrspueler", gruppe: "kueche", name: "Geschirrspüler", art: "geschirrspueler", stoff: "mint", kat: "boden", w: 140, h: 168, preis: 70 },
+        { id: "barhocker", gruppe: "kueche", name: "Barhocker", art: "barhocker", stoff: "senf", kat: "boden", w: 80, h: 154, preis: 35 },
+        { id: "cupcakes", gruppe: "kueche", name: "Cupcakes", art: "cupcakes", kat: "deko", w: 100, h: 58, preis: 20, oben: 10 },
+        { id: "pizza", gruppe: "kueche", name: "Pizza", art: "pizza", kat: "deko", w: 100, h: 58, preis: 20 },
+        { id: "wasserkocher", schalt: true, startAus: true, gruppe: "kueche", name: "Wasserkocher", art: "wasserkocher", kat: "deko", w: 80, h: 74, preis: 25, oben: 26 },
+        // Neu: Spielsachen
+        { id: "puppenhaus", gruppe: "spiel", name: "Puppenhaus", art: "puppenhaus", kat: "boden", w: 160, h: 172, preis: 90 },
+        { id: "kaufladen", gruppe: "spiel", name: "Kaufladen", art: "kaufladen", kat: "boden", w: 184, h: 172, preis: 110 },
+        { id: "dino", gruppe: "spiel", name: "Dino", art: "dino", kat: "boden", w: 128, h: 100, preis: 40 },
+        { id: "hase_pluesch", gruppe: "spiel", name: "Kuschelhase", art: "hase_pluesch", kat: "boden", w: 88, h: 110, preis: 30 },
+        { id: "xylophon", ton: "xylophon", gruppe: "spiel", name: "Xylophon", art: "xylophon", kat: "boden", w: 120, h: 78, preis: 35 },
+        // Neu: Tiere
+        { id: "hund", gruppe: "tiere", name: "Hund Bello", art: "hund", kat: "boden", w: 106, h: 100, preis: 70 },
+        { id: "hasenstall", gruppe: "tiere", name: "Hasenstall", art: "hasenstall", kat: "boden", w: 180, h: 134, preis: 80 },
+        { id: "vogelkaefig", gruppe: "tiere", name: "Vogelkäfig", art: "vogelkaefig", kat: "boden", w: 100, h: 202, preis: 60 },
+        { id: "aquarium", gruppe: "tiere", name: "Aquarium", art: "aquarium", kat: "boden", w: 180, h: 164, preis: 90 },
+        // Neu: Bad
+        { id: "dusche", schalt: true, startAus: true, gruppe: "bad", name: "Dusche", art: "dusche", kat: "boden", w: 158, h: 236, preis: 110 },
+        { id: "badschrank", gruppe: "bad", name: "Badschrank", art: "badschrank", stoff: "weiss", kat: "boden", w: 120, h: 160, preis: 60 },
+        { id: "badematte", gruppe: "bad", name: "Badematte", art: "badematte", stoff: "blau", kat: "teppich", w: 160, h: 36, preis: 15 },
+        { id: "zahnputzbecher", gruppe: "bad", name: "Zahnputzbecher", art: "zahnputzbecher", kat: "deko", w: 60, h: 68, preis: 10, oben: 10 },
+        // Neu: Garten
+        { id: "trampolin", gruppe: "garten", name: "Trampolin", art: "trampolin", kat: "boden", w: 230, h: 100, preis: 120 },
+        { id: "sonnenschirm", gruppe: "garten", name: "Gartentisch mit Schirm", art: "sonnenschirm", stoff: "rosa", kat: "boden", w: 200, h: 178, preis: 90 },
+        { id: "grill", schalt: true, gruppe: "garten", name: "Grill", art: "grill", kat: "boden", w: 140, h: 142, preis: 70, oben: 26 },
+        { id: "teich", gruppe: "garten", name: "Teich mit Frosch", art: "teich", kat: "teppich", w: 240, h: 76, preis: 80, oben: 16 },
+        { id: "fahrrad", gruppe: "garten", name: "Fahrrad", art: "fahrrad", kat: "boden", w: 184, h: 102, preis: 60 },
+        { id: "laterne", schalt: true, gruppe: "garten", name: "Laterne", art: "laterne", kat: "boden", w: 60, h: 222, preis: 40 },
+        { id: "gartenzwerg", gruppe: "garten", name: "Gartenzwerg", art: "gartenzwerg", kat: "boden", w: 62, h: 110, preis: 20 }
     ];
     const KAT = Object.fromEntries(KATALOG.map(k => [k.id, k]));
-    const GRUPPEN = [["moebel", "🛋️ Möbel"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["garten", "🌳 Garten"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
+    const GRUPPEN = [["moebel", "🛋️ Möbel"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
 
     // ---------------- Tapeten & Böden ----------------
     const TAPETEN = [
@@ -673,8 +983,8 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
     }
 
     // ---------------- Hilfen ----------------
-    function svgVon(k, extra) {
-        const st = k.stoff ? STOFF[k.stoff] : null;
+    function svgVon(k, extra, farbe) {
+        const st = STOFF[farbe] || (k.stoff ? STOFF[k.stoff] : null);
         const oben = k.oben || 0;
         return `<svg viewBox="0 ${-oben} ${k.w} ${k.h + oben}" ${extra || ""} xmlns="http://www.w3.org/2000/svg" overflow="visible">${ART[k.art](st)}</svg>`;
     }
@@ -723,7 +1033,7 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
  #view-haus .mh-drehen.zeigen{display:flex}
 }
 #view-haus .mh-coins{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff5d6;color:#5b3d0a;font-weight:900;border:3px solid var(--mh-k);box-shadow:0 3px 0 var(--mh-k)}
-#view-haus .mh-raeume{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+#view-haus .mh-raeume{flex:1;min-width:0;display:flex;padding:2px 2px 6px}
 #view-haus .mh-raum{flex:none;padding:8px 14px;border-radius:14px;border:3px solid var(--mh-k);background:#fffaf0;color:var(--mh-k);font-weight:900;font-size:.9rem;cursor:pointer;box-shadow:0 3px 0 var(--mh-k)}
 #view-haus .mh-raum.an{background:#ffcf3f}
 #view-haus .mh-raum.zu{background:#e8e2d8;color:#8a7f72}
@@ -777,6 +1087,32 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
 #view-haus .mh-preis{font-weight:900;color:#8a5a00}
 #view-haus .mh-hat{color:#2f9e44}
 #view-haus .mh-karte.an{background:#fff1b8}
+#view-haus .mh-dialog.mh-breit{max-width:560px;max-height:calc(100% - 20px);overflow-y:auto}
+#view-haus .mh-zimmer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media (max-width:420px){#view-haus .mh-zimmer{grid-template-columns:repeat(2,1fr)}}
+#view-haus .mh-zkarte{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:18px;border:3px solid var(--mh-k);background:#fffaf0;color:var(--mh-k);cursor:pointer;box-shadow:0 3px 0 var(--mh-k);font-size:.9rem}
+#view-haus .mh-zkarte .mh-zicon{font-size:2.2rem;line-height:1.1}
+#view-haus .mh-zkarte small{font-weight:800;font-size:.75rem;opacity:.75}
+#view-haus .mh-zkarte.an{background:#ffcf3f}
+#view-haus .mh-zkarte.zu{background:#ece5da}
+#view-haus .mh-zkarte.zu .mh-zicon{filter:grayscale(.7);opacity:.6}
+#view-haus .mh-aus{display:none}
+#view-haus .mh-obj.aus .mh-aus{display:inline}
+#view-haus .mh-obj.aus .mh-an{display:none}
+#view-haus .mh-obj.aus *{animation-play-state:paused!important}
+#view-haus .mh-strahl{animation:mh-strahlAnim .35s linear infinite}
+@keyframes mh-strahlAnim{50%{opacity:.6}}
+#view-haus .mh-funkeln{animation:mh-funkelnAnim 1.6s ease-in-out infinite}
+@keyframes mh-funkelnAnim{50%{opacity:.45}}
+#view-haus .mh-pendeln{animation:mh-pendelnAnim 3s ease-in-out infinite alternate;transform-origin:40px 0}
+@keyframes mh-pendelnAnim{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#view-haus .mh-fisch{animation:mh-fischAnim 6s ease-in-out infinite alternate}
+@keyframes mh-fischAnim{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+#view-haus .mh-fisch2{animation:mh-fischAnim 4.5s ease-in-out infinite alternate-reverse}
+#view-haus .mh-wasser{animation:mh-wasserAnim .5s linear infinite}
+@keyframes mh-wasserAnim{to{transform:translateY(18px)}}
+#view-haus .mh-note{position:absolute;z-index:7000;pointer-events:none;font-size:1.6rem;animation:mh-noteAnim 1.3s ease-out forwards}
+@keyframes mh-noteAnim{0%{transform:translate(-50%,0) scale(.6);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),-90px) scale(1.2);opacity:0}}
 #view-haus .mh-gruppe{margin:14px 2px 8px;font-weight:900;font-size:1rem;color:var(--mh-k)}
 #view-haus .mh-gruppe:first-child{margin-top:2px}
 #view-haus .mh-flamme{animation:mh-flamme .5s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
@@ -850,12 +1186,15 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
         $("mh-haus").addEventListener("scroll", lage, { passive: true });
         if (!drehHinweisGesehen) $("mh-drehen").classList.add("zeigen");
     }
+    function zimmerwahl() {
+        sfx("tap");
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit"><h3>Wohin möchtest du?</h3>
+<div class="mh-zimmer">${RAEUME.map(r => { const hat = D.raeume.includes(r.id); return `<button class="mh-zkarte ${r.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${r.id}')"><span class="mh-zicon">${r.icon}</span><b>${r.name}</b>${hat ? (r.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${r.preis} 🪙</small>`}</button>`; }).join("")}</div>
+<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+    }
     function zeichneRaeume() {
-        $("mh-raeume").innerHTML = RAEUME.map(r => {
-            const hat = D.raeume.includes(r.id);
-            return `<button class="mh-raum ${r.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._raum('${r.id}')">${hat ? r.icon : "🔒"} ${r.name}${hat ? "" : ` · ${r.preis} 🪙`}</button>`;
-        }).join("");
-        try { const an = document.querySelector("#mh-raeume .mh-raum.an"); if (an) an.scrollIntoView({ block: "nearest", inline: "center" }); } catch (x) { }
+        const r = RAEUME.find(x => x.id === raum) || RAEUME[0];
+        $("mh-raeume").innerHTML = `<button class="mh-raum an" onclick="MeinHaus._zimmerwahl()">${r.icon} ${r.name} <span style="opacity:.6">▾</span></button>`;
     }
     function zimmer() { return D.zimmer[raum]; }
     let drehHinweisGesehen = false, menuAuf = false;
@@ -906,8 +1245,8 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
     }
     function objEl(o) {
         const k = KAT[o.id], el = document.createElement("div");
-        el.className = "mh-obj"; el.dataset.u = o.u;
-        el.innerHTML = (k.kat === "boden" ? '<div class="mh-schatten"></div>' : "") + svgVon(k, o.f ? 'style="transform:scaleX(-1)"' : "");
+        el.className = "mh-obj" + (istAn(o) ? "" : " aus"); el.dataset.u = o.u;
+        el.innerHTML = (k.kat === "boden" ? '<div class="mh-schatten"></div>' : "") + svgVon(k, o.f ? 'style="transform:scaleX(-1)"' : "", o.c);
         setzePos(el, o);
         return el;
     }
@@ -979,6 +1318,11 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
             if (randRaf) cancelAnimationFrame(randRaf); randRaf = 0;
             el.classList.remove("zieht");
             if (bewegt) { el.classList.remove("platsch"); void el.offsetWidth; el.classList.add("platsch"); sfx("tap"); speichern(); }
+            else {
+                const o = zimmer().dinge.find(x => String(x.u) === el.dataset.u), k = o && KAT[o.id];
+                if (k && k.schalt) schalten(o, el);
+                else if (k && k.ton) spiele(k.ton, o);
+            }
             werkzeug();
         };
         b.addEventListener("pointerup", ende); b.addEventListener("pointercancel", ende);
@@ -991,8 +1335,42 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
         const k = KAT[o.id], h = (k.h + (k.oben || 0)) * tiefe(o);
         const w = document.createElement("div"); w.className = "mh-werkzeug";
         w.style.left = (Math.min(W - 70, Math.max(70, o.x)) / W * 100) + "%"; w.style.top = (Math.max(70, o.y - h) / H * 100) + "%";
-        w.innerHTML = `<button aria-label="Spiegeln" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
+        w.innerHTML = (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Spiegeln" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
         $("mh-buehne").appendChild(w);
+    }
+    function istAn(o) { const k = KAT[o.id]; if (!k || !k.schalt) return true; return o.an === undefined ? !k.startAus : !!o.an; }
+    function schalten(o, el) {
+        o.an = !istAn(o); el.classList.toggle("aus", !o.an);
+        sfx(o.an ? "coin" : "tap"); speichern();
+    }
+    let audio = null;
+    function spiele(art, o) {
+        try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+            const lieder = { klavier: [523, 659, 784, 1047], xylophon: [784, 880, 988, 1175, 1319], gitarre: [196, 247, 294, 392] };
+            const t0 = audio.currentTime, noten = lieder[art] || lieder.klavier;
+            noten.forEach((f, i) => {
+                const os = audio.createOscillator(), g = audio.createGain();
+                os.type = art === "xylophon" ? "sine" : art === "gitarre" ? "triangle" : "triangle"; os.frequency.value = f;
+                const t = t0 + i * 0.16; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+                os.connect(g); g.connect(audio.destination); os.start(t); os.stop(t + 0.55);
+            });
+        } catch (x) { }
+        const b = $("mh-buehne"), k = KAT[o.id];
+        for (let i = 0; i < 4; i++) {
+            const n = document.createElement("span"); n.className = "mh-note"; n.textContent = ["♪", "♫", "♬", "♩"][i];
+            n.style.left = (o.x / W * 100) + "%"; n.style.top = ((o.y - k.h * tiefe(o)) / H * 100) + "%";
+            n.style.setProperty("--dx", ((i - 1.5) * 30) + "px"); n.style.animationDelay = (i * 0.15) + "s";
+            b.appendChild(n); setTimeout(() => n.remove(), 1500 + i * 150);
+        }
+    }
+    function farbe() {
+        const o = zimmer().dinge.find(x => x.u === auswahl); if (!o) return;
+        const k = KAT[o.id], akt = o.c || k.stoff, i = FARBFOLGE.indexOf(akt);
+        o.c = FARBFOLGE[(i + 1) % FARBFOLGE.length];
+        const alt = document.querySelector(`#view-haus .mh-obj[data-u="${o.u}"]`);
+        if (alt) { const neu = objEl(o); neu.classList.add("gewaehlt", "platsch"); alt.replaceWith(neu); }
+        sfx("tap"); speichern();
     }
     function spiegeln() {
         const o = zimmer().dinge.find(x => x.u === auswahl); if (!o) return;
@@ -1024,9 +1402,9 @@ ${[[24, 44, "#ef8fb0"], [52, 26, "#ffcf3f"], [82, 40, "#8f7cf0"], [110, 20, "#e6
         const p = $("mh-panel"); let h = "";
         if (tab === "sachen") {
             h = gruppiert(KATALOG.filter(k => D.besitz.includes(k.id)), k => `<button class="mh-karte" onclick="MeinHaus._hin('${k.id}')"><span class="mh-bild">${svgVon(k)}</span>${k.name}</button>`) + `
-<p class="mh-hinweis">Tippe auf etwas, dann steht es im Zimmer. Dort kannst du es verschieben. Auf freier Fläche wischen: durchs Zimmer laufen. Mit 📦 packst du es wieder ein.</p>`;
+<p class="mh-hinweis">Tippe auf etwas, dann steht es im Zimmer. Dort kannst du es verschieben. Lampen, Fernseher, Herd, Dusche und Co. tippst du an, um sie ein- oder auszuschalten. Klavier, Gitarre und Xylophon spielen Musik. Auf freier Fläche wischen: durchs Zimmer laufen.</p>`;
         } else if (tab === "laden") {
-            const l = KATALOG.filter(k => !D.besitz.includes(k.id));
+            const l = KATALOG.filter(k => !D.besitz.includes(k.id) && !k.variante);
             h = l.length ? gruppiert(l, k => `<button class="mh-karte" onclick="MeinHaus._kauf('ding','${k.id}')"><span class="mh-bild">${svgVon(k)}</span>${k.name}<span class="mh-preis">🪙 ${k.preis}</span></button>`)
                 : `<div class="mh-leer">Du hast schon alles gekauft! Bald gibt es Neues.</div>`;
         } else {
@@ -1087,10 +1465,10 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
     window.MeinHaus = {
         oeffne,
         _raum: (id) => { if (!D.raeume.includes(id)) return kaufDialog("raum", id); raum = id; auswahl = null; zeichneRaeume(); zeichneZimmer(); zeichnePanel(); mitte(); sfx("tap"); },
-        _schieb: schieb, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
+        _schieb: schieb, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
         _drehenZu: () => { drehHinweisGesehen = true; const d = $("mh-drehen"); if (d) d.classList.remove("zeigen"); },
         _tab: (t) => { tab = t; zeichneTabs(); zeichnePanel(); sfx("tap"); },
-        _hin: hinstellen, _spiegeln: spiegeln, _einpacken: einpacken,
+        _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken,
         _flaeche: flaeche, _kauf: kaufDialog, _kaufen: kaufen, _zu: () => { $("mh-modal").innerHTML = ""; },
         _svg: (id) => svgVon(KAT[id]), _ids: () => KATALOG.map(k => k.id),
         _stand: () => D, _neu: () => { D = neuerStand(); speichern(); zeichneAlles(); }

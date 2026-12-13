@@ -122,10 +122,7 @@ ${GLANZ("M14 12 L14 228", 4)}`;
 <circle cx="40" cy="40" r="4" fill="#e66a6a" ${S3}/>${GLANZ("M18 28 Q24 16 36 12", 4)}`,
 
         fenster: (c) => `
-<defs><linearGradient id="mh-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#d4effc"/></linearGradient></defs>
-<rect x="38" y="22" width="144" height="180" rx="6" fill="url(#mh-himmel)" ${S}/>
-<g class="mh-wolke"><path d="M62 70 q0 -16 16 -16 q6 -12 20 -6 q14 -2 14 12 q10 2 8 10 Z" fill="#fff"/><path d="M118 120 q0 -12 12 -12 q6 -10 16 -4 q12 0 10 10 q6 2 6 6 Z" fill="#fff" opacity=".85"/></g>
-<path d="M38 156 Q80 136 110 152 Q140 140 182 150 L182 202 L38 202Z" fill="#8fd18f"/><g class="mh-schnee"><path d="M38 156 Q80 136 110 152 Q140 140 182 150 L182 202 L38 202Z" fill="#f4f8fc"/><g class="mh-flocken">${[[60, 40], [90, 70], [130, 50], [160, 90], [70, 110], [120, 120], [150, 30]].map(([cx, cy], i) => `<circle cx="${cx}" cy="${cy}" r="${2 + (i % 3)}" fill="#fff"/>`).join("")}</g></g><g class="mh-nachtbild"><rect x="38" y="22" width="144" height="180" fill="#1f2a5c"/><path d="M38 156 Q80 136 110 152 Q140 140 182 150 L182 202 L38 202Z" fill="#2c4a3a"/><path d="M150 40 A16 16 0 1 0 162 68 A12 12 0 1 1 150 40Z" fill="#ffe07a"/>${stern5(70, 50, 5, "#fffaf0")}${stern5(120, 80, 4, "#fffaf0")}${stern5(90, 120, 3.5, "#ffe07a")}<circle cx="56" cy="90" r="2" fill="#fff"/><circle cx="168" cy="110" r="2" fill="#fff"/></g>
+${aussicht(38, 22, 144, 180, false)}
 <path d="M110 22 V202 M38 112 H182" stroke="#fffaf0" stroke-width="10"/><rect x="38" y="22" width="144" height="180" rx="6" fill="none" stroke="#fffaf0" stroke-width="8"/>
 <rect x="38" y="22" width="144" height="180" rx="6" fill="none" ${S}/>
 <path d="M52 36 L70 36 L52 60Z" fill="#fff" opacity=".45"/>
@@ -997,12 +994,31 @@ ${[70, 130, 190].map(y => `<rect x="10" y="${y - 6}" width="140" height="8" fill
     function aussicht(x, y, w, h, bogen) {
         const r = w / 2, form = bogen ? `M${x} ${y + h} V${y + r} A${r} ${r} 0 0 1 ${x + w} ${y + r} V${y + h}Z` : `M${x} ${y} H${x + w} V${y + h} H${x}Z`;
         const hy = y + h * 0.74, huegel = `M${x} ${hy} Q${x + w * 0.3} ${hy - h * 0.1} ${x + w * 0.5} ${hy - h * 0.02} Q${x + w * 0.7} ${hy - h * 0.09} ${x + w} ${hy - h * 0.03} L${x + w} ${y + h} L${x} ${y + h}Z`;
+        const ky = bogen ? y + r * 0.45 : y, kh = y + h - ky;   // Bereich, in dem Wetter gezeichnet wird (abgeschnitten)
+        const clip = (inhalt) => `<svg x="${x}" y="${ky}" width="${w}" height="${kh}" viewBox="${x} ${ky} ${w} ${kh}" overflow="hidden" class="mh-clip">${inhalt}</svg>`;
+        const wolke = (cx, cy, sk, f) => `<path d="M${cx} ${cy} q0 -14 14 -14 q6 -10 18 -5 q12 -2 12 10 q9 2 7 9Z" fill="${f}" transform="translate(${cx} ${cy}) scale(${sk}) translate(${-cx} ${-cy})"/>`;
+        const regen = [], flocken = [];
+        for (let gx = 0; gx < 7; gx++) for (let gy = -1; gy < Math.ceil(h / 40) + 1; gy++) {
+            const px = x + 8 + gx * (w / 7) + (gy % 2) * 8, py = y + gy * 40 + (gx % 3) * 12;
+            regen.push(`M${px} ${py} l-4 12`);
+            flocken.push(`<circle cx="${px}" cy="${py}" r="${1.8 + ((gx + gy + 3) % 3) * 0.8}"/>`);
+        }
+        const sx = x + w * 0.78, sy = y + h * 0.2;
         return `<defs><linearGradient id="mh-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#d4effc"/></linearGradient></defs>
-<path d="${form}" fill="url(#mh-himmel)"/>
-<g class="mh-wolke"><path d="M${x + w * 0.18} ${y + h * 0.3} q0 -14 14 -14 q6 -10 18 -5 q12 -2 12 10 q9 2 7 9Z" fill="#fff"/><path d="M${x + w * 0.55} ${y + h * 0.5} q0 -10 10 -10 q5 -8 14 -3 q10 0 8 8 q5 2 5 5Z" fill="#fff" opacity=".85"/></g>
-<path d="${huegel}" fill="#8fd18f"/><g class="mh-schnee"><path d="${huegel}" fill="#f4f8fc"/><g class="mh-flocken">${[0.15, 0.35, 0.55, 0.75, 0.9, 0.25, 0.65].map((f, i) => `<circle cx="${x + w * f}" cy="${y + h * (0.1 + (i % 4) * 0.15)}" r="${2 + (i % 3)}" fill="#fff"/>`).join("")}</g></g>
-<g class="mh-nachtbild"><path d="${form}" fill="#1f2a5c"/><path d="${huegel}" fill="#2c4a3a"/><path d="M${x + w * 0.78} ${y + h * 0.16} a14 14 0 1 0 10 24 a10 10 0 1 1 -10 -24Z" fill="#ffe07a"/>${stern5(x + w * 0.25, y + h * 0.22, 5, "#fffaf0")}${stern5(x + w * 0.55, y + h * 0.4, 4, "#fffaf0")}${stern5(x + w * 0.35, y + h * 0.58, 3.5, "#ffe07a")}</g>`;
+<path d="${form}" fill="url(#mh-himmel)"/><path class="mh-wx-dunkel" d="${form}" fill="#8a96a8"/>
+${clip(`<g class="mh-wx-sonne">${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `<path d="M${sx + Math.cos(a) * 18} ${sy + Math.sin(a) * 18} L${sx + Math.cos(a) * 26} ${sy + Math.sin(a) * 26}" stroke="#ffcf3f" stroke-width="4" stroke-linecap="round"/>`; }).join("")}<circle cx="${sx}" cy="${sy}" r="13" fill="#ffd84d"/></g>
+<g class="mh-wx-regenbogen" opacity=".85">${["#e66a6a", "#f2906c", "#ffcf3f", "#58b487", "#5b8def", "#8f7cf0"].map((f, i) => `<path d="M${x - w * 0.1 + i * 6} ${hy} A${w * 0.6 - i * 6} ${h * 0.55 - i * 6} 0 0 1 ${x + w * 1.1 - i * 6} ${hy}" fill="none" stroke="${f}" stroke-width="6"/>`).join("")}</g>`)}
+<g class="mh-wolke">${wolke(x + w * 0.18, y + h * 0.3, 1, "#fff")}${wolke(x + w * 0.55, y + h * 0.5, 0.75, "rgba(255,255,255,.85)")}</g>
+${clip(`<g class="mh-wx-wolken"><g class="mh-wolkenzug">${wolke(x + w * 0.02, y + h * 0.2, 1.5, "#c3ccd8")}${wolke(x + w * 0.42, y + h * 0.12, 1.7, "#d4dbe4")}${wolke(x + w * 0.66, y + h * 0.34, 1.3, "#b8c2cf")}</g></g>`)}
+<path d="${huegel}" fill="#8fd18f"/><path class="mh-wx-schnee" d="${huegel}" fill="#f4f8fc"/>
+<g class="mh-nachtbild"><path d="${form}" fill="#1f2a5c"/><path d="${huegel}" fill="#2c4a3a"/><path class="mh-wx-schnee" d="${huegel}" fill="#c9d3e6"/><path d="M${x + w * 0.78} ${y + h * 0.16} a14 14 0 1 0 10 24 a10 10 0 1 1 -10 -24Z" fill="#ffe07a"/>${stern5(x + w * 0.25, y + h * 0.22, 5, "#fffaf0")}${stern5(x + w * 0.55, y + h * 0.4, 4, "#fffaf0")}${stern5(x + w * 0.35, y + h * 0.58, 3.5, "#ffe07a")}</g>
+${clip(`<g class="mh-wx-regen"><path class="mh-regen" d="${regen.join(" ")}" stroke="#9cc8ec" stroke-width="2.2" stroke-linecap="round"/></g>
+<g class="mh-wx-schnee"><g class="mh-flocken" fill="#fff">${flocken.join("")}</g></g>
+<g class="mh-wx-sturm"><g class="mh-blaetter">${[0.2, 0.45, 0.7].map((f, i) => `<path d="M${x - 20} ${y + h * f} q8 -8 14 0 q-8 8 -14 0Z" fill="${["#58b487", "#e8a94a", "#d9823a"][i]}"/>`).join("")}</g><path class="mh-windlinie" d="M${x} ${y + h * 0.3} h${w * 0.4} M${x + w * 0.3} ${y + h * 0.55} h${w * 0.5}" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>
+<g class="mh-wx-gewitter"><path class="mh-blitz" d="M${x + w * 0.55} ${y + h * 0.05} L${x + w * 0.42} ${y + h * 0.35} H${x + w * 0.52} L${x + w * 0.4} ${y + h * 0.62} L${x + w * 0.66} ${y + h * 0.28} H${x + w * 0.56}Z" fill="#fff36b" stroke="#fff" stroke-width="2"/><rect class="mh-blitzlicht" x="${x}" y="${ky}" width="${w}" height="${kh}" fill="#fff"/></g>
+<g class="mh-wx-nebel"><path d="${form}" fill="#eef2f6" opacity=".45"/><g class="mh-nebelzug"><rect x="${x - w * 0.3}" y="${y + h * 0.3}" width="${w * 1.6}" height="${h * 0.16}" rx="${h * 0.08}" fill="#fff" opacity=".7"/><rect x="${x - w * 0.5}" y="${y + h * 0.56}" width="${w * 1.6}" height="${h * 0.2}" rx="${h * 0.1}" fill="#fff" opacity=".75"/></g></g>`)}`;
     }
+
     const vorhang = (c, xl, xr, top, unten) => `
 <path d="M${xl} ${top} Q${xl + 12} ${top + 50} ${xl + 8} ${(top + unten) / 2} Q${xl + 4} ${unten - 40} ${xl + 16} ${unten} L${xl + 46} ${unten} Q${xl + 38} ${unten - 50} ${xl + 42} ${(top + unten) / 2} Q${xl + 46} ${top + 40} ${xl + 38} ${top}Z" fill="${c.m}" ${S}/>
 <path d="M${xr} ${top} Q${xr - 12} ${top + 50} ${xr - 8} ${(top + unten) / 2} Q${xr - 4} ${unten - 40} ${xr - 16} ${unten} L${xr - 46} ${unten} Q${xr - 38} ${unten - 50} ${xr - 42} ${(top + unten) / 2} Q${xr - 46} ${top + 40} ${xr - 38} ${top}Z" fill="${c.m}" ${S}/>
@@ -1839,15 +1855,48 @@ ${[[16, 54], [36, 30], [60, 18], [80, 14], [100, 18], [124, 30], [144, 54]].map(
 #view-haus .mh-lava{animation:mh-lavaAnim 4s ease-in-out infinite alternate}
 @keyframes mh-lavaAnim{to{transform:translateY(-18px)}}
 #view-haus .mh-leeren{padding:6px 10px;border-radius:999px;border:2.5px solid var(--mh-k);background:#fffaf0;color:var(--mh-k);font-weight:900;font-size:.7rem;cursor:pointer;white-space:nowrap}
-#view-haus .mh-schnee{display:none}
-#view-haus .mh-buehne.winter .mh-schnee{display:inline}
-#view-haus .mh-flocken{animation:mh-flockenAnim 3s linear infinite}
-@keyframes mh-flockenAnim{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
-#view-haus .mh-schneefall,#view-haus .mh-schneeboden{display:none;position:absolute;left:0;right:0;pointer-events:none}
-#view-haus .mh-buehne.winter .mh-schneefall{display:block;top:0;bottom:0;z-index:4400;background-image:radial-gradient(circle,#fff 0 2px,transparent 3px),radial-gradient(circle,#fff 0 1.5px,transparent 2.5px);background-size:90px 90px,60px 60px;background-position:0 0,30px 20px;animation:mh-schneefallAnim 6s linear infinite;opacity:.9}
-@keyframes mh-schneefallAnim{to{background-position:20px 90px,50px 80px}}
-#view-haus .mh-buehne.winter .mh-schneeboden{display:block;top:${BODEN / H * 100}%;bottom:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(240,246,252,.7))}
 #view-haus .mh-rund.leer{opacity:.35;pointer-events:none}
+#view-haus svg.mh-clip{overflow:hidden!important}
+#view-haus [class*="mh-wx-"]{display:none}
+#view-haus .w-sonne .mh-wx-sonne,#view-haus .w-regenbogen .mh-wx-sonne,#view-haus .w-regenbogen .mh-wx-regenbogen,
+#view-haus .w-wolken .mh-wx-wolken,#view-haus .w-regen .mh-wx-wolken,#view-haus .w-gewitter .mh-wx-wolken,#view-haus .w-sturm .mh-wx-wolken,#view-haus .w-schnee .mh-wx-wolken,
+#view-haus .w-regen .mh-wx-dunkel,#view-haus .w-gewitter .mh-wx-dunkel,#view-haus .w-sturm .mh-wx-dunkel,
+#view-haus .w-regen .mh-wx-regen,#view-haus .w-gewitter .mh-wx-regen,#view-haus .w-gewitter .mh-wx-gewitter,
+#view-haus .w-sturm .mh-wx-sturm,#view-haus .w-schnee .mh-wx-schnee,#view-haus .w-nebel .mh-wx-nebel{display:inline}
+#view-haus .mh-buehne.nacht .mh-wx-sonne,#view-haus .mh-buehne.nacht .mh-wx-regenbogen{display:none}
+#view-haus .mh-regen{animation:mh-regenAnim .45s linear infinite}
+@keyframes mh-regenAnim{from{transform:translate(0,0)}to{transform:translate(-13px,40px)}}
+#view-haus .mh-flocken{animation:mh-flockenAnim 3s linear infinite}
+@keyframes mh-flockenAnim{from{transform:translate(0,0)}to{transform:translate(-6px,40px)}}
+#view-haus .mh-wolkenzug{animation:mh-wolkenzugAnim 8s ease-in-out infinite alternate}
+@keyframes mh-wolkenzugAnim{to{transform:translateX(20px)}}
+#view-haus .w-sturm .mh-wolkenzug{animation-duration:1.4s}
+#view-haus .w-sturm .mh-wolke{animation-duration:1s}
+#view-haus .mh-blaetter{animation:mh-blaetterAnim 1.6s linear infinite}
+@keyframes mh-blaetterAnim{from{transform:translate(0,0) rotate(0)}to{transform:translate(260px,30px) rotate(40deg)}}
+#view-haus .mh-windlinie{animation:mh-windAnim .9s linear infinite}
+@keyframes mh-windAnim{from{transform:translateX(-80px);opacity:0}30%{opacity:.8}to{transform:translateX(120px);opacity:0}}
+#view-haus .mh-blitz,#view-haus .mh-blitzlicht{opacity:0;animation:mh-blitzAnim 4.5s linear infinite}
+#view-haus .mh-blitzlicht{animation-name:mh-blitzlichtAnim}
+@keyframes mh-blitzAnim{0%,88%,93%,100%{opacity:0}89%,92%{opacity:1}}
+@keyframes mh-blitzlichtAnim{0%,88%,94%,100%{opacity:0}89%{opacity:.7}91%{opacity:.2}92%{opacity:.6}}
+#view-haus .mh-nebelzug{animation:mh-wolkenzugAnim 6s ease-in-out infinite alternate}
+#view-haus .mh-draussen{position:absolute;inset:0;z-index:4400;pointer-events:none}
+#view-haus .mh-draussen i{position:absolute;inset:0;display:none}
+#view-haus .w-regen .dx-dunkel,#view-haus .w-gewitter .dx-dunkel,#view-haus .w-sturm .dx-dunkel{display:block;background:linear-gradient(180deg,rgba(70,80,100,.5),rgba(70,80,100,.18) 60%,transparent)}
+#view-haus .w-regen .dx-regen,#view-haus .w-gewitter .dx-regen{display:block;background-image:repeating-linear-gradient(105deg,transparent 0 22px,rgba(170,205,240,.8) 22px 24px,transparent 24px 46px);background-size:46px 46px;animation:dxRegen .35s linear infinite}
+@keyframes dxRegen{to{background-position:-12px 46px}}
+#view-haus .w-schnee .dx-schnee{display:block;background-image:radial-gradient(circle,#fff 0 2px,transparent 3px),radial-gradient(circle,#fff 0 1.5px,transparent 2.5px);background-size:90px 90px,60px 60px;background-position:0 0,30px 20px;animation:dxSchnee 6s linear infinite}
+@keyframes dxSchnee{to{background-position:20px 90px,50px 80px}}
+#view-haus .w-gewitter .dx-blitz{display:block;background:#fff;opacity:0;animation:mh-blitzlichtAnim 4.5s linear infinite}
+#view-haus .w-nebel .dx-nebel{display:block;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.75) 55%,rgba(255,255,255,.5))}
+#view-haus .w-sturm .dx-sturm{display:block;background-image:linear-gradient(90deg,transparent 0 40%,rgba(255,255,255,.7) 45%,transparent 50%);background-size:300px 60px;animation:dxSturm .7s linear infinite;opacity:.6}
+@keyframes dxSturm{to{background-position:300px 0}}
+#view-haus .w-sonne .dx-sonne,#view-haus .w-regenbogen .dx-sonne{display:block;inset:auto;top:4%;right:6%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#ffe36b 0 40%,rgba(255,227,107,.35) 41% 60%,transparent 61%)}
+#view-haus .w-regenbogen .dx-regenbogen{display:block;inset:auto;left:20%;top:6%;width:60%;height:70%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 100%,transparent 0 55%,#8f7cf0 55% 58%,#5b8def 58% 61%,#58b487 61% 64%,#ffcf3f 64% 67%,#f2906c 67% 70%,#e66a6a 70% 73%,transparent 73%);opacity:.75}
+#view-haus .mh-buehne.nacht .dx-sonne,#view-haus .mh-buehne.nacht .dx-regenbogen{display:none!important}
+#view-haus .mh-schneeboden{display:none;position:absolute;left:0;right:0;pointer-events:none}
+#view-haus .w-schnee .mh-schneeboden{display:block;top:${BODEN / H * 100}%;bottom:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(240,246,252,.7))}
 #view-haus .mh-gruppe{margin:14px 2px 8px;font-weight:900;font-size:1rem;color:var(--mh-k)}
 #view-haus .mh-gruppe:first-child{margin-top:2px}
 #view-haus .mh-flamme{animation:mh-flamme .5s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
@@ -1909,7 +1958,7 @@ ${[[16, 54], [36, 30], [60, 18], [80, 14], [100, 18], [124, 30], [144, 54]].map(
         r.innerHTML = `
 <div class="mh-voll" id="mh-voll">
 <div class="mh-rahmen"><div class="mh-haus" id="mh-haus"><div class="mh-buehne" id="mh-buehne"></div></div><button class="mh-pfeil" id="mh-links" style="left:8px" aria-label="Nach links" onclick="MeinHaus._schieb(-1)">‹</button><button class="mh-pfeil" id="mh-rechts" style="right:8px" aria-label="Nach rechts" onclick="MeinHaus._schieb(1)">›</button><div class="mh-lage"><i id="mh-lage"></i></div></div>
-<div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
+<div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><button class="mh-rund" aria-label="Wetter" onclick="MeinHaus._wetterWahl()">🌦️</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
 <button class="mh-plus" onclick="MeinHaus._menu(true)"><b>＋</b> Einrichten</button>
 <div class="mh-schublade" id="mh-schublade"><div class="mh-sl-kopf"><h3>Einrichten</h3><button class="mh-leeren" onclick="MeinHaus._leerenFrage()">🧹 Zimmer leer räumen</button><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._menu(false)">✕</button></div>
 <div class="mh-sl-inhalt"><div class="mh-tabs" id="mh-tabs"></div><div id="mh-panel"></div></div></div>
@@ -1934,6 +1983,25 @@ ${[[16, 54], [36, 30], [60, 18], [80, 14], [100, 18], [124, 30], [144, 54]].map(
         $("mh-raeume").innerHTML = `<button class="mh-raum an" onclick="MeinHaus._zimmerwahl()">${r.icon} ${r.name} <span style="opacity:.6">▾</span></button>`;
     }
     function zimmer() { return D.zimmer[raum]; }
+    const WETTER = [["auto", "🔄", "Passend zur Jahreszeit"], ["sonne", "☀️", "Sonne"], ["wolken", "⛅", "Wolkig"], ["regen", "🌧️", "Regen"], ["gewitter", "⛈️", "Gewitter"], ["sturm", "🌬️", "Sturm & Wind"], ["schnee", "❄️", "Schnee"], ["regenbogen", "🌈", "Regenbogen"], ["nebel", "🌫️", "Nebel"]];
+    function wetterJetzt() { const w = D.wetter || "auto"; if (w !== "auto") return w; const m = new Date().getMonth(); return (m === 11 || m <= 1) ? "schnee" : "sonne"; }
+    function wetterWahl() {
+        sfx("tap");
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit"><h3>Welches Wetter soll draußen sein?</h3>
+<div class="mh-zimmer">${WETTER.map(([id, ic, n]) => `<button class="mh-zkarte ${(D.wetter || "auto") === id ? "an" : ""}" onclick="MeinHaus._wetter('${id}')"><span class="mh-zicon">${ic}</span><b>${n}</b></button>`).join("")}</div>
+<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+    }
+    function donner() {
+        try {
+            const ac = window.__mhAudio || (window.__mhAudio = new (window.AudioContext || window.webkitAudioContext)());
+            const len = ac.sampleRate * 1.6, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+            const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+            f.type = "lowpass"; f.frequency.value = 260; g.gain.value = 0.7;
+            src.buffer = buf; src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
+        } catch (x) { }
+    }
+
     let drehHinweisGesehen = false, menuAuf = false;
     function groesse() {
         const h = $("mh-haus"), b = $("mh-buehne"); if (!h || !b) return;
@@ -1987,10 +2055,9 @@ ${[[16, 54], [36, 30], [60, 18], [80, 14], [100, 18], [124, 30], [144, 54]].map(
         const z = zimmer(), b = $("mh-buehne");
         const tp = TAPETEN.find(t => t.id === z.tapete) || TAPETEN[0], bd = BOEDEN.find(t => t.id === z.boden) || BOEDEN[0];
         const tz = z.tz || 0;
-        const mon = new Date().getMonth();
-        b.className = "mh-buehne" + (tz ? " nacht" : "") + (tz === 2 ? " zu" : "") + (mon === 11 || mon <= 1 ? " winter" : "");
+        b.className = "mh-buehne" + (tz ? " nacht" : "") + (tz === 2 ? " zu" : "") + " w-" + wetterJetzt();
         b.innerHTML = `<div class="mh-wand">${muster("mh-tp", tp)}</div><div class="mh-boden">${muster("mh-bd", bd)}</div>
-<div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-schneefall"></div><div class="mh-schneeboden"></div>' : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
+<div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-draussen"><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
         for (const o of z.dinge) b.appendChild(objEl(o));
         uhrStellen();
         if (auswahl) werkzeug();
@@ -2266,6 +2333,8 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         },
         _leeren: () => { merke(); zimmer().dinge = []; auswahl = null; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("tap"); meldung("✓ Das Zimmer ist leer"); },
         _undo: rueckgaengig,
+        _wetterWahl: wetterWahl,
+        _wetter: (id) => { D.wetter = id; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); if (wetterJetzt() === "gewitter") setTimeout(donner, 900); sfx("tap"); },
         _schieb: schieb, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
         _drehenZu: () => { drehHinweisGesehen = true; const d = $("mh-drehen"); if (d) d.classList.remove("zeigen"); },
         _tab: (t) => { tab = t; zeichneTabs(); zeichnePanel(); sfx("tap"); },

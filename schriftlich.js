@@ -226,17 +226,16 @@
     function naechste() {
         S.nr++;
         S.aufgabe = S.eigene ? S.eigene : erzeuge(S.art, S.k);
-        S.probe = null;
-        const ue = ueberschlag(S.aufgabe);
-        if (ue && !S.ohneUeberschlag) return zeigeUeberschlag(ue);
+        S.probe = null; S.ue = null; S.ueOffen = null; S.ueGeholfen = false; S.ueFehler = 0;
+        S.ueMoeglich = ueberschlag(S.aufgabe);
         beginne();
     }
     function aufgabeText(a) { return a.zahlen.join(` ${ARTEN[a.art].zeichen} `); }
     function zeigeUeberschlag(ue) {
-        S.ue = ue;
-        root().innerHTML = kopf() + `<div class="sr-inhalt"><div class="sr-karte"><h3>1. Überschlag</h3><p class="sr-aufg">${aufgabeText(S.aufgabe)}</p>
+        S.ueOffen = ue; S.ueGeholfen = false;
+        root().innerHTML = kopf() + `<div class="sr-inhalt"><div class="sr-karte"><h3>📐 Überschlag</h3><p class="sr-aufg">${aufgabeText(S.aufgabe)}</p>
 <p>Erst runden: <b>${ue.text}</b></p><p>Rechne im Kopf: <b>${ue.frage} = ?</b></p>
-<div class="sr-ueberein" id="sr-ueein">&nbsp;</div>${pad(true)}<button class="sr-leise" onclick="Schriftlich.ohneUe()">Ohne Überschlag weiter</button></div></div>`;
+<div class="sr-ueberein" id="sr-ueein">&nbsp;</div>${pad(true)}<button class="sr-leise" onclick="Schriftlich.ohneUe()">Zurück zur Aufgabe</button></div></div>`;
         S.ueText = ""; S.modus = "ue";
     }
     function beginne() {
@@ -253,7 +252,7 @@
     }
     function zeichneHeft() {
         const bl = S.blatt, akt = bl.schritte[S.i];
-        const quer = window.innerHeight < 520 && window.innerWidth > window.innerHeight, verfB = quer ? window.innerWidth * 0.5 - 40 : Math.min(window.innerWidth, 720) - 40, verfH = window.innerHeight - (quer ? 90 : 330);
+        const rw = Math.min((root() && root().clientWidth) || window.innerWidth, window.innerWidth), quer = window.innerHeight < 520 && window.innerWidth > window.innerHeight, verfB = (quer ? rw * 0.5 : Math.min(rw, 720)) - 50, verfH = window.innerHeight - (quer ? 90 : 330);
         const zz = Math.max(20, Math.min(44, Math.floor(verfB / Math.max(bl.breite, 6)), Math.floor(verfH / Math.max(1, bl.hoehe - bl.klein.size * 0.45))));
         let h = `<div class="sr-heft" style="--z:${zz}px;grid-template-columns:repeat(${bl.breite},var(--z));grid-template-rows:${Array.from({ length: bl.hoehe }, (_, r) => bl.klein.has(r) ? "calc(var(--z)*.55)" : "var(--z)").join(" ")}">`;
         const strichAn = (r, c) => bl.striche.some(([sr, c1, c2]) => sr === r && c >= c1 && c <= c2);
@@ -263,7 +262,8 @@
             h += `<span class="sr-z${bl.klein.has(r) ? " klein" : ""}${strichAn(r, c) ? " strich" : ""}${fest && fest.k ? " " + fest.k : ""}${ein ? " ein" + (ein.h ? " hilfe" : "") : ""}${ist ? " akt" : ""}" data-k="${key}">${t}</span>`;
         }
         h += `</div>`;
-        const pr = S.probe ? `<p class="sr-probehin">🔎 ${S.probe.text}</p>` : "";
+        let pr = S.probe ? `<p class="sr-probehin">🔎 ${S.probe.text}</p>` : "";
+        if (!S.probe && S.ueMoeglich) pr += S.ue ? `<p class="sr-uehaken">📐 Überschlag: ${S.ue.frage} = ${S.ue.soll} ✓</p>` : (S.i === 0 ? `<button class="sr-uebtn" onclick="Schriftlich.ueStart()">📐 Überschlag machen</button>` : "");
         root().innerHTML = kopf() + `<div class="sr-inhalt">${pr}<div class="sr-heftrahmen">${h}</div>
 <div class="sr-blase" id="sr-blase">${akt ? (S.i === 0 ? startTipp() : "Weiter so! Welche Ziffer kommt in das gelbe Kästchen?") : ""}</div>${pad(false)}</div>`;
     }
@@ -311,9 +311,11 @@
         }
         const ohneHilfe = S.hilfen === 0;
         S.rundeHilfen += S.hilfen;
-        if (!S.eigene) { const c = coinsGeben(ohneHilfe ? 3 : 1); S.coins += c; const d = daten(); d.geloest++; speichern(); }
+        if (!S.eigene) { const c = coinsGeben((ohneHilfe ? 3 : 1) + (S.ue && !S.ueGeholfen ? 1 : 0)); S.coins += c; const d = daten(); d.geloest++; speichern(); }
         let ueTxt = "";
         if (S.ue) { const abst = Math.abs(e - S.ue.soll); ueTxt = ` Überschlag ${S.ue.soll} – ${abst <= Math.max(10, S.ue.soll * 0.15) ? "passt gut! 👍" : "liegt ein Stück weg, das ist beim Runden okay."}`; }
+        if (!S.ue && S.ueMoeglich) ueTxt = " 📐 Denk beim nächsten Mal an den Überschlag – damit merkst du Fehler schneller (und es gibt 1 🪙 extra).";
+        else if (S.ue && !S.ueGeholfen && !S.eigene) ueTxt += " +1 🪙 für den Überschlag.";
         blase(`🎉 ${ohneHilfe ? "Super, ganz allein!" : "Geschafft!"} ${erg}.${ueTxt}`, "gut");
         klangGut();
         knoepfe(!!probeVon(a));
@@ -346,12 +348,12 @@
         const el = $("sr-ueein");
         if (n === -1) S.ueText = S.ueText.slice(0, -1);
         else if (n === -2) {
-            const ok = +S.ueText === S.ue.soll;
-            if (ok) { sfx("correct"); return beginne(); }
+            const ok = +S.ueText === S.ueOffen.soll;
+            if (ok) { sfx("correct"); S.ue = S.ueOffen; S.modus = "heft"; return zeichneHeft(); }
             sfx("wrong"); S.ueFehler = (S.ueFehler || 0) + 1;
             if (el) el.classList.add("falsch");
             const k = root().querySelector(".sr-karte p:last-of-type");
-            if (S.ueFehler >= 2) { S.ueText = String(S.ue.soll); if (el) el.textContent = S.ueText; setTimeout(beginne, 1400); if (k) k.insertAdjacentHTML("afterend", `<p class="sr-tippzeile">💡 ${S.ue.frage} = ${S.ue.soll}. Jetzt rechnen wir genau!</p>`); return; }
+            if (S.ueFehler >= 2) { S.ueText = String(S.ueOffen.soll); if (el) el.textContent = S.ueText; setTimeout(() => { S.ue = S.ueOffen; S.ueGeholfen = true; S.modus = "heft"; zeichneHeft(); }, 1400); if (k) k.insertAdjacentHTML("afterend", `<p class="sr-tippzeile">💡 ${S.ueOffen.frage} = ${S.ueOffen.soll}. Jetzt rechnen wir genau!</p>`); return; }
             if (k && !root().querySelector(".sr-tippzeile")) k.insertAdjacentHTML("afterend", `<p class="sr-tippzeile">💡 Rechne nur mit den gerundeten Zahlen. Die Nullen hinten kannst du erst abdecken und am Ende wieder anhängen.</p>`);
             S.ueText = ""; setTimeout(() => { if (el) { el.classList.remove("falsch"); el.innerHTML = "&nbsp;"; } }, 600);
             return;
@@ -363,7 +365,7 @@
         sfx("tap");
         root().innerHTML = `<div class="sr-kopf"><button class="sr-rund" onclick="Schriftlich.start()">✕</button><h2>✍️ Eigene Aufgabe</h2></div><div class="sr-inhalt"><div class="sr-karte">
 <p>Tippe die Aufgabe ab, z. B. aus dem Buch.</p><div class="sr-eingabe"><input id="sr-a" inputmode="numeric" maxlength="7" placeholder="4319"><select id="sr-op">${Object.entries(ARTEN).map(([id, A]) => `<option value="${id}">${A.zeichen}</option>`).join("")}</select><input id="sr-b" inputmode="numeric" maxlength="6" placeholder="124"></div>
-<label class="sr-check"><input type="checkbox" id="sr-ue" checked> Mit Überschlag</label><p class="sr-fehlertext" id="sr-ef"></p>
+<p class="sr-fehlertext" id="sr-ef"></p>
 <button class="sr-gross" onclick="Schriftlich.eigeneLos()">Los geht's</button></div></div>`;
     }
     function eigeneLos() {
@@ -374,7 +376,7 @@
         if (op === "mal" && len(b) > 3) return fehler("Beim Malnehmen höchstens 3 Ziffern hinter dem Malpunkt.");
         if (op === "geteilt" && (len(b) > 2 || b < 2)) return fehler("Beim Teilen bitte durch eine Zahl von 2 bis 99.");
         if (op === "geteilt" && a < b) return fehler("Die erste Zahl muss größer sein als die zweite.");
-        S = { art: op, k: klasse, nr: 0, rundeHilfen: 0, coins: 0, eigene: { art: op, zahlen: [a, b] }, ohneUeberschlag: !$("sr-ue").checked };
+        S = { art: op, k: klasse, nr: 0, rundeHilfen: 0, coins: 0, eigene: { art: op, zahlen: [a, b] } };
         naechste();
     }
     function zurueck() { if (typeof switchView === "function") switchView(zurueckZu); }
@@ -445,6 +447,8 @@
 #view-schriftlich .sr-ueberein{font-size:1.8rem;font-weight:900;text-align:center;padding:8px;border:2.5px dashed #cfe3f5;border-radius:12px;margin:8px auto 12px;max-width:220px;background:#f6fbff}
 #view-schriftlich .sr-ueberein.falsch{background:#ffd6d6;border-color:#e04f5f}
 #view-schriftlich .sr-tippzeile{background:#eaf4ff;border-radius:12px;padding:8px 10px}
+#view-schriftlich .sr-uebtn{display:block;margin:0 auto 4px;padding:7px 14px;border-radius:999px;border:2.5px dashed var(--k);background:#fff;font-weight:900;font-size:.9rem;cursor:pointer;color:var(--k);font-family:inherit}
+#view-schriftlich .sr-uehaken{text-align:center;font-weight:800;color:#2e8b57;margin:0 0 4px}
 #view-schriftlich .sr-probehin{background:#eaf4ff;border:2px solid #9fc4ec;border-radius:12px;padding:8px 10px;font-weight:800;margin:0 0 4px}
 #view-schriftlich .sr-eingabe{display:flex;gap:6px;align-items:center;justify-content:center;margin:10px 0}
 #view-schriftlich .sr-eingabe input{width:42%;font-size:1.4rem;font-weight:900;padding:8px;border-radius:12px;border:2.5px solid var(--k);text-align:center;font-family:inherit}
@@ -478,7 +482,8 @@
     window.Schriftlich = {
         oeffne, start, zurueck, runde, naechste, taste, tipp, probe, ende, eigene, eigeneLos,
         klasse: (k) => { klasse = k; sfx("tap"); start(); },
-        ohneUe: () => { S.ohneUeberschlag = true; beginne(); },
+        ohneUe: () => { S.modus = "heft"; zeichneHeft(); },
+        ueStart: () => { if (S && S.ueMoeglich && S.i === 0) { sfx("tap"); zeigeUeberschlag(S.ueMoeglich); } },
         _blatt: blattVon, _erzeuge: erzeuge, _ergebnis: ergebnis, _S: () => S
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", einbauen); else einbauen();

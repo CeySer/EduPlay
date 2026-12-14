@@ -15,6 +15,8 @@
     const S3 = `stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
     const GLANZ = (d, w) => `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="${w || 6}" stroke-linecap="round"/>`;
 
+    let clipZ = 0;
+    const clipBox = (x, y, w, h, inhalt) => { const id = "mhc" + (++clipZ); return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">${inhalt}</g>`; };
     const stern5 = (x, y, r, f) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; d += (i ? "L" : "M") + (x + Math.cos(a) * q).toFixed(1) + " " + (y + Math.sin(a) * q).toFixed(1); } return `<path d="${d}Z" fill="${f}" ${S3}/>`; };
     // ---------------- Farben für Stil-Varianten ----------------
     const STOFF = {
@@ -995,7 +997,7 @@ ${[70, 130, 190].map(y => `<rect x="10" y="${y - 6}" width="140" height="8" fill
         const r = w / 2, form = bogen ? `M${x} ${y + h} V${y + r} A${r} ${r} 0 0 1 ${x + w} ${y + r} V${y + h}Z` : `M${x} ${y} H${x + w} V${y + h} H${x}Z`;
         const hy = y + h * 0.74, huegel = `M${x} ${hy} Q${x + w * 0.3} ${hy - h * 0.1} ${x + w * 0.5} ${hy - h * 0.02} Q${x + w * 0.7} ${hy - h * 0.09} ${x + w} ${hy - h * 0.03} L${x + w} ${y + h} L${x} ${y + h}Z`;
         const ky = bogen ? y + r * 0.45 : y, kh = y + h - ky;   // Bereich, in dem Wetter gezeichnet wird (abgeschnitten)
-        const clip = (inhalt) => `<svg x="${x}" y="${ky}" width="${w}" height="${kh}" viewBox="${x} ${ky} ${w} ${kh}" overflow="hidden" class="mh-clip">${inhalt}</svg>`;
+        const clip = (inhalt) => clipBox(x, ky, w, kh, inhalt);
         const wolke = (cx, cy, sk, f) => `<path d="M${cx} ${cy} q0 -14 14 -14 q6 -10 18 -5 q12 -2 12 10 q9 2 7 9Z" fill="${f}" transform="translate(${cx} ${cy}) scale(${sk}) translate(${-cx} ${-cy})"/>`;
         const tropfen = [], flocken = [];
         for (let gx = 0; gx < 9; gx++) for (let gy = -1; gy < Math.ceil(h / 28) + 1; gy++) {
@@ -1286,7 +1288,7 @@ ${[[16, 54], [36, 30], [60, 18], [80, 14], [100, 18], [124, 30], [144, 54]].map(
     // ---------------- Spielhalle: Automaten, Snacks, Tischspiele ----------------
     const kirsche = (cx, cy) => `<path d="M${cx - 4} ${cy + 2} Q${cx} ${cy - 12} ${cx + 6} ${cy - 13} M${cx + 5} ${cy + 3} Q${cx + 4} ${cy - 8} ${cx + 6} ${cy - 13}" stroke="#41976d" stroke-width="2" fill="none"/><circle cx="${cx - 4}" cy="${cy + 5}" r="5" fill="#e66a6a"/><circle cx="${cx + 5}" cy="${cy + 6}" r="5" fill="#d14f4f"/>`;
     const sieben = (cx, cy) => `<text x="${cx}" y="${cy + 9}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#e66a6a">7</text>`;
-    const walze = (x, n) => `<svg x="${x}" y="72" width="24" height="46" viewBox="0 0 24 46" class="mh-clip" overflow="hidden"><g class="mh-walze w${n}">${kirsche(12, 21)}${sieben(12, 69)}${stern5(12, 115, 10, "#ffcf3f")}${kirsche(12, 159)}</g></svg>`;
+    const walze = (x, n) => `<g transform="translate(${x} 72)">${clipBox(0, 0, 24, 46, `<g class="mh-walze w${n}">${kirsche(12, 21)}${sieben(12, 69)}${stern5(12, 115, 10, "#ffcf3f")}${kirsche(12, 159)}</g>`)}</g>`;
     const lichter = (x1, x2, y, n) => Array.from({ length: n }, (_, i) => `<circle class="mh-lampe l${i % 2}" cx="${x1 + (x2 - x1) * i / (n - 1)}" cy="${y}" r="4" fill="${["#ffcf3f", "#ef8fb0", "#7cc4b0"][i % 3]}"/>`).join("");
     const kiste = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" ${S}/>`;
     const tisch3d = (x1, x2, yo, yu, rein, f, rand) => `<path d="M${x1} ${yu} L${x2} ${yu} L${x2 - rein} ${yo} L${x1 + rein} ${yo}Z" fill="${rand}" ${S}/><path d="M${x1 + 8} ${yu - 5} L${x2 - 8} ${yu - 5} L${x2 - rein - 4} ${yo + 5} L${x1 + rein + 4} ${yo + 5}Z" fill="${f}"/>`;
@@ -1446,10 +1448,10 @@ ${[1, 2, 3, 4].map(i => `<path d="M60 ${330 - i * 56} H70" stroke="${K}" stroke-
 <path d="M100 40 L118 4" stroke="${HOLZ}" stroke-width="6" stroke-linecap="round"/>`,
 
         fledermaus: () => `
-<path d="M45 0 V22" stroke="#83869a" stroke-width="2"/>
+<path d="M45 0 V110" stroke="#83869a" stroke-width="2"/><g transform="translate(0 88)">
 <g class="mh-flattern"><g class="mh-fluegel"><path d="M40 34 Q20 14 4 30 Q12 34 10 44 Q20 40 24 50 Q30 40 40 44Z" fill="#4a3b5c" ${S3}/><path d="M50 34 Q70 14 86 30 Q78 34 80 44 Q70 40 66 50 Q60 40 50 44Z" fill="#4a3b5c" ${S3}/></g>
 <ellipse cx="45" cy="40" rx="12" ry="14" fill="#5d4a75" ${S3}/><path d="M37 28 l2 -10 l5 8 M53 28 l-2 -10 l-5 8" fill="#5d4a75" ${S3}/>
-<circle cx="41" cy="38" r="3" fill="#ffe07a"/><circle cx="49" cy="38" r="3" fill="#ffe07a"/><path d="M42 46 l1.5 3 l1.5 -3 M46 46 l1.5 3 l1.5 -3" stroke="#fff" stroke-width="1.5" fill="none"/></g>`,
+<circle cx="41" cy="38" r="3" fill="#ffe07a"/><circle cx="49" cy="38" r="3" fill="#ffe07a"/><path d="M42 46 l1.5 3 l1.5 -3 M46 46 l1.5 3 l1.5 -3" stroke="#fff" stroke-width="1.5" fill="none"/></g></g>`,
 
         spinnennetz: () => `
 <g class="mh-netz" fill="none" stroke="#fffaf0" stroke-width="2.5" opacity=".9">
@@ -1458,8 +1460,8 @@ ${[40, 75, 110, 145].map(r => `<path d="M${r * 0.33} ${r} Q${r * 0.62} ${r * 0.7
 <path d="M0 0 L160 150 M0 0 L160 50 M0 0 L110 150" stroke="${K}" stroke-width="1" opacity=".25" fill="none"/>`,
 
         spinne: () => `
-<g class="mh-abseilen"><path d="M30 0 V112" stroke="#fffaf0" stroke-width="2"/><path d="M30 0 V112" stroke="${K}" stroke-width="1" opacity=".3"/>
-<g><path d="M18 118 L4 108 M18 124 L2 124 M18 130 L4 142 M42 118 L56 108 M42 124 L58 124 M42 130 L56 142" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g class="mh-abseilen"><path d="M30 0 V196" stroke="#fffaf0" stroke-width="2"/><path d="M30 0 V196" stroke="${K}" stroke-width="1" opacity=".3"/>
+<g transform="translate(0 84)"><path d="M18 118 L4 108 M18 124 L2 124 M18 130 L4 142 M42 118 L56 108 M42 124 L58 124 M42 130 L56 142" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 <ellipse cx="30" cy="126" rx="15" ry="16" fill="#4a3b5c" ${S3}/><circle cx="24" cy="122" r="5" fill="#fff"/><circle cx="36" cy="122" r="5" fill="#fff"/><circle cx="25" cy="123" r="2.5" fill="${K}"/><circle cx="35" cy="123" r="2.5" fill="${K}"/><path d="M25 133 Q30 137 35 133" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>`,
 
         grabstein: () => `
@@ -1532,8 +1534,17 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
 <g class="mh-klee" style="transform-origin:35px 28px">${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => `<path d="M35 28 C${35 + a * 4} ${28 + b * 22} ${35 + a * 24} ${28 + b * 4} 35 28Z" fill="#58b487" ${S3}/><path d="M35 28 C${35 + a * 4} ${28 + b * 22} ${35 + a * 24} ${28 + b * 4} 35 28Z" fill="none" stroke="#7bc9a1" stroke-width="0"/>`).join("")}<circle cx="35" cy="28" r="3" fill="#41976d"/></g>`,
 
         mondsonne: () => `
-<g class="mh-tagbild"><g class="mh-sonnenstrahlen" style="transform-origin:55px 55px">${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<path d="M${55 + Math.cos(a) * 36} ${55 + Math.sin(a) * 36} L${55 + Math.cos(a) * 50} ${55 + Math.sin(a) * 50}" stroke="#ffc933" stroke-width="7" stroke-linecap="round"/>`; }).join("")}</g><circle cx="55" cy="55" r="30" fill="#ffd84d" ${S}/><circle cx="46" cy="50" r="3" fill="${K}"/><circle cx="64" cy="50" r="3" fill="${K}"/><path d="M45 62 Q55 70 65 62" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-<g class="mh-nachtbild"><path d="M66 14 A42 42 0 1 0 96 76 A34 34 0 1 1 66 14Z" fill="#ffe07a" ${S}/><circle cx="48" cy="58" r="3" fill="${K}"/><path d="M44 72 Q50 78 58 74" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>${stern5(90, 24, 7, "#fffaf0")}${stern5(98, 50, 5, "#fffaf0")}</g>`
+<g class="mh-tagbild"><g class="ms-sonne"><g class="mh-sonnenstrahlen" style="transform-origin:55px 55px">${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<path d="M${55 + Math.cos(a) * 36} ${55 + Math.sin(a) * 36} L${55 + Math.cos(a) * 50} ${55 + Math.sin(a) * 50}" stroke="#ffc933" stroke-width="7" stroke-linecap="round"/>`; }).join("")}</g><circle cx="55" cy="55" r="30" fill="#ffd84d" ${S}/><circle cx="46" cy="50" r="3" fill="${K}"/><circle cx="64" cy="50" r="3" fill="${K}"/><path d="M45 62 Q55 70 65 62" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>
+<g class="mh-nachtbild"><path d="M66 14 A42 42 0 1 0 96 76 A34 34 0 1 1 66 14Z" fill="#ffe07a" ${S}/><circle cx="48" cy="58" r="3" fill="${K}"/><path d="M44 72 Q50 78 58 74" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>${stern5(90, 24, 7, "#fffaf0")}${stern5(98, 50, 5, "#fffaf0")}</g>
+<g class="ms-bogen">${["#ff6b6b", "#ffcf3f", "#69db7c", "#4dabf7", "#9775fa"].map((f, i) => `<path d="M${8 + i * 5} 104 A${47 - i * 5} ${44 - i * 5} 0 0 1 ${102 - i * 5} 104" fill="none" stroke="${f}" stroke-width="5"/>`).join("")}</g>
+<g class="ms-nebel"><rect x="0" y="40" width="110" height="12" rx="6" fill="#eef2f6" opacity=".9"/><rect x="10" y="62" width="100" height="12" rx="6" fill="#eef2f6" opacity=".9"/><rect x="0" y="84" width="96" height="12" rx="6" fill="#eef2f6" opacity=".9"/></g>
+<g class="ms-tropfen">${[[26, 88], [44, 96], [62, 88], [80, 96], [36, 106], [70, 106]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.4" ry="5" fill="#7ec8f2"/>`).join("")}</g>
+<g class="ms-flocken">${[[24, 90], [44, 100], [64, 90], [84, 100], [34, 108], [74, 108]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#fff" stroke="#9fb8d0" stroke-width="1.2"/>`).join("")}</g>
+<g class="ms-blitz"><path d="M58 70 L46 92 H56 L48 110 L70 84 H60 L68 70Z" fill="#fff36b" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g class="ms-wolke"><path d="M14 62 q0 -14 14 -14 q6 -10 18 -5 q12 -2 12 10 q9 2 7 9Z" fill="#fffaf0" stroke="${K}" stroke-width="3" stroke-linejoin="round" transform="translate(14 62) scale(1.6) translate(-14 -62)"/></g>
+<g class="ms-grau"><path d="M4 74 q0 -14 14 -14 q6 -10 18 -5 q12 -2 12 10 q9 2 7 9Z" fill="#c4ccd6" stroke="${K}" stroke-width="3" stroke-linejoin="round" transform="translate(4 74) scale(2.1) translate(-4 -74)"/></g>
+<g class="ms-dunkel"><path d="M4 74 q0 -14 14 -14 q6 -10 18 -5 q12 -2 12 10 q9 2 7 9Z" fill="#6d7789" stroke="${K}" stroke-width="3" stroke-linejoin="round" transform="translate(4 74) scale(2.1) translate(-4 -74)"/></g>
+<g class="ms-wind" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M0 92 q30 -8 60 0 q8 6 0 12"/><path d="M20 104 q30 -6 54 0"/></g>`
     });
 
     // ---------------- Läden: Produkte zum Verzieren ----------------
@@ -1741,11 +1752,11 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
 <rect x="0" y="276" width="140" height="14" rx="5" fill="#83869a" ${S3}/>`; },
         schaufenster: () => { const l = aktLaden(); return `
 <rect x="0" y="0" width="320" height="210" rx="10" fill="${l.farbe}" ${S}/>
-<svg x="14" y="14" width="292" height="182" viewBox="0 0 292 182" class="mh-clip" overflow="hidden">
+<g transform="translate(14 14)">${clipBox(0, 0, 292, 182, `
 <rect width="292" height="182" fill="#bfe6fb"/><rect x="10" y="60" width="60" height="122" fill="#f6d2b6"/><rect x="80" y="40" width="70" height="142" fill="#c9b3f0"/><rect x="160" y="70" width="56" height="112" fill="#a3dccb"/><rect x="226" y="50" width="66" height="132" fill="#ffe680"/>
 ${[20, 46, 92, 120, 170, 196, 236, 262].map((x, i) => `<rect x="${x}" y="${80 + (i % 2) * 30}" width="14" height="18" fill="#fffaf0" opacity=".8"/>`).join("")}
 <rect y="160" width="292" height="22" fill="#b9b2a8"/><path d="M250 160 V110" stroke="#4a4d5a" stroke-width="4"/><circle cx="250" cy="106" r="8" fill="#ffe680" ${S3}/>
-${passant(-30, "#5d6678", "p1")}${passant(-30, "#8a7a96", "p2")}</svg>
+<g>${passant(-30, "#5d6678", "p1")}${passant(-30, "#8a7a96", "p2")}</g>`)}</g>
 <path d="M160 14 V196 M14 105 H306" stroke="${l.farbe}" stroke-width="8"/><path d="M26 28 L70 28 M26 28 V70" stroke="#fff" stroke-width="6" opacity=".6" stroke-linecap="round"/>
 <text x="232" y="48" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="#fff" opacity=".85">${l.icon}</text>`; },
         ladenvitrine: () => { const l = aktLaden(), liste = (D && D.vitrinen && D.vitrinen[l.id]) || [], pl = [[18, 26], [80, 26], [142, 26], [18, 92], [80, 92], [142, 92]];
@@ -1783,7 +1794,7 @@ ${pl.map(([x, y], i) => liste[i] ? produktIn(liste[i], x, y, 60, 58) : `<ellipse
 <rect x="16" y="96" width="168" height="74" rx="8" fill="#c4c8d2" ${S}/><path d="M24 104 H176" stroke="#fff" stroke-width="4" opacity=".6"/>
 <rect x="34" y="108" width="132" height="34" rx="4" fill="#e8b36a" ${S3}/>
 <g class="mh-oel">${[52, 80, 108, 136, 154].map((x, i) => `<circle class="o${i % 3}" cx="${x}" cy="${122 + (i % 2) * 6}" r="3" fill="#ffe6a8"/>`).join("")}</g>
-<svg x="34" y="108" width="132" height="34" viewBox="34 108 132 34" class="mh-clip" overflow="hidden"><g class="mh-band">${[10, 60, 110, 160].map(x => `<ellipse cx="${x}" cy="124" rx="16" ry="7" fill="none" stroke="#c98b4a" stroke-width="7"/>`).join("")}</g></svg>
+${clipBox(34, 108, 132, 34, `<g class="mh-band">${[10, 60, 110, 160].map(x => `<ellipse cx="${x}" cy="124" rx="16" ry="7" fill="none" stroke="#c98b4a" stroke-width="7"/>`).join("")}</g>`)}
 <rect x="56" y="14" width="56" height="58" rx="6" fill="#fffaf0" ${S}/><path d="M56 30 H112" stroke="#ef8fb0" stroke-width="6"/><path d="M76 72 H92 L88 88 H80Z" fill="#83869a" ${S3}/>
 <g class="mh-teigring"><ellipse cx="84" cy="94" rx="12" ry="5" fill="none" stroke="#f6dcb0" stroke-width="6"/></g>
 <rect x="132" y="40" width="40" height="30" rx="6" fill="#4a4d5a" ${S3}/><circle class="mh-lampe l0" cx="144" cy="55" r="5" fill="#58b487"/><circle class="mh-lampe l1" cx="160" cy="55" r="5" fill="#e66a6a"/>
@@ -2144,9 +2155,9 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         { id: "kuerbis", schalt: true, licht: true, gruppe: "halloween", name: "Kürbis-Laterne", art: "kuerbis", kat: "deko", w: 110, h: 96, preis: 30, mass: 0.85 },
         { id: "geist", aktion: true, dauer: 1450, klang: "buuh", gruppe: "halloween", name: "Kleiner Geist", art: "geist", kat: "boden", w: 120, h: 170, preis: 50 },
         { id: "hexenkessel", aktion: true, dauer: 1500, fx: "blasen", fxPos: [0.5, 0.35], klang: "blubb", gruppe: "halloween", name: "Hexenkessel", art: "hexenkessel", kat: "boden", w: 150, h: 156, preis: 60 },
-        { id: "fledermaus", aktion: true, dauer: 2050, klang: "flatter", gruppe: "halloween", name: "Fledermaus", art: "fledermaus", kat: "decke", w: 90, h: 64, preis: 30 },
+        { id: "fledermaus", aktion: true, dauer: 2050, klang: "flatter", gruppe: "halloween", name: "Fledermaus", art: "fledermaus", kat: "decke", w: 90, h: 152, preis: 30 },
         { id: "spinnennetz", aktion: true, dauer: 1000, klang: "boing", gruppe: "halloween", name: "Spinnennetz", art: "spinnennetz", kat: "wand", w: 160, h: 150, preis: 20 },
-        { id: "spinne", aktion: true, dauer: 1350, klang: "boing", gruppe: "halloween", name: "Spinne", art: "spinne", kat: "decke", w: 60, h: 146, preis: 25 },
+        { id: "spinne", aktion: true, dauer: 1350, klang: "boing", gruppe: "halloween", name: "Spinne", art: "spinne", kat: "decke", w: 60, h: 230, preis: 25 },
         { id: "grabstein", aktion: true, dauer: 1650, klang: "huhu", gruppe: "halloween", name: "Lustiger Grabstein", art: "grabstein", kat: "boden", w: 140, h: 140, preis: 40 },
         { id: "suessigkeiten", aktion: true, dauer: 800, fx: "bonbons", fxPos: [0.5, 0.2], klang: "plopp", gruppe: "halloween", name: "Süßigkeiten-Schale", art: "suessigkeiten", kat: "deko", w: 100, h: 70, oben: 22, preis: 25, mass: 0.75 },
         { id: "hexenbesen", aktion: true, dauer: 1550, fx: "sterne", fxPos: [0.5, 0.5], fxVerz: 600, klang: "wusch", gruppe: "halloween", name: "Hexenbesen", art: "hexenbesen", kat: "boden", w: 60, h: 198, preis: 30 },
@@ -2162,7 +2173,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         { id: "countdown", aktion: true, dauer: 3300, fx: "konfetti", fxPos: [0.5, 0.4], fxVerz: 2100, klang: "countdown", gruppe: "silvester", name: "Countdown-Uhr", art: "countdown", kat: "wand", w: 160, h: 108, preis: 40 },
         { id: "gluecksschwein", aktion: true, dauer: 1100, klang: "oink", gruppe: "silvester", name: "Glücksschwein", art: "gluecksschwein", kat: "deko", w: 100, h: 84, preis: 20, mass: 0.8 },
         { id: "kleeblatt", aktion: true, dauer: 1050, fx: "sterne", fxPos: [0.5, 0.3], fxVerz: 400, klang: "pling", gruppe: "silvester", name: "Glücksklee", art: "kleeblatt", kat: "deko", w: 70, h: 90, preis: 15, mass: 0.75 },
-        { id: "mondsonne", tagnacht: 2, gruppe: "silvester", name: "Sonne & Mond (Tag/Nacht)", art: "mondsonne", kat: "wand", w: 110, h: 110, preis: 20 },
+        { id: "mondsonne", tagnacht: 2, gruppe: "garten", name: "Sonne & Mond (Tag/Nacht)", art: "mondsonne", kat: "wand", w: 110, h: 110, preis: 0 },
         { id: "ladentuer", schalt: true, aktion: true, dauer: 1000, klang: "dingdong", gruppe: "laden", name: "Ladentür", art: "ladentuer", kat: "boden", w: 140, h: 290, preis: 40 },
         { id: "schaufenster", gruppe: "laden", name: "Schaufenster", art: "schaufenster", kat: "wand", w: 320, h: 210, preis: 60 },
         { id: "ladenvitrine", aktion: true, dauer: 500, oeffne: "vitrine", gruppe: "laden", name: "Vitrine", art: "ladenvitrine", kat: "boden", w: 220, h: 206, preis: 80 },
@@ -2172,7 +2183,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         { id: "ladenschild", schalt: true, licht: true, gruppe: "laden", name: "Leuchtschild", art: "ladenschild", kat: "wand", w: 260, h: 90, preis: 50 },
         { id: "stehtisch", gruppe: "laden", name: "Stehtisch", art: "stehtisch", kat: "boden", w: 120, h: 160, preis: 30 },
         { id: "riesenprodukt", aktion: true, dauer: 1050, fx: "sterne", fxPos: [0.5, 0.2], fxVerz: 300, klang: "boing", gruppe: "laden", name: "Riesen-Deko", art: "riesenprodukt", kat: "boden", w: 160, h: 150, preis: 60 },
-        { id: "donutmaschine", aktion: true, dauer: 1550, klang: "brutzeln", gruppe: "l_d", name: "Donut-Maschine", art: "donutmaschine", kat: "boden", w: 200, h: 198, preis: 90 },
+        { id: "donutmaschine", aktion: true, dauer: 1550, klang: "brutzeln", gruppe: "l_d", name: "Donut-Maschine", art: "donutmaschine", kat: "boden", w: 200, h: 198, preis: 90, mass: 1.4 },
         { id: "kaffeemaschine", aktion: true, dauer: 1550, klang: "kaffee", gruppe: "l_d", name: "Kaffeemaschine", art: "kaffeemaschine", kat: "deko", w: 100, h: 126, preis: 40, oben: 34, mass: 0.75 },
         { id: "ruehrmaschine", aktion: true, dauer: 1300, fx: "watte", fxPos: [0.5, 0.55], fxVerz: 200, klang: "mixer", gruppe: "l_t", name: "Rührmaschine", art: "ruehrmaschine", kat: "deko", w: 120, h: 136, preis: 50, mass: 0.8 },
         { id: "etagere", aktion: true, dauer: 1100, fx: "sterne", fxPos: [0.5, 0.1], klang: "pling", gruppe: "l_t", name: "Cupcake-Etagere", art: "etagere", kat: "boden", w: 100, h: 152, preis: 40 },
@@ -2251,7 +2262,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         { id: "kueche", name: "Küche", icon: "🍳", preis: 0 },
         { id: "kinder", name: "Kinderzimmer", icon: "🧸", preis: 300, tapete: "herzen", boden: "teppichboden", geschenk: [["bett_rosa", 1100, 560], ["teddy", 1300, 600], ["fenster", 1500, 345]] },
         { id: "bad", name: "Bad", icon: "🛁", preis: 250, tapete: "fliesen_bad", boden: "fliesen_blau", geschenk: [["badewanne", 1100, 560], ["waschbecken", 1360, 520], ["ente", 1050, 470]] },
-        { id: "garten", name: "Garten", icon: "🌳", preis: 400, tapete: "himmel", boden: "wiese", geschenk: [["baum", 900, 470], ["zaun", 1250, 440], ["zaun", 1490, 440], ["blumenbeet", 1300, 600]] },
+        { id: "garten", name: "Garten", icon: "🌳", preis: 400, tapete: "himmel", boden: "wiese", geschenk: [["baum", 900, 470], ["zaun", 1250, 440], ["zaun", 1490, 440], ["blumenbeet", 1300, 600], ["mondsonne", 1700, 250]] },
         { id: "spielzimmer", name: "Spielzimmer", icon: "🎨", preis: 350, tapete: "regenbogen", boden: "teppichboden", geschenk: [["tipi", 1100, 560], ["bausteine", 1320, 610], ["fenster", 1500, 345]] },
         { id: "turnhalle", name: "Turnhalle", icon: "🏀", preis: 400, tapete: "halle", boden: "hallenboden", geschenk: [["sprossenwand", 900, 460], ["basketballkorb", 1300, 470], ["turnmatte", 1100, 620]] },
         { id: "kletterhalle", name: "Kletterhalle", icon: "🧗", preis: 450, tapete: "beton", boden: "sportmatte", geschenk: [["kletterwand", 1000, 450], ["weichboden", 1000, 520], ["schaumwuerfel", 1350, 600]] },
@@ -2266,7 +2277,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         ...LADENLISTE.map(l => ({ id: l.id, name: l.name, icon: l.icon, preis: 400, tapete: l.tapete, boden: l.boden, laden: true, geschenk: [...LADEN_BASIS, ...l.extra] }))
     ];
     const START = {
-        besitz: ["sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster", "kuehlschrank", "herd", "spuele", "esstisch", "stuhl"],
+        besitz: ["mondsonne", "sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster", "kuehlschrank", "herd", "spuele", "esstisch", "stuhl"],
         tapeten: ["creme", "kacheln"], boeden: ["dielen", "schach"], raeume: ["wohn", "kueche"],
         zimmer: {
             wohn: { tapete: "creme", boden: "dielen", dinge: [["fenster", 1080, 345], ["fenster", 1640, 345], ["teppich", 1210, 594], ["sofa_blau", 1210, 540], ["couchtisch", 1210, 615], ["stehlampe", 1440, 548]] },
@@ -2317,6 +2328,8 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
             d.v = 3;
         }
         d.vitrinen = d.vitrinen || {};
+        if (!d.besitz.includes("mondsonne")) d.besitz.push("mondsonne");
+        if (!d.msGeschenkt) { d.msGeschenkt = 1; const g = d.zimmer.garten; if (g && d.raeume.includes("garten") && !g.dinge.some(o => o.id === "mondsonne")) g.dinge.push({ u: 900000 + Math.floor(Math.random() * 99999), id: "mondsonne", x: 1700, y: 250, f: 0 }); }
         for (const r of RAEUME) if (!d.zimmer[r.id]) d.zimmer[r.id] = { tapete: "creme", boden: "dielen", dinge: [] };
         for (const r of Object.values(d.zimmer)) for (const o of r.dinge) uidN = Math.max(uidN, (o.u || 0) + 1);
         D = d;
@@ -2440,11 +2453,16 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
 #view-haus .mh-hat{color:#2f9e44}
 #view-haus .mh-karte.an{background:#fff1b8}
 #view-haus .mh-dialog.mh-breit{max-width:560px;max-height:calc(100% - 20px);overflow-y:auto}
-#view-haus .mh-zimmer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-@media (max-width:420px){#view-haus .mh-zimmer{grid-template-columns:repeat(2,1fr)}}
-#view-haus .mh-zkarte{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:18px;border:3px solid var(--mh-k);background:#fffaf0;color:var(--mh-k);cursor:pointer;box-shadow:0 3px 0 var(--mh-k);font-size:.9rem}
-#view-haus .mh-zkarte .mh-zicon{font-size:2.2rem;line-height:1.1}
-#view-haus .mh-zkarte small{font-weight:800;font-size:.75rem;opacity:.75}
+#view-haus .mh-zimmer{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
+@media (max-width:420px){#view-haus .mh-zimmer{grid-template-columns:repeat(3,1fr)}}
+#view-haus .mh-zkarte{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border-radius:14px;border:2.5px solid var(--mh-k);background:#fffaf0;color:var(--mh-k);cursor:pointer;box-shadow:0 2px 0 var(--mh-k);font-size:.78rem;line-height:1.15}
+#view-haus .mh-dialog.mh-raumdialog{max-width:680px;padding:12px 14px}
+#view-haus .mh-reiter{display:flex;gap:6px;justify-content:center}
+#view-haus .mh-reiter button{flex:1;max-width:200px;border:2.5px solid var(--mh-k);border-radius:999px;background:#fff;color:var(--mh-k);font-weight:900;font-size:.9rem;padding:7px 10px;cursor:pointer;font-family:inherit}
+#view-haus .mh-reiter button.an{background:#ffcf3f;box-shadow:0 2px 0 var(--mh-k)}
+#view-haus .mh-raumdialog .mh-nein{padding:8px;margin-top:8px}
+#view-haus .mh-zkarte .mh-zicon{font-size:1.6rem;line-height:1.1}
+#view-haus .mh-zkarte small{font-weight:800;font-size:.68rem;opacity:.75}
 #view-haus .mh-zkarte.an{background:#ffcf3f}
 #view-haus .mh-zkarte.zu{background:#ece5da}
 #view-haus .mh-zkarte.zu .mh-zicon{filter:grayscale(.7);opacity:.6}
@@ -2812,7 +2830,27 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
 #view-haus .mh-obj.spielt .mh-uv{animation:mh-uvAnim 1.4s ease-in-out}
 @keyframes mh-uvAnim{15%,85%{opacity:1}}
 #view-haus .mh-flamme{animation:mh-flackerAnim 1s steps(1) infinite}
+#view-haus .mh-oben{gap:6px}
+#view-haus .mh-rund{width:38px;height:38px;border-radius:13px;border-width:2.5px;font-size:1.05rem;box-shadow:0 2px 0 var(--mh-k)}
+#view-haus .mh-raum{padding:6px 11px;border-radius:12px;border-width:2.5px;font-size:.82rem;box-shadow:0 2px 0 var(--mh-k)}
+#view-haus .mh-coins{padding:6px 11px;border-width:2.5px;font-size:.88rem;box-shadow:0 2px 0 var(--mh-k)}
+#view-haus .mh-plus{padding:7px 12px;border-radius:15px;border-width:2.5px;font-size:.85rem}
+#view-haus .mh-pfeil{width:34px;height:46px;border-radius:12px;border-width:2.5px;font-size:1.3rem}
+#view-haus .mh-werkzeug button{width:38px;height:38px;border-radius:12px;border-width:2.5px;font-size:1.05rem;box-shadow:0 2px 0 var(--mh-k)}
 #view-haus .mh-stadtknopf{margin-left:6px;flex:none}
+#view-haus [class^="ms-"]{display:none}
+#view-haus .ms-sonne{display:inline}
+#view-haus .w-regen .ms-sonne,#view-haus .w-gewitter .ms-sonne,#view-haus .w-schnee .ms-sonne,#view-haus .w-sturm .ms-sonne{display:none}
+#view-haus .w-wolken .ms-wolke,#view-haus .w-regen .ms-grau,#view-haus .w-regen .ms-tropfen,#view-haus .w-schnee .ms-grau,#view-haus .w-schnee .ms-flocken,#view-haus .w-gewitter .ms-dunkel,#view-haus .w-gewitter .ms-tropfen,#view-haus .w-gewitter .ms-blitz,#view-haus .w-sturm .ms-dunkel,#view-haus .w-sturm .ms-wind,#view-haus .w-nebel .ms-nebel,#view-haus .w-regenbogen .ms-bogen{display:inline}
+#view-haus .mh-buehne.nacht .ms-bogen{display:none}
+#view-haus .ms-tropfen,#view-haus .ms-flocken{animation:mh-msFallAnim 1s linear infinite}
+#view-haus .ms-flocken{animation-duration:2.4s}
+@keyframes mh-msFallAnim{from{transform:translateY(-8px);opacity:0}30%{opacity:1}to{transform:translateY(8px);opacity:0}}
+#view-haus .ms-blitz{animation:mh-blitzAnim 3.2s linear infinite}
+#view-haus .ms-wind{animation:mh-windAnim 1.4s ease-in-out infinite}
+#view-haus .ms-wolke,#view-haus .ms-grau,#view-haus .ms-dunkel{animation:mh-wolkeMsAnim 5s ease-in-out infinite alternate}
+@keyframes mh-wolkeMsAnim{to{transform:translateX(8px)}}
+#view-haus .hat-ms .dx-sonne{display:none!important}
 #view-haus svg.mh-clip{overflow:hidden!important}
 #view-haus [class*="mh-wx-"]{display:none}
 #view-haus .w-sonne .mh-wx-sonne,#view-haus .w-sonne .mh-wx-warm,
@@ -2953,11 +2991,12 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         $("mh-haus").addEventListener("scroll", lage, { passive: true });
         if (!drehHinweisGesehen) $("mh-drehen").classList.add("zeigen");
     }
-    function zimmerwahl() {
+    function zimmerwahl(reiter) {
         sfx("tap");
-        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit"><h3>Wohin möchtest du?</h3>
-<div class="mh-zimmer">${RAEUME.filter(r => !istLaden(r.id)).map(r => { const hat = D.raeume.includes(r.id); return `<button class="mh-zkarte ${r.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${r.id}')"><span class="mh-zicon">${r.icon}</span><b>${r.name}</b>${hat ? (r.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${r.preis} 🪙</small>`}</button>`; }).join("")}</div>
-<button class="mh-ja" onclick="MeinHaus._strasse()">🏙️ Zur Einkaufsstraße</button><button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+        const laeden = reiter === "laeden" || (reiter === undefined && istLaden(raum)), liste = RAEUME.filter(r => istLaden(r.id) === laeden);
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-raumdialog"><div class="mh-reiter"><button class="${laeden ? "" : "an"}" onclick="MeinHaus._zimmerwahl('haus')">🏠 Mein Haus</button><button class="${laeden ? "an" : ""}" onclick="MeinHaus._zimmerwahl('laeden')">🏙️ Läden</button></div>
+<div class="mh-zimmer">${liste.map(r => { const hat = D.raeume.includes(r.id); return `<button class="mh-zkarte ${r.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${r.id}')"><span class="mh-zicon">${r.icon}</span><b>${r.name}</b>${hat ? (r.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${r.preis} 🪙</small>`}</button>`; }).join("")}</div>
+${laeden ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙️ Straße von außen ansehen</button>` : ""}<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
     }
     function zeichneRaeume() {
         const r = RAEUME.find(x => x.id === raum) || RAEUME[0];
@@ -3039,6 +3078,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         const ladenHier = istLaden(raum);
         b.className = "mh-buehne" + (tz ? " nacht" : "") + (tz === 2 ? " zu" : "") + " w-" + wetterJetzt() + (ladenHier ? " laden" : "");
         if (ladenHier) b.style.setProperty("--lf", aktLaden().farbe);
+        if (z.dinge.some(o => o.id === "mondsonne")) b.classList.add("hat-ms");
         b.innerHTML = `<div class="mh-wand">${muster("mh-tp", tp)}</div>${ladenHier ? '<div class="mh-markise"></div>' : ""}<div class="mh-boden">${muster("mh-bd", bd)}</div>
 <div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
         for (const o of z.dinge) b.appendChild(objEl(o));
@@ -3414,14 +3454,16 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     const TABS = [["sachen", "📦", "Meine Sachen"], ["laden", "🛒", "Möbelhaus"], ["tapete", "🎨", "Tapete"], ["boden", "🪵", "Boden"]];
     function zeichneTabs() { $("mh-tabs").innerHTML = TABS.map(([id, i, n]) => `<button class="mh-tab ${tab === id ? "an" : ""}" onclick="MeinHaus._tab('${id}')"><b>${i}</b>${n}</button>`).join(""); }
     function gruppiert(liste, karte) {
-        return GRUPPEN.map(([g, titel]) => { const l = liste.filter(k => (k.gruppe || "deko") === g); return l.length ? `<h4 class="mh-gruppe">${titel}</h4><div class="mh-grid">${l.map(karte).join("")}</div>` : ""; }).join("");
+        const eigene = istLaden(raum) ? "l_" + aktLaden().produkt : "";
+        const vorne = eigene ? [eigene, "laden"] : [];
+        return [...vorne.map(v => GRUPPEN.find(([g]) => g === v)), ...GRUPPEN.filter(([g]) => !vorne.includes(g))].map(([g, titel]) => { const l = liste.filter(k => (k.gruppe || "deko") === g); return l.length ? `<h4 class="mh-gruppe">${titel}</h4><div class="mh-grid">${l.map(karte).join("")}</div>` : ""; }).join("");
     }
     const RAUMGRUPPEN = { wohn: ["weihnachten", "halloween", "silvester", "moebel", "tische", "licht", "technik", "fenster", "wand", "deko", "tiere"], kueche: ["kueche", "tische", "licht", "fenster", "deko"], kinder: ["weihnachten", "halloween", "silvester", "betten", "moebel", "spiel", "licht", "technik", "fenster", "wand", "deko"], bad: ["bad", "licht", "fenster"], garten: ["garten", "silvester", "halloween", "spass", "weihnachten", "tiere"], spielzimmer: ["spiel", "spass", "tische", "licht", "technik", "wand", "fenster"], turnhalle: ["sport"], kletterhalle: ["sport"], garage: ["garage"], schwimmbad: ["wasser", "garten"], musik: ["musik", "technik"], weltraum: ["weltraum", "technik"], schloss: ["schloss", "fenster", "wand"], tierarzt: ["praxis", "tiere"], baeckerei: ["baecker", "kueche"], spielhalle: ["spass", "licht", "technik", "tische", "halloween", "silvester"] };
     LADENLISTE.forEach(l => { RAUMGRUPPEN[l.id] = ["laden", "l_" + l.produkt, "tische", "licht"]; });
     let filter = "hier";
     function filterLeiste(liste) {
         const da = new Set(liste.map(k => k.gruppe || "deko"));
-        const chips = [["hier", "⭐ Passt hierher"], ...GRUPPEN.filter(([g]) => da.has(g)), ["alle", "Alle"]];
+        const rg = RAUMGRUPPEN[raum] || [], chips = [["hier", "⭐ Passt hierher"], ...GRUPPEN.filter(([g]) => da.has(g) && (filter === "alle" || filter === g || rg.includes(g))), ["alle", filter === "alle" ? "Alle" : "Alle anzeigen …"]];
         return `<div class="mh-filter">${chips.map(([g, t]) => `<button class="mh-fchip ${filter === g ? "an" : ""}" onclick="MeinHaus._filter('${g}')">${t}</button>`).join("")}</div>`;
     }
     function gefiltert(liste) {
@@ -3498,7 +3540,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
 
     window.MeinHaus = {
         oeffne,
-        _raum: (id) => { if (!D.raeume.includes(id)) return kaufDialog("raum", id); raum = id; auswahl = null; zeichneRaeume(); zeichneZimmer(); zeichnePanel(); mitte(); sfx("tap"); },
+        _raum: (id) => { if (!D.raeume.includes(id)) return kaufDialog("raum", id); if (id !== raum) filter = "hier"; raum = id; auswahl = null; zeichneRaeume(); zeichneZimmer(); zeichnePanel(); mitte(); sfx("tap"); },
         _filter: (f) => { filter = f; zeichnePanel(); sfx("tap"); },
         _leerenFrage: () => {
             sfx("tap");

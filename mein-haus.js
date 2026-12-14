@@ -1536,6 +1536,317 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
 <g class="mh-nachtbild"><path d="M66 14 A42 42 0 1 0 96 76 A34 34 0 1 1 66 14Z" fill="#ffe07a" ${S}/><circle cx="48" cy="58" r="3" fill="${K}"/><path d="M44 72 Q50 78 58 74" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>${stern5(90, 24, 7, "#fffaf0")}${stern5(98, 50, 5, "#fffaf0")}</g>`
     });
 
+    // ---------------- Läden: Produkte zum Verzieren ----------------
+    const GLASUR = { schoko: ["Schoko", "#7a4a2a"], erdbeere: ["Erdbeere", "#f6aec7"], vanille: ["Vanille", "#fff3d6"], blau: ["Blaubeere", "#7ea8f6"], minze: ["Minze", "#a3dccb"], zitrone: ["Zitrone", "#ffe680"], regenbogen: ["Regenbogen", "url(#mh-regenglasur)"], keine: ["Ohne", "#e2a65f"] };
+    const REGEN_DEF = `<defs><linearGradient id="mh-regenglasur" x1="0" x2="1"><stop offset="0" stop-color="#ff8f8f"/><stop offset=".25" stop-color="#ffd86b"/><stop offset=".5" stop-color="#8fe0a0"/><stop offset=".75" stop-color="#8fc0ff"/><stop offset="1" stop-color="#c3a0ff"/></linearGradient></defs>`;
+    const F6 = ["#e66a6a", "#ffcf3f", "#5b8def", "#58b487", "#8f7cf0", "#fff"];
+    const streusel = (pkte, art) => pkte.map(([x, y], i) => {
+        if (art === "bunt") return `<rect x="${x - 4}" y="${y - 1.5}" width="8" height="3" rx="1.5" fill="${F6[i % 6]}" transform="rotate(${(i * 47) % 180} ${x} ${y})"/>`;
+        if (art === "schoko") return `<rect x="${x - 3}" y="${y - 1.5}" width="6" height="3" rx="1" fill="#5a3420" transform="rotate(${(i * 61) % 180} ${x} ${y})"/>`;
+        if (art === "sterne" && i % 2 === 0) return `<path d="M${x} ${y - 5} L${x + 1.5} ${y - 1.5} L${x + 5} ${y} L${x + 1.5} ${y + 1.5} L${x} ${y + 5} L${x - 1.5} ${y + 1.5} L${x - 5} ${y} L${x - 1.5} ${y - 1.5}Z" fill="${i % 4 ? "#ffcf3f" : "#fff"}"/>`;
+        if (art === "herzen" && i % 2 === 0) return `<path d="M${x} ${y + 3} C${x - 6} ${y - 1} ${x - 3} ${y - 5} ${x} ${y - 2} C${x + 3} ${y - 5} ${x + 6} ${y - 1} ${x} ${y + 3}Z" fill="${i % 4 ? "#e66a6a" : "#ef8fb0"}"/>`;
+        if (art === "perlen") return `<circle cx="${x}" cy="${y}" r="2" fill="${i % 3 ? "#fff" : "#ffcf3f"}"/>`;
+        return "";
+    }).join("");
+    const kirscheOben = (x, y) => `<path d="M${x} ${y - 2} Q${x + 2} ${y - 14} ${x + 10} ${y - 18}" stroke="#41976d" stroke-width="2.5" fill="none"/><circle cx="${x}" cy="${y}" r="8" fill="#e66a6a" ${S3}/><circle cx="${x - 3}" cy="${y - 3}" r="2.4" fill="#fff" opacity=".7"/>`;
+    const erdbeereBild = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s || 1})"><path d="M-8 -6 Q0 -14 8 -6 Q10 8 0 12 Q-10 8 -8 -6Z" fill="#e66a6a" ${S3}/><path d="M-6 -8 L0 -13 L6 -8" fill="#58b487" stroke="#41976d" stroke-width="2"/><circle cx="-3" cy="-1" r="1" fill="#ffe07a"/><circle cx="3" cy="3" r="1" fill="#ffe07a"/></g>`;
+    const herzForm = (x, y, r, f) => `<path d="M${x} ${y + r} C${x - r * 2} ${y - r * 0.3} ${x - r} ${y - r * 1.7} ${x} ${y - r * 0.6} C${x + r} ${y - r * 1.7} ${x + r * 2} ${y - r * 0.3} ${x} ${y + r}Z" fill="${f}" ${S3}/>`;
+    const DSTREU = [[22, 30], [34, 22], [50, 19], [66, 22], [78, 30], [84, 42], [76, 52], [60, 57], [40, 57], [24, 52], [16, 42], [30, 40], [70, 40], [42, 27], [58, 27], [50, 54]];
+
+    function bildDonut([g, s, e]) {
+        const ring = (rx, ry, cy) => `M${50 - rx} ${cy} a${rx} ${ry} 0 1 0 ${rx * 2} 0 a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z M38 ${cy - 2} a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0Z`;
+        let h = REGEN_DEF + `<path d="${ring(44, 28, 42)}" fill="#e2a65f" fill-rule="evenodd" ${S}/><path d="M10 46 Q50 78 90 46" stroke="#c98b4a" stroke-width="3" fill="none" opacity=".5"/>`;
+        if (g !== "keine") h += `<path d="M8 38 Q6 22 28 15 Q50 8 72 15 Q94 22 92 38 Q90 46 84 44 Q80 52 72 48 Q64 56 56 50 Q48 56 40 50 Q30 56 26 48 Q16 50 12 44 Q8 44 8 38Z M38 38 a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0Z" fill="${GLASUR[g][1]}" fill-rule="evenodd" ${S3}/><path d="M20 24 Q34 16 46 16" stroke="#fff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>`;
+        h += streusel(DSTREU, s);
+        if (e === "kirsche") h += kirscheOben(50, 16);
+        else if (e === "smarties") h += [[26, 28, "#e66a6a"], [44, 20, "#5b8def"], [62, 20, "#ffcf3f"], [76, 32, "#58b487"], [68, 50, "#8f7cf0"], [32, 50, "#f2906c"]].map(([x, y, f]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="3.5" fill="${f}" ${S3}/>`).join("");
+        else if (e === "schrift") h += `<path d="M14 34 Q22 22 30 34 T46 30 M54 30 Q62 18 70 30 T86 34" stroke="#fffaf0" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+        else if (e === "glitzer") h += streusel([[24, 26], [50, 14], [78, 28], [70, 52], [30, 52]].map(p => p), "sterne").replace(/#ffcf3f/g, "#fff");
+        else if (e === "erdbeere") h += erdbeereBild(50, 14);
+        return h;
+    }
+    const CREME = { rosa: ["Erdbeer-Creme", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#fff3d6"], blau: ["Himmelblau", "#9fd8f7"], minze: ["Minze", "#a3dccb"], lila: ["Lavendel", "#c9b3f0"] };
+    function bildTorte([n, c, d]) {
+        const f = CREME[c][1], dunkel = c === "schoko" ? "#5a3420" : "#fff", stock = +n || 1;
+        let h = `<ellipse cx="60" cy="98" rx="58" ry="8" fill="#e6f4fb" ${S3}/>`, top = 96;
+        const breit = [104, 78, 54];
+        for (let i = 0; i < stock; i++) {
+            const w = breit[i], x = 60 - w / 2, y = top - 30;
+            h += `<rect x="${x}" y="${y}" width="${w}" height="30" rx="6" fill="${f}" ${S}/>`;
+            h += `<path d="M${x + 2} ${y + 6} ${Array.from({ length: Math.floor(w / 12) }, (_, k) => `q3 ${8 + (k % 2) * 5} 6 0 q3 -4 6 0`).join(" ")}" stroke="${dunkel}" stroke-width="3.5" fill="none" opacity=".75" stroke-linecap="round"/>`;
+            h += Array.from({ length: Math.floor(w / 16) }, (_, k) => `<circle cx="${x + 10 + k * 16}" cy="${y + 21}" r="2.5" fill="${dunkel}" opacity=".7"/>`).join("");
+            top = y;
+        }
+        if (d === "kerzen") h += [-14, 0, 14].map((dx, i) => `<rect x="${57 + dx}" y="${top - 20}" width="6" height="20" rx="2" fill="${["#9fd8f7", "#f6aec7", "#ffe680"][i]}" ${S3}/><path d="M${60 + dx} ${top - 32} Q${55 + dx} ${top - 24} ${60 + dx} ${top - 22} Q${65 + dx} ${top - 24} ${60 + dx} ${top - 32}Z" fill="#ffcf3f" class="mh-flamme"/>`).join("");
+        else if (d === "erdbeeren") h += [-18, 0, 18].map(dx => erdbeereBild(60 + dx, top - 8, 0.9)).join("");
+        else if (d === "streusel") h += streusel(Array.from({ length: 12 }, (_, i) => [60 - 24 + (i * 37) % 48, top + 2 + (i % 3)]), "bunt") + streusel(Array.from({ length: 10 }, (_, i) => [14 + (i * 41) % 92, 70 + (i % 4) * 5]), "bunt");
+        else if (d === "herz") h += `<path d="M60 ${top} V${top - 14}" stroke="#83869a" stroke-width="2.5"/>` + herzForm(60, top - 24, 11, "#e66a6a");
+        else if (d === "stern") h += `<path d="M60 ${top} V${top - 14}" stroke="#83869a" stroke-width="2.5"/>` + stern5(60, top - 26, 14, "#ffcf3f");
+        return h;
+    }
+    const SORTE = { erdbeere: ["Erdbeere", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#fff3d6"], pistazie: ["Pistazie", "#b8e0a0"], blaubeere: ["Blaubeere", "#9fb8f7"], mango: ["Mango", "#ffcf6b"] };
+    function bildEis([b, k1, k2, k3, t]) {
+        let h = "";
+        if (b === "becher") h += `<path d="M12 70 H68 L60 124 H20Z" fill="#ef8fb0" ${S}/><path d="M16 84 H64 M18 100 H62" stroke="#fff" stroke-width="5" opacity=".7"/>`;
+        else h += `<path d="M18 70 H62 L40 128Z" fill="#e8b36a" ${S}/><path d="M24 80 L52 108 M32 72 L58 98 M56 80 L32 112 M46 72 L24 96" stroke="#c98b4a" stroke-width="2.5"/>`;
+        const kugeln = [k1, k2, k3].filter(k => k && k !== "keine"), pos = [[40, 60, 21], [40, 34, 19], [40, 11, 17]];
+        kugeln.forEach((k, i) => { const [x, y, r] = pos[i], f = SORTE[k][1]; h += `<path d="M${x - r} ${y + 2} A${r} ${r} 0 1 1 ${x + r} ${y + 2} Q${x + r - 4} ${y + r * 0.6} ${x + r * 0.4} ${y + r * 0.45} Q${x} ${y + r * 0.8} ${x - r * 0.4} ${y + r * 0.45} Q${x - r + 4} ${y + r * 0.6} ${x - r} ${y + 2}Z" fill="${f}" ${S}/><path d="M${x - r * 0.55} ${y - r * 0.4} q${r * 0.3} -${r * 0.35} ${r * 0.6} -${r * 0.35}" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`; });
+        const [tx, ty, tr] = pos[Math.max(0, kugeln.length - 1)], oben = ty - tr;
+        if (t === "sahne") h += `<path d="M${tx - 14} ${oben + 6} Q${tx - 16} ${oben - 4} ${tx - 6} ${oben - 6} Q${tx - 4} ${oben - 16} ${tx + 4} ${oben - 12} Q${tx + 14} ${oben - 12} ${tx + 12} ${oben - 2} Q${tx + 18} ${oben + 4} ${tx + 12} ${oben + 6}Z" fill="#fffaf0" ${S3}/>`;
+        else if (t === "schoko") h += `<path d="M${tx - tr + 2} ${ty - 4} Q${tx - tr / 2} ${oben - 2} ${tx} ${oben + 1} Q${tx + tr / 2} ${oben - 2} ${tx + tr - 2} ${ty - 4} L${tx + tr - 4} ${ty + 6} L${tx + tr / 2} ${ty - 2} L${tx + 2} ${ty + 8} L${tx - tr / 2} ${ty} L${tx - tr + 4} ${ty + 6}Z" fill="#5a3420" opacity=".9"/>`;
+        else if (t === "streusel") h += streusel(kugeln.flatMap((_, i) => { const [x, y, r] = pos[i]; return [[x - r / 2, y - r / 3], [x + r / 3, y - r / 2], [x, y], [x - r / 4, y + r / 4], [x + r / 2, y + r / 6]]; }), "bunt");
+        else if (t === "kirsche") h += kirscheOben(tx, oben - 2);
+        else if (t === "keks") h += `<rect x="${tx + 2}" y="${oben - 22}" width="9" height="30" rx="2" fill="#f4ca62" ${S3} transform="rotate(20 ${tx + 6} ${oben})"/>`;
+        return h;
+    }
+    const BELAG = { salami: "Salami", pilze: "Pilze", paprika: "Paprika", oliven: "Oliven", ananas: "Ananas", mais: "Mais", keiner: "Ohne" };
+    const belagStueck = (b, x, y, i) => {
+        if (b === "salami") return `<circle cx="${x}" cy="${y}" r="7" fill="#d14f4f" ${S3}/><circle cx="${x - 2}" cy="${y - 2}" r="1.2" fill="#ffd0c0"/><circle cx="${x + 3}" cy="${y + 2}" r="1.2" fill="#ffd0c0"/>`;
+        if (b === "pilze") return `<path d="M${x - 7} ${y} Q${x} ${y - 10} ${x + 7} ${y}Z M${x - 2} ${y} V${y + 5} H${x + 2} V${y}" fill="#e8dcc8" ${S3}/>`;
+        if (b === "paprika") return `<path d="M${x - 7} ${y + 3} Q${x} ${y - 8} ${x + 7} ${y + 3}" stroke="${i % 2 ? "#58b487" : "#e66a6a"}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+        if (b === "oliven") return `<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="#3d2b29" stroke-width="3"/>`;
+        if (b === "ananas") return `<path d="M${x - 5} ${y + 4} L${x} ${y - 6} L${x + 5} ${y + 4}Z" fill="#ffd84d" ${S3}/>`;
+        if (b === "mais") return `<circle cx="${x - 3}" cy="${y}" r="2.5" fill="#ffcf3f"/><circle cx="${x + 3}" cy="${y + 1}" r="2.5" fill="#ffcf3f"/><circle cx="${x}" cy="${y - 4}" r="2.5" fill="#ffcf3f"/>`;
+        return "";
+    };
+    function bildPizza([s, b1, b2]) {
+        const sf = { tomate: "#e0543f", pesto: "#6fae4a", weiss: "#fff3d6" }[s] || "#e0543f";
+        let h = `<ellipse cx="60" cy="56" rx="58" ry="44" fill="#e8b36a" ${S}/><ellipse cx="60" cy="54" rx="49" ry="36" fill="${sf}"/>`;
+        h += [[40, 40], [66, 34], [82, 56], [56, 64], [34, 62], [62, 48]].map(([x, y]) => `<path d="M${x - 9} ${y} q4 -8 10 -4 q8 -2 8 6 q-2 8 -10 6 q-8 2 -8 -8Z" fill="#ffe58a" opacity=".9"/>`).join("");
+        h += [[30, 50], [44, 30], [64, 26], [84, 40], [88, 62], [70, 74], [46, 76], [58, 52]].map(([x, y], i) => belagStueck(b1, x, y, i)).join("");
+        h += [[38, 40], [54, 38], [76, 32], [76, 56], [56, 66], [34, 66], [92, 52]].map(([x, y], i) => belagStueck(b2, x, y, i + 1)).join("");
+        return h;
+    }
+    const TEE = { milch: ["Milchtee", "#e3c29b"], erdbeere: ["Erdbeere", "#f6aec7"], matcha: ["Matcha", "#b8e0a0"], taro: ["Taro", "#c9b3f0"], mango: ["Mango", "#ffd27a"], blau: ["Blaue Wolke", "#9fd8f7"] };
+    function bildBubbletea([t, p, d, s]) {
+        const f = TEE[t][1], sf = { rosa: "#ef8fb0", blau: "#5b8def", gelb: "#ffcf3f", gruen: "#58b487" }[s] || "#ef8fb0";
+        let h = `<path d="M48 ${d === "deckel" ? -18 : -8} L42 98" stroke="${sf}" stroke-width="8" stroke-linecap="round"/><path d="M48 ${d === "deckel" ? -18 : -8} L42 98" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+        h += `<path d="M10 12 H70 L62 110 H18Z" fill="${f}" opacity=".92"/>`;
+        if (p !== "keine") h += Array.from({ length: 14 }, (_, i) => `<circle cx="${24 + (i * 13) % 34}" cy="${102 - Math.floor(i / 4) * 7 - (i % 2) * 2}" r="4.2" fill="${p === "bunt" ? F6[i % 5] : p === "glitzer" ? (i % 2 ? "#fff3b0" : "#ffcf3f") : "#3d2b29"}" ${p === "glitzer" ? "" : 'stroke="#2a1d1c" stroke-width="1"'}/>`).join("");
+        h += `<path d="M10 12 H70 L62 110 H18Z" fill="none" ${S}/><path d="M18 22 L24 96" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>`;
+        h += herzForm(40, 56, 6, "#fffaf0");
+        if (d === "deckel") h += `<path d="M6 12 Q40 -14 74 12Z" fill="#e6f4fb" opacity=".8" ${S3}/>`;
+        else if (d === "sahne") h += `<path d="M10 14 Q6 2 18 0 Q22 -12 34 -8 Q42 -18 52 -8 Q64 -10 64 2 Q76 4 70 14Z" fill="#fffaf0" ${S3}/>`;
+        else if (d === "obst") h += erdbeereBild(64, 8, 1.1);
+        return h;
+    }
+    const SCHICHT = { kaese: "Käse", salat: "Salat", tomate: "Tomate", gurke: "Gurke", ei: "Spiegelei", zwiebel: "Zwiebel", keiner: "Ohne" };
+    function bildBurger([b, n, s1, s2]) {
+        const bf = { sesam: "#e8a85a", normal: "#d99a4e", bunt: "#f6aec7" }[b] || "#e8a85a";
+        let h = "", y = 100;
+        const lage = (art) => {
+            if (art === "patty") { y -= 13; return `<rect x="10" y="${y}" width="90" height="13" rx="6" fill="#7a4a2a" ${S3}/><path d="M18 ${y + 5} h8 M36 ${y + 8} h10 M58 ${y + 5} h8 M76 ${y + 8} h10" stroke="#5a3420" stroke-width="2"/>`; }
+            if (art === "kaese") { y -= 6; return `<path d="M8 ${y} H102 L96 ${y + 6} L84 ${y + 14} L76 ${y + 6} H40 L30 ${y + 13} L22 ${y + 6} H14Z" fill="#ffcf3f" ${S3}/>`; }
+            if (art === "salat") { y -= 8; return `<path d="M6 ${y + 6} ${Array.from({ length: 9 }, () => "q5 -8 10 0 q0 2 1 0").join(" ")} V${y + 9} H6Z" fill="#8ccf5a" ${S3}/>`; }
+            if (art === "tomate") { y -= 8; return [22, 44, 66, 88].map(x => `<ellipse cx="${x}" cy="${y + 4}" rx="12" ry="5" fill="#e66a6a" ${S3}/>`).join(""); }
+            if (art === "gurke") { y -= 7; return [24, 46, 68, 88].map(x => `<ellipse cx="${x}" cy="${y + 3}" rx="10" ry="4" fill="#58b487" ${S3}/><ellipse cx="${x}" cy="${y + 3}" rx="6" ry="2" fill="#b8e0a0"/>`).join(""); }
+            if (art === "ei") { y -= 9; return `<path d="M14 ${y + 9} Q20 ${y - 2} 40 ${y + 2} Q56 ${y - 4} 70 ${y + 2} Q92 ${y - 2} 96 ${y + 9}Z" fill="#fffaf0" ${S3}/><ellipse cx="55" cy="${y + 4}" rx="10" ry="5" fill="#ffcf3f" ${S3}/>`; }
+            if (art === "zwiebel") { y -= 6; return [26, 50, 74].map(x => `<ellipse cx="${x}" cy="${y + 3}" rx="11" ry="4" fill="none" stroke="#b46fc6" stroke-width="3"/>`).join(""); }
+            return "";
+        };
+        h += `<path d="M10 ${y} Q10 ${y - 12} 20 ${y - 12} H90 Q100 ${y - 12} 100 ${y}Z" fill="${bf}" ${S}/>`; y -= 12;
+        h += lage(s1);
+        for (let i = 0; i < (+n || 1); i++) h += lage("patty") + (i === 0 && (+n || 1) > 1 ? lage("kaese") : "");
+        h += lage(s2);
+        h += `<path d="M8 ${y} Q8 ${y - 40} 55 ${y - 40} Q102 ${y - 40} 102 ${y}Z" fill="${bf}" ${S}/>`;
+        if (b === "sesam" || b === "bunt") h += [[30, -24], [44, -32], [58, -30], [72, -26], [52, -20], [38, -14], [70, -14]].map(([x, dy]) => `<ellipse cx="${x}" cy="${y + dy}" rx="2.6" ry="1.5" fill="${b === "bunt" ? F6[(x / 2) % 6 | 0] : "#fffaf0"}"/>`).join("");
+        h += `<path d="M24 ${y - 28} Q36 ${y - 36} 50 ${y - 36}" stroke="#fff" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>`;
+        return h;
+    }
+    const BLUME = { rose: "Rosen", tulpe: "Tulpen", sonne: "Sonnenblumen", gerbera: "Gerbera", margerite: "Margeriten" };
+    const BFARBE = { rot: ["Rot", "#e66a6a"], rosa: ["Rosa", "#f6aec7"], gelb: ["Gelb", "#ffcf3f"], lila: ["Lila", "#b49af0"], weiss: ["Weiß", "#fffaf0"], orange: ["Orange", "#f2906c"] };
+    const blume = (art, x, y, f) => {
+        if (art === "rose") return `<circle cx="${x}" cy="${y}" r="10" fill="${f}" ${S3}/><path d="M${x - 5} ${y} q5 -6 9 0 q-2 5 -6 3 q-2 -3 1 -4" stroke="${K}" stroke-width="1.6" fill="none" opacity=".6"/>`;
+        if (art === "tulpe") return `<path d="M${x - 9} ${y - 8} L${x - 4} ${y - 2} L${x} ${y - 10} L${x + 4} ${y - 2} L${x + 9} ${y - 8} Q${x + 10} ${y + 8} ${x} ${y + 9} Q${x - 10} ${y + 8} ${x - 9} ${y - 8}Z" fill="${f}" ${S3}/>`;
+        if (art === "sonne") return Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<ellipse cx="${x + Math.cos(a) * 9}" cy="${y + Math.sin(a) * 9}" rx="5" ry="3" fill="#ffcf3f" transform="rotate(${i * 36} ${x + Math.cos(a) * 9} ${y + Math.sin(a) * 9})"/>`; }).join("") + `<circle cx="${x}" cy="${y}" r="6.5" fill="#7a4a2a" ${S3}/>`;
+        const pf = art === "margerite" ? "#fffaf0" : f;
+        return Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `<ellipse cx="${x + Math.cos(a) * 7}" cy="${y + Math.sin(a) * 7}" rx="5" ry="3" fill="${pf}" stroke="${K}" stroke-width="1.2" transform="rotate(${i * 45} ${x + Math.cos(a) * 7} ${y + Math.sin(a) * 7})"/>`; }).join("") + `<circle cx="${x}" cy="${y}" r="4.5" fill="#ffcf3f" ${S3}/>`;
+    };
+    function bildStrauss([a, f, n, p]) {
+        const fc = BFARBE[f][1], pc = { kraft: "#d9b48a", rosa: "#f6aec7", blau: "#9fd8f7", lila: "#c9b3f0" }[p] || "#d9b48a";
+        let h = [[50, 26], [36, 32], [64, 32], [44, 44], [58, 46]].map(([x, y]) => `<path d="M${x} ${y} L50 120" stroke="#58b487" stroke-width="3"/>`).join("");
+        if (n === "schleier") h += [[24, 30], [28, 16], [76, 30], [72, 16], [40, 8], [60, 8], [50, 2], [20, 46], [80, 46]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff" ${S3}/>`).join("");
+        else if (n === "lavendel") h += [[22, 34], [78, 34], [30, 14], [70, 14]].map(([x, y]) => `<path d="M${x} ${y + 24} V${y}" stroke="#58b487" stroke-width="2"/>${[0, 5, 10, 15].map(d => `<ellipse cx="${x}" cy="${y + d}" rx="3" ry="2.4" fill="#9b7ce0"/>`).join("")}`).join("");
+        else if (n === "gruen") h += [[22, 40, -30], [78, 40, 30], [34, 18, -15], [66, 18, 15]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="13" fill="#58b487" ${S3} transform="rotate(${r} ${x} ${y})"/>`).join("");
+        h += [[50, 24], [34, 32], [66, 32], [42, 46], [58, 46]].map(([x, y]) => blume(a, x, y, fc)).join("");
+        h += `<path d="M18 52 H82 L56 124 H44Z" fill="${pc}" ${S}/><path d="M18 52 L50 76 L82 52" stroke="${K}" stroke-width="2" fill="none" opacity=".3"/>`;
+        const sc = p === "rosa" ? "#8f7cf0" : "#ef8fb0";
+        h += `<path d="M50 92 Q36 82 34 92 Q36 102 50 92 Q64 82 66 92 Q64 102 50 92Z" fill="${sc}" ${S3}/><path d="M48 94 L42 110 M52 94 L58 110" stroke="${sc}" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="92" r="3.5" fill="${sc}" ${S3}/>`;
+        return h;
+    }
+    const LACK = { rot: ["Rot", "#e04f5f"], rosa: ["Rosa", "#f6aec7"], lila: ["Lila", "#a98bf0"], blau: ["Blau", "#5b8def"], tuerkis: ["Türkis", "#5fd0c4"], gelb: ["Gelb", "#ffd84d"], gold: ["Gold", "#e8b33f"], schwarz: ["Schwarz", "#3d2b29"] };
+    function bildNaegel([l, m, x]) {
+        const lf = LACK[l][1], hell = l === "gelb" || l === "rosa" ? "#8f7cf0" : "#fff";
+        const finger = [[30, 14], [48, 6], [66, 8], [84, 20]];
+        let h = `<path d="M24 70 Q10 64 6 48 Q4 40 12 40 Q18 42 22 52 L26 62Z" fill="#f6d2b6" ${S}/>`;
+        h += finger.map(([fx, fy]) => `<rect x="${fx - 8}" y="${fy}" width="16" height="70" rx="8" fill="#f6d2b6" ${S}/>`).join("");
+        h += `<path d="M22 60 H94 Q100 60 100 70 V104 Q100 118 84 118 H36 Q22 118 22 104Z" fill="#f6d2b6" ${S}/><path d="M24 64 H96" stroke="#f6d2b6" stroke-width="8"/>`;
+        const naegel = [...finger.map(([fx, fy]) => [fx, fy + 3, 0]), [10, 42, -35]];
+        naegel.forEach(([nx, ny, r], i) => {
+            let n = `<rect x="${nx - 6}" y="${ny}" width="12" height="15" rx="6" fill="${lf}" ${S3}/>`;
+            if (m === "punkte") n += `<circle cx="${nx - 2}" cy="${ny + 5}" r="1.6" fill="${hell}"/><circle cx="${nx + 2.5}" cy="${ny + 10}" r="1.6" fill="${hell}"/>`;
+            else if (m === "streifen") n += `<path d="M${nx - 5} ${ny + 10} L${nx + 5} ${ny + 4}" stroke="${hell}" stroke-width="2.4"/>`;
+            else if (m === "herz") n += herzForm(nx, ny + 8, 2.6, hell).replace(S3, "");
+            else if (m === "glitzer") n += `<circle cx="${nx - 2}" cy="${ny + 4}" r="1" fill="#fff"/><circle cx="${nx + 2}" cy="${ny + 8}" r="1.3" fill="#fff"/><circle cx="${nx - 1}" cy="${ny + 12}" r="1" fill="#fff"/><circle cx="${nx + 3}" cy="${ny + 3}" r=".8" fill="#fff"/>`;
+            else if (m === "french") n += `<path d="M${nx - 6} ${ny + 6} Q${nx} ${ny + 2} ${nx + 6} ${ny + 6} V${ny + 6} A6 6 0 0 0 ${nx - 6} ${ny + 6}Z" fill="#fffaf0"/>`;
+            if (i === 2 && x !== "keine") n += x === "stern" ? stern5(nx, ny + 7, 4.5, "#ffcf3f") : x === "herz" ? herzForm(nx, ny + 8, 3.4, "#e66a6a") : x === "stein" ? `<path d="M${nx} ${ny + 3} L${nx + 4} ${ny + 7} L${nx} ${ny + 11} L${nx - 4} ${ny + 7}Z" fill="#bfe6fb" ${S3}/>` : `<circle cx="${nx}" cy="${ny + 7}" r="2" fill="#ffcf3f"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${nx + Math.cos(a * Math.PI / 180) * 3.6}" cy="${ny + 7 + Math.sin(a * Math.PI / 180) * 3.6}" r="2" fill="#fff"/>`).join("")}`;
+            h += r ? `<g transform="rotate(${r} ${nx} ${ny + 7})">${n}</g>` : n;
+        });
+        return h;
+    }
+    const opt = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v : [v]]));
+    const MIT_OHNE = (o, ohne) => ({ ...o, keine: [ohne || "Keine"] });
+    const PRODUKTE = {
+        d: { name: "Donut", titel: "Donut verzieren", vb: [0, -20, 100, 98], bild: bildDonut, reihen: [["🍫 Glasur", GLASUR], ["🌈 Streusel", opt({ bunt: "Bunte Streusel", schoko: "Schokoraspel", sterne: "Sterne", herzen: "Herzen", perlen: "Zuckerperlen", keine: "Ohne" })], ["🍒 Extra", opt({ kirsche: "Kirsche", smarties: "Schokolinsen", schrift: "Zuckerschrift", glitzer: "Glitzer", erdbeere: "Erdbeere", keine: "Ohne" })]], start: ["erdbeere", "bunt", "keine"] },
+        t: { name: "Torte", titel: "Torte backen", vb: [0, -50, 120, 156], bild: bildTorte, reihen: [["🎂 Stockwerke", opt({ 1: "1 Stock", 2: "2 Stöcke", 3: "3 Stöcke" })], ["🍰 Creme", CREME], ["🕯️ Deko", opt({ kerzen: "Kerzen", erdbeeren: "Erdbeeren", streusel: "Streusel", herz: "Herz", stern: "Stern", keine: "Ohne" })]], start: ["2", "rosa", "kerzen"] },
+        e: { name: "Eis", titel: "Eis zusammenstellen", vb: [0, -28, 80, 160], bild: bildEis, reihen: [["🍦 Waffel oder Becher", opt({ waffel: "Waffel", becher: "Becher" })], ["1. Kugel", SORTE], ["2. Kugel", MIT_OHNE(SORTE)], ["3. Kugel", MIT_OHNE(SORTE)], ["🍒 Topping", opt({ sahne: "Sahne", schoko: "Schokosoße", streusel: "Streusel", kirsche: "Kirsche", keks: "Keks", keine: "Ohne" })]], start: ["waffel", "erdbeere", "vanille", "keine", "sahne"] },
+        p: { name: "Pizza", titel: "Pizza belegen", vb: [0, 0, 120, 104], bild: bildPizza, reihen: [["🍅 Soße", opt({ tomate: ["Tomate", "#e0543f"], pesto: ["Pesto", "#6fae4a"], weiss: ["Sahne", "#fff3d6"] })], ["🍕 Belag", opt(BELAG)], ["➕ Extra-Belag", opt(BELAG)]], start: ["tomate", "salami", "pilze"] },
+        b: { name: "Bubble-Tea", titel: "Bubble-Tea mixen", vb: [0, -24, 80, 138], bild: bildBubbletea, reihen: [["🧋 Tee", TEE], ["⚫ Perlen", opt({ tapioka: "Tapioka", bunt: "Bunte Perlen", glitzer: "Glitzer-Perlen", keine: "Ohne" })], ["🎩 Oben drauf", opt({ deckel: "Deckel", sahne: "Sahnehaube", obst: "Erdbeere", keine: "Ohne" })], ["🥤 Strohhalm", opt({ rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gelb: ["Gelb", "#ffcf3f"], gruen: ["Grün", "#58b487"] })]], start: ["milch", "tapioka", "deckel", "rosa"] },
+        g: { name: "Burger", titel: "Burger stapeln", vb: [0, -20, 110, 122], bild: bildBurger, reihen: [["🍞 Brötchen", opt({ sesam: "Sesam", normal: "Normal", bunt: "Rosa Brötchen" })], ["🥩 Fleisch", opt({ 1: "1 Scheibe", 2: "2 Scheiben", 3: "3 Scheiben" })], ["🥬 Unten", opt(SCHICHT)], ["🧀 Oben", opt(SCHICHT)]], start: ["sesam", "1", "salat", "kaese"] },
+        s: { name: "Blumenstrauß", titel: "Strauß binden", vb: [0, -6, 100, 132], bild: bildStrauss, reihen: [["🌹 Blumen", opt(BLUME)], ["🎨 Farbe", BFARBE], ["🌿 Dazu", opt({ schleier: "Schleierkraut", lavendel: "Lavendel", gruen: "Blätter", keine: "Ohne" })], ["🎀 Papier", opt({ kraft: ["Braun", "#d9b48a"], rosa: ["Rosa", "#f6aec7"], blau: ["Blau", "#9fd8f7"], lila: ["Lila", "#c9b3f0"] })]], start: ["rose", "rot", "schleier", "kraft"] },
+        n: { name: "Nägel", titel: "Nägel lackieren", vb: [0, 0, 110, 122], bild: bildNaegel, reihen: [["💅 Lack", LACK], ["✨ Muster", opt({ uni: "Einfarbig", punkte: "Punkte", streifen: "Streifen", herz: "Herzchen", glitzer: "Glitzer", french: "Weiße Spitze" })], ["⭐ Sticker", opt({ stern: "Stern", herz: "Herz", stein: "Glitzerstein", blume: "Blume", keine: "Ohne" })]], start: ["rosa", "glitzer", "stern"] }
+    };
+    function produktTeile(code) { const [typ, ...v] = String(code || "d").split(":"); const P = PRODUKTE[typ] || PRODUKTE.d; return [typ in PRODUKTE ? typ : "d", P.start.map((s, i) => (v[i] && P.reihen[i][1][v[i]]) ? v[i] : s)]; }
+    function produktBild(code) { const [typ, v] = produktTeile(code); return PRODUKTE[typ].bild(v); }
+    const produktStart = (typ) => typ + ":" + PRODUKTE[typ].start.join(":");
+    function produktIn(code, x, y, w, h) {
+        const [typ] = produktTeile(code), vb = PRODUKTE[typ].vb, s = Math.min(w / vb[2], h / vb[3]);
+        return `<g transform="translate(${x + (w - vb[2] * s) / 2 - vb[0] * s} ${y + (h - vb[3] * s) - vb[1] * s}) scale(${s})">${produktBild(code)}</g>`;
+    }
+    const produktSvg = (code, cls) => { const [typ] = produktTeile(code), vb = PRODUKTE[typ].vb; return `<svg viewBox="${vb.join(" ")}" class="${cls || ""}" xmlns="http://www.w3.org/2000/svg" overflow="visible">${produktBild(code)}</svg>`; };
+    // ---------------- Läden: Einrichtung ----------------
+    const LADENLISTE = [
+        { id: "donutladen", name: "Donutladen", icon: "🍩", produkt: "d", farbe: "#ef8fb0", hell: "#ffe3ee", schild: "DONUTS", tapete: "donut", boden: "rosaschach", extra: [["donutmaschine", 1820, 600], ["kaffeemaschine", 1110, 444]] },
+        { id: "konditorei", name: "Tortenladen", icon: "🎂", produkt: "t", farbe: "#a98bf0", hell: "#f1e9ff", schild: "TORTEN", tapete: "tortenwand", boden: "ladenfliesen", extra: [["ruehrmaschine", 1110, 444], ["etagere", 1820, 600]] },
+        { id: "eisdiele", name: "Eisdiele", icon: "🍦", produkt: "e", farbe: "#4fbfd2", hell: "#e2f7fa", schild: "EIS", tapete: "eiswand", boden: "fliesen_weiss", extra: [["softeis", 1820, 590], ["eistheke", 2080, 600]] },
+        { id: "pizzeria", name: "Pizzeria", icon: "🍕", produkt: "p", farbe: "#e0543f", hell: "#fdeee6", schild: "PIZZA", tapete: "ziegel", boden: "terrakotta", extra: [["pizzaofen", 1840, 570], ["pizzateig", 2100, 610]] },
+        { id: "bubbletea", name: "Bubble-Tea", icon: "🧋", produkt: "b", farbe: "#9b7ce0", hell: "#f0eafc", schild: "BUBBLE TEA", tapete: "blasenwand", boden: "ladenfliesen", extra: [["shaker", 1110, 444], ["perlentopf", 1820, 600]] },
+        { id: "burgerladen", name: "Burgerladen", icon: "🍔", produkt: "g", farbe: "#f2a33a", hell: "#fff1dc", schild: "BURGER", tapete: "diner", boden: "schach", extra: [["grillplatte", 1840, 600], ["fritteuse", 2080, 600]] },
+        { id: "blumenladen", name: "Blumenladen", icon: "💐", produkt: "s", farbe: "#58b487", hell: "#e8f6ee", schild: "BLUMEN", tapete: "blumenwand", boden: "dielen", extra: [["blumeneimer", 1840, 610], ["giesskanne", 1110, 444]] },
+        { id: "nagelstudio", name: "Nagelstudio", icon: "💅", produkt: "n", farbe: "#ef6fa8", hell: "#ffe8f2", schild: "NAILS", tapete: "glitzerwand", boden: "marmor", extra: [["lackregal", 1840, 320], ["nageltrockner", 1110, 444]] }
+    ];
+    const LADEN_BASIS = [["ladentuer", 520, 600], ["schaufenster", 800, 320], ["ladenvitrine", 820, 560], ["ladentheke", 1180, 560], ["ladenkasse", 1235, 444], ["bastelstation", 1520, 580], ["ladenschild", 1250, 215]];
+    const aktLaden = () => LADENLISTE.find(l => l.id === raum) || LADENLISTE[0];
+    const istLaden = (id) => LADENLISTE.some(l => l.id === id);
+    const passant = (x, f, kl) => `<g class="mh-passant ${kl}"><circle cx="${x}" cy="140" r="9" fill="${f}"/><path d="M${x - 10} 182 Q${x - 12} 152 ${x} 150 Q${x + 12} 152 ${x + 10} 182Z" fill="${f}"/></g>`;
+    Object.assign(ART, {
+        produkt: (c, code) => produktBild(code),
+        ladentuer: () => { const l = aktLaden(); return `
+<rect x="6" y="10" width="128" height="270" rx="8" fill="${l.farbe}" ${S}/><rect x="20" y="24" width="100" height="250" rx="4" fill="#e6f4fb" ${S3}/>
+<path d="M32 40 L60 40 M32 40 V110" stroke="#fff" stroke-width="6" opacity=".7" stroke-linecap="round"/><rect x="100" y="140" width="8" height="40" rx="4" fill="#c4c8d2" ${S3}/>
+<g class="mh-glocke2"><path d="M70 10 V18" stroke="${K}" stroke-width="2"/><path d="M62 30 Q62 18 70 18 Q78 18 78 30Z" fill="#ffcf3f" ${S3}/></g>
+<path d="M52 66 L70 50 L88 66" stroke="#83869a" stroke-width="2" fill="none"/>
+<g class="mh-an"><rect x="40" y="66" width="60" height="26" rx="6" fill="#58b487" ${S3}/><text x="70" y="85" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="14" fill="#fff">OFFEN</text></g>
+<g class="mh-aus"><rect x="40" y="66" width="60" height="26" rx="6" fill="#e66a6a" ${S3}/><text x="70" y="85" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="#fff">ZU</text></g>
+<rect x="0" y="276" width="140" height="14" rx="5" fill="#83869a" ${S3}/>`; },
+        schaufenster: () => { const l = aktLaden(); return `
+<rect x="0" y="0" width="320" height="210" rx="10" fill="${l.farbe}" ${S}/>
+<svg x="14" y="14" width="292" height="182" viewBox="0 0 292 182" class="mh-clip" overflow="hidden">
+<rect width="292" height="182" fill="#bfe6fb"/><rect x="10" y="60" width="60" height="122" fill="#f6d2b6"/><rect x="80" y="40" width="70" height="142" fill="#c9b3f0"/><rect x="160" y="70" width="56" height="112" fill="#a3dccb"/><rect x="226" y="50" width="66" height="132" fill="#ffe680"/>
+${[20, 46, 92, 120, 170, 196, 236, 262].map((x, i) => `<rect x="${x}" y="${80 + (i % 2) * 30}" width="14" height="18" fill="#fffaf0" opacity=".8"/>`).join("")}
+<rect y="160" width="292" height="22" fill="#b9b2a8"/><path d="M250 160 V110" stroke="#4a4d5a" stroke-width="4"/><circle cx="250" cy="106" r="8" fill="#ffe680" ${S3}/>
+${passant(-30, "#5d6678", "p1")}${passant(-30, "#8a7a96", "p2")}</svg>
+<path d="M160 14 V196 M14 105 H306" stroke="${l.farbe}" stroke-width="8"/><path d="M26 28 L70 28 M26 28 V70" stroke="#fff" stroke-width="6" opacity=".6" stroke-linecap="round"/>
+<text x="232" y="48" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="#fff" opacity=".85">${l.icon}</text>`; },
+        ladenvitrine: () => { const l = aktLaden(), liste = (D && D.vitrinen && D.vitrinen[l.id]) || [], pl = [[18, 26], [80, 26], [142, 26], [18, 92], [80, 92], [142, 92]];
+            return `<rect x="10" y="150" width="200" height="56" rx="6" fill="${l.farbe}" ${S}/><path d="M10 172 H210" stroke="#fff" stroke-width="5" opacity=".6"/>
+<rect x="14" y="20" width="192" height="132" rx="8" fill="#e6f4fb" opacity=".75"/><path d="M14 86 H206 M14 146 H206" stroke="#c4c8d2" stroke-width="4"/>
+${pl.map(([x, y], i) => liste[i] ? produktIn(liste[i], x, y, 60, 58) : `<ellipse cx="${x + 30}" cy="${y + 54}" rx="18" ry="4" fill="#d3ccc0" opacity=".6"/>`).join("")}
+<rect x="14" y="20" width="192" height="132" rx="8" fill="none" ${S}/><path d="M26 32 L60 32 M26 32 V70" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+<rect x="50" y="2" width="120" height="22" rx="8" fill="#fffaf0" ${S3}/><text x="110" y="18" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="${l.farbe}">${liste.length ? "SCHAU MAL!" : "NOCH LEER"}</text>`; },
+        bastelstation: () => { const l = aktLaden(), P = PRODUKTE[l.produkt]; return `
+<rect x="10" y="84" width="200" height="22" rx="6" fill="#fffaf0" ${S}/><rect x="20" y="106" width="180" height="86" rx="6" fill="${l.farbe}" ${S}/><path d="M80 106 V192 M140 106 V192" stroke="#fff" stroke-width="3" opacity=".6"/>
+<circle cx="50" cy="150" r="5" fill="#fffaf0" ${S3}/><circle cx="110" cy="150" r="5" fill="#fffaf0" ${S3}/><circle cx="170" cy="150" r="5" fill="#fffaf0" ${S3}/>
+<g class="mh-schuessel"><path d="M22 64 H66 Q64 86 44 86 Q24 86 22 64Z" fill="#5b8def" ${S3}/><ellipse cx="44" cy="64" rx="22" ry="6" fill="${l.hell}" ${S3}/></g>
+<rect x="76" y="44" width="22" height="40" rx="4" fill="#e6f4fb" ${S3}/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${80 + (i % 3) * 5}" y="${60 + Math.floor(i / 3) * 10}" width="4" height="2" fill="${["#e66a6a", "#5b8def", "#58b487"][i % 3]}"/>`).join("")}<rect x="76" y="38" width="22" height="8" rx="2" fill="${l.farbe}" ${S3}/>
+<g class="mh-bastelDonut">${produktIn(produktStart(l.produkt), 110, 26, 90, 60)}</g>
+<rect x="30" y="4" width="160" height="26" rx="10" fill="#8f7cf0" ${S3}/><text x="110" y="22" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="11" fill="#fff">✨ ${P.titel.toUpperCase()}</text>`; },
+        ladentheke: () => { const l = aktLaden(), P = PRODUKTE[l.produkt], ids = Object.keys(P.reihen[P.reihen.length > 3 ? 1 : 0][1]).filter(k => k !== "keine");
+            const beispiel = (i) => { const v = P.start.slice(); v[P.reihen.length > 3 ? 1 : 0] = ids[i % ids.length]; return l.produkt + ":" + v.join(":"); };
+            return `<rect x="6" y="20" width="248" height="22" rx="6" fill="#fffaf0" ${S}/><rect x="14" y="42" width="232" height="106" rx="6" fill="${l.farbe}" ${S}/>
+<rect x="24" y="52" width="212" height="56" rx="6" fill="#e6f4fb" opacity=".8" ${S3}/>${[0, 1, 2, 3].map(i => produktIn(beispiel(i), 30 + i * 52, 56, 46, 48)).join("")}
+<path d="M14 126 H246" stroke="#fff" stroke-width="6" opacity=".55"/>`; },
+        ladenkasse: () => `
+<g class="mh-bon"><rect x="74" y="4" width="22" height="34" fill="#fffaf0" ${S3}/><path d="M78 12 H92 M78 18 H90 M78 24 H92" stroke="#c4c8d2" stroke-width="2"/></g>
+<path d="M14 40 H106 L112 70 H8Z" fill="#7cc4b0" ${S}/><rect x="22" y="12" width="44" height="24" rx="4" fill="#4a4d5a" ${S3}/><text class="mh-preis" x="44" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#8ccf5a">2,50</text>
+<path d="M40 36 V40" stroke="${K}" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${30 + (i % 3) * 16}" y="${46 + Math.floor(i / 3) * 10}" width="12" height="7" rx="2" fill="${i === 5 ? "#e66a6a" : "#fffaf0"}" ${S3}/>`).join("")}
+<rect x="84" y="46" width="16" height="16" rx="3" fill="#ffcf3f" ${S3}/>
+<g class="mh-kassenlade"><rect x="12" y="70" width="96" height="18" rx="3" fill="#5aa894" ${S}/><circle cx="60" cy="79" r="3" fill="#fffaf0"/></g>`,
+        ladenschild: () => { const l = aktLaden(), lang = l.schild.length > 7; return `
+<g class="mh-an"><rect x="0" y="0" width="260" height="90" rx="40" fill="${l.farbe}" opacity=".25"/></g>
+<rect x="10" y="10" width="240" height="70" rx="34" fill="#4a3b5c" ${S}/>
+<text x="52" y="60" text-anchor="middle" font-size="34">${l.icon}</text>
+<text x="160" y="${lang ? 55 : 58}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${lang ? 22 : 30}" fill="${l.hell}" class="mh-neon">${l.schild}</text>`; },
+        stehtisch: () => `<ellipse cx="60" cy="18" rx="54" ry="14" fill="${aktLaden().farbe}" ${S}/><path d="M60 30 V150" stroke="#c4c8d2" stroke-width="9"/><ellipse cx="60" cy="152" rx="34" ry="8" fill="#83869a" ${S3}/>`,
+        riesenprodukt: () => `<g class="mh-riesen">${produktIn(produktStart(aktLaden().produkt), 0, 0, 160, 150)}</g>`,
+        donutmaschine: () => `
+<rect x="16" y="96" width="168" height="74" rx="8" fill="#c4c8d2" ${S}/><path d="M24 104 H176" stroke="#fff" stroke-width="4" opacity=".6"/>
+<rect x="34" y="108" width="132" height="34" rx="4" fill="#e8b36a" ${S3}/>
+<g class="mh-oel">${[52, 80, 108, 136, 154].map((x, i) => `<circle class="o${i % 3}" cx="${x}" cy="${122 + (i % 2) * 6}" r="3" fill="#ffe6a8"/>`).join("")}</g>
+<svg x="34" y="108" width="132" height="34" viewBox="34 108 132 34" class="mh-clip" overflow="hidden"><g class="mh-band">${[10, 60, 110, 160].map(x => `<ellipse cx="${x}" cy="124" rx="16" ry="7" fill="none" stroke="#c98b4a" stroke-width="7"/>`).join("")}</g></svg>
+<rect x="56" y="14" width="56" height="58" rx="6" fill="#fffaf0" ${S}/><path d="M56 30 H112" stroke="#ef8fb0" stroke-width="6"/><path d="M76 72 H92 L88 88 H80Z" fill="#83869a" ${S3}/>
+<g class="mh-teigring"><ellipse cx="84" cy="94" rx="12" ry="5" fill="none" stroke="#f6dcb0" stroke-width="6"/></g>
+<rect x="132" y="40" width="40" height="30" rx="6" fill="#4a4d5a" ${S3}/><circle class="mh-lampe l0" cx="144" cy="55" r="5" fill="#58b487"/><circle class="mh-lampe l1" cx="160" cy="55" r="5" fill="#e66a6a"/>
+<path d="M30 170 V196 M170 170 V196" stroke="#4a4d5a" stroke-width="8" stroke-linecap="round"/>`,
+        kaffeemaschine: () => `
+<g class="mh-dampf" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M44 30 q-6 -8 0 -16 q6 -8 0 -16"/><path d="M56 32 q-6 -8 0 -16 q6 -8 0 -16"/></g>
+<rect x="10" y="36" width="80" height="22" rx="6" fill="#4a4d5a" ${S}/><rect x="14" y="58" width="16" height="58" fill="#4a4d5a" ${S3}/><rect x="70" y="58" width="16" height="58" fill="#4a4d5a" ${S3}/><rect x="6" y="114" width="88" height="12" rx="4" fill="#83869a" ${S3}/>
+<rect x="42" y="58" width="16" height="10" fill="#83869a" ${S3}/><path class="mh-strahl" d="M50 68 V84" stroke="#7a4a2a" stroke-width="4"/>
+<path d="M36 84 H64 L61 112 H39Z" fill="#fffaf0" ${S3}/><rect class="mh-kaffee" x="39" y="88" width="22" height="22" fill="#7a4a2a"/><path d="M64 90 q10 2 8 10 q-2 6 -9 6" stroke="${K}" stroke-width="3" fill="none"/>
+<circle cx="76" cy="47" r="5" fill="#e66a6a"/><circle cx="24" cy="47" r="5" fill="#58b487"/>`,
+        ruehrmaschine: () => `
+<rect x="10" y="120" width="100" height="16" rx="6" fill="#a98bf0" ${S}/><path d="M86 120 V40 Q86 22 70 22 H30 Q20 22 20 34 V52 H74" fill="#a98bf0" ${S}/>
+<g class="mh-quirl" style="transform-origin:50px 60px"><path d="M50 52 V70 M42 72 Q50 104 58 72 M38 72 Q50 112 62 72" stroke="#c4c8d2" stroke-width="3.5" fill="none"/></g>
+<g class="mh-schuessel2"><path d="M22 84 H78 Q76 118 50 118 Q24 118 22 84Z" fill="#e6f4fb" ${S}/><path d="M28 88 Q50 80 72 88 Q60 96 50 92 Q40 98 28 88Z" fill="#f6aec7"/></g>
+<circle cx="74" cy="36" r="5" fill="#fffaf0" ${S3}/>`,
+        etagere: () => `
+<path d="M50 6 V140" stroke="#e8b33f" stroke-width="5"/><circle cx="50" cy="6" r="5" fill="#e8b33f" ${S3}/>
+<g class="mh-wippen2">${[[40, 30, 0], [90, 70, 1], [130, 96, 2]].map(([y, w, i]) => `<ellipse cx="50" cy="${y + 10}" rx="${w / 2}" ry="5" fill="#fffaf0" ${S3}/>` + Array.from({ length: i + 1 }, (_, j) => { const cx = 50 + (j - i / 2) * 26; return `<path d="M${cx - 9} ${y + 8} L${cx - 7} ${y - 2} H${cx + 7} L${cx + 9} ${y + 8}Z" fill="#f2906c" ${S3}/><path d="M${cx - 10} ${y - 2} Q${cx - 10} ${y - 14} ${cx} ${y - 14} Q${cx + 10} ${y - 14} ${cx + 10} ${y - 2}Z" fill="${["#f6aec7", "#c9b3f0", "#a3dccb", "#ffe680"][(i + j) % 4]}" ${S3}/><circle cx="${cx}" cy="${y - 15}" r="3" fill="#e66a6a"/>`; }).join("")).join("")}</g>
+<ellipse cx="50" cy="146" rx="30" ry="6" fill="#e8b33f" ${S3}/>`,
+        softeis: () => `
+<rect x="14" y="20" width="92" height="100" rx="12" fill="#e6f4fb" ${S}/><rect x="24" y="30" width="72" height="28" rx="6" fill="#4fbfd2" ${S3}/><text x="60" y="50" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13" fill="#fff">SOFTEIS</text>
+<path d="M52 120 H68 L64 132 H56Z" fill="#c4c8d2" ${S3}/><rect x="70" y="72" width="8" height="30" rx="3" fill="#e66a6a" ${S3}/>
+<g class="mh-softeis" style="transform-origin:60px 160px"><path d="M44 162 Q40 146 52 144 Q48 134 60 132 Q72 134 68 144 Q80 146 76 162Z" fill="#fff3d6" ${S3}/></g>
+<path d="M46 162 H74 L60 196Z" fill="#e8b36a" ${S3}/><rect x="10" y="190" width="100" height="10" rx="4" fill="#83869a" ${S3}/>`,
+        eistheke: () => `
+<rect x="6" y="40" width="228" height="110" rx="8" fill="#4fbfd2" ${S}/><path d="M14 18 H226 L234 44 H6Z" fill="#e6f4fb" opacity=".8" ${S}/>
+<g class="mh-wanne">${["#f6aec7", "#8a5530", "#fff3d6", "#b8e0a0", "#9fb8f7", "#ffcf6b"].map((f, i) => `<rect x="${16 + i * 36}" y="30" width="32" height="16" rx="3" fill="#fffaf0" ${S3}/><path d="M${18 + i * 36} 32 Q${32 + i * 36} 20 ${46 + i * 36} 32Z" fill="${f}" ${S3}/>`).join("")}</g>
+<path d="M6 100 H234" stroke="#fff" stroke-width="6" opacity=".5"/>`,
+        pizzaofen: () => `
+<path d="M10 180 V110 Q10 20 100 20 Q190 20 190 110 V180Z" fill="#c9765a" ${S}/>${[50, 80, 110, 140].map(y => `<path d="M${30 + (y - 50) / 4} ${y} H${170 - (y - 50) / 4}" stroke="#e8c4b2" stroke-width="3"/>`).join("")}
+<rect x="80" y="2" width="30" height="30" fill="#83869a" ${S3}/><path d="M50 150 V110 Q50 76 100 76 Q150 76 150 110 V150Z" fill="#3d2b29"/>
+<g class="mh-feuer" style="transform-origin:100px 150px"><path d="M64 150 Q60 128 74 118 Q74 132 84 126 Q82 110 96 100 Q98 120 110 124 Q118 112 116 104 Q134 122 134 150Z" fill="#f2906c"/><path d="M80 150 Q80 138 90 132 Q92 140 98 136 Q104 142 110 140 Q116 146 116 150Z" fill="#ffe07a"/></g>
+<g class="mh-ofenpizza"><ellipse cx="100" cy="150" rx="34" ry="8" fill="#e8b36a" ${S3}/><ellipse cx="100" cy="149" rx="27" ry="5" fill="#e0543f"/><path d="M134 150 H196" stroke="${HOLZ}" stroke-width="6" stroke-linecap="round"/></g>
+<rect x="0" y="176" width="200" height="22" rx="6" fill="#83869a" ${S}/>`,
+        pizzateig: () => `
+<rect x="10" y="110" width="130" height="14" rx="4" fill="${HOLZ}" ${S}/><path d="M22 124 V196 M128 124 V196" stroke="${HOLZD}" stroke-width="8" stroke-linecap="round"/><ellipse cx="50" cy="108" rx="22" ry="5" fill="#fffaf0" opacity=".9"/>
+<g class="mh-teig" style="transform-origin:90px 96px"><ellipse cx="90" cy="96" rx="34" ry="9" fill="#f6dcb0" ${S3}/></g>`,
+        shaker: () => `
+<rect x="10" y="120" width="90" height="26" rx="6" fill="#4a4d5a" ${S}/><rect x="20" y="10" width="70" height="30" rx="8" fill="#9b7ce0" ${S}/><path d="M36 40 V60 M74 40 V60" stroke="#c4c8d2" stroke-width="5"/>
+<g class="mh-shakebecher"><rect x="34" y="58" width="42" height="62" rx="6" fill="#e6f4fb" opacity=".85" ${S3}/><rect x="37" y="82" width="36" height="36" fill="#e3c29b"/>${[44, 54, 64].map(x => `<circle cx="${x}" cy="112" r="3.5" fill="#3d2b29"/>`).join("")}</g>
+<circle class="mh-lampe l0" cx="36" cy="25" r="5" fill="#58b487"/><circle cx="74" cy="25" r="5" fill="#ffcf3f"/>`,
+        perlentopf: () => `
+<path d="M14 36 H106 V92 Q106 104 94 104 H26 Q14 104 14 92Z" fill="#c4c8d2" ${S}/><path d="M4 40 H14 M106 40 H116" stroke="${K}" stroke-width="6" stroke-linecap="round"/><ellipse cx="60" cy="36" rx="46" ry="9" fill="#5a3420" ${S3}/>
+<g class="mh-blubb">${[[40, 34, 5], [62, 36, 6], [80, 33, 4], [52, 30, 4]].map(([x, y, r], i) => `<circle class="b${i}" cx="${x}" cy="${y}" r="${r}" fill="#3d2b29" stroke="#2a1d1c" stroke-width="1.5"/>`).join("")}</g>`,
+        grillplatte: () => `
+<rect x="6" y="60" width="188" height="20" rx="5" fill="#4a4d5a" ${S}/><rect x="16" y="80" width="168" height="56" rx="6" fill="#83869a" ${S}/><circle cx="50" cy="108" r="8" fill="#e66a6a" ${S3}/><circle cx="100" cy="108" r="8" fill="#ffcf3f" ${S3}/>
+<g class="mh-dampf" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"><path d="M50 40 q-6 -8 0 -16 q6 -8 0 -16"/><path d="M100 38 q-6 -8 0 -16 q6 -8 0 -16"/><path d="M150 40 q-6 -8 0 -16 q6 -8 0 -16"/></g>
+${[50, 100, 150].map((x, i) => `<g class="mh-wende w${i}" style="transform-origin:${x}px 54px"><ellipse cx="${x}" cy="54" rx="20" ry="7" fill="#7a4a2a" ${S3}/></g>`).join("")}`,
+        fritteuse: () => `
+<rect x="10" y="40" width="110" height="100" rx="8" fill="#c4c8d2" ${S}/><rect x="20" y="48" width="90" height="24" rx="3" fill="#e8b33f"/>
+<g class="mh-korb"><path d="M24 30 H96 V64 H24Z" fill="none" stroke="#4a4d5a" stroke-width="3"/><path d="M36 30 V64 M48 30 V64 M60 30 V64 M72 30 V64 M84 30 V64" stroke="#83869a" stroke-width="1.5"/>${[30, 40, 52, 64, 76, 88].map((x, i) => `<rect x="${x}" y="${20 + (i % 2) * 4}" width="5" height="18" rx="1.5" fill="#ffcf3f" ${S3} transform="rotate(${i * 9 - 20} ${x} 30)"/>`).join("")}<path d="M96 40 H124" stroke="${K}" stroke-width="6" stroke-linecap="round"/></g>
+<circle cx="40" cy="112" r="7" fill="#4a4d5a" ${S3}/><circle class="mh-lampe l0" cx="92" cy="112" r="5" fill="#e66a6a"/>`,
+        blumeneimer: () => `
+${[[40, "#e66a6a", "rose"], [100, "#ffcf3f", "sonne"], [160, "#b49af0", "tulpe"]].map(([x, f, a], i) => `<g class="mh-wiegen w${i}" style="transform-origin:${x}px 100px">${[[-14, 30], [0, 20], [14, 32]].map(([dx, y]) => `<path d="M${x + dx} ${y} L${x} 100" stroke="#58b487" stroke-width="3"/>` + blume(a, x + dx, y, f)).join("")}</g><path d="M${x - 24} 86 H${x + 24} L${x + 18} 136 H${x - 18}Z" fill="#c4c8d2" ${S}/><path d="M${x - 22} 96 H${x + 22}" stroke="#fff" stroke-width="3" opacity=".6"/>`).join("")}`,
+        giesskanne: () => `
+<g class="mh-giessen" style="transform-origin:40px 60px"><path d="M14 22 H62 V62 H14Z" fill="#58b487" ${S}/><path d="M62 30 L86 12" stroke="#58b487" stroke-width="7" stroke-linecap="round"/><path d="M62 30 L86 12" stroke="${K}" stroke-width="1.5" opacity=".4"/><ellipse cx="88" cy="10" rx="5" ry="7" fill="#41976d" ${S3} transform="rotate(-50 88 10)"/><path d="M14 30 Q0 36 14 52" stroke="${K}" stroke-width="5" fill="none"/></g>`,
+        lackregal: () => `
+<rect x="4" y="4" width="192" height="112" rx="8" fill="#fffaf0" ${S}/><path d="M10 58 H190 M10 110 H190" stroke="${HOLZ}" stroke-width="6"/>
+${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", "#3d2b29", "#ef8fb0", "#58b487"].map((f, i) => { const x = 22 + (i % 5) * 36, y = i < 5 ? 54 : 106; return `<g class="mh-flasche f${i % 3}"><rect x="${x - 9}" y="${y - 26}" width="18" height="26" rx="5" fill="${f}" ${S3}/><rect x="${x - 4}" y="${y - 38}" width="8" height="12" rx="2" fill="#4a4d5a" ${S3}/></g>`; }).join("")}`,
+        nageltrockner: () => `
+<path d="M8 68 V40 Q8 10 50 10 Q92 10 92 40 V68Z" fill="#fffaf0" ${S}/><path d="M20 68 V44 Q20 24 50 24 Q80 24 80 44 V68Z" fill="#4a3b5c"/>
+<g class="mh-uv"><path d="M20 68 V44 Q20 24 50 24 Q80 24 80 44 V68Z" fill="#b49af0" opacity=".9"/></g><rect x="40" y="14" width="20" height="5" rx="2" fill="#ef6fa8"/><rect x="2" y="64" width="96" height="8" rx="3" fill="#c4c8d2" ${S3}/>`
+    });
     const KATALOG = [
         { id: "sofa_blau", gruppe: "moebel", name: "Sofa", art: "sofa", stoff: "blau", kat: "boden", w: 300, h: 160, preis: 0 },
         { id: "sofa_senf", variante: true, gruppe: "moebel", name: "Sofa Senf", art: "sofa", stoff: "senf", kat: "boden", w: 300, h: 160, preis: 120 },
@@ -1852,9 +2163,35 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         { id: "gluecksschwein", aktion: true, dauer: 1100, klang: "oink", gruppe: "silvester", name: "Glücksschwein", art: "gluecksschwein", kat: "deko", w: 100, h: 84, preis: 20, mass: 0.8 },
         { id: "kleeblatt", aktion: true, dauer: 1050, fx: "sterne", fxPos: [0.5, 0.3], fxVerz: 400, klang: "pling", gruppe: "silvester", name: "Glücksklee", art: "kleeblatt", kat: "deko", w: 70, h: 90, preis: 15, mass: 0.75 },
         { id: "mondsonne", tagnacht: 2, gruppe: "silvester", name: "Sonne & Mond (Tag/Nacht)", art: "mondsonne", kat: "wand", w: 110, h: 110, preis: 20 },
+        { id: "ladentuer", schalt: true, aktion: true, dauer: 1000, klang: "dingdong", gruppe: "laden", name: "Ladentür", art: "ladentuer", kat: "boden", w: 140, h: 290, preis: 40 },
+        { id: "schaufenster", gruppe: "laden", name: "Schaufenster", art: "schaufenster", kat: "wand", w: 320, h: 210, preis: 60 },
+        { id: "ladenvitrine", aktion: true, dauer: 500, oeffne: "vitrine", gruppe: "laden", name: "Vitrine", art: "ladenvitrine", kat: "boden", w: 220, h: 206, preis: 80 },
+        { id: "ladentheke", gruppe: "laden", name: "Theke", art: "ladentheke", kat: "boden", w: 260, h: 148, preis: 70 },
+        { id: "ladenkasse", aktion: true, dauer: 1450, fx: "muenzen", fxPos: [0.5, 0.6], fxVerz: 450, klang: "kasse", gruppe: "laden", name: "Kasse mit Bon", art: "ladenkasse", kat: "deko", w: 120, h: 88, preis: 50 },
+        { id: "bastelstation", aktion: true, dauer: 700, oeffne: "bastel", klang: "ploppEins", gruppe: "laden", name: "Bastel-Station", art: "bastelstation", kat: "boden", w: 220, h: 192, preis: 80 },
+        { id: "ladenschild", schalt: true, licht: true, gruppe: "laden", name: "Leuchtschild", art: "ladenschild", kat: "wand", w: 260, h: 90, preis: 50 },
+        { id: "stehtisch", gruppe: "laden", name: "Stehtisch", art: "stehtisch", kat: "boden", w: 120, h: 160, preis: 30 },
+        { id: "riesenprodukt", aktion: true, dauer: 1050, fx: "sterne", fxPos: [0.5, 0.2], fxVerz: 300, klang: "boing", gruppe: "laden", name: "Riesen-Deko", art: "riesenprodukt", kat: "boden", w: 160, h: 150, preis: 60 },
+        { id: "donutmaschine", aktion: true, dauer: 1550, klang: "brutzeln", gruppe: "l_d", name: "Donut-Maschine", art: "donutmaschine", kat: "boden", w: 200, h: 198, preis: 90 },
+        { id: "kaffeemaschine", aktion: true, dauer: 1550, klang: "kaffee", gruppe: "l_d", name: "Kaffeemaschine", art: "kaffeemaschine", kat: "deko", w: 100, h: 126, preis: 40, oben: 34, mass: 0.75 },
+        { id: "ruehrmaschine", aktion: true, dauer: 1300, fx: "watte", fxPos: [0.5, 0.55], fxVerz: 200, klang: "mixer", gruppe: "l_t", name: "Rührmaschine", art: "ruehrmaschine", kat: "deko", w: 120, h: 136, preis: 50, mass: 0.8 },
+        { id: "etagere", aktion: true, dauer: 1100, fx: "sterne", fxPos: [0.5, 0.1], klang: "pling", gruppe: "l_t", name: "Cupcake-Etagere", art: "etagere", kat: "boden", w: 100, h: 152, preis: 40 },
+        { id: "softeis", aktion: true, dauer: 1550, klang: "zisch", gruppe: "l_e", name: "Softeis-Maschine", art: "softeis", kat: "boden", w: 120, h: 200, preis: 80 },
+        { id: "eistheke", aktion: true, dauer: 900, fx: "kugeln", fxPos: [0.5, 0.2], klang: "ploppEins", gruppe: "l_e", name: "Eistheke", art: "eistheke", kat: "boden", w: 240, h: 150, preis: 90 },
+        { id: "pizzaofen", aktion: true, dauer: 1650, fx: "rauch", fxPos: [0.48, 0.02], fxVerz: 300, klang: "brutzeln", gruppe: "l_p", name: "Pizzaofen", art: "pizzaofen", kat: "boden", w: 200, h: 198, preis: 100 },
+        { id: "pizzateig", aktion: true, dauer: 1250, fx: "rauch", fxPos: [0.33, 0.55], fxVerz: 100, klang: "wusch", gruppe: "l_p", name: "Teig-Tisch", art: "pizzateig", kat: "boden", w: 150, h: 196, preis: 50 },
+        { id: "shaker", aktion: true, dauer: 1500, fx: "sterne", fxPos: [0.5, 0.3], fxVerz: 1200, klang: "rascheln", gruppe: "l_b", name: "Shake-Maschine", art: "shaker", kat: "deko", w: 110, h: 146, preis: 60, mass: 0.75 },
+        { id: "perlentopf", aktion: true, dauer: 1200, fx: "blasen", fxPos: [0.5, 0.3], klang: "blubb", gruppe: "l_b", name: "Perlen-Topf", art: "perlentopf", kat: "deko", w: 120, h: 104, preis: 40, mass: 0.85 },
+        { id: "grillplatte", aktion: true, dauer: 1300, fx: "rauch", fxPos: [0.5, 0.3], klang: "brutzeln", gruppe: "l_g", name: "Grillplatte", art: "grillplatte", kat: "boden", w: 200, h: 136, preis: 80 },
+        { id: "fritteuse", aktion: true, dauer: 1450, klang: "brutzeln", gruppe: "l_g", name: "Pommes-Fritteuse", art: "fritteuse", kat: "boden", w: 130, h: 140, preis: 60 },
+        { id: "blumeneimer", aktion: true, dauer: 1300, fx: "blueten", fxPos: [0.5, 0.15], klang: "pling", gruppe: "l_s", name: "Blumen-Eimer", art: "blumeneimer", kat: "boden", w: 200, h: 136, preis: 60 },
+        { id: "giesskanne", aktion: true, dauer: 1450, fx: "tropfen", fxPos: [0.95, 0.15], fxVerz: 300, klang: "plaetschern", gruppe: "l_s", name: "Gießkanne", art: "giesskanne", kat: "deko", w: 100, h: 66, preis: 20, mass: 0.8 },
+        { id: "lackregal", aktion: true, dauer: 900, fx: "sterne", fxPos: [0.5, 0.4], klang: "pling", gruppe: "l_n", name: "Nagellack-Regal", art: "lackregal", kat: "wand", w: 200, h: 120, preis: 60 },
+        { id: "nageltrockner", aktion: true, dauer: 1450, klang: "summen", gruppe: "l_n", name: "Nagel-Trockner", art: "nageltrockner", kat: "deko", w: 100, h: 72, preis: 40, mass: 0.8 },
+        ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: 0.5 }))
     ];
     const KAT = Object.fromEntries(KATALOG.map(k => [k.id, k]));
-    const GRUPPEN = [["moebel", "🛋️ Möbel"], ["betten", "🛏️ Betten"], ["tische", "🪑 Tische & TV-Möbel"], ["licht", "💡 Licht & LED"], ["technik", "🎮 Technik"], ["fenster", "🪟 Fenster"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["spass", "🎪 Spaß & Automaten"], ["halloween", "🎃 Halloween"], ["silvester", "🎆 Silvester"], ["weihnachten", "🎄 Weihnachten"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["sport", "🏀 Sport & Klettern"], ["garage", "🔧 Garage"], ["wasser", "🏊 Schwimmbad"], ["musik", "🎵 Musik"], ["weltraum", "🚀 Weltraum"], ["schloss", "🏰 Schloss"], ["praxis", "🩺 Tierarzt"], ["baecker", "🥐 Bäckerei"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
+    const GRUPPEN = [["moebel", "🛋️ Möbel"], ["betten", "🛏️ Betten"], ["tische", "🪑 Tische & TV-Möbel"], ["licht", "💡 Licht & LED"], ["technik", "🎮 Technik"], ["fenster", "🪟 Fenster"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["spass", "🎪 Spaß & Automaten"], ["laden", "🏪 Laden-Einrichtung"], ["l_d", "🍩 Donut-Sachen"], ["l_t", "🎂 Torten-Sachen"], ["l_e", "🍦 Eis-Sachen"], ["l_p", "🍕 Pizza-Sachen"], ["l_b", "🧋 Bubble-Tea-Sachen"], ["l_g", "🍔 Burger-Sachen"], ["l_s", "💐 Blumen-Sachen"], ["l_n", "💅 Nagel-Sachen"], ["halloween", "🎃 Halloween"], ["silvester", "🎆 Silvester"], ["weihnachten", "🎄 Weihnachten"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["sport", "🏀 Sport & Klettern"], ["garage", "🔧 Garage"], ["wasser", "🏊 Schwimmbad"], ["musik", "🎵 Musik"], ["weltraum", "🚀 Weltraum"], ["schloss", "🏰 Schloss"], ["praxis", "🩺 Tierarzt"], ["baecker", "🥐 Bäckerei"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
 
     // ---------------- Tapeten & Böden ----------------
     const TAPETEN = [
@@ -1880,6 +2217,13 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         { id: "arcade", name: "Spielhalle", preis: 0, bg: "#3b2f74", g: 160, p: `<path d="M24 22 l5 10 l11 2 l-8 8 l2 11 l-10 -5 l-10 5 l2 -11 l-8 -8 l11 -2Z" fill="#ffcf3f" opacity=".45"/><circle cx="110" cy="40" r="9" fill="none" stroke="#ef8fb0" stroke-width="4" opacity=".5"/><path d="M60 110 l12 -12 l12 12 l12 -12 l12 12" stroke="#7cc4b0" stroke-width="4" fill="none" opacity=".5"/><circle cx="20" cy="130" r="4" fill="#9fd8f7" opacity=".5"/><path d="M130 110 l8 14 h-16Z" fill="#f2906c" opacity=".45"/>` },
         { id: "grusel", name: "Gruselnacht", preis: 40, bg: "#3a2a5a", g: 200, p: `<path d="M156 30 a10 10 0 1 0 7 17 a8 8 0 1 1 -7 -17Z" fill="#ffe07a" opacity=".35"/><path d="M40 60 q-10 -10 -22 -2 q8 2 6 8 q6 -4 10 2 q2 -6 6 -8 q4 2 6 8 q4 -6 10 -2 q-2 -6 6 -8 q-12 -8 -22 2Z" fill="#1d1430" opacity=".7"/><path d="M120 140 q-6 -6 -14 -1 q5 1 4 5 q4 -3 6 1 q1 -4 4 -5 q3 1 4 5 q2 -4 6 -1 q-1 -4 4 -5 q-8 -5 -14 1Z" fill="#1d1430" opacity=".6"/><circle cx="30" cy="160" r="2" fill="#fff" opacity=".6"/><circle cx="90" cy="100" r="1.6" fill="#fff" opacity=".6"/><circle cx="180" cy="120" r="2" fill="#fff" opacity=".6"/>` },
         { id: "silvesternacht", name: "Silvesternacht", preis: 40, bg: "#1c2452", g: 180, p: `<path d="M40 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3Z" fill="#ffcf3f" opacity=".7"/><path d="M130 110 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2Z" fill="#ef8fb0" opacity=".7"/><circle cx="100" cy="30" r="2" fill="#fff" opacity=".7"/><circle cx="20" cy="130" r="2.4" fill="#7cc4b0" opacity=".7"/><circle cx="160" cy="160" r="1.8" fill="#ffcf3f" opacity=".7"/><path d="M70 150 q6 -10 12 0" stroke="#8f7cf0" stroke-width="2.5" fill="none" opacity=".6"/>` },
+        { id: "donut", name: "Donut-Streusel", preis: 40, bg: "#ffe3ee", g: 90, p: `${[[12, 14, "#e66a6a", 30], [50, 10, "#5b8def", 120], [74, 40, "#ffcf3f", 60], [30, 52, "#58b487", 150], [60, 76, "#8f7cf0", 20], [14, 80, "#fff", 90]].map(([x, y, f, r]) => `<rect x="${x}" y="${y}" width="12" height="4" rx="2" fill="${f}" transform="rotate(${r} ${x + 6} ${y + 2})"/>`).join("")}` },
+        { id: "tortenwand", name: "Tortenstreifen", preis: 40, bg: "#fff4f8", g: 80, p: `<rect x="0" width="26" height="80" fill="#f1e9ff"/><circle cx="54" cy="20" r="4" fill="#f6aec7"/><circle cx="54" cy="60" r="4" fill="#c9b3f0"/>` },
+        { id: "eiswand", name: "Waffelmuster", preis: 40, bg: "#e2f7fa", g: 60, p: `<path d="M0 0 L60 60 M60 0 L0 60" stroke="#bfe9f0" stroke-width="4"/><circle cx="30" cy="30" r="5" fill="#f6aec7" opacity=".7"/>` },
+        { id: "blasenwand", name: "Bubbles", preis: 40, bg: "#f0eafc", g: 100, p: `<circle cx="20" cy="24" r="9" fill="none" stroke="#d6c8f5" stroke-width="4"/><circle cx="70" cy="60" r="6" fill="#d6c8f5"/><circle cx="40" cy="84" r="4" fill="none" stroke="#c9b3f0" stroke-width="3"/><circle cx="86" cy="18" r="3" fill="#c9b3f0"/>` },
+        { id: "diner", name: "Diner", preis: 40, bg: "#fff1dc", g: 60, gh: 400, p: `<rect y="250" width="30" height="30" fill="#e66a6a"/><rect x="30" y="280" width="30" height="30" fill="#e66a6a"/><rect y="310" width="30" height="30" fill="#e66a6a"/><rect x="30" y="340" width="30" height="30" fill="#e66a6a"/><rect y="370" width="30" height="30" fill="#e66a6a"/><rect y="240" width="60" height="8" fill="#5fc6d8"/>` },
+        { id: "blumenwand", name: "Blumentapete", preis: 40, bg: "#e8f6ee", g: 110, p: `<g transform="translate(30 30)">${[0, 72, 144, 216, 288].map(a => `<circle cx="${Math.cos(a * Math.PI / 180) * 7}" cy="${Math.sin(a * Math.PI / 180) * 7}" r="5" fill="#f6aec7" opacity=".8"/>`).join("")}<circle r="4" fill="#ffe680"/></g><path d="M80 80 q6 -10 12 0 q-6 6 -12 0Z" fill="#a3dccb"/>` },
+        { id: "glitzerwand", name: "Glitzer", preis: 40, bg: "#ffe8f2", g: 90, p: `<path d="M20 12 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2Z" fill="#fff"/><path d="M66 56 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6 -4.4 l-4.4 -1.6 l4.4 -1.6Z" fill="#f6aec7"/><circle cx="40" cy="74" r="2" fill="#fff"/><circle cx="80" cy="20" r="1.6" fill="#ef8fb0"/>` },
         { id: "paneel", name: "Holzpaneel", preis: 50, bg: "#dcab7e", g: 46, p: `<rect x="0" y="0" width="3" height="46" fill="#bf8c5f"/><rect x="22" y="10" width="2" height="16" fill="#cf9c6f" rx="1"/>` }
     ];
     const BOEDEN = [
@@ -1898,6 +2242,8 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         { id: "marmor", name: "Marmor Rosa", preis: 0, bg: "#fbeaf0", g: 80, p: `<rect width="40" height="40" fill="#f3d3df"/><rect x="40" y="40" width="40" height="40" fill="#f3d3df"/>` },
         { id: "arcadeboden", name: "Spielhallen-Teppich", preis: 0, bg: "#24306b", g: 90, p: `<circle cx="16" cy="18" r="5" fill="#ef8fb0" opacity=".6"/><path d="M50 10 l8 14 h-16Z" fill="#ffcf3f" opacity=".6"/><path d="M14 60 q8 -10 16 0 q8 10 16 0" stroke="#7cc4b0" stroke-width="3" fill="none" opacity=".6"/><rect x="62" y="56" width="10" height="10" fill="#8f7cf0" opacity=".7" transform="rotate(20 67 61)"/>` },
         { id: "spinnenteppich", name: "Grusel-Teppich", preis: 40, bg: "#4a3b5c", g: 110, p: `<g stroke="#f2906c" stroke-width="2" fill="none" opacity=".55"><path d="M55 20 V90 M20 55 H90 M30 30 L80 80 M80 30 L30 80"/><circle cx="55" cy="55" r="14"/><circle cx="55" cy="55" r="28"/></g>` },
+        { id: "rosaschach", name: "Rosa Fliesen", preis: 40, bg: "#fff6fa", g: 70, p: `<rect width="35" height="35" fill="#f9c4d6"/><rect x="35" y="35" width="35" height="35" fill="#f9c4d6"/>` },
+        { id: "ladenfliesen", name: "Ladenfliesen", preis: 40, bg: "#eef0f3", g: 80, p: `<rect x="1" y="1" width="78" height="78" fill="none" stroke="#d3d7de" stroke-width="2"/>` },
         { id: "teppichboden", name: "Teppichboden", preis: 40, bg: "#a9b6d6", g: 16, p: `<circle cx="4" cy="4" r="1.6" fill="#97a5c8"/><circle cx="12" cy="12" r="1.6" fill="#bac5e0"/>` }
     ];
     const RAEUME = [
@@ -1916,7 +2262,8 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         { id: "schloss", name: "Schloss", icon: "🏰", preis: 500, tapete: "schloss", boden: "marmor", geschenk: [["thron", 1200, 520], ["roterteppich", 1200, 630], ["kronleuchter", 1200, 200]] },
         { id: "tierarzt", name: "Tierarzt", icon: "🐶", preis: 400, tapete: "streifen", boden: "fliesen_weiss", geschenk: [["behandlungstisch", 1150, 560], ["medizinschrank", 1400, 500], ["hundekorb", 900, 620]] },
         { id: "baeckerei", name: "Bäckerei", icon: "🥐", preis: 400, tapete: "baeckerei", boden: "terrakotta", geschenk: [["theke", 1150, 580], ["steinofen", 1450, 500], ["brotregal", 850, 500]] },
-        { id: "spielhalle", name: "Spielhalle", icon: "🎪", preis: 450, tapete: "arcade", boden: "arcadeboden", geschenk: [["spielautomat", 950, 520], ["popcorn", 1200, 540], ["kicker", 1450, 600]] }
+        { id: "spielhalle", name: "Spielhalle", icon: "🎪", preis: 450, tapete: "arcade", boden: "arcadeboden", geschenk: [["spielautomat", 950, 520], ["popcorn", 1200, 540], ["kicker", 1450, 600]] },
+        ...LADENLISTE.map(l => ({ id: l.id, name: l.name, icon: l.icon, preis: 400, tapete: l.tapete, boden: l.boden, laden: true, geschenk: [...LADEN_BASIS, ...l.extra] }))
     ];
     const START = {
         besitz: ["sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster", "kuehlschrank", "herd", "spuele", "esstisch", "stuhl"],
@@ -1969,6 +2316,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
             }
             d.v = 3;
         }
+        d.vitrinen = d.vitrinen || {};
         for (const r of RAEUME) if (!d.zimmer[r.id]) d.zimmer[r.id] = { tapete: "creme", boden: "dielen", dinge: [] };
         for (const r of Object.values(d.zimmer)) for (const o of r.dinge) uidN = Math.max(uidN, (o.u || 0) + 1);
         D = d;
@@ -1987,7 +2335,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     function svgVon(k, extra, farbe) {
         const st = STOFF[farbe] || (k.stoff ? STOFF[k.stoff] : null);
         const oben = k.oben || 0;
-        return `<svg viewBox="0 ${-oben} ${k.w} ${k.h + oben}" ${extra || ""} xmlns="http://www.w3.org/2000/svg" overflow="visible">${ART[k.art](st)}</svg>`;
+        return `<svg viewBox="0 ${-oben} ${k.w} ${k.h + oben}" ${extra || ""} xmlns="http://www.w3.org/2000/svg" overflow="visible">${ART[k.art](st, farbe)}</svg>`;
     }
     function muster(id, def, hoehe) {
         const gh = def.gh || def.g;
@@ -2362,6 +2710,109 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
 @keyframes mh-schweinAnim{30%{transform:rotate(-6deg) translateY(-6px)}70%{transform:rotate(6deg)}}
 #view-haus .mh-obj.spielt .mh-klee{animation:mh-kleeAnim 1s ease-in-out}
 @keyframes mh-kleeAnim{50%{transform:scale(1.3) rotate(180deg)}100%{transform:rotate(360deg)}}
+#view-haus .mh-dialog.mh-bastel{max-width:420px;max-height:94vh;overflow:auto;padding:14px}
+#view-haus .mh-dialog .mh-bild:has(.mh-bastelbild){height:130px;margin-bottom:2px}
+#view-haus .mh-bastelbild{width:170px;height:150px;max-height:none!important;max-width:none!important;overflow:visible}
+#view-haus .mh-dialog .mh-bild svg.mh-bastelbild{width:150px;height:130px;max-width:150px;max-height:130px}
+#view-haus .mh-bastelbild.hops{animation:mh-plopp .3s cubic-bezier(.3,1.6,.6,1)}
+#view-haus .mh-bastelreihe{margin-top:8px;text-align:left}
+#view-haus .mh-bastelreihe b{display:block;font-size:.9rem;margin-bottom:4px}
+#view-haus .mh-bastelreihe div,#view-haus .mh-raumwahl{display:flex;flex-wrap:wrap;gap:5px}
+#view-haus .mh-raumwahl{justify-content:center;margin-top:10px}
+#view-haus .mh-chip{border:2.5px solid var(--mh-k);border-radius:999px;background:#fff;padding:5px 10px;font-weight:800;font-size:.85rem;color:var(--mh-k);cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit}
+#view-haus .mh-chip.an{background:#ffcf3f;box-shadow:0 3px 0 var(--mh-k)}
+#view-haus .mh-chip i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mh-k);display:inline-block}
+#view-haus .mh-vitrinenwahl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+#view-haus .mh-vitrinenwahl button{background:#fff0f5;border:3px solid var(--mh-k);border-radius:14px;padding:4px;cursor:pointer}
+#view-haus .mh-vitrinenwahl svg{width:100%;height:60px}
+@media (max-height:520px) and (orientation:landscape){#view-haus .mh-dialog.mh-bastel{max-width:680px;display:grid;grid-template-columns:180px 1fr;grid-template-areas:"links rechts" "knoepfe rechts";column-gap:14px;align-items:start}#view-haus .mh-bastel-links{grid-area:links}#view-haus .mh-bastel-rechts{grid-area:rechts}#view-haus .mh-bastel-knoepfe{grid-area:knoepfe}#view-haus .mh-bastel .mh-ja{padding:9px;margin-top:6px}#view-haus .mh-bastel .mh-nein{padding:7px}#view-haus .mh-bastel h3{font-size:1.05rem}#view-haus .mh-bastelreihe{margin-top:4px}#view-haus .mh-chip{padding:4px 9px;font-size:.8rem}#view-haus .mh-dialog .mh-bild:has(.mh-bastelbild){height:110px}#view-haus .mh-dialog .mh-bild svg.mh-bastelbild{height:110px}}
+#view-haus .mh-bon{transform:translateY(34px)}
+#view-haus .mh-obj.spielt .mh-bon{animation:mh-bonAnim 1.4s ease-out}
+@keyframes mh-bonAnim{0%{transform:translateY(34px)}40%,85%{transform:translateY(0)}100%{transform:translateY(34px)}}
+#view-haus .mh-obj.spielt .mh-kassenlade{animation:mh-ladeAnim 1.4s ease-out}
+@keyframes mh-ladeAnim{25%,75%{transform:translateY(9px) scale(1.04,1)}}
+#view-haus .mh-obj.spielt .mh-preis{animation:mh-lampeAnim .2s steps(1) 4}
+#view-haus .mh-band{animation:mh-bandAnim 4s linear infinite}
+#view-haus .mh-obj.spielt .mh-band{animation-duration:.8s}
+@keyframes mh-bandAnim{to{transform:translateX(50px)}}
+#view-haus .mh-oel circle{animation:mh-oelAnim 1.2s ease-in-out infinite}
+#view-haus .mh-oel .o1{animation-delay:-.4s}#view-haus .mh-oel .o2{animation-delay:-.8s}
+@keyframes mh-oelAnim{50%{transform:translateY(-4px);opacity:.3}}
+#view-haus .mh-teigring{opacity:0}
+#view-haus .mh-obj.spielt .mh-teigring{animation:mh-teigAnim .5s ease-in 3}
+@keyframes mh-teigAnim{0%{opacity:1;transform:none}100%{opacity:1;transform:translateY(30px)}}
+#view-haus .mh-dampf{animation:mh-dampfAnim 2s ease-in-out infinite alternate}
+@keyframes mh-dampfAnim{from{transform:translateY(0);opacity:.4}to{transform:translateY(-6px);opacity:.9}}
+#view-haus .mh-strahl{opacity:0}
+#view-haus .mh-obj.spielt .mh-strahl{animation:mh-strahlAnim 1.5s steps(1)}
+@keyframes mh-strahlAnim{0%,80%{opacity:1}100%{opacity:0}}
+#view-haus .mh-kaffee{transform-origin:50px 110px}
+#view-haus .mh-obj.spielt .mh-kaffee{animation:mh-kaffeeAnim 1.5s ease-out}
+@keyframes mh-kaffeeAnim{0%{transform:scaleY(.05)}80%,100%{transform:scaleY(1)}}
+#view-haus .mh-neon{animation:mh-flackerAnim 2.4s steps(1) infinite}
+#view-haus .mh-obj.aus .mh-neon{fill:#8a7a96}
+#view-haus .mh-schuessel{transform-origin:44px 86px}
+#view-haus .mh-obj.spielt .mh-schuessel{animation:mh-schweinAnim .3s ease-in-out 2}
+#view-haus .mh-bastelDonut{transform-origin:176px 80px}
+#view-haus .mh-obj.spielt .mh-bastelDonut{animation:mh-kleeAnim .7s ease-in-out}
+#view-haus .mh-riesen{transform-origin:80px 120px}
+#view-haus .mh-obj.spielt .mh-riesen{animation:mh-riesenAnim 1s ease-in-out}
+@keyframes mh-riesenAnim{25%{transform:rotate(-8deg) translateY(-14px)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg) translateY(-6px)}}
+#view-haus .mh-markise{position:absolute;left:0;right:0;top:0;height:7%;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,var(--lf) 0 56px,#fff 56px 112px);border-bottom:3px solid #3d2b29;box-shadow:0 6px 10px rgba(0,0,0,.12)}
+#view-haus .mh-markise::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;background:radial-gradient(circle at 28px 0,var(--lf) 0 26px,transparent 27px) 0 0/112px 24px repeat-x,radial-gradient(circle at 84px 0,#fff 0 26px,transparent 27px) 0 0/112px 24px repeat-x}
+#view-haus .mh-strasse{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:linear-gradient(180deg,#8fd0f5 0%,#d4effc 70%)}
+#view-haus .mh-strasse-kopf{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+#view-haus .mh-strasse-kopf h3{flex:1;margin:0;font-weight:900;color:#3d2b29;font-size:1.25rem}
+#view-haus .mh-heim{border:3px solid #3d2b29;border-radius:16px;background:#ffcf3f;font-weight:900;padding:8px 12px;box-shadow:0 3px 0 #3d2b29;cursor:pointer;color:#3d2b29;font-family:inherit}
+#view-haus .mh-strasse-reihe{flex:1;display:flex;align-items:flex-end;gap:12px;overflow-x:auto;padding:0 24px 46px;background:linear-gradient(180deg,transparent calc(100% - 46px),#b9b2a8 calc(100% - 46px),#b9b2a8 calc(100% - 30px),#6b7280 calc(100% - 30px));scroll-snap-type:x proximity}
+#view-haus .mh-laden{flex:0 0 auto;height:min(72vh,400px);aspect-ratio:224/310;background:none;border:0;padding:0;cursor:pointer;scroll-snap-align:center;transition:transform .2s}
+#view-haus .mh-laden svg{width:100%;height:100%}
+#view-haus .mh-laden:active{transform:scale(.97)}
+#view-haus .mh-laden.rein{animation:mh-reinAnim .45s ease-in forwards}
+@keyframes mh-reinAnim{to{transform:scale(1.25);opacity:0}}
+#view-haus .t-kugel{width:26px;height:26px;border-radius:50%;background:var(--f);border:3px solid #3d2b29;box-sizing:border-box}
+#view-haus .t-bluete{width:16px;height:16px;border-radius:70% 0 70% 0;background:var(--f)}
+#view-haus .t-tropfen{width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#7ec8f2}
+#view-haus .mh-glocke2{transform-origin:70px 10px}
+#view-haus .mh-obj.spielt .mh-glocke2{animation:mh-glockeAnim 1s ease-in-out;animation-delay:-.55s}
+#view-haus .mh-passant{animation:mh-passantAnim 14s linear infinite}
+#view-haus .mh-passant.p2{animation-duration:19s;animation-delay:-8s}
+@keyframes mh-passantAnim{from{transform:translateX(0)}to{transform:translateX(360px)}}
+#view-haus .mh-obj.spielt .mh-quirl{animation:mh-quirlAnim .12s linear 10 alternate}
+@keyframes mh-quirlAnim{to{transform:scaleX(-1)}}
+#view-haus .mh-schuessel2{transform-origin:50px 118px}
+#view-haus .mh-obj.spielt .mh-schuessel2{animation:mh-wackelBAnim .1s linear 12 alternate}
+#view-haus .mh-wippen2{transform-origin:50px 146px}
+#view-haus .mh-obj.spielt .mh-wippen2{animation:mh-schweinAnim .35s ease-in-out 3}
+#view-haus .mh-softeis{transform:scale(0)}
+#view-haus .mh-obj.spielt .mh-softeis{animation:mh-softAnim 1.5s ease-out}
+@keyframes mh-softAnim{0%{transform:scale(0)}70%,90%{transform:scale(1.1)}100%{transform:scale(0)}}
+#view-haus .mh-obj.spielt .mh-wanne{animation:mh-wackelBAnim .1s linear 8 alternate}
+#view-haus .mh-obj.spielt .mh-ofenpizza{animation:mh-ofenAnim 1.6s ease-in-out}
+@keyframes mh-ofenAnim{0%{transform:translateX(90px)}35%,65%{transform:none}100%{transform:translateX(90px)}}
+#view-haus .mh-ofenpizza{transform:translateX(90px)}
+#view-haus .mh-obj.spielt .mh-teig{animation:mh-teigWurfAnim 1.2s ease-in-out}
+@keyframes mh-teigWurfAnim{40%{transform:translateY(-90px) scaleX(-1) rotate(10deg)}60%{transform:translateY(-70px) scaleX(1.2)}}
+#view-haus .mh-obj.spielt .mh-shakebecher{animation:mh-shakeAnim .09s linear 16 alternate}
+@keyframes mh-shakeAnim{from{transform:translate(-4px,0) rotate(-3deg)}to{transform:translate(4px,0) rotate(3deg)}}
+#view-haus .mh-obj.spielt .mh-wende{animation:mh-wendeAnim .7s ease-in-out}
+#view-haus .mh-obj.spielt .mh-wende.w1{animation-delay:.25s}#view-haus .mh-obj.spielt .mh-wende.w2{animation-delay:.5s}
+@keyframes mh-wendeAnim{50%{transform:translateY(-30px) scaleY(-1)}}
+#view-haus .mh-obj.spielt .mh-korb{animation:mh-korbAnim 1.4s ease-in-out}
+@keyframes mh-korbAnim{20%,70%{transform:translateY(24px)}75%{transform:translateY(20px)}80%{transform:translateY(24px)}}
+#view-haus .mh-wiegen{animation:mh-wiegenAnim 3s ease-in-out infinite alternate}
+#view-haus .mh-wiegen.w1{animation-delay:-1s}#view-haus .mh-wiegen.w2{animation-delay:-2s}
+@keyframes mh-wiegenAnim{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#view-haus .mh-obj.spielt .mh-wiegen{animation:mh-wiegenAnim .2s ease-in-out 6 alternate}
+#view-haus .mh-obj.spielt .mh-giessen{animation:mh-giessAnim 1.4s ease-in-out}
+@keyframes mh-giessAnim{20%,80%{transform:rotate(30deg)}}
+#view-haus .mh-obj.spielt .mh-flasche{animation:mh-hopsAnim .2s ease-out 4 alternate}
+#view-haus .mh-obj.spielt .mh-flasche.f1{animation-delay:.1s}#view-haus .mh-obj.spielt .mh-flasche.f2{animation-delay:.2s}
+#view-haus .mh-uv{opacity:0}
+#view-haus .mh-obj.spielt .mh-uv{animation:mh-uvAnim 1.4s ease-in-out}
+@keyframes mh-uvAnim{15%,85%{opacity:1}}
+#view-haus .mh-flamme{animation:mh-flackerAnim 1s steps(1) infinite}
+#view-haus .mh-stadtknopf{margin-left:6px;flex:none}
 #view-haus svg.mh-clip{overflow:hidden!important}
 #view-haus [class*="mh-wx-"]{display:none}
 #view-haus .w-sonne .mh-wx-sonne,#view-haus .w-sonne .mh-wx-warm,
@@ -2505,12 +2956,12 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     function zimmerwahl() {
         sfx("tap");
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit"><h3>Wohin möchtest du?</h3>
-<div class="mh-zimmer">${RAEUME.map(r => { const hat = D.raeume.includes(r.id); return `<button class="mh-zkarte ${r.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${r.id}')"><span class="mh-zicon">${r.icon}</span><b>${r.name}</b>${hat ? (r.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${r.preis} 🪙</small>`}</button>`; }).join("")}</div>
-<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+<div class="mh-zimmer">${RAEUME.filter(r => !istLaden(r.id)).map(r => { const hat = D.raeume.includes(r.id); return `<button class="mh-zkarte ${r.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${r.id}')"><span class="mh-zicon">${r.icon}</span><b>${r.name}</b>${hat ? (r.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${r.preis} 🪙</small>`}</button>`; }).join("")}</div>
+<button class="mh-ja" onclick="MeinHaus._strasse()">🏙️ Zur Einkaufsstraße</button><button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
     }
     function zeichneRaeume() {
         const r = RAEUME.find(x => x.id === raum) || RAEUME[0];
-        $("mh-raeume").innerHTML = `<button class="mh-raum an" onclick="MeinHaus._zimmerwahl()">${r.icon} ${r.name} <span style="opacity:.6">▾</span></button>`;
+        $("mh-raeume").innerHTML = `<button class="mh-raum an" onclick="MeinHaus._zimmerwahl()">${r.icon} ${r.name} <span style="opacity:.6">▾</span></button>` + (istLaden(raum) ? `<button class="mh-rund mh-stadtknopf" aria-label="Nach Hause" onclick="MeinHaus._raum('wohn')">🏠</button>` : `<button class="mh-rund mh-stadtknopf" aria-label="Einkaufsstraße" onclick="MeinHaus._strasse()">🏙️</button>`);
     }
     function zimmer() { return D.zimmer[raum]; }
     const WETTER = [["auto", "🔄", "Passend zur Jahreszeit"], ["sonne", "☀️", "Sonne"], ["wolken", "⛅", "Wolkig"], ["regen", "🌧️", "Regen"], ["gewitter", "⛈️", "Gewitter"], ["sturm", "🌬️", "Sturm & Wind"], ["schnee", "❄️", "Schnee"], ["regenbogen", "🌈", "Regenbogen"], ["nebel", "🌫️", "Nebel"]];
@@ -2585,8 +3036,10 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         const z = zimmer(), b = $("mh-buehne");
         const tp = TAPETEN.find(t => t.id === z.tapete) || TAPETEN[0], bd = BOEDEN.find(t => t.id === z.boden) || BOEDEN[0];
         const tz = z.tz || 0;
-        b.className = "mh-buehne" + (tz ? " nacht" : "") + (tz === 2 ? " zu" : "") + " w-" + wetterJetzt();
-        b.innerHTML = `<div class="mh-wand">${muster("mh-tp", tp)}</div><div class="mh-boden">${muster("mh-bd", bd)}</div>
+        const ladenHier = istLaden(raum);
+        b.className = "mh-buehne" + (tz ? " nacht" : "") + (tz === 2 ? " zu" : "") + " w-" + wetterJetzt() + (ladenHier ? " laden" : "");
+        if (ladenHier) b.style.setProperty("--lf", aktLaden().farbe);
+        b.innerHTML = `<div class="mh-wand">${muster("mh-tp", tp)}</div>${ladenHier ? '<div class="mh-markise"></div>' : ""}<div class="mh-boden">${muster("mh-bd", bd)}</div>
 <div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
         for (const o of z.dinge) b.appendChild(objEl(o));
         uhrStellen();
@@ -2675,6 +3128,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
                 if (k && k.schalt) schalten(o, el);
                 if (k && k.ton) spiele(k.ton, o);
                 if (k && k.aktion) { el.classList.remove("spielt"); void el.offsetWidth; el.classList.add("spielt"); clearTimeout(el._spielt); el._spielt = setTimeout(() => el.classList.remove("spielt"), k.dauer || 1300); (k.fxListe || (k.fx ? [[k.fx, k.fxVerz || 0, k.fxPos]] : [])).forEach(([f, v, p]) => setTimeout(() => effekt(k, o, f, p), v)); if (k.klang) klang(k.klang); }
+                if (k && k.oeffne) setTimeout(() => (k.oeffne === "bastel" ? bastelOeffnen : vitrineOeffnen)(), 250);
             }
             werkzeug();
         };
@@ -2737,6 +3191,9 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         rauch: { n: 5, cls: "t-rauch", up: [20, 60], dx: [-60, 60], fall: [-140, -70], d: 1.6, r: [-20, 20] },
         blasen: { n: 8, cls: "t-blase", up: [30, 80], dx: [-50, 50], fall: [-160, -100], d: 1.4, r: [0, 0] },
         bonbons: { n: 7, cls: "t-bonbon", txt: ["🍬", "🍭", "🍬", "🍫"], up: [80, 160], dx: [-110, 110], fall: [80, 160], d: 1.3 },
+        kugeln: { n: 5, cls: "t-kugel", up: [90, 160], dx: [-100, 100], fall: [60, 140], d: 1.3, bunt: true, r: [-20, 20] },
+        blueten: { n: 14, cls: "t-bluete", up: [50, 130], dx: [-130, 130], fall: [40, 150], d: 1.8, bunt: true },
+        tropfen: { n: 12, cls: "t-tropfen", up: [-6, 6], dx: [20, 60], fall: [70, 110], d: 0.9, gerichtet: true, takt: 0.07, r: [0, 0] },
         pluesch: { n: 1, cls: "t-pluesch", txt: "🧸", up: [60, 80], dx: [-70, -50], fall: [60, 80], d: 1.5, gerichtet: true, r: [-25, 25] }
     };
     const zufall = (a, b) => a + Math.random() * (b - a);
@@ -2792,6 +3249,14 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
             else if (art === "airhockey") [0, .24, .48, .72, .96, 1.2].forEach((t, i) => ton(i % 2 ? 500 : 800, t, .05, "triangle", .2, 300));
             else if (art === "pfft") { rausch(0, 1.0, .08, 2500); ton(200, 0, 1.0, "sine", .04, 700); rausch(1.05, .12, .5, 800); }
             else if (art === "wurf") [0, .4, .8, 1.2].forEach(t => { ton(160, t, .12, "sine", .35, 50); rausch(t, .05, .15, 600); });
+            else if (art === "kasse") { ton(1760, 0, .08, "square", .07); ton(1760, .14, .08, "square", .07); ton(2349, .35, .5, "sine", .15); rausch(.4, .2, .12, 3000); }
+            else if (art === "ploppEins") { ton(700, 0, .07, "sine", .22, 200); }
+            else if (art === "tada") [523, 659, 784, 1047, 1319].forEach((f, i) => ton(f, i * .09, .35, "triangle", .15));
+            else if (art === "brutzeln") { rausch(0, 1.5, .1, 5000); for (let i = 0; i < 16; i++) rausch(zufall(0, 1.4), .02, .2, 3000); [0, .5, 1].forEach(t => ton(400, t, .1, "sine", .12, 150)); }
+            else if (art === "kaffee") { rausch(0, 1.2, .08, 1800); for (let i = 0; i < 8; i++) ton(zufall(200, 350), .2 + i * .13, .08, "sine", .15, 500); }
+            else if (art === "dingdong") { ton(988, 0, .6, "sine", .2); ton(784, .32, .8, "sine", .2); }
+            else if (art === "mixer") { ton(110, 0, 1.2, "sawtooth", .05, 130); ton(220, 0, 1.2, "square", .02, 260); }
+            else if (art === "plaetschern") for (let i = 0; i < 14; i++) { const t = .3 + zufall(0, .9); ton(zufall(800, 1600), t, .05, "sine", .12, zufall(300, 600)); }
             else if (art === "buuh") { ton(220, 0, .9, "sine", .18, 140); ton(224, 0, .9, "triangle", .06, 146); ton(300, .1, .6, "sine", .05, 180); }
             else if (art === "blubb") for (let i = 0; i < 9; i++) ton(zufall(150, 300), i * .14 + zufall(0, .05), .08, "sine", .22, zufall(400, 700));
             else if (art === "flatter") for (let i = 0; i < 14; i++) rausch(i * .14, .06, .12, 700);
@@ -2809,6 +3274,90 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
             else if (art === "oink") { ton(260, 0, .18, "sawtooth", .06, 180); ton(280, .3, .2, "sawtooth", .06, 190); }
             else if (art === "glocke") { ton(120, .55, .15, "sine", .4, 50); rausch(.55, .06, .3, 500); ton(300, .6, .3, "sawtooth", .04, 1200); ton(1568, .9, 1.3, "sine", .2); ton(2093, .9, 1.0, "sine", .1); ton(1046, .9, 1.4, "sine", .1); }
         } catch (x) { }
+    }
+    // ---------------- Läden: Verzieren, Vitrine, Mitnehmen, Einkaufsstraße ----------------
+    const VITRINE_MAX = 6;
+    function inVitrine(code, ladenId) {
+        D.vitrinen = D.vitrinen || {};
+        const id = ladenId || (LADENLISTE.find(l => l.produkt === produktTeile(code)[0]) || LADENLISTE[0]).id;
+        const l = D.vitrinen[id] = D.vitrinen[id] || [];
+        let gegessen = false;
+        if (l.length >= VITRINE_MAX) { l.shift(); gegessen = true; }
+        l.push(code); speichern();
+        if (zimmer().dinge.some(o => o.id === "ladenvitrine")) zeichneZimmer();
+        return gegessen;
+    }
+    function bastelOeffnen() {
+        const lad = aktLaden(), typ = lad.produkt, P = PRODUKTE[typ], st = P.start.slice(), code = () => typ + ":" + st.join(":");
+        const reihe = ([titel, liste], ri) => `<div class="mh-bastelreihe"><b>${titel}</b><div>${Object.entries(liste).map(([id, [name, farbe]]) => {
+            const punkt = farbe ? `<i style="background:${farbe.startsWith("url") ? "linear-gradient(90deg,#ff8f8f,#ffd86b,#8fe0a0,#8fc0ff,#c3a0ff)" : farbe}"></i>` : "";
+            return `<button class="mh-chip${st[ri] === id ? " an" : ""}" data-r="${ri}" data-v="${id}">${punkt}${name}</button>`;
+        }).join("")}</div></div>`;
+        $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel"><div class="mh-bastel-links"><div class="mh-bild">${produktSvg(code(), "mh-bastelbild")}</div><h3>${P.titel}</h3></div>
+<div class="mh-bastel-rechts">${P.reihen.map(reihe).join("")}</div>
+<div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
+        const m = $("mh-modal"), bild = m.querySelector(".mh-bild");
+        m.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+            st[+b.dataset.r] = b.dataset.v;
+            m.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x => x.classList.toggle("an", x === b));
+            bild.innerHTML = produktSvg(code(), "mh-bastelbild hops");
+            klang("ploppEins");
+        });
+        m.querySelector("[data-fertig]").onclick = () => produktFertig(code());
+    }
+    function produktFertig(code) {
+        const P = PRODUKTE[produktTeile(code)[0]];
+        klang("tada"); funken();
+        $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog"><div class="mh-bild">${produktSvg(code, "mh-bastelbild hops")}</div><h3>Super! ${P.name === "Nägel" ? "Deine Nägel sind" : "Dein " + P.name + " ist"} fertig ✨</h3><p>Und jetzt?</p>
+<button class="mh-ja" data-ziel="vitrine">🏪 In die Vitrine</button>${P.name === "Nägel" ? "" : `<button class="mh-ja" style="background:#7cc4b0" data-ziel="haus">🏠 Mit nach Hause nehmen</button>`}</div></div>`;
+        const m = $("mh-modal");
+        m.querySelector('[data-ziel="vitrine"]').onclick = () => { const weg = inVitrine(code, raum); $("mh-modal").innerHTML = ""; sfx("coin"); if (weg) meldung("😋 Die Vitrine war voll – das älteste Stück ist weg!"); };
+        const h = m.querySelector('[data-ziel="haus"]'); if (h) h.onclick = () => raumFuerProdukt(code);
+    }
+    function raumFuerProdukt(code, ausVitrine) {
+        const liste = RAEUME.filter(r => D.raeume.includes(r.id) && !istLaden(r.id));
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog"><h3>In welches Zimmer?</h3><div class="mh-raumwahl">${liste.map(r => `<button class="mh-chip" data-r="${r.id}">${r.icon} ${r.name}</button>`).join("")}</div><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div>`;
+        $("mh-modal").querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+            const ziel = b.dataset.r, r = RAEUME.find(x => x.id === ziel), typ = produktTeile(code)[0];
+            if (ausVitrine !== undefined) (D.vitrinen[raum] || []).splice(ausVitrine, 1);
+            const o = { u: uidN++, id: "pr_" + typ, x: 1200 + Math.round((Math.random() - 0.5) * 300), y: H - 120, f: 0, c: code };
+            const tisch = D.zimmer[ziel].dinge.find(t => /tisch/.test(t.id) && KAT[t.id] && KAT[t.id].kat === "boden");
+            if (tisch) { o.x = tisch.x + Math.round((Math.random() - 0.5) * 40); o.y = Math.round(tisch.y - KAT[tisch.id].h * tiefe(tisch) + 24); }
+            grenzen(o); D.zimmer[ziel].dinge.push(o); speichern(); zeichneZimmer(); sfx("coin");
+            $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog"><div class="mh-bild">${produktSvg(code, "mh-bastelbild hops")}</div><h3>Ist jetzt im Zimmer ${r.icon} ${r.name}</h3><p>${tisch ? "Es steht auf dem Tisch." : "Du kannst es dort hinstellen, wo du willst."}</p>
+<button class="mh-ja" onclick="MeinHaus._zu();MeinHaus._raum('${ziel}')">Hingehen</button><button class="mh-nein" onclick="MeinHaus._zu()">Hierbleiben</button></div></div>`;
+        });
+    }
+    function vitrineOeffnen() {
+        const lad = aktLaden(), l = (D.vitrinen && D.vitrinen[lad.id]) || [], nimm = lad.produkt !== "n";
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog"><h3>🏪 Vitrine</h3>${l.length ? `<p>${nimm ? "Tipp etwas an, um es mit nach Hause zu nehmen." : "Das hast du schon gemacht:"}</p><div class="mh-vitrinenwahl">${l.map((c, i) => `<button data-i="${i}">${produktSvg(c)}</button>`).join("")}</div>` : `<p>Noch leer! Mach etwas an der ✨ Station.</p>`}
+<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+        if (nimm) $("mh-modal").querySelectorAll("[data-i]").forEach(b => b.onclick = () => { const i = +b.dataset.i; raumFuerProdukt(l[i], i); });
+    }
+    function fassade(l, hat) {
+        const streifen = Array.from({ length: 11 }, (_, i) => `<rect x="${4 + i * 20}" y="80" width="20" height="26" fill="${i % 2 ? "#fff" : l.farbe}"/><circle cx="${14 + i * 20}" cy="106" r="10" fill="${i % 2 ? "#fff" : l.farbe}" ${S3}/>`).join("");
+        return `<svg viewBox="0 0 224 310" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+<rect x="8" y="20" width="208" height="288" fill="${l.hell}" ${S}/><rect x="0" y="8" width="224" height="18" rx="4" fill="${l.farbe}" ${S}/>
+<rect x="28" y="34" width="168" height="36" rx="10" fill="#fffaf0" ${S3}/><text x="112" y="59" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${l.name.length > 10 ? 15 : 18}" fill="${l.farbe}">${l.name}</text>
+${streifen}<path d="M4 80 H220" stroke="${K}" stroke-width="3"/>
+<rect x="18" y="128" width="118" height="120" rx="6" fill="#e6f4fb" ${S}/>${produktIn(produktStart(l.produkt), 30, 140, 94, 96)}<path d="M28 140 L56 140 M28 140 V176" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+<rect x="146" y="136" width="62" height="170" rx="6" fill="${l.farbe}" ${S}/><rect x="154" y="146" width="46" height="70" rx="4" fill="#e6f4fb" ${S3}/><circle cx="196" cy="236" r="4" fill="#ffcf3f" ${S3}/>
+<rect x="18" y="256" width="118" height="12" rx="3" fill="${l.farbe}" opacity=".7"/>
+${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3}/><text x="177" y="189" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="11" fill="#fff">OFFEN</text>`
+                : `<rect x="8" y="20" width="208" height="288" fill="#4a4d5a" opacity=".35"/><text x="177" y="204" text-anchor="middle" font-size="30">🔒</text><rect x="20" y="276" width="116" height="26" rx="8" fill="#fffaf0" ${S3}/><text x="78" y="295" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="14" fill="${K}">🪙 ${RAEUME.find(r => r.id === l.id).preis}</text>`}
+</svg>`;
+    }
+    function strasse() {
+        sfx("tap");
+        $("mh-modal").innerHTML = `<div class="mh-strasse"><div class="mh-strasse-kopf"><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._zu()">✕</button><h3>🏙️ Einkaufsstraße</h3><button class="mh-heim" onclick="MeinHaus._zu();MeinHaus._raum('wohn')">🏠 Nach Hause</button></div>
+<div class="mh-strasse-reihe">${LADENLISTE.map(l => { const hat = D.raeume.includes(l.id); return `<button class="mh-laden${hat ? "" : " zu"}${l.id === raum ? " hier" : ""}" data-l="${l.id}" aria-label="${l.name}">${fassade(l, hat)}</button>`; }).join("")}</div></div>`;
+        $("mh-modal").querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
+            const id = b.dataset.l;
+            if (!D.raeume.includes(id)) return kaufDialog("raum", id);
+            klang("dingdong"); b.classList.add("rein");
+            setTimeout(() => { $("mh-modal").innerHTML = ""; window.MeinHaus._raum(id); }, 450);
+        });
+        const hier = $("mh-modal").querySelector(".mh-laden.hier"); if (hier) hier.scrollIntoView({ inline: "center", block: "nearest" });
     }
     let verlauf = [], wartend = null;
     function schnappschuss() { return { raum, z: JSON.stringify(D.zimmer[raum]) }; }
@@ -2837,7 +3386,9 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     }
     function einpacken() {
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === auswahl); if (i < 0) return;
-        merke(); z.dinge.splice(i, 1); auswahl = null; sfx("tap"); speichern(); zeichneZimmer();
+        merke(); const weg = z.dinge.splice(i, 1)[0]; auswahl = null; sfx("tap");
+        if (weg && weg.c && /^pr_/.test(weg.id)) { if (inVitrine(weg.c)) meldung("😋 Die Vitrine war voll – das älteste Stück ist weg!"); else meldung("🏪 Zurück in der Vitrine vom Laden"); }
+        speichern(); zeichneZimmer();
     }
     function hinstellen(id) {
         const k = KAT[id]; if (!k) return;
@@ -2866,6 +3417,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         return GRUPPEN.map(([g, titel]) => { const l = liste.filter(k => (k.gruppe || "deko") === g); return l.length ? `<h4 class="mh-gruppe">${titel}</h4><div class="mh-grid">${l.map(karte).join("")}</div>` : ""; }).join("");
     }
     const RAUMGRUPPEN = { wohn: ["weihnachten", "halloween", "silvester", "moebel", "tische", "licht", "technik", "fenster", "wand", "deko", "tiere"], kueche: ["kueche", "tische", "licht", "fenster", "deko"], kinder: ["weihnachten", "halloween", "silvester", "betten", "moebel", "spiel", "licht", "technik", "fenster", "wand", "deko"], bad: ["bad", "licht", "fenster"], garten: ["garten", "silvester", "halloween", "spass", "weihnachten", "tiere"], spielzimmer: ["spiel", "spass", "tische", "licht", "technik", "wand", "fenster"], turnhalle: ["sport"], kletterhalle: ["sport"], garage: ["garage"], schwimmbad: ["wasser", "garten"], musik: ["musik", "technik"], weltraum: ["weltraum", "technik"], schloss: ["schloss", "fenster", "wand"], tierarzt: ["praxis", "tiere"], baeckerei: ["baecker", "kueche"], spielhalle: ["spass", "licht", "technik", "tische", "halloween", "silvester"] };
+    LADENLISTE.forEach(l => { RAUMGRUPPEN[l.id] = ["laden", "l_" + l.produkt, "tische", "licht"]; });
     let filter = "hier";
     function filterLeiste(liste) {
         const da = new Set(liste.map(k => k.gruppe || "deko"));
@@ -2881,7 +3433,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     function zeichnePanel() {
         const p = $("mh-panel"); let h = "";
         if (tab === "sachen" || tab === "laden") {
-            const alle = tab === "sachen" ? KATALOG.filter(k => D.besitz.includes(k.id)) : KATALOG.filter(k => !D.besitz.includes(k.id) && !k.variante);
+            const alle = tab === "sachen" ? KATALOG.filter(k => D.besitz.includes(k.id)) : KATALOG.filter(k => !D.besitz.includes(k.id) && !k.variante && !k.versteckt);
             const l = gefiltert(alle);
             const karte = tab === "sachen"
                 ? (k => `<button class="mh-karte" onclick="MeinHaus._hin('${k.id}')"><span class="mh-bild">${svgVon(k)}</span><span class="mh-name">${k.name}</span></button>`)
@@ -2954,7 +3506,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         },
         _leeren: () => { merke(); zimmer().dinge = []; auswahl = null; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("tap"); meldung("✓ Das Zimmer ist leer"); },
         _undo: rueckgaengig,
-        _wetterWahl: wetterWahl,
+        _wetterWahl: wetterWahl, _strasse: strasse,
         _wetter: (id) => { D.wetter = id; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); if (wetterJetzt() === "gewitter") setTimeout(donner, 900); sfx("tap"); },
         _schieb: schieb, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
         _drehenZu: () => { drehHinweisGesehen = true; const d = $("mh-drehen"); if (d) d.classList.remove("zeigen"); },

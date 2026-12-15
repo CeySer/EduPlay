@@ -133,6 +133,15 @@
     }
     alteUhrAus();
     setTimeout(() => { try { quizHaken(); } catch (x) { } }, 0);
+    // Kontrollzentrum und Eltern-Bereich immer oben öffnen
+    function nachObenHaken() {
+        if (typeof window.switchView !== "function" || window.switchView.__lzOben) return;
+        const alt = window.switchView;
+        const neu = function (v) { const r = alt.apply(this, arguments); if (v === "dashboard" || v === "eltern") { try { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 60); } catch (x) { } } return r; };
+        Object.keys(alt).forEach(k => { try { neu[k] = alt[k]; } catch (x) { } });
+        neu.__lzOben = true; window.switchView = neu;
+    }
+    setTimeout(nachObenHaken, 0); setTimeout(nachObenHaken, 1500);
     let status = "aus", statusBereich = "";
     function setzeLive(p) {
         try {

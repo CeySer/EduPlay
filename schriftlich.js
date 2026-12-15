@@ -163,7 +163,10 @@
     }
     function ueberschlag(a) {
         const z = a.zahlen;
-        if (a.art === "geteilt") return null;
+        if (a.art === "geteilt") {
+            const q = z[0] / z[1], e = q >= 10 ? Math.pow(10, Math.floor(Math.log10(q))) : 1, q0 = Math.max(1, Math.round(q / e) * e), a0 = q0 * z[1];
+            return { zahlen: [a0, z[1]], text: `${z[0]} ≈ ${a0} (das lässt sich gut durch ${z[1]} teilen)`, frage: `${a0} : ${z[1]}`, soll: q0 };
+        }
         if (a.art === "mal") {
             const r1 = (n) => { const e = Math.pow(10, len(n) - 1); return Math.round(n / e) * e; };
             const x = r1(z[0]), y = z[1] < 10 ? z[1] : r1(z[1]);

@@ -2924,6 +2924,7 @@ auth.createUserWithEmailAndPassword(e, p)
                             ${rewardHtml}
                         </div>
                         ${typeof kopfDashboardHtml === "function" ? kopfDashboardHtml(p) : ""}
+                        ${typeof schriftlichDashboardHtml === "function" ? schriftlichDashboardHtml(p) : ""}
                     `;
         }
 
@@ -3145,6 +3146,7 @@ auth.createUserWithEmailAndPassword(e, p)
             renderDashRewards();
             if (typeof renderDashRewardRequests === "function") renderDashRewardRequests(true);
             if (typeof kopfDashRender === "function") kopfDashRender();
+            if (typeof srDashRender === "function") srDashRender();
             maybeShowParentWeeklyReport();
         }
 
@@ -4067,7 +4069,8 @@ auth.createUserWithEmailAndPassword(e, p)
             const lek = offeneLektionen(currentPlayer);
             const kur = offeneKurse(currentPlayer);
             const kr = (typeof offeneKopfrechnen === "function") ? offeneKopfrechnen(currentPlayer) : [];
-            const gesamt = lek.length + kur.length + kr.length;
+            const sr = (typeof offeneSchriftlich === "function") ? offeneSchriftlich(currentPlayer) : [];
+            const gesamt = lek.length + kur.length + kr.length + sr.length;
             if (!gesamt) {
                 card.classList.add("hidden");
                 card.innerHTML = "";
@@ -4082,6 +4085,17 @@ auth.createUserWithEmailAndPassword(e, p)
                         <div class="font-black text-lg mb-1">🧮 Kopfrechnen wartet auf dich!</div>
                         <div class="text-xs opacity-80 mb-3">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1}${faelligText(t)}</div>
                         <button onclick="kopfStartAufgabe('${esc(t.id)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#f97316,#eab308);">Los geht's</button>
+                    </div>`;
+                card.classList.remove("hidden");
+                return;
+            }
+            if (gesamt === 1 && sr.length === 1) {
+                const t = sr[0];
+                card.innerHTML =
+                    `<div class="glass-card-glow p-5 text-white" style="${stil}">
+                        <div class="font-black text-lg mb-1">✏️ Schriftlich rechnen wartet auf dich!</div>
+                        <div class="text-xs opacity-80 mb-3">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1}${faelligText(t)}</div>
+                        <button onclick="srStartAufgabe('${esc(t.id)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#3b82f6,#8b5cf6);">Los geht's</button>
                     </div>`;
                 card.classList.remove("hidden");
                 return;
@@ -4120,6 +4134,8 @@ auth.createUserWithEmailAndPassword(e, p)
                     "startAssignedKurs('" + esc(t.kursId) + "')")))
                 .concat(kr.map(t => zeile("🧮", t.title, "Kopfrechnen · " + (t.erledigt || 0) + "/" + (t.runden || 1) + faelligText(t),
                     "kopfStartAufgabe('" + esc(t.id) + "')")))
+                .concat(sr.map(t => zeile("✏️", t.title, "Schriftlich rechnen · " + (t.erledigt || 0) + "/" + (t.runden || 1) + faelligText(t),
+                    "srStartAufgabe('" + esc(t.id) + "')")))
                 .join("");
 
             card.innerHTML =

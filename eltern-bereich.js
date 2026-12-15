@@ -25,11 +25,11 @@
     };
     window.__EB = EB;
 
-    const ELTERN_FELDER = ['pendingTest', 'pendingLessons', 'pendingLesson', 'pendingKurse', 'pendingKurs', 'studyGoal', 'aufgaben', 'suggestedKurs'];
+    const ELTERN_FELDER = ['pendingTest', 'pendingLessons', 'pendingLesson', 'pendingKurse', 'pendingKurs', 'studyGoal', 'aufgaben', 'suggestedKurs', 'pendingKopfrechnen', 'pendingSchriftlich'];
     const BEREICH = { any: 'Alles', vokabeln: 'Vokabeln', wissen: 'Wissen', lesen: 'Lesen', suchsel: 'Suchsel', sonst: 'Sonstiges' };
     const BEREICH_ICON = { any: '🧩', vokabeln: '📚', wissen: '🧠', lesen: '📖', suchsel: '🔎', sonst: '✨' };
     const VIEW_BEREICH = { quiz: 'wissen', vokabeln: 'vokabeln', lesen: 'lesen', 'suchsel-play': 'suchsel' };
-    const TYP_ICON = { zeit: '⏱', test: '📝', lektion: '📚', kurs: '🎓', schwaeche: '🎯' };
+    const TYP_ICON = { zeit: '⏱', test: '📝', lektion: '📚', kurs: '🎓', schwaeche: '🎯', schriftlich: '✏️' };
     const STATUS = {
         offen: ['offen', ''], begonnen: ['begonnen', 'eb-c-yel'], ueberfaellig: ['überfällig', 'eb-c-red'],
         erledigt: ['erledigt', 'eb-c-grn'], weg: ['ersetzt', '']
@@ -168,6 +168,13 @@
         const heute = tag();
         const r = { code: 'offen', fort: 0, ergebnis: '', fertigAm: null, dauer: null };
         p = p || {};
+        if (a.typ === 'schriftlich') {
+            if (a.fertig) { r.code = 'erledigt'; r.fort = 1; r.fertigAm = a.erstellt; r.ergebnis = a.sterne ? '★'.repeat(a.sterne) : 'fertig'; return r; }
+            r.fort = (a.srErledigt || 0) / (a.srRunden || 1); r.ergebnis = (a.srErledigt || 0) + ' von ' + (a.srRunden || 1) + ' Runden';
+            if (a.srErledigt) r.code = 'begonnen';
+            if (a.faellig && a.faellig < heute) r.code = 'ueberfaellig';
+            return r;
+        }
         if (a.typ === 'zeit') {
             const s = (p.studyLog && p.studyLog[a.tag]) || 0;
             const need = (a.minuten || 0) * 60;
@@ -234,6 +241,13 @@
             if (liste.some(a => a.typ === 'kurs' && (a.ids || []).indexOf(x.kursId) !== -1)) return;
             liste.push({ id: 'alt-k-' + x.kursId, kind: k, typ: 'kurs', alt: true, ids: [x.kursId],
                 titel: 'Kurs: ' + (x.title || x.kursId), erstellt: Date.parse(x.createdAt) || 0, faellig: x.faellig || '' });
+        });
+        (typeof offeneSchriftlich === 'function' ? offeneSchriftlich(p) : []).forEach(x => {
+            liste.push({ id: 'alt-sr-' + x.id, kind: k, typ: 'schriftlich', alt: true, srId: x.id, titel: 'Schriftlich: ' + x.title,
+                erstellt: Date.parse(x.createdAt) || 0, faellig: x.faellig || '', srErledigt: x.erledigt || 0, srRunden: x.runden || 1 });
+        });
+        (p.srNotices || []).slice(0, 5).forEach((n, i) => {
+            liste.push({ id: 'alt-srn-' + i, kind: k, typ: 'schriftlich', alt: true, fertig: true, srNr: i, titel: 'Schriftlich: ' + n.title, erstellt: n.at || 0, sterne: n.sterne || 0 });
         });
         const g = p.studyGoal;
         if (g && g.minutes && (!g.day || g.day === tag())
@@ -1118,6 +1132,15 @@
         const a = finde(k, id);
         if (!a) return;
         const offen = a.st.code !== 'erledigt' && a.st.code !== 'weg';
+        if (a.typ === 'schriftlich') {
+            const p = daten()[k] || {};
+            const feld = offen ? 'pendingSchriftlich' : 'srNotices';
+            const liste = offen ? (typeof offeneSchriftlich === 'function' ? offeneSchriftlich(p) : []).filter(x => x.id !== a.srId) : (p.srNotices || []).filter((x, i) => i !== a.srNr);
+            p[feld] = liste; if (ALL_PROFILES[k]) ALL_PROFILES[k][feld] = liste;
+            profilRef(k).update({ [feld]: liste }).catch(() => { });
+            planeRender();
+            return;
+        }
         if (offen) {
             // Echte Zuweisung zurücknehmen (fragt selbst nach)
             const p = daten()[k];

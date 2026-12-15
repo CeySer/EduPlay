@@ -374,18 +374,18 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
 
                 <!-- 2 große Kacheln -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <button onclick="switchDashboardSection('inhalte')" id="dash-tile-inhalte" class="dash-tile group">
-                        <span class="icon">📚</span>
-                        <div class="title">Inhalte</div>
-                        <div class="desc">Fragen · Vokabeln · Wörter</div>
-                        <span class="dash-tile-caret">▾</span>
-                    </button>
-
                     <button onclick="openParentArea()" id="dash-tile-eltern" class="dash-tile dash-tile-amber group"
                         style="border-color:rgba(245,158,11,0.15);">
                         <span class="icon">👨‍👩‍👧‍👦</span>
                         <div class="title text-amber-400">Eltern-Bereich</div>
                         <div class="desc">Aufgaben · Fortschritt · Belohnungen</div>
+                        <span class="dash-tile-caret">▾</span>
+                    </button>
+
+                    <button onclick="switchDashboardSection('inhalte')" id="dash-tile-inhalte" class="dash-tile group">
+                        <span class="icon">📚</span>
+                        <div class="title">Inhalte</div>
+                        <div class="desc">Fragen · Vokabeln · Wörter</div>
                         <span class="dash-tile-caret">▾</span>
                     </button>
                 </div>
@@ -2843,7 +2843,7 @@ VIEW: QUIZ SETUP
     <script src="confetti.js?v=1"></script>
     <script src="app-config.js?v=13.25"></script>
     <script src="app-ui.js?v=9.5"></script>
-    <script src="family-dashboard.js?v=11.47"></script>
+    <script src="family-dashboard.js?v=11.48"></script>
     <script src="dev-admin.js?v=1.8"></script>
     <script src="ui-common.js?v=9.6"></script>
     <script src="ki-coach.js?v=1.1"></script>
@@ -2867,7 +2867,7 @@ VIEW: QUIZ SETUP
     <script src="stadtlandfluss.js?v=19"></script>
     <script src="app-misc.js?v=8.9"></script>
     <script src="kopfrechnen.js?v=7"></script>
-    <script src="schriftlich.js?v=3"></script>
+    <script src="schriftlich.js?v=4"></script>
     <script src="eddi-run.js?v=3"></script>
     <script src="mein-haus.js?v=12"></script>
     <script src="kopf-duell.js?v=5"></script>
@@ -2878,7 +2878,7 @@ VIEW: QUIZ SETUP
     <script src="klassenarbeit.js?v=2"></script>
     <script src="lobby-avatar.js?v=11.0"></script>
     <script src="duell-runden.js?v=1"></script>
-    <script src="eltern-bereich.js?v=1"></script>
+    <script src="eltern-bereich.js?v=2"></script>
     <script src="konto-loeschen.js?v=8.8"></script>
     <script src="email-bestaetigung.js?v=8.8"></script>
     <script src="fragen-vorladen.js?v=8.8"></script>

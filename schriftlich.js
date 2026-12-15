@@ -342,6 +342,7 @@
         const st = S.rundeHilfen === 0 ? 3 : S.rundeHilfen <= 3 ? 2 : 1, d = daten(), key = S.art + "_" + S.k, alt = d.sterne[key] || 0;
         if (st > alt) d.sterne[key] = st;
         speichern();
+        aufgabeAbhaken(S.art, S.k, st);
         root().innerHTML = `<div class="sr-kopf"><button class="sr-rund" onclick="Schriftlich.start()">✕</button><h2>Runde geschafft!</h2></div><div class="sr-inhalt"><div class="sr-karte sr-ende"><div class="sr-grosssterne">${"★".repeat(st)}${"☆".repeat(3 - st)}</div>
 <p>${st === 3 ? "Alles ohne Hilfe – stark!" : st === 2 ? "Fast ohne Hilfe – sehr gut!" : "Gut geübt! Mit jeder Runde wird es leichter."}</p><p class="sr-coins">+${S.coins} 🪙</p>
 <button class="sr-gross" onclick="Schriftlich.runde('${S.art}')">Noch eine Runde</button><button class="sr-leise" onclick="Schriftlich.start()">Andere Rechenart</button></div></div>`;
@@ -465,6 +466,7 @@
 @media (prefers-reduced-motion: reduce){#view-schriftlich *{animation:none!important}}
 `;
     function einbauen() {
+        try { dashboardEinbauen(); } catch (x) { }
         if (!$("view-schriftlich")) {
             const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
             const sp = $("view-lernen") || $("view-rewards") || document.querySelector(".view"), eltern = sp ? sp.parentNode : document.body;
@@ -482,6 +484,127 @@
             kr.insertAdjacentElement("afterend", b);
         }
     }
+    // ---------------- Zuweisungen (Eltern ↔ Kind) ----------------
+    const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function offeneSchriftlich(p) { return (p && Array.isArray(p.pendingSchriftlich)) ? p.pendingSchriftlich.filter(x => x && x.id) : []; }
+    window.offeneSchriftlich = offeneSchriftlich;
+    const titelVon = (art, k, runden) => `${ARTEN[art].name} · ${STUFEN[k]}${runden > 1 ? ` (${runden}×)` : ""}`;
+    function aufgabeAbhaken(art, k, sterne) {
+        const p = spieler(); if (!p) return;
+        const liste = offeneSchriftlich(p), t = liste.find(x => x.id === art + "~" + k); if (!t) return;
+        t.erledigt = (t.erledigt || 0) + 1;
+        if (t.erledigt >= (t.runden || 1)) {
+            p.pendingSchriftlich = liste.filter(x => x !== t);
+            p.srNotices = [{ id: t.id, title: t.title, at: Date.now(), sterne, seen: false }].concat(p.srNotices || []).slice(0, 8);
+            if (typeof showToast === "function") showToast("✅ Schriftlich-rechnen-Aufgabe erledigt!", "success");
+            try { if (typeof addZeit === "function") addZeit(5); } catch (x) { }
+        } else if (typeof showToast === "function") showToast(`✏️ Noch ${(t.runden || 1) - t.erledigt} Runde(n) für deine Aufgabe`, "info");
+        speichern();
+        try { if (typeof renderAufgabenKarte === "function") renderAufgabenKarte(); } catch (x) { }
+    }
+    function srStartAufgabe(id) {
+        const [art, k] = String(id).split("~");
+        if (!ARTEN[art]) return oeffne();
+        oeffne(); klasse = +k || klasse; runde(art);
+    }
+    window.srStartAufgabe = srStartAufgabe;
+    // Kontrollzentrum
+    function dashKey() { return (document.getElementById("dash-test-profile") || {}).value || (typeof activePlayerKey !== "undefined" ? activePlayerKey : ""); }
+    function profilSpeichern(key, patch) {
+        try {
+            if (typeof currentParentUser === "undefined" || !currentParentUser || (typeof isAnonGuest !== "undefined" && isAnonGuest)) return;
+            db.collection("parents").doc(currentParentUser.uid).collection("profiles").doc(key).update(patch)
+                .catch(er => { if (typeof handleError === "function") handleError("schriftlich", er, "Konnte nicht gespeichert werden."); });
+        } catch (x) { }
+    }
+    function dashboardEinbauen() {
+        if ($("dash-sr-card")) return;
+        const ref = $("dash-kopf-card") || ($("dash-kurszuw-body") && $("dash-kurszuw-body").closest(".glass-card"));
+        if (!ref) return;
+        ref.insertAdjacentHTML("afterend", `
+        <div id="dash-sr-card" class="glass-card overflow-hidden">
+            <button type="button" onclick="srDashToggle()" class="w-full px-4 py-4 flex items-center justify-between hover:bg-white/5 transition">
+                <span class="text-base font-black text-sky-300">✏️ Schriftlich rechnen zuweisen</span>
+                <span id="dash-sr-arrow" class="text-gray-400 transition-transform">▼</span>
+            </button>
+            <div id="dash-sr-body" class="hidden px-4 pb-4 space-y-2">
+                <p class="text-[11px] text-gray-500">Runden mit je ${RUNDE} Aufgaben im Kästchen-Heft für das Kind im Fokus. Erscheint bei „Aufgaben für dich“.</p>
+                <div class="flex gap-2">
+                    <select id="dash-sr-art" class="input-modern text-sm flex-1">${Object.entries(ARTEN).map(([id, A]) => `<option value="${id}">${A.icon} ${A.name}</option>`).join("")}</select>
+                    <select id="dash-sr-klasse" class="input-modern text-sm flex-1">${Object.entries(STUFEN).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
+                </div>
+                <div class="flex gap-2 items-center">
+                    <select id="dash-sr-runden" class="input-modern text-sm w-24"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option></select>
+                    <span class="text-[11px] text-gray-500 font-bold">Runden</span>
+                </div>
+                <label class="text-[11px] text-gray-500 font-bold block mb-1">Fällig bis (optional)</label>
+                <input type="date" id="dash-sr-deadline" class="input-modern text-sm">
+                <button type="button" onclick="srZuweisen(false)" class="btn-primary w-full text-center">Schriftlich rechnen zuweisen ✏️</button>
+                <button type="button" onclick="srZuweisen(true)" class="btn-secondary w-full text-center text-sm">📤 Zuweisen &amp; per WhatsApp schicken</button>
+                <div id="dash-sr-notices" class="space-y-2"></div>
+                <div id="dash-sr-sterne"></div>
+            </div>
+        </div>`);
+    }
+    function srDashToggle() {
+        const b = $("dash-sr-body"), a = $("dash-sr-arrow"), auf = b.classList.contains("hidden");
+        b.classList.toggle("hidden", !auf); if (a) a.style.transform = auf ? "rotate(180deg)" : "";
+        if (auf) { const p = (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[dashKey()]) || null; const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) $("dash-sr-klasse").value = g >= 5 ? "5" : g === 4 ? "4" : "3"; srDashRender(); }
+    }
+    function srZuweisen(mitTeilen) {
+        const key = dashKey(), p = (typeof ALL_PROFILES !== "undefined") && ALL_PROFILES[key];
+        if (!p) return typeof showToast === "function" && showToast("Kein Kind ausgewählt!", "error");
+        const art = $("dash-sr-art").value, k = $("dash-sr-klasse").value, runden = +$("dash-sr-runden").value || 1, faellig = $("dash-sr-deadline").value || "";
+        const id = art + "~" + k, title = titelVon(art, k, runden);
+        const liste = offeneSchriftlich(p).filter(x => x.id !== id);
+        liste.push({ id, art, klasse: +k, runden, erledigt: 0, title, faellig, createdAt: new Date().toISOString() });
+        p.pendingSchriftlich = liste;
+        if (typeof currentPlayer !== "undefined" && currentPlayer && typeof activePlayerKey !== "undefined" && activePlayerKey === key && currentPlayer !== p) currentPlayer.pendingSchriftlich = liste;
+        profilSpeichern(key, { pendingSchriftlich: liste });
+        if (typeof showToast === "function") showToast("Schriftlich rechnen zugewiesen.", "success");
+        srDashRender();
+        try { if (typeof renderAufgabenKarte === "function") renderAufgabenKarte(); } catch (x) { }
+        if (mitTeilen) {
+            let frist = "";
+            if (faellig) { try { frist = " – bis " + new Date(faellig + "T12:00").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "numeric" }); } catch (er) { } }
+            const text = `✏️ Schriftlich-rechnen-Aufgabe für ${p.name || "dich"}${frist}:\n• ${title}\n\nIn der App unter „Aufgaben für dich“ 👉 ${location.origin + location.pathname}`;
+            try { if (navigator.share) navigator.share({ text }).catch(() => { }); else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); } catch (x) { }
+        }
+    }
+    function srZuruecknehmen(id) {
+        const key = dashKey(), p = ALL_PROFILES[key]; if (!p) return;
+        const liste = offeneSchriftlich(p).filter(x => x.id !== id);
+        p.pendingSchriftlich = liste;
+        if (typeof currentPlayer !== "undefined" && currentPlayer && activePlayerKey === key && currentPlayer !== p) currentPlayer.pendingSchriftlich = liste;
+        profilSpeichern(key, { pendingSchriftlich: liste }); srDashRender();
+    }
+    function srNoticeOk(i) {
+        const key = dashKey(), p = ALL_PROFILES[key]; if (!p || !p.srNotices || !p.srNotices[i]) return;
+        p.srNotices[i].seen = true; profilSpeichern(key, { srNotices: p.srNotices }); srDashRender();
+    }
+    function sterneHtml(p) {
+        const d = (p && p.schriftlich) || {}, st = d.sterne || {};
+        const zeilen = Object.keys(ARTEN).map(art => `<tr><td class="pr-2">${ARTEN[art].icon} ${ARTEN[art].name}</td>${Object.keys(STUFEN).map(k => `<td class="text-center" style="color:#fbbf24">${st[art + "_" + k] ? "★".repeat(st[art + "_" + k]) : '<span style="opacity:.3">–</span>'}</td>`).join("")}</tr>`).join("");
+        if (!Object.keys(st).length && !d.geloest) return "";
+        return `<div class="glass-card p-4 mt-2"><div class="text-sm font-black mb-2">✏️ Schriftlich rechnen${d.geloest ? ` · ${d.geloest} Aufgaben gelöst` : ""}</div>
+<table class="text-[11px] w-full"><tr class="text-gray-400"><td></td>${Object.values(STUFEN).map(t => `<td class="text-center">${t.replace("Klasse ", "Kl. ")}</td>`).join("")}</tr>${zeilen}</table></div>`;
+    }
+    window.schriftlichDashboardHtml = sterneHtml;
+    function srDashRender() {
+        dashboardEinbauen();
+        const box = $("dash-sr-notices"); if (!box || typeof ALL_PROFILES === "undefined") return;
+        const p = ALL_PROFILES[dashKey()]; if (!p) { box.innerHTML = ""; return; }
+        const ft = (typeof faelligText === "function") ? faelligText : () => "";
+        let html = offeneSchriftlich(p).map(t => `<div class="flex items-center justify-between gap-2 bg-white/5 rounded-lg px-2.5 py-2">
+<span class="text-[11px] font-bold text-sky-200 min-w-0 truncate">Offen: ${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1}${ft(t)}</span>
+<button type="button" onclick="srZuruecknehmen('${esc(t.id)}')" class="text-[10px] font-black text-gray-400 hover:text-white shrink-0">✕ Zurücknehmen</button></div>`).join("");
+        (p.srNotices || []).forEach((n, i) => { if (n.seen) return; html += `<div class="flex items-start justify-between gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-2.5 py-2">
+<div class="text-[11px] font-bold text-emerald-200">Fertig: ${esc(n.title)}${n.sterne ? " · " + "★".repeat(n.sterne) : ""}</div><button type="button" class="text-[10px] font-black text-gray-400" onclick="srNoticeOk(${i})">OK</button></div>`; });
+        box.innerHTML = html;
+        const s = $("dash-sr-sterne"); if (s) s.innerHTML = sterneHtml(p);
+    }
+    Object.assign(window, { srDashToggle, srZuweisen, srZuruecknehmen, srNoticeOk, srDashRender });
+
     window.Schriftlich = {
         oeffne, start, zurueck, runde, naechste, taste, tipp, probe, ende, eigene, eigeneLos,
         klasse: (k) => { klasse = k; sfx("tap"); start(); },

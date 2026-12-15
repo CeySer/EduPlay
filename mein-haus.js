@@ -1548,7 +1548,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     });
 
     // ---------------- Läden: Produkte zum Verzieren ----------------
-    const GLASUR = { schoko: ["Schoko", "#7a4a2a"], erdbeere: ["Erdbeere", "#f6aec7"], vanille: ["Vanille", "#fff3d6"], blau: ["Blaubeere", "#7ea8f6"], minze: ["Minze", "#a3dccb"], zitrone: ["Zitrone", "#ffe680"], regenbogen: ["Regenbogen", "url(#mh-regenglasur)"], keine: ["Ohne", "#e2a65f"] };
+    const GLASUR = { schoko: ["Schoko", "#7a4a2a"], erdbeere: ["Erdbeere", "#f6aec7"], vanille: ["Vanille", "#fff3d6"], blau: ["Blaubeere", "#7ea8f6"], minze: ["Minze", "#a3dccb"], zitrone: ["Zitrone", "#ffe680"], karamell: ["Karamell", "#c98b4a"], himbeere: ["Himbeere", "#e6587a"], regenbogen: ["Regenbogen", "url(#mh-regenglasur)"], keine: ["Ohne", "#e2a65f"] };
     const REGEN_DEF = `<defs><linearGradient id="mh-regenglasur" x1="0" x2="1"><stop offset="0" stop-color="#ff8f8f"/><stop offset=".25" stop-color="#ffd86b"/><stop offset=".5" stop-color="#8fe0a0"/><stop offset=".75" stop-color="#8fc0ff"/><stop offset="1" stop-color="#c3a0ff"/></linearGradient></defs>`;
     const F6 = ["#e66a6a", "#ffcf3f", "#5b8def", "#58b487", "#8f7cf0", "#fff"];
     const streusel = (pkte, art) => pkte.map(([x, y], i) => {
@@ -1557,6 +1557,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         if (art === "sterne" && i % 2 === 0) return `<path d="M${x} ${y - 5} L${x + 1.5} ${y - 1.5} L${x + 5} ${y} L${x + 1.5} ${y + 1.5} L${x} ${y + 5} L${x - 1.5} ${y + 1.5} L${x - 5} ${y} L${x - 1.5} ${y - 1.5}Z" fill="${i % 4 ? "#ffcf3f" : "#fff"}"/>`;
         if (art === "herzen" && i % 2 === 0) return `<path d="M${x} ${y + 3} C${x - 6} ${y - 1} ${x - 3} ${y - 5} ${x} ${y - 2} C${x + 3} ${y - 5} ${x + 6} ${y - 1} ${x} ${y + 3}Z" fill="${i % 4 ? "#e66a6a" : "#ef8fb0"}"/>`;
         if (art === "perlen") return `<circle cx="${x}" cy="${y}" r="2" fill="${i % 3 ? "#fff" : "#ffcf3f"}"/>`;
+        if (art === "kokos") return `<rect x="${x - 3}" y="${y - 1}" width="6" height="2.2" rx="1" fill="#fffaf0" transform="rotate(${(i * 53) % 180} ${x} ${y})"/>`;
         return "";
     }).join("");
     const kirscheOben = (x, y) => `<path d="M${x} ${y - 2} Q${x + 2} ${y - 14} ${x + 10} ${y - 18}" stroke="#41976d" stroke-width="2.5" fill="none"/><circle cx="${x}" cy="${y}" r="8" fill="#e66a6a" ${S3}/><circle cx="${x - 3}" cy="${y - 3}" r="2.4" fill="#fff" opacity=".7"/>`;
@@ -1574,9 +1575,10 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         else if (e === "schrift") h += `<path d="M14 34 Q22 22 30 34 T46 30 M54 30 Q62 18 70 30 T86 34" stroke="#fffaf0" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
         else if (e === "glitzer") h += streusel([[24, 26], [50, 14], [78, 28], [70, 52], [30, 52]].map(p => p), "sterne").replace(/#ffcf3f/g, "#fff");
         else if (e === "erdbeere") h += erdbeereBild(50, 14);
+        else if (e === "marshmallow") h += [[28, 26], [46, 18], [64, 20], [78, 32], [62, 50], [36, 50]].map(([x, y], i) => `<rect x="${x - 5}" y="${y - 4}" width="10" height="8" rx="3" fill="${i % 2 ? "#f9c4d6" : "#fffaf0"}" ${S3}/>`).join("");
         return h;
     }
-    const CREME = { rosa: ["Erdbeer-Creme", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#fff3d6"], blau: ["Himmelblau", "#9fd8f7"], minze: ["Minze", "#a3dccb"], lila: ["Lavendel", "#c9b3f0"] };
+    const CREME = { rosa: ["Erdbeer-Creme", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#fff3d6"], blau: ["Himmelblau", "#9fd8f7"], minze: ["Minze", "#a3dccb"], lila: ["Lavendel", "#c9b3f0"], zitrone: ["Zitrone", "#ffe680"], karamell: ["Karamell", "#d9a86c"] };
     function bildTorte([n, c, d]) {
         const f = CREME[c][1], dunkel = c === "schoko" ? "#5a3420" : "#fff", stock = +n || 1;
         let h = `<ellipse cx="60" cy="98" rx="58" ry="8" fill="#e6f4fb" ${S3}/>`, top = 96;
@@ -1593,9 +1595,11 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         else if (d === "streusel") h += streusel(Array.from({ length: 12 }, (_, i) => [60 - 24 + (i * 37) % 48, top + 2 + (i % 3)]), "bunt") + streusel(Array.from({ length: 10 }, (_, i) => [14 + (i * 41) % 92, 70 + (i % 4) * 5]), "bunt");
         else if (d === "herz") h += `<path d="M60 ${top} V${top - 14}" stroke="#83869a" stroke-width="2.5"/>` + herzForm(60, top - 24, 11, "#e66a6a");
         else if (d === "stern") h += `<path d="M60 ${top} V${top - 14}" stroke="#83869a" stroke-width="2.5"/>` + stern5(60, top - 26, 14, "#ffcf3f");
+        else if (d === "blumen") h += [[44, "#ef8fb0"], [60, "#9fd8f7"], [76, "#ffcf3f"]].map(([x, f]) => blume("gerbera", x, top - 6, f)).join("");
+        else if (d === "figur") h += `<g transform="translate(40 ${top - 46}) scale(.4)">${bildKuscheltier(["baer", "braun", "schleife"])}</g>`;
         return h;
     }
-    const SORTE = { erdbeere: ["Erdbeere", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#fff3d6"], pistazie: ["Pistazie", "#b8e0a0"], blaubeere: ["Blaubeere", "#9fb8f7"], mango: ["Mango", "#ffcf6b"] };
+    const SORTE = { erdbeere: ["Erdbeere", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#fff3d6"], pistazie: ["Pistazie", "#b8e0a0"], blaubeere: ["Blaubeere", "#9fb8f7"], mango: ["Mango", "#ffcf6b"], kaugummi: ["Kaugummi", "#7ec8f2"], stracciatella: ["Stracciatella", "#fdf6ea"] };
     function bildEis([b, k1, k2, k3, t]) {
         let h = "";
         if (b === "becher") h += `<path d="M12 70 H68 L60 124 H20Z" fill="#ef8fb0" ${S}/><path d="M16 84 H64 M18 100 H62" stroke="#fff" stroke-width="5" opacity=".7"/>`;
@@ -1607,16 +1611,20 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         else if (t === "schoko") h += `<path d="M${tx - tr + 2} ${ty - 4} Q${tx - tr / 2} ${oben - 2} ${tx} ${oben + 1} Q${tx + tr / 2} ${oben - 2} ${tx + tr - 2} ${ty - 4} L${tx + tr - 4} ${ty + 6} L${tx + tr / 2} ${ty - 2} L${tx + 2} ${ty + 8} L${tx - tr / 2} ${ty} L${tx - tr + 4} ${ty + 6}Z" fill="#5a3420" opacity=".9"/>`;
         else if (t === "streusel") h += streusel(kugeln.flatMap((_, i) => { const [x, y, r] = pos[i]; return [[x - r / 2, y - r / 3], [x + r / 3, y - r / 2], [x, y], [x - r / 4, y + r / 4], [x + r / 2, y + r / 6]]; }), "bunt");
         else if (t === "kirsche") h += kirscheOben(tx, oben - 2);
+        else if (t === "gummi") h += [[-8, -2], [6, -4], [0, -10], [-12, 6], [12, 4]].map(([dx, dy], i) => `<rect x="${tx + dx - 3.5}" y="${oben + 10 + dy}" width="7" height="9" rx="3" fill="${["#e66a6a", "#ffcf3f", "#58b487", "#f2906c", "#9b7ce0"][i]}" ${S3}/>`).join("");
         else if (t === "keks") h += `<rect x="${tx + 2}" y="${oben - 22}" width="9" height="30" rx="2" fill="#f4ca62" ${S3} transform="rotate(20 ${tx + 6} ${oben})"/>`;
         return h;
     }
-    const BELAG = { salami: "Salami", pilze: "Pilze", paprika: "Paprika", oliven: "Oliven", ananas: "Ananas", mais: "Mais", keiner: "Ohne" };
+    const BELAG = { salami: "Salami", pilze: "Pilze", paprika: "Paprika", oliven: "Oliven", ananas: "Ananas", mais: "Mais", schinken: "Schinken", tomate: "Tomaten", basilikum: "Basilikum", keiner: "Ohne" };
     const belagStueck = (b, x, y, i) => {
         if (b === "salami") return `<circle cx="${x}" cy="${y}" r="7" fill="#d14f4f" ${S3}/><circle cx="${x - 2}" cy="${y - 2}" r="1.2" fill="#ffd0c0"/><circle cx="${x + 3}" cy="${y + 2}" r="1.2" fill="#ffd0c0"/>`;
         if (b === "pilze") return `<path d="M${x - 7} ${y} Q${x} ${y - 10} ${x + 7} ${y}Z M${x - 2} ${y} V${y + 5} H${x + 2} V${y}" fill="#e8dcc8" ${S3}/>`;
         if (b === "paprika") return `<path d="M${x - 7} ${y + 3} Q${x} ${y - 8} ${x + 7} ${y + 3}" stroke="${i % 2 ? "#58b487" : "#e66a6a"}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
         if (b === "oliven") return `<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="#3d2b29" stroke-width="3"/>`;
         if (b === "ananas") return `<path d="M${x - 5} ${y + 4} L${x} ${y - 6} L${x + 5} ${y + 4}Z" fill="#ffd84d" ${S3}/>`;
+        if (b === "schinken") return `<path d="M${x - 7} ${y - 5} L${x + 6} ${y - 6} L${x + 7} ${y + 5} L${x - 6} ${y + 6}Z" fill="#f6aec7" ${S3}/>`;
+        if (b === "tomate") return `<circle cx="${x}" cy="${y}" r="6.5" fill="#e04f3f" ${S3}/><circle cx="${x - 2}" cy="${y}" r="1.2" fill="#ffe07a"/><circle cx="${x + 2}" cy="${y + 2}" r="1.2" fill="#ffe07a"/>`;
+        if (b === "basilikum") return `<path d="M${x - 6} ${y + 3} Q${x - 4} ${y - 7} ${x + 6} ${y - 4} Q${x + 4} ${y + 6} ${x - 6} ${y + 3}Z" fill="#41976d" ${S3}/>`;
         if (b === "mais") return `<circle cx="${x - 3}" cy="${y}" r="2.5" fill="#ffcf3f"/><circle cx="${x + 3}" cy="${y + 1}" r="2.5" fill="#ffcf3f"/><circle cx="${x}" cy="${y - 4}" r="2.5" fill="#ffcf3f"/>`;
         return "";
     };
@@ -1628,12 +1636,13 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         h += [[38, 40], [54, 38], [76, 32], [76, 56], [56, 66], [34, 66], [92, 52]].map(([x, y], i) => belagStueck(b2, x, y, i + 1)).join("");
         return h;
     }
-    const TEE = { milch: ["Milchtee", "#e3c29b"], erdbeere: ["Erdbeere", "#f6aec7"], matcha: ["Matcha", "#b8e0a0"], taro: ["Taro", "#c9b3f0"], mango: ["Mango", "#ffd27a"], blau: ["Blaue Wolke", "#9fd8f7"] };
+    const TEE = { milch: ["Milchtee", "#e3c29b"], erdbeere: ["Erdbeere", "#f6aec7"], matcha: ["Matcha", "#b8e0a0"], taro: ["Taro", "#c9b3f0"], mango: ["Mango", "#ffd27a"], blau: ["Blaue Wolke", "#9fd8f7"], kokos: ["Kokos", "#f4efe6"], pfirsich: ["Pfirsich", "#ffc8a0"] };
     function bildBubbletea([t, p, d, s]) {
         const f = TEE[t][1], sf = { rosa: "#ef8fb0", blau: "#5b8def", gelb: "#ffcf3f", gruen: "#58b487" }[s] || "#ef8fb0";
         let h = `<path d="M48 ${d === "deckel" ? -18 : -8} L42 98" stroke="${sf}" stroke-width="8" stroke-linecap="round"/><path d="M48 ${d === "deckel" ? -18 : -8} L42 98" stroke="#fff" stroke-width="2" opacity=".5"/>`;
         h += `<path d="M10 12 H70 L62 110 H18Z" fill="${f}" opacity=".92"/>`;
-        if (p !== "keine") h += Array.from({ length: 14 }, (_, i) => `<circle cx="${24 + (i * 13) % 34}" cy="${102 - Math.floor(i / 4) * 7 - (i % 2) * 2}" r="4.2" fill="${p === "bunt" ? F6[i % 5] : p === "glitzer" ? (i % 2 ? "#fff3b0" : "#ffcf3f") : "#3d2b29"}" ${p === "glitzer" ? "" : 'stroke="#2a1d1c" stroke-width="1"'}/>`).join("");
+        if (p === "jelly") h += Array.from({ length: 10 }, (_, i) => `<rect x="${22 + (i * 11) % 34}" y="${98 - Math.floor(i / 4) * 8}" width="7" height="7" rx="2" fill="${F6[i % 5]}" opacity=".85" stroke="#3d2b29" stroke-width="1"/>`).join("");
+        else if (p !== "keine") h += Array.from({ length: 14 }, (_, i) => `<circle cx="${24 + (i * 13) % 34}" cy="${102 - Math.floor(i / 4) * 7 - (i % 2) * 2}" r="4.2" fill="${p === "bunt" ? F6[i % 5] : p === "glitzer" ? (i % 2 ? "#fff3b0" : "#ffcf3f") : "#3d2b29"}" ${p === "glitzer" ? "" : 'stroke="#2a1d1c" stroke-width="1"'}/>`).join("");
         h += `<path d="M10 12 H70 L62 110 H18Z" fill="none" ${S}/><path d="M18 22 L24 96" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>`;
         h += herzForm(40, 56, 6, "#fffaf0");
         if (d === "deckel") h += `<path d="M6 12 Q40 -14 74 12Z" fill="#e6f4fb" opacity=".8" ${S3}/>`;
@@ -1641,9 +1650,9 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         else if (d === "obst") h += erdbeereBild(64, 8, 1.1);
         return h;
     }
-    const SCHICHT = { kaese: "Käse", salat: "Salat", tomate: "Tomate", gurke: "Gurke", ei: "Spiegelei", zwiebel: "Zwiebel", keiner: "Ohne" };
+    const SCHICHT = { kaese: "Käse", salat: "Salat", tomate: "Tomate", gurke: "Gurke", ei: "Spiegelei", zwiebel: "Zwiebel", bacon: "Bacon", pilze: "Pilze", keiner: "Ohne" };
     function bildBurger([b, n, s1, s2]) {
-        const bf = { sesam: "#e8a85a", normal: "#d99a4e", bunt: "#f6aec7" }[b] || "#e8a85a";
+        const bf = { sesam: "#e8a85a", normal: "#d99a4e", bunt: "#f6aec7", vollkorn: "#a8693d" }[b] || "#e8a85a";
         let h = "", y = 100;
         const lage = (art) => {
             if (art === "patty") { y -= 13; return `<rect x="10" y="${y}" width="90" height="13" rx="6" fill="#7a4a2a" ${S3}/><path d="M18 ${y + 5} h8 M36 ${y + 8} h10 M58 ${y + 5} h8 M76 ${y + 8} h10" stroke="#5a3420" stroke-width="2"/>`; }
@@ -1652,6 +1661,8 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
             if (art === "tomate") { y -= 8; return [22, 44, 66, 88].map(x => `<ellipse cx="${x}" cy="${y + 4}" rx="12" ry="5" fill="#e66a6a" ${S3}/>`).join(""); }
             if (art === "gurke") { y -= 7; return [24, 46, 68, 88].map(x => `<ellipse cx="${x}" cy="${y + 3}" rx="10" ry="4" fill="#58b487" ${S3}/><ellipse cx="${x}" cy="${y + 3}" rx="6" ry="2" fill="#b8e0a0"/>`).join(""); }
             if (art === "ei") { y -= 9; return `<path d="M14 ${y + 9} Q20 ${y - 2} 40 ${y + 2} Q56 ${y - 4} 70 ${y + 2} Q92 ${y - 2} 96 ${y + 9}Z" fill="#fffaf0" ${S3}/><ellipse cx="55" cy="${y + 4}" rx="10" ry="5" fill="#ffcf3f" ${S3}/>`; }
+            if (art === "bacon") { y -= 7; return `<path d="M10 ${y + 3} q10 -6 20 0 t20 0 t20 0 t20 0 t18 0 v4 q-9 6 -18 0 t-20 0 t-20 0 t-20 0 t-20 0Z" fill="#c0392b" ${S3}/>`; }
+            if (art === "pilze") { y -= 7; return [26, 46, 66, 86].map(x => `<path d="M${x - 9} ${y + 6} Q${x} ${y - 4} ${x + 9} ${y + 6}Z" fill="#e8dcc8" ${S3}/>`).join(""); }
             if (art === "zwiebel") { y -= 6; return [26, 50, 74].map(x => `<ellipse cx="${x}" cy="${y + 3}" rx="11" ry="4" fill="none" stroke="#b46fc6" stroke-width="3"/>`).join(""); }
             return "";
         };
@@ -1664,17 +1675,18 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         h += `<path d="M24 ${y - 28} Q36 ${y - 36} 50 ${y - 36}" stroke="#fff" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>`;
         return h;
     }
-    const BLUME = { rose: "Rosen", tulpe: "Tulpen", sonne: "Sonnenblumen", gerbera: "Gerbera", margerite: "Margeriten" };
-    const BFARBE = { rot: ["Rot", "#e66a6a"], rosa: ["Rosa", "#f6aec7"], gelb: ["Gelb", "#ffcf3f"], lila: ["Lila", "#b49af0"], weiss: ["Weiß", "#fffaf0"], orange: ["Orange", "#f2906c"] };
+    const BLUME = { rose: "Rosen", tulpe: "Tulpen", sonne: "Sonnenblumen", gerbera: "Gerbera", margerite: "Margeriten", lilie: "Lilien" };
+    const BFARBE = { rot: ["Rot", "#e66a6a"], rosa: ["Rosa", "#f6aec7"], gelb: ["Gelb", "#ffcf3f"], lila: ["Lila", "#b49af0"], weiss: ["Weiß", "#fffaf0"], orange: ["Orange", "#f2906c"], blau: ["Blau", "#7ea8f6"] };
     const blume = (art, x, y, f) => {
         if (art === "rose") return `<circle cx="${x}" cy="${y}" r="10" fill="${f}" ${S3}/><path d="M${x - 5} ${y} q5 -6 9 0 q-2 5 -6 3 q-2 -3 1 -4" stroke="${K}" stroke-width="1.6" fill="none" opacity=".6"/>`;
         if (art === "tulpe") return `<path d="M${x - 9} ${y - 8} L${x - 4} ${y - 2} L${x} ${y - 10} L${x + 4} ${y - 2} L${x + 9} ${y - 8} Q${x + 10} ${y + 8} ${x} ${y + 9} Q${x - 10} ${y + 8} ${x - 9} ${y - 8}Z" fill="${f}" ${S3}/>`;
+        if (art === "lilie") return stern5(x, y, 12, f) + `<circle cx="${x}" cy="${y}" r="2.5" fill="#f2906c"/>`;
         if (art === "sonne") return Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<ellipse cx="${x + Math.cos(a) * 9}" cy="${y + Math.sin(a) * 9}" rx="5" ry="3" fill="#ffcf3f" transform="rotate(${i * 36} ${x + Math.cos(a) * 9} ${y + Math.sin(a) * 9})"/>`; }).join("") + `<circle cx="${x}" cy="${y}" r="6.5" fill="#7a4a2a" ${S3}/>`;
         const pf = art === "margerite" ? "#fffaf0" : f;
         return Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `<ellipse cx="${x + Math.cos(a) * 7}" cy="${y + Math.sin(a) * 7}" rx="5" ry="3" fill="${pf}" stroke="${K}" stroke-width="1.2" transform="rotate(${i * 45} ${x + Math.cos(a) * 7} ${y + Math.sin(a) * 7})"/>`; }).join("") + `<circle cx="${x}" cy="${y}" r="4.5" fill="#ffcf3f" ${S3}/>`;
     };
     function bildStrauss([a, f, n, p]) {
-        const fc = BFARBE[f][1], pc = { kraft: "#d9b48a", rosa: "#f6aec7", blau: "#9fd8f7", lila: "#c9b3f0" }[p] || "#d9b48a";
+        const fc = BFARBE[f][1], pc = { kraft: "#d9b48a", rosa: "#f6aec7", blau: "#9fd8f7", lila: "#c9b3f0", gruen: "#a3dccb" }[p] || "#d9b48a";
         let h = [[50, 26], [36, 32], [64, 32], [44, 44], [58, 46]].map(([x, y]) => `<path d="M${x} ${y} L50 120" stroke="#58b487" stroke-width="3"/>`).join("");
         if (n === "schleier") h += [[24, 30], [28, 16], [76, 30], [72, 16], [40, 8], [60, 8], [50, 2], [20, 46], [80, 46]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff" ${S3}/>`).join("");
         else if (n === "lavendel") h += [[22, 34], [78, 34], [30, 14], [70, 14]].map(([x, y]) => `<path d="M${x} ${y + 24} V${y}" stroke="#58b487" stroke-width="2"/>${[0, 5, 10, 15].map(d => `<ellipse cx="${x}" cy="${y + d}" rx="3" ry="2.4" fill="#9b7ce0"/>`).join("")}`).join("");
@@ -1685,7 +1697,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         h += `<path d="M50 92 Q36 82 34 92 Q36 102 50 92 Q64 82 66 92 Q64 102 50 92Z" fill="${sc}" ${S3}/><path d="M48 94 L42 110 M52 94 L58 110" stroke="${sc}" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="92" r="3.5" fill="${sc}" ${S3}/>`;
         return h;
     }
-    const LACK = { rot: ["Rot", "#e04f5f"], rosa: ["Rosa", "#f6aec7"], lila: ["Lila", "#a98bf0"], blau: ["Blau", "#5b8def"], tuerkis: ["Türkis", "#5fd0c4"], gelb: ["Gelb", "#ffd84d"], gold: ["Gold", "#e8b33f"], schwarz: ["Schwarz", "#3d2b29"] };
+    const LACK = { rot: ["Rot", "#e04f5f"], rosa: ["Rosa", "#f6aec7"], lila: ["Lila", "#a98bf0"], blau: ["Blau", "#5b8def"], tuerkis: ["Türkis", "#5fd0c4"], gelb: ["Gelb", "#ffd84d"], gold: ["Gold", "#e8b33f"], schwarz: ["Schwarz", "#3d2b29"], mint: ["Mint", "#a3dccb"], orange: ["Orange", "#f2906c"] };
     function bildNaegel([l, m, x]) {
         const lf = LACK[l][1], hell = l === "gelb" || l === "rosa" ? "#8f7cf0" : "#fff";
         const finger = [[30, 14], [48, 6], [66, 8], [84, 20]];
@@ -1699,6 +1711,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
             else if (m === "streifen") n += `<path d="M${nx - 5} ${ny + 10} L${nx + 5} ${ny + 4}" stroke="${hell}" stroke-width="2.4"/>`;
             else if (m === "herz") n += herzForm(nx, ny + 8, 2.6, hell).replace(S3, "");
             else if (m === "glitzer") n += `<circle cx="${nx - 2}" cy="${ny + 4}" r="1" fill="#fff"/><circle cx="${nx + 2}" cy="${ny + 8}" r="1.3" fill="#fff"/><circle cx="${nx - 1}" cy="${ny + 12}" r="1" fill="#fff"/><circle cx="${nx + 3}" cy="${ny + 3}" r=".8" fill="#fff"/>`;
+            else if (m === "sterne") n += `<path d="M${nx} ${ny + 4} l1.2 2.6 l2.8 .3 l-2.1 1.9 l.6 2.8 l-2.5 -1.4 l-2.5 1.4 l.6 -2.8 l-2.1 -1.9 l2.8 -.3Z" fill="${hell}"/>`;
             else if (m === "french") n += `<path d="M${nx - 6} ${ny + 6} Q${nx} ${ny + 2} ${nx + 6} ${ny + 6} V${ny + 6} A6 6 0 0 0 ${nx - 6} ${ny + 6}Z" fill="#fffaf0"/>`;
             if (i === 2 && x !== "keine") n += x === "stern" ? stern5(nx, ny + 7, 4.5, "#ffcf3f") : x === "herz" ? herzForm(nx, ny + 8, 3.4, "#e66a6a") : x === "stein" ? `<path d="M${nx} ${ny + 3} L${nx + 4} ${ny + 7} L${nx} ${ny + 11} L${nx - 4} ${ny + 7}Z" fill="#bfe6fb" ${S3}/>` : `<circle cx="${nx}" cy="${ny + 7}" r="2" fill="#ffcf3f"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${nx + Math.cos(a * Math.PI / 180) * 3.6}" cy="${ny + 7 + Math.sin(a * Math.PI / 180) * 3.6}" r="2" fill="#fff"/>`).join("")}`;
             h += r ? `<g transform="rotate(${r} ${nx} ${ny + 7})">${n}</g>` : n;
@@ -1708,14 +1721,14 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     const opt = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v : [v]]));
     const MIT_OHNE = (o, ohne) => ({ ...o, keine: [ohne || "Keine"] });
     const PRODUKTE = {
-        d: { name: "Donut", titel: "Donut verzieren", vb: [0, -20, 100, 98], bild: bildDonut, reihen: [["🍫 Glasur", GLASUR], ["🌈 Streusel", opt({ bunt: "Bunte Streusel", schoko: "Schokoraspel", sterne: "Sterne", herzen: "Herzen", perlen: "Zuckerperlen", keine: "Ohne" })], ["🍒 Extra", opt({ kirsche: "Kirsche", smarties: "Schokolinsen", schrift: "Zuckerschrift", glitzer: "Glitzer", erdbeere: "Erdbeere", keine: "Ohne" })]], start: ["erdbeere", "bunt", "keine"] },
-        t: { name: "Torte", titel: "Torte backen", vb: [0, -50, 120, 156], bild: bildTorte, reihen: [["🎂 Stockwerke", opt({ 1: "1 Stock", 2: "2 Stöcke", 3: "3 Stöcke" })], ["🍰 Creme", CREME], ["🕯️ Deko", opt({ kerzen: "Kerzen", erdbeeren: "Erdbeeren", streusel: "Streusel", herz: "Herz", stern: "Stern", keine: "Ohne" })]], start: ["2", "rosa", "kerzen"] },
-        e: { name: "Eis", titel: "Eis zusammenstellen", vb: [0, -28, 80, 160], bild: bildEis, reihen: [["🍦 Waffel oder Becher", opt({ waffel: "Waffel", becher: "Becher" })], ["1. Kugel", SORTE], ["2. Kugel", MIT_OHNE(SORTE)], ["3. Kugel", MIT_OHNE(SORTE)], ["🍒 Topping", opt({ sahne: "Sahne", schoko: "Schokosoße", streusel: "Streusel", kirsche: "Kirsche", keks: "Keks", keine: "Ohne" })]], start: ["waffel", "erdbeere", "vanille", "keine", "sahne"] },
+        d: { name: "Donut", titel: "Donut verzieren", vb: [0, -20, 100, 98], bild: bildDonut, reihen: [["🍫 Glasur", GLASUR], ["🌈 Streusel", opt({ bunt: "Bunte Streusel", schoko: "Schokoraspel", sterne: "Sterne", herzen: "Herzen", perlen: "Zuckerperlen", kokos: "Kokosraspel", keine: "Ohne" })], ["🍒 Extra", opt({ kirsche: "Kirsche", smarties: "Schokolinsen", schrift: "Zuckerschrift", glitzer: "Glitzer", erdbeere: "Erdbeere", marshmallow: "Marshmallows", keine: "Ohne" })]], start: ["erdbeere", "bunt", "keine"] },
+        t: { name: "Torte", titel: "Torte backen", vb: [0, -50, 120, 156], bild: bildTorte, reihen: [["🎂 Stockwerke", opt({ 1: "1 Stock", 2: "2 Stöcke", 3: "3 Stöcke" })], ["🍰 Creme", CREME], ["🕯️ Deko", opt({ kerzen: "Kerzen", erdbeeren: "Erdbeeren", streusel: "Streusel", herz: "Herz", stern: "Stern", blumen: "Zuckerblumen", figur: "Teddy-Figur", keine: "Ohne" })]], start: ["2", "rosa", "kerzen"] },
+        e: { name: "Eis", titel: "Eis zusammenstellen", vb: [0, -28, 80, 160], bild: bildEis, reihen: [["🍦 Waffel oder Becher", opt({ waffel: "Waffel", becher: "Becher" })], ["1. Kugel", SORTE], ["2. Kugel", MIT_OHNE(SORTE)], ["3. Kugel", MIT_OHNE(SORTE)], ["🍒 Topping", opt({ sahne: "Sahne", schoko: "Schokosoße", streusel: "Streusel", kirsche: "Kirsche", keks: "Keks", gummi: "Gummibärchen", keine: "Ohne" })]], start: ["waffel", "erdbeere", "vanille", "keine", "sahne"] },
         p: { name: "Pizza", titel: "Pizza belegen", vb: [0, 0, 120, 104], bild: bildPizza, reihen: [["🍅 Soße", opt({ tomate: ["Tomate", "#e0543f"], pesto: ["Pesto", "#6fae4a"], weiss: ["Sahne", "#fff3d6"] })], ["🍕 Belag", opt(BELAG)], ["➕ Extra-Belag", opt(BELAG)]], start: ["tomate", "salami", "pilze"] },
-        b: { name: "Bubble-Tea", titel: "Bubble-Tea mixen", vb: [0, -24, 80, 138], bild: bildBubbletea, reihen: [["🧋 Tee", TEE], ["⚫ Perlen", opt({ tapioka: "Tapioka", bunt: "Bunte Perlen", glitzer: "Glitzer-Perlen", keine: "Ohne" })], ["🎩 Oben drauf", opt({ deckel: "Deckel", sahne: "Sahnehaube", obst: "Erdbeere", keine: "Ohne" })], ["🥤 Strohhalm", opt({ rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gelb: ["Gelb", "#ffcf3f"], gruen: ["Grün", "#58b487"] })]], start: ["milch", "tapioka", "deckel", "rosa"] },
-        g: { name: "Burger", titel: "Burger stapeln", vb: [0, -20, 110, 122], bild: bildBurger, reihen: [["🍞 Brötchen", opt({ sesam: "Sesam", normal: "Normal", bunt: "Rosa Brötchen" })], ["🥩 Fleisch", opt({ 1: "1 Scheibe", 2: "2 Scheiben", 3: "3 Scheiben" })], ["🥬 Unten", opt(SCHICHT)], ["🧀 Oben", opt(SCHICHT)]], start: ["sesam", "1", "salat", "kaese"] },
-        s: { name: "Blumenstrauß", titel: "Strauß binden", vb: [0, -6, 100, 132], bild: bildStrauss, reihen: [["🌹 Blumen", opt(BLUME)], ["🎨 Farbe", BFARBE], ["🌿 Dazu", opt({ schleier: "Schleierkraut", lavendel: "Lavendel", gruen: "Blätter", keine: "Ohne" })], ["🎀 Papier", opt({ kraft: ["Braun", "#d9b48a"], rosa: ["Rosa", "#f6aec7"], blau: ["Blau", "#9fd8f7"], lila: ["Lila", "#c9b3f0"] })]], start: ["rose", "rot", "schleier", "kraft"] },
-        n: { name: "Nägel", titel: "Nägel lackieren", vb: [0, 0, 110, 122], bild: bildNaegel, reihen: [["💅 Lack", LACK], ["✨ Muster", opt({ uni: "Einfarbig", punkte: "Punkte", streifen: "Streifen", herz: "Herzchen", glitzer: "Glitzer", french: "Weiße Spitze" })], ["⭐ Sticker", opt({ stern: "Stern", herz: "Herz", stein: "Glitzerstein", blume: "Blume", keine: "Ohne" })]], start: ["rosa", "glitzer", "stern"] }
+        b: { name: "Bubble-Tea", titel: "Bubble-Tea mixen", vb: [0, -24, 80, 138], bild: bildBubbletea, reihen: [["🧋 Tee", TEE], ["⚫ Perlen", opt({ tapioka: "Tapioka", bunt: "Bunte Perlen", glitzer: "Glitzer-Perlen", jelly: "Fruchtwürfel", keine: "Ohne" })], ["🎩 Oben drauf", opt({ deckel: "Deckel", sahne: "Sahnehaube", obst: "Erdbeere", keine: "Ohne" })], ["🥤 Strohhalm", opt({ rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gelb: ["Gelb", "#ffcf3f"], gruen: ["Grün", "#58b487"] })]], start: ["milch", "tapioka", "deckel", "rosa"] },
+        g: { name: "Burger", titel: "Burger stapeln", vb: [0, -20, 110, 122], bild: bildBurger, reihen: [["🍞 Brötchen", opt({ sesam: "Sesam", normal: "Normal", vollkorn: "Vollkorn", bunt: "Rosa Brötchen" })], ["🥩 Fleisch", opt({ 1: "1 Scheibe", 2: "2 Scheiben", 3: "3 Scheiben" })], ["🥬 Unten", opt(SCHICHT)], ["🧀 Oben", opt(SCHICHT)]], start: ["sesam", "1", "salat", "kaese"] },
+        s: { name: "Blumenstrauß", titel: "Strauß binden", vb: [0, -6, 100, 132], bild: bildStrauss, reihen: [["🌹 Blumen", opt(BLUME)], ["🎨 Farbe", BFARBE], ["🌿 Dazu", opt({ schleier: "Schleierkraut", lavendel: "Lavendel", gruen: "Blätter", keine: "Ohne" })], ["🎀 Papier", opt({ kraft: ["Braun", "#d9b48a"], rosa: ["Rosa", "#f6aec7"], blau: ["Blau", "#9fd8f7"], lila: ["Lila", "#c9b3f0"], gruen: ["Grün", "#a3dccb"] })]], start: ["rose", "rot", "schleier", "kraft"] },
+        n: { name: "Nägel", titel: "Nägel lackieren", vb: [0, 0, 110, 122], bild: bildNaegel, reihen: [["💅 Lack", LACK], ["✨ Muster", opt({ uni: "Einfarbig", punkte: "Punkte", streifen: "Streifen", herz: "Herzchen", glitzer: "Glitzer", french: "Weiße Spitze", sterne: "Sternchen" })], ["⭐ Sticker", opt({ stern: "Stern", herz: "Herz", stein: "Glitzerstein", blume: "Blume", keine: "Ohne" })]], start: ["rosa", "glitzer", "stern"] }
     };
     function produktTeile(code) { const [typ, ...v] = String(code || "d").split(":"); const P = PRODUKTE[typ] || PRODUKTE.d; return [typ in PRODUKTE ? typ : "d", P.start.map((s, i) => (v[i] && P.reihen[i][1][v[i]]) ? v[i] : s)]; }
     function produktBild(code) { const [typ, v] = produktTeile(code); return PRODUKTE[typ].bild(v); }
@@ -1864,6 +1877,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         if (o === "banane") return `<circle cx="${x}" cy="${y}" r="6" fill="#fff3b0" ${S3}/><circle cx="${x}" cy="${y}" r="1.6" fill="#c9a35a"/>`;
         if (o === "erdbeere") return `<path d="M${x - 6} ${y - 3} Q${x} ${y - 8} ${x + 6} ${y - 3} Q${x + 5} ${y + 6} ${x} ${y + 7} Q${x - 5} ${y + 6} ${x - 6} ${y - 3}Z" fill="#e66a6a" ${S3}/><circle cx="${x - 2}" cy="${y}" r=".9" fill="#ffe07a"/><circle cx="${x + 2}" cy="${y + 3}" r=".9" fill="#ffe07a"/>`;
         if (o === "blaubeere") return `<circle cx="${x - 3}" cy="${y}" r="3.6" fill="#4a5bb0" ${S3}/><circle cx="${x + 4}" cy="${y + 2}" r="3.6" fill="#5b6bc8" ${S3}/>`;
+        if (o === "mango") return `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" rx="2" fill="#ffbf3f" ${S3} transform="rotate(${i * 25} ${x} ${y})"/>`;
         if (o === "kiwi") return `<circle cx="${x}" cy="${y}" r="6.5" fill="#8ccf5a" ${S3}/><circle cx="${x}" cy="${y}" r="2.4" fill="#fffaf0"/>${[0, 60, 120, 180, 240, 300].map(a => `<circle cx="${x + Math.cos(a * Math.PI / 180) * 4}" cy="${y + Math.sin(a * Math.PI / 180) * 4}" r=".8" fill="#3d2b29"/>`).join("")}`;
         return "";
     };
@@ -1878,6 +1892,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         h += pos.map(([x, y], i) => obstStueck(sorten[i % sorten.length], x, y, i)).join("");
         if (t === "kokos") h += [[24, 34], [44, 40], [60, 36], [80, 42], [36, 30], [70, 28], [50, 46]].map(([x, y], i) => `<rect x="${x - 3}" y="${y - 1}" width="6" height="2.4" rx="1" fill="#fffaf0" transform="rotate(${i * 40} ${x} ${y})"/>`).join("");
         else if (t === "honig") h += `<path d="M18 36 Q30 30 40 38 T62 36 T90 38" stroke="#f5b301" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>`;
+        else if (t === "schoko") h += [[22, 34], [38, 42], [58, 36], [76, 42], [90, 36], [48, 30], [68, 30]].map(([x, y]) => `<rect x="${x - 3}" y="${y - 3}" width="6" height="6" rx="1" fill="#5a3420"/>`).join("");
         else if (t === "chia") h += Array.from({ length: 22 }, (_, i) => `<circle cx="${18 + (i * 37) % 74}" cy="${30 + (i * 13) % 18}" r=".9" fill="#2a1d1c"/>`).join("");
         h += `<path d="M14 42 Q55 60 96 42" stroke="#fff" stroke-width="2" fill="none" opacity=".25"/>`;
         return h;
@@ -1891,14 +1906,16 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         else if (g === "wasser") h += `<path d="M66 20 Q66 12 72 10 V4 H78 V10 Q84 12 84 20 V56 H66Z" fill="#bfe6fb" ${S3}/><rect x="66" y="30" width="18" height="8" fill="#5b8def"/>`;
         if (e === "brot") h += `<path d="M34 50 Q30 26 48 24 Q66 26 62 50Z" fill="#d99a4e" ${S3}/><path d="M40 32 l6 4 M48 30 l6 4" stroke="#a8693d" stroke-width="2"/>`;
         else if (e === "kaese") h += `<path d="M30 50 L58 34 L62 50Z" fill="#ffcf3f" ${S3}/><circle cx="50" cy="44" r="2.4" fill="#e8b33f"/>`;
+        else if (e === "eier") h += `<rect x="28" y="36" width="34" height="16" rx="3" fill="#c9a37a" ${S3}/>` + [34, 45, 56].map(x => `<ellipse cx="${x}" cy="34" rx="5" ry="7" fill="#fffaf0" ${S3}/>`).join("");
         else if (e === "schoko") h += `<rect x="34" y="22" width="24" height="30" rx="2" fill="#8a5530" ${S3}/><rect x="34" y="34" width="24" height="10" fill="#ef8fb0"/>`;
         h += kartonKorb(kf);
         if (o === "apfel") h += `<circle cx="34" cy="56" r="10" fill="#e66a6a" ${S3}/><path d="M34 46 l2 -5" stroke="#41976d" stroke-width="2"/><circle cx="96" cy="58" r="9" fill="#8ccf5a" ${S3}/>`;
         else if (o === "banane") h += `<path d="M22 50 Q40 70 64 52 Q42 62 26 46Z" fill="#ffe07a" ${S3}/>`;
+        else if (o === "erdbeeren") h += [[30, 56], [42, 60], [90, 58]].map(([x, y]) => erdbeereBild(x, y, 0.9)).join("");
         else if (o === "trauben") h += [[90, 46], [98, 46], [94, 53], [86, 53], [102, 53], [94, 60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#9b7ce0" ${S3}/>`).join("");
         return h;
     }
-    const TIERFARBE = { braun: ["Braun", "#b07a4f"], rosa: ["Rosa", "#f6aec7"], weiss: ["Weiß", "#fffaf0"], blau: ["Blau", "#9fc4ec"], lila: ["Lila", "#c9b3f0"], gelb: ["Gelb", "#ffe680"] };
+    const TIERFARBE = { braun: ["Braun", "#b07a4f"], rosa: ["Rosa", "#f6aec7"], weiss: ["Weiß", "#fffaf0"], blau: ["Blau", "#9fc4ec"], lila: ["Lila", "#c9b3f0"], gelb: ["Gelb", "#ffe680"], gruen: ["Grün", "#a3dccb"] };
     function bildKuscheltier([t, f, a]) {
         const c = TIERFARBE[f][1], hell = "#fffaf0";
         let ohren = "";
@@ -1906,6 +1923,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         else if (t === "hase") ohren = `<ellipse cx="38" cy="0" rx="8" ry="22" fill="${c}" ${S}/><ellipse cx="62" cy="0" rx="8" ry="22" fill="${c}" ${S}/><ellipse cx="38" cy="2" rx="3.5" ry="14" fill="#f6aec7"/><ellipse cx="62" cy="2" rx="3.5" ry="14" fill="#f6aec7"/>`;
         else if (t === "katze") ohren = `<path d="M26 26 L28 4 L44 18Z M74 26 L72 4 L56 18Z" fill="${c}" ${S}/>`;
         else if (t === "panda") ohren = `<circle cx="30" cy="18" r="10" fill="#3d2b29" ${S}/><circle cx="70" cy="18" r="10" fill="#3d2b29" ${S}/>`;
+        else if (t === "hund") ohren = `<ellipse cx="24" cy="36" rx="9" ry="18" fill="#8a5530" ${S} transform="rotate(20 24 36)"/><ellipse cx="76" cy="36" rx="9" ry="18" fill="#8a5530" ${S} transform="rotate(-20 76 36)"/>`;
         else if (t === "einhorn") ohren = `<path d="M30 22 L32 8 L42 18Z M70 22 L68 8 L58 18Z" fill="${c}" ${S3}/><path d="M44 18 L50 -10 L56 18Z" fill="#ffcf3f" ${S3}/><path d="M46 10 L54 6 M47 2 L53 -1" stroke="#e8b33f" stroke-width="1.5"/>`;
         let h = ohren + `<ellipse cx="50" cy="84" rx="30" ry="24" fill="${c}" ${S}/><ellipse cx="50" cy="88" rx="16" ry="14" fill="${hell}" opacity=".6"/>`;
         h += `<ellipse cx="22" cy="78" rx="9" ry="13" fill="${c}" ${S} transform="rotate(25 22 78)"/><ellipse cx="78" cy="78" rx="9" ry="13" fill="${c}" ${S} transform="rotate(-25 78 78)"/><ellipse cx="34" cy="104" rx="11" ry="7" fill="${c}" ${S}/><ellipse cx="66" cy="104" rx="11" ry="7" fill="${c}" ${S}/>`;
@@ -1917,6 +1935,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         if (a === "schleife") h += `<path d="M50 64 L36 56 V72Z M50 64 L64 56 V72Z" fill="#e66a6a" ${S3}/><circle cx="50" cy="64" r="4" fill="#d14f4f" ${S3}/>`;
         else if (a === "muetze") h += `<path d="M26 24 Q30 2 50 2 Q70 2 74 24Z" fill="#5b8def" ${S3}/><rect x="24" y="20" width="52" height="8" rx="4" fill="#fffaf0" ${S3}/><circle cx="50" cy="0" r="6" fill="#fffaf0" ${S3}/>`;
         else if (a === "schal") h += `<path d="M28 60 Q50 70 72 60 L72 68 Q50 78 28 68Z" fill="#e66a6a" ${S3}/><path d="M62 66 L66 88 L58 88 L56 68" fill="#e66a6a" ${S3}/><path d="M34 63 v6 M42 65 v6 M50 66 v6 M58 65 v6" stroke="#fff" stroke-width="2"/>`;
+        else if (a === "brille") h += `<circle cx="41" cy="37" r="8" fill="#fff" fill-opacity=".25" stroke="${K}" stroke-width="2.5"/><circle cx="59" cy="37" r="8" fill="#fff" fill-opacity=".25" stroke="${K}" stroke-width="2.5"/><path d="M49 37 H51" stroke="${K}" stroke-width="2.5"/>`;
         else if (a === "krone") h += `<path d="M34 16 L34 2 L42 10 L50 -2 L58 10 L66 2 L66 16Z" fill="#ffcf3f" ${S3}/><circle cx="50" cy="10" r="2.4" fill="#e66a6a"/>`;
         return h;
     }
@@ -1931,13 +1950,15 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         if (d === "fahne") h += xs.map((x, i) => { const top = 56 - (hs[i] || 38) - (f === "rund" ? 14 : 8); return `<path d="M${x} ${top} V${top - 20}" stroke="${K}" stroke-width="2"/><path d="M${x} ${top - 20} L${x + 14} ${top - 15} L${x} ${top - 10}Z" fill="${F6[i % 5]}" ${S3}/>`; }).join("");
         else if (d === "muscheln") h += [[34, 74], [54, 70], [92, 74], [108, 82]].map(([x, y]) => `<path d="M${x - 6} ${y + 4} Q${x} ${y - 6} ${x + 6} ${y + 4}Z" fill="#f6aec7" ${S3}/><path d="M${x} ${y + 4} V${y - 2} M${x - 3} ${y + 4} L${x - 2} ${y} M${x + 3} ${y + 4} L${x + 2} ${y}" stroke="${K}" stroke-width="1"/>`).join("");
         else if (d === "seestern") h += stern5(100, 84, 9, "#f2906c") + stern5(30, 86, 7, "#ffcf3f");
+        else if (d === "eimer") h += `<path d="M112 72 H134 L130 98 H116Z" fill="#5b8def" ${S3}/><path d="M114 72 Q123 60 132 72" stroke="${K}" stroke-width="2" fill="none"/><path d="M6 66 L22 94" stroke="#e66a6a" stroke-width="4" stroke-linecap="round"/><path d="M0 58 L12 60 L10 72 L-2 70Z" fill="#e66a6a" ${S3}/>`;
         return h;
     }
-    const RINGFARBE = { rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gelb: ["Gelb", "#ffcf3f"], gruen: ["Grün", "#58b487"], regenbogen: ["Regenbogen", "url(#mh-regenglasur)"] };
+    const RINGFARBE = { rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gelb: ["Gelb", "#ffcf3f"], gruen: ["Grün", "#58b487"], lila: ["Lila", "#b49af0"], regenbogen: ["Regenbogen", "url(#mh-regenglasur)"] };
     function bildRing([f, m, t]) {
         const c = RINGFARBE[f][1];
         let h = REGEN_DEF + `<ellipse cx="60" cy="50" rx="54" ry="26" fill="${c}" ${S}/><ellipse cx="60" cy="48" rx="24" ry="10" fill="#9fd8f7" ${S3}/>`;
         if (m === "punkte") h += [[20, 46], [34, 66], [60, 72], [86, 66], [100, 46], [40, 32], [80, 32]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join("");
+        else if (m === "herzen") h += [[22, 48], [40, 66], [80, 66], [98, 48]].map(([x, y]) => herzForm(x, y, 4, "#fff").replace(S3, "")).join("");
         else if (m === "streifen") h += [26, 46, 74, 94].map(x => `<path d="M${x} ${x < 60 ? 30 : 30} Q${x + 4} 50 ${x} 72" stroke="#fff" stroke-width="5" fill="none" opacity=".85"/>`).join("");
         h += `<path d="M18 40 Q40 26 70 26" stroke="#fff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>`;
         if (t === "ente") h += `<circle cx="100" cy="18" r="13" fill="#ffe07a" ${S}/><path d="M110 20 L122 22 L110 26Z" fill="#f2906c" ${S3}/><circle cx="102" cy="14" r="2.2" fill="${K}"/><path d="M98 30 Q100 40 104 34" stroke="#ffe07a" stroke-width="8"/>`;
@@ -1947,11 +1968,11 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         return h;
     }
     Object.assign(PRODUKTE, {
-        a: { name: "Açaí-Bowl", titel: "Bowl zusammenstellen", vb: [0, 18, 110, 66], bild: bildAcai, reihen: [["🥥 Schale", opt({ kokos: "Kokosschale", weiss: "Weiße Schale", rosa: "Rosa Schale" })], ["🫐 Basis", BASIS], ["🍓 Obst", opt({ banane: "Banane", erdbeere: "Erdbeere", blaubeere: "Blaubeeren", kiwi: "Kiwi", mix: "Alles gemischt" })], ["🥣 Topping", opt({ granola: "Granola", kokos: "Kokosraspel", honig: "Honig", chia: "Chiasamen", keine: "Ohne" })]], start: ["kokos", "acai", "banane", "granola"] },
-        k: { name: "Einkaufskorb", titel: "Einkaufskorb packen", vb: [0, 0, 120, 108], bild: bildKorb, reihen: [["🧺 Korb", opt({ rot: ["Rot", "#e66a6a"], blau: ["Blau", "#5b8def"], gruen: ["Grün", "#58b487"] })], ["🍎 Obst", opt({ apfel: "Äpfel", banane: "Bananen", trauben: "Trauben", keine: "Kein Obst" })], ["🥛 Getränk", opt({ milch: "Milch", saft: "Saft", wasser: "Wasser", keine: "Kein Getränk" })], ["🍞 Noch dazu", opt({ brot: "Brot", kaese: "Käse", schoko: "Schokolade", keine: "Nichts" })]], start: ["rot", "apfel", "milch", "brot"] },
-        z: { name: "Kuscheltier", titel: "Kuscheltier machen", vb: [0, -14, 100, 126], bild: bildKuscheltier, reihen: [["🧸 Tier", opt({ baer: "Bär", hase: "Hase", katze: "Katze", panda: "Panda", einhorn: "Einhorn" })], ["🎨 Farbe", TIERFARBE], ["🎀 Dazu", opt({ schleife: "Schleife", muetze: "Mütze", schal: "Schal", krone: "Krone", keine: "Nichts" })]], start: ["baer", "braun", "schleife"] },
-        y: { name: "Sandburg", titel: "Sandburg bauen", vb: [0, -34, 140, 138], bild: bildSandburg, reihen: [["🏰 Türme", opt({ 1: "1 Turm", 2: "2 Türme", 3: "3 Türme" })], ["🔷 Form", opt({ rund: "Rund", eckig: "Mit Zinnen" })], ["🐚 Deko", opt({ fahne: "Fähnchen", muscheln: "Muscheln", seestern: "Seesterne", keine: "Ohne" })]], start: ["2", "eckig", "fahne"] },
-        w: { name: "Schwimmring", titel: "Schwimmring gestalten", vb: [0, -16, 124, 96], bild: bildRing, reihen: [["🎨 Farbe", RINGFARBE], ["✨ Muster", opt({ uni: "Einfarbig", punkte: "Punkte", streifen: "Streifen" })], ["🦆 Tierkopf", opt({ ente: "Ente", flamingo: "Flamingo", dino: "Dino", einhorn: "Einhorn", keine: "Ohne" })]], start: ["gelb", "punkte", "ente"] }
+        a: { name: "Açaí-Bowl", titel: "Bowl zusammenstellen", vb: [0, 18, 110, 66], bild: bildAcai, reihen: [["🥥 Schale", opt({ kokos: "Kokosschale", weiss: "Weiße Schale", rosa: "Rosa Schale" })], ["🫐 Basis", BASIS], ["🍓 Obst", opt({ banane: "Banane", erdbeere: "Erdbeere", blaubeere: "Blaubeeren", kiwi: "Kiwi", mango: "Mango", mix: "Alles gemischt" })], ["🥣 Topping", opt({ granola: "Granola", kokos: "Kokosraspel", honig: "Honig", chia: "Chiasamen", schoko: "Schokostücke", keine: "Ohne" })]], start: ["kokos", "acai", "banane", "granola"] },
+        k: { name: "Einkaufskorb", titel: "Einkaufskorb packen", vb: [0, 0, 120, 108], bild: bildKorb, reihen: [["🧺 Korb", opt({ rot: ["Rot", "#e66a6a"], blau: ["Blau", "#5b8def"], gruen: ["Grün", "#58b487"] })], ["🍎 Obst", opt({ apfel: "Äpfel", banane: "Bananen", trauben: "Trauben", erdbeeren: "Erdbeeren", keine: "Kein Obst" })], ["🥛 Getränk", opt({ milch: "Milch", saft: "Saft", wasser: "Wasser", keine: "Kein Getränk" })], ["🍞 Noch dazu", opt({ brot: "Brot", kaese: "Käse", schoko: "Schokolade", eier: "Eier", keine: "Nichts" })]], start: ["rot", "apfel", "milch", "brot"] },
+        z: { name: "Kuscheltier", titel: "Kuscheltier machen", vb: [0, -14, 100, 126], bild: bildKuscheltier, reihen: [["🧸 Tier", opt({ baer: "Bär", hase: "Hase", katze: "Katze", panda: "Panda", einhorn: "Einhorn", hund: "Hund" })], ["🎨 Farbe", TIERFARBE], ["🎀 Dazu", opt({ schleife: "Schleife", muetze: "Mütze", schal: "Schal", krone: "Krone", brille: "Brille", keine: "Nichts" })]], start: ["baer", "braun", "schleife"] },
+        y: { name: "Sandburg", titel: "Sandburg bauen", vb: [0, -34, 140, 138], bild: bildSandburg, reihen: [["🏰 Türme", opt({ 1: "1 Turm", 2: "2 Türme", 3: "3 Türme" })], ["🔷 Form", opt({ rund: "Rund", eckig: "Mit Zinnen" })], ["🐚 Deko", opt({ fahne: "Fähnchen", muscheln: "Muscheln", seestern: "Seesterne", eimer: "Eimer & Schaufel", keine: "Ohne" })]], start: ["2", "eckig", "fahne"] },
+        w: { name: "Schwimmring", titel: "Schwimmring gestalten", vb: [0, -16, 124, 96], bild: bildRing, reihen: [["🎨 Farbe", RINGFARBE], ["✨ Muster", opt({ uni: "Einfarbig", punkte: "Punkte", streifen: "Streifen", herzen: "Herzen" })], ["🦆 Tierkopf", opt({ ente: "Ente", flamingo: "Flamingo", dino: "Dino", einhorn: "Einhorn", keine: "Ohne" })]], start: ["gelb", "punkte", "ente"] }
     });
     // ---------------- Neue Läden und Orte draußen ----------------
     LADENLISTE.push(
@@ -2048,6 +2069,51 @@ ${clipBox(20, 14, 280, 64, `<g class="mh-wellen">${[30, 46, 62].map((y, i) => `<
 <g class="mh-springer"><circle cx="118" cy="18" r="9" fill="#f6d2b6" ${S3}/><rect x="112" y="26" width="12" height="9" rx="3" fill="#e66a6a" ${S3}/></g>`,
         spritzpistole: () => `
 <g class="mh-spritze"><path d="M10 26 H70 Q84 26 84 36 V40 H10Z" fill="#58b487" ${S}/><rect x="80" y="30" width="16" height="6" rx="2" fill="#ffcf3f" ${S3}/><path d="M24 40 L18 62 H34 L38 40" fill="#ffcf3f" ${S3}/><rect x="20" y="8" width="30" height="20" rx="6" fill="#7ec8f2" ${S3}/></g>`
+    });
+    // ---------------- Sushi-Laden ----------------
+    const SUSHI_BELAG = { lachs: ["Lachs", "#f2906c"], thunfisch: ["Thunfisch", "#d14f4f"], gurke: ["Gurke", "#8ccf5a"], avocado: ["Avocado", "#b8d96a"], ei: ["Ei (Tamago)", "#ffd84d"], garnele: ["Garnele", "#ffb48a"], tofu: ["Tofu", "#f4efe6"] };
+    function sushiStueck(art, x, y, f) {
+        if (art === "maki") return `<ellipse cx="${x}" cy="${y + 10}" rx="15" ry="7" fill="#2f3b2f" ${S3}/><rect x="${x - 15}" y="${y - 4}" width="30" height="14" fill="#2f3b2f"/><ellipse cx="${x}" cy="${y - 4}" rx="15" ry="7" fill="#fffaf0" stroke="#2f3b2f" stroke-width="4"/><ellipse cx="${x}" cy="${y - 4}" rx="6" ry="3" fill="${f}"/><path d="M${x - 15} ${y - 4} V${y + 10} M${x + 15} ${y - 4} V${y + 10}" stroke="${K}" stroke-width="2.5"/>`;
+        if (art === "nigiri") return `<ellipse cx="${x}" cy="${y + 6}" rx="16" ry="8" fill="#fffaf0" ${S3}/><path d="M${x - 19} ${y + 2} Q${x - 18} ${y - 10} ${x} ${y - 10} Q${x + 18} ${y - 10} ${x + 19} ${y + 2} Q${x} ${y + 6} ${x - 19} ${y + 2}Z" fill="${f}" ${S3}/><path d="M${x - 10} ${y - 6} l6 6 M${x - 2} ${y - 8} l6 6 M${x + 6} ${y - 8} l5 5" stroke="#fff" stroke-width="1.8" opacity=".6"/>`;
+        if (art === "inside") return `<ellipse cx="${x}" cy="${y + 10}" rx="15" ry="7" fill="#fffaf0" ${S3}/><rect x="${x - 15}" y="${y - 4}" width="30" height="14" fill="#fffaf0"/><ellipse cx="${x}" cy="${y - 4}" rx="15" ry="7" fill="#fffaf0" ${S3}/><ellipse cx="${x}" cy="${y - 4}" rx="9" ry="4.5" fill="#2f3b2f"/><ellipse cx="${x}" cy="${y - 4}" rx="5" ry="2.5" fill="${f}"/><path d="M${x - 15} ${y - 4} V${y + 10} M${x + 15} ${y - 4} V${y + 10}" stroke="${K}" stroke-width="2.5"/>${[-9, -3, 4, 10].map((d, i) => `<ellipse cx="${x + d}" cy="${y + 4 + (i % 2) * 4}" rx="1.4" ry=".8" fill="#c9a35a"/>`).join("")}`;
+        // Onigiri
+        return `<path d="M${x} ${y - 16} Q${x + 4} ${y - 16} ${x + 18} ${y + 8} Q${x + 18} ${y + 14} ${x + 12} ${y + 14} H${x - 12} Q${x - 18} ${y + 14} ${x - 18} ${y + 8} Q${x - 4} ${y - 16} ${x} ${y - 16}Z" fill="#fffaf0" ${S3}/><rect x="${x - 8}" y="${y + 2}" width="16" height="12" fill="#2f3b2f"/><circle cx="${x}" cy="${y - 3}" r="3.4" fill="${f}"/>`;
+    }
+    function bildSushi([t, a, b, e]) {
+        const tf = { holz: "#d9a86c", schwarz: "#3d3a40", rot: "#c0392b" }[t] || "#d9a86c", f = SUSHI_BELAG[b][1];
+        let h = t === "holz" ? `<rect x="6" y="44" width="128" height="22" rx="4" fill="${tf}" ${S}/><rect x="18" y="66" width="10" height="8" fill="${tf}" ${S3}/><rect x="112" y="66" width="10" height="8" fill="${tf}" ${S3}/><path d="M12 52 H128 M12 58 H128" stroke="#c48f52" stroke-width="1.5"/>`
+            : `<ellipse cx="70" cy="58" rx="66" ry="16" fill="${tf}" ${S}/><ellipse cx="70" cy="55" rx="54" ry="10" fill="#fff" opacity=".08"/>`;
+        if (e === "wasabi") h += `<path d="M106 46 q4 -10 10 -2 q6 -4 6 4 q-8 4 -16 -2Z" fill="#8ccf5a" ${S3}/><path d="M112 52 q6 -6 14 -2 q-4 6 -14 2Z" fill="#f6aec7" ${S3}/>`;
+        else if (e === "soja") h += `<ellipse cx="118" cy="22" rx="14" ry="6" fill="#fffaf0" ${S3}/><ellipse cx="118" cy="22" rx="10" ry="3.5" fill="#5a3420"/>`;
+        else if (e === "staebchen") h += `<path d="M20 40 L120 16 M22 46 L122 22" stroke="${HOLZ}" stroke-width="4" stroke-linecap="round"/>`;
+        h += [30, 62, 94].map(x => sushiStueck(a, x, 42, f)).join("");
+        if (e === "sesam") h += [24, 34, 56, 66, 88, 100, 46, 78].map((x, i) => `<ellipse cx="${x}" cy="${30 + (i % 3) * 3}" rx="1.6" ry=".9" fill="#fffaf0" stroke="#c9a35a" stroke-width=".6"/>`).join("");
+        return h;
+    }
+    Object.assign(PRODUKTE, {
+        u: { name: "Sushi", titel: "Sushi-Teller machen", vb: [0, 4, 140, 72], bild: bildSushi, reihen: [["🍽️ Teller", opt({ holz: "Holzbrett", schwarz: "Schwarzer Teller", rot: "Roter Teller" })], ["🍣 Sorte", opt({ maki: "Maki", nigiri: "Nigiri", inside: "Inside-Out", onigiri: "Onigiri" })], ["🐟 Füllung", SUSHI_BELAG], ["🥢 Dazu", opt({ sesam: "Sesam", wasabi: "Wasabi & Ingwer", soja: "Sojasoße", staebchen: "Stäbchen", keine: "Nichts" })]], start: ["holz", "maki", "lachs", "staebchen"] }
+    });
+    LADENLISTE.push({ id: "sushiladen", name: "Sushi-Bar", icon: "🍣", produkt: "u", farbe: "#2c3e66", hell: "#eef1f8", schild: "SUSHI", tapete: "sushiwand", boden: "tatami", extra: [["sushiband", 1860, 600], ["reiskocher", 1110, 444], ["winkekatze", 2150, 600], ["laterne_rot", 1600, 120]] });
+    Object.assign(ART, {
+        sushiband: () => `
+<rect x="6" y="60" width="268" height="60" rx="10" fill="#c4c8d2" ${S}/><rect x="16" y="70" width="248" height="26" rx="6" fill="#83869a"/>
+${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240].map((x, i) => `<g transform="translate(${x + 30} 76)"><ellipse cx="0" cy="6" rx="24" ry="7" fill="${["#e66a6a", "#5b8def", "#ffcf3f", "#58b487"][i % 4]}" ${S3}/>${sushiStueck(i % 2 ? "nigiri" : "maki", -8, -4, ["#f2906c", "#8ccf5a", "#ffd84d"][i % 3]).replace(/(\d+(\.\d+)?)/g, m => m)}</g>`).join("")}</g>`)}
+<path d="M10 120 V150 M270 120 V150" stroke="#4a4d5a" stroke-width="8" stroke-linecap="round"/><path d="M16 104 H264" stroke="#fff" stroke-width="3" opacity=".5"/>`,
+        reiskocher: () => `
+<g class="mh-dampf" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M46 22 q-6 -8 0 -16 q6 -8 0 -16"/><path d="M58 24 q-6 -8 0 -16 q6 -8 0 -16"/></g>
+<g class="mh-deckel"><path d="M14 40 Q52 14 90 40Z" fill="#fffaf0" ${S}/><rect x="44" y="20" width="16" height="8" rx="3" fill="#83869a" ${S3}/></g>
+<path d="M12 40 H92 V84 Q92 96 80 96 H24 Q12 96 12 84Z" fill="#fffaf0" ${S}/><rect x="34" y="56" width="36" height="18" rx="4" fill="#4a4d5a" ${S3}/><circle class="mh-lampe l0" cx="44" cy="65" r="3.4" fill="#e66a6a"/><circle cx="58" cy="65" r="3.4" fill="#58b487"/>`,
+        winkekatze: () => `
+<rect x="14" y="96" width="92" height="18" rx="5" fill="#c0392b" ${S}/>
+<ellipse cx="60" cy="74" rx="34" ry="28" fill="#fffaf0" ${S}/><ellipse cx="60" cy="80" rx="12" ry="10" fill="#ffcf3f" ${S3}/><text x="60" y="85" text-anchor="middle" font-size="10" font-weight="900" fill="#c0392b">¥</text>
+<g class="mh-winkarm"><ellipse cx="86" cy="34" rx="9" ry="14" fill="#fffaf0" ${S}/><path d="M80 26 h12" stroke="#f6aec7" stroke-width="3"/></g>
+<path d="M30 30 L34 8 L48 22Z M90 30 L86 8 L72 22Z" fill="#fffaf0" ${S}/><path d="M36 22 L37 13 L44 20Z M84 22 L83 13 L76 20Z" fill="#f6aec7"/>
+<circle cx="60" cy="38" r="26" fill="#fffaf0" ${S}/><path d="M48 36 q4 -4 8 0 M64 36 q4 -4 8 0" stroke="${K}" stroke-width="2.5" fill="none"/><path d="M56 46 q4 3 8 0" stroke="${K}" stroke-width="2" fill="none"/><path d="M38 44 H48 M38 48 L48 46 M82 44 H72 M82 48 L72 46" stroke="${K}" stroke-width="1.3"/><path d="M40 58 Q60 66 80 58" stroke="#c0392b" stroke-width="5" fill="none"/><circle cx="60" cy="62" r="4" fill="#ffcf3f" ${S3}/>`,
+        laterne_rot: () => `
+<path d="M50 0 V98" stroke="#3d2b29" stroke-width="2"/><g transform="translate(0 80)">
+<g class="mh-an"><ellipse cx="50" cy="60" rx="56" ry="58" fill="#ffb3a0" opacity=".3"/></g>
+<rect x="34" y="16" width="32" height="8" rx="2" fill="#3d2b29"/><ellipse cx="50" cy="60" rx="34" ry="38" fill="#e04f3f" ${S}/>${[38, 50, 62, 74, 86].map(y => `<path d="M${50 - Math.sqrt(Math.max(0, 1 - Math.pow((y - 60) / 38, 2))) * 34} ${y} H${50 + Math.sqrt(Math.max(0, 1 - Math.pow((y - 60) / 38, 2))) * 34}" stroke="#b23a2e" stroke-width="2"/>`).join("")}
+<rect x="34" y="96" width="32" height="8" rx="2" fill="#3d2b29"/><path d="M50 104 V122" stroke="#ffcf3f" stroke-width="3"/><g class="mh-aus"><ellipse cx="50" cy="60" rx="34" ry="38" fill="#3d2b29" opacity=".35"/></g></g>`
     });
     const KATALOG = [
         { id: "sofa_blau", gruppe: "moebel", name: "Sofa", art: "sofa", stoff: "blau", kat: "boden", w: 300, h: 160, preis: 0 },
@@ -2409,10 +2475,14 @@ ${clipBox(20, 14, 280, 64, `<g class="mh-wellen">${[30, 46, 62].map((y, i) => `<
         { id: "wasserpilz", aktion: true, dauer: 1300, klang: "plaetschern", gruppe: "l_w", name: "Wasserpilz", art: "wasserpilz", kat: "boden", w: 140, h: 198, preis: 80 },
         { id: "sprungturm", aktion: true, dauer: 1450, fx: "tropfen", fxPos: [0.95, 0.98], fxVerz: 1250, klang: "wusch", gruppe: "l_w", name: "Sprungturm", art: "sprungturm", kat: "boden", w: 140, h: 298, preis: 110 },
         { id: "spritzpistole", aktion: true, dauer: 1000, fx: "tropfen", fxPos: [0.97, 0.5], klang: "zisch", gruppe: "l_w", name: "Wasserspritze", art: "spritzpistole", kat: "deko", w: 100, h: 64, preis: 25, mass: 0.85 },
+        { id: "sushiband", aktion: true, dauer: 1300, klang: "rascheln", gruppe: "l_u", name: "Sushi-Laufband", art: "sushiband", kat: "boden", w: 280, h: 152, preis: 110 },
+        { id: "reiskocher", aktion: true, dauer: 1300, fx: "rauch", fxPos: [0.5, 0.1], klang: "zisch", gruppe: "l_u", name: "Reiskocher", art: "reiskocher", kat: "deko", w: 104, h: 98, preis: 40, oben: 30, mass: 0.75 },
+        { id: "winkekatze", aktion: true, dauer: 1300, fx: "muenzen", fxPos: [0.5, 0.3], fxVerz: 500, klang: "pling", gruppe: "l_u", name: "Winkekatze", art: "winkekatze", kat: "deko", w: 120, h: 116, preis: 40, mass: 0.85 },
+        { id: "laterne_rot", schalt: true, licht: true, gruppe: "l_u", name: "Papierlaterne", art: "laterne_rot", kat: "decke", w: 100, h: 204, preis: 30 },
         ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: ({ y: 1.1, w: 0.95, k: 0.75, z: 0.65 })[t] || 0.5 }))
     ];
     const KAT = Object.fromEntries(KATALOG.map(k => [k.id, k]));
-    const GRUPPEN = [["moebel", "🛋️ Möbel"], ["betten", "🛏️ Betten"], ["tische", "🪑 Tische & TV-Möbel"], ["licht", "💡 Licht & LED"], ["technik", "🎮 Technik"], ["fenster", "🪟 Fenster"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["spass", "🎪 Spaß & Automaten"], ["laden", "🏪 Laden-Einrichtung"], ["l_d", "🍩 Donut-Sachen"], ["l_t", "🎂 Torten-Sachen"], ["l_e", "🍦 Eis-Sachen"], ["l_p", "🍕 Pizza-Sachen"], ["l_b", "🧋 Bubble-Tea-Sachen"], ["l_g", "🍔 Burger-Sachen"], ["l_s", "💐 Blumen-Sachen"], ["l_n", "💅 Nagel-Sachen"], ["l_a", "🥣 Açaí-Sachen"], ["l_k", "🛒 Supermarkt-Sachen"], ["l_z", "🧸 Spielzeug-Sachen"], ["l_y", "🛝 Spielplatz"], ["l_w", "💦 Wasserpark"], ["halloween", "🎃 Halloween"], ["silvester", "🎆 Silvester"], ["weihnachten", "🎄 Weihnachten"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["sport", "🏀 Sport & Klettern"], ["garage", "🔧 Garage"], ["wasser", "🏊 Schwimmbad"], ["musik", "🎵 Musik"], ["weltraum", "🚀 Weltraum"], ["schloss", "🏰 Schloss"], ["praxis", "🩺 Tierarzt"], ["baecker", "🥐 Bäckerei"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
+    const GRUPPEN = [["moebel", "🛋️ Möbel"], ["betten", "🛏️ Betten"], ["tische", "🪑 Tische & TV-Möbel"], ["licht", "💡 Licht & LED"], ["technik", "🎮 Technik"], ["fenster", "🪟 Fenster"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["spass", "🎪 Spaß & Automaten"], ["laden", "🏪 Laden-Einrichtung"], ["l_d", "🍩 Donut-Sachen"], ["l_t", "🎂 Torten-Sachen"], ["l_e", "🍦 Eis-Sachen"], ["l_p", "🍕 Pizza-Sachen"], ["l_b", "🧋 Bubble-Tea-Sachen"], ["l_g", "🍔 Burger-Sachen"], ["l_s", "💐 Blumen-Sachen"], ["l_n", "💅 Nagel-Sachen"], ["l_a", "🥣 Açaí-Sachen"], ["l_k", "🛒 Supermarkt-Sachen"], ["l_z", "🧸 Spielzeug-Sachen"], ["l_y", "🛝 Spielplatz"], ["l_w", "💦 Wasserpark"], ["l_u", "🍣 Sushi-Sachen"], ["halloween", "🎃 Halloween"], ["silvester", "🎆 Silvester"], ["weihnachten", "🎄 Weihnachten"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["sport", "🏀 Sport & Klettern"], ["garage", "🔧 Garage"], ["wasser", "🏊 Schwimmbad"], ["musik", "🎵 Musik"], ["weltraum", "🚀 Weltraum"], ["schloss", "🏰 Schloss"], ["praxis", "🩺 Tierarzt"], ["baecker", "🥐 Bäckerei"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
 
     // ---------------- Tapeten & Böden ----------------
     const TAPETEN = [
@@ -2448,6 +2518,7 @@ ${clipBox(20, 14, 280, 64, `<g class="mh-wellen">${[30, 46, 62].map((y, i) => `<
         { id: "acaiwand", name: "Beeren-Muster", preis: 40, bg: "#f3e8fa", g: 90, p: `<circle cx="20" cy="20" r="6" fill="#c9a2e0"/><circle cx="28" cy="24" r="5" fill="#b07fd3"/><path d="M60 60 q8 -10 16 0 q-8 10 -16 0Z" fill="#a3dccb"/><circle cx="70" cy="22" r="3" fill="#f6aec7"/>` },
         { id: "marktwand", name: "Markt-Kacheln", preis: 40, bg: "#f1f6ff", g: 60, gh: 400, p: `<rect y="280" width="60" height="120" fill="#dbe8ff"/><rect y="276" width="60" height="6" fill="#3b82f6"/><path d="M0 0 H60" stroke="#e3ecfb" stroke-width="2"/>` },
         { id: "spielzeugwand", name: "Spielzeug-Tapete", preis: 40, bg: "#fff6d6", g: 120, p: `<circle cx="24" cy="26" r="9" fill="#ef8fb0" opacity=".6"/><rect x="70" y="20" width="16" height="16" fill="#9fc4ec" opacity=".7" transform="rotate(15 78 28)"/><path d="M30 80 l10 -16 l10 16Z" fill="#a3dccb" opacity=".8"/><path d="M84 84 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1Z" fill="#ffcf3f" opacity=".7"/>` },
+        { id: "sushiwand", name: "Wellenmuster", preis: 40, bg: "#f6f1e7", g: 60, gh: 30, p: `<path d="M0 30 A15 15 0 0 1 30 30 A15 15 0 0 1 60 30" fill="none" stroke="#9fb8d0" stroke-width="2.5"/><path d="M6 30 A9 9 0 0 1 24 30 M36 30 A9 9 0 0 1 54 30" fill="none" stroke="#c4d4e4" stroke-width="2"/><path d="M-15 15 A15 15 0 0 1 15 15 A15 15 0 0 1 45 15 A15 15 0 0 1 75 15" fill="none" stroke="#9fb8d0" stroke-width="2.5"/>` },
         { id: "paneel", name: "Holzpaneel", preis: 50, bg: "#dcab7e", g: 46, p: `<rect x="0" y="0" width="3" height="46" fill="#bf8c5f"/><rect x="22" y="10" width="2" height="16" fill="#cf9c6f" rx="1"/>` }
     ];
     const BOEDEN = [
@@ -2469,6 +2540,7 @@ ${clipBox(20, 14, 280, 64, `<g class="mh-wellen">${[30, 46, 62].map((y, i) => `<
         { id: "rosaschach", name: "Rosa Fliesen", preis: 40, bg: "#fff6fa", g: 70, p: `<rect width="35" height="35" fill="#f9c4d6"/><rect x="35" y="35" width="35" height="35" fill="#f9c4d6"/>` },
         { id: "ladenfliesen", name: "Ladenfliesen", preis: 40, bg: "#eef0f3", g: 80, p: `<rect x="1" y="1" width="78" height="78" fill="none" stroke="#d3d7de" stroke-width="2"/>` },
         { id: "parkfliesen", name: "Badefliesen", preis: 40, bg: "#bfe6fb", g: 60, p: `<rect width="30" height="30" fill="#d8f1fd"/><rect x="30" y="30" width="30" height="30" fill="#d8f1fd"/>` },
+        { id: "tatami", name: "Tatami", preis: 40, bg: "#d8d39a", g: 120, gh: 60, p: `<rect x="1" y="1" width="118" height="58" fill="none" stroke="#6b6b3a" stroke-width="3"/><path d="M0 10 H120 M0 20 H120 M0 30 H120 M0 40 H120 M0 50 H120" stroke="#c9c48a" stroke-width="1.5"/>` },
         { id: "teppichboden", name: "Teppichboden", preis: 40, bg: "#a9b6d6", g: 16, p: `<circle cx="4" cy="4" r="1.6" fill="#97a5c8"/><circle cx="12" cy="12" r="1.6" fill="#bac5e0"/>` }
     ];
     const RAEUME = [
@@ -3120,6 +3192,15 @@ ${clipBox(20, 14, 280, 64, `<g class="mh-wellen">${[30, 46, 62].map((y, i) => `<
 #view-haus .mh-spritze{transform-origin:20px 40px}
 #view-haus .mh-obj.spielt .mh-spritze{animation:mh-spritzAnim .25s ease-out 4}
 @keyframes mh-spritzAnim{40%{transform:translateX(-5px) rotate(-4deg)}}
+#view-haus .mh-sushiband{animation:mh-sushibandAnim 5s linear infinite}
+#view-haus .mh-obj.spielt .mh-sushiband{animation-duration:1s}
+@keyframes mh-sushibandAnim{to{transform:translateX(60px)}}
+#view-haus .mh-deckel{transform-origin:20px 40px}
+#view-haus .mh-obj.spielt .mh-deckel{animation:mh-deckelAnim .25s ease-in-out 4 alternate}
+@keyframes mh-deckelAnim{to{transform:translateY(-8px) rotate(-6deg)}}
+#view-haus .mh-winkarm{transform-origin:86px 46px;animation:mh-winkAnim 1.6s ease-in-out infinite alternate}
+#view-haus .mh-obj.spielt .mh-winkarm{animation-duration:.2s}
+@keyframes mh-winkAnim{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
 #view-haus svg.mh-clip{overflow:hidden!important}
 #view-haus [class*="mh-wx-"]{display:none}
 #view-haus .w-sonne .mh-wx-sonne,#view-haus .w-sonne .mh-wx-warm,
@@ -3670,7 +3751,7 @@ ${draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</butto
         const h = m.querySelector('[data-ziel="haus"]'); if (h) h.onclick = () => raumFuerProdukt(code);
     }
     // Kasse: Wechselgeld ausrechnen
-    const PREISE = { d: [1.2, 3], t: [8, 24], e: [1, 4.5], p: [5, 12], b: [3, 6], g: [4, 9], s: [5, 15], n: [8, 20], a: [5, 9], k: [3, 19], z: [6, 25], y: [1, 3], w: [4, 12] };
+    const PREISE = { u: [4, 14], d: [1.2, 3], t: [8, 24], e: [1, 4.5], p: [5, 12], b: [3, 6], g: [4, 9], s: [5, 15], n: [8, 20], a: [5, 9], k: [3, 19], z: [6, 25], y: [1, 3], w: [4, 12] };
     const euro = (c) => (c / 100).toFixed(2).replace(".", ",") + " €";
     function kasseSpiel() {
         const lad = aktLaden(), [lo, hi] = PREISE[lad.produkt] || [1, 9], P = PRODUKTE[lad.produkt];

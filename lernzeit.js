@@ -36,7 +36,10 @@
     function logEintrag(p, art, bereich, dauer) {
         p.lernzeit.log = [{ t: Date.now(), art, v: BEREICHE[bereich] || "", d: Math.round(dauer || 0) }].concat(p.lernzeit.log).slice(0, 20);
     }
-    function speichern() { ungespeichert = 0; try { if (spieler() && typeof savePlayerProgress === "function") savePlayerProgress(); } catch (x) { } }
+    let status = "aus", statusBereich = "";
+    function setzeLive(p) { try { tag(p); p.lernzeit.live = { s: status, b: BEREICHE[statusBereich] || "", a: tag(p).a, t: Date.now(), d: heute() }; } catch (x) { } }
+    function speichern() { ungespeichert = 0; try { const p = spieler(); if (p && typeof savePlayerProgress === "function") { setzeLive(p); savePlayerProgress(); } } catch (x) { } }
+    function neuerStatus(s, b) { if (s === status && (b || "") === statusBereich) return; status = s; statusBereich = b || ""; if (spieler() && (s !== "aus" || spieler().lernzeit)) speichern(); }
 
     // ---------- Eingaben ----------
     const aktiv = () => { letzteEingabe = Date.now(); };
@@ -46,7 +49,8 @@
     // ---------- Uhr ----------
     setInterval(() => {
         const p = spieler(), b = aktiverBereich();
-        pill(b);
+        pill(b); elternTick();
+        if (!document.hidden) neuerStatus(!p || !b ? "aus" : pausiert ? "pause" : "lernt", b);
         if (!p || !b || document.hidden || pausiert) return;
         if (!OHNE_PAUSE[b] && Date.now() - letzteEingabe > IDLE * 1000) return pause(p, b);
         const t = tag(p); t.a += 1; t.b[b.slice(5)] = (t.b[b.slice(5)] || 0) + 1;
@@ -54,7 +58,7 @@
     }, 1000);
 
     function pause(p, b) {
-        pausiert = true;
+        pausiert = true; status = "pause";
         const t = tag(p); t.p += 1; logEintrag(p, "pause", b, 0); speichern();
         hinweis("🙂", "Bist du noch da?", "Du hast eine Minute nichts gemacht. Die Lernzeit ist angehalten.", "▶ Weiter lernen");
     }
@@ -64,15 +68,15 @@
         const p = spieler();
         if (document.hidden) {
             const b = aktiverBereich();
-            if (p && b && !pausiert) { wegSeit = Date.now(); wegBereich = b; speichern(); }
+            if (p && b && !pausiert) { wegSeit = Date.now(); wegBereich = b; status = "weg"; statusBereich = b; speichern(); }
             return;
         }
         if (!wegSeit) return;
         const dauer = (Date.now() - wegSeit) / 1000, b = wegBereich; wegSeit = 0;
         letzteEingabe = Date.now();
-        if (!p || dauer < MIN_WEG) return;
+        if (!p || dauer < MIN_WEG) { status = "lernt"; if (p) speichern(); return; }
+        pausiert = true; status = "pause";
         const t = tag(p); t.w += 1; t.ws += Math.round(dauer); logEintrag(p, "weg", b, dauer); speichern();
-        pausiert = true;
         hinweis("👋", "Du warst kurz weg", `Du hast die App ${minTxt(dauer)} verlassen. Deine Eltern sehen das. Die Lernzeit lief so lange nicht weiter.`, "Weiter lernen");
     });
 
@@ -95,6 +99,78 @@
         el.textContent = `${pausiert ? "⏸" : "⏱️"} ${mm}:${String(ss).padStart(2, "0")}`;
     }
 
+    // ---------- Eltern: Live-Ansicht ----------
+    const tagKey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const uhr = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+    function liveStand(lz) {
+        lz = lz || {}; const h = heute(), t = (lz.tage || {})[h] || { a: 0, p: 0, w: 0, ws: 0, b: {} }, L = lz.live;
+        let sek = t.a, s = "aus", b = "";
+        if (L && L.d === h) {
+            const alt = (Date.now() - L.t) / 1000;
+            sek = Math.max(sek, L.a || 0); b = L.b || "";
+            if (L.s === "lernt" && alt < 150) { s = "lernt"; sek = (L.a || 0) + alt; }
+            else if (L.s === "pause" && alt < 1800) s = "pause";
+            else if (L.s === "weg" && alt < 1800) s = "weg";
+        }
+        return { t, sek, s, b };
+    }
+    const istEltern = () => { const p = spieler(); return !!(p && p.profileRole === "eltern"); };
+    let LIVE = null, liveUnsub = null;
+    function elternSync(an) {
+        if (an && !liveUnsub) {
+            try {
+                if (typeof currentParentUser === "undefined" || !currentParentUser || typeof db === "undefined") return;
+                liveUnsub = db.collection("parents").doc(currentParentUser.uid).collection("profiles").onSnapshot(snap => {
+                    const neu = {}; snap.forEach(d => { neu[d.id] = d.data(); }); LIVE = neu; elternRender();
+                }, () => { });
+            } catch (x) { }
+        } else if (!an && liveUnsub) { try { liveUnsub(); } catch (x) { } liveUnsub = null; LIVE = null; }
+    }
+    function profile() { return LIVE || (typeof ALL_PROFILES !== "undefined" ? ALL_PROFILES : {}) || {}; }
+    function kinderListe() {
+        const d = profile();
+        return Object.keys(d).filter(k => d[k] && !d[k].isGuest && d[k].profileRole !== "eltern").map(k => d[k])
+            .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "de"));
+    }
+    const ORTE = ["view-menu", "view-eltern", "view-dashboard"];
+    function elternRender() {
+        const an = istEltern();
+        ORTE.forEach(id => {
+            const v = $(id); if (!v) return;
+            let box = v.querySelector(":scope > .lz-eltern");
+            if (!an) { if (box) box.remove(); return; }
+            const html = elternHtml();
+            if (!html) { if (box) box.remove(); return; }
+            if (!box) { box = document.createElement("div"); box.className = "lz-eltern"; v.insertBefore(box, v.firstChild); }
+            box.innerHTML = html;
+        });
+    }
+    function elternHtml() {
+        const h = heute();
+        const reihen = kinderListe().map(p => {
+            const st = liveStand(p.lernzeit), lz = p.lernzeit || {};
+            const warn = (lz.log || []).filter(e => e.art === "weg" && tagKey(new Date(e.t)) === h).slice(0, 3);
+            if (st.s === "aus" && !st.t.a && !warn.length) return "";
+            const punkt = { lernt: "🟢", pause: "⏸", weg: "📱", aus: "⚪" }[st.s];
+            const txt = { lernt: `lernt gerade${st.b ? " · " + esc(st.b) : ""}`, pause: "macht Pause", weg: "ist gerade aus der App raus!", aus: "lernt gerade nicht" }[st.s];
+            return `<div class="lz-kind lz-${st.s}"><div class="lz-zeile"><span class="lz-punkt">${punkt}</span><div class="lz-wer"><b>${esc(p.name)}</b><small>${txt}</small></div>
+<div class="lz-zeit" data-lzname="${esc(p.name)}">${uhr(st.sek)}</div></div>
+${warn.map(e => `<div class="lz-warn">⚠️ ${new Date(e.t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} App verlassen (${minTxt(e.d)})${e.v ? " · " + esc(e.v) : ""}</div>`).join("")}</div>`;
+        }).join("");
+        return reihen ? `<div class="lz-titel">⏱️ Lernzeit heute</div>${reihen}` : "";
+    }
+    let elternZaehler = 0;
+    function elternTick() {
+        const an = istEltern();
+        elternSync(an);
+        if (++elternZaehler % 5 === 0 || (an && !document.querySelector(".lz-eltern"))) elternRender();
+        // Uhren sekündlich weiterzählen
+        document.querySelectorAll("[data-lzname]").forEach(el => {
+            const p = Object.values(profile()).find(x => x && x.name === el.getAttribute("data-lzname"));
+            if (p) el.textContent = el.classList.contains("lz-gross") ? Math.floor(liveStand(p.lernzeit).sek / 60) : uhr(liveStand(p.lernzeit).sek);
+        });
+    }
+
     // ---------- Kontrollzentrum ----------
     window.lernzeitDashboardHtml = function (p) {
         if (!p) return "";
@@ -112,7 +188,7 @@
         }).join("");
         return `<div class="glass-card p-4 space-y-3" style="border:2px solid rgba(52,211,153,.45)">
 <div class="flex items-center justify-between"><div class="text-base font-black text-emerald-300">⏱️ Aktive Lernzeit heute</div><div class="text-[10px] text-gray-400">nur echte Lernzeit</div></div>
-<div class="flex items-end gap-3"><div class="text-4xl font-black text-white leading-none">${Math.floor(t.a / 60)}<span class="text-lg text-gray-300"> Min.</span></div>
+<div class="flex items-end gap-3"><div class="text-4xl font-black text-white leading-none"><span class="lz-gross" data-lzname="${esc(p.name)}">${Math.floor(liveStand(lz).sek / 60)}</span><span class="text-lg text-gray-300"> Min.</span></div>
 <div class="flex-1 grid grid-cols-2 gap-2 text-center">
 <div class="bg-white/5 rounded-lg py-1.5"><div class="text-base font-black text-sky-300">${t.p}</div><div class="text-[10px] text-gray-400">Pausen</div></div>
 <div class="rounded-lg py-1.5 ${t.w ? "bg-amber-500/15 border border-amber-400/40" : "bg-white/5"}"><div class="text-base font-black ${t.w ? "text-amber-300" : "text-gray-300"}">📱 ${t.w}×</div><div class="text-[10px] text-gray-400">App verlassen${t.ws ? " · " + minTxt(t.ws) : ""}</div></div>
@@ -126,7 +202,20 @@ ${log ? `<div class="space-y-0.5">${log}</div>` : ""}
     // ---------- CSS ----------
     const css = document.createElement("style");
     css.textContent = `
-#lz-pill{position:fixed;left:10px;bottom:10px;z-index:60;pointer-events:none;background:rgba(16,185,129,.9);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+#lz-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;pointer-events:none;background:rgba(16,185,129,.95);color:#fff;font-weight:900;font-size:20px;padding:6px 18px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.35);font-variant-numeric:tabular-nums;border:2px solid rgba(255,255,255,.35)}
+.lz-eltern{margin:0 0 12px;background:rgba(15,23,42,.75);border:2px solid rgba(52,211,153,.45);border-radius:18px;padding:12px 14px;color:#fff}
+.lz-eltern .lz-titel{font-weight:900;font-size:15px;color:#6ee7b7;margin-bottom:6px}
+.lz-eltern .lz-kind{padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.lz-eltern .lz-kind:first-of-type{border-top:0}
+.lz-eltern .lz-zeile{display:flex;align-items:center;gap:10px}
+.lz-eltern .lz-punkt{font-size:20px}
+.lz-eltern .lz-wer{flex:1;min-width:0}
+.lz-eltern .lz-wer b{display:block;font-size:16px}
+.lz-eltern .lz-wer small{color:#9ca3af;font-weight:700;font-size:12px}
+.lz-eltern .lz-zeit{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
+.lz-eltern .lz-lernt .lz-zeit{color:#6ee7b7}
+.lz-eltern .lz-weg .lz-wer small{color:#fbbf24}
+.lz-eltern .lz-warn{margin-top:4px;background:rgba(245,158,11,.15);border:1px solid rgba(251,191,36,.4);color:#fcd34d;border-radius:10px;padding:4px 10px;font-size:12px;font-weight:800}
 #lz-pill.pause{background:rgba(107,114,128,.9)}
 #lz-hinweis{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:16px}
 #lz-hinweis.an{display:flex}

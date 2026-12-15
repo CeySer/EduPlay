@@ -917,12 +917,16 @@
         ['test', '📝', 'Test', 'Themen wählen, Zeitlimit'],
         ['lektion', '📚', 'Lektion', 'eine oder mehrere'],
         ['kurs', '🎓', 'Kurs', 'ganzer Lernpfad'],
-        ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen']
+        ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
+        ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander']
     ];
+    const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich';
+    const SR_ART = { plus: '➕ Plus', minus: '➖ Minus', mal: '✖️ Mal', geteilt: '➗ Geteilt' };
+    const SR_STUFE = { 3: 'Klasse 3', 4: 'Klasse 4', 5: 'Klasse 5+' };
     function ebWizard(typ, kind) {
         css();
         const ks = kinder();
-        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {} };
+        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: 'plus', srK: null, srRunden: 1 };
         if (typ && kind) EB.wiz.schritt = 3;
         let m = document.getElementById('eb-modal');
         if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
@@ -983,8 +987,8 @@
         gibAltFormularZurueck();
         const d = daten();
         const ks = kinder();
-        const titel = ['Was?', 'Für wen?', w.typ === 'zeit' || w.typ === 'schwaeche' ? 'Details & Belohnung' : 'Auswahl & Belohnung'][w.schritt - 1];
-        const multi = w.typ === 'zeit' || w.typ === 'schwaeche';
+        const titel = ['Was?', 'Für wen?', istMulti(w.typ) ? 'Details & Belohnung' : 'Auswahl & Belohnung'][w.schritt - 1];
+        const multi = istMulti(w.typ);
         let body = '';
         if (w.schritt === 1) {
             body = WIZ_TYPEN.map(t => `<div class="eb-opt ${w.typ === t[0] ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
@@ -992,8 +996,17 @@
             body = `<div class="eb-sub" style="margin-top:0">${multi ? 'Mehrere möglich.' : 'Ein Kind – Themen und Lektionen richten sich nach der Klasse.'}</div>` +
                 ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')"><div class="eb-ava" style="background:${h(farbe(k, d[k]))}">${h(kuerzel(d[k]))}</div><div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');
         } else {
-            body = coinsWahl();
-            if (w.typ === 'zeit') {
+            body = w.typ === 'schriftlich' ? '' : coinsWahl();
+            if (w.typ === 'schriftlich') {
+                if (!w.srK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.srK = kl >= 5 ? 5 : kl === 4 ? 4 : 3; }
+                body += `<div class="eb-sub" style="margin-top:0">Rechenart</div><div class="eb-seg">` + Object.keys(SR_ART)
+                    .map(a => `<button data-was="srArt" data-wert="${a}" class="${w.srArt === a ? 'eb-on' : ''}" onclick="ebWiz('srArt','${a}')">${SR_ART[a]}</button>`).join('') + `</div>
+                    <div class="eb-sub">Schwierigkeit</div><div class="eb-seg">` + Object.keys(SR_STUFE)
+                    .map(x => `<button data-was="srK" data-wert="${x}" class="${String(w.srK) === x ? 'eb-on' : ''}" onclick="ebWiz('srK',${x})">${SR_STUFE[x]}</button>`).join('') + `</div>
+                    <div class="eb-sub">Runden (je 5 Aufgaben)</div><div class="eb-seg">` + [1, 2, 3]
+                    .map(x => `<button data-was="srRunden" data-wert="${x}" class="${w.srRunden === x ? 'eb-on' : ''}" onclick="ebWiz('srRunden',${x})">${x}×</button>`).join('') + `</div>
+                    <div class="eb-sub">Bis wann?</div>` + faelligWahl() + `<div class="eb-sub">Bei Erledigung: Sterne und +5 Min. Bildschirmzeit (wie im Kontrollzentrum).</div>`;
+            } else if (w.typ === 'zeit') {
                 body += `<div class="eb-sub">Bereich</div><div class="eb-seg">` + ['any', 'vokabeln', 'wissen', 'lesen', 'suchsel']
                     .map(b => `<button data-was="bereich" data-wert="${b}" class="${w.bereich === b ? 'eb-on' : ''}" onclick="ebWiz('bereich','${b}')">${BEREICH_ICON[b]} ${BEREICH[b]}</button>`).join('') + `</div>
                     <div class="eb-sub">Minuten (heute)</div><div class="eb-seg">` + [10, 15, 20, 30, 45, 60]
@@ -1017,7 +1030,7 @@
             }
         }
         const kannWeiter = (w.schritt === 1 && w.typ) || (w.schritt === 2 && w.kinder.length);
-        const eigenerAbschluss = w.schritt === 3 && (w.typ === 'zeit' || w.typ === 'schwaeche');
+        const eigenerAbschluss = w.schritt === 3 && (istMulti(w.typ));
         m.innerHTML = `<div class="eb-sheet">
             <div style="display:flex;align-items:center;gap:10px"><b style="flex:1">Neue Aufgabe · ${titel}</b><button class="eb-mini" onclick="ebWizZu()">✕</button></div>
             <div class="eb-steps">${[1, 2, 3].map(i => `<i class="${i <= w.schritt ? 'eb-on' : ''}"></i>`).join('')}</div>
@@ -1046,9 +1059,9 @@
         if (!w) return;
         const n = document.getElementById('eb-wiz-notiz');
         if (n) w.notiz = n.value;
-        if (was === 'typ') { w.typ = wert; if (!(w.typ === 'zeit' || w.typ === 'schwaeche') && w.kinder.length > 1) w.kinder = [w.kinder[0]]; }
+        if (was === 'typ') { w.typ = wert; if (!(istMulti(w.typ)) && w.kinder.length > 1) w.kinder = [w.kinder[0]]; }
         else if (was === 'kind') {
-            const multi = w.typ === 'zeit' || w.typ === 'schwaeche';
+            const multi = istMulti(w.typ);
             if (!multi) w.kinder = [wert];
             else w.kinder = w.kinder.indexOf(wert) !== -1 ? w.kinder.filter(x => x !== wert) : w.kinder.concat([wert]);
         }
@@ -1097,6 +1110,19 @@
                 if (activePlayerKey === k && currentPlayer) currentPlayer.studyGoal = studyGoal;
                 profilRef(k).update({ studyGoal }).catch(e => typeof handleError === 'function' && handleError('ebZeit', e, 'Auftrag konnte nicht gespeichert werden.'));
                 speichereAufgabe(k, { typ: 'zeit', minuten: w.minuten, bereich: w.bereich, tag: tag(), notiz: w.notiz || '', titel: w.minuten + ' Min. ' + BEREICH[w.bereich], erstellt: Date.now(), faellig: tag(), coins: w.coins });
+                ok++;
+            });
+        } else if (w.typ === 'schriftlich') {
+            w.kinder.forEach(k => {
+                const p = d[k];
+                if (!p || !currentParentUser) return;
+                const art = w.srArt || 'plus', kl = +w.srK || 3, runden = +w.srRunden || 1, id = art + '~' + kl;
+                const title = `${SR_ART[art].split(' ')[1]} · ${SR_STUFE[kl]}${runden > 1 ? ` (${runden}×)` : ''}`;
+                const alt = Array.isArray(p.pendingSchriftlich) ? p.pendingSchriftlich.filter(x => x && x.id && x.id !== id) : [];
+                const liste = alt.concat([{ id, art, klasse: kl, runden, erledigt: 0, title, faellig: w.faellig || '', createdAt: new Date().toISOString() }]);
+                if (ALL_PROFILES[k]) ALL_PROFILES[k].pendingSchriftlich = liste;
+                if (activePlayerKey === k && currentPlayer) currentPlayer.pendingSchriftlich = liste;
+                profilRef(k).update({ pendingSchriftlich: liste }).catch(e => typeof handleError === 'function' && handleError('ebSchriftlich', e, 'Aufgabe konnte nicht gespeichert werden.'));
                 ok++;
             });
         } else if (w.typ === 'schwaeche') {

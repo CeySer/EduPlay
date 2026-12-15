@@ -1773,7 +1773,7 @@ auth.createUserWithEmailAndPassword(e, p)
                 const p = ALL_PROFILES[k];
                 const g = p.studyGoal;
                 if (g && g.minutes && (!g.day || g.day === today)) {
-                    const doneSec = (p.studyLog && p.studyLog[today]) || 0;
+                    const doneSec = (typeof zielSekunden === 'function' ? zielSekunden(p, today) : ((p.studyLog && p.studyLog[today]) || 0));
                     const need = g.minutes * 60;
                     const done = doneSec >= need;
                     if (!done) {
@@ -3217,8 +3217,9 @@ auth.createUserWithEmailAndPassword(e, p)
                 let goalLine = "";
                 if (goalActive) {
                     const need = g.minutes * 60;
-                    const pct = Math.min(100, Math.round((studySec / need) * 100));
-                    const done = studySec >= need;
+                    const zSec = (typeof zielSekunden === 'function' ? zielSekunden(p, today) : ((p.studyLog && p.studyLog[today]) || 0));
+                    const pct = Math.min(100, Math.round((zSec / need) * 100));
+                    const done = zSec >= need;
                     goalLine = `<div class="mt-2">
                         <div class="flex justify-between text-[11px] font-bold mb-1">
                             <span class="${done ? "text-emerald-400" : "text-amber-300"}">📋 Auftrag ${done ? "✓" : ""} · ${studyTxt} / ${g.minutes} Min.</span>
@@ -3278,7 +3279,7 @@ auth.createUserWithEmailAndPassword(e, p)
                 const g = p.studyGoal;
                 if (!g || !g.minutes) return "";
                 if (g.day && g.day !== today) return "";
-                const doneSec = (p.studyLog && p.studyLog[today]) || 0;
+                const doneSec = (typeof zielSekunden === 'function' ? zielSekunden(p, today) : ((p.studyLog && p.studyLog[today]) || 0));
                 const needSec = (g.minutes || 0) * 60;
                 const done = doneSec >= needSec;
                 const label = STUDY_GOAL_LABELS[g.activity] || "Lernen";
@@ -3353,7 +3354,8 @@ auth.createUserWithEmailAndPassword(e, p)
             const sec = (currentPlayer.studyLog && currentPlayer.studyLog[today]) || 0;
             const mins = Math.floor(sec / 60);
             const g = currentPlayer.studyGoal;
-            const goalOk = g && g.minutes && (!g.day || g.day === today) && sec >= g.minutes * 60;
+            const gsec = (typeof zielSekunden === 'function' ? zielSekunden(currentPlayer, today) : ((currentPlayer.studyLog && currentPlayer.studyLog[today]) || 0));
+            const goalOk = g && g.minutes && (!g.day || g.day === today) && gsec >= g.minutes * 60;
             const goalOpen = g && g.minutes && (!g.day || g.day === today) && !goalOk;
             const testOpen = !!currentPlayer.pendingTest;
             let status, sub, color;
@@ -3367,7 +3369,7 @@ auth.createUserWithEmailAndPassword(e, p)
                 color = "rgba(245,158,11,0.2)";
             } else if (goalOpen) {
                 status = "Noch offen heute";
-                sub = mins + " / " + g.minutes + " Min." + (testOpen ? " · + Test" : "");
+                sub = Math.floor(gsec / 60) + " / " + g.minutes + " Min." + (testOpen ? " · + Test" : "");
                 color = "rgba(99,102,241,0.2)";
             } else if (testOpen) {
                 status = "📝 Test offen";
@@ -3399,7 +3401,7 @@ auth.createUserWithEmailAndPassword(e, p)
                 return;
             }
             const today = new Date().toISOString().slice(0, 10);
-            const doneSec = (currentPlayer.studyLog && currentPlayer.studyLog[today]) || 0;
+            const doneSec = (typeof zielSekunden === 'function' ? zielSekunden(currentPlayer, today) : ((currentPlayer.studyLog && currentPlayer.studyLog[today]) || 0));
             const prog = (typeof formatStudyDuration === "function")
                 ? formatStudyDuration(doneSec)
                 : (Math.floor(doneSec / 60) + " Min.");

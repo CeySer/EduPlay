@@ -108,7 +108,7 @@
             }
             // Lernauftrag (Zeit-Ziel) gerade jetzt erreicht -> einmalig Bonus-Zeit
             const goal = currentPlayer.studyGoal;
-            if (goal && goal.minutes && (!goal.day || goal.day === day) && !goal.rewarded
+            if (!window.zielSekunden && goal && goal.minutes && (!goal.day || goal.day === day) && !goal.rewarded
                 && currentPlayer.studyLog[day] >= goal.minutes * 60) {
                 goal.rewarded = true;
                 if (typeof addZeit === "function") addZeit(10);

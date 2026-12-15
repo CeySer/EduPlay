@@ -176,6 +176,16 @@
             return r;
         }
         if (a.typ === 'zeit') {
+            const zi = typeof window.lernzeitZielInfo === 'function' ? window.lernzeitZielInfo(p, a) : null;
+            if (zi) {
+                r.fort = zi.need ? Math.min(1, zi.s / zi.need) : 0;
+                r.ergebnis = Math.floor(zi.s / 60) + ' von ' + a.minuten + ' Min.';
+                if (zi.done) { r.code = 'erledigt'; r.ergebnis = zi.vonEltern ? 'von dir als erledigt gewertet' : a.minuten + ' Min.'; }
+                else if (zi.beendet) { r.code = 'weg'; r.ergebnis = 'beendet · ' + r.ergebnis; }
+                else if (zi.s > 0) r.code = 'begonnen';
+                if (r.code !== 'erledigt' && r.code !== 'weg' && a.tag < heute) { r.code = 'ueberfaellig'; r.ergebnis = 'nicht geschafft · ' + r.ergebnis; }
+                return r;
+            }
             const s = (p.studyLog && p.studyLog[a.tag]) || 0;
             const need = (a.minuten || 0) * 60;
             r.fort = need ? Math.min(1, s / need) : 0;
@@ -371,7 +381,7 @@
             if (!g || g.createdAt === ctx.vorher) return;
             speichereAufgabe(ctx.k, {
                 typ: 'zeit', minuten: g.minutes, bereich: g.activity || 'any', tag: g.day || tag(), notiz: g.note || '',
-                titel: g.minutes + ' Min. ' + (BEREICH[g.activity] || 'Lernen'), erstellt: Date.now(), faellig: g.day || tag(), coins: wizCoins()
+                titel: g.minutes + ' Min. ' + (BEREICH[g.activity] || 'Lernen'), ref: g.createdAt, erstellt: Date.now(), faellig: g.day || tag(), coins: wizCoins()
             });
         });
     }
@@ -647,7 +657,7 @@
         const s = (p.studyLog && p.studyLog[heute]) || 0;
         const tage = p.lastActive ? (Date.now() - p.lastActive) / 86400000 : 99;
         if (ue || tage >= 2) return ['#ef4444', ue ? 'überfällige Aufgabe' : 'seit ' + Math.floor(tage) + ' Tagen nichts'];
-        if (g ? s >= g * 60 : s >= 15 * 60) return ['#22c55e', 'Ziel erreicht'];
+        if (g ? (typeof zielSekunden === 'function' ? zielSekunden(p, heute) : s) >= g * 60 : s >= 15 * 60) return ['#22c55e', 'Ziel erreicht'];
         return ['#eab308', 'heute noch nicht fertig'];
     }
 
@@ -693,7 +703,7 @@
             const g = p.studyGoal && p.studyGoal.minutes && (!p.studyGoal.day || p.studyGoal.day === heute) ? p.studyGoal.minutes : 0;
             const s = (p.studyLog && p.studyLog[heute]) || 0;
             const ziel = g || 0;
-            const pct = ziel ? Math.min(100, Math.round(s / (ziel * 60) * 100)) : Math.min(100, Math.round(s / 1800 * 100));
+            const pct = ziel ? Math.min(100, Math.round((typeof zielSekunden === 'function' ? zielSekunden(p, heute) : s) / (ziel * 60) * 100)) : Math.min(100, Math.round(s / 1800 * 100));
             const zaehl = c => auf.filter(a => a.st.code === c).length;
             const erl = auf.filter(a => a.st.code === 'erledigt' && (a.st.fertigAm ? tag(a.st.fertigAm) === heute : a.tag === heute)).length;
             html += `<div class="eb-card eb-klick" onclick="ebKind('${js(k)}')">
@@ -1109,7 +1119,7 @@
                 if (ALL_PROFILES[k]) ALL_PROFILES[k].studyGoal = studyGoal;
                 if (activePlayerKey === k && currentPlayer) currentPlayer.studyGoal = studyGoal;
                 profilRef(k).update({ studyGoal }).catch(e => typeof handleError === 'function' && handleError('ebZeit', e, 'Auftrag konnte nicht gespeichert werden.'));
-                speichereAufgabe(k, { typ: 'zeit', minuten: w.minuten, bereich: w.bereich, tag: tag(), notiz: w.notiz || '', titel: w.minuten + ' Min. ' + BEREICH[w.bereich], erstellt: Date.now(), faellig: tag(), coins: w.coins });
+                speichereAufgabe(k, { typ: 'zeit', minuten: w.minuten, bereich: w.bereich, tag: tag(), notiz: w.notiz || '', titel: w.minuten + ' Min. ' + BEREICH[w.bereich], ref: studyGoal.createdAt, erstellt: Date.now(), faellig: tag(), coins: w.coins });
                 ok++;
             });
         } else if (w.typ === 'schriftlich') {

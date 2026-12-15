@@ -243,7 +243,7 @@
     }
     function beginne() {
         S.modus = "heft";
-        S.blatt = blattVon(S.aufgabe); S.i = 0; S.fehler = 0; S.hilfen = 0; S.eingaben = {};
+        S.blatt = blattVon(S.aufgabe); S.i = 0; S.fehler = 0; S.hilfen = 0; S.eingaben = {}; S.aRaten = 0;
         zeichneHeft();
     }
     function kopf() {
@@ -284,11 +284,22 @@
         if (S.modus !== "heft") return;
         const akt = S.blatt.schritte[S.i]; if (!akt || n < 0) return;
         const key = akt.r + "," + akt.c, el = root().querySelector(`[data-k="${key}"]`);
+        const jetzt = Date.now(), schnell = jetzt - (S.letzte || 0) < 1500; S.letzte = jetzt;
+        if (S.gesperrt) return;
         if (String(n) === akt.soll) {
             S.eingaben[key] = { t: akt.soll }; S.fehler = 0; sfx("tap");
             weiter();
         } else {
             S.fehler++; sfx("wrong");
+            if (schnell) { S.aRaten = (S.aRaten || 0) + 1; S.rateFolge = (S.rateFolge || 0) + 1; } else S.rateFolge = 0;
+            if (S.rateFolge >= 3) {
+                S.rateFolge = 0; S.gesperrt = true;
+                try { if (typeof lernzeitRaten === "function") lernzeitRaten("view-schriftlich", 3); } catch (x) { }
+                blase("🎲 Nicht raten! Rechne die Spalte in Ruhe – die Tasten sind kurz gesperrt.", "warn");
+                root().querySelectorAll(".sr-pad button").forEach(b => b.style.opacity = ".45");
+                setTimeout(() => { if (S) S.gesperrt = false; const r = root(); if (r) r.querySelectorAll(".sr-pad button").forEach(b => b.style.opacity = ""); }, 3000);
+                return;
+            }
             if (el) { el.textContent = n; el.classList.remove("wackel"); void el.offsetWidth; el.classList.add("wackel", "falsch"); setTimeout(() => { el.textContent = ""; el.classList.remove("falsch"); }, 650); }
             if (S.fehler === 1) blase("Noch nicht – schau nochmal genau hin. 🤔", "warn");
             else if (S.fehler === 2) blase("💡 " + akt.tip, "tipp");
@@ -312,9 +323,9 @@
             klangGut();
             return knoepfe(false);
         }
-        const ohneHilfe = S.hilfen === 0;
-        S.rundeHilfen += S.hilfen;
-        if (!S.eigene) { const c = coinsGeben((ohneHilfe ? 3 : 1) + (S.ue && !S.ueGeholfen ? 1 : 0)); S.coins += c; const d = daten(); d.geloest++; speichern(); }
+        const ohneHilfe = S.hilfen === 0, warGeraten = (S.aRaten || 0) >= 3;
+        S.rundeHilfen += S.hilfen; S.rundeRaten = (S.rundeRaten || 0) + (warGeraten ? 1 : 0);
+        if (!S.eigene && !warGeraten) { const c = coinsGeben((ohneHilfe ? 3 : 1) + (S.ue && !S.ueGeholfen ? 1 : 0)); S.coins += c; const d = daten(); d.geloest++; speichern(); }
         let ueTxt = "";
         if (S.ue) { const abst = Math.abs(e - S.ue.soll); ueTxt = ` Überschlag ${S.ue.soll} – ${abst <= Math.max(10, S.ue.soll * 0.15) ? "passt gut! 👍" : "liegt ein Stück weg, das ist beim Runden okay."}`; }
         if (!S.ue && S.ueMoeglich) ueTxt = " 📐 Denk beim nächsten Mal an den Überschlag – damit merkst du Fehler schneller (und es gibt 1 🪙 extra).";
@@ -339,6 +350,14 @@
     }
     function ende() {
         if (S.eigene) return start();
+        const geratenRunde = (S.rundeRaten || 0) >= 2, streng = typeof lernzeitStreng === "function" && lernzeitStreng();
+        if (geratenRunde && streng) {
+            speichern();
+            root().innerHTML = `<div class="sr-kopf"><button class="sr-rund" onclick="Schriftlich.start()">✕</button><h2>Runde zählt nicht</h2></div><div class="sr-inhalt"><div class="sr-karte sr-ende"><div class="sr-grosssterne">🎲</div>
+<p>Bei ${S.rundeRaten} Aufgaben wurde geraten. Diese Runde zählt nicht für deine Aufgabe und gibt keine Sterne.</p><p>Rechne in Ruhe Spalte für Spalte – du kannst das!</p>
+<button class="sr-gross" onclick="Schriftlich.runde('${S.art}')">Nochmal in Ruhe</button><button class="sr-leise" onclick="Schriftlich.start()">Andere Rechenart</button></div></div>`;
+            return;
+        }
         const st = S.rundeHilfen === 0 ? 3 : S.rundeHilfen <= 3 ? 2 : 1, d = daten(), key = S.art + "_" + S.k, alt = d.sterne[key] || 0;
         if (st > alt) d.sterne[key] = st;
         speichern();

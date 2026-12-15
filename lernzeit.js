@@ -7,8 +7,15 @@
     const BEREICHE = {
         "view-quiz": "Quiz", "view-kopfrechnen": "Kopfrechnen", "view-schriftlich": "Schriftlich rechnen",
         "view-kartei": "Karteikasten", "view-arbeit": "Klassenarbeit", "view-vokabeln": "Vokabeln",
-        "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-video": "Lernvideo"
+        "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel"
     };
+    // Nachspielzeit: Normalzeit je Aufgabe (Sek.) und woran man eine neue Aufgabe erkennt
+    const AUFGABE = {
+        "view-quiz": [45, "#question-text"], "view-kopfrechnen": [20, ".kr-task"],
+        "view-schriftlich": [180, ".sr-fort"], "view-vokabeln": [30, "#current-index-display"]
+    };
+    const NACH_MAX = 600;
+    const FOKUS_SEK = 600, FOKUS_COINS = 10, FOKUS_MAX = 3;
     const OHNE_PAUSE = { "view-video": 1 };      // beim Video-Schauen tippt man nicht
     const IDLE = 60, MIN_WEG = 3, TAGE = 14;
     const $ = (id) => document.getElementById(id);
@@ -36,9 +43,100 @@
     function logEintrag(p, art, bereich, dauer) {
         p.lernzeit.log = [{ t: Date.now(), art, v: BEREICHE[bereich] || "", d: Math.round(dauer || 0) }].concat(p.lernzeit.log).slice(0, 20);
     }
+    // ---------- Lernauftrag (studyGoal) ----------
+    const utcTag = () => new Date().toISOString().slice(0, 10);
+    let gutschrift = 0;                                   // noch nicht an studyLog gemeldete Sekunden
+    function auftrag(p) {
+        const g = p && p.studyGoal;
+        if (!g || !g.minutes || (g.day && g.day !== utcTag())) return null;
+        const fertig = ((p.studyLog && p.studyLog[utcTag()]) || 0) + gutschrift;
+        return { soll: g.minutes * 60, fertig, offen: Math.max(0, g.minutes * 60 - fertig) };
+    }
+    function gutschreiben() {
+        if (gutschrift <= 0) return;
+        const n = gutschrift; gutschrift = 0;
+        try { if (typeof window.trackStudySeconds === "function") window.trackStudySeconds(n); } catch (x) { }
+    }
+    // alte Wanduhr-Zählung abschalten – ab jetzt zählt nur aktive Zeit
+    function alteUhrAus() {
+        try {
+            if (typeof window.startSoloStudySession === "function" && !window.startSoloStudySession.__lz) {
+                const leer = function () { }; leer.__lz = true; window.startSoloStudySession = leer;
+                if (typeof endSoloStudySession === "function") endSoloStudySession();
+            }
+        } catch (x) { }
+    }
+    alteUhrAus();
     let status = "aus", statusBereich = "";
-    function setzeLive(p) { try { tag(p); p.lernzeit.live = { s: status, b: BEREICHE[statusBereich] || "", a: tag(p).a, t: Date.now(), d: heute() }; } catch (x) { } }
-    function speichern() { ungespeichert = 0; try { const p = spieler(); if (p && typeof savePlayerProgress === "function") { setzeLive(p); savePlayerProgress(); } } catch (x) { } }
+    function setzeLive(p) {
+        try {
+            const t = tag(p), a = auftrag(p);
+            p.lernzeit.live = { s: status, b: BEREICHE[statusBereich] || "", a: t.a, t: Date.now(), d: heute(), n: t.n || 0, g: a ? a.soll : 0, f: a ? a.fertig : 0, nl: aufgabeUeber > 0 ? 1 : 0 };
+        } catch (x) { }
+    }
+    function speichern() { ungespeichert = 0; try { const p = spieler(); if (!p) return; gutschreiben(); setzeLive(p); if (typeof savePlayerProgress === "function") savePlayerProgress(); } catch (x) { } }
+
+    // ---------- Aufgaben-Uhr (Nachspielzeit) ----------
+    let aufgabeSig = "", aufgabeSek = 0, aufgabeUeber = 0, aufgabeBereich = "", aufgabeQ = null;
+    const quizFrage = () => { try { return (typeof currentQuestions !== "undefined" && typeof qIndex !== "undefined") ? currentQuestions[qIndex] : null; } catch (x) { return null; } };
+    const imTest = () => { try { return typeof testMode !== "undefined" && !!testMode; } catch (x) { return false; } };
+    function aufgabeWechsel(p) {
+        if (p && aufgabeUeber >= 10) {
+            const t = tag(p), q = aufgabeQ;
+            p.lernzeit.log = [{ t: Date.now(), art: "lang", v: BEREICHE[aufgabeBereich] || "", d: aufgabeUeber, q: aufgabeSig.split("|").slice(1).join("|").slice(0, 40), c: q && q.category ? q.category : "" }].concat(p.lernzeit.log).slice(0, 20);
+            t.l = (t.l || 0) + 1;
+            // schwierige Quizfrage kommt in „Fehler üben“ wieder
+            if (q && q.category && q.question && !imTest()) {
+                const w = p.wrongQuestions = Array.isArray(p.wrongQuestions) ? p.wrongQuestions : [];
+                if (!w.some(x => x.category === q.category && ((x.id && q.id) ? x.id === q.id : x.question === q.question))) w.push({ category: q.category, question: q.question, id: q.id || "" });
+            }
+        }
+        aufgabeSek = 0; aufgabeUeber = 0; aufgabeQ = null; hilfeStufe = 0;
+    }
+    // ---------- Eddi hilft, wenn es lange dauert (nur Quiz, nicht in Tests) ----------
+    let hilfeStufe = 0;
+    function quizBeantwortet() { const b = $("next-question-btn"); return !!(b && !b.classList.contains("hidden")); }
+    function eddiHilfe(stufe) {
+        const q = quizFrage();
+        if (!q || !window.Eddi || imTest() || quizBeantwortet() || !Array.isArray(q.answers)) return;
+        try { if (typeof quizMode !== "undefined" && quizMode === "flashcards") return; } catch (x) { }
+        hilfeStufe = stufe;
+        if (stufe === 1) {
+            Eddi.sage("Hängst du fest? 🦉 Ich helfe dir – heute gratis!<br><button type='button' class='eddi-knopf eddi-ja' id='lz-tipp'>💡 Tipp</button><button type='button' class='eddi-knopf eddi-nein' id='lz-nein'>Schaff ich allein</button>");
+        } else {
+            Eddi.sage("Immer noch knifflig? 🦉 Du kannst dir die Lösung ansehen – dann zählt die Frage als falsch und kommt später nochmal.<br><button type='button' class='eddi-knopf eddi-ja' id='lz-loesung'>👀 Lösung zeigen</button><button type='button' class='eddi-knopf eddi-nein' id='lz-nein'>Weiter knobeln</button>");
+        }
+        const zu = $("lz-nein"); if (zu) zu.onclick = (ev) => { ev.stopPropagation(); Eddi.schweige(); };
+        const tp = $("lz-tipp"); if (tp) tp.onclick = (ev) => {
+            ev.stopPropagation(); if (quizBeantwortet()) return Eddi.schweige();
+            if (q.hint) { Eddi.sage("💡 " + esc(q.hint), 9000); return; }
+            const btns = Array.from(($("options-container") || {}).children || []);
+            const falsch = btns.map((b, i) => i).filter(i => i !== q.correct && !btns[i].disabled).sort(() => Math.random() - 0.5).slice(0, Math.max(0, btns.length - 2));
+            falsch.forEach(i => { const b = btns[i]; b.disabled = true; b.style.opacity = "0.2"; b.style.pointerEvents = "none"; });
+            Eddi.sage("Ich habe falsche Antworten weggenommen – jetzt bist du dran! 💪", 4000);
+        };
+        const ls = $("lz-loesung"); if (ls) ls.onclick = (ev) => {
+            ev.stopPropagation(); Eddi.schweige(); if (quizBeantwortet()) return;
+            const falschIdx = q.answers.findIndex((a, i) => i !== q.correct);
+            try { window.checkQuiz(falschIdx, q.correct, q.explanation, q.answers[q.correct]); } catch (x) { }
+        };
+    }
+    function aufgabeTick(p, b) {
+        const def = AUFGABE[b];
+        const el = def && document.querySelector("#" + b + " " + def[1]);
+        const sig = el ? b + "|" + (el.textContent || "").trim() : "";
+        if (sig !== aufgabeSig) { aufgabeWechsel(p); aufgabeSig = sig; aufgabeBereich = b; if (b === "view-quiz") aufgabeQ = quizFrage(); }
+        if (!sig) return false;
+        aufgabeSek++;
+        if (b === "view-quiz" && hilfeStufe === 0 && aufgabeSek === def[0]) eddiHilfe(1);
+        else if (b === "view-quiz" && hilfeStufe === 1 && aufgabeSek === def[0] * 2) eddiHilfe(2);
+        if (aufgabeSek <= def[0]) return false;
+        const t = tag(p), a = auftrag(p);
+        if (!a || a.offen <= 0 || (t.n || 0) >= NACH_MAX) { aufgabeUeber++; return false; }
+        aufgabeUeber++; t.n = (t.n || 0) + 1;
+        if (aufgabeUeber === 1) { try { if (typeof showToast === "function") showToast("⚽ Das dauert lange – jetzt läuft Nachspielzeit!", "info"); } catch (x) { } speichern(); }
+        return true;                                       // diese Sekunde zählt nicht für den Auftrag
+    }
     function neuerStatus(s, b) { if (s === status && (b || "") === statusBereich) return; status = s; statusBereich = b || ""; if (spieler() && (s !== "aus" || spieler().lernzeit)) speichern(); }
 
     // ---------- Eingaben ----------
@@ -53,10 +151,24 @@
         if (!document.hidden) neuerStatus(!p || !b ? "aus" : pausiert ? "pause" : "lernt", b);
         if (!p || !b || document.hidden || pausiert) return;
         if (!OHNE_PAUSE[b] && Date.now() - letzteEingabe > IDLE * 1000) return pause(p, b);
+        alteUhrAus();
         const t = tag(p); t.a += 1; t.b[b.slice(5)] = (t.b[b.slice(5)] || 0) + 1;
-        if (++ungespeichert >= 60) speichern();
+        if (!aufgabeTick(p, b)) gutschrift++;
+        if (++fokusSek >= FOKUS_SEK) { fokusSek = 0; fokusBelohnung(p); }
+        if (++ungespeichert >= 30) speichern();
     }, 1000);
 
+    let fokusSek = 0;
+    function fokusBelohnung(p) {
+        const t = tag(p);
+        if ((t.f || 0) >= FOKUS_MAX) return;
+        t.f = (t.f || 0) + 1;
+        p.coins = (p.coins || 0) + FOKUS_COINS;
+        try { if (typeof updateMenuGamification === "function") updateMenuGamification(); } catch (x) { }
+        try { if (typeof showToast === "function") showToast(`🔥 ${FOKUS_SEK / 60} Minuten am Stück gelernt! +${FOKUS_COINS} 🪙`, "success"); } catch (x) { }
+        try { if (window.Eddi) Eddi.sage(`🔥 Fokus-Serie! ${FOKUS_SEK / 60} Minuten am Stück – super konzentriert! +${FOKUS_COINS} 🪙`, 4000); } catch (x) { }
+        speichern();
+    }
     function pause(p, b) {
         pausiert = true; status = "pause";
         const t = tag(p); t.p += 1; logEintrag(p, "pause", b, 0); speichern();
@@ -75,6 +187,7 @@
         const dauer = (Date.now() - wegSeit) / 1000, b = wegBereich; wegSeit = 0;
         letzteEingabe = Date.now();
         if (!p || dauer < MIN_WEG) { status = "lernt"; if (p) speichern(); return; }
+        fokusSek = 0;                                          // Fokus-Serie ist unterbrochen
         pausiert = true; status = "pause";
         const t = tag(p); t.w += 1; t.ws += Math.round(dauer); logEintrag(p, "weg", b, dauer); speichern();
         hinweis("👋", "Du warst kurz weg", `Du hast die App ${minTxt(dauer)} verlassen. Deine Eltern sehen das. Die Lernzeit lief so lange nicht weiter.`, "Weiter lernen");
@@ -93,10 +206,14 @@
         const p = spieler();
         if (!b || !p) { if (el) el.style.display = "none"; return; }
         if (!el) { el = document.createElement("div"); el.id = "lz-pill"; document.body.appendChild(el); }
-        const s = tag(p).a, mm = Math.floor(s / 60), ss = s % 60;
+        const t = tag(p), a = auftrag(p), u = (x) => Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0");
         el.style.display = "";
         el.classList.toggle("pause", pausiert);
-        el.textContent = `${pausiert ? "⏸" : "⏱️"} ${mm}:${String(ss).padStart(2, "0")}`;
+        el.classList.toggle("nach", aufgabeUeber > 0 && !!a && a.offen > 0);
+        const icon = pausiert ? "⏸" : "⏱️";
+        if (a && a.offen > 0) el.textContent = `${icon} noch ${u(a.offen)}${t.n ? ` · ⚽ +${u(t.n)}` : ""}`;
+        else if (a) el.textContent = `✅ geschafft · ${u(t.a)}`;
+        else el.textContent = `${icon} ${u(t.a)}`;
     }
 
     // ---------- Eltern: Live-Ansicht ----------
@@ -104,15 +221,17 @@
     const uhr = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
     function liveStand(lz) {
         lz = lz || {}; const h = heute(), t = (lz.tage || {})[h] || { a: 0, p: 0, w: 0, ws: 0, b: {} }, L = lz.live;
-        let sek = t.a, s = "aus", b = "";
+        let sek = t.a, s = "aus", b = "", offen = null, n = t.n || 0, soll = 0;
         if (L && L.d === h) {
             const alt = (Date.now() - L.t) / 1000;
-            sek = Math.max(sek, L.a || 0); b = L.b || "";
-            if (L.s === "lernt" && alt < 150) { s = "lernt"; sek = (L.a || 0) + alt; }
+            sek = Math.max(sek, L.a || 0); b = L.b || ""; n = Math.max(n, L.n || 0);
+            const laeuft = L.s === "lernt" && alt < 150;
+            if (laeuft) { s = "lernt"; sek = (L.a || 0) + alt; }
             else if (L.s === "pause" && alt < 1800) s = "pause";
             else if (L.s === "weg" && alt < 1800) s = "weg";
+            if (L.g) { soll = L.g; offen = Math.max(0, L.g - (L.f || 0) - (laeuft && !L.nl ? alt : 0)); if (laeuft && L.nl) n = Math.min(NACH_MAX, n + alt); }
         }
-        return { t, sek, s, b };
+        return { t, sek, s, b, offen, n, soll };
     }
     const istEltern = () => { const p = spieler(); return !!(p && p.profileRole === "eltern"); };
     let LIVE = null, liveUnsub = null;
@@ -129,7 +248,7 @@
     function profile() { return LIVE || (typeof ALL_PROFILES !== "undefined" ? ALL_PROFILES : {}) || {}; }
     function kinderListe() {
         const d = profile();
-        return Object.keys(d).filter(k => d[k] && !d[k].isGuest && d[k].profileRole !== "eltern").map(k => d[k])
+        return Object.keys(d).filter(k => d[k] && !d[k].isGuest && d[k].profileRole !== "eltern").map(k => Object.assign({ _key: k }, d[k]))
             .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "de"));
     }
     const ORTE = ["view-menu", "view-eltern", "view-dashboard"];
@@ -149,13 +268,17 @@
         const h = heute();
         const reihen = kinderListe().map(p => {
             const st = liveStand(p.lernzeit), lz = p.lernzeit || {};
-            const warn = (lz.log || []).filter(e => e.art === "weg" && tagKey(new Date(e.t)) === h).slice(0, 3);
+            const heuteLog = (lz.log || []).filter(e => tagKey(new Date(e.t)) === h);
+            const warn = heuteLog.filter(e => e.art === "weg" || e.art === "lang").slice(0, 3);
             if (st.s === "aus" && !st.t.a && !warn.length) return "";
+            const raus = st.t.w || 0;
+            const extra = [st.soll ? (st.offen > 0 ? `noch ${uhr(st.offen)} von ${Math.round(st.soll / 60)} Min.` : `✅ Auftrag geschafft`) : "", st.n ? `⚽ +${uhr(st.n)}` : "", raus ? `📱 ${raus}× raus` : "", st.t.f ? `🔥 ${st.t.f}× Fokus` : ""].filter(Boolean).join(" · ");
             const punkt = { lernt: "🟢", pause: "⏸", weg: "📱", aus: "⚪" }[st.s];
             const txt = { lernt: `lernt gerade${st.b ? " · " + esc(st.b) : ""}`, pause: "macht Pause", weg: "ist gerade aus der App raus!", aus: "lernt gerade nicht" }[st.s];
             return `<div class="lz-kind lz-${st.s}"><div class="lz-zeile"><span class="lz-punkt">${punkt}</span><div class="lz-wer"><b>${esc(p.name)}</b><small>${txt}</small></div>
 <div class="lz-zeit" data-lzname="${esc(p.name)}">${uhr(st.sek)}</div></div>
-${warn.map(e => `<div class="lz-warn">⚠️ ${new Date(e.t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} App verlassen (${minTxt(e.d)})${e.v ? " · " + esc(e.v) : ""}</div>`).join("")}</div>`;
+${extra ? `<div class="lz-extra" data-lzextra="${esc(p.name)}">${extra}</div>` : ""}
+${warn.map(e => `<div class="lz-warn ${e.art === "lang" ? "lz-lang" : ""}">${e.art === "lang" ? "🐢" : "⚠️"} ${new Date(e.t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} ${e.art === "lang" ? `lange an „${esc(e.q || "einer Aufgabe")}“ (+${uhr(e.d)})` : `App verlassen (${minTxt(e.d)})`}${e.v ? " · " + esc(e.v) : ""}${e.art === "lang" && e.c && typeof window.ebUeben === "function" ? ` <button type="button" class="lz-ueben" onclick="ebUeben('${esc(p._key)}','${esc(e.c)}')">🎯 Üben lassen</button>` : ""}</div>`).join("")}</div>`;
         }).join("");
         return reihen ? `<div class="lz-titel">⏱️ Lernzeit heute</div>${reihen}` : "";
     }
@@ -163,7 +286,7 @@ ${warn.map(e => `<div class="lz-warn">⚠️ ${new Date(e.t).toLocaleTimeString(
     function elternTick() {
         const an = istEltern();
         elternSync(an);
-        if (++elternZaehler % 5 === 0 || (an && !document.querySelector(".lz-eltern"))) elternRender();
+        if (++elternZaehler % 2 === 0 || (an && !document.querySelector(".lz-eltern"))) elternRender();
         // Uhren sekündlich weiterzählen
         document.querySelectorAll("[data-lzname]").forEach(el => {
             const p = Object.values(profile()).find(x => x && x.name === el.getAttribute("data-lzname"));
@@ -184,13 +307,13 @@ ${warn.map(e => `<div class="lz-warn">⚠️ ${new Date(e.t).toLocaleTimeString(
         const bereiche = Object.entries(t.b || {}).sort((a, b) => b[1] - a[1]).map(([k, s]) => `<span class="badge-pill text-[11px]">${esc(BEREICHE["view-" + k] || k)}: ${minTxt(s)}</span>`).join(" ");
         const log = (lz.log || []).filter(e => Date.now() - e.t < 2 * 86400000).slice(0, 6).map(e => {
             const z = new Date(e.t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-            return `<div class="text-[11px] ${e.art === "weg" ? "text-amber-300" : "text-gray-400"}">${z} · ${e.art === "weg" ? `📱 App verlassen (${minTxt(e.d)})` : "😴 1 Min. nichts gemacht"}${e.v ? " · " + esc(e.v) : ""}</div>`;
+            return `<div class="text-[11px] ${e.art === "weg" ? "text-amber-300" : e.art === "lang" ? "text-indigo-300" : "text-gray-400"}">${z} · ${e.art === "weg" ? `📱 App verlassen (${minTxt(e.d)})` : e.art === "lang" ? `🐢 lange an einer Aufgabe (+${minTxt(e.d)})` : "😴 1 Min. nichts gemacht"}${e.v ? " · " + esc(e.v) : ""}</div>`;
         }).join("");
         return `<div class="glass-card p-4 space-y-3" style="border:2px solid rgba(52,211,153,.45)">
 <div class="flex items-center justify-between"><div class="text-base font-black text-emerald-300">⏱️ Aktive Lernzeit heute</div><div class="text-[10px] text-gray-400">nur echte Lernzeit</div></div>
 <div class="flex items-end gap-3"><div class="text-4xl font-black text-white leading-none"><span class="lz-gross" data-lzname="${esc(p.name)}">${Math.floor(liveStand(lz).sek / 60)}</span><span class="text-lg text-gray-300"> Min.</span></div>
 <div class="flex-1 grid grid-cols-2 gap-2 text-center">
-<div class="bg-white/5 rounded-lg py-1.5"><div class="text-base font-black text-sky-300">${t.p}</div><div class="text-[10px] text-gray-400">Pausen</div></div>
+<div class="bg-white/5 rounded-lg py-1.5"><div class="text-base font-black text-sky-300">${t.p}</div><div class="text-[10px] text-gray-400">Pausen${t.f ? ` · 🔥 ${t.f}× Fokus` : ""}</div></div>
 <div class="rounded-lg py-1.5 ${t.w ? "bg-amber-500/15 border border-amber-400/40" : "bg-white/5"}"><div class="text-base font-black ${t.w ? "text-amber-300" : "text-gray-300"}">📱 ${t.w}×</div><div class="text-[10px] text-gray-400">App verlassen${t.ws ? " · " + minTxt(t.ws) : ""}</div></div>
 </div></div>
 ${bereiche ? `<div class="flex flex-wrap gap-1">${bereiche}</div>` : ""}
@@ -215,6 +338,10 @@ ${log ? `<div class="space-y-0.5">${log}</div>` : ""}
 .lz-eltern .lz-zeit{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
 .lz-eltern .lz-lernt .lz-zeit{color:#6ee7b7}
 .lz-eltern .lz-weg .lz-wer small{color:#fbbf24}
+.lz-eltern .lz-extra{margin:4px 0 0 30px;font-size:13px;font-weight:800;color:#c7d2fe}
+.lz-eltern .lz-warn.lz-lang{background:rgba(99,102,241,.15);border-color:rgba(129,140,248,.4);color:#c7d2fe}
+#lz-pill.nach{background:rgba(234,88,12,.95)}
+.lz-eltern .lz-ueben{margin-left:6px;background:#6366f1;color:#fff;border:0;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;cursor:pointer}
 .lz-eltern .lz-warn{margin-top:4px;background:rgba(245,158,11,.15);border:1px solid rgba(251,191,36,.4);color:#fcd34d;border-radius:10px;padding:4px 10px;font-size:12px;font-weight:800}
 #lz-pill.pause{background:rgba(107,114,128,.9)}
 #lz-hinweis{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:16px}

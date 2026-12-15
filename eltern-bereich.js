@@ -598,7 +598,7 @@
 #eb-root .eb-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(15,16,36,.97);border-top:1px solid rgba(255,255,255,.1);padding-bottom:env(safe-area-inset-bottom)}
 #eb-root .eb-nav>div{max-width:560px;margin:0 auto;display:flex}
 #eb-root .eb-nav button{flex:1;background:none;border:0;color:#9aa0c3;padding:9px 0 10px;font-size:11px;font-weight:800;cursor:pointer}
-#eb-root .eb-nav button b{display:block;font-size:20px;line-height:1.2}#eb-root .eb-nav button.eb-on{color:#fff}
+#eb-root .eb-nav button b{display:block;font-size:20px;line-height:1.2;position:relative}#eb-root .eb-nav .eb-navzahl{position:absolute;top:-4px;left:calc(50% + 6px);background:#ef4444;color:#fff;border-radius:99px;font-size:10px;font-style:normal;min-width:16px;height:16px;line-height:16px;padding:0 3px}#eb-root .eb-nav button.eb-on{color:#fff}
 #eb-root .eb-seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}#eb-root .eb-seg button{white-space:nowrap;border:1px solid rgba(255,255,255,.12);background:transparent;color:#9aa0c3;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer}
 #eb-root .eb-seg button.eb-on{background:#fff;color:#111}
 #eb-root .eb-tl{border-left:2px solid rgba(255,255,255,.1);margin-left:8px;padding-left:14px}
@@ -638,14 +638,16 @@
         const r = root();
         if (!r || !aufView()) return;
         css();
-        const tabs = { uebersicht: renderUebersicht, kind: renderKind, aufgaben: renderAufgaben, verlauf: renderVerlauf, belohnungen: renderBelohnungen, einstellungen: renderEinstellungen };
+        const tabs = { uebersicht: renderUebersicht, kind: renderKind, live: renderLive, aufgaben: renderAufgaben, verlauf: renderVerlauf, belohnungen: renderBelohnungen, einstellungen: renderEinstellungen };
         const inhalt = (tabs[EB.tab] || renderUebersicht)();
         const navTab = EB.tab === 'kind' ? 'uebersicht' : EB.tab;
-        const nav = [['uebersicht', '🏠', 'Übersicht'], ['aufgaben', '📋', 'Aufgaben'], ['verlauf', '🕒', 'Verlauf'], ['belohnungen', '🎁', 'Belohnungen'], ['einstellungen', '⚙️', 'Einstellungen']]
-            .map(n => `<button class="${n[0] === navTab ? 'eb-on' : ''}" onclick="ebTab('${n[0]}')"><b>${n[1]}</b>${n[2]}</button>`).join('');
+        const liveNeu = typeof window.lernzeitNeu === 'function' ? window.lernzeitNeu() : 0;
+        const nav = [['uebersicht', '🏠', 'Start'], ['live', '⏱️', 'Live'], ['aufgaben', '📋', 'Aufgaben'], ['verlauf', '🕒', 'Verlauf'], ['belohnungen', '🎁', 'Prämien'], ['einstellungen', '⚙️', 'Optionen']]
+            .map(n => `<button class="${n[0] === navTab ? 'eb-on' : ''}" onclick="ebTab('${n[0]}')"><b>${n[1]}${n[0] === 'live' && liveNeu ? `<i class="eb-navzahl">${liveNeu}</i>` : ''}</b>${n[2]}</button>`).join('');
         const scroll = window.scrollY;
         const kopf = `<div class="eb-row" style="padding-top:4px"><button class="eb-mini" onclick="ebZurApp()">‹ Zur App</button><span class="eb-sp" style="text-align:center;font-weight:900;color:#fbbf24">👨‍👩‍👧‍👦 Eltern-Bereich</span><button class="eb-mini" onclick="ebSperren()" title="Eltern-Bereich sperren">🔒</button></div>`;
         r.innerHTML = kopf + inhalt + `<nav class="eb-nav"><div>${nav}</div></nav>`;
+        if (EB.tab === 'live') { try { if (typeof window.lernzeitRender === 'function') window.lernzeitRender(); } catch (e) { } }
         if (EB._behalteScroll) window.scrollTo(0, scroll);
         EB._behalteScroll = true;
     }
@@ -865,13 +867,17 @@
         return html;
     }
 
+    function renderLive() {
+        return `<div style="margin-top:6px"><h1>Live</h1><div class="eb-sub">Wer gerade lernt, offene Aufgaben und Meldungen</div></div><div id="lz-live-tab" style="margin-top:12px"><div class="eb-card eb-sub">Lädt …</div></div>`;
+    }
     function renderVerlauf() {
         const d = daten();
         const ks = kinder();
         let eintraege = [];
         ks.forEach(k => {
             if (EB.filterKind !== 'alle' && EB.filterKind !== k) return;
-            (d[k].verlauf || []).forEach(e => eintraege.push(Object.assign({ name: d[k].name }, e)));
+            const ab = +d[k].verlaufReset || 0;
+            (d[k].verlauf || []).forEach(e => { if ((e.t || 0) > ab) eintraege.push(Object.assign({ name: d[k].name }, e)); });
         });
         const art = EB.filterArt;
         const passt = { alle: () => true, lernen: e => e.k === 'lernen' || e.k === 'lektion', test: e => e.k === 'test', spiel: e => e.k === 'spiel', belohnung: e => e.k === 'belohnung' || e.k === 'aufgabe' };
@@ -883,6 +889,7 @@
         }
         html += `<div class="eb-seg">` + [['alle', 'Alles'], ['lernen', 'Lernen'], ['test', 'Tests'], ['spiel', 'Spiele'], ['belohnung', 'Belohnungen']]
             .map(x => `<button class="${art === x[0] ? 'eb-on' : ''}" onclick="ebFilter('art','${x[0]}')">${x[1]}</button>`).join('') + `</div>`;
+        if (eintraege.length) html += `<button class="eb-btn eb-sek" style="margin:10px 0 4px;color:#fca5a5" onclick="ebVerlaufLeeren()">🗑 Verlauf leeren</button>`;
         if (!eintraege.length) {
             return html + `<div class="eb-card eb-sub">Noch keine Einträge. Ab jetzt wird festgehalten, was die Kinder lernen und spielen – Lernzeit ab 1 Minute, Tests, Lektionen, Duelle und eingelöste Belohnungen.</div>`;
         }
@@ -936,7 +943,7 @@
     function ebWizard(typ, kind) {
         css();
         const ks = kinder();
-        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: 'plus', srK: null, srRunden: 1 };
+        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], srK: null, srRunden: 1 };
         if (typ && kind) EB.wiz.schritt = 3;
         let m = document.getElementById('eb-modal');
         if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
@@ -1010,7 +1017,7 @@
             if (w.typ === 'schriftlich') {
                 if (!w.srK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.srK = kl >= 5 ? 5 : kl === 4 ? 4 : 3; }
                 body += `<div class="eb-sub" style="margin-top:0">Rechenart</div><div class="eb-seg">` + Object.keys(SR_ART)
-                    .map(a => `<button data-was="srArt" data-wert="${a}" class="${w.srArt === a ? 'eb-on' : ''}" onclick="ebWiz('srArt','${a}')">${SR_ART[a]}</button>`).join('') + `</div>
+                    .map(a => `<button data-was="srArt" data-wert="${a}" class="${(w.srArt || []).indexOf(a) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('srArt','${a}')">${SR_ART[a]}</button>`).join('') + `</div><div class="eb-sub" style="margin-top:4px">Mehrere antippen = gemischt</div>
                     <div class="eb-sub">Schwierigkeit</div><div class="eb-seg">` + Object.keys(SR_STUFE)
                     .map(x => `<button data-was="srK" data-wert="${x}" class="${String(w.srK) === x ? 'eb-on' : ''}" onclick="ebWiz('srK',${x})">${SR_STUFE[x]}</button>`).join('') + `</div>
                     <div class="eb-sub">Runden (je 5 Aufgaben)</div><div class="eb-seg">` + [1, 2, 3]
@@ -1080,6 +1087,14 @@
             if (w.schritt === 2 && wert > 0 && kinder().length === 1) w.schritt = 3;
             if (w.schritt === 2 && wert < 0 && kinder().length === 1) w.schritt = 1;
         }
+        else if (was === 'srArt') {
+            const l = Array.isArray(w.srArt) ? w.srArt.slice() : [w.srArt || 'plus'];
+            const i = l.indexOf(wert);
+            if (i === -1) l.push(wert); else if (l.length > 1) l.splice(i, 1);
+            w.srArt = l;
+            document.querySelectorAll('#eb-modal [data-was="srArt"]').forEach(b => b.classList.toggle('eb-on', l.indexOf(b.getAttribute('data-wert')) !== -1));
+            return;
+        }
         else {
             w[was] = wert;
             // Nur die Knöpfe umschalten – nicht neu zeichnen, sonst ginge die
@@ -1126,8 +1141,8 @@
             w.kinder.forEach(k => {
                 const p = d[k];
                 if (!p || !currentParentUser) return;
-                const art = w.srArt || 'plus', kl = +w.srK || 3, runden = +w.srRunden || 1, id = art + '~' + kl;
-                const title = `${SR_ART[art].split(' ')[1]} · ${SR_STUFE[kl]}${runden > 1 ? ` (${runden}×)` : ''}`;
+                const artL = (Array.isArray(w.srArt) ? w.srArt : [w.srArt || 'plus']).filter(a => SR_ART[a]), art = (artL.length ? artL : ['plus']).join('+'), kl = +w.srK || 3, runden = +w.srRunden || 1, id = art + '~' + kl;
+                const title = `${art.split('+').map(a => SR_ART[a].split(' ')[1]).join(' + ')} · ${SR_STUFE[kl]}${runden > 1 ? ` (${runden}×)` : ''}`;
                 const alt = Array.isArray(p.pendingSchriftlich) ? p.pendingSchriftlich.filter(x => x && x.id && x.id !== id) : [];
                 const liste = alt.concat([{ id, art, klasse: kl, runden, erledigt: 0, title, faellig: w.faellig || '', createdAt: new Date().toISOString() }]);
                 if (ALL_PROFILES[k]) ALL_PROFILES[k].pendingSchriftlich = liste;
@@ -1239,6 +1254,18 @@
     }
 
     // ---------- Öffentliche Funktionen ----------
+    window.ebVerlaufLeeren = async function () {
+        const ks = kinder().filter(k => EB.filterKind === 'alle' || EB.filterKind === k);
+        const d = daten();
+        const wer = ks.length === 1 ? (d[ks[0]].name || 'dieses Kind') : 'alle Kinder';
+        const ok = typeof appConfirm === 'function' ? await appConfirm('Verlauf für ' + wer + ' leeren? Lernzeit, Coins und Aufgaben bleiben erhalten.', { titel: 'Verlauf leeren', icon: '🗑', okText: 'Leeren', abbrechenText: 'Abbrechen' }) : confirm('Verlauf leeren?');
+        if (!ok) return;
+        const jetzt = Date.now();
+        ks.forEach(k => { if (ALL_PROFILES[k]) ALL_PROFILES[k].verlaufReset = jetzt; if (d[k]) d[k].verlaufReset = jetzt; try { profilRef(k).update({ verlaufReset: jetzt }); } catch (e) { } });
+        toast('Verlauf geleert');
+        planeRender();
+    };
+    window.ebNeuZeichnen = function () { planeRender(); };
     window.ebTab = function (t) { EB.tab = t; EB._behalteScroll = false; render(); window.scrollTo(0, 0); };
     window.ebKind = function (k) { EB.kind = k; EB.tab = 'kind'; EB._behalteScroll = false; render(); window.scrollTo(0, 0); };
     window.ebFilter = function (art, wert) { if (art === 'auf') EB.filterAuf = wert; if (art === 'kind') EB.filterKind = wert; if (art === 'art') EB.filterArt = wert; render(); };

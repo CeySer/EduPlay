@@ -226,9 +226,15 @@
         S = { art, k: klasse, nr: 0, rundeHilfen: 0, eigene: eigene || null, coins: 0 };
         naechste();
     }
+    // gemischte Runden: art = "mal+geteilt"
+    const artListe = (art) => String(art || "").split("+").filter(a => ARTEN[a]);
     function naechste() {
         S.nr++;
-        S.aufgabe = S.eigene ? S.eigene : erzeuge(S.art, S.k);
+        const arten = artListe(S.art);
+        if (!S.eigene && arten.length > 1) {
+            if (!S.reihe || !S.reihe.length) { S.reihe = []; while (S.reihe.length < RUNDE) S.reihe = S.reihe.concat(arten.slice().sort(() => Math.random() - 0.5)); S.reihe = S.reihe.slice(0, RUNDE).sort(() => Math.random() - 0.5); }
+        }
+        S.aufgabe = S.eigene ? S.eigene : erzeuge(arten.length > 1 ? (S.reihe.shift() || arten[0]) : S.art, S.k);
         S.probe = null; S.ue = null; S.ueOffen = null; S.ueGeholfen = false; S.ueFehler = 0;
         S.ueMoeglich = ueberschlag(S.aufgabe);
         beginne();
@@ -418,6 +424,8 @@
     });
 
     const CSS = `
+.sr-dashchip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#cbd5e1;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.sr-dashchip.an{background:#38bdf8;color:#0f172a;border-color:#38bdf8}
 #view-schriftlich{--k:#3d2b29;min-height:100vh;background:#fff8ec;color:var(--k);font-family:inherit}
 #view-schriftlich .sr-kopf{display:flex;align-items:center;gap:10px;padding:12px 14px;position:sticky;top:0;background:#fff8ec;z-index:2}
 #view-schriftlich .sr-kopf h2{margin:0;font-weight:900;font-size:1.2rem;flex:1}
@@ -507,7 +515,7 @@
     const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     function offeneSchriftlich(p) { return (p && Array.isArray(p.pendingSchriftlich)) ? p.pendingSchriftlich.filter(x => x && x.id) : []; }
     window.offeneSchriftlich = offeneSchriftlich;
-    const titelVon = (art, k, runden) => `${ARTEN[art].name} · ${STUFEN[k]}${runden > 1 ? ` (${runden}×)` : ""}`;
+    const titelVon = (art, k, runden) => `${artListe(art).map(a => ARTEN[a].name).join(" + ")} · ${STUFEN[k]}${runden > 1 ? ` (${runden}×)` : ""}`;
     function aufgabeAbhaken(art, k, sterne) {
         const p = spieler(); if (!p) return;
         const liste = offeneSchriftlich(p), t = liste.find(x => x.id === art + "~" + k); if (!t) return;
@@ -523,7 +531,7 @@
     }
     function srStartAufgabe(id) {
         const [art, k] = String(id).split("~");
-        if (!ARTEN[art]) return oeffne();
+        if (!artListe(art).length) return oeffne();
         oeffne(); klasse = +k || klasse; runde(art);
     }
     window.srStartAufgabe = srStartAufgabe;
@@ -548,8 +556,10 @@
             </button>
             <div id="dash-sr-body" class="hidden px-4 pb-4 space-y-2">
                 <p class="text-[11px] text-gray-500">Runden mit je ${RUNDE} Aufgaben im Kästchen-Heft für das Kind im Fokus. Erscheint bei „Aufgaben für dich“.</p>
+                <p class="text-[11px] text-gray-400 font-bold">Rechenart – mehrere antippen zum Mischen:</p>
+                <div class="flex flex-wrap gap-2" id="dash-sr-arten">${Object.entries(ARTEN).map(([id, A], i) => `<button type="button" data-srart="${id}" onclick="srArtToggle('${id}')" class="sr-dashchip${i === 0 ? " an" : ""}">${A.icon} ${A.name}</button>`).join("")}</div>
+                <input type="hidden" id="dash-sr-art" value="plus">
                 <div class="flex gap-2">
-                    <select id="dash-sr-art" class="input-modern text-sm flex-1">${Object.entries(ARTEN).map(([id, A]) => `<option value="${id}">${A.icon} ${A.name}</option>`).join("")}</select>
                     <select id="dash-sr-klasse" class="input-modern text-sm flex-1">${Object.entries(STUFEN).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
                 </div>
                 <div class="flex gap-2 items-center">
@@ -565,6 +575,14 @@
             </div>
         </div>`);
     }
+    function srArtToggle(id) {
+        const box = $("dash-sr-arten"); if (!box) return;
+        const b = box.querySelector(`[data-srart="${id}"]`); if (!b) return;
+        b.classList.toggle("an");
+        if (!box.querySelector(".an")) b.classList.add("an");
+        $("dash-sr-art").value = Array.from(box.querySelectorAll(".an")).map(x => x.getAttribute("data-srart")).join("+");
+    }
+    window.srArtToggle = srArtToggle;
     function srDashToggle() {
         const b = $("dash-sr-body"), a = $("dash-sr-arrow"), auf = b.classList.contains("hidden");
         b.classList.toggle("hidden", !auf); if (a) a.style.transform = auf ? "rotate(180deg)" : "";

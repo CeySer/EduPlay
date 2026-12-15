@@ -286,6 +286,7 @@
         if (!OHNE_PAUSE[b] && Date.now() - letzteEingabe > IDLE * 1000) return pause(p, b);
         alteUhrAus();
         const t = tag(p); t.a += 1; t.b[b.slice(5)] = (t.b[b.slice(5)] || 0) + 1;
+        if (!auftragModus(p, b)) { t.sa = (t.sa || 0) + 1; t.sb = t.sb || {}; t.sb[b.slice(5)] = (t.sb[b.slice(5)] || 0) + 1; }
         gutschrift++;
         if (!aufgabeTick(p, b)) zielZaehlen(p, b);
         if (++fokusSek >= FOKUS_SEK) { fokusSek = 0; fokusBelohnung(p); }
@@ -358,6 +359,7 @@
             const t = tag(p); t.w += 1; t.ws += Math.round(dauer); logEintrag(p, "weg", b, dauer); speichern();
             hinweis("👋", "Du warst kurz weg", `Du hast deine Aufgabe ${minTxt(dauer)} verlassen. Deine Eltern sehen das. Die Zeit lief so lange nicht weiter.`, "Weiter lernen");
         } else {
+            const tg = tag(p); tg.sw = (tg.sw || 0) + 1;
             speichern();
             const [e, h, t] = zufall(WEG_SPASS);
             hinweis(e, h, t + (flammeWar ? " Deine 🔥 Fokus-Flamme ist ausgegangen – lern weiter und zünde sie neu an!" : ""), "Weiter lernen", "schlafen");
@@ -433,42 +435,113 @@
         return Object.keys(d).filter(k => d[k] && !d[k].isGuest && d[k].profileRole !== "eltern").map(k => Object.assign({ _key: k }, d[k]))
             .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "de"));
     }
-    const ORTE = ["view-menu", "view-eltern", "view-dashboard"];
+    // Startseite: nur eine kleine Zeile. Das ganze Feld steht im Tab „⏱️ Live“ des Eltern-Bereichs (#lz-live-tab).
     function elternRender() {
         const an = istEltern();
-        ORTE.forEach(id => {
-            const v = $(id); if (!v) return;
-            let box = v.querySelector(":scope > .lz-eltern");
-            if (!an) { if (box) box.remove(); return; }
-            const html = elternHtml();
-            if (!html) { if (box) box.remove(); return; }
-            if (!box) { box = document.createElement("div"); box.className = "lz-eltern"; v.insertBefore(box, v.firstChild); }
-            box.innerHTML = html;
-        });
+        ["view-eltern", "view-dashboard"].forEach(id => { const v = $(id); const alt = v && v.querySelector(":scope > .lz-eltern"); if (alt) alt.remove(); });
+        const tab = $("lz-live-tab");
+        if (tab) { const html = elternHtml(); const neu = html ? `<div class="lz-eltern lz-imtab">${html}</div>` : `<div class="lz-eltern lz-imtab"><div class="lz-titel">⏱️ Lernzeit heute</div><div class="lz-meldung">Heute hat noch kein Kind gelernt.</div></div>`; if (tab.__html !== neu) { tab.__html = neu; tab.innerHTML = neu; } }
+        const v = $("view-menu"); if (!v) return;
+        let zeile = v.querySelector(":scope > .lz-zeile-start");
+        const txt = an ? startZeile() : "";
+        if (!txt) { if (zeile) zeile.remove(); return; }
+        if (!zeile) { zeile = document.createElement("button"); zeile.type = "button"; zeile.className = "lz-zeile-start"; zeile.onclick = () => lernzeitTabOeffnen(); v.insertBefore(zeile, v.firstChild); }
+        if (zeile.__html !== txt) { zeile.__html = txt; zeile.innerHTML = txt; }
     }
+    function startZeile() {
+        const teile = kinderListe().map(p => {
+            const st = liveStand(p.lernzeit), g = p.studyGoal && p.studyGoal.minutes && zielHeute(p.studyGoal);
+            if (st.s === "aus" && !g && !st.t.a) return "";
+            const punkt = { lernt: "🟢", pause: "⏸", weg: "📱", aus: "⚪", selbst: "📚" }[st.s];
+            return `<span>${punkt} ${esc(String(p.name || "").replace(/\p{Extended_Pictographic}/gu, "").trim())}</span>`;
+        }).filter(Boolean);
+        const neu = meldungen.filter(m => m.t > gesehen()).length;
+        if (!teile.length && !neu) return "";
+        return `${teile.join("")}<b class="lz-zs-glocke">🔔${neu ? `<i>${neu}</i>` : ""}</b><em>Live ›</em>`;
+    }
+    window.lernzeitTabOeffnen = function () {
+        try { if (typeof window.ebTab === "function") { window.ebTab("live"); return; } } catch (x) { }
+        try { if (typeof switchView === "function") switchView("eltern"); } catch (x) { }
+        setTimeout(() => { try { if (typeof window.ebTab === "function") window.ebTab("live"); } catch (x) { } }, 300);
+    };
+    window.lernzeitNeu = function () { return meldungen.filter(m => m.t > gesehen()).length; };
+    window.lernzeitRender = function () { elternRender(); };
     function elternHtml() {
         const h = heute();
         const reihen = kinderListe().map(p => {
             const st = liveStand(p.lernzeit), lz = p.lernzeit || {};
-            const heuteLog = (lz.log || []).filter(e => tagKey(new Date(e.t)) === h);
+            const ab = +p.lernzeitReset || 0;
+            const heuteLog = (lz.log || []).filter(e => tagKey(new Date(e.t)) === h && e.t > ab);
             const warn = heuteLog.filter(e => e.art === "weg" || e.art === "lang" || e.art === "raten" || e.art === "ziel").slice(0, 4);
             if (st.s === "aus" && !st.t.a && !warn.length && !(p.studyGoal && p.studyGoal.minutes && zielHeute(p.studyGoal))) return "";
-            const raus = st.t.w || 0;
+            const raus = heuteLog.filter(e => e.art === "weg").length;
+            const geraten = heuteLog.filter(e => e.art === "raten").reduce((s, e) => s + (e.d || 1), 0);
             const g = p.studyGoal && p.studyGoal.minutes && zielHeute(p.studyGoal) ? p.studyGoal : null;
             if (g && !st.soll) { st.soll = g.minutes * 60; st.zb = g.activity || "any"; const zs = window.zielSekunden(p, utcTag()); st.offen = Math.max(0, st.soll - zs); }
             if (g && g.erledigt) st.offen = 0;
             const offenAuftrag = g && st.offen > 0;
-            const extra = [st.soll && g ? (st.offen > 0 ? `📋 ${ZIEL_NAME[st.zb] || "Lernen"} · noch ${uhr(st.offen)} von ${Math.round(st.soll / 60)} Min.${st.s === "lernt" && !st.zaehlt ? " · gerade woanders (zählt nicht)" : ""}` : `✅ ${Math.round(st.soll / 60)} Min. ${ZIEL_NAME[st.zb] || ""} geschafft`) : "", st.n ? `⚽ +${uhr(st.n)}` : "", raus ? `📱 ${raus}× raus` : "", st.t.f ? `🔥 ${st.t.f}× Fokus` : "", st.t.r ? `🎲 ${st.t.r}× geraten` : ""].filter(Boolean).join(" · ");
+            const extra = [st.soll && g ? (st.offen > 0 ? `📋 ${ZIEL_NAME[st.zb] || "Lernen"} · noch ${uhr(st.offen)} von ${Math.round(st.soll / 60)} Min.${st.s === "lernt" && !st.zaehlt ? " · gerade woanders (zählt nicht)" : ""}` : `✅ ${Math.round(st.soll / 60)} Min. ${ZIEL_NAME[st.zb] || ""} geschafft`) : "", st.n ? `⚽ +${uhr(st.n)}` : "", raus ? `📱 ${raus}× raus` : "", st.t.f ? `🔥 ${st.t.f}× Fokus` : "", geraten ? `🎲 ${geraten}× geraten` : ""].filter(Boolean).join(" · ");
+            const offene = offeneAufgaben(p);
             const punkt = { lernt: "🟢", pause: "⏸", weg: "📱", aus: "⚪", selbst: "📚" }[st.s];
             const txt = { lernt: `arbeitet an deiner Aufgabe${st.b ? " · " + esc(st.b) : ""}`, pause: "macht Pause", weg: "ist gerade aus der App raus!", aus: st.t.a ? "lernt gerade nicht" : "heute noch nicht gelernt", selbst: "lernt gerade selbstständig" }[st.s];
             return `<div class="lz-kind lz-${st.s}"><div class="lz-zeile"><span class="lz-punkt">${punkt}</span><div class="lz-wer"><b>${esc(p.name)}</b><small>${txt}</small></div>
 <div class="lz-zeit" data-lzname="${esc(p.name)}">${uhr(st.sek)}</div></div>
 ${extra ? `<div class="lz-extra" data-lzextra="${esc(p.name)}">${extra}</div>` : ""}
-${offenAuftrag ? `<div class="lz-knoepfe"><button type="button" onclick="lernzeitAuftrag('${esc(p._key)}','erledigt')">✅ Als erledigt werten</button><button type="button" onclick="lernzeitAuftrag('${esc(p._key)}','beenden')">⏹ Beenden</button></div>` : ""}
+${offenAuftrag ? `<div class="lz-knoepfe"><button type="button" onclick="lernzeitAuftrag('${esc(p._key)}','erledigt')">✅ Lernzeit als erledigt werten</button><button type="button" onclick="lernzeitAuftrag('${esc(p._key)}','beenden')">⏹ Lernzeit beenden</button></div>` : ""}
+${offene.map(o => `<div class="lz-aufgabe"><span>${o.icon} ${esc(o.titel)}</span><button type="button" onclick="lernzeitAufgabeBeenden('${esc(p._key)}','${o.feld}','${esc(o.id)}')">⏹ Beenden</button></div>`).join("")}
 ${warn.map(e => `<div class="lz-warn ${e.art === "lang" ? "lz-lang" : e.art === "ziel" ? "lz-ok" : ""}">${e.art === "lang" ? "🐢" : e.art === "raten" ? "🎲" : e.art === "ziel" ? "✅" : "⚠️"} ${new Date(e.t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} ${e.art === "ziel" ? `${Math.round(e.d / 60)} Min. geschafft` : e.art === "raten" ? `${e.d}× geraten` : e.art === "lang" ? `lange an „${esc(e.q || "einer Aufgabe")}“ (+${uhr(e.d)})` : `App verlassen (${minTxt(e.d)})`}${e.v ? " · " + esc(e.v) : ""}${e.art === "lang" && e.c && typeof window.ebUeben === "function" ? ` <button type="button" class="lz-ueben" onclick="ebUeben('${esc(p._key)}','${esc(e.c)}')">🎯 Üben lassen</button>` : ""}</div>`).join("")}</div>`;
         }).join("");
-        return reihen ? `<div class="lz-kopfzeile"><div class="lz-titel">⏱️ Lernzeit heute</div>${glockeHtml()}</div>${glockeOffen ? glockeListe() : ""}${reihen}` : "";
+        return reihen ? `<div class="lz-kopfzeile"><div class="lz-titel">⏱️ Lernzeit heute</div>${glockeHtml()}</div>${glockeOffen ? glockeListe() : ""}${reihen}<button type="button" class="lz-leeren" onclick="lernzeitLeeren()">🗑 Meldungen leeren</button>${selbstHtml()}` : "";
     }
+    // ---------- Feld „Selbstständig gelernt“ (zugeklappt) ----------
+    let selbstOffen = false;
+    window.lernzeitSelbst = function (el) { selbstOffen = !!el.open; };
+    function selbstHtml() {
+        const kids = kinderListe(); if (!kids.length) return "";
+        const h = heute(), tage = [];
+        for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); tage.push([d, tagKey(d)]); }
+        const reihen = kids.map(p => {
+            const T = ((p.lernzeit || {}).tage) || {}, t = T[h] || {};
+            const sa = t.sa || 0, max = Math.max(600, ...tage.map(([, k]) => (T[k] || {}).sa || 0));
+            if (!tage.some(([, k]) => (T[k] || {}).sa)) return `<div class="lz-sk"><div class="lz-sk-kopf"><b>${esc(p.name)}</b><span style="color:#9ca3af">diese Woche noch nichts</span></div></div>`;
+            const ber = Object.entries(t.sb || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(BEREICHE["view-" + k] || k)} ${Math.round(v / 60)} Min.`).join(" · ");
+            const info = [t.f ? `🔥 ${t.f}× Fokus` : "", t.sw ? `${t.sw}× kurz raus` : ""].filter(Boolean).join(" · ");
+            const balken = tage.map(([d, k]) => { const v = (T[k] || {}).sa || 0; return `<div><i style="height:${v ? Math.max(3, Math.round(v / max * 34)) : 0}px"></i><small>${"SMDMDFS"[d.getDay()]}</small></div>`; }).join("");
+            return `<div class="lz-sk"><div class="lz-sk-kopf"><b>${esc(p.name)}</b><span>${sa ? Math.round(sa / 60) + " Min. heute" : "heute noch nichts"}</span></div>${ber ? `<div class="lz-sk-zeile">${ber}</div>` : ""}${info ? `<div class="lz-sk-zeile">${info}</div>` : ""}<div class="lz-sk-woche">${balken}</div></div>`;
+        }).join("");
+        return `<details class="lz-selbst" ${selbstOffen ? "open" : ""} ontoggle="lernzeitSelbst(this)"><summary>📚 Selbstständig gelernt</summary><p class="lz-sk-hin">Das lernen die Kinder freiwillig, ohne Aufgabe von dir. Die Kinder bekommen dazu keine Warnungen.</p>${reihen}</details>`;
+    }
+    // ---------- offene Aufgaben (außer Lernzeit) beenden ----------
+    function offeneAufgaben(p) {
+        const out = [];
+        (Array.isArray(p.pendingSchriftlich) ? p.pendingSchriftlich : []).forEach(t => { if (t && t.id) out.push({ feld: "pendingSchriftlich", id: t.id, icon: "✏️", titel: "Schriftlich: " + (t.title || t.id) + (t.runden > 1 ? ` · ${t.erledigt || 0}/${t.runden}` : "") }); });
+        (Array.isArray(p.pendingKopfrechnen) ? p.pendingKopfrechnen : []).forEach(t => { if (t && (t.id || t.title)) out.push({ feld: "pendingKopfrechnen", id: t.id || t.title, icon: "🧮", titel: "Kopfrechnen: " + (t.title || t.titel || t.id) }); });
+        if (p.pendingTest && p.pendingTest.createdAt) out.push({ feld: "pendingTest", id: p.pendingTest.createdAt, icon: "📝", titel: "Test" + (p.pendingTest.timeLimitSeconds ? ` · ${Math.round(p.pendingTest.timeLimitSeconds / 60)} Min.` : "") });
+        return out;
+    }
+    function profilRef(key) { return db.collection("parents").doc(currentParentUser.uid).collection("profiles").doc(key); }
+    function lokalSetzen(key, feld, wert) { const d = profile(); [d[key], typeof ALL_PROFILES !== "undefined" ? ALL_PROFILES[key] : null].forEach(x => { if (x) x[feld] = wert; }); }
+    window.lernzeitAufgabeBeenden = async function (key, feld, id) {
+        const d = profile(), p = d[key] || (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[key]); if (!p) return;
+        const frage = `Diese Aufgabe für ${p.name || "dein Kind"} beenden? Sie verschwindet beim Kind, es gibt keine Belohnung.`;
+        const ok = typeof appConfirm === "function" ? await appConfirm(frage, { titel: "Aufgabe beenden", icon: "⏹", okText: "Beenden", abbrechenText: "Abbrechen" }) : confirm(frage);
+        if (!ok) return;
+        let wert;
+        if (feld === "pendingTest") wert = null;
+        else wert = (Array.isArray(p[feld]) ? p[feld] : []).filter(t => t && (t.id || t.title) !== id);
+        lokalSetzen(key, feld, wert);
+        try { profilRef(key).update({ [feld]: wert }); } catch (x) { }
+        try { if (typeof showToast === "function") showToast("Aufgabe beendet", "success"); } catch (x) { }
+        try { if (typeof window.ebNeuZeichnen === "function") window.ebNeuZeichnen(); } catch (x) { }
+        elternRender();
+    };
+    window.lernzeitLeeren = async function () {
+        const ok = typeof appConfirm === "function" ? await appConfirm("Alle Meldungen (App verlassen, geraten, lange Aufgaben) von heute löschen? Die Lernzeit selbst bleibt.", { titel: "Verlauf leeren", icon: "🗑", okText: "Leeren", abbrechenText: "Abbrechen" }) : confirm("Meldungen löschen?");
+        if (!ok) return;
+        const jetzt = Date.now();
+        kinderListe().forEach(p => { lokalSetzen(p._key, "lernzeitReset", jetzt); try { profilRef(p._key).update({ lernzeitReset: jetzt }); } catch (x) { } });
+        setzeGesehen(jetzt); meldungen = []; elternRender();
+    };
     // ---------- Glocke: Meldungen bei zugeteilten Aufgaben ----------
     const MELDE = { weg: "📱", raten: "🎲", ziel: "✅", lang: "🐢" };
     let glockeOffen = false, meldungen = [];
@@ -487,7 +560,7 @@ ${warn.map(e => `<div class="lz-warn ${e.art === "lang" ? "lz-lang" : e.art === 
     function meldungenPruefen() {
         const d = profile(), liste = [];
         Object.keys(d).forEach(k => { const p = d[k]; if (!p || p.profileRole === "eltern" || !p.lernzeit) return;
-            (p.lernzeit.log || []).forEach(e => { if (e.m && MELDE[e.art] && Date.now() - e.t < 86400000) liste.push({ t: e.t, icon: MELDE[e.art], text: meldungText(p, e), art: e.art }); }); });
+            (p.lernzeit.log || []).forEach(e => { if (e.m && MELDE[e.art] && Date.now() - e.t < 86400000 && e.t > (+p.lernzeitReset || 0)) liste.push({ t: e.t, icon: MELDE[e.art], text: meldungText(p, e), art: e.art }); }); });
         liste.sort((a, b) => b.t - a.t);
         meldungen = liste.slice(0, 15);
         if (!letzteMeldung) { letzteMeldung = Math.max(Date.now() - 5000, 1); return; }
@@ -520,9 +593,9 @@ ${warn.map(e => `<div class="lz-warn ${e.art === "lang" ? "lz-lang" : e.art === 
     };
     let elternZaehler = 0;
     function elternTick() {
-        const an = istEltern();
+        const an = istEltern() || !!$("lz-live-tab");
         elternSync(an);
-        if (++elternZaehler % 2 === 0 || (an && !document.querySelector(".lz-eltern"))) elternRender();
+        if (++elternZaehler % 2 === 0) elternRender();
         // Uhren sekündlich weiterzählen
         document.querySelectorAll("[data-lzname]").forEach(el => {
             const p = Object.values(profile()).find(x => x && x.name === el.getAttribute("data-lzname"));
@@ -595,6 +668,28 @@ ${log ? `<div class="space-y-0.5">${log}</div>` : ""}
 .lz-eltern .lz-erlauben{width:100%;margin-top:6px;background:#6366f1;color:#fff;border:0;border-radius:10px;padding:7px;font-weight:800;font-size:12px;cursor:pointer}
 .lz-eltern .lz-warn.lz-ok{background:rgba(16,185,129,.15);border-color:rgba(52,211,153,.4);color:#6ee7b7}
 .lz-eltern .lz-selbst .lz-zeit{color:#e5e7eb}
+.lz-zeile-start{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;background:rgba(15,23,42,.7);border:1.5px solid rgba(52,211,153,.4);border-radius:14px;padding:9px 12px;color:#fff;font-weight:800;font-size:14px;cursor:pointer;text-align:left;flex-wrap:wrap}
+.lz-zeile-start em{margin-left:auto;font-style:normal;color:#6ee7b7;font-size:13px}
+.lz-zeile-start .lz-zs-glocke{position:relative}
+.lz-zeile-start .lz-zs-glocke i{position:absolute;top:-8px;right:-10px;background:#ef4444;color:#fff;border-radius:99px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;font-style:normal;padding:0 3px}
+.lz-eltern.lz-imtab{margin:0}
+.lz-eltern .lz-aufgabe{display:flex;align-items:center;gap:8px;margin:6px 0 0 30px;background:rgba(255,255,255,.05);border-radius:10px;padding:6px 8px;font-size:12.5px;font-weight:800}
+.lz-eltern .lz-aufgabe span{flex:1;min-width:0}
+.lz-eltern .lz-aufgabe button,.lz-eltern .lz-leeren{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.lz-eltern .lz-leeren{width:100%;margin-top:10px;color:#fca5a5}
+.lz-eltern .lz-selbst{margin-top:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:8px 12px}
+.lz-eltern .lz-selbst summary{cursor:pointer;font-weight:900;font-size:14px;color:#c7d2fe;list-style:none}
+.lz-eltern .lz-selbst summary::after{content:" ▾";opacity:.6}
+.lz-eltern .lz-selbst[open] summary::after{content:" ▴"}
+.lz-eltern .lz-sk-hin{font-size:11.5px;color:#9ca3af;margin:6px 0}
+.lz-eltern .lz-sk{padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+.lz-eltern .lz-sk-kopf{display:flex;justify-content:space-between;align-items:baseline}
+.lz-eltern .lz-sk-kopf span{font-weight:900;color:#e5e7eb}
+.lz-eltern .lz-sk-zeile{font-size:12px;font-weight:700;color:#cbd5e1;margin-top:2px}
+.lz-eltern .lz-sk-woche{display:flex;gap:4px;margin-top:6px;align-items:flex-end;height:48px}
+.lz-eltern .lz-sk-woche div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.lz-eltern .lz-sk-woche i{display:block;width:100%;background:#818cf8;border-radius:4px}
+.lz-eltern .lz-sk-woche small{font-size:9px;color:#9ca3af;margin-top:2px}
 .lz-eltern .lz-knoepfe{display:flex;gap:6px;margin:6px 0 0 30px}
 .lz-eltern .lz-knoepfe button{flex:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800;cursor:pointer}
 .lz-eltern .lz-ueben{margin-left:6px;background:#6366f1;color:#fff;border:0;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;cursor:pointer}

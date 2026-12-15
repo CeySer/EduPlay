@@ -3147,7 +3147,25 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
 #view-haus .mh-bz{display:inline-block;margin:1px 8px 1px 0;font-size:.82rem}
 #view-haus .mh-bz i{font-style:normal;opacity:.7}
 #view-haus .mh-andere{border:2px solid var(--mh-k);border-radius:10px;background:#fff;font-size:1rem;padding:2px 6px;cursor:pointer}
-#view-haus .mh-fehlerliste{text-align:left;font-weight:700;font-size:.88rem;margin:8px 0;padding-left:18px}
+#view-haus .mh-fehlerliste{list-style:none;margin:4px 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#view-haus .mh-fehlerliste li{display:flex;align-items:center;gap:5px;background:#fff;border:2.5px solid var(--mh-k);border-radius:999px;padding:4px 11px;font-size:.85rem}
+#view-haus .mh-fehlerliste i{font-style:normal;opacity:.65;font-weight:700}
+#view-haus .mh-fehlerliste .soll{color:#2f8a5b}
+#view-haus .mh-fehlerliste .ist{color:#c0392b;text-decoration:line-through;font-weight:700}
+#view-haus .mh-fehlerliste span{opacity:.6;font-size:.75rem}
+#view-haus .mh-vergleich{max-width:560px}
+#view-haus .mh-vergleich h3{margin:0 0 6px;font-size:1.15rem}
+#view-haus .mh-vg-bilder{display:flex;gap:10px;justify-content:center}
+#view-haus .mh-vg-bilder figure{margin:0;flex:1;max-width:200px;background:#e9f7ef;border:2.5px solid #2f8a5b;border-radius:16px;padding:6px}
+#view-haus .mh-vg-bilder figure.deins{background:#fdeceb;border-color:#c0392b}
+#view-haus .mh-vg-bilder figcaption{font-weight:800;font-size:.8rem;margin-bottom:2px}
+#view-haus .mh-vg-bilder svg{width:100%;height:96px;overflow:visible}
+#view-haus .mh-vg-tipp{margin:8px 0 0;font-weight:800;font-size:.85rem}
+#view-haus .mh-vg-knoepfe{display:flex;gap:8px}
+#view-haus .mh-vg-knoepfe button{flex:1;margin-top:0!important}
+#view-haus .mh-bestellbild{flex:0 0 64px;height:52px;background:#fff;border:2px solid var(--mh-k);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:2px}
+#view-haus .mh-bestellbild svg{width:100%;height:100%;overflow:visible}
+@media (max-height:520px) and (orientation:landscape){#view-haus .mh-vg-bilder svg{height:70px}#view-haus .mh-vergleich h3{font-size:1rem}#view-haus .mh-fehlerliste li{font-size:.78rem;padding:3px 9px}#view-haus .mh-vg-knoepfe button{padding:8px}}
 #view-haus .mh-kasse p{margin:6px 0}
 #view-haus .mh-schein{display:inline-block;background:linear-gradient(135deg,#a3dccb,#7cc4b0);border:2px solid var(--mh-k);border-radius:6px;padding:2px 10px;font-weight:900}
 #view-haus .mh-kein{font-size:1.7rem;font-weight:900;border:2.5px dashed #9fc4ec;border-radius:12px;background:#f6fbff;padding:4px;margin:6px auto;max-width:200px}
@@ -3280,7 +3298,7 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
 @keyframes mh-trommelAnim{to{transform:rotate(360deg)}}
 #view-haus .mh-leer{padding:16px;text-align:center;font-weight:700;color:var(--text-secondary,#64748b)}
 #view-haus .mh-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.5);padding:18px}
-#view-haus .mh-dialog{width:100%;max-width:330px;background:#fffaf0;border:4px solid var(--mh-k);border-radius:22px;padding:18px;text-align:center;color:var(--mh-k);box-shadow:0 8px 0 rgba(61,43,41,.35);animation:mh-plopp .35s cubic-bezier(.3,1.6,.5,1)}
+#view-haus .mh-dialog{width:100%;max-width:330px;background:#fffaf0;border:4px solid var(--mh-k);border-radius:22px;padding:18px;text-align:center;color:var(--mh-k);box-shadow:0 8px 0 rgba(61,43,41,.35);animation:mh-plopp .35s cubic-bezier(.3,1.6,.5,1);max-height:calc(100dvh - 16px);overflow-y:auto}
 #view-haus .mh-dialog .mh-bild{height:110px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
 #view-haus .mh-dialog .mh-bild svg{max-height:110px;max-width:200px;width:auto;height:auto;overflow:visible}
 #view-haus .mh-dialog h3{font-weight:900;font-size:1.3rem;margin:0}
@@ -3711,7 +3729,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
             return `<button class="mh-chip${st[ri] === id ? " an" : ""}" data-r="${ri}" data-v="${id}">${punkt}${name}</button>`;
         }).join("")}</div></div>`;
         const kopfB = `<div class="mh-modus"><button class="${b ? "an" : ""}" data-m="bestellung">📝 Bestellung</button><button class="${b ? "" : "an"}" data-m="frei">🎨 Frei basteln</button></div>` +
-            (b ? `<div class="mh-bestellung"><span class="mh-kunde">${b.kunde}</span><div><small>Ich hätte gern:</small>${bestellText(b.code)}</div><button class="mh-andere" data-neu="1" aria-label="Andere Bestellung">🔄</button></div>` : "");
+            (b ? `<div class="mh-bestellung"><span class="mh-kunde">${b.kunde}</span><span class="mh-bestellbild">${produktSvg(b.code)}</span><div><small>Ich hätte gern:</small>${bestellText(b.code)}</div><button class="mh-andere" data-neu="1" aria-label="Andere Bestellung">🔄</button></div>` : "");
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel"><div class="mh-bastel-links"><div class="mh-bild">${produktSvg(code(), "mh-bastelbild")}</div><h3>${P.titel}</h3></div>
 <div class="mh-bastel-rechts">${kopfB}${P.reihen.map(reihe).join("")}</div>
 <div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
@@ -3726,11 +3744,13 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         const nb = m.querySelector("[data-neu]"); if (nb) nb.onclick = () => { D.bestellungen[raum] = neueBestellung(typ); speichern(); klang("dingdong"); bastelOeffnen(st); };
         m.querySelector("[data-fertig]").onclick = () => {
             if (!b) return produktFertig(code());
-            const [, soll] = produktTeile(b.code), unterschied = P.reihen.map(([titel, liste], i) => soll[i] !== st[i] ? `<li>${reiheName(titel)}: bestellt war <b>${liste[soll[i]][0]}</b> – du hast <b>${liste[st[i]][0]}</b></li>` : "").join("");
+            const [, soll] = produktTeile(b.code), unterschied = P.reihen.map(([titel, liste], i) => soll[i] !== st[i] ? `<li><i>${reiheName(titel)}</i><b class="soll">${liste[soll[i]][0]}</b><span>statt</span><b class="ist">${liste[st[i]][0]}</b></li>` : "").join("");
             if (!unterschied) { const g = bonusCoins(2); D.bestellungen[raum] = neueBestellung(typ); speichern(); return produktFertig(code(), `${b.kunde} „Genau so wollte ich es – danke!“${g ? ` +${g} 🪙` : ""}`); }
             sfx("wrong");
-            $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog"><div class="mh-bild">${produktSvg(code(), "mh-bastelbild")}</div><h3>${b.kunde} Hmm, das habe ich nicht bestellt …</h3><ul class="mh-fehlerliste">${unterschied}</ul>
-<button class="mh-ja" data-zurueck="1">✏️ Nochmal ändern</button><button class="mh-nein" data-trotzdem="1">Trotzdem fertig (ohne Coins)</button></div></div>`;
+            $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-vergleich"><h3>${b.kunde} Hmm, das passt noch nicht!</h3>
+<div class="mh-vg-bilder"><figure><figcaption>So wollte ich es</figcaption>${produktSvg(b.code)}</figure><figure class="deins"><figcaption>Deins</figcaption>${produktSvg(code())}</figure></div>
+<p class="mh-vg-tipp">Ich wollte:</p><ul class="mh-fehlerliste">${unterschied}</ul>
+<div class="mh-vg-knoepfe"><button class="mh-ja" data-zurueck="1">✏️ Nochmal ändern</button><button class="mh-nein" data-trotzdem="1">Trotzdem fertig</button></div></div></div>`;
             $("mh-modal").querySelector("[data-zurueck]").onclick = () => bastelOeffnen(st);
             $("mh-modal").querySelector("[data-trotzdem]").onclick = () => produktFertig(code());
         };

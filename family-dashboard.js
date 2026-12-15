@@ -2879,6 +2879,7 @@ auth.createUserWithEmailAndPassword(e, p)
                                 </div>
                             </div>
                         </div>
+                        ${typeof lernzeitDashboardHtml === "function" ? lernzeitDashboardHtml(p) : ""}
 
                         <div class="grid grid-cols-3 gap-2">
                             <div class="dash-stat-card text-center py-2.5">

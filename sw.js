@@ -12,7 +12,7 @@
 //  würde ihn nur stören.
 // ============================================================
 
-const CACHE = 'eduplay-v162';
+const CACHE = 'eduplay-v163';
 
 // Alles, was die App zum Starten braucht. Die Fragen-Dateien landen
 // beim ersten Laden automatisch im Cache (siehe unten), damit diese
@@ -49,6 +49,7 @@ const GRUNDGERUEST = [
     './app-misc.js',
     './kopfrechnen.js',
     './schriftlich.js',
+    './lernzeit.js',
     './eddi-run.js',
     './mein-haus.js',
     './kopf-duell.js',

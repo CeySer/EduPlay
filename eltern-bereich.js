@@ -973,6 +973,7 @@
         ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
         ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
         ['raetsel', '🧩', 'Rechen-Rätsel', 'Zahlenmauer, Koffer, Lösungswort & mehr (Kl. 1–4)'],
+        ['vraetsel', '🔤', 'Vokabel-Rätsel', 'Englisch: Buchstaben-Salat, Kreuzworträtsel & mehr (Kl. 1–10)'],
         ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
     const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel';
@@ -1046,18 +1047,19 @@
         const multi = istMulti(w.typ);
         let body = '';
         if (w.schritt === 1) {
-            body = WIZ_TYPEN.map(t => `<div class="eb-opt ${w.typ === t[0] ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
+            body = WIZ_TYPEN.map(t => `<div class="eb-opt ${(t[0] === 'vraetsel' ? (w.typ === 'raetsel' && w.rrFach === 'en') : t[0] === 'raetsel' ? (w.typ === 'raetsel' && w.rrFach !== 'en') : w.typ === t[0]) ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
         } else if (w.schritt === 2) {
             body = `<div class="eb-sub" style="margin-top:0">${multi ? 'Mehrere möglich.' : 'Ein Kind – Themen und Lektionen richten sich nach der Klasse.'}</div>` +
                 ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')"><div class="eb-ava" style="background:${h(farbe(k, d[k]))}">${h(kuerzel(d[k]))}</div><div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');
         } else {
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' ? '' : coinsWahl();
             if (w.typ === 'raetsel') {
-                if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(1, Math.min(4, kl || 2)); }
-                const RT = (window.RAETSEL_TYPEN || []).filter(t => !t.klassen || t.klassen.indexOf(+w.rrK) !== -1);
+                const EN = w.rrFach === 'en', KMAX = EN ? 10 : 4;
+                if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(1, Math.min(KMAX, kl || 2)); }
+                const RT = (window.RAETSEL_TYPEN || []).filter(t => (t.fach || 'mathe') === (EN ? 'en' : 'mathe') && (!t.klassen || t.klassen.indexOf(+w.rrK) !== -1));
                 w.rrTyp = (w.rrTyp || []).filter(id => RT.some(t => t.id === id));
                 if (!w.rrTyp.length && RT.length) w.rrTyp = [RT[0].id];
-                body += `<div class="eb-sub" style="margin-top:0">Klasse</div><div class="eb-seg">` + [1, 2, 3, 4]
+                body += `<div class="eb-sub" style="margin-top:0">${EN ? '🔤 Vokabel-Rätsel · ' : '🧩 Rechen-Rätsel · '}Klasse</div><div class="eb-seg" style="flex-wrap:wrap">` + Array.from({ length: KMAX }, (_, i) => i + 1)
                     .map(x => `<button class="${String(w.rrK) === String(x) ? 'eb-on' : ''}" onclick="ebWiz('rrKlasse',${x})">Kl. ${x}</button>`).join('') + `</div>
                     <div class="eb-sub">Welche Rätsel? (mehrere = gemischt)</div><div class="eb-seg" style="flex-wrap:wrap">` + RT
                     .map(t => `<button data-was="rrTyp" data-wert="${t.id}" class="${(w.rrTyp || []).indexOf(t.id) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('rrTyp','${t.id}')">${t.icon} ${t.name}</button>`).join('') + `</div>
@@ -1126,7 +1128,7 @@
         if (!w) return;
         const n = document.getElementById('eb-wiz-notiz');
         if (n) w.notiz = n.value;
-        if (was === 'typ') { w.typ = wert; if (!(istMulti(w.typ)) && w.kinder.length > 1) w.kinder = [w.kinder[0]]; }
+        if (was === 'typ') { if (wert === 'vraetsel' || wert === 'raetsel') { if (w.rrFach !== (wert === 'vraetsel' ? 'en' : 'mathe')) { w.rrK = null; w.rrTyp = []; } w.rrFach = wert === 'vraetsel' ? 'en' : 'mathe'; wert = 'raetsel'; } w.typ = wert; if (!(istMulti(w.typ)) && w.kinder.length > 1) w.kinder = [w.kinder[0]]; }
         else if (was === 'kind') {
             const multi = istMulti(w.typ);
             if (!multi) w.kinder = [wert];

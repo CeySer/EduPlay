@@ -8,6 +8,7 @@
     "use strict";
     const $ = (id) => document.getElementById(id);
     const spieler = () => (typeof currentPlayer !== "undefined" && currentPlayer) ? currentPlayer : null;
+    const rrAnz = (p, en) => (Array.isArray(p.pendingRaetsel) ? p.pendingRaetsel : []).filter(t => t && t.id && /^en_/.test(String(t.id)) === en).length;
     const anz = (l) => Array.isArray(l) ? l.filter(Boolean).length : (l ? 1 : 0);
     const KACHEL = "w-full flex items-center gap-4 p-5 rounded-2xl text-white text-left shadow-lg transition hover:scale-[1.02]";
 
@@ -24,18 +25,19 @@
             teile: [
                 { icon: "⚡", name: "Kopfrechnen", text: "Blitzrunde, 1×1-Training, Fehler üben", farbe: "linear-gradient(140deg,#f97316,#eab308)", los: () => window.kopfOeffnen && kopfOeffnen(), offen: p => anz(p.pendingKopfrechnen) },
                 { icon: "✏️", name: "Schriftlich rechnen", text: "Plus, Minus, Mal, Geteilt – Schritt für Schritt", farbe: "linear-gradient(140deg,#3b82f6,#8b5cf6)", los: () => window.Schriftlich && Schriftlich.oeffne(), offen: p => anz(p.pendingSchriftlich) },
-                { icon: "🧩", name: "Rechen-Rätsel", text: "Zahlenmauer, Koffer, Lösungswort & mehr", farbe: "linear-gradient(140deg,#f97316,#ec4899)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => anz(p.pendingRaetsel) }
+                { icon: "🧩", name: "Rechen-Rätsel", text: "Zahlenmauer, Koffer, Lösungswort & mehr", farbe: "linear-gradient(140deg,#f97316,#ec4899)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
             ]
         },
         vokabeln: {
-            titel: "Vokabeln", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben und mit dem Karteikasten sicher merken",
+            titel: "Vokabeln", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben, Karteikasten und Vokabel-Rätsel",
             teile: [
                 { icon: "🃏", name: "Vokabeltrainer", text: "Englisch üben nach Klasse und Thema", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.switchView && switchView("vokabeln") },
-                { icon: "🗂️", name: "Karteikasten", text: "1×1 und Vokabeln sicher auswendig lernen", farbe: "linear-gradient(140deg,#14b8a6,#6366f1)", los: () => window.karteiOeffnen && karteiOeffnen(), faellig: p => { try { return typeof window.karteiFaellig === "function" ? window.karteiFaellig(p) : 0; } catch (x) { return 0; } } }
+                { icon: "🗂️", name: "Karteikasten", text: "1×1 und Vokabeln sicher auswendig lernen", farbe: "linear-gradient(140deg,#14b8a6,#6366f1)", los: () => window.karteiOeffnen && karteiOeffnen(), faellig: p => { try { return typeof window.karteiFaellig === "function" ? window.karteiFaellig(p) : 0; } catch (x) { return 0; } } },
+                { icon: "🔤", name: "Vokabel-Rätsel", text: "Buchstaben-Salat, Kreuzworträtsel, Satz-Puzzle & mehr", farbe: "linear-gradient(140deg,#ec4899,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) }
             ]
         }
     };
-    const KINDER = { kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei"] };
+    const KINDER = { kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel"] };
     let hub = null;   // Bereich, aus dem das Kind gerade kommt
 
     function offenGesamt(id) {

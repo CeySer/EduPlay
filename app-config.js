@@ -1377,8 +1377,15 @@ const geladen = _questionCounts[key] || 0;
             document.getElementById("dash-reward-name").value = "";
             document.getElementById("dash-reward-cost").value = "";
             renderDashRewards();
-            showToast("Belohnung hinzugefügt!", "success");
+            showToast("🛍️ Im Shop: " + name, "success");
         }
+
+        function rewardVorschlag(name, cost, cur) {
+            const n = document.getElementById("dash-reward-name"), c = document.getElementById("dash-reward-cost"), w = document.getElementById("dash-reward-currency");
+            if (n) n.value = name; if (c) c.value = cost; if (w) w.value = cur || "coins";
+            if (c) { try { c.focus(); c.select(); } catch (e) { } }
+        }
+        window.rewardVorschlag = rewardVorschlag;
 
         function fillDashRewardChildSelect() {
             const sel = document.getElementById("dash-reward-child");
@@ -1395,7 +1402,7 @@ const geladen = _questionCounts[key] || 0;
             if (!list) return;
             const rewards = familyRewards || [];
             list.innerHTML = rewards.length === 0 ?
-                '<div class="text-gray-500 text-sm text-center py-2">Noch keine Belohnungen angelegt</div>' :
+                '<div class="text-gray-500 text-sm text-center py-2">Noch nichts im Shop – tipp oben einen Vorschlag an.</div>' :
                 rewards.map(r => {
                     const icon = r.currency === "zeit" ? "⏳" : "🪙";
                     const wem = (r.forChild && ALL_PROFILES[r.forChild]) ? esc(ALL_PROFILES[r.forChild].name) : "Alle Kinder";
@@ -1443,9 +1450,14 @@ const geladen = _questionCounts[key] || 0;
                             <div class="text-[10px] text-gray-500">${wer} · ${datum} · ${icon} ${a.cost}</div>
                         </div>${rechts}</div>`;
             };
-            box.innerHTML = `<div class="glass-card p-4 space-y-2">
-                    <div class="font-black text-amber-300 text-sm">📬 Anfragen ${offen.length ? `<span class="ml-1 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[11px]">${offen.length}</span>` : ""}</div>
-                    ${offen.length ? offen.map(zeile).join("") : '<div class="text-gray-500 text-xs">Keine offenen Anfragen.</div>'}
+            if (!offen.length) {
+                box.innerHTML = erledigt.length ? `<details class="glass-card p-3"><summary class="text-xs font-bold text-gray-400 cursor-pointer">🔔 Zuletzt bestätigte Wünsche (${erledigt.length})</summary><div class="space-y-2 mt-2">${erledigt.map(zeile).join("")}</div></details>` : "";
+                return;
+            }
+            box.innerHTML = `<div class="glass-card p-4 space-y-2" style="border:1.5px solid rgba(251,191,36,.45)">
+                    <div class="font-black text-amber-300 text-sm">🔔 Wünsche zum Bestätigen <span class="ml-1 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[11px]">${offen.length}</span></div>
+                    <div class="text-[11px] text-gray-400">Das Kind möchte etwas aus dem Shop einlösen. Bei „Nein“ bekommt es die Coins zurück.</div>
+                    ${offen.map(zeile).join("")}
                     ${erledigt.length ? `<div class="text-[11px] text-gray-500 font-bold pt-1">Zuletzt entschieden</div>${erledigt.map(zeile).join("")}` : ""}
                 </div>`;
             if (mitHinweis && offen.length) {

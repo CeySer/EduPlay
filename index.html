@@ -671,22 +671,35 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                         <div id="dash-reward-requests"></div>
                         <div id="dash-admin-stats" class="space-y-3"></div>
                         <div class="glass-card p-4 space-y-3">
-                            <div class="font-black text-amber-300 text-sm">🎁 Belohnungs-Shop</div>
+                            <div class="font-black text-amber-300 text-base">🛍️ Was die Kinder mit Coins kaufen können</div>
+                            <p class="text-xs text-gray-400 leading-relaxed">Coins verdienen die Kinder mit Aufgaben (wie viele, legst du bei „Neue Aufgabe“ fest). Hier bestimmst du, wofür sie die Coins <b class="text-gray-200">ausgeben</b> können. Löst ein Kind etwas ein, bekommst du oben einen Wunsch zum Bestätigen.</p>
+                            <div class="text-[11px] text-gray-400 font-bold">Vorschläge – antippen zum Übernehmen:</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="rewardVorschlag('30 Min. Tablet',300,'coins')" class="px-2.5 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">📱 30 Min. Tablet</button>
+                                <button type="button" onclick="rewardVorschlag('Eis essen',800,'coins')" class="px-2.5 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">🍦 Eis</button>
+                                <button type="button" onclick="rewardVorschlag('Kinoabend zu Hause',1500,'coins')" class="px-2.5 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">🎬 Kinoabend</button>
+                                <button type="button" onclick="rewardVorschlag('Pizza aussuchen',1200,'coins')" class="px-2.5 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">🍕 Pizza aussuchen</button>
+                                <button type="button" onclick="rewardVorschlag('30 Min. später ins Bett',1000,'coins')" class="px-2.5 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">⏰ Später ins Bett</button>
+                                <button type="button" onclick="rewardVorschlag('Ausflug aussuchen',5000,'coins')" class="px-2.5 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white">🎢 Ausflug</button>
+                            </div>
+                            <label class="text-[11px] text-gray-400 font-bold block">Was gibt es?</label>
+                            <input type="text" id="dash-reward-name" placeholder="z. B. 30 Min. Tablet, Eis essen"
+                                class="input-modern w-full text-sm">
+                            <label class="text-[11px] text-gray-400 font-bold block">Was kostet es?</label>
                             <div class="flex gap-2">
-                                <input type="text" id="dash-reward-name" placeholder="Belohnung (z.B. Extra-TV)"
-                                    class="input-modern flex-1 text-sm">
-                                <input type="number" id="dash-reward-cost" placeholder="Betrag"
-                                    class="input-modern w-20 text-sm">
-                                <select id="dash-reward-currency" class="input-modern w-28 text-sm">
+                                <input type="number" id="dash-reward-cost" placeholder="Preis" inputmode="numeric"
+                                    class="input-modern flex-1 min-w-0 text-sm">
+                                <select id="dash-reward-currency" class="input-modern flex-1 min-w-0 text-sm">
                                     <option value="coins">🪙 Coins</option>
-                                    <option value="zeit">⏳ Minuten</option>
+                                    <option value="zeit">⏳ Bildschirm-Minuten</option>
                                 </select>
                             </div>
+                            <label class="text-[11px] text-gray-400 font-bold block">Für wen?</label>
                             <select id="dash-reward-child" class="input-modern text-sm w-full">
                                 <option value="">Alle Kinder</option>
                             </select>
-                            <button onclick="addRewardFromDashboard()" class="btn-primary w-full text-center">Belohnung
-                                hinzufügen</button>
+                            <button onclick="addRewardFromDashboard()" class="btn-primary w-full text-center">＋ In den Shop stellen</button>
+                            <div class="text-[11px] text-gray-400 font-bold pt-1">Schon im Shop:</div>
                             <div id="dash-reward-list" class="space-y-1.5"></div>
                         </div>
                     </div>
@@ -2841,7 +2854,7 @@ VIEW: QUIZ SETUP
     JAVASCRIPT MODULE
     ============================================================ -->
     <script src="confetti.js?v=1"></script>
-    <script src="app-config.js?v=13.25"></script>
+    <script src="app-config.js?v=13.26"></script>
     <script src="app-ui.js?v=9.5"></script>
     <script src="family-dashboard.js?v=11.51"></script>
     <script src="dev-admin.js?v=1.8"></script>
@@ -2881,7 +2894,7 @@ VIEW: QUIZ SETUP
     <script src="klassenarbeit.js?v=2"></script>
     <script src="lobby-avatar.js?v=11.1"></script>
     <script src="duell-runden.js?v=1"></script>
-    <script src="eltern-bereich.js?v=8"></script>
+    <script src="eltern-bereich.js?v=9"></script>
     <script src="konto-loeschen.js?v=8.8"></script>
     <script src="email-bestaetigung.js?v=8.8"></script>
     <script src="fragen-vorladen.js?v=8.8"></script>

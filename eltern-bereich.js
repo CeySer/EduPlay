@@ -143,7 +143,12 @@
                     const b = JSON.stringify(d[f] === undefined ? null : d[f]);
                     if (a !== b) { currentPlayer[f] = d[f] === undefined ? null : d[f]; anders = true; }
                 });
-                if (!anders) return;
+                if (!anders) {
+                    // Geschenke, die schon beim Laden im Profil standen, trotzdem einbuchen
+                    const g = Array.isArray(currentPlayer.coinGeschenke) ? currentPlayer.coinGeschenke : [], e = currentPlayer.geschenkeErhalten || [];
+                    if (g.some(x => x && x.id && e.indexOf(x.id) === -1)) pruefeBelohnungen(true);
+                    return;
+                }
                 ['renderPendingTestCard', 'renderAufgabenKarte', 'renderStudyGoalCard', 'renderTodayStatusCard']
                     .forEach(fn => { if (typeof window[fn] === 'function') { try { window[fn](); } catch (e) { } } });
                 pruefeBelohnungen(true);
@@ -528,6 +533,7 @@
                 EB.stand = {};
                 const r = await origSel.apply(this, arguments);
                 starteEigenSync();
+                setTimeout(() => { try { pruefeBelohnungen(true); } catch (e) { } }, 1200);
                 return r;
             };
             neu.__eb = true;

@@ -1054,11 +1054,13 @@
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' ? '' : coinsWahl();
             if (w.typ === 'raetsel') {
                 if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(1, Math.min(4, kl || 2)); }
-                const RT = window.RAETSEL_TYPEN || [];
-                body += `<div class="eb-sub" style="margin-top:0">Welche Rätsel? (mehrere = gemischt)</div><div class="eb-seg" style="flex-wrap:wrap">` + RT
+                const RT = (window.RAETSEL_TYPEN || []).filter(t => !t.klassen || t.klassen.indexOf(+w.rrK) !== -1);
+                w.rrTyp = (w.rrTyp || []).filter(id => RT.some(t => t.id === id));
+                if (!w.rrTyp.length && RT.length) w.rrTyp = [RT[0].id];
+                body += `<div class="eb-sub" style="margin-top:0">Klasse</div><div class="eb-seg">` + [1, 2, 3, 4]
+                    .map(x => `<button class="${String(w.rrK) === String(x) ? 'eb-on' : ''}" onclick="ebWiz('rrKlasse',${x})">Kl. ${x}</button>`).join('') + `</div>
+                    <div class="eb-sub">Welche Rätsel? (mehrere = gemischt)</div><div class="eb-seg" style="flex-wrap:wrap">` + RT
                     .map(t => `<button data-was="rrTyp" data-wert="${t.id}" class="${(w.rrTyp || []).indexOf(t.id) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('rrTyp','${t.id}')">${t.icon} ${t.name}</button>`).join('') + `</div>
-                    <div class="eb-sub">Klasse</div><div class="eb-seg">` + [1, 2, 3, 4]
-                    .map(x => `<button data-was="rrK" data-wert="${x}" class="${String(w.rrK) === String(x) ? 'eb-on' : ''}" onclick="ebWiz('rrK',${x})">Kl. ${x}</button>`).join('') + `</div>
                     <div class="eb-sub">Runden</div><div class="eb-seg">` + [1, 2, 3]
                     .map(x => `<button data-was="srRunden" data-wert="${x}" class="${w.srRunden === x ? 'eb-on' : ''}" onclick="ebWiz('srRunden',${x})">${x}×</button>`).join('') + `</div>
                     <div class="eb-sub">Bis wann?</div>` + faelligWahl() + `<div class="eb-sub">Bei Erledigung: Sterne und +5 Min. Bildschirmzeit.</div>`;
@@ -1135,6 +1137,7 @@
             if (w.schritt === 2 && wert > 0 && kinder().length === 1) w.schritt = 3;
             if (w.schritt === 2 && wert < 0 && kinder().length === 1) w.schritt = 1;
         }
+        else if (was === 'rrKlasse') { w.rrK = wert; }
         else if (was === 'rrTyp') {
             const l = Array.isArray(w.rrTyp) ? w.rrTyp.slice() : [w.rrTyp || 'luecke'];
             const i = l.indexOf(wert);

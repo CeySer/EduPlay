@@ -29,10 +29,37 @@
         mauer: { name: "Zahlenmauer", icon: "🧱", farbe: "#c0563b", text: "Zwei Steine = der Stein darüber", anzahl: 3 },
         dreieck: { name: "Rechendreieck", icon: "🔺", farbe: "#8f7cf0", text: "Ecken ergeben die Seite", anzahl: 3 },
         kette: { name: "Rechenkette", icon: "⛓️", farbe: "#2a9d8f", text: "Schritt für Schritt", anzahl: 3 },
-        haus: { name: "Zahlenhaus", icon: "🏠", farbe: "#d9a400", text: "Zahlen zerlegen", anzahl: 2 }
+        haus: { name: "Zahlenhaus", icon: "🏠", farbe: "#d9a400", text: "Zahlen zerlegen", anzahl: 2 },
+        zehner: { name: "Zehnerfreunde", icon: "🔟", farbe: "#e66a6a", text: "Was fehlt bis 10 oder 20?", anzahl: 2 },
+        vergleich: { name: "Größer, kleiner, gleich", icon: "⚖️", farbe: "#8f7cf0", text: "<  =  >", anzahl: 2 },
+        punkte: { name: "Punkte & Würfel", icon: "🎲", farbe: "#5b8def", text: "Schnell zählen", anzahl: 2 },
+        reihe: { name: "Zahlenreihen", icon: "🔢", farbe: "#2a9d8f", text: "Wie geht es weiter?", anzahl: 2 },
+        hundert: { name: "Hundertertafel", icon: "💯", farbe: "#58b487", text: "Ausschnitte ergänzen", anzahl: 2 },
+        familie: { name: "Aufgabenfamilie", icon: "👨‍👩‍👧", farbe: "#c2569b", text: "4 Aufgaben aus 3 Zahlen", anzahl: 2 },
+        geld: { name: "Rechnen mit Geld", icon: "💶", farbe: "#d9a400", text: "Zählen und Rückgeld", anzahl: 2 },
+        uhr: { name: "Uhrzeit", icon: "🕐", farbe: "#5b8def", text: "Wie spät ist es?", anzahl: 2 },
+        strahl: { name: "Zahlenstrahl", icon: "📏", farbe: "#e08a3c", text: "Welche Zahl zeigt der Pfeil?", anzahl: 2 },
+        magisch: { name: "Magisches Quadrat", icon: "🟪", farbe: "#8f7cf0", text: "Jede Reihe gleich viel", anzahl: 3 },
+        stellen: { name: "Stellenwerttafel", icon: "🏛️", farbe: "#58b487", text: "Hunderter, Zehner, Einer", anzahl: 2 },
+        rest: { name: "Teilen mit Rest", icon: "🍬", farbe: "#e66a6a", text: "23 : 5 = 4 Rest 3", anzahl: 2 },
+        malkreuz: { name: "Malkreuz", icon: "✖️", farbe: "#c0563b", text: "Halbschriftlich malnehmen", anzahl: 2 },
+        denken: { name: "Zahl gesucht", icon: "🤔", farbe: "#2a9d8f", text: "Ich denke mir eine Zahl …", anzahl: 2 },
+        ueberschlag: { name: "Überschlag-Detektiv", icon: "🕵️", farbe: "#5b8def", text: "Welches Ergebnis kann stimmen?", anzahl: 2 },
+        tafel: { name: "Zahlentafel", icon: "🔲", farbe: "#58b487", text: "Fehlende Zahlen eintragen", anzahl: 2 },
+        pfeile: { name: "Pfeil-Wege", icon: "➡️", farbe: "#5b8def", text: "Wo landest du?", anzahl: 2 },
+        nachbar: { name: "Wer bin ich?", icon: "🏘️", farbe: "#c2569b", text: "Nachbarn auf der Tafel", anzahl: 2 },
+        million: { name: "Stellen bis 1 Million", icon: "🔢", farbe: "#c2569b", text: "HT, ZT, T, H, Z, E", anzahl: 2 }
     };
+    // Welche Rätsel gehören zu welcher Klasse (wie im Schulbuch)
+    const KLASSEN_TYPEN = {
+        1: ["zehner", "vergleich", "punkte", "reihe", "tafel", "hundert", "haus", "luecke", "mauer", "kette", "tabelle", "wort"],
+        2: ["hundert", "tafel", "pfeile", "nachbar", "familie", "geld", "uhr", "luecke", "koffer", "tabelle", "wort", "mauer", "dreieck", "kette", "haus", "reihe", "zehner"],
+        3: ["strahl", "magisch", "stellen", "rest", "hundert", "tafel", "pfeile", "nachbar", "luecke", "koffer", "tabelle", "wort", "mauer", "dreieck", "kette", "familie", "uhr"],
+        4: ["malkreuz", "denken", "ueberschlag", "million", "luecke", "koffer", "tabelle", "mauer", "dreieck", "kette", "magisch", "wort"]
+    };
+    const NEU_IN = { 1: ["zehner", "vergleich", "punkte", "reihe", "tafel", "hundert"], 2: ["hundert", "tafel", "pfeile", "nachbar", "familie", "geld", "uhr"], 3: ["strahl", "magisch", "stellen", "rest", "hundert", "tafel", "pfeile", "nachbar"], 4: ["malkreuz", "denken", "ueberschlag", "million"] };
     const typListe = (id) => String(id || "").split("+").filter(t => TYPEN[t]);
-    const titelVon = (typ, k, runden) => `${typListe(typ).length > 3 ? "Bunte Mischung" : typListe(typ).map(t => TYPEN[t].name).join(" + ")} · ${STUFEN[k]}${runden > 1 ? ` (${runden}×)` : ""}`;
+    const titelVon = (typ, k, runden) => `${typListe(typ).length > 4 ? "Bunte Mischung" : typListe(typ).map(t => TYPEN[t].name).join(" + ")} · ${STUFEN[k]}${runden > 1 ? ` (${runden}×)` : ""}`;
 
     // ---------------- Zahlen passend zur Klasse ----------------
     // Eine Plus- oder Minus-Aufgabe a op b = c im Zahlenraum der Klasse
@@ -206,7 +233,324 @@
         const etagen = [...links].slice(0, n).map(x => { x = Math.max(0, Math.min(T, x)); const g = Math.random() < 0.5; return [F(x, g), F(T - x, !g)]; });
         return { typ: "haus", T, etagen };
     }
+    // ================= Neue Rätsel je Klasse =================
+    const W = (soll, optionen) => ({ id: "f" + (++fid), soll: String(soll), wahl: true, optionen });
+    const mitListe = (R) => { R.liste = []; return R; };
+    const reg = (R, f) => { R.liste.push(f); return f; };
+    const PUNKTFARBEN = ["#e66a6a", "#5b8def"];
+    // --- Klasse 1 ---
+    function macheZehner(k) {
+        const R = mitListe({ typ: "zehner", zeilen: [] });
+        const ziel = k === 1 ? (Math.random() < 0.6 ? 10 : 20) : 100;
+        for (let i = 0; i < 6; i++) {
+            const z = i < 3 && k === 1 ? 10 : ziel;
+            const a = z === 100 ? 10 * r(1, 9) + (Math.random() < 0.5 ? 0 : r(1, 9)) : r(1, z - 1);
+            const wo = Math.random() < 0.7 ? "b" : "a";
+            const fa = reg(R, F(a, wo !== "a")), fb = reg(R, F(z - a, wo !== "b"));
+            R.zeilen.push({ z, a: fa, b: fb });
+        }
+        return R;
+    }
+    function zehnerfeld(a, z) {
+        if (z > 20) return "";
+        const n = z === 20 ? 20 : 10, zellen = [];
+        for (let i = 0; i < n; i++) { const reihe = Math.floor(i / 5), sp = i % 5; zellen.push(`<circle cx="${10 + sp * 18 + (i >= 10 ? 100 : 0)}" cy="${10 + (reihe % 2) * 18}" r="7" fill="${i < a ? "#e66a6a" : "#fff"}" stroke="#3d2b29" stroke-width="2"/>`); }
+        return `<svg class="rr-zf" viewBox="0 0 ${n === 20 ? 198 : 98} 38">${zellen.join("")}</svg>`;
+    }
+    function macheVergleich(k) {
+        const R = mitListe({ typ: "vergleich", zeilen: [] });
+        const max = ZR[k];
+        for (let i = 0; i < 8; i++) {
+            const art = i < 3 ? "zahl" : i < 6 ? "links" : "beide";
+            const term = () => { const t = aufgabe(k, { ops: ["+", "-"] }); return { text: `${zahl(t.a)} ${OPZ[t.op]} ${zahl(t.b)}`, wert: t.c }; };
+            let L, Rr;
+            if (art === "zahl") { const a = r(0, max), b = Math.random() < 0.2 ? a : r(0, max); L = { text: zahl(a), wert: a }; Rr = { text: zahl(b), wert: b }; }
+            else if (art === "links") { L = term(); const b = Math.random() < 0.3 ? L.wert : Math.max(0, Math.min(max, L.wert + pick([-2, -1, 1, 2, 3]) * (k >= 3 ? 10 : 1))); Rr = { text: zahl(b), wert: b }; }
+            else { L = term(); Rr = term(); if (Math.random() < 0.25) { const t = aufgabeZu(k, L.wert); Rr = { text: `${zahl(t.a)} ${OPZ[t.op]} ${zahl(t.b)}`, wert: t.c }; } }
+            const soll = L.wert < Rr.wert ? "<" : L.wert > Rr.wert ? ">" : "=";
+            R.zeilen.push({ L: L.text, R: Rr.text, f: reg(R, W(soll, ["<", "=", ">"])) });
+        }
+        return R;
+    }
+    function punkteSvg(n) {
+        // in Fünfer-Päckchen, je Zeile 10
+        const pts = [];
+        for (let i = 0; i < n; i++) { const zeile = Math.floor(i / 10), sp = i % 10; pts.push(`<circle cx="${12 + sp * 20 + (sp >= 5 ? 8 : 0)}" cy="${12 + zeile * 22}" r="8" fill="${PUNKTFARBEN[Math.floor(i / 5) % 2]}" stroke="#3d2b29" stroke-width="1.5"/>`); }
+        const zeilen = Math.ceil(n / 10);
+        return `<svg class="rr-pkt" viewBox="0 0 216 ${zeilen * 22 + 4}">${pts.join("")}</svg>`;
+    }
+    function wuerfelSvg(n) {
+        const P = { 1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]], 5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]] }[n];
+        return `<svg class="rr-wue" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="9" fill="#fff" stroke="#3d2b29" stroke-width="3"/>${P.map(([x, y]) => `<circle cx="${x * 11 + 2}" cy="${y * 11 + 2}" r="4.5" fill="#3d2b29"/>`).join("")}</svg>`;
+    }
+    function machePunkte(k) {
+        const R = mitListe({ typ: "punkte", items: [] });
+        for (let i = 0; i < 6; i++) {
+            if (i % 2 === 0) { const n = r(k === 1 ? 4 : 11, k === 1 ? 20 : 40); R.items.push({ art: "punkte", n, f: reg(R, F(n)) }); }
+            else { const w = [r(1, 6), r(1, 6)]; if (Math.random() < 0.4) w.push(r(1, 6)); R.items.push({ art: "wuerfel", w, f: reg(R, F(w.reduce((a, b) => a + b, 0))) }); }
+        }
+        return R;
+    }
+    function macheReihe(k) {
+        const R = mitListe({ typ: "reihe", zeilen: [] });
+        for (let i = 0; i < 5; i++) {
+            let schritt, start, n = 6;
+            if (k === 1) { schritt = pick([1, 2, 2, 3, 5, -1, -2]); start = schritt > 0 ? r(0, 20 - schritt * (n - 1)) : r(-schritt * (n - 1), 20); }
+            else if (k === 2) { schritt = pick([2, 3, 4, 5, 10, -5, -10, 6]); start = schritt > 0 ? r(0, 100 - schritt * (n - 1)) : r(-schritt * (n - 1), 100); }
+            else { schritt = pick([25, 50, 100, -100, 75, 20]); start = schritt > 0 ? r(0, Math.floor((1000 - schritt * (n - 1)) / 5)) * 5 : r(Math.ceil(-schritt * (n - 1) / 5), 200) * 5; }
+            const werte = Array.from({ length: n }, (_, j) => start + j * schritt);
+            const luecken = new Set(Math.random() < 0.5 ? [n - 2, n - 1] : [r(1, n - 2), n - 1]);
+            R.zeilen.push({ felder: werte.map((v, j) => reg(R, F(v, !luecken.has(j)))) });
+        }
+        return R;
+    }
+    // --- Klasse 2 ---
+    function macheHundert(k) {
+        const R = mitListe({ typ: "hundert", stuecke: [] });
+        const formen = [
+            { name: "kreuz", zellen: [[-1, 0], [0, -1], [0, 0], [0, 1], [1, 0]] },
+            { name: "block", zellen: [[0, 0], [0, 1], [1, 0], [1, 1]] },
+            { name: "L", zellen: [[-1, 0], [0, 0], [1, 0], [1, 1]] },
+            { name: "treppe", zellen: [[0, 0], [0, 1], [1, 1], [1, 2]] },
+            { name: "block3", zellen: [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 0], [0, 1], [1, -1], [1, 0], [1, 1]] }
+        ];
+        const zeilenMax = k === 1 ? 1 : 9, basis = k >= 3 ? 100 * r(1, 8) : 0;
+        R.basis = basis;
+        const passend = formen.filter(f => Math.max(...f.zellen.map(c => c[0])) - Math.min(...f.zellen.map(c => c[0])) <= zeilenMax);
+        for (let s = 0; s < 3; s++) {
+            const form = pick(passend);
+            const minZ = -Math.min(...form.zellen.map(c => c[0])), maxZ = Math.max(...form.zellen.map(c => c[0]));
+            const minS = -Math.min(...form.zellen.map(c => c[1])), maxS = Math.max(...form.zellen.map(c => c[1]));
+            const zeile = r(minZ, zeilenMax - maxZ), spalte = r(minS, 9 - maxS);
+            const mitte = basis + zeile * 10 + spalte + 1;
+            const gegebenIdx = r(0, form.zellen.length - 1);
+            const zellen = form.zellen.map(([dz, ds], i) => ({ dz, ds, f: reg(R, F(mitte + dz * 10 + ds, i === gegebenIdx)) }));
+            R.stuecke.push({ zellen });
+        }
+        return R;
+    }
+    function macheFamilie(k) {
+        const R = mitListe({ typ: "familie", fam: [] });
+        for (let i = 0; i < 2; i++) {
+            const mal = k >= 2 && i === 1 && k <= 3 || (k === 4 && Math.random() < 0.5);
+            let a, b, c;
+            if (mal) { a = r(2, k === 2 ? 10 : 12); b = r(2, 10); c = a * b; }
+            else { const t = aufgabe(k, { ops: ["+"] }); a = t.a; b = t.b; c = t.c; if (a === b) b++; c = a + b; }
+            const auf = mal ? [[a, "*", b, c], [b, "*", a, c], [c, "/", a, b], [c, "/", b, a]] : [[a, "+", b, c], [b, "+", a, c], [c, "-", a, b], [c, "-", b, a]];
+            R.fam.push({ zahlen: [a, b, c], mal, auf: auf.map(([x, op, y, z]) => { const wo = pick(["x", "y", "z", "z"]); return { x: reg(R, F(x, wo !== "x")), op, y: reg(R, F(y, wo !== "y")), z: reg(R, F(z, wo !== "z")) }; }) });
+        }
+        return R;
+    }
+    const MUENZEN = [1, 2, 5, 10, 20, 50, 100, 200], SCHEINE = [500, 1000, 2000, 5000];
+    function geldTeile(betragCt, nurCt) {
+        const werte = (nurCt ? MUENZEN.filter(m => m < 100) : SCHEINE.concat(MUENZEN)).sort((a, b) => b - a), teile = [];
+        let rest = betragCt;
+        for (const w of werte) while (rest >= w && teile.length < 9) { if (Math.random() < 0.15 && w > 5 && rest > w) { break; } teile.push(w); rest -= w; }
+        for (const w of werte) while (rest >= w) { teile.push(w); rest -= w; }
+        return teile;
+    }
+    function macheGeld(k) {
+        const R = mitListe({ typ: "geld", items: [] });
+        for (let i = 0; i < 4; i++) {
+            const inCt = i % 2 === 1;
+            const betrag = inCt ? r(12, 99) : 100 * r(k <= 2 ? 6 : 12, k <= 2 ? 95 : 200);
+            const teile = geldTeile(betrag, inCt);
+            R.items.push({ art: "zaehlen", teile, einheit: inCt ? "ct" : "€", f: reg(R, F(inCt ? betrag : betrag / 100)) });
+        }
+        for (let i = 0; i < 2; i++) {
+            const schein = pick(k <= 2 ? [10, 20] : [20, 50]), preis = r(2, schein - 1);
+            R.items.push({ art: "rueck", schein, preis, ware: pick(["🧸 Teddy", "📕 Buch", "⚽ Ball", "🎨 Malkasten", "🧃 Saft-Paket", "🪁 Drachen"]), f: reg(R, F(schein - preis)) });
+        }
+        return R;
+    }
+    function geldSvg(w) {
+        if (w >= 500) { const f = { 500: "#b8b5b0", 1000: "#e8a0a0", 2000: "#8fb8e8", 5000: "#f2c18a" }[w]; return `<svg class="rr-schein" viewBox="0 0 70 38"><rect x="1.5" y="1.5" width="67" height="35" rx="4" fill="${f}" stroke="#3d2b29" stroke-width="2.5"/><text x="35" y="25" text-anchor="middle" font-size="16" font-weight="900" fill="#3d2b29">${w / 100} €</text></svg>`; }
+        const gross = w >= 100, kupfer = w < 10;
+        const f = gross ? "#e6c45c" : kupfer ? "#c98a5a" : "#e6c45c", rand = w === 100 ? "#c8c8c8" : w === 200 ? "#e6c45c" : f, innen = w === 100 ? "#e6c45c" : w === 200 ? "#c8c8c8" : f;
+        const rad = { 1: 13, 2: 14, 5: 15, 10: 15, 20: 16.5, 50: 18, 100: 17.5, 200: 19 }[w];
+        return `<svg class="rr-muenze" viewBox="0 0 42 42" style="width:${rad * 2.2}px"><circle cx="21" cy="21" r="${rad}" fill="${rand}" stroke="#3d2b29" stroke-width="2"/><circle cx="21" cy="21" r="${rad - 4}" fill="${innen}"/><text x="21" y="25" text-anchor="middle" font-size="${gross ? 11 : 11}" font-weight="900" fill="#3d2b29">${gross ? w / 100 + "€" : w + "ct"}</text></svg>`;
+    }
+    function macheUhr(k) {
+        const R = mitListe({ typ: "uhr", uhren: [] });
+        for (let i = 0; i < 6; i++) {
+            const h = r(1, 12), m = k <= 1 ? pick([0, 30]) : k === 2 ? pick([0, 15, 30, 45, 5 * r(0, 11)]) : 5 * r(0, 11) + (k >= 4 && Math.random() < 0.3 ? r(1, 4) : 0);
+            R.uhren.push({ h, m, fh: reg(R, F(h)), fm: reg(R, F(m)) });
+        }
+        return R;
+    }
+    function uhrSvg(h, m) {
+        const ticks = Array.from({ length: 60 }, (_, i) => { const a = i * 6 * Math.PI / 180, l = i % 5 ? 4 : 8; return `<line x1="${50 + Math.sin(a) * 44}" y1="${50 - Math.cos(a) * 44}" x2="${50 + Math.sin(a) * (44 - l)}" y2="${50 - Math.cos(a) * (44 - l)}" stroke="#3d2b29" stroke-width="${i % 5 ? 1 : 2.5}"/>`; }).join("");
+        const zahlen = Array.from({ length: 12 }, (_, i) => { const a = (i + 1) * 30 * Math.PI / 180; return `<text x="${50 + Math.sin(a) * 30}" y="${54 - Math.cos(a) * 30}" text-anchor="middle" font-size="10" font-weight="900" fill="#3d2b29">${i + 1}</text>`; }).join("");
+        const am = m * 6, ah = (h % 12) * 30 + m * 0.5;
+        return `<svg class="rr-uhr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#3d2b29" stroke-width="4"/>${ticks}${zahlen}<line x1="50" y1="50" x2="${50 + Math.sin(ah * Math.PI / 180) * 22}" y2="${50 - Math.cos(ah * Math.PI / 180) * 22}" stroke="#e66a6a" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="${50 + Math.sin(am * Math.PI / 180) * 36}" y2="${50 - Math.cos(am * Math.PI / 180) * 36}" stroke="#3d2b29" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#3d2b29"/></svg>`;
+    }
+    // --- Klasse 3 ---
+    function macheStrahl(k) {
+        const R = mitListe({ typ: "strahl", strahlen: [] });
+        for (let s = 0; s < 2; s++) {
+            let start, schritt, n = 10;
+            if (k <= 2) { start = 10 * r(0, 9); schritt = 1; if (start > 90) start = 90; }
+            else if (k === 3) { if (s === 0) { start = 0; schritt = 100; } else { start = 100 * r(0, 9); schritt = 10; } }
+            else { if (s === 0) { start = 0; schritt = 1000; } else { start = 1000 * r(0, 9); schritt = 100; } }
+            const pfeile = mische(Array.from({ length: n - 1 }, (_, i) => i + 1)).slice(0, 3).sort((a, b) => a - b);
+            R.strahlen.push({ start, schritt, n, pfeile: pfeile.map(p => ({ p, f: reg(R, F(start + p * schritt)) })) });
+        }
+        return R;
+    }
+    function strahlSvg(S) {
+        const x = (i) => 14 + i * 27;
+        let s = `<line x1="6" y1="40" x2="${x(S.n) + 10}" y2="40" stroke="#3d2b29" stroke-width="3"/><polygon points="${x(S.n) + 16},40 ${x(S.n) + 6},35 ${x(S.n) + 6},45" fill="#3d2b29"/>`;
+        for (let i = 0; i <= S.n; i++) s += `<line x1="${x(i)}" y1="${i === 0 || i === S.n ? 30 : 33}" x2="${x(i)}" y2="${i === 0 || i === S.n ? 50 : 47}" stroke="#3d2b29" stroke-width="${i === 0 || i === S.n ? 3 : 2}"/>`;
+        s += `<text x="${x(0)}" y="64" text-anchor="middle" font-size="11" font-weight="900" fill="#3d2b29">${zahl(S.start)}</text><text x="${x(S.n)}" y="64" text-anchor="middle" font-size="11" font-weight="900" fill="#3d2b29">${zahl(S.start + S.n * S.schritt)}</text>`;
+        S.pfeile.forEach((P, j) => { s += `<line x1="${x(P.p)}" y1="10" x2="${x(P.p)}" y2="28" stroke="${["#e66a6a", "#5b8def", "#2f8a5b"][j]}" stroke-width="3"/><polygon points="${x(P.p)},31 ${x(P.p) - 5},23 ${x(P.p) + 5},23" fill="${["#e66a6a", "#5b8def", "#2f8a5b"][j]}"/><text x="${x(P.p)}" y="8" text-anchor="middle" font-size="10" font-weight="900" fill="${["#e66a6a", "#5b8def", "#2f8a5b"][j]}">${"ABC"[j]}</text>`; });
+        return `<svg class="rr-strahl" viewBox="0 0 ${x(S.n) + 20} 70">${s}</svg>`;
+    }
+    function macheMagisch(k) {
+        const basis = [[2, 7, 6], [9, 5, 1], [4, 3, 8]];
+        let q = basis.map(z => z.slice());
+        const dreh = (m) => m[0].map((_, i) => m.map(z => z[i]).reverse());
+        for (let i = r(0, 3); i > 0; i--) q = dreh(q);
+        if (Math.random() < 0.5) q = q.map(z => z.slice().reverse());
+        const faktor = k <= 2 ? pick([1, 2]) : k === 3 ? pick([1, 2, 5, 10]) : pick([5, 10, 20, 25]);
+        const plus = k <= 2 ? r(0, 3) : k === 3 ? r(0, 20) : r(0, 100);
+        const werte = q.flat().map(v => v * faktor + plus), S = 15 * faktor + 3 * plus;
+        const linien = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+        let bekannt = null;
+        for (let v = 0; v < 300 && !bekannt; v++) {
+            const b = werte.map(() => Math.random() < 0.45);
+            if (b.filter(Boolean).length < 3 || b.filter(Boolean).length > 5) continue;
+            const kennt = b.slice(); let neu = true;
+            while (neu) { neu = false; linien.forEach(l => { const n = l.filter(i => kennt[i]).length; if (n === 2) { l.forEach(i => { if (!kennt[i]) { kennt[i] = true; neu = true; } }); } }); }
+            if (kennt.every(Boolean)) bekannt = b;
+        }
+        if (!bekannt) bekannt = [true, false, true, false, true, false, true, false, true];
+        const R = mitListe({ typ: "magisch", S });
+        R.zellen = werte.map((v, i) => reg(R, F(v, bekannt[i])));
+        return R;
+    }
+    function macheStellen(k) {
+        const R = mitListe({ typ: "stellen", items: [], spalten: k >= 4 ? ["HT", "ZT", "T", "H", "Z", "E"] : ["H", "Z", "E"] });
+        const nSp = R.spalten.length;
+        for (let i = 0; i < 6; i++) {
+            const ziffern = Array.from({ length: nSp }, (_, j) => j === 0 ? r(1, 9) : (Math.random() < 0.2 ? 0 : r(0, 9)));
+            const wert = +ziffern.join("");
+            if (i % 2 === 0) R.items.push({ art: "tafel", ziffern, f: reg(R, F(wert)) });
+            else R.items.push({ art: "zerlegen", wert, felder: ziffern.map(z => reg(R, F(z))) });
+        }
+        return R;
+    }
+    function macheRest(k) {
+        const R = mitListe({ typ: "rest", zeilen: [] });
+        for (let i = 0; i < 8; i++) {
+            const b = r(2, k >= 4 ? 12 : 9), q = r(2, k >= 4 ? 20 : 10), rest = r(i < 2 ? 0 : 1, b - 1), a = b * q + rest;
+            R.zeilen.push({ a, b, q: reg(R, F(q)), rest: reg(R, F(rest)) });
+        }
+        return R;
+    }
+    // --- Klasse 4 ---
+    function macheMalkreuz(k) {
+        const R = mitListe({ typ: "malkreuz", kreuze: [] });
+        for (let i = 0; i < 2; i++) {
+            const zwei = k >= 4 && i === 1;
+            const a = zwei ? r(12, 49) : r(k >= 4 ? 112 : 12, k >= 4 ? 489 : 89), b = zwei ? r(12, 39) : r(3, 9);
+            const teile = (n) => { const s = String(n); return s.split("").map((d, j) => +d * Math.pow(10, s.length - 1 - j)).filter(x => x > 0); };
+            const oben = teile(a), links = zwei ? teile(b) : [b];
+            const zellen = links.map(l => oben.map(o => reg(R, F(l * o))));
+            const zeilenSumme = zwei ? links.map(l => reg(R, F(l * a))) : null;
+            R.kreuze.push({ a, b, oben, links, zellen, zeilenSumme, gesamt: reg(R, F(a * b)) });
+        }
+        return R;
+    }
+    function macheDenken(k) {
+        const R = mitListe({ typ: "denken", raetsel: [] });
+        const satz = { "+": (n) => `addiere ${zahl(n)}`, "-": (n) => `ziehe ${zahl(n)} ab`, "*": (n) => `multipliziere sie mit ${zahl(n)}`, "/": (n) => `teile sie durch ${zahl(n)}` };
+        for (let i = 0; i < 5; i++) {
+            let x, schritte, v;
+            for (let t = 0; t < 50; t++) {
+                x = k <= 2 ? r(2, 20) : k === 3 ? r(5, 60) : r(10, 150);
+                const n = k <= 2 ? 1 : i < 2 ? 1 : 2; schritte = []; v = x;
+                for (let s = 0; s < n; s++) {
+                    const op = pick(k <= 2 ? ["+", "-"] : ["+", "-", "*", "/", "*"]);
+                    const z = op === "*" ? r(2, k <= 3 ? 5 : 9) : op === "/" ? pick([2, 3, 4, 5]) : r(3, k <= 2 ? 9 : k === 3 ? 40 : 120);
+                    const w = rechne(v, op, z);
+                    if (!Number.isInteger(w) || w < 0 || w > ZR[k]) { schritte = null; break; }
+                    schritte.push([op, z]); v = w;
+                }
+                if (schritte) break;
+            }
+            if (!schritte) { x = 5; schritte = [["+", 3]]; v = 8; }
+            const text = `Ich denke mir eine Zahl. ${schritte.map(([op, z], j) => (j ? "Dann " : "Ich ") + satz[op](z)).join(". ")}. Ich erhalte ${zahl(v)}.`;
+            R.raetsel.push({ text, f: reg(R, F(x)) });
+        }
+        return R;
+    }
+    function macheUeberschlag(k) {
+        const R = mitListe({ typ: "ueberschlag", zeilen: [] });
+        for (let i = 0; i < 6; i++) {
+            const op = pick(k >= 4 ? ["+", "-", "*", "+"] : ["+", "-"]);
+            let a, b;
+            if (op === "*") { a = r(112, 899); b = r(3, 9); } else if (op === "+") { a = r(k >= 4 ? 1200 : 120, k >= 4 ? 48000 : 480); b = r(k >= 4 ? 900 : 90, k >= 4 ? 39000 : 390); } else { a = r(k >= 4 ? 5000 : 500, k >= 4 ? 90000 : 990); b = r(k >= 4 ? 900 : 90, Math.floor(a * 0.7)); }
+            const c = rechne(a, op, b);
+            const falsch = new Set();
+            while (falsch.size < 2) { const f = pick([c + pick([1, -1]) * pick([100, 200, 1000, 300]) * (k >= 4 && op !== "*" ? 10 : 1), c * 10, Math.round(c / 10), c + pick([-1, 1]) * Math.round(c * 0.3)]); if (f > 0 && f !== c) falsch.add(f); }
+            const opts = mische([c].concat([...falsch])).map(String);
+            R.zeilen.push({ text: `${zahl(a)} ${OPZ[op]} ${zahl(b)}`, f: reg(R, W(String(c), opts)) });
+        }
+        return R;
+    }
+
+    // ===== Hundertertafel-Ausbau: ganze Tafel, Pfeil-Wege, Nachbar-Rätsel =====
+    const tafelBasis = (k) => k >= 3 ? 100 * r(1, 8) : 0;
+    function macheTafel(k) {
+        const R = mitListe({ typ: "tafel", zeilen: [] });
+        const basis = tafelBasis(k), nZ = k === 1 ? 2 : 5, start = k === 1 ? 0 : r(0, 10 - nZ);
+        R.basis = basis; R.von = basis + start * 10 + 1;
+        const zahlen = [];
+        for (let z = 0; z < nZ; z++) for (let s = 0; s < 10; s++) zahlen.push(basis + (start + z) * 10 + s + 1);
+        const luecken = new Set(mische(zahlen.map((_, i) => i)).slice(0, k === 1 ? 7 : 12));
+        for (let z = 0; z < nZ; z++) R.zeilen.push(zahlen.slice(z * 10, z * 10 + 10).map((v, i) => reg(R, F(v, !luecken.has(z * 10 + i)))));
+        return R;
+    }
+    const PFEIL = { r: ["→", 1], l: ["←", -1], u: ["↓", 10], o: ["↑", -10] };
+    function machePfeile(k) {
+        const R = mitListe({ typ: "pfeile", wege: [] });
+        const basis = tafelBasis(k); R.basis = basis;
+        for (let i = 0; i < 6; i++) {
+            let zeile = r(1, 8), spalte = r(1, 8);
+            const start = basis + zeile * 10 + spalte + 1, schritte = [];
+            const n = i < 2 ? 2 : i < 4 ? 3 : r(4, 5);
+            for (let t = 0; t < n; t++) {
+                const moeglich = Object.keys(PFEIL).filter(d => (d === "r" ? spalte < 9 : d === "l" ? spalte > 0 : d === "u" ? zeile < 9 : zeile > 0) && !(schritte.length && PFEIL[d][1] === -PFEIL[schritte[schritte.length - 1]][1]));
+                const d = pick(moeglich); schritte.push(d);
+                if (d === "r") spalte++; else if (d === "l") spalte--; else if (d === "u") zeile++; else zeile--;
+            }
+            R.wege.push({ start, schritte, f: reg(R, F(basis + zeile * 10 + spalte + 1)) });
+        }
+        return R;
+    }
+    function macheNachbar(k) {
+        const R = mitListe({ typ: "nachbar", raetsel: [] });
+        const basis = tafelBasis(k); R.basis = basis;
+        const benutzt = new Set();
+        for (let i = 0; i < 6; i++) {
+            let zeile, spalte, t;
+            do { zeile = r(0, 9); spalte = r(0, 9); t = basis + zeile * 10 + spalte + 1; } while (benutzt.has(t));
+            benutzt.add(t);
+            const hinweise = [];
+            if (zeile > 0) hinweise.push(`Über mir steht die ${zahl(t - 10)}.`);
+            if (zeile < 9) hinweise.push(`Unter mir steht die ${zahl(t + 10)}.`);
+            if (spalte > 0) hinweise.push(`Links neben mir steht die ${zahl(t - 1)}.`);
+            if (spalte < 9) hinweise.push(`Rechts neben mir steht die ${zahl(t + 1)}.`);
+            const text = mische(hinweise).slice(0, i < 3 ? 1 : 2).join(" ");
+            R.raetsel.push({ text: text + " Wer bin ich?", f: reg(R, F(t)) });
+        }
+        return R;
+    }
+
     function macheRaetsel(typ, k, nr) {
+        const NEU = { tafel: macheTafel, pfeile: machePfeile, nachbar: macheNachbar, zehner: macheZehner, vergleich: macheVergleich, punkte: machePunkte, reihe: macheReihe, hundert: macheHundert, familie: macheFamilie, geld: macheGeld, uhr: macheUhr, strahl: macheStrahl, magisch: macheMagisch, stellen: macheStellen, rest: macheRest, malkreuz: macheMalkreuz, denken: macheDenken, ueberschlag: macheUeberschlag };
+        if (typ === "million") return Object.assign(macheStellen(4), { typ: "million" });
+        if (NEU[typ]) return NEU[typ](k);
         if (typ === "luecke") return macheLuecke(k);
         if (typ === "koffer") return macheKoffer(k);
         if (typ === "tabelle") return macheTabelle(k, k < 4 ? (nr % 2 ? "-" : "+") : null);
@@ -217,6 +561,7 @@
         return macheHaus(k);
     }
     function felderVon(R) {
+        if (R.liste) return R.liste.filter(f => !f.gegeben);
         const l = [];
         const add = (f) => { if (f && f.id && !f.gegeben) l.push(f); };
         if (R.typ === "luecke") R.zeilen.forEach(z => [z.a, z.b, z.c].forEach(add));
@@ -258,8 +603,8 @@
 <div class="rr-inhalt">
 ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>${offen.map(t => `<button onclick="rrStartAufgabe('${esc(t.id)}')">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1} ▶</button>`).join("")}</div>` : ""}
 <div class="rr-klassen">${Object.keys(STUFEN).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${STUFEN[k]}</button>`).join("")}</div>
-<div class="rr-typen">${Object.keys(TYPEN).map(karte).join("")}</div>
-<button class="rr-mix" onclick="Raetsel.runde('${Object.keys(TYPEN).join("+")}')">🎲 Bunte Mischung – von allem etwas</button>
+<div class="rr-typen">${KLASSEN_TYPEN[klasse].map(id => karte(id).replace('class="rr-typ"', `class="rr-typ${NEU_IN[klasse].includes(id) ? " neu" : ""}"`)).join("")}</div>
+<button class="rr-mix" onclick="Raetsel.runde('${KLASSEN_TYPEN[klasse].join("+")}')">🎲 Bunte Mischung ${STUFEN[klasse]}</button>
 <p class="rr-hinweis">Für jedes Rätsel ohne Hilfe gibt es 2 🪙, mit Hilfe 1 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
     }
 
@@ -281,8 +626,11 @@ ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>$
         S.eigeneOk = {};
         zeichne();
     }
-    const feld = (f, cls) => f.gegeben ? `<span class="rr-fix ${cls || ""}">${zahl(f.soll)}</span>` : `<input class="rr-in ${cls || ""}" data-f="${f.id}" inputmode="numeric" autocomplete="off" maxlength="${String(f.soll).length + 1}" aria-label="Zahl eintragen">`;
+    const breite = (f) => String(f.soll).length > 4 ? ` style="width:${String(f.soll).length * 15 + 22}px"` : "";
+    const feld = (f, cls) => f.wahl ? `<span class="rr-wahl" data-w="${f.id}">${f.optionen.map(o => `<button type="button" data-o="${esc(o)}">${esc(o.length > 3 ? zahl(o) : o)}</button>`).join("")}</span>`
+        : f.gegeben ? `<span class="rr-fix ${cls || ""}"${breite(f)}>${zahl(f.soll)}</span>` : `<input class="rr-in ${cls || ""}" data-f="${f.id}" inputmode="numeric" autocomplete="off" maxlength="${String(f.soll).length + 1}" aria-label="Zahl eintragen"${breite(f)}>`;
     function inhaltHtml(R) {
+        const NEUH = inhaltNeu(R); if (NEUH) return NEUH;
         if (R.typ === "luecke") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile">${feld(z.a)}<span class="rr-op">${OPZ[z.op]}</span>${feld(z.b)}<span class="rr-op">=</span>${feld(z.c)}</div>`).join("")}</div>`;
         if (R.typ === "koffer") return `<div class="rr-koffer"><div class="rr-griff"></div><div class="rr-schild">${zahl(R.T)}</div><div class="rr-koffer-innen">${R.teile.map((t, i) => `<div class="rr-fach ${i % 2 ? "oval" : ""}">${feld(t.a)}<span class="rr-op">${OPZ[t.op]}</span>${feld(t.b)}</div>`).join("")}
 ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input class="rr-in rr-eig" data-e="${e.id}" data-s="0" inputmode="numeric" maxlength="4" aria-label="erste Zahl"><span class="rr-op">${OPZ[e.op]}</span><input class="rr-in rr-eig" data-e="${e.id}" data-s="1" inputmode="numeric" maxlength="4" aria-label="zweite Zahl"><button class="rr-ok" onclick="Raetsel.eigen('${e.id}')">✓</button></div>`).join("")}</div></div>
@@ -305,7 +653,31 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (erstes && window.matchMedia("(pointer:fine)").matches) erstes.focus();
         if (S.R.typ === "wort") S.R.zeilen.forEach(l => l.forEach(t => { if (t.c.gegeben) buchstabe(t.c.id); }));
     }
+    function inhaltNeu(R) {
+        const t = R.typ;
+        if (t === "zehner") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile rr-zz">${zehnerfeld(z.a.soll, z.z)}<span class="rr-zeilauf">${feld(z.a)}<span class="rr-op">+</span>${feld(z.b)}<span class="rr-op">=</span><span class="rr-fix">${z.z}</span></span></div>`).join("")}</div>`;
+        if (t === "vergleich") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile rr-vgl"><span class="rr-term">${z.L}</span>${feld(z.f)}<span class="rr-term">${z.R}</span></div>`).join("")}</div>`;
+        if (t === "punkte") return `<div class="rr-raster2">${R.items.map(it => `<div class="rr-karte">${it.art === "punkte" ? punkteSvg(it.n) : `<div class="rr-wuerfel">${it.w.map(wuerfelSvg).join("")}</div>`}<div class="rr-zeile"><span class="rr-op">=</span>${feld(it.f)}</div></div>`).join("")}</div><p class="rr-tipp">Tipp: Zähle in Fünfer-Päckchen – rot und blau wechseln sich ab.</p>`;
+        if (t === "reihe") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile rr-reihe">${z.felder.map((f, i) => (i ? `<span class="rr-komma">,</span>` : "") + feld(f)).join("")}</div>`).join("")}</div>`;
+        if (t === "hundert") return `<div class="rr-hundert">${R.stuecke.map(st => { const minZ = Math.min(...st.zellen.map(c => c.dz)), minS = Math.min(...st.zellen.map(c => c.ds)); return `<div class="rr-hstueck" style="grid-template-columns:repeat(${Math.max(...st.zellen.map(c => c.ds)) - minS + 1},58px)">${st.zellen.map(c => `<div class="rr-hz" style="grid-row:${c.dz - minZ + 1};grid-column:${c.ds - minS + 1}">${feld(c.f)}</div>`).join("")}</div>`; }).join("")}</div><p class="rr-tipp">Rechts +1, links −1, unten +10, oben −10.</p>`;
+        if (t === "tafel") return `<div class="rr-tafel">${R.zeilen.map(z => z.map(f => `<div class="rr-tz">${feld(f)}</div>`).join("")).join("")}</div><p class="rr-tipp">${R.basis ? "Eine Seite aus dem Tausenderbuch. " : ""}In jeder Zeile +1, in jeder Spalte nach unten +10.</p>`;
+        if (t === "pfeile") return `<div class="rr-pfeillegende"><span>→ +1</span><span>← −1</span><span>↓ +10</span><span>↑ −10</span></div><div class="rr-raster1">${R.wege.map(w => `<div class="rr-karte rr-weg"><div class="rr-wegzeile"><span class="rr-fix">${zahl(w.start)}</span><span class="rr-pfeile">${w.schritte.map(d => PFEIL[d][0]).join(" ")}</span></div><div class="rr-zeile">Du landest auf:${feld(w.f)}</div></div>`).join("")}</div>`;
+        if (t === "nachbar") return `<div class="rr-raster1">${R.raetsel.map(x => `<div class="rr-karte rr-denk"><p>🏘️ ${esc(x.text)}</p><div class="rr-zeile">Ich bin die${feld(x.f)}</div></div>`).join("")}</div><p class="rr-tipp">Über mir: −10, unter mir: +10, links: −1, rechts: +1.</p>`;
+        if (t === "familie") return R.fam.map(fm => `<div class="rr-familie"><div class="rr-famhaus"><div class="rr-famdach">${zahl(fm.zahlen[2])}</div><div class="rr-famunten"><span>${zahl(fm.zahlen[0])}</span><span>${zahl(fm.zahlen[1])}</span></div></div><div class="rr-famauf">${fm.auf.map(a => `<div class="rr-zeile">${feld(a.x)}<span class="rr-op">${OPZ[a.op]}</span>${feld(a.y)}<span class="rr-op">=</span>${feld(a.z)}</div>`).join("")}</div></div>`).join("");
+        if (t === "geld") return `<div class="rr-raster1">${R.items.map(it => it.art === "zaehlen" ? `<div class="rr-karte"><div class="rr-geldhaufen">${it.teile.map(geldSvg).join("")}</div><div class="rr-zeile">Zusammen:${feld(it.f)}<b>${it.einheit}</b></div></div>` : `<div class="rr-karte"><div class="rr-rueck"><div>${it.ware} kostet <b>${it.preis} €</b>.</div><div>Du bezahlst mit ${geldSvg(it.schein * 100)}</div></div><div class="rr-zeile">Rückgeld:${feld(it.f)}<b>€</b></div></div>`).join("")}</div>`;
+        if (t === "uhr") return `<div class="rr-raster2">${R.uhren.map(u => `<div class="rr-karte">${uhrSvg(u.h, u.m)}<div class="rr-zeile rr-uhrzeit">${feld(u.fh)}<span class="rr-op">:</span>${feld(u.fm)}</div></div>`).join("")}</div><p class="rr-tipp">Kurzer roter Zeiger = Stunde (1–12), langer Zeiger = Minuten.</p>`;
+        if (t === "strahl") return R.strahlen.map(S => `<div class="rr-karte rr-strahlkarte">${strahlSvg(S)}<div class="rr-strahlfelder">${S.pfeile.map((P, j) => `<span class="rr-pf" style="--pc:${["#e66a6a", "#5b8def", "#2f8a5b"][j]}"><b>${"ABC"[j]}</b>${feld(P.f)}</span>`).join("")}</div></div>`).join("");
+        if (t === "magisch") return `<div class="rr-magisch">${R.zellen.map(f => `<div class="rr-mz">${feld(f)}</div>`).join("")}</div><p class="rr-tipp">Jede Zeile, jede Spalte und jede Diagonale ergibt <b>${zahl(R.S)}</b>.</p>`;
+        if (t === "stellen" || t === "million") return `<div class="rr-raster1">${R.items.map(it => `<div class="rr-karte"><table class="rr-stt"><tr>${R.spalten.map(sp => `<th>${sp}</th>`).join("")}</tr><tr>${it.art === "tafel" ? it.ziffern.map(z => `<td>${z ? `<span class="rr-plaettchen">${"●".repeat(z)}</span>` : "<span class='rr-null'>0</span>"}</td>`).join("") : it.felder.map(f => `<td>${feld(f, "klein")}</td>`).join("")}</tr></table><div class="rr-zeile">${it.art === "tafel" ? `Zahl:${feld(it.f)}` : `<b class="rr-gross2">${zahl(it.wert)}</b> → trag die Ziffern in die Tafel ein`}</div></div>`).join("")}</div>`;
+        if (t === "rest") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile"><span class="rr-term">${zahl(z.a)} : ${z.b} =</span>${feld(z.q)}<span class="rr-restwort">R</span>${feld(z.rest)}</div>`).join("")}</div><p class="rr-tipp">Der Rest muss immer kleiner sein als die Zahl, durch die du teilst.</p>`;
+        if (t === "malkreuz") return R.kreuze.map(K => `<div class="rr-karte"><div class="rr-mkaufg">${zahl(K.a)} · ${zahl(K.b)}</div><table class="rr-mk"><tr><th class="rr-ecke">·</th>${K.oben.map(o => `<th>${zahl(o)}</th>`).join("")}${K.zeilenSumme ? "<th>Σ</th>" : ""}</tr>${K.links.map((l, li) => `<tr><th>${zahl(l)}</th>${K.zellen[li].map(f => `<td>${feld(f)}</td>`).join("")}${K.zeilenSumme ? `<td>${feld(K.zeilenSumme[li])}</td>` : ""}</tr>`).join("")}</table><div class="rr-zeile">${zahl(K.a)} · ${zahl(K.b)} =${feld(K.gesamt)}</div></div>`).join("");
+        if (t === "denken") return `<div class="rr-raster1">${R.raetsel.map(x => `<div class="rr-karte rr-denk"><p>🤔 ${esc(x.text)}</p><div class="rr-zeile">Meine Zahl:${feld(x.f)}</div></div>`).join("")}</div><p class="rr-tipp">Rechne rückwärts: Umkehraufgaben von hinten nach vorne.</p>`;
+        if (t === "ueberschlag") return `<div class="rr-raster1">${R.zeilen.map(z => `<div class="rr-karte"><div class="rr-mkaufg">${z.text} = ?</div>${feld(z.f)}</div>`).join("")}</div><p class="rr-tipp">Nicht genau rechnen! Runde die Zahlen und überschlage im Kopf.</p>`;
+        return "";
+    }
     function startTipp(R) {
+        const NEUT = { tafel: "Trag die fehlenden Zahlen in die Tafel ein.", pfeile: "Folge den Pfeilen Schritt für Schritt.", nachbar: "Welche Zahl hat diese Nachbarn auf der Tafel?", zehner: "Wie viele fehlen bis zur vollen Zahl? Schau ins Zehnerfeld.", vergleich: "Tippe auf <, = oder >. Das Maul frisst immer die größere Zahl! 🐊", punkte: "Wie viele Punkte sind es zusammen?", reihe: "Finde die Regel: Um wie viel wird es immer mehr oder weniger?", hundert: "Ergänze die Ausschnitte der Hundertertafel.", familie: "Aus drei Zahlen werden vier Aufgaben.", geld: "Zähle erst die großen Scheine und Münzen, dann die kleinen.", uhr: "Wie spät ist es? Erst die Stunde, dann die Minuten.", strahl: "Wie groß ist ein Schritt zwischen zwei Strichen?", magisch: "Fang mit einer Reihe an, in der nur eine Zahl fehlt.", stellen: "Jedes Plättchen zählt so viel wie seine Spalte.", million: "Jede Stelle hat ihren Platz: HT ZT T H Z E.", rest: "Wie oft passt die Zahl hinein? Was bleibt übrig?", malkreuz: "Zerlege die Zahl und nimm jeden Teil einzeln mal.", denken: "Rechne rückwärts!", ueberschlag: "Runde und überschlage – welches Ergebnis ist möglich?" }[R.typ];
+        if (NEUT) return NEUT;
         return { luecke: "Finde die fehlende Zahl. Tipp: Die Umkehraufgabe hilft!", koffer: "Ergänze die Aufgaben so, dass das Ergebnis auf dem Schild herauskommt.", tabelle: "Rechne die Zahl links mit der Zahl oben.", wort: "Rechne – das Schild mit deinem Ergebnis verrät den Buchstaben.", mauer: "Fang dort an, wo du zwei Zahlen schon kennst.", dreieck: "Fang bei einer Seite an, bei der du zwei Zahlen kennst.", kette: R.rueck ? "Rechne von hinten nach vorne – aus Plus wird Minus." : "Rechne Schritt für Schritt von links nach rechts.", haus: "Welche Zahl fehlt bis zur Dachzahl?" }[R.typ];
     }
     function blase(t, art) { const b = $("rr-blase"); if (b) { b.className = "rr-blase " + (art || ""); b.innerHTML = t; } }
@@ -321,8 +693,9 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     function eingabe(inp) {
         if (!S || S.gesperrt) return;
         const f = findeFeld(inp.dataset.f); if (!f || f.ok) return;
-        const v = inp.value.replace(/\D/g, ""); if (v !== inp.value) inp.value = v;
+        let v = inp.value.replace(/\D/g, ""); if (v !== inp.value) inp.value = v;
         if (!v) return;
+        if (v.length > 1 && v[0] === "0" && String(f.soll) !== v) v = v.replace(/^0+(?=\d)/, "");
         const soll = String(f.soll);
         if (v === soll) {
             f.ok = true; inp.classList.add("ok"); inp.readOnly = true; sfx("correct");
@@ -355,8 +728,26 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
             setTimeout(() => { inp.value = String(f.soll); inp.classList.add("hilfe"); inp.readOnly = true; if (S.R.typ === "wort") buchstabe(f.id); blase(`Ich habe es dir eingetragen: <b>${zahl(f.soll)}</b>. Schau dir an, wie man darauf kommt!`, "tipp"); weiterFokus(inp); pruefeFertig(); }, 700);
         }
     }
+    function wahlKlick(b) {
+        if (!S || S.gesperrt) return;
+        const box = b.closest(".rr-wahl"), f = findeFeld(box.dataset.w); if (!f || f.ok) return;
+        if (b.dataset.o === String(f.soll)) {
+            f.ok = true; box.classList.add("ok"); b.classList.add("an"); sfx("correct");
+            box.querySelectorAll("button").forEach(x => x.disabled = true);
+            pruefeFertig(); return;
+        }
+        const jetzt = Date.now(), schnell = jetzt - (S.letzte || 0) < 1500; S.letzte = jetzt;
+        S.fehler[f.id] = (S.fehler[f.id] || 0) + 1; S.fehlerGesamt++; sfx("wrong");
+        b.classList.add("falsch"); b.disabled = true;
+        if (schnell) { S.raten++; S.rateFolge++; } else S.rateFolge = 0;
+        if (S.rateFolge >= 3) { S.rateFolge = 0; try { if (typeof lernzeitRaten === "function") lernzeitRaten("view-raetsel", 3); } catch (x) { } blase("🎲 Nicht raten! Überleg erst in Ruhe.", "warn"); }
+        if (S.fehler[f.id] >= 2) { f.ok = true; f.hilfe = true; S.hilfenR++; S.hilfen++; const r2 = [...box.querySelectorAll("button")].find(x => x.dataset.o === String(f.soll)); if (r2) r2.classList.add("an", "hilfe"); box.querySelectorAll("button").forEach(x => x.disabled = true); blase(`Richtig wäre <b>${esc(f.soll)}</b> gewesen. ${f.soll === "<" || f.soll === ">" ? "Das Krokodil-Maul frisst die größere Zahl!" : ""}`, "tipp"); pruefeFertig(); }
+        else blase("Noch nicht – " + (S.R.typ === "ueberschlag" ? "runde die Zahlen und überschlage!" : "rechne beide Seiten aus und vergleiche."), "warn");
+    }
     function tippFuer(f) {
         const R = S.R;
+        const NT = { tafel: "Schau auf die Zahl links daneben (+1) oder darüber (+10).", pfeile: "Rechne jeden Pfeil einzeln: → +1, ← −1, ↓ +10, ↑ −10.", nachbar: "Steht die Zahl über dir, rechnest du +10. Steht sie links, rechnest du +1.", zehner: "Zähle die leeren Kreise im Zehnerfeld.", punkte: "Zähle in Fünfer-Päckchen: 5, 10, 15 …", reihe: "Schau, wie viel zwischen zwei Zahlen liegt – das ist die Regel.", hundert: "Rechts +1, links −1, unten +10, oben −10.", familie: "Plus und Minus (oder Mal und Geteilt) gehören zusammen: Umkehraufgabe!", geld: "100 ct sind 1 €. Zähle von den großen zu den kleinen.", uhr: "Der kurze Zeiger zeigt die Stunde. Steht der lange auf der 3, sind es 15 Minuten.", strahl: "Zähle die Striche vom Anfang bis zum Pfeil und nimm sie mal den Schritt.", magisch: "Suche eine Reihe mit zwei bekannten Zahlen: Summe minus die beiden.", stellen: "Zähle die Plättchen in jeder Spalte – das ist die Ziffer.", million: "Jede Spalte bekommt genau eine Ziffer, auch die 0.", rest: "Nimm das größte Vielfache, das noch hineinpasst.", malkreuz: "Jedes Feld: Zahl links mal Zahl oben. Am Ende alles zusammenzählen.", denken: "Fang beim Ergebnis an und mach jeden Schritt rückgängig." }[R.typ];
+        if (NT) return NT;
         if (R.typ === "luecke") { const z = R.zeilen.find(z => [z.a, z.b, z.c].includes(f)); if (z) { if (f === z.c) return `Rechne einfach ${zahl(z.a.soll)} ${OPZ[z.op]} ${zahl(z.b.soll)}.`; if (z.op === "+") return `Umkehraufgabe: ${zahl(z.c.soll)} − ${zahl(f === z.a ? z.b.soll : z.a.soll)}.`; if (z.op === "-") return f === z.a ? `Umkehraufgabe: ${zahl(z.c.soll)} + ${zahl(z.b.soll)}.` : `Wie viel fehlt von ${zahl(z.c.soll)} bis ${zahl(z.a.soll)}?`; if (z.op === "*") return f === z.c ? "Rechne das Malnehmen aus." : `Umkehraufgabe: ${zahl(z.c.soll)} : ${zahl(f === z.a ? z.b.soll : z.a.soll)}.`; return f === z.a ? `Umkehraufgabe: ${zahl(z.c.soll)} · ${zahl(z.b.soll)}.` : `Wie oft passt ${zahl(z.c.soll)} in ${zahl(z.a.soll)}?`; } }
         if (R.typ === "koffer") return `Das Ergebnis muss immer ${zahl(R.T)} sein. Bei Plus: ${zahl(R.T)} minus die andere Zahl.`;
         if (R.typ === "haus") return `Rechne ${zahl(R.T)} minus die andere Zahl in der Etage.`;
@@ -537,6 +928,80 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-etage{position:relative}
 #view-raetsel .rr-etage::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2.5px solid var(--k)}
 @media (max-width:360px){#view-raetsel .rr-in,#view-raetsel .rr-fix{width:56px;font-size:1.2rem}#view-raetsel .rr-stein{width:66px}#view-raetsel .rr-stein .rr-in,#view-raetsel .rr-stein .rr-fix{width:56px}}
+#view-raetsel .rr-typ.neu::after{content:"NEU";position:absolute;top:10px;right:10px;background:#e66a6a;color:#fff;font-size:10px;font-weight:900;border-radius:999px;padding:1px 7px}
+#view-raetsel .rr-raster2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#view-raetsel .rr-raster1{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:600px){#view-raetsel .rr-raster1{grid-template-columns:1fr 1fr}}
+#view-raetsel .rr-karte{background:#fffdf6;border:2.5px solid var(--k);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800}
+#view-raetsel .rr-karte .rr-zeile{flex-wrap:wrap;gap:6px}
+#view-raetsel .rr-zf{width:100%;max-width:190px}
+#view-raetsel .rr-zz{flex-direction:column;gap:4px;border-bottom:1.5px dashed rgba(61,43,41,.2);padding-bottom:10px}
+#view-raetsel .rr-zeilauf{display:flex;align-items:center;gap:6px}
+#view-raetsel .rr-vgl{gap:4px}#view-raetsel .rr-vgl .rr-term{flex:1;min-width:0;text-align:center;font-weight:900;font-size:1.1rem;white-space:nowrap}#view-raetsel .rr-vgl .rr-wahl button{width:42px}
+#view-raetsel .rr-wahl{display:inline-flex;gap:4px}
+#view-raetsel .rr-wahl button{width:48px;height:46px;border-radius:12px;border:2.5px dashed #8a7a74;background:#fffdf6;font-weight:900;font-size:1.3rem;color:var(--k);cursor:pointer}
+#view-raetsel .rr-wahl button.falsch{border:2.5px solid #e04f5f;background:#ffd6d6;opacity:.6}
+#view-raetsel .rr-wahl button.an{border:2.5px solid #2f8a5b;background:#dcf5e6;color:#1f6b45}
+#view-raetsel .rr-wahl button.hilfe{border-color:#e08a3c;background:#ffe9d2;color:#a2521a}
+#view-raetsel .rr-karte .rr-wahl{flex-wrap:wrap;justify-content:center}
+#view-raetsel .rr-karte .rr-wahl button{width:auto;min-width:86px;padding:0 10px;font-size:1.1rem}
+#view-raetsel .rr-pkt{width:100%;max-width:200px}
+#view-raetsel .rr-wuerfel{display:flex;gap:6px}
+#view-raetsel .rr-wue{width:46px;height:46px}
+#view-raetsel .rr-reihe{flex-wrap:wrap;gap:4px}
+#view-raetsel .rr-reihe .rr-in,#view-raetsel .rr-reihe .rr-fix{width:54px;font-size:1.15rem}
+#view-raetsel .rr-komma{font-weight:900;font-size:1.3rem;margin-left:-2px}
+#view-raetsel .rr-hundert{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-start}
+#view-raetsel .rr-hstueck{display:grid;gap:0;grid-auto-rows:46px}
+#view-raetsel .rr-hz{border:2px solid var(--k);background:#fff;display:flex;align-items:center;justify-content:center;margin:-1px}
+#view-raetsel .rr-hz .rr-in,#view-raetsel .rr-hz .rr-fix{width:50px;height:38px;font-size:1.1rem}
+#view-raetsel .rr-tafel{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border:2.5px solid var(--k);border-radius:10px;overflow:hidden;background:#fff;max-width:520px;margin:0 auto}
+#view-raetsel .rr-tz{border-right:1px solid rgba(61,43,41,.25);border-bottom:1px solid rgba(61,43,41,.25);aspect-ratio:1;display:flex;align-items:center;justify-content:center;min-width:0}
+#view-raetsel .rr-tz .rr-in,#view-raetsel .rr-tz .rr-fix{width:100%;height:100%;min-width:0;padding:0;border-radius:0;font-size:clamp(.7rem,3.2vw,1.05rem);border-width:0;box-shadow:none}
+#view-raetsel .rr-tz .rr-in{background:#fff7d6;border:2px dashed #c9b26a}
+#view-raetsel .rr-tz .rr-in.ok{background:#dcf5e6;border:2px solid #2f8a5b}
+#view-raetsel .rr-pfeillegende{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+#view-raetsel .rr-pfeillegende span{background:#eaf1ff;border:2px solid #5b8def;border-radius:999px;padding:2px 10px;font-weight:900;font-size:.9rem}
+#view-raetsel .rr-wegzeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+#view-raetsel .rr-pfeile{font-size:1.6rem;font-weight:900;color:#5b8def;letter-spacing:2px}
+#view-raetsel .rr-familie{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+#view-raetsel .rr-famhaus{width:120px}
+#view-raetsel .rr-famdach{height:56px;background:#c2569b;clip-path:polygon(50% 0,100% 100%,0 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;color:#fff;font-weight:900;font-size:1.2rem}
+#view-raetsel .rr-famunten{display:grid;grid-template-columns:1fr 1fr;border:2.5px solid var(--k);background:#fde7f3}
+#view-raetsel .rr-famunten span{padding:8px 0;text-align:center;font-weight:900;font-size:1.15rem}
+#view-raetsel .rr-famunten span+span{border-left:2.5px solid var(--k)}
+#view-raetsel .rr-famauf .rr-in,#view-raetsel .rr-famauf .rr-fix{width:56px;height:42px;font-size:1.15rem}
+#view-raetsel .rr-geldhaufen{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}
+#view-raetsel .rr-schein{width:70px}
+#view-raetsel .rr-muenze{height:auto}
+#view-raetsel .rr-rueck{text-align:center;font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:4px}#view-raetsel .rr-rueck div{display:flex;align-items:center;gap:6px}
+#view-raetsel .rr-uhr{width:110px;height:110px}
+#view-raetsel .rr-karte .rr-uhrzeit{flex-wrap:nowrap;gap:3px}#view-raetsel .rr-karte .rr-uhrzeit .rr-in{width:42px;min-width:0;height:42px;padding:0;font-size:1.15rem}
+#view-raetsel .rr-uhrzeit small{font-weight:800;opacity:.7}
+#view-raetsel .rr-strahlkarte{overflow-x:auto}
+#view-raetsel .rr-strahl{width:100%;min-width:300px}
+#view-raetsel .rr-strahlfelder{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#view-raetsel .rr-pf{display:flex;align-items:center;gap:4px}
+#view-raetsel .rr-pf b{color:var(--pc);font-size:1.2rem}
+#view-raetsel .rr-magisch{display:grid;grid-template-columns:repeat(3,72px);justify-content:center;gap:0;margin:0 auto}
+#view-raetsel .rr-mz{height:66px;border:2.5px solid var(--k);margin:-1.25px;display:flex;align-items:center;justify-content:center;background:#f1ebff}
+#view-raetsel .rr-mz .rr-in,#view-raetsel .rr-mz .rr-fix{width:58px;height:44px}
+#view-raetsel .rr-stt{border-collapse:collapse;width:100%}
+#view-raetsel .rr-stt th,#view-raetsel .rr-stt td{border:2px solid var(--k);text-align:center;padding:3px}
+#view-raetsel .rr-stt th{background:#dcf5e6;font-size:.85rem}
+#view-raetsel .rr-stt td{height:54px;background:#fff;vertical-align:middle}
+#view-raetsel .rr-plaettchen{color:#58b487;font-size:.75rem;letter-spacing:1px;line-height:1.1;display:inline-block;max-width:44px;word-break:break-all}
+#view-raetsel .rr-null{opacity:.35}
+#view-raetsel .rr-stt .rr-in.klein{width:38px;height:40px;font-size:1.1rem}
+#view-raetsel .rr-gross2{font-size:1.3rem}
+#view-raetsel .rr-restwort{font-weight:900;color:#e66a6a;font-size:1.1rem}
+#view-raetsel .rr-mkaufg{font-size:1.35rem;font-weight:900}
+#view-raetsel .rr-mk{border-collapse:collapse}
+#view-raetsel .rr-mk th,#view-raetsel .rr-mk td{border:2.5px solid var(--k);padding:3px;text-align:center;font-weight:900;min-width:48px}
+#view-raetsel .rr-mk th{background:#f3eadb}
+#view-raetsel .rr-mk .rr-ecke{background:#ffcf3f}
+#view-raetsel .rr-mk .rr-in{width:66px;height:40px;font-size:1.05rem}
+#view-raetsel .rr-denk p{margin:0;font-weight:700;font-size:1rem;line-height:1.4;text-align:left}
 @media (prefers-reduced-motion:reduce){#view-raetsel *{animation:none!important}}
 .rr-dashchip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#cbd5e1;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer}
 .rr-dashchip.an{background:#f472b6;color:#1f0f1a;border-color:#f472b6}
@@ -549,6 +1014,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
             const d = document.createElement("div"); d.id = "view-raetsel"; d.className = "view hidden"; d.innerHTML = '<div id="rr-root"></div>';
             eltern.appendChild(d);
             d.addEventListener("input", (e) => { const t = e.target; if (t && t.matches && t.matches("input.rr-in[data-f]")) eingabe(t); else if (t && t.matches && t.matches("input.rr-eig")) t.value = t.value.replace(/\D/g, ""); });
+            d.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".rr-wahl button"); if (b) wahlKlick(b); });
             d.addEventListener("keydown", (e) => { const t = e.target; if (e.key === "Enter" && t && t.matches && t.matches("input.rr-eig")) eigen(t.dataset.e); });
         }
         if (!$("rr-kachel")) {
@@ -615,7 +1081,8 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         return title;
     }
     window.raetselZuweisen = zuweisen;
-    window.RAETSEL_TYPEN = Object.keys(TYPEN).map(id => ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon }));
+    window.RAETSEL_TYPEN = Object.keys(TYPEN).map(id => ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, klassen: [1, 2, 3, 4].filter(k => KLASSEN_TYPEN[k].includes(id)) }));
+    window.RAETSEL_KLASSEN = KLASSEN_TYPEN;
     window.raetselTitel = titelVon;
     function dashboardEinbauen() {
         if ($("dash-rr-card")) return;
@@ -632,7 +1099,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
                 <div class="flex flex-wrap gap-2" id="dash-rr-typen">${Object.entries(TYPEN).map(([id, T], i) => `<button type="button" data-rrtyp="${id}" onclick="rrTypToggle('${id}')" class="rr-dashchip${i === 0 ? " an" : ""}">${T.icon} ${T.name}</button>`).join("")}</div>
                 <input type="hidden" id="dash-rr-typ" value="luecke">
                 <div class="flex gap-2 items-center">
-                    <select id="dash-rr-klasse" class="input-modern text-sm flex-1">${Object.entries(STUFEN).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
+                    <select id="dash-rr-klasse" class="input-modern text-sm flex-1" onchange="rrDashKlasse()">${Object.entries(STUFEN).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
                     <select id="dash-rr-runden" class="input-modern text-sm w-24"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select>
                     <span class="text-[11px] text-gray-500 font-bold">Runden</span>
                 </div>
@@ -649,10 +1116,17 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         b.classList.toggle("an"); if (!box.querySelector(".an")) b.classList.add("an");
         $("dash-rr-typ").value = [...box.querySelectorAll(".an")].map(x => x.getAttribute("data-rrtyp")).join("+");
     }
+    function rrDashKlasse() {
+        const k = +($("dash-rr-klasse") || {}).value || 2, box = $("dash-rr-typen"); if (!box) return;
+        box.querySelectorAll("[data-rrtyp]").forEach(b => { const ok = KLASSEN_TYPEN[k].includes(b.getAttribute("data-rrtyp")); b.style.display = ok ? "" : "none"; if (!ok) b.classList.remove("an"); });
+        if (!box.querySelector(".an")) { const erst = box.querySelector(`[data-rrtyp="${KLASSEN_TYPEN[k][0]}"]`); if (erst) erst.classList.add("an"); }
+        $("dash-rr-typ").value = [...box.querySelectorAll(".an")].map(x => x.getAttribute("data-rrtyp")).join("+");
+    }
+    window.rrDashKlasse = rrDashKlasse;
     function rrDashToggle() {
         const b = $("dash-rr-body"), a = $("dash-rr-arrow"), auf = b.classList.contains("hidden");
         b.classList.toggle("hidden", !auf); if (a) a.style.transform = auf ? "rotate(180deg)" : "";
-        if (auf) { const p = (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[dashKey()]) || null; const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) $("dash-rr-klasse").value = String(Math.max(1, Math.min(4, g))); rrDashRender(); }
+        if (auf) { const p = (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[dashKey()]) || null; const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) $("dash-rr-klasse").value = String(Math.max(1, Math.min(4, g))); rrDashKlasse(); rrDashRender(); }
     }
     function rrZuweisen() {
         const key = dashKey();

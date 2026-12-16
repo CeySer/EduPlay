@@ -25,11 +25,11 @@
     };
     window.__EB = EB;
 
-    const ELTERN_FELDER = ['pendingTest', 'pendingLessons', 'pendingLesson', 'pendingKurse', 'pendingKurs', 'studyGoal', 'aufgaben', 'suggestedKurs', 'pendingKopfrechnen', 'pendingSchriftlich'];
+    const ELTERN_FELDER = ['pendingTest', 'pendingLessons', 'pendingLesson', 'pendingKurse', 'pendingKurs', 'studyGoal', 'aufgaben', 'suggestedKurs', 'pendingKopfrechnen', 'pendingSchriftlich', 'pendingRaetsel'];
     const BEREICH = { any: 'Alles', vokabeln: 'Vokabeln', wissen: 'Wissen', lesen: 'Lesen', suchsel: 'Suchsel', sonst: 'Sonstiges' };
     const BEREICH_ICON = { any: '🧩', vokabeln: '📚', wissen: '🧠', lesen: '📖', suchsel: '🔎', sonst: '✨' };
     const VIEW_BEREICH = { quiz: 'wissen', vokabeln: 'vokabeln', lesen: 'lesen', 'suchsel-play': 'suchsel' };
-    const TYP_ICON = { zeit: '⏱', test: '📝', lektion: '📚', kurs: '🎓', schwaeche: '🎯', schriftlich: '✏️' };
+    const TYP_ICON = { zeit: '⏱', test: '📝', lektion: '📚', kurs: '🎓', schwaeche: '🎯', schriftlich: '✏️', raetsel: '🧩', kopf: '🧮' };
     const STATUS = {
         offen: ['offen', ''], begonnen: ['begonnen', 'eb-c-yel'], ueberfaellig: ['überfällig', 'eb-c-red'],
         erledigt: ['erledigt', 'eb-c-grn'], weg: ['ersetzt', '']
@@ -168,7 +168,7 @@
         const heute = tag();
         const r = { code: 'offen', fort: 0, ergebnis: '', fertigAm: null, dauer: null };
         p = p || {};
-        if (a.typ === 'schriftlich') {
+        if (a.typ === 'schriftlich' || a.typ === 'raetsel' || a.typ === 'kopf') {
             if (a.fertig) { r.code = 'erledigt'; r.fort = 1; r.fertigAm = a.erstellt; r.ergebnis = a.sterne ? '★'.repeat(a.sterne) : 'fertig'; return r; }
             r.fort = (a.srErledigt || 0) / (a.srRunden || 1); r.ergebnis = (a.srErledigt || 0) + ' von ' + (a.srRunden || 1) + ' Runden';
             if (a.srErledigt) r.code = 'begonnen';
@@ -255,6 +255,20 @@
         (typeof offeneSchriftlich === 'function' ? offeneSchriftlich(p) : []).forEach(x => {
             liste.push({ id: 'alt-sr-' + x.id, kind: k, typ: 'schriftlich', alt: true, srId: x.id, titel: 'Schriftlich: ' + x.title,
                 erstellt: Date.parse(x.createdAt) || 0, faellig: x.faellig || '', srErledigt: x.erledigt || 0, srRunden: x.runden || 1 });
+        });
+        (typeof offeneRaetsel === 'function' ? offeneRaetsel(p) : []).forEach(x => {
+            liste.push({ id: 'alt-rr-' + x.id, kind: k, typ: 'raetsel', alt: true, srId: x.id, titel: 'Rätsel: ' + x.title,
+                erstellt: Date.parse(x.createdAt) || 0, faellig: x.faellig || '', srErledigt: x.erledigt || 0, srRunden: x.runden || 1 });
+        });
+        (typeof offeneKopfrechnen === 'function' ? offeneKopfrechnen(p) : []).forEach(x => {
+            liste.push({ id: 'alt-kr-' + x.id, kind: k, typ: 'kopf', alt: true, srId: x.id, titel: 'Kopfrechnen: ' + (x.title || x.id),
+                erstellt: Date.parse(x.createdAt) || 0, faellig: x.faellig || '', srErledigt: x.erledigt || 0, srRunden: x.runden || 1 });
+        });
+        (p.kopfNotices || []).slice(0, 5).forEach((n, i) => {
+            liste.push({ id: 'alt-krn-' + i, kind: k, typ: 'kopf', alt: true, fertig: true, srNr: i, titel: 'Kopfrechnen: ' + n.title, erstellt: n.at || 0, sterne: 0 });
+        });
+        (p.rrNotices || []).slice(0, 5).forEach((n, i) => {
+            liste.push({ id: 'alt-rrn-' + i, kind: k, typ: 'raetsel', alt: true, fertig: true, srNr: i, titel: 'Rätsel: ' + n.title, erstellt: n.at || 0, sterne: n.sterne || 0 });
         });
         (p.srNotices || []).slice(0, 5).forEach((n, i) => {
             liste.push({ id: 'alt-srn-' + i, kind: k, typ: 'schriftlich', alt: true, fertig: true, srNr: i, titel: 'Schriftlich: ' + n.title, erstellt: n.at || 0, sterne: n.sterne || 0 });
@@ -786,7 +800,8 @@
         let html = `<button class="eb-mini" style="margin-top:6px" onclick="ebTab('uebersicht')">‹ Übersicht</button>
             <div class="eb-row" style="margin-top:10px"><div class="eb-ava" style="background:${h(farbe(k, p))}">${h(kuerzel(p))}</div>
             <div class="eb-sp"><h1>${h(p.name)}</h1><div class="eb-sub">${[klasse(p), lv ? lv.current.icon + ' ' + lv.current.name : '', (p.coins || 0) + ' Coins'].filter(Boolean).join(' · ')}</div></div>
-            <button class="eb-mini" onclick="ebWizard(null,'${js(k)}')">＋ Aufgabe</button></div>`;
+            <button class="eb-mini" onclick="ebWizard(null,'${js(k)}')">＋ Aufgabe</button></div>
+            <button class="eb-btn eb-sek" style="margin-top:10px" onclick="ebStatistik('${js(k)}')">📊 Ganze Statistik: Lernzeit, Tests, Kurse, Stärken &amp; Schwächen</button>`;
 
         // Woche
         const tage = wochenTage(0), vor = wochenTage(1);
@@ -905,7 +920,7 @@
 
     function renderBelohnungen() {
         const d = daten();
-        let html = `<div style="margin-top:6px"><h1>Belohnungen</h1><div class="eb-sub">Coins, Level und echte Belohnungen</div></div>`;
+        let html = `<div style="margin-top:6px"><h1>Prämien</h1><div class="eb-sub">Coins, Level und echte Belohnungen</div></div>`;
         kinder().forEach(k => {
             const p = d[k];
             const lv = typeof getLevelInfo === 'function' ? getLevelInfo(p.xp || 0) : null;
@@ -913,19 +928,18 @@
             html += `<div class="eb-card"><div class="eb-row"><div class="eb-ava" style="background:${h(farbe(k, p))}">${h(kuerzel(p))}</div>
                 <div class="eb-sp"><b>${h(p.name)}</b><div class="eb-sub">${lv ? lv.current.icon + ' ' + h(lv.current.name) : ''}${letzte ? ' · zuletzt: ' + h(letzte.name) : ''}</div></div><b>${p.coins || 0} 🪙</b></div></div>`;
         });
-        html += `<button class="eb-btn" style="margin-top:8px" onclick="ebKlassisch('rewards')">🛒 Shop, Anfragen &amp; Level verwalten</button>
+        html += `<button class="eb-btn" style="margin-top:8px" onclick="ebShop()">🛒 Shop, Anfragen &amp; Level verwalten</button>
             <div class="eb-sub" style="margin:10px 4px">Tipp: Beim Vergeben einer Aufgabe kannst du Coins als Belohnung festlegen. Das Kind bekommt sie automatisch, sobald die Aufgabe erledigt ist.</div>`;
         return html;
     }
 
     function renderEinstellungen() {
         const zeile = (icon, txt, aktion, sub) => `<div class="eb-card eb-klick" onclick="${aktion}"><div class="eb-row"><span class="eb-sp">${icon} ${txt}${sub ? `<div class="eb-sub">${sub}</div>` : ''}</span>›</div></div>`;
-        return `<div style="margin-top:6px"><h1>Einstellungen</h1></div>
+        return `<div style="margin-top:6px"><h1>Optionen</h1></div>
             ${zeile('👨‍👩‍👧', 'Profile &amp; Klassen', "switchView('family-hub')", 'Kinder anlegen, Klasse ändern')}
             ${zeile('🔒', 'Eltern-PIN, Lautstärke &amp; mehr', "switchView('einstellungen')", '')}
             ${zeile('📚', 'Inhalte', "ebInhalte()", 'Fragen · Vokabeln · Wörter durchsuchen')}
-            ${zeile('📊', 'Ausführliche Statistik', "ebKlassisch('progress')", 'Lernzeit, Tests und Kurse im Detail (bisherige Ansicht)')}
-            ${zeile('🗂', 'Bisherige Eltern-Ansicht', "ebKlassisch('aufgaben')", 'Alles wie früher – Vorlagen, Lernauftrag, Zuweisungen')}`;
+            ${zeile('🗂', 'Alte Ansicht', "ebKlassisch('aufgaben')", 'Nur falls etwas fehlt – die bisherige Kontrollzentrum-Ansicht')}`;
     }
 
     // ---------- Assistent „Neue Aufgabe“ ----------
@@ -935,15 +949,17 @@
         ['lektion', '📚', 'Lektion', 'eine oder mehrere'],
         ['kurs', '🎓', 'Kurs', 'ganzer Lernpfad'],
         ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
-        ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander']
+        ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
+        ['raetsel', '🧩', 'Rechen-Rätsel', 'Zahlenmauer, Koffer, Lösungswort & mehr (Kl. 1–4)'],
+        ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
-    const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich';
+    const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel';
     const SR_ART = { plus: '➕ Plus', minus: '➖ Minus', mal: '✖️ Mal', geteilt: '➗ Geteilt' };
     const SR_STUFE = { 3: 'Klasse 3', 4: 'Klasse 4', 5: 'Klasse 5+' };
     function ebWizard(typ, kind) {
         css();
         const ks = kinder();
-        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], srK: null, srRunden: 1 };
+        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: ['luecke'], rrK: null, srK: null, srRunden: 1 };
         if (typ && kind) EB.wiz.schritt = 3;
         let m = document.getElementById('eb-modal');
         if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
@@ -959,7 +975,7 @@
     }
 
     function holeAltFormular(typ, kind) {
-        const id = { test: 'dash-assign-body', lektion: 'dash-lesson-body', kurs: 'dash-kurszuw-body' }[typ];
+        const id = { test: 'dash-assign-body', lektion: 'dash-lesson-body', kurs: 'dash-kurszuw-body', kopf: 'dash-kopf-body' }[typ];
         const el = id && document.getElementById(id);
         if (!el) return null;
         // Kind im Fokus setzen, damit Themen/Lektionen zur Klasse passen
@@ -1013,8 +1029,18 @@
             body = `<div class="eb-sub" style="margin-top:0">${multi ? 'Mehrere möglich.' : 'Ein Kind – Themen und Lektionen richten sich nach der Klasse.'}</div>` +
                 ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')"><div class="eb-ava" style="background:${h(farbe(k, d[k]))}">${h(kuerzel(d[k]))}</div><div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');
         } else {
-            body = w.typ === 'schriftlich' ? '' : coinsWahl();
-            if (w.typ === 'schriftlich') {
+            body = w.typ === 'schriftlich' || w.typ === 'raetsel' ? '' : coinsWahl();
+            if (w.typ === 'raetsel') {
+                if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(1, Math.min(4, kl || 2)); }
+                const RT = window.RAETSEL_TYPEN || [];
+                body += `<div class="eb-sub" style="margin-top:0">Welche Rätsel? (mehrere = gemischt)</div><div class="eb-seg" style="flex-wrap:wrap">` + RT
+                    .map(t => `<button data-was="rrTyp" data-wert="${t.id}" class="${(w.rrTyp || []).indexOf(t.id) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('rrTyp','${t.id}')">${t.icon} ${t.name}</button>`).join('') + `</div>
+                    <div class="eb-sub">Klasse</div><div class="eb-seg">` + [1, 2, 3, 4]
+                    .map(x => `<button data-was="rrK" data-wert="${x}" class="${String(w.rrK) === String(x) ? 'eb-on' : ''}" onclick="ebWiz('rrK',${x})">Kl. ${x}</button>`).join('') + `</div>
+                    <div class="eb-sub">Runden</div><div class="eb-seg">` + [1, 2, 3]
+                    .map(x => `<button data-was="srRunden" data-wert="${x}" class="${w.srRunden === x ? 'eb-on' : ''}" onclick="ebWiz('srRunden',${x})">${x}×</button>`).join('') + `</div>
+                    <div class="eb-sub">Bis wann?</div>` + faelligWahl() + `<div class="eb-sub">Bei Erledigung: Sterne und +5 Min. Bildschirmzeit.</div>`;
+            } else if (w.typ === 'schriftlich') {
                 if (!w.srK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.srK = kl >= 5 ? 5 : kl === 4 ? 4 : 3; }
                 body += `<div class="eb-sub" style="margin-top:0">Rechenart</div><div class="eb-seg">` + Object.keys(SR_ART)
                     .map(a => `<button data-was="srArt" data-wert="${a}" class="${(w.srArt || []).indexOf(a) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('srArt','${a}')">${SR_ART[a]}</button>`).join('') + `</div><div class="eb-sub" style="margin-top:4px">Mehrere antippen = gemischt</div>
@@ -1087,6 +1113,14 @@
             if (w.schritt === 2 && wert > 0 && kinder().length === 1) w.schritt = 3;
             if (w.schritt === 2 && wert < 0 && kinder().length === 1) w.schritt = 1;
         }
+        else if (was === 'rrTyp') {
+            const l = Array.isArray(w.rrTyp) ? w.rrTyp.slice() : [w.rrTyp || 'luecke'];
+            const i = l.indexOf(wert);
+            if (i === -1) l.push(wert); else if (l.length > 1) l.splice(i, 1);
+            w.rrTyp = l;
+            document.querySelectorAll('#eb-modal [data-was="rrTyp"]').forEach(b => b.classList.toggle('eb-on', l.indexOf(b.getAttribute('data-wert')) !== -1));
+            return;
+        }
         else if (was === 'srArt') {
             const l = Array.isArray(w.srArt) ? w.srArt.slice() : [w.srArt || 'plus'];
             const i = l.indexOf(wert);
@@ -1137,6 +1171,12 @@
                 speichereAufgabe(k, { typ: 'zeit', minuten: w.minuten, bereich: w.bereich, tag: tag(), notiz: w.notiz || '', titel: w.minuten + ' Min. ' + BEREICH[w.bereich], ref: studyGoal.createdAt, erstellt: Date.now(), faellig: tag(), coins: w.coins });
                 ok++;
             });
+        } else if (w.typ === 'raetsel') {
+            w.kinder.forEach(k => {
+                if (!d[k] || !currentParentUser || typeof window.raetselZuweisen !== 'function') return;
+                const typ = (Array.isArray(w.rrTyp) && w.rrTyp.length ? w.rrTyp : ['luecke']).join('+');
+                if (window.raetselZuweisen(k, typ, +w.rrK || 2, +w.srRunden || 1, w.faellig || '')) ok++;
+            });
         } else if (w.typ === 'schriftlich') {
             w.kinder.forEach(k => {
                 const p = d[k];
@@ -1183,10 +1223,12 @@
         const a = finde(k, id);
         if (!a) return;
         const offen = a.st.code !== 'erledigt' && a.st.code !== 'weg';
-        if (a.typ === 'schriftlich') {
+        if (a.typ === 'schriftlich' || a.typ === 'raetsel' || a.typ === 'kopf') {
             const p = daten()[k] || {};
-            const feld = offen ? 'pendingSchriftlich' : 'srNotices';
-            const liste = offen ? (typeof offeneSchriftlich === 'function' ? offeneSchriftlich(p) : []).filter(x => x.id !== a.srId) : (p.srNotices || []).filter((x, i) => i !== a.srNr);
+            const F = { schriftlich: ['pendingSchriftlich', 'srNotices', 'offeneSchriftlich'], raetsel: ['pendingRaetsel', 'rrNotices', 'offeneRaetsel'], kopf: ['pendingKopfrechnen', 'kopfNotices', 'offeneKopfrechnen'] }[a.typ];
+            const feld = offen ? F[0] : F[1];
+            const offL = typeof window[F[2]] === 'function' ? window[F[2]](p) : [];
+            const liste = offen ? offL.filter(x => x.id !== a.srId) : (p[feld] || []).filter((x, i) => i !== a.srNr);
             p[feld] = liste; if (ALL_PROFILES[k]) ALL_PROFILES[k][feld] = liste;
             profilRef(k).update({ [feld]: liste }).catch(() => { });
             planeRender();
@@ -1249,9 +1291,47 @@
         window.__ebKlassisch = false;
     }
     function ebInhalte() {
+        window.__ebInhalte = true;
         if (typeof switchView === 'function') switchView('dashboard');
         if (typeof switchDashboardSection === 'function') switchDashboardSection('inhalte');
+        window.__ebInhalte = false;
     }
+    // ---------- Alte Bereiche im neuen Design einbetten (Statistik, Shop, Kopfrechnen) ----------
+    function ebEinbetten(titel, elId, vorher) {
+        try { if (typeof vorher === 'function') vorher(); } catch (e) { console.warn(e); }
+        const el = document.getElementById(elId);
+        if (!el) { toast('Dieser Bereich konnte nicht geladen werden.', 'error'); return; }
+        css();
+        let m = document.getElementById('eb-modal');
+        if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
+        m.innerHTML = `<div class="eb-sheet eb-einbett"><div style="display:flex;align-items:center;gap:10px"><b style="flex:1">${titel}</b><button class="eb-mini" onclick="ebEinbettZu()">✕</button></div><div id="eb-einbett-ziel" style="margin-top:10px"></div></div>`;
+        m.onclick = ev => { if (ev.target === m) ebEinbettZu(); };
+        EB.einbett = { el, parent: el.parentNode, next: el.nextSibling, warVersteckt: el.classList.contains('hidden') };
+        el.classList.remove('hidden');
+        document.getElementById('eb-einbett-ziel').appendChild(el);
+    }
+    function ebEinbettZu() {
+        const a = EB.einbett;
+        if (a) {
+            try { if (a.next && a.next.parentNode === a.parent) a.parent.insertBefore(a.el, a.next); else a.parent.appendChild(a.el); if (a.warVersteckt) a.el.classList.add('hidden'); } catch (e) { }
+            EB.einbett = null;
+        }
+        const m = document.getElementById('eb-modal'); if (m) m.remove();
+        planeRender();
+    }
+    window.ebEinbettZu = ebEinbettZu;
+    window.ebStatistik = function (k) {
+        ebEinbetten('📊 Statistik · ' + h((daten()[k] || {}).name || ''), 'dash-stats-container', () => {
+            if (typeof selectedStatPlayer !== 'undefined') { try { selectedStatPlayer = k; } catch (e) { } }
+            if (typeof renderPlayerStats === 'function') renderPlayerStats(k);
+        });
+    };
+    window.ebShop = function () {
+        ebEinbetten('🛒 Shop &amp; Anfragen', 'dash-admin-rewards-view', () => {
+            if (typeof renderDashRewards === 'function') renderDashRewards();
+            if (typeof renderDashRewardRequests === 'function') renderDashRewardRequests(true);
+        });
+    };
 
     // ---------- Öffentliche Funktionen ----------
     window.ebVerlaufLeeren = async function () {
@@ -1302,6 +1382,9 @@
         const orig = window.switchView;
         if (typeof orig !== 'function' || orig.__eb) return;
         const neu = function (viewId) {
+            if (viewId === 'dashboard' && !window.__ebKlassisch && !window.__ebInhalte && (window.__eduplayDashUnlocked || typeof adminPin === 'undefined' || !adminPin) && document.getElementById('view-eltern')) {
+                viewId = 'eltern'; arguments[0] = 'eltern';
+            }
             if (viewId === 'eltern' && typeof adminPin !== 'undefined' && adminPin && !window.__eduplayDashUnlocked) {
                 return orig.call(this, 'dashboard');
             }

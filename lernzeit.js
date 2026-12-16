@@ -7,12 +7,12 @@
     const BEREICHE = {
         "view-quiz": "Quiz", "view-kopfrechnen": "Kopfrechnen", "view-schriftlich": "Schriftlich rechnen",
         "view-kartei": "Karteikasten", "view-arbeit": "Klassenarbeit", "view-vokabeln": "Vokabeln",
-        "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel"
+        "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel", "view-raetsel": "Rechen-Rätsel"
     };
     // Nachspielzeit: Normalzeit je Aufgabe (Sek.) und woran man eine neue Aufgabe erkennt
     const AUFGABE = {
         "view-quiz": [45, "#question-text"], "view-kopfrechnen": [20, ".kr-task"],
-        "view-schriftlich": [180, ".sr-fort"], "view-vokabeln": [30, "#current-index-display"]
+        "view-schriftlich": [180, ".sr-fort"], "view-vokabeln": [30, "#current-index-display"], "view-raetsel": [150, ".rr-fort"]
     };
     const NACH_MAX = 600;
     const ZIEL_NAME_LOG = { any: "Lernzeit", vokabeln: "Vokabeln", wissen: "Wissen-Quiz", lesen: "Lesen", suchsel: "Suchsel" };
@@ -65,6 +65,7 @@
             if (a && a.offen > 0 && zaehltHier(a, b)) return true;
             if (b === "view-schriftlich" && Array.isArray(p.pendingSchriftlich) && p.pendingSchriftlich.length) return true;
             if (b === "view-kopfrechnen" && Array.isArray(p.pendingKopfrechnen) && p.pendingKopfrechnen.length) return true;
+            if (b === "view-raetsel" && Array.isArray(p.pendingRaetsel) && p.pendingRaetsel.length) return true;
             if (b === "view-lektion-intro" && ((Array.isArray(p.pendingLessons) && p.pendingLessons.length) || p.pendingLesson || (Array.isArray(p.pendingKurse) && p.pendingKurse.length) || p.pendingKurs)) return true;
         } catch (x) { }
         return false;
@@ -524,6 +525,7 @@ ${warn.map(e => `<div class="lz-warn ${e.art === "lang" ? "lz-lang" : e.art === 
     function offeneAufgaben(p) {
         const out = [];
         (Array.isArray(p.pendingSchriftlich) ? p.pendingSchriftlich : []).forEach(t => { if (t && t.id) out.push({ feld: "pendingSchriftlich", id: t.id, icon: "✏️", titel: "Schriftlich: " + (t.title || t.id) + (t.runden > 1 ? ` · ${t.erledigt || 0}/${t.runden}` : "") }); });
+        (Array.isArray(p.pendingRaetsel) ? p.pendingRaetsel : []).forEach(t => { if (t && t.id) out.push({ feld: "pendingRaetsel", id: t.id, icon: "🧩", titel: "Rätsel: " + (t.title || t.id) + (t.runden > 1 ? ` · ${t.erledigt || 0}/${t.runden}` : "") }); });
         (Array.isArray(p.pendingKopfrechnen) ? p.pendingKopfrechnen : []).forEach(t => { if (t && (t.id || t.title)) out.push({ feld: "pendingKopfrechnen", id: t.id || t.title, icon: "🧮", titel: "Kopfrechnen: " + (t.title || t.titel || t.id) }); });
         if (p.pendingTest && p.pendingTest.createdAt) out.push({ feld: "pendingTest", id: p.pendingTest.createdAt, icon: "📝", titel: "Test" + (p.pendingTest.timeLimitSeconds ? ` · ${Math.round(p.pendingTest.timeLimitSeconds / 60)} Min.` : "") });
         return out;

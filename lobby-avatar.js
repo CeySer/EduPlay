@@ -841,7 +841,8 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
             window.__eduplayDashUnlocked = true;
             if (typeof debugDatabaseLoading === 'function') debugDatabaseLoading();
             if (targetPlayerKey && typeof selectedStatPlayer !== 'undefined') selectedStatPlayer = targetPlayerKey;
-            switchDashboardSection(targetSection || 'inhalte');
+            if ((!targetSection || targetSection === 'eltern') && document.getElementById('view-eltern')) switchView('eltern');
+            else switchDashboardSection(targetSection || 'inhalte');
         }
 
         // PIN vergessen: statt eines E-Mail-Versands (den die App aktuell

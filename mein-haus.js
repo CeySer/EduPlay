@@ -2598,11 +2598,33 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
         }
         return { v: 3, besitz: START.besitz.slice(), tapeten: START.tapeten.slice(), boeden: START.boeden.slice(), raeume: START.raeume.slice(), zimmer: z };
     }
+    // ---------- Schutz vor Datenverlust ----------
+    const SICH_KEY = () => "meinHausSicherung:" + ich();
+    function umfang(d) { if (!d || !d.zimmer) return 0; let n = (d.besitz || []).length + (d.raeume || []).length; for (const r of Object.values(d.zimmer)) n += (r.dinge || []).length; return n; }
+    function sicherungen() { try { const l = JSON.parse(localStorage.getItem(SICH_KEY()) || "[]"); return Array.isArray(l) ? l : []; } catch (x) { return []; } }
+    function sichern(d) {
+        try {
+            const n = umfang(d); if (n <= umfang(neuerStandLeer())) return;
+            let l = sicherungen();
+            if (l[0] && Date.now() - l[0].t < 10 * 60000) l.shift();
+            l.unshift({ t: Date.now(), n, d });
+            l = l.slice(0, 3);
+            localStorage.setItem(SICH_KEY(), JSON.stringify(l));
+        } catch (x) { }
+    }
+    let leerCache = null;
+    function neuerStandLeer() { if (!leerCache) { const u = uidN; leerCache = neuerStand(); uidN = u; } return leerCache; }
+    let ladeVersuche = 0;
     function laden() {
         let d = null;
         const p = spieler();
         if (p && p.meinHaus) d = JSON.parse(JSON.stringify(p.meinHaus));
         if (!d) try { d = JSON.parse(localStorage.getItem("meinHaus:" + ich()) || "null"); } catch (x) { }
+        // Profil hatte schon ein Haus, ist aber (noch) nicht geladen: nicht leer überschreiben
+        if ((!d || !d.zimmer) && p && (p.meinHausUmfang || 0) > 0) {
+            const best = sicherungen().sort((a, b) => b.n - a.n)[0];
+            if (best && best.d && best.d.zimmer) { d = JSON.parse(JSON.stringify(best.d)); setTimeout(() => { try { meldung("🏠 Dein Haus wurde aus der Sicherung wiederhergestellt."); } catch (x) { } }, 600); }
+        }
         if (!d || !d.zimmer) d = neuerStand();
         if ((d.v || 1) < 2) { for (const r of Object.values(d.zimmer)) for (const o of r.dinge) o.x += 640; d.v = 2; }
         if (d.v < 3) {
@@ -2624,9 +2646,12 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
     function speichern() {
         clearTimeout(speichernT);
         speichernT = setTimeout(() => {
-            try { localStorage.setItem("meinHaus:" + ich(), JSON.stringify(D)); } catch (x) { }
             const p = spieler();
-            if (p) { p.meinHaus = D; try { savePlayerProgress(); } catch (x) { } }
+            // Niemals einen deutlich kleineren Stand über einen großen speichern
+            if (p && p.meinHaus && p.meinHaus !== D && umfang(D) + 5 < umfang(p.meinHaus) && umfang(D) <= umfang(neuerStandLeer())) { console.warn("Mein Haus: leerer Stand nicht gespeichert"); return; }
+            try { localStorage.setItem("meinHaus:" + ich(), JSON.stringify(D)); } catch (x) { }
+            sichern(D);
+            if (p) { p.meinHaus = D; p.meinHausUmfang = Math.max(p.meinHausUmfang || 0, umfang(D)); try { savePlayerProgress(); } catch (x) { } }
         }, 400);
     }
 
@@ -4003,7 +4028,9 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken,
         _flaeche: flaeche, _kauf: kaufDialog, _kaufen: kaufen, _zu: () => { $("mh-modal").innerHTML = ""; },
         _svg: (id) => svgVon(KAT[id]), _ids: () => KATALOG.map(k => k.id),
-        _stand: () => D, _neu: () => { D = neuerStand(); speichern(); zeichneAlles(); }
+        _stand: () => D,
+        sicherungen: () => sicherungen().map(s => ({ t: s.t, n: s.n })),
+        wiederherstellen: (i) => { const s = sicherungen()[i || 0]; if (!s || !s.d) return false; D = JSON.parse(JSON.stringify(s.d)); speichern(); try { zeichneAlles(); } catch (x) { } return true; }, _neu: () => { D = neuerStand(); speichern(); zeichneAlles(); }
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", einbauen); else einbauen();
     setTimeout(einbauen, 1500);

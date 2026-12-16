@@ -457,17 +457,23 @@
         if (!txt) { if (zeile) zeile.remove(); return; }
         if (!zeile) { zeile = document.createElement("button"); zeile.type = "button"; zeile.className = "lz-zeile-start"; zeile.onclick = () => lernzeitTabOeffnen(); v.insertBefore(zeile, v.firstChild); }
         if (zeile.__html !== txt) { zeile.__html = txt; zeile.innerHTML = txt; }
+        zeile.classList.toggle("lz-zs-aktiv", zsAktiv);
     }
+    let zsAktiv = false;
     function startZeile() {
+        zsAktiv = false;
         const teile = kinderListe().map(p => {
             const st = liveStand(p.lernzeit), g = p.studyGoal && p.studyGoal.minutes && zielHeute(p.studyGoal);
             if (st.s === "aus" && !g && !st.t.a) return "";
-            const punkt = { lernt: "🟢", pause: "⏸", weg: "📱", aus: "⚪", selbst: "📚" }[st.s];
-            return `<span>${punkt} ${esc(String(p.name || "").replace(/\p{Extended_Pictographic}/gu, "").trim())}</span>`;
+            const name = esc(String(p.name || "").replace(/\p{Extended_Pictographic}/gu, "").trim());
+            const min = Math.floor((st.sek || 0) / 60);
+            const was = { lernt: `🟢 ${name} lernt`, pause: `⏸ ${name} Pause`, weg: `📱 ${name} ist raus!`, selbst: `📚 ${name} lernt selbst`, aus: `${name} · ${min} Min.` }[st.s];
+            if (st.s === "lernt" || st.s === "weg") zsAktiv = true;
+            return `<span class="lz-zs-${st.s}">${was}</span>`;
         }).filter(Boolean);
         const neu = meldungen.filter(m => m.t > gesehen()).length;
         if (!teile.length && !neu) return "";
-        return `${teile.join("")}<b class="lz-zs-glocke">🔔${neu ? `<i>${neu}</i>` : ""}</b><em>Live ›</em>`;
+        return `${teile.join("")}<b class="lz-zs-glocke">🔔${neu ? `<i>${neu}</i>` : ""}</b><em>Lernzeit ›</em>`;
     }
     window.lernzeitTabOeffnen = function () {
         try { if (typeof window.ebTab === "function") { window.ebTab("live"); return; } } catch (x) { }
@@ -679,8 +685,12 @@ ${log ? `<div class="space-y-0.5">${log}</div>` : ""}
 .lz-eltern .lz-erlauben{width:100%;margin-top:6px;background:#6366f1;color:#fff;border:0;border-radius:10px;padding:7px;font-weight:800;font-size:12px;cursor:pointer}
 .lz-eltern .lz-warn.lz-ok{background:rgba(16,185,129,.15);border-color:rgba(52,211,153,.4);color:#6ee7b7}
 .lz-eltern .lz-selbst .lz-zeit{color:#e5e7eb}
-.lz-zeile-start{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;background:rgba(15,23,42,.7);border:1.5px solid rgba(52,211,153,.4);border-radius:14px;padding:9px 12px;color:#fff;font-weight:800;font-size:14px;cursor:pointer;text-align:left;flex-wrap:wrap}
-.lz-zeile-start em{margin-left:auto;font-style:normal;color:#6ee7b7;font-size:13px}
+.lz-zeile-start{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;background:rgba(15,23,42,.7);border:1.5px solid rgba(148,163,184,.25);border-radius:14px;padding:9px 12px;color:#fff;font-weight:800;font-size:14px;cursor:pointer;text-align:left;flex-wrap:wrap}
+.lz-zeile-start em{margin-left:auto;font-style:normal;color:#a5b4fc;font-size:13px}
+.lz-zeile-start.lz-zs-aktiv{border-color:rgba(52,211,153,.6);box-shadow:0 0 0 3px rgba(52,211,153,.12)}
+.lz-zeile-start.lz-zs-aktiv em{color:#6ee7b7}
+.lz-zeile-start .lz-zs-aus{color:#cbd5e1;font-weight:700}
+.lz-zeile-start .lz-zs-weg{color:#fca5a5}
 .lz-zeile-start .lz-zs-glocke{position:relative}
 .lz-zeile-start .lz-zs-glocke i{position:absolute;top:-8px;right:-10px;background:#ef4444;color:#fff;border-radius:99px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;font-style:normal;padding:0 3px}
 .lz-eltern.lz-imtab{margin:0}

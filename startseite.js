@@ -2,6 +2,15 @@
 (function () {
     "use strict";
     const CSS = `
+.view{padding-bottom:110px}
+.sd-seite .sd-kachel{min-height:96px;border-radius:22px!important;padding:16px 18px!important;gap:16px!important;color:#fff!important}
+.sd-seite .sd-kachel .sd-titel{font-size:1.15rem;line-height:1.2;color:#fff!important}
+.sd-seite .sd-kachel .sd-sub{color:rgba(255,255,255,.92)!important;opacity:1!important;font-size:.8rem;margin-top:2px;line-height:1.3}
+.sd-seite .sd-kachel .sd-pfeil,.sd-seite .sd-kachel .lr-pfeil{margin-left:auto;font-size:1.4rem;opacity:.75;font-weight:900;color:#fff}
+.sd-seite .sd-gitter{min-height:112px;border-radius:22px!important;color:#fff!important;justify-content:center;font-size:.95rem!important;line-height:1.2}
+.sd-seite .sd-gitter > span:first-child{font-size:2rem;line-height:1}
+html body #view-menu button.sd-gelb,html body .sd-seite button.sd-gelb{background:linear-gradient(140deg,#d97706,#f59e0b)!important;box-shadow:0 4px 20px rgba(217,119,6,.28)!important;color:#fff!important}
+html body .sd-gelb *,html body #view-menu .sd-kachel .sd-sub{color:#fff!important}
 #view-menu{padding-bottom:110px}
 #view-menu .sd-kachel{min-height:104px;border-radius:22px!important;padding:18px 20px!important;gap:16px!important;color:#fff!important}
 #view-menu .sd-kachel .sd-titel{font-size:1.2rem;line-height:1.2}
@@ -108,6 +117,48 @@
         });
     }
 
+
+    // ---------- Unterseiten (Lernraum, Bereiche, Gegeneinander, Belohnungen) ----------
+    const SEITEN = ["view-lernen", "view-hub", "view-spielen", "view-rewards"];
+    function dunkleSchrift(el) {
+        const m = getComputedStyle(el).color.match(/\d+/g); if (!m) return false;
+        const [r, g, b] = m.map(Number); return (0.299 * r + 0.587 * g + 0.114 * b) < 90;
+    }
+    function hatFarbe(b) { const st = b.getAttribute("style") || ""; return /gradient|background/.test(st) || /bg-gradient/.test(b.className); }
+    function seite(v) {
+        add(v, "sd-seite");
+        v.querySelectorAll("button").forEach(b => {
+            if (b.closest(".sd-ignor") || b.classList.contains("btn-secondary") || !hatFarbe(b)) return;
+            const spalte = b.classList.contains("flex-col");
+            if (spalte) add(b, "sd-gitter");
+            else {
+                const txt = [...b.querySelectorAll(":scope > span")].find(x => x.querySelectorAll(":scope > span").length >= 2);
+                if (!txt) return;
+                add(b, "sd-kachel");
+                const t = txt.querySelectorAll(":scope > span"); add(t[0], "sd-titel"); add(t[1], "sd-sub");
+                if (!b.querySelector(".sd-pfeil, .lr-pfeil") && !/›/.test(b.textContent)) b.insertAdjacentHTML("beforeend", '<span class="sd-pfeil">›</span>');
+            }
+            if (!b.classList.contains("sd-gelb") && dunkleSchrift(b.classList.contains("sd-kachel") ? (b.querySelector(".sd-titel") || b) : b)) add(b, "sd-gelb");
+        });
+    }
+    function seitenAlle() { SEITEN.forEach(id => { const v = document.getElementById(id); if (v && !v.classList.contains("hidden")) seite(v); }); }
+
+    // Beim Wechsel immer oben anfangen
+    function nachOben() { try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (x) { } }
+    function huelle() {
+        if (typeof window.switchView !== "function" || window.switchView.__sd) return;
+        const alt = window.switchView;
+        const neu = function (v) {
+            const vorher = document.querySelector(".view:not(.hidden)");
+            const r = alt.apply(this, arguments);
+            const jetzt = document.querySelector(".view:not(.hidden)");
+            if (jetzt !== vorher) { nachOben(); setTimeout(nachOben, 60); }
+            setTimeout(() => { alles(); seitenAlle(); }, 30);
+            return r;
+        };
+        neu.__sd = true; window.switchView = neu;
+    }
+
     let laeuft = false;
     function alles() {
         if (laeuft) return; laeuft = true;
@@ -118,7 +169,8 @@
     }
 
     function start() {
-        alles();
+        alles(); huelle(); setTimeout(huelle, 1500); seitenAlle();
+        SEITEN.forEach(id => { const v = document.getElementById(id); if (v && window.MutationObserver) { let t = null; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { if (!v.classList.contains("hidden")) seite(v); }, 60); }).observe(v, { childList: true, subtree: true }); } });
         const heute = document.getElementById("heute-bereich");
         if (heute && window.MutationObserver) {
             let t = null;

@@ -1533,6 +1533,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
 <path d="M12 62 H58 L52 88 H18Z" fill="#f2906c" ${S}/><path d="M10 62 H60" stroke="${K}" stroke-width="4"/><path d="M35 62 V40" stroke="#41976d" stroke-width="4"/>
 <g class="mh-klee" style="transform-origin:35px 28px">${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => `<path d="M35 28 C${35 + a * 4} ${28 + b * 22} ${35 + a * 24} ${28 + b * 4} 35 28Z" fill="#58b487" ${S3}/><path d="M35 28 C${35 + a * 4} ${28 + b * 22} ${35 + a * 24} ${28 + b * 4} 35 28Z" fill="none" stroke="#7bc9a1" stroke-width="0"/>`).join("")}<circle cx="35" cy="28" r="3" fill="#41976d"/></g>`,
 
+        lichtschalter: () => `<rect x="3" y="3" width="40" height="60" rx="8" fill="#fffaf0" ${S}/><rect x="14" y="14" width="18" height="38" rx="5" fill="#e9e2d4" ${S3}/><rect class="mh-schalterknopf" x="16" y="16" width="14" height="17" rx="3" fill="#ffcf3f" ${S3}/>`,
         mondsonne: () => `
 <g class="mh-tagbild"><g class="ms-sonne"><g class="mh-sonnenstrahlen" style="transform-origin:55px 55px">${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2; return `<path d="M${55 + Math.cos(a) * 36} ${55 + Math.sin(a) * 36} L${55 + Math.cos(a) * 50} ${55 + Math.sin(a) * 50}" stroke="#ffc933" stroke-width="7" stroke-linecap="round"/>`; }).join("")}</g><circle cx="55" cy="55" r="30" fill="#ffd84d" ${S}/><circle cx="46" cy="50" r="3" fill="${K}"/><circle cx="64" cy="50" r="3" fill="${K}"/><path d="M45 62 Q55 70 65 62" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>
 <g class="mh-nachtbild"><path d="M66 14 A42 42 0 1 0 96 76 A34 34 0 1 1 66 14Z" fill="#ffe07a" ${S}/><circle cx="48" cy="58" r="3" fill="${K}"/><path d="M44 72 Q50 78 58 74" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>${stern5(90, 24, 7, "#fffaf0")}${stern5(98, 50, 5, "#fffaf0")}</g>
@@ -2430,6 +2431,7 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
         { id: "countdown", aktion: true, dauer: 3300, fx: "konfetti", fxPos: [0.5, 0.4], fxVerz: 2100, klang: "countdown", gruppe: "silvester", name: "Countdown-Uhr", art: "countdown", kat: "wand", w: 160, h: 108, preis: 40 },
         { id: "gluecksschwein", aktion: true, dauer: 1100, klang: "oink", gruppe: "silvester", name: "Glücksschwein", art: "gluecksschwein", kat: "deko", w: 100, h: 84, preis: 20, mass: 0.8 },
         { id: "kleeblatt", aktion: true, dauer: 1050, fx: "sterne", fxPos: [0.5, 0.3], fxVerz: 400, klang: "pling", gruppe: "silvester", name: "Glücksklee", art: "kleeblatt", kat: "deko", w: 70, h: 90, preis: 15, mass: 0.75 },
+        { id: "lichtschalter", gruppe: "licht", name: "Lichtschalter (alle Lampen)", art: "lichtschalter", kat: "wand", w: 46, h: 66, preis: 0 },
         { id: "mondsonne", tagnacht: 2, gruppe: "garten", name: "Sonne & Mond (Tag/Nacht)", art: "mondsonne", kat: "wand", w: 110, h: 110, preis: 0 },
         { id: "ladentuer", schalt: true, aktion: true, dauer: 1000, klang: "dingdong", gruppe: "laden", name: "Ladentür", art: "ladentuer", kat: "boden", w: 140, h: 290, preis: 40 },
         { id: "schaufenster", gruppe: "laden", name: "Schaufenster", art: "schaufenster", kat: "wand", w: 320, h: 210, preis: 60 },
@@ -2837,6 +2839,53 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
 @keyframes mh-lavaAnim{to{transform:translateY(-18px)}}
 #view-haus .mh-leeren{padding:6px 10px;border-radius:999px;border:2.5px solid var(--mh-k);background:#fffaf0;color:var(--mh-k);font-weight:900;font-size:.7rem;cursor:pointer;white-space:nowrap}
 #view-haus .mh-rund.leer{opacity:.35;pointer-events:none}
+#view-haus .mh-obj.zieht{transition:none!important}
+#view-haus .mh-obj.laeuft{transition-property:left;transition-timing-function:linear}
+#view-haus .mh-obj.laeuft svg{animation:rx-tapsen .35s ease-in-out infinite}
+@keyframes rx-tapsen{50%{transform:translateY(-4%) rotate(-2deg)}}
+#view-haus .mh-obj.rx-quetschen{animation:rx-quetschen .55s ease-out}
+@keyframes rx-quetschen{30%{transform:scale(1.07,.86)}60%{transform:scale(.97,1.05)}100%{transform:none}}
+#view-haus .mh-obj.rx-wackeln{animation:rx-wackeln .6s ease-out}
+@keyframes rx-wackeln{20%{transform:rotate(-3deg)}45%{transform:rotate(3deg)}70%{transform:rotate(-1.5deg)}100%{transform:none}}
+#view-haus .mh-obj.rx-wiegen{animation:rx-wiegen 1.1s ease-in-out}
+@keyframes rx-wiegen{25%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}100%{transform:none}}
+#view-haus .mh-obj.rx-huepfen{animation:rx-huepfen .8s ease-out}
+@keyframes rx-huepfen{20%{transform:translateY(-14%) scale(.96,1.05)}40%{transform:translateY(0) scale(1.05,.94)}60%{transform:translateY(-7%)}80%{transform:none}}
+#view-haus .mh-obj.rx-hoch{animation:rx-hoch .9s cubic-bezier(.3,.7,.4,1)}
+@keyframes rx-hoch{0%{transform:scale(1.06,.9)}35%{transform:translateY(-40%) rotate(8deg)}70%{transform:translateY(0) scale(1.08,.9)}85%{transform:translateY(-6%)}100%{transform:none}}
+#view-haus .mh-obj.rx-zittern{animation:rx-zittern .5s linear 2}
+@keyframes rx-zittern{0%,100%{transform:none}20%{transform:translateX(-1.5%)}40%{transform:translateX(1.5%)}60%{transform:translateX(-1%)}80%{transform:translateX(1%)}}
+#view-haus .mh-obj.rx-schwingen{animation:rx-schwingen 1.1s ease-in-out;transform-origin:50% 0}
+@keyframes rx-schwingen{20%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}100%{transform:none}}
+#view-haus .mh-obj.rx-schaukeln{animation:rx-schaukeln 1.1s ease-in-out}
+@keyframes rx-schaukeln{20%{transform:rotate(-9deg)}50%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}100%{transform:none}}
+#view-haus .mh-obj.rx-drehen{animation:rx-drehen .9s ease-in-out}
+@keyframes rx-drehen{50%{transform:scaleX(-1)}100%{transform:none}}
+#view-haus .mh-obj.rx-druecken{animation:rx-druecken .3s ease-out}
+@keyframes rx-druecken{40%{transform:scale(.9)}100%{transform:none}}
+#view-haus .mh-obj.rx-tanzen{animation:rx-tanzen .55s ease-in-out infinite}
+@keyframes rx-tanzen{25%{transform:rotate(-6deg) translateY(-4%)}50%{transform:none}75%{transform:rotate(6deg) translateY(-4%)}}
+#view-haus .mh-obj.schlaeft svg{filter:saturate(.8)}
+#view-haus .t-zzz{font-size:36px;font-weight:900;color:#8fb3ff;-webkit-text-stroke:1.5px #3d2b29}
+#view-haus .t-emo{font-size:32px}
+#view-haus .t-emo.gross{font-size:48px}
+#view-haus .mh-sprech{position:absolute;z-index:7100;transform:translate(-50%,-100%);background:#fff;border:3px solid #3d2b29;border-radius:16px;padding:6px 12px;font-weight:900;font-size:clamp(12px,1.6vw,18px);color:#3d2b29;white-space:nowrap;pointer-events:none;animation:mh-sprechAnim 1.9s ease-out both}
+#view-haus .mh-sprech::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#3d2b29}
+@keyframes mh-sprechAnim{0%{opacity:0;transform:translate(-50%,-80%) scale(.6)}12%{opacity:1;transform:translate(-50%,-100%) scale(1.05)}20%{transform:translate(-50%,-100%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-115%)}}
+#view-haus .mh-toastmeldung{position:fixed;left:50%;top:64px;z-index:9000;transform:translate(-50%,-30px);opacity:0;background:#3d2b29;color:#fff;border-radius:14px;padding:8px 16px;font-weight:800;font-size:14px;pointer-events:none;transition:all .3s;max-width:90vw;text-align:center}
+#view-haus .mh-toastmeldung.zeigen{opacity:1;transform:translate(-50%,0)}
+#view-haus .mh-album{max-width:720px}
+#view-haus .mh-album h4{margin:12px 0 6px;font-size:1rem}
+#view-haus .mh-al-info{margin:0;font-weight:700}
+#view-haus .mh-al-geheim{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+#view-haus .mh-al-geheim div{border:2px dashed #b9a99f;border-radius:12px;padding:6px 8px;display:grid;grid-template-columns:auto 1fr;gap:0 6px;align-items:center;opacity:.8}
+#view-haus .mh-al-geheim div span{grid-row:1 / span 2;font-size:24px}
+#view-haus .mh-al-geheim div small{font-size:11px;line-height:1.2}
+#view-haus .mh-al-geheim div.da{border-style:solid;border-color:#58b487;background:#e9f7ee;opacity:1}
+#view-haus .mh-al-sachen{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+#view-haus .mh-al-sachen div{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px;padding:4px;background:#f3eadb;filter:grayscale(1);opacity:.45}
+#view-haus .mh-al-sachen div.da{filter:none;opacity:1;background:#fff}
+#view-haus .mh-al-sachen small{font-size:10px;text-align:center;line-height:1.1}
 #view-haus .mh-teil{position:absolute;z-index:7000;pointer-events:none;line-height:1;animation:mh-teilAnim var(--d) cubic-bezier(.25,.7,.6,1) both}
 @keyframes mh-teilAnim{0%{transform:translate(-50%,-50%) scale(calc(var(--m) * .4)) rotate(0);opacity:1}40%{transform:translate(calc(-50% + var(--dx) * .45),calc(-50% - var(--up))) scale(var(--m)) rotate(calc(var(--r) * .4))}85%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--fall))) scale(var(--m)) rotate(var(--r));opacity:0}}
 #view-haus .t-muenze{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffcf3f 45%,#cc9628);border:3px solid #3d2b29;box-sizing:border-box}
@@ -3373,7 +3422,7 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
         r.innerHTML = `
 <div class="mh-voll" id="mh-voll">
 <div class="mh-rahmen"><div class="mh-haus" id="mh-haus"><div class="mh-buehne" id="mh-buehne"></div></div><button class="mh-pfeil" id="mh-links" style="left:8px" aria-label="Nach links" onclick="MeinHaus._schieb(-1)">‹</button><button class="mh-pfeil" id="mh-rechts" style="right:8px" aria-label="Nach rechts" onclick="MeinHaus._schieb(1)">›</button><div class="mh-lage"><i id="mh-lage"></i></div></div>
-<div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><button class="mh-rund" aria-label="Wetter" onclick="MeinHaus._wetterWahl()">🌦️</button><button class="mh-rund" id="mh-zeitknopf" aria-label="Tageszeit" onclick="MeinHaus._zeitWahl()">${ZEIT_ICON[tageszeitJetzt()]}</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
+<div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><button class="mh-rund" aria-label="Wetter" onclick="MeinHaus._wetterWahl()">🌦️</button><button class="mh-rund" id="mh-zeitknopf" aria-label="Tageszeit" onclick="MeinHaus._zeitWahl()">${ZEIT_ICON[tageszeitJetzt()]}</button><button class="mh-rund" aria-label="Entdecker-Album" onclick="MeinHaus._album()">📖</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
 <button class="mh-plus" onclick="MeinHaus._menu(true)"><b>＋</b> Einrichten</button>
 <div class="mh-schublade" id="mh-schublade"><div class="mh-sl-kopf"><h3>Einrichten</h3><button class="mh-leeren" onclick="MeinHaus._leerenFrage()">🧹 Zimmer leer räumen</button><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._menu(false)">✕</button></div>
 <div class="mh-sl-inhalt"><div class="mh-tabs" id="mh-tabs"></div><div id="mh-panel"></div></div></div>
@@ -3494,6 +3543,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
 <div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
         for (const o of z.dinge) b.appendChild(objEl(o));
         uhrStellen();
+        try { tiereStarten(); } catch (x) { }
         if (auswahl) werkzeug();
     }
     function objEl(o) {
@@ -3580,6 +3630,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
                 if (k && k.ton) spiele(k.ton, o);
                 if (k && k.aktion) { el.classList.remove("spielt"); void el.offsetWidth; el.classList.add("spielt"); clearTimeout(el._spielt); el._spielt = setTimeout(() => el.classList.remove("spielt"), k.dauer || 1300); (k.fxListe || (k.fx ? [[k.fx, k.fxVerz || 0, k.fxPos]] : [])).forEach(([f, v, p]) => setTimeout(() => effekt(k, o, f, p), v)); if (k.klang) klang(k.klang); }
                 if (k && k.oeffne) setTimeout(() => (k.oeffne === "bastel" ? bastelOeffnen : k.oeffne === "kasse" ? kasseSpiel : vitrineOeffnen)(), k.oeffne === "kasse" ? 1100 : 250);
+                if (o && k) { try { beruehrt(o, el, k); } catch (x) { } }
             }
             werkzeug();
         };
@@ -3649,6 +3700,234 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         pluesch: { n: 1, cls: "t-pluesch", txt: "🧸", up: [60, 80], dx: [-70, -50], fall: [60, 80], d: 1.5, gerichtet: true, r: [-25, 25] }
     };
     const zufall = (a, b) => a + Math.random() * (b - a);
+    // =====================================================================
+    //  LEBENDIGES HAUS: Reaktionen, Kettenreaktionen, Geheimnisse, Haustiere
+    // =====================================================================
+    Object.assign(TEILE, {
+        zzz: { n: 3, cls: "t-zzz", txt: ["Z", "z", "z"], up: [40, 70], dx: [20, 60], fall: [-120, -80], d: 2.2, takt: 0.45, gerichtet: true, r: [-10, 10] },
+        herzen: { n: 6, cls: "t-emo", txt: ["❤️", "💕", "💗"], up: [50, 110], dx: [-70, 70], fall: [-130, -60], d: 1.5, r: [-20, 20] },
+        noten: { n: 6, cls: "t-emo", txt: ["🎵", "🎶", "♪"], up: [60, 120], dx: [-90, 90], fall: [-130, -50], d: 1.6, takt: 0.12, r: [-25, 25] },
+        blaetter: { n: 6, cls: "t-emo", txt: ["🍃", "🍂", "🍃"], up: [20, 60], dx: [-90, 90], fall: [80, 160], d: 1.8, r: [-180, 180] },
+        buecher: { n: 2, cls: "t-emo", txt: ["📕", "📘"], up: [40, 70], dx: [40, 90], fall: [90, 140], d: 1.1, gerichtet: true, r: [-200, 200] },
+        federn: { n: 6, cls: "t-emo", txt: "🪶", up: [40, 90], dx: [-80, 80], fall: [20, 90], d: 1.9, r: [-120, 120] },
+        schnee: { n: 8, cls: "t-emo", txt: ["❄️", "❄"], up: [40, 90], dx: [-80, 80], fall: [40, 120], d: 1.7, r: [-90, 90] },
+        apfel: { n: 2, cls: "t-emo", txt: "🍎", up: [-10, 10], dx: [-60, 60], fall: [150, 220], d: 1.1, r: [-90, 90] },
+        toast: { n: 2, cls: "t-emo", txt: "🍞", up: [140, 200], dx: [-30, 30], fall: [120, 180], d: 1.3, takt: 0.15, r: [-200, 200] },
+        knochen: { n: 1, cls: "t-emo gross", txt: "🦴", up: [60, 90], dx: [-20, 20], fall: [-20, 20], d: 1.4, r: [-30, 30] }
+    });
+    function klang2(art) {
+        try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+            if (audio.state === "suspended") audio.resume();
+            const t0 = audio.currentTime + 0.02;
+            const ton = (f, t, d, typ, vol, f2) => { const os = audio.createOscillator(), g = audio.createGain(); os.type = typ || "sine"; os.frequency.setValueAtTime(f, t0 + t); if (f2) os.frequency.exponentialRampToValueAtTime(f2, t0 + t + d); g.gain.setValueAtTime(0.0001, t0 + t); g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + d); os.connect(g); g.connect(audio.destination); os.start(t0 + t); os.stop(t0 + t + d + 0.05); };
+            const rausch = (t, d, vol, freq) => { const len = audio.sampleRate * (d + .1), buf = audio.createBuffer(1, len, audio.sampleRate), a = buf.getChannelData(0); for (let i = 0; i < len; i++) a[i] = Math.random() * 2 - 1; const q = audio.createBufferSource(), fl = audio.createBiquadFilter(), g = audio.createGain(); q.buffer = buf; fl.type = "bandpass"; fl.frequency.value = freq || 1500; g.gain.setValueAtTime(vol || .2, t0 + t); g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + d); q.connect(fl); fl.connect(g); g.connect(audio.destination); q.start(t0 + t); q.stop(t0 + t + d + .05); };
+            const K = {
+                quietsch: () => { ton(900, 0, .18, "sine", .18, 1500); ton(1400, .2, .15, "sine", .14, 900); },
+                plumps: () => { ton(160, 0, .25, "sine", .3, 60); rausch(0, .15, .12, 400); },
+                boing: () => ton(180, 0, .45, "sine", .25, 700),
+                klopf: () => { ton(320, 0, .06, "square", .12, 160); ton(320, .14, .06, "square", .12, 160); },
+                knarz: () => ton(140, 0, .35, "sawtooth", .05, 110),
+                klong: () => { ton(520, 0, .5, "triangle", .14); ton(780, 0, .4, "sine", .08); },
+                ring: () => { for (let i = 0; i < 10; i++) ton(i % 2 ? 1900 : 2100, i * .07, .06, "square", .05); },
+                kuckuck: () => { ton(784, 0, .25, "sine", .22); ton(622, .3, .35, "sine", .22); },
+                tick: () => { ton(1800, 0, .03, "square", .06); ton(1500, .5, .03, "square", .06); },
+                miau: () => ton(700, 0, .45, "sawtooth", .07, 420),
+                wuff: () => { ton(260, 0, .12, "sawtooth", .12, 170); ton(240, .2, .12, "sawtooth", .12, 160); },
+                piep: () => { ton(2200, 0, .08, "sine", .12); ton(2600, .12, .08, "sine", .12); ton(2300, .24, .08, "sine", .12); },
+                blubb: () => { for (let i = 0; i < 5; i++) ton(zufall(300, 600), i * .12, .08, "sine", .15, 900); },
+                plitsch: () => { rausch(0, .2, .2, 2500); ton(600, .05, .1, "sine", .1, 1200); },
+                spuelen: () => { rausch(0, 1.2, .25, 900); rausch(.3, .9, .15, 400); },
+                tuut: () => { ton(392, 0, .35, "square", .07); ton(392, .45, .35, "square", .07); },
+                klingel: () => { ton(2600, 0, .4, "sine", .12); ton(2600, .2, .4, "sine", .1); },
+                rascheln: () => { rausch(0, .25, .12, 3500); rausch(.2, .2, .1, 3000); },
+                foehn: () => rausch(0, 1, .15, 1800),
+                pfeif: () => ton(1800, 0, .8, "sine", .08, 2200),
+                mmh: () => { ton(220, 0, .3, "sine", .12, 260); ton(260, .3, .3, "sine", .12, 230); },
+                zzz: () => ton(110, 0, .9, "sine", .08, 90),
+                party: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => ton(f, i * .12, .2, "triangle", .14))
+            };
+            if (K[art]) return K[art]();
+        } catch (x) { }
+        try { klang(art); } catch (x) { }
+    }
+    // Reaktion je Gegenstand: [Bewegung, Effekt, Klang, Sprechblase]
+    const RX = {
+        sofa_blau: ["quetschen", "", "plumps"], sofa_senf: ["quetschen", "", "plumps"], sofa_rosa: ["quetschen", "", "plumps"], sofa_gruen: ["quetschen", "", "plumps"],
+        sessel_gruen: ["quetschen", "", "plumps"], sessel_lila: ["quetschen", "", "plumps"], sessel_senf: ["quetschen", "", "plumps"], sitzsack_lila: ["quetschen", "", "plumps"], sitzsack_rosa: ["quetschen", "", "plumps"], hocker: ["quetschen", "", "plumps"], polsterstuhl: ["quetschen", "", "plumps"],
+        regal: ["wackeln", "buecher", "plumps"], kommode_mint: ["wackeln", "", "knarz"], kommode_rosa: ["wackeln", "", "knarz"], schminktisch: ["wackeln", "sterne", "pling"], standspiegel: ["wackeln", "sterne", "pling", "Du siehst toll aus!"],
+        couchtisch: ["wackeln", "", "klopf"], esstisch: ["wackeln", "", "klopf"], schreibtisch: ["wackeln", "", "klopf"], couchtisch_rund: ["wackeln", "", "klopf"], tvboard: ["wackeln", "", "klopf"], tvregal: ["wackeln", "", "klopf"], beistelltisch: ["wackeln", "", "klopf"], esstisch_rund: ["wackeln", "", "klopf"], konsolentisch: ["wackeln", "", "klopf"], kindertisch: ["wackeln", "", "klopf"],
+        pflanze: ["wiegen", "blaetter", "rascheln"], teppich: ["quetschen"], schminkset: ["huepfen", "sterne", "pling"], parfuem: ["huepfen", "blueten", "pling", "Mmh, duftet!"], vase: ["wiegen", "blueten", "rascheln"], buecherstapel: ["huepfen", "buecher", "plumps"], fotorahmen: ["wackeln", "herzen", "pling"], wecker: ["zittern", "", "ring", "RRRING!"], kissen: ["quetschen", "federn", "plumps"], plaid: ["quetschen", "herzen", "plumps"], schmuckkasten: ["huepfen", "sterne", "pling"],
+        hasenstall: ["huepfen", "herzen", "quietsch"], vogelkaefig: ["zittern", "noten", "piep", "Piep piep!"], aquarium: ["", "blasen", "blubb"],
+        ball: ["hoch", "", "boing"], teddy: ["huepfen", "herzen", "quietsch"], einhorn: ["huepfen", "sterne", "quietsch"], schaukelpferd: ["schaukeln", "", "knarz"], bausteine: ["zittern", "", "klack"], spielkiste: ["huepfen", "pluesch", "plumps"], roboter: ["zittern", "funkenKlein", "piep", "Beep boop!"], eisenbahn: ["zittern", "rauch", "tuut", "Tuut tuut!"], rakete: ["hoch", "rauch", "boing"], tipi: ["wiegen"], staffelei: ["wackeln", "blueten", "pling"], puppenhaus: ["huepfen", "sterne", "pling"], kaufladen: ["huepfen", "muenzen", "pling"], dino: ["huepfen", "", "wuff", "Rooaar!"], hase_pluesch: ["huepfen", "herzen", "quietsch"],
+        bild: ["schwingen"], uhr: ["schwingen", "", "tick"], sterne: ["schwingen", "sterne", "pling"], spiegel: ["wackeln", "sterne", "pling"], wandregal: ["wackeln", "", "klopf"], bild_regenbogen: ["schwingen", "sterne"], poster_herz: ["schwingen", "herzen"], wimpelkette: ["schwingen", "", "rascheln"], pinnwand: ["wackeln"], tafel: ["wackeln", "", "klopf", "A, B, C!"],
+        stuhl: ["wackeln", "", "knarz"], obst: ["huepfen", "obst"], unterschrank: ["wackeln", "", "klopf"], kuecheninsel: ["wackeln", "", "klopf"], kuchen: ["huepfen", "sterne", "mmh", "Mmh, lecker!"], teekanne: ["zittern", "rauch", "pfeif"], kraeuter: ["wiegen", "blaetter", "rascheln"], pfannen: ["zittern", "", "klong"], geschirrspueler: ["zittern", "blasen", "spuelen"], barhocker: ["wackeln", "", "knarz"], cupcakes: ["huepfen", "sterne", "mmh", "Mmh!"], pizza: ["huepfen", "", "mmh", "Mmh, Pizza!"], tasse: ["", "rauch"], brot: ["huepfen", "", "mmh"],
+        bett_blau: ["quetschen", "zzz", "plumps"], bett_rosa: ["quetschen", "zzz", "plumps"], bett_lila: ["quetschen", "zzz", "plumps"], etagenbett: ["quetschen", "zzz", "plumps"], himmelbett: ["quetschen", "zzz", "plumps"], doppelbett: ["quetschen", "zzz", "plumps"], kinderbett: ["quetschen", "zzz", "plumps"], wiege: ["schaukeln", "zzz", "zzz"], hochbett: ["quetschen", "zzz", "plumps"],
+        badewanne: ["", "blasen", "plitsch"], waschbecken: ["", "tropfen", "plitsch"], toilette: ["zittern", "blasen", "spuelen", "Wuuusch!"], handtuch: ["schwingen"], ente: ["huepfen", "blasen", "quietsch", "Quietsch!"], badschrank: ["wackeln", "", "knarz"], badematte: ["quetschen"], zahnputzbecher: ["wackeln", "blasen", "plitsch"], waschtisch: ["wackeln", "", "knarz"], badhochschrank: ["wackeln", "", "knarz"], handtuchleiter: ["wackeln"], handtuchstapel: ["quetschen"], bademantel: ["schwingen"], seifenspender: ["huepfen", "blasen", "plitsch"], shampoo: ["huepfen", "blasen", "plitsch"], foehn: ["zittern", "", "foehn"], haarbuerste: ["wackeln"], waage: ["huepfen", "", "boing", "Federleicht!"], klopapier: ["hoch", "", "plumps"], badekorb: ["wackeln"],
+        baum: ["wiegen", "apfel", "rascheln"], rutsche: ["wackeln"], sandkasten: ["quetschen"], planschbecken: ["", "tropfen", "plitsch"], blumenbeet: ["wiegen", "blueten", "rascheln"], gartenbank: ["quetschen", "", "knarz"], hundehuette: ["zittern", "", "wuff", "Wuff!"], zaun: ["wackeln"], vogelhaus: ["wiegen", "noten", "piep"], trampolin: ["quetschen", "", "boing"], sonnenschirm: ["wiegen"], teich: ["huepfen", "blasen", "plitsch", "Quaak!"], fahrrad: ["zittern", "", "klingel"], gartenzwerg: ["huepfen", "", "quietsch", "Hallo!"],
+        sprossenwand: ["wackeln", "", "klopf"], turnmatte: ["quetschen"], ringe: ["schwingen"], gymnastikball: ["hoch", "", "boing"], hanteln: ["huepfen", "", "klong", "Stark!"], fussballtor: ["wackeln", "baelle", "klopf"], kletterwand: ["wackeln"], kletterseil: ["schwingen"], kletternetz: ["schwingen"], schaumwuerfel: ["hoch", "", "boing"], balancierbalken: ["wackeln"], sprungkasten: ["quetschen", "", "plumps"], weichboden: ["quetschen", "", "plumps"],
+        werkbank: ["zittern", "funkenKlein", "klong"], werkzeugwand: ["wackeln", "", "klong"], werkzeugkasten: ["huepfen", "", "klong"], reifen: ["huepfen", "", "boing"], kanister: ["wackeln", "", "plitsch"], roller: ["zittern", "", "klingel"],
+        pool: ["", "blasen", "plitsch"], liege: ["quetschen"], schwimmreif: ["hoch", "", "boing"], wasserball: ["hoch", "", "boing"], poolleiter: ["wackeln"],
+        notenstaender: ["wackeln", "noten"], planet: ["drehen", "sterne"], astronaut: ["hoch", "sterne", "boing", "Hallo Erde!"], teleskop: ["wackeln", "sterne", "pling"], alien: ["huepfen", "", "piep", "Blib blob!"],
+        thron: ["quetschen", "sterne", "pling", "Eure Majestät!"], krone: ["huepfen", "sterne", "pling"], ruestung: ["zittern", "", "klong"], roterteppich: ["quetschen"], wappen: ["schwingen"],
+        behandlungstisch: ["quetschen"], medizinschrank: ["wackeln", "", "knarz"], transportbox: ["zittern", "", "miau"], hundekorb: ["quetschen", "zzz", "plumps"], verbandskasten: ["huepfen", "", "klopf"],
+        theke: ["wackeln", "", "klopf"], brotregal: ["wackeln"], kasse: ["huepfen", "muenzen", "pling"], brezel: ["huepfen", "", "mmh"], mehlsack: ["quetschen", "rauch", "plumps"],
+        vrbrille: ["huepfen", "sterne", "piep"], gamingstuhl: ["drehen", "", "knarz"],
+        geschenke: ["huepfen", "konfetti", "pling"], lebkuchenhaus: ["huepfen", "", "mmh", "Knusper, knusper!"], socken: ["schwingen", "bonbons"], weihnachtsstern: ["wiegen", "blueten"], rentier: ["huepfen", "herzen", "klingel"], zuckerstangen: ["wackeln", "bonbons"], schneemann: ["wackeln", "schnee", "", "Brrr!"], schlitten: ["zittern", "", "klingel"],
+        schaufenster: ["wackeln"], ladentheke: ["wackeln", "", "klopf"], stehtisch: ["wackeln", "", "klopf"],
+        lichtschalter: ["druecken", "", "klopf"]
+    };
+    const TIERE = { katze: "miau", hund: "wuff" };
+    const MUSIK = ["lautsprecher", "plattenspieler", "soundbar", "schlagzeug", "radio", "klavier", "gitarre", "xylophon", "trompete", "mikrofon", "notenstaender"];
+    const TANZEN = ["pflanze", "teddy", "einhorn", "dino", "hase_pluesch", "alien", "roboter", "gartenzwerg", "ente", "rentier", "katze", "hund", "kraeuter", "vase", "astronaut"];
+    const GEHEIM = [
+        ["kuckuck", "🐦", "Kuckuck!", "Tippe die Wanduhr dreimal ganz schnell an."],
+        ["snack", "🌙", "Mitternachtssnack", "Öffne nachts den Kühlschrank."],
+        ["party", "🪩", "Party!", "Mach im selben Zimmer Musik und Discokugel an."],
+        ["gutenacht", "😴", "Gute Nacht", "Tippe nachts auf ein Bett."],
+        ["kuscheln", "🐱", "Kuschelzeit", "Streichle nachts deine Katze."],
+        ["apport", "🐶", "Bello holt den Ball", "Tippe auf einen Ball, wenn der Hund im Zimmer ist."],
+        ["quietschbad", "🛁", "Quietschbad", "Quietscheente und Badewanne in einem Zimmer – tipp die Ente an."],
+        ["lichtershow", "💡", "Lichtershow", "Drück den Lichtschalter fünfmal schnell."],
+        ["frueh", "⏰", "Frühaufsteher", "Klingel morgens mit dem Wecker."],
+        ["teezeit", "🫖", "Teezeit", "Teekanne und Tasse in einem Zimmer – tipp die Kanne an."],
+        ["tanz", "💃", "Alle tanzen!", "Mach Musik an, wenn Pflanzen oder Kuscheltiere im Zimmer sind."],
+        ["toastflug", "🍞", "Fliegender Toast", "Nutze den Toaster neben einem Tisch."]
+    ];
+    function bewegung(el, art, dauer) {
+        if (!el || !art) return;
+        el.classList.remove("rx-" + art); void el.offsetWidth; el.classList.add("rx-" + art);
+        clearTimeout(el._rx); el._rx = setTimeout(() => el.classList.remove("rx-" + art), dauer || 1100);
+    }
+    function sprechblase(o, text) {
+        const b = $("mh-buehne"), k = KAT[o.id]; if (!b || !k || !text) return;
+        const s = tiefe(o), n = document.createElement("div"); n.className = "mh-sprech"; n.textContent = text;
+        n.style.left = (Math.min(W - 120, Math.max(120, o.x)) / W * 100) + "%"; n.style.top = (Math.max(30, o.y - (k.h + (k.oben || 0)) * s - 14) / H * 100) + "%";
+        b.appendChild(n); setTimeout(() => n.remove(), 1900);
+    }
+    function elVon(o) { return document.querySelector(`#view-haus .mh-obj[data-u="${o.u}"]`); }
+    function nachtJetzt() { const b = $("mh-buehne"); return !!(b && b.classList.contains("nacht")); }
+    function toastZeigen(t) {
+        const v = $("mh-voll") || $("view-haus"); if (!v) return;
+        let m = v.querySelector(".mh-toastmeldung"); if (!m) { m = document.createElement("div"); m.className = "mh-toastmeldung"; v.appendChild(m); }
+        m.innerHTML = t; m.classList.remove("zeigen"); void m.offsetWidth; m.classList.add("zeigen");
+        clearTimeout(m._t); m._t = setTimeout(() => m.classList.remove("zeigen"), 2600);
+    }
+    function entdecken(id) {
+        if (!D) return; D.entdeckt = D.entdeckt || {}; if (D.entdeckt[id]) return;
+        D.entdeckt[id] = 1; const n = Object.keys(D.entdeckt).length;
+        let extra = ""; if (n % 25 === 0) { zahle(-10); extra = " · +10 🪙"; try { const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); } catch (x) { } }
+        toastZeigen(`✨ Neu entdeckt: <b>${esc2(KAT[id] ? KAT[id].name : id)}</b> (${n})${extra}`);
+        speichern();
+    }
+    function geheimnis(id) {
+        if (!D) return; D.geheim = D.geheim || {}; if (D.geheim[id]) return;
+        const g = GEHEIM.find(x => x[0] === id); if (!g) return;
+        D.geheim[id] = Date.now(); zahle(-10);
+        try { const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); } catch (x) { }
+        setTimeout(() => { toastZeigen(`🔓 Geheimnis gefunden: <b>${g[1]} ${g[2]}</b> · +10 🪙`); klang2("party"); }, 700);
+        speichern();
+    }
+    const esc2 = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const tipps = {};
+    function mehrfach(key, n, ms) { const t = Date.now(), l = (tipps[key] || []).filter(x => t - x < ms); l.push(t); tipps[key] = l; return l.length >= n; }
+    function imZimmer(pred) { return zimmer().dinge.filter(x => pred(x.id, KAT[x.id] || {})); }
+    // Nach jeder Berührung: Reaktion, Entdecken, Kettenreaktionen, Geheimnisse
+    function beruehrt(o, el, k) {
+        const id = o.id;
+        if (TIERE[id]) { tierAngetippt(o, el); entdecken(id); return; }
+        const rx = (!k.aktion && !k.schalt && !k.ton && !k.tagnacht && !k.oeffne) ? (RX[id] || ["wackeln"]) : null;
+        if (rx) {
+            bewegung(el, rx[0], 1100);
+            if (rx[1]) effekt(k, o, rx[1], [0.5, 0.25]);
+            if (rx[2]) klang2(rx[2]);
+            if (rx[3]) sprechblase(o, rx[3]);
+        }
+        entdecken(id);
+        kette(o, k);
+    }
+    function kette(o, k) {
+        const id = o.id, art = k.art || id, nacht = nachtJetzt(), zeit = tageszeitJetzt();
+        if (id === "uhr" && mehrfach("uhr", 3, 1500)) { klang2("kuckuck"); sprechblase(o, "Kuckuck! 🐦"); geheimnis("kuckuck"); }
+        if (id === "kuehlschrank" && nacht) { sprechblase(o, "Psst … Mitternachtssnack! 🧀"); geheimnis("snack"); }
+        if (/^bett|bett$|wiege/.test(id) && nacht) { sprechblase(o, "Gute Nacht! 😴"); geheimnis("gutenacht"); }
+        if (id === "wecker" && zeit === "morgen") geheimnis("frueh");
+        if (id === "lichtschalter") lichtschalter(o);
+        if (id === "ente" && imZimmer(i => i === "badewanne").length) { const w = imZimmer(i => i === "badewanne")[0]; effekt(KAT.badewanne, w, "blasen", [0.5, 0.2]); geheimnis("quietschbad"); }
+        if (id === "teekanne" && imZimmer(i => i === "tasse").length) { imZimmer(i => i === "tasse").forEach(t => effekt(KAT.tasse, t, "rauch", [0.5, 0.1])); sprechblase(o, "Teezeit! ☕"); geheimnis("teezeit"); }
+        if (id === "toaster") { const tisch = imZimmer((i, kk) => kk.gruppe === "tische" || /tisch|insel/.test(i)).sort((a, b) => Math.abs(a.x - o.x) - Math.abs(b.x - o.x))[0]; if (tisch && Math.abs(tisch.x - o.x) < 500) { setTimeout(() => effekt(KAT[tisch.id], tisch, "toast", [0.5, 0.1]), 600); geheimnis("toastflug"); } }
+        if (id === "herd") imZimmer(i => i === "kochtopf" || i === "pfannen" || i === "teekanne").forEach(t => { if (Math.abs(t.x - o.x) < 400) { bewegung(elVon(t), "zittern"); effekt(KAT[t.id], t, "rauch", [0.5, 0.1]); } });
+        if (/ball$/.test(id) || id === "ball") imZimmer(i => i === "hund").forEach(h => { tierLaufen(h, o.x + (h.x < o.x ? -90 : 90)); setTimeout(() => { sprechblase(h, "Wuff! 🎾"); klang2("wuff"); }, 1600); geheimnis("apport"); });
+        if (id === "wecker" || id === "schlagzeug") imZimmer(i => !!TIERE[i]).forEach(t => { const e = elVon(t); bewegung(e, "hoch"); setTimeout(() => sprechblase(t, "!"), 200); });
+        const musikAn = MUSIK.includes(id) || MUSIK.includes(art);
+        if (musikAn) {
+            const disco = imZimmer(i => i === "discokugel");
+            disco.forEach(d => { const e = elVon(d); if (e) { e.classList.remove("spielt"); void e.offsetWidth; e.classList.add("spielt"); setTimeout(() => e.classList.remove("spielt"), 2600); } effekt(KAT.discokugel, d, "funkenKlein", [0.5, 0.6]); });
+            if (disco.length) geheimnis("party");
+            const t = imZimmer(i => TANZEN.includes(i));
+            t.forEach(x => { const e = elVon(x); if (e) { e.classList.add("rx-tanzen"); clearTimeout(e._tanz); e._tanz = setTimeout(() => e.classList.remove("rx-tanzen"), 3200); } });
+            if (t.length) { effekt(k, o, "noten", [0.5, 0.3]); geheimnis("tanz"); }
+        }
+        if (id === "discokugel" && imZimmer(i => MUSIK.includes(i)).length) geheimnis("party");
+    }
+    function lichtschalter(o) {
+        const lampen = zimmer().dinge.filter(x => { const kk = KAT[x.id]; return kk && kk.schalt && kk.licht; });
+        if (!lampen.length) { sprechblase(o, "Hier gibt's keine Lampe 💡"); return; }
+        const an = !lampen.some(istAn);
+        lampen.forEach((x, i) => setTimeout(() => { x.an = an; const e = elVon(x); if (e) { e.classList.toggle("aus", !an); setzePos(e, x); } }, i * 90));
+        sfx(an ? "coin" : "tap"); speichern();
+        if (mehrfach("licht", 5, 3000)) geheimnis("lichtershow");
+    }
+    // ---------- Haustiere ----------
+    function tierAngetippt(o, el) {
+        const nacht = nachtJetzt();
+        if (nacht && o.id === "katze") { effekt(KAT[o.id], o, "zzz", [0.3, 0.2]); effekt(KAT[o.id], o, "herzen", [0.5, 0.3]); klang2("zzz"); sprechblase(o, "Schnurr … 💤"); geheimnis("kuscheln"); return; }
+        bewegung(el, "hoch", 900); effekt(KAT[o.id], o, "herzen", [0.5, 0.2]); klang2(TIERE[o.id]);
+        sprechblase(o, o.id === "katze" ? pick2(["Miau!", "Schnurr …", "Mau? 🐟"]) : pick2(["Wuff!", "Wuff wuff! 🦴", "Spielen?"]));
+        if (o.id === "hund" && Math.random() < 0.4) effekt(KAT.hund, o, "knochen", [0.5, 0.1]);
+    }
+    const pick2 = (l) => l[Math.floor(Math.random() * l.length)];
+    function tierLaufen(o, zielX) {
+        const el = elVon(o); if (!el || el.classList.contains("zieht")) return;
+        const alt = o.x; o.x = zielX; grenzen(o);
+        const weg = Math.abs(o.x - alt); if (weg < 20) return;
+        o.f = o.x > alt ? 1 : 0;
+        el.classList.add("laeuft"); el.style.transitionDuration = Math.max(1, weg / 160) + "s";
+        setzePos(el, o);
+        clearTimeout(el._lauf); el._lauf = setTimeout(() => { el.classList.remove("laeuft"); el.style.transitionDuration = ""; }, Math.max(1, weg / 160) * 1000 + 50);
+    }
+    let tierUhr = null; const naechst = {};
+    function tiereTick() {
+        const v = $("view-haus"); if (!v || v.classList.contains("hidden") || !D) return;
+        const nacht = nachtJetzt(), jetzt = Date.now();
+        zimmer().dinge.filter(o => TIERE[o.id]).forEach(o => {
+            const el = elVon(o); if (!el) return;
+            el.classList.toggle("schlaeft", nacht);
+            if (!naechst[o.u]) naechst[o.u] = jetzt + 3000 + Math.random() * 5000;
+            if (jetzt < naechst[o.u] || (auswahl && String(auswahl) === String(o.u))) return;
+            naechst[o.u] = jetzt + 6000 + Math.random() * 7000;
+            if (nacht) { effekt(KAT[o.id], o, "zzz", [0.3, 0.2]); return; }
+            const r = Math.random();
+            if (r < 0.6) tierLaufen(o, o.x + (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 260));
+            else if (r < 0.8) { bewegung(el, "huepfen"); }
+            else { sprechblase(o, o.id === "katze" ? "Miau" : "Wuff"); }
+        });
+    }
+    function tiereStarten() { if (!tierUhr) tierUhr = setInterval(tiereTick, 1000); }
+    // ---------- Album ----------
+    function album() {
+        sfx("tap");
+        const ent = D.entdeckt || {}, geh = D.geheim || {}, besitz = (D.besitz || []).filter(id => KAT[id]);
+        const probiert = besitz.filter(id => ent[id]).length;
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-album"><h3>📖 Mein Entdecker-Album</h3>
+<p class="mh-al-info">Tippe deine Sachen an – jede macht etwas anderes! Ausprobiert: <b>${probiert} von ${besitz.length}</b></p>
+<h4>🔐 Geheimnisse (${Object.keys(geh).length} / ${GEHEIM.length}) · je +10 🪙</h4>
+<div class="mh-al-geheim">${GEHEIM.map(([id, ic, name, tipp]) => geh[id] ? `<div class="da"><span>${ic}</span><b>${name}</b><small>${tipp}</small></div>` : `<div><span>❓</span><b>???</b><small>${tipp}</small></div>`).join("")}</div>
+<h4>🧸 Deine Sachen</h4>
+<div class="mh-al-sachen">${besitz.map(id => `<div class="${ent[id] ? "da" : ""}" title="${esc2(KAT[id].name)}">${svgVon(KAT[id], 'width="44" height="40" preserveAspectRatio="xMidYMid meet"')}<small>${ent[id] ? esc2(KAT[id].name) : "?"}</small></div>`).join("")}</div>
+<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+    }
+
     function effekt(k, o, typ, pos) {
         const t = TEILE[typ]; if (!t) return;
         const b = $("mh-buehne"); if (!b || !b.contains(document.querySelector(`.mh-obj[data-u="${o.u}"]`))) return;
@@ -4037,7 +4316,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         _leeren: () => { merke(); zimmer().dinge = []; auswahl = null; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("tap"); meldung("✓ Das Zimmer ist leer"); },
         _undo: rueckgaengig,
         _wetterWahl: wetterWahl, _strasse: strasse, _kasse: kasseSpiel,
-        _zeitWahl: zeitWahl,
+        _zeitWahl: zeitWahl, _album: album,
         _zeit: (id) => { D.tageszeit = id; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("tap"); },
         _wetter: (id) => { D.wetter = id; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); if (wetterJetzt() === "gewitter") setTimeout(donner, 900); sfx("tap"); },
         _schieb: schieb, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,

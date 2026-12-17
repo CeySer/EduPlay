@@ -251,6 +251,7 @@
         S.modus = "heft";
         S.blatt = blattVon(S.aufgabe); S.i = 0; S.fehler = 0; S.hilfen = 0; S.eingaben = {}; S.aRaten = 0;
         zeichneHeft();
+        try { window.scrollTo(0, 0); } catch (x) { }
     }
     function kopf() {
         const A = ARTEN[S.aufgabe ? S.aufgabe.art : S.art];

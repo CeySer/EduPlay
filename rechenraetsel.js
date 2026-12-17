@@ -846,7 +846,7 @@
     }
     // ---------------- Startseite ----------------
     function start() {
-        S = null;
+        S = null; nachOben();
         const EN = fach === "en";
         if (EN && !vokDB()) {
             root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>🔤 Vokabel-Rätsel</h2></div><div class="rr-inhalt"><p class="rr-hinweis">Die Vokabeln werden geladen … ⏳</p></div>`;
@@ -913,7 +913,9 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         d.addEventListener("click", (e) => { if (e.target === d) d.remove(); });
         root().appendChild(d);
     }
+    const nachOben = () => { try { window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 50); } catch (x) { } };
     function zeichne() {
+        nachOben();
         const T = TYPEN[S.R.typ];
         root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.start()" aria-label="Beenden">✕</button><h2>${T.icon} ${T.name}</h2><span class="rr-fort">${S.nr} / ${S.plan.length}</span></div>
 <div class="rr-inhalt" style="--f:${T.farbe}"><div class="rr-blatt">${inhaltHtml(S.R)}</div>${TAFEL_TYPEN.includes(S.R.typ) ? `<button class="rr-tafelknopf" onclick="Raetsel.tafel()">💯 ${S.R.basis ? "Tausenderbuch-Seite" : S.k === 1 ? "Zwanzigerfeld" : "Hundertertafel"} ansehen</button>` : ""}<div class="rr-blase" id="rr-blase">${startTipp(S.R)}</div></div>`;
@@ -932,7 +934,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (t === "pfeile") return `<div class="rr-pfeillegende"><span>→ +1</span><span>← −1</span><span>↓ +10</span><span>↑ −10</span></div><div class="rr-raster1">${R.wege.map(w => `<div class="rr-karte rr-weg"><div class="rr-wegzeile"><span class="rr-fix">${zahl(w.start)}</span><span class="rr-pfeile">${w.schritte.map(d => PFEIL[d][0]).join(" ")}</span></div><div class="rr-zeile">Du landest auf:${feld(w.f)}</div></div>`).join("")}</div>`;
         if (t === "nachbar") return `<div class="rr-raster1">${R.raetsel.map(x => `<div class="rr-karte rr-denk"><p>🏘️ ${esc(x.text)}</p><div class="rr-zeile">Ich bin die${feld(x.f)}</div></div>`).join("")}</div><p class="rr-tipp">Über mir: −10, unter mir: +10, links: −1, rechts: +1.</p>`;
         if (t === "familie") return R.fam.map(fm => `<div class="rr-familie"><div class="rr-famhaus"><div class="rr-famdach">${zahl(fm.zahlen[2])}</div><div class="rr-famunten"><span>${zahl(fm.zahlen[0])}</span><span>${zahl(fm.zahlen[1])}</span></div></div><div class="rr-famauf">${fm.auf.map(a => `<div class="rr-zeile">${feld(a.x)}<span class="rr-op">${OPZ[a.op]}</span>${feld(a.y)}<span class="rr-op">=</span>${feld(a.z)}</div>`).join("")}</div></div>`).join("");
-        if (t === "geld") return `<div class="rr-raster1">${R.items.map(it => it.art === "zaehlen" ? `<div class="rr-karte"><div class="rr-geldhaufen">${it.teile.map(geldSvg).join("")}</div><div class="rr-zeile">Zusammen:${feld(it.f)}<b>${it.einheit}</b></div></div>` : `<div class="rr-karte"><div class="rr-rueck"><div>${it.ware} kostet <b>${it.preis} €</b>.</div><div>Du bezahlst mit ${geldSvg(it.schein * 100)}</div></div><div class="rr-zeile">Rückgeld:${feld(it.f)}<b>€</b></div></div>`).join("")}</div>`;
+        if (t === "geld") return `<div class="rr-raster1">${R.items.map(it => it.art === "zaehlen" ? `<div class="rr-karte"><div class="rr-geldhaufen">${it.teile.map(geldSvg).join("")}</div><div class="rr-zeile">Zusammen:${feld(it.f)}<b>${it.einheit}</b></div></div>` : `<div class="rr-karte"><div class="rr-rueck"><p>${it.ware} kostet <b>${it.preis}&nbsp;€</b>.</p><div>Du bezahlst mit ${geldSvg(it.schein * 100)}</div></div><div class="rr-zeile">Rückgeld:${feld(it.f)}<b>€</b></div></div>`).join("")}</div>`;
         if (t === "uhr") return `<div class="rr-raster2">${R.uhren.map(u => `<div class="rr-karte">${uhrSvg(u.h, u.m)}<div class="rr-zeile rr-uhrzeit">${feld(u.fh)}<span class="rr-op">:</span>${feld(u.fm)}</div></div>`).join("")}</div><p class="rr-tipp">Kurzer roter Zeiger = Stunde (1–12), langer Zeiger = Minuten.</p>`;
         if (t === "strahl") return R.strahlen.map(S => `<div class="rr-karte rr-strahlkarte">${strahlSvg(S)}<div class="rr-strahlfelder">${S.pfeile.map((P, j) => `<span class="rr-pf" style="--pc:${["#e66a6a", "#5b8def", "#2f8a5b"][j]}"><b>${"ABC"[j]}</b>${feld(P.f)}</span>`).join("")}</div></div>`).join("");
         if (t === "magisch") return `<div class="rr-magisch">${R.zellen.map(f => `<div class="rr-mz">${feld(f)}</div>`).join("")}</div><p class="rr-tipp">Jede Zeile, jede Spalte und jede Diagonale ergibt <b>${zahl(R.S)}</b>.</p>`;
@@ -1138,6 +1140,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const w = root().querySelector(".rr-weiter"); if (w) setTimeout(() => { try { w.focus(); w.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) { } }, 50);
     }
     function ende() {
+        nachOben();
         const streng = typeof lernzeitStreng === "function" && lernzeitStreng();
         if (S.rundeRaten >= 2 && streng) {
             speichern();
@@ -1390,7 +1393,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-geldhaufen{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}
 #view-raetsel .rr-schein{width:70px}
 #view-raetsel .rr-muenze{height:auto}
-#view-raetsel .rr-rueck{text-align:center;font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:4px}#view-raetsel .rr-rueck div{display:flex;align-items:center;gap:6px}
+#view-raetsel .rr-rueck{text-align:center;font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:4px}#view-raetsel .rr-rueck div{display:flex;align-items:center;gap:6px}#view-raetsel .rr-rueck p{margin:0}
 #view-raetsel .rr-uhr{width:110px;height:110px}
 #view-raetsel .rr-karte .rr-uhrzeit{flex-wrap:nowrap;gap:3px}#view-raetsel .rr-karte .rr-uhrzeit .rr-in{width:42px;min-width:0;height:42px;padding:0;font-size:1.15rem}
 #view-raetsel .rr-uhrzeit small{font-weight:800;opacity:.7}

@@ -3,6 +3,10 @@
     "use strict";
     const CSS = `
 .view{padding-bottom:110px}
+#lernen-friends-card.sd-eingeklappt > *:not(.sd-klapp-kopf):not(#open-challenges-list){display:none!important}
+#lernen-friends-card .sd-klapp-kopf{cursor:pointer;user-select:none}
+#lernen-friends-card .sd-klapp-pfeil{margin-left:auto;font-size:1.3rem;color:#a5b4fc;transition:transform .2s;padding:0 4px}
+#lernen-friends-card:not(.sd-eingeklappt) .sd-klapp-pfeil{transform:rotate(180deg)}
 .sd-seite .sd-kachel{min-height:96px;border-radius:22px!important;padding:16px 18px!important;gap:16px!important;color:#fff!important}
 .sd-seite .sd-kachel .sd-titel{font-size:1.15rem;line-height:1.2;color:#fff!important}
 .sd-seite .sd-kachel .sd-sub{color:rgba(255,255,255,.92)!important;opacity:1!important;font-size:.8rem;margin-top:2px;line-height:1.3}
@@ -141,7 +145,15 @@ html body .sd-gelb *,html body #view-menu .sd-kachel .sd-sub{color:#fff!importan
             if (!b.classList.contains("sd-gelb") && dunkleSchrift(b.classList.contains("sd-kachel") ? (b.querySelector(".sd-titel") || b) : b)) add(b, "sd-gelb");
         });
     }
-    function seitenAlle() { SEITEN.forEach(id => { const v = document.getElementById(id); if (v && !v.classList.contains("hidden")) seite(v); }); }
+    function freundeKlapp() {
+        const c = document.getElementById("lernen-friends-card"); if (!c || c.__sdKlapp) return;
+        const kopf = c.firstElementChild; if (!kopf) return;
+        c.__sdKlapp = true; c.classList.add("sd-klapp", "sd-eingeklappt");
+        add(kopf, "sd-klapp-kopf"); kopf.setAttribute("role", "button"); kopf.setAttribute("aria-expanded", "false");
+        kopf.insertAdjacentHTML("beforeend", '<span class="sd-klapp-pfeil">▾</span>');
+        kopf.addEventListener("click", () => { const zu = c.classList.toggle("sd-eingeklappt"); kopf.setAttribute("aria-expanded", zu ? "false" : "true"); });
+    }
+    function seitenAlle() { freundeKlapp(); SEITEN.forEach(id => { const v = document.getElementById(id); if (v && !v.classList.contains("hidden")) seite(v); }); }
 
     // Beim Wechsel immer oben anfangen
     function nachOben() { try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (x) { } }

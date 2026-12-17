@@ -903,10 +903,20 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (R.typ === "kette") return `<div class="rr-kette">${R.glieder.map((g, i) => `${i ? `<span class="rr-pfeil">${OPZ[R.schritte[i - 1].op]}${zahl(R.schritte[i - 1].n)}</span>` : ""}<div class="rr-glied">${feld(g, "rund")}</div>`).join("")}</div>${R.rueck ? `<p class="rr-tipp">⏪ Rückwärts: Das Ende ist bekannt. Rechne mit der Umkehraufgabe zurück!</p>` : ""}`;
         return `<div class="rr-haus"><div class="rr-dach"><span>${zahl(R.T)}</span></div><div class="rr-etagen">${R.etagen.map(e => `<div class="rr-etage">${feld(e[0])}${feld(e[1])}</div>`).join("")}</div></div><p class="rr-tipp">In jeder Etage ergeben beide Zahlen zusammen ${zahl(R.T)}.</p>`;
     }
+    const TAFEL_TYPEN = ["hundert", "tafel", "pfeile", "nachbar"];
+    function tafelZeigen() {
+        if (!S) return; const alt = $("rr-tafelfenster"); if (alt) { alt.remove(); return; }
+        const basis = S.R.basis || 0, zeilen = S.k === 1 ? 2 : 10;
+        let z = ""; for (let i = 1; i <= zeilen * 10; i++) z += `<span${i % 10 === 0 ? ' class="zehner"' : ""}>${zahl(basis + i)}</span>`;
+        const d = document.createElement("div"); d.id = "rr-tafelfenster"; d.className = "rr-tafelfenster";
+        d.innerHTML = `<div class="rr-tafelbox"><div class="rr-tafelkopf"><b>💯 ${basis ? `Tausenderbuch ${zahl(basis + 1)}–${zahl(basis + 100)}` : zeilen === 2 ? "Zahlen bis 20" : "Hundertertafel"}</b><button onclick="Raetsel.tafel()" aria-label="Schließen">✕</button></div><div class="rr-tafelgitter${basis ? " gross" : ""}">${z}</div><p>Rechts +1 · links −1 · unten +10 · oben −10</p></div>`;
+        d.addEventListener("click", (e) => { if (e.target === d) d.remove(); });
+        root().appendChild(d);
+    }
     function zeichne() {
         const T = TYPEN[S.R.typ];
         root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.start()" aria-label="Beenden">✕</button><h2>${T.icon} ${T.name}</h2><span class="rr-fort">${S.nr} / ${S.plan.length}</span></div>
-<div class="rr-inhalt" style="--f:${T.farbe}"><div class="rr-blatt">${inhaltHtml(S.R)}</div><div class="rr-blase" id="rr-blase">${startTipp(S.R)}</div></div>`;
+<div class="rr-inhalt" style="--f:${T.farbe}"><div class="rr-blatt">${inhaltHtml(S.R)}</div>${TAFEL_TYPEN.includes(S.R.typ) ? `<button class="rr-tafelknopf" onclick="Raetsel.tafel()">💯 ${S.R.basis ? "Tausenderbuch-Seite" : S.k === 1 ? "Zwanzigerfeld" : "Hundertertafel"} ansehen</button>` : ""}<div class="rr-blase" id="rr-blase">${startTipp(S.R)}</div></div>`;
         const erstes = root().querySelector("input.rr-in");
         if (erstes && window.matchMedia("(pointer:fine)").matches) erstes.focus();
         if (S.R.typ === "wort") S.R.zeilen.forEach(l => l.forEach(t => { if (t.c.gegeben) buchstabe(t.c.id); }));
@@ -1263,6 +1273,17 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-etage{position:relative}
 #view-raetsel .rr-etage::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2.5px solid var(--k)}
 @media (max-width:360px){#view-raetsel .rr-in,#view-raetsel .rr-fix{width:56px;font-size:1.2rem}#view-raetsel .rr-stein{width:66px}#view-raetsel .rr-stein .rr-in,#view-raetsel .rr-stein .rr-fix{width:56px}}
+#view-raetsel .rr-tafelknopf{display:block;margin:12px auto 0;padding:10px 18px;border-radius:14px;border:2.5px solid var(--k);background:#fff;font-weight:900;font-size:1rem;color:var(--k);box-shadow:0 3px 0 var(--f);cursor:pointer}
+#view-raetsel .rr-tafelfenster{position:fixed;inset:0;z-index:300;background:rgba(30,20,18,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+#view-raetsel .rr-tafelbox{background:#fff8ec;border:3px solid var(--k);border-radius:20px;padding:12px;width:100%;max-width:460px}
+#view-raetsel .rr-tafelkopf{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:1.05rem}
+#view-raetsel .rr-tafelkopf button{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--k);background:#fff;font-weight:900;font-size:1rem;cursor:pointer;color:var(--k)}
+#view-raetsel .rr-tafelgitter{display:grid;grid-template-columns:repeat(10,1fr);border:2px solid var(--k);border-radius:8px;overflow:hidden;background:#fff}
+#view-raetsel .rr-tafelgitter span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(.7rem,3.4vw,1rem);border-right:1px solid rgba(61,43,41,.2);border-bottom:1px solid rgba(61,43,41,.2)}
+#view-raetsel .rr-tafelgitter.gross span{font-size:clamp(.6rem,2.8vw,.9rem)}
+#view-raetsel .rr-tafelgitter span:nth-child(20n+11),#view-raetsel .rr-tafelgitter span:nth-child(20n+12),#view-raetsel .rr-tafelgitter span:nth-child(20n+13),#view-raetsel .rr-tafelgitter span:nth-child(20n+14),#view-raetsel .rr-tafelgitter span:nth-child(20n+15),#view-raetsel .rr-tafelgitter span:nth-child(20n+16),#view-raetsel .rr-tafelgitter span:nth-child(20n+17),#view-raetsel .rr-tafelgitter span:nth-child(20n+18),#view-raetsel .rr-tafelgitter span:nth-child(20n+19),#view-raetsel .rr-tafelgitter span:nth-child(20n+20){background:#fff3d6}
+#view-raetsel .rr-tafelgitter span.zehner{color:#c0563b}
+#view-raetsel .rr-tafelbox p{margin:8px 0 0;text-align:center;font-weight:800;font-size:.85rem;opacity:.75}
 #view-raetsel .rr-klassen.en button{flex:0 0 auto;min-width:40px;padding:8px 10px}
 #view-raetsel .rr-emo{font-size:2rem;line-height:1}
 #view-raetsel .rr-emo.gross{font-size:2.6rem}
@@ -1562,6 +1583,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         oeffne, start, zurueck, runde, naechstes, eigen,
         klasse: (k) => { klasse = k; sfx("tap"); start(); },
         fach: () => fach,
+        tafel: tafelZeigen,
         _mache: macheRaetsel, _felder: felderVon, _S: () => S, _loesbar: loesbar
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", einbauen); else einbauen();

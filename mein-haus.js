@@ -2799,6 +2799,9 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
 #view-haus .mh-buehne.zu .mh-zu{display:inline}
 #view-haus .mh-dunkel{position:absolute;inset:0;z-index:4500;pointer-events:none;background:rgba(14,20,62,.5);opacity:0;transition:opacity .5s}
 #view-haus .mh-buehne.nacht .mh-dunkel{opacity:1}
+#view-haus .mh-buehne.t-morgen .mh-dunkel{opacity:1;background:linear-gradient(180deg,rgba(255,176,130,.24),rgba(255,226,180,.1))}
+#view-haus .mh-buehne.t-abend .mh-dunkel{opacity:1;background:linear-gradient(180deg,rgba(120,60,150,.32),rgba(255,120,60,.22))}
+#view-haus .mh-buehne.t-abend .mh-schein{opacity:.75}
 #view-haus .mh-buehne.nacht .mh-schein{opacity:1;animation:none}
 #view-haus .mh-obj.spielt .mh-wurf{animation:mh-wurfAnim 1.1s ease-in-out}
 @keyframes mh-wurfAnim{0%{transform:none}45%{transform:translate(-50px,-260px)}62%{transform:translate(-65px,-212px)}80%{transform:translate(-65px,-150px)}100%{transform:none}}
@@ -3370,7 +3373,7 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
         r.innerHTML = `
 <div class="mh-voll" id="mh-voll">
 <div class="mh-rahmen"><div class="mh-haus" id="mh-haus"><div class="mh-buehne" id="mh-buehne"></div></div><button class="mh-pfeil" id="mh-links" style="left:8px" aria-label="Nach links" onclick="MeinHaus._schieb(-1)">‹</button><button class="mh-pfeil" id="mh-rechts" style="right:8px" aria-label="Nach rechts" onclick="MeinHaus._schieb(1)">›</button><div class="mh-lage"><i id="mh-lage"></i></div></div>
-<div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><button class="mh-rund" aria-label="Wetter" onclick="MeinHaus._wetterWahl()">🌦️</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
+<div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><button class="mh-rund" aria-label="Wetter" onclick="MeinHaus._wetterWahl()">🌦️</button><button class="mh-rund" id="mh-zeitknopf" aria-label="Tageszeit" onclick="MeinHaus._zeitWahl()">${ZEIT_ICON[tageszeitJetzt()]}</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
 <button class="mh-plus" onclick="MeinHaus._menu(true)"><b>＋</b> Einrichten</button>
 <div class="mh-schublade" id="mh-schublade"><div class="mh-sl-kopf"><h3>Einrichten</h3><button class="mh-leeren" onclick="MeinHaus._leerenFrage()">🧹 Zimmer leer räumen</button><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._menu(false)">✕</button></div>
 <div class="mh-sl-inhalt"><div class="mh-tabs" id="mh-tabs"></div><div id="mh-panel"></div></div></div>
@@ -3400,6 +3403,18 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
     function zimmer() { return D.zimmer[raum]; }
     const WETTER = [["auto", "🔄", "Passend zur Jahreszeit"], ["sonne", "☀️", "Sonne"], ["wolken", "⛅", "Wolkig"], ["regen", "🌧️", "Regen"], ["gewitter", "⛈️", "Gewitter"], ["sturm", "🌬️", "Sturm & Wind"], ["schnee", "❄️", "Schnee"], ["regenbogen", "🌈", "Regenbogen"], ["nebel", "🌫️", "Nebel"]];
     function wetterJetzt() { const w = D.wetter || "auto"; if (w !== "auto") return w; const m = new Date().getMonth(); return (m === 11 || m <= 1) ? "schnee" : "sonne"; }
+    const TAGESZEITEN = [["auto", "🔄", "Nach der Uhrzeit"], ["morgen", "🌅", "Morgen"], ["tag", "☀️", "Tag"], ["abend", "🌇", "Abend"], ["nacht", "🌙", "Nacht"]];
+    const ZEIT_ICON = { morgen: "🌅", tag: "☀️", abend: "🌇", nacht: "🌙" };
+    function tageszeitUhr() { const h = new Date().getHours(); return h >= 6 && h < 9 ? "morgen" : h >= 9 && h < 17 ? "tag" : h >= 17 && h < 21 ? "abend" : "nacht"; }
+    function tageszeitJetzt() { const t = (typeof D !== "undefined" && D && D.tageszeit) || "auto"; return t === "auto" ? tageszeitUhr() : t; }
+    function zeitWahl() {
+        sfx("tap");
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit"><h3>Welche Tageszeit soll es sein?</h3>
+<div class="mh-zimmer">${TAGESZEITEN.map(([id, ic, n]) => `<button class="mh-zkarte ${(D.tageszeit || "auto") === id ? "an" : ""}" onclick="MeinHaus._zeit('${id}')"><span class="mh-zicon">${ic}</span><b>${n}</b></button>`).join("")}</div>
+<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+    }
+    let zeitUhrAlt = null;
+    setInterval(() => { try { const v = $("view-haus"); if (!v || v.classList.contains("hidden") || !D || (D.tageszeit || "auto") !== "auto") return; const t = tageszeitUhr(); if (zeitUhrAlt && t !== zeitUhrAlt) zeichneZimmer(); zeitUhrAlt = t; } catch (x) { } }, 60000);
     function wetterWahl() {
         sfx("tap");
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit"><h3>Welches Wetter soll draußen sein?</h3>
@@ -3469,9 +3484,10 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
     function zeichneZimmer() {
         const z = zimmer(), b = $("mh-buehne");
         const tp = TAPETEN.find(t => t.id === z.tapete) || TAPETEN[0], bd = BOEDEN.find(t => t.id === z.boden) || BOEDEN[0];
-        const tz = z.tz || 0;
+        const tz = z.tz || 0, zeit = tageszeitJetzt();
         const ladenHier = istLaden(raum);
-        b.className = "mh-buehne" + (tz ? " nacht" : "") + (tz === 2 ? " zu" : "") + " w-" + wetterJetzt() + (ladenHier ? " laden" : "");
+        const zk = $("mh-zeitknopf"); if (zk) zk.textContent = ZEIT_ICON[zeit];
+        b.className = "mh-buehne" + (tz || zeit === "nacht" ? " nacht" : "") + (tz === 2 ? " zu" : "") + (!tz && (zeit === "morgen" || zeit === "abend") ? " t-" + zeit : "") + " w-" + wetterJetzt() + (ladenHier ? " laden" : "");
         if (ladenHier) b.style.setProperty("--lf", aktLaden().farbe);
         if (z.dinge.some(o => o.id === "mondsonne")) b.classList.add("hat-ms");
         b.innerHTML = `<div class="mh-wand">${muster("mh-tp", tp)}</div>${ladenHier ? '<div class="mh-markise"></div>' : ""}<div class="mh-boden">${muster("mh-bd", bd)}</div>
@@ -4021,6 +4037,8 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         _leeren: () => { merke(); zimmer().dinge = []; auswahl = null; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("tap"); meldung("✓ Das Zimmer ist leer"); },
         _undo: rueckgaengig,
         _wetterWahl: wetterWahl, _strasse: strasse, _kasse: kasseSpiel,
+        _zeitWahl: zeitWahl,
+        _zeit: (id) => { D.tageszeit = id; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("tap"); },
         _wetter: (id) => { D.wetter = id; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); if (wetterJetzt() === "gewitter") setTimeout(donner, 900); sfx("tap"); },
         _schieb: schieb, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
         _drehenZu: () => { drehHinweisGesehen = true; const d = $("mh-drehen"); if (d) d.classList.remove("zeigen"); },

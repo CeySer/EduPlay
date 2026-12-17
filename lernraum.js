@@ -32,8 +32,8 @@
             titel: "Vokabeln", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben, Karteikasten und Vokabel-Rätsel",
             teile: [
                 { icon: "🃏", name: "Vokabeltrainer", text: "Englisch üben nach Klasse und Thema", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.switchView && switchView("vokabeln") },
-                { icon: "🗂️", name: "Karteikasten", text: "1×1 und Vokabeln sicher auswendig lernen", farbe: "linear-gradient(140deg,#14b8a6,#6366f1)", los: () => window.karteiOeffnen && karteiOeffnen(), faellig: p => { try { return typeof window.karteiFaellig === "function" ? window.karteiFaellig(p) : 0; } catch (x) { return 0; } } },
-                { icon: "🔤", name: "Vokabel-Rätsel", text: "Buchstaben-Salat, Kreuzworträtsel, Satz-Puzzle & mehr", farbe: "linear-gradient(140deg,#ec4899,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) }
+                { icon: "🔤", name: "Vokabel-Rätsel", text: "Buchstaben-Salat, Kreuzworträtsel, Satz-Puzzle & mehr", farbe: "linear-gradient(140deg,#ec4899,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
+                { icon: "🗂️", name: "Karteikasten", text: "1×1 und Vokabeln sicher auswendig lernen", farbe: "linear-gradient(140deg,#14b8a6,#6366f1)", los: () => window.karteiOeffnen && karteiOeffnen(), faellig: p => { try { return typeof window.karteiFaellig === "function" ? window.karteiFaellig(p) : 0; } catch (x) { return 0; } } }
             ]
         }
     };

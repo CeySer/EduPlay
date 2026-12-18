@@ -53,6 +53,20 @@
         de_tabelle: { name: "Verb-Tabelle", icon: "👥", farbe: "#8f7cf0", text: "ich, du, er, wir, ihr, sie", anzahl: 2, fach: "de" },
         de_stamm: { name: "Wortstamm-Schere", icon: "✂️", farbe: "#58b487", text: "spiel|st – wo endet der Stamm?", anzahl: 2, fach: "de" },
         de_abc: { name: "ABC-Ordnen", icon: "🔤", farbe: "#d9a400", text: "Wörter nach dem Alphabet", anzahl: 2, fach: "de" },
+        de_anlaut: { name: "Anlaut-Bilder", icon: "🐟", farbe: "#5b8def", text: "Mit welchem Buchstaben beginnt es?", anzahl: 2, fach: "de" },
+        de_silben: { name: "Silben klatschen", icon: "👏", farbe: "#e08a3c", text: "Wie viele Silben?", anzahl: 2, fach: "de" },
+        de_reim: { name: "Reimpaare", icon: "🎵", farbe: "#c2569b", text: "Haus – Maus", anzahl: 2, fach: "de" },
+        de_artikel: { name: "der, die, das", icon: "🏷️", farbe: "#58b487", text: "Den richtigen Artikel finden", anzahl: 2, fach: "de" },
+        de_mehrzahl: { name: "Einzahl & Mehrzahl", icon: "👨‍👩‍👧", farbe: "#8f7cf0", text: "ein Hund – viele Hunde", anzahl: 2, fach: "de" },
+        de_wortarten: { name: "Wortarten-Körbe", icon: "🧺", farbe: "#d9a400", text: "Nomen, Verb oder Adjektiv?", anzahl: 2, fach: "de" },
+        de_grossklein: { name: "Groß-klein-Detektiv", icon: "🕵️", farbe: "#e66a6a", text: "Finde den Fehler im Satz", anzahl: 2, fach: "de" },
+        de_satzzeichen: { name: "Satzzeichen", icon: "❗", farbe: "#2a9d8f", text: "Punkt, Frage- oder Ausrufezeichen?", anzahl: 2, fach: "de" },
+        de_rs: { name: "Richtig schreiben", icon: "✍️", farbe: "#5b8def", text: "ie/ei, ck/k, tz/z, ss/ß", anzahl: 2, fach: "de" },
+        de_steigern: { name: "Adjektive steigern", icon: "📈", farbe: "#c0563b", text: "groß – größer – am größten", anzahl: 2, fach: "de" },
+        en_zahlen: { name: "Zahlen auf Englisch", icon: "🔢", farbe: "#5b8def", text: "one, two, three …", anzahl: 2, fach: "en" },
+        en_farben: { name: "Farben", icon: "🎨", farbe: "#e66a6a", text: "red, blue, yellow …", anzahl: 2, fach: "en" },
+        en_reihe: { name: "Reihenfolge", icon: "📅", farbe: "#58b487", text: "Zahlen, Wochentage, Monate", anzahl: 2, fach: "en" },
+        en_uhr: { name: "Uhrzeit auf Englisch", icon: "🕐", farbe: "#8f7cf0", text: "half past three", anzahl: 2, fach: "en" },
         de_zeiten: { name: "Zeitformen-Tabelle", icon: "⏳", farbe: "#c0563b", text: "spielt – spielte – hat gespielt", anzahl: 2, fach: "de" },
         en_bild: { name: "Bild-Paare", icon: "🖼️", farbe: "#e66a6a", text: "Welches Wort passt zum Bild?", anzahl: 2, fach: "en" },
         en_salat: { name: "Buchstaben-Salat", icon: "🔀", farbe: "#8f7cf0", text: "Buchstaben ordnen", anzahl: 2, fach: "en" },
@@ -835,7 +849,7 @@
         const K3 = [["Ball", "Banane", "Besen", "Birne", "Blume", "Boot", "Brot", "Buch"], ["Sand", "Schaf", "Seil", "Sofa", "Sonne", "Stern", "Suppe"], ["Katze", "Kerze", "Kino", "Koffer", "Kran", "Kuchen", "Kuh"], ["Maler", "Messer", "Milch", "Mond", "Mund", "Mütze?"]];
         const K4 = [["Schaf", "Schal", "Schere", "Schiff", "Schule", "Schnee", "Schuh"], ["Bank", "Banane", "Ball", "Bad", "Bauch", "Baum", "Bach"], ["Stern", "Stein", "Stift", "Stuhl", "Stadt", "Stock"], ["Kater", "Katze", "Kamm", "Kanu", "Kasse", "Karte"]];
         for (let i = 0; i < 2; i++) {
-            const n = k <= 2 ? 4 : 5;
+            const n = k <= 1 ? 3 : k <= 2 ? 4 : 5;
             let l = k <= 2 ? mische(K2).slice(0, n) : mische(pick(k === 3 ? K3 : K4).filter(w => !/\?/.test(w))).slice(0, n);
             const sortiert = l.slice().sort((a, b) => a.localeCompare(b, "de"));
             const f = reg(R, KZ(sortiert, "wort")); f.gemischt = mischeAnders(sortiert);
@@ -866,6 +880,7 @@
     const START_DE = { de_finden: "Welches Wort ist das Verb?", de_grundform: "Wie heißt die Grundform?", de_tabelle: "Fülle die Tabelle aus: Wie heißt das Verb bei ich, du, er …?", de_stamm: "Wo hört der Wortstamm auf?", de_abc: "Tippe die Wörter nach dem ABC an.", de_zeiten: "Trag die fehlenden Zeitformen ein." };
     function tippDe(f) {
         const R = S.R, t = R.typ;
+        if (DE_TIPP2[t]) return DE_TIPP2[t];
         if (t === "de_stamm") { const w = R.woerter.find(x => x.f === f); return `Die Grundform heißt „${w.inf}“. Nimm -en weg: ${f.soll}.`; }
         if (t === "de_abc") return `Als Nächstes kommt das Wort mit „${f.tokens[f.pos].slice(0, S.k <= 2 ? 1 : 3)}…“.`;
         if (t === "de_grundform") return `Sag es mit „wir“: wir ${f.soll}.`;
@@ -909,6 +924,7 @@
     const START_EN = { en_bild: "Welches englische Wort passt zum Bild?", en_salat: "Tippe die Buchstaben in der richtigen Reihenfolge an.", en_luecke: "Welcher Buchstabe fehlt?", en_schlange: "Finde die Wörter in der Schlange!", en_fremd: "Drei Wörter gehören zu einem Thema. Welches passt nicht?", en_satz: "Welches englische Wort fehlt im Satz?", en_formen: "Trag die fehlenden Verbformen ein.", en_puzzle: "Tippe die Wörter in der richtigen Reihenfolge an.", en_loesung: "Schreib die Wörter auf Englisch – die markierten Buchstaben ergeben das Lösungswort!", en_kreuz: "Schreib die englischen Wörter ins Kreuzworträtsel." };
     function tippEn(f) {
         const R = S.R, t = R.typ;
+        if (EN_TIPP2[t]) return EN_TIPP2[t];
         if (f.kachel === "buchst") return `Das Wort beginnt mit „${f.tokens[0]}“ und hat ${f.tokens.length} Buchstaben.`;
         if (f.kachel === "wort") return `Der Satz beginnt mit „${f.tokens[0]}“.`;
         if (f.schlange) { const x = R.woerter.find(w => w.f === f); return `Das nächste Wort heißt auf Deutsch „${deKurz(x.w)}“ und hat ${f.soll.length} Buchstaben.`; }
@@ -917,6 +933,182 @@
         return `Das Wort beginnt mit „${f.soll[0]}“ und hat ${f.soll.length} Buchstaben.`;
     }
 
+
+    // =====================================================================
+    //  AUSBAU GRUNDSCHULE (Dez 2026): Deutsch K1–4, Englisch K1–4
+    // =====================================================================
+    Object.assign(VB, {
+        schauen: ["schaust", "schaut", "schaute", "geschaut", "hat", "schau", "aus dem Fenster"], fragen: ["fragst", "fragt", "fragte", "gefragt", "hat", "frag", "die Lehrerin"],
+        holen: ["holst", "holt", "holte", "geholt", "hat", "hol", "Milch"], zählen: ["zählst", "zählt", "zählte", "gezählt", "hat", "zähl", "bis zehn"],
+        packen: ["packst", "packt", "packte", "gepackt", "hat", "pack", "die Tasche"], turnen: ["turnst", "turnt", "turnte", "geturnt", "hat", "turn", "in der Halle"],
+        wohnen: ["wohnst", "wohnt", "wohnte", "gewohnt", "hat", "wohn", "in Köln"], fliegen: ["fliegst", "fliegt", "flog", "geflogen", "ist", "flieg", "nach Spanien"],
+        rufen: ["rufst", "ruft", "rief", "gerufen", "hat", "ruf", "laut"], klettern: ["kletterst", "klettert", "kletterte", "geklettert", "ist", "kletter", "auf den Baum"],
+        nehmen: ["nimmst", "nimmt", "nahm", "genommen", "hat", "nehm", "den Bus"], sprechen: ["sprichst", "spricht", "sprach", "gesprochen", "hat", "sprech", "leise"]
+    });
+    VB_REG.push("schauen", "fragen", "holen", "zählen", "packen", "turnen", "wohnen", "fliegen", "rufen");
+    VB_STARK.push("nehmen", "sprechen");
+    const zeilen = (txt) => txt.trim().split(/\s*\|\s*/);
+    const ANLAUT = zeilen("🐟 Fisch|🍎 Apfel|🐶 Hund|🌞 Sonne|🐭 Maus|🚗 Auto|🏠 Haus|🐘 Elefant|🦒 Giraffe|🍌 Banane|🐸 Frosch|🦁 Löwe|🌙 Mond|🍉 Melone|🥕 Karotte|🦊 Fuchs|🐰 Hase|🌳 Baum|🚀 Rakete|🐝 Biene|🦉 Eule|🍦 Eis|🦔 Igel|🧀 Käse|🐙 Oktopus|🐧 Pinguin|🍕 Pizza|🌹 Rose|⭐ Stern|🍅 Tomate|🐯 Tiger|🦄 Einhorn|🐄 Kuh|🦆 Ente|🐺 Wolf|☁️ Wolke|🦓 Zebra|🍋 Zitrone|⚽ Ball|🎈 Luftballon|🍭 Lolli|🪁 Drachen|🍩 Donut|🐬 Delfin|🐊 Krokodil|🦜 Papagei|🐒 Affe|🍐 Birne|🍞 Brot|🥚 Ei|🐫 Kamel|🐻 Bär|🦷 Zahn|🍯 Honig|🔨 Hammer|🧸 Teddy|🎁 Geschenk|🌽 Mais|🍪 Keks|🐦 Vogel|🌋 Vulkan|🎻 Geige|🥒 Gurke|🐳 Wal|🪣 Eimer|🐨 Koala|🍊 Orange|🦦 Otter|🛴 Roller|🍝 Nudeln|🥜 Nuss|👃 Nase|🐌 Igel?").filter(x => !/\?/.test(x)).map(x => { const [e, w] = x.split(" "); return { e, w }; });
+    const SILBEN = zeilen("Ball|Hund|Maus|Baum|Haus|Fisch|Zug|Ha-se|Son-ne|Ro-se|Ta-sche|Kat-ze|Blu-me|Ap-fel|Mo-tor|Ka-mel|Pin-sel|Ho-se|Ei-mer|Lö-we|To-ma-te|Ba-na-ne|Gi-raf-fe|Ka-rot-te|Me-lo-ne|Ra-ke-te|Te-le-fon|Kro-ko-dil|Pa-pa-gei|Ge-burts-tag|E-le-fant|Scho-ko-la-de|Mar-me-la-de|Kin-der-gar-ten|Re-gen-bo-gen|Fuß-ball-spie-ler|Ka-ka-du|Bil-der-buch");
+    const SILB_EMO = { Ball: "⚽", Hund: "🐶", Maus: "🐭", Baum: "🌳", Haus: "🏠", Fisch: "🐟", Zug: "🚂", Hase: "🐰", Sonne: "🌞", Rose: "🌹", Tasche: "👜", Katze: "🐱", Blume: "🌷", Apfel: "🍎", Kamel: "🐫", Pinsel: "🖌️", Hose: "👖", Eimer: "🪣", Löwe: "🦁", Tomate: "🍅", Banane: "🍌", Giraffe: "🦒", Karotte: "🥕", Melone: "🍈", Rakete: "🚀", Telefon: "☎️", Krokodil: "🐊", Papagei: "🦜", Geburtstag: "🎂", Elefant: "🐘", Schokolade: "🍫", Marmelade: "🍓", Regenbogen: "🌈", Fußballspieler: "⚽", Kakadu: "🦜", Bilderbuch: "📖" };
+    const REIME = [["Haus", "Maus"], ["Hund", "Mund"], ["Baum", "Traum"], ["Hose", "Rose"], ["Tisch", "Fisch"], ["Kanne", "Tanne"], ["Hand", "Sand"], ["Nase", "Hase"], ["Katze", "Tatze"], ["Ball", "Stall"], ["Kuchen", "suchen"], ["Topf", "Kopf"], ["Schuh", "Kuh"], ["Fliege", "Ziege"], ["Igel", "Spiegel"], ["Glas", "Gras"], ["Wal", "Schal"], ["Hut", "Mut"], ["Bein", "Schwein"], ["Licht", "Gesicht"], ["Brot", "rot"], ["Schnecke", "Decke"]];
+    const ARTIKEL = zeilen("der Hund|die Katze|das Haus|der Baum|die Sonne|das Auto|der Ball|die Blume|das Buch|der Apfel|die Banane|das Ei|der Tisch|die Tür|das Fenster|der Mond|die Maus|das Pferd|der Stuhl|die Lampe|das Bett|der Fisch|die Uhr|das Brot|der Schuh|die Hose|das Kind|der Vogel|die Gabel|das Messer|der Löffel|die Schule|das Schaf|der Zug|die Kuh|das Schiff|der Käse|die Tasche|das Glas|der Teller").map(x => { const [a, n] = x.split(" "); return { a, n }; });
+    const MEHRZAHL = zeilen("Hund:Hunde|Katze:Katzen|Haus:Häuser|Baum:Bäume|Ball:Bälle|Buch:Bücher|Kind:Kinder|Maus:Mäuse|Apfel:Äpfel|Blume:Blumen|Auto:Autos|Tisch:Tische|Stuhl:Stühle|Vogel:Vögel|Bett:Betten|Ei:Eier|Nase:Nasen|Kuh:Kühe|Schuh:Schuhe|Uhr:Uhren|Glas:Gläser|Hand:Hände|Fuß:Füße|Zahn:Zähne|Brot:Brote|Lampe:Lampen|Frau:Frauen|Mann:Männer").map(x => x.split(":"));
+    const WORTARTEN = { Nomen: ["Hund", "Schule", "Ball", "Baum", "Freund", "Tasche", "Sonne", "Wasser", "Fahrrad", "Mädchen", "Tafel", "Wolke"], Verb: ["laufen", "spielen", "lesen", "schreiben", "malen", "singen", "essen", "schwimmen", "lachen", "springen", "rechnen", "schlafen"], Adjektiv: ["groß", "klein", "schnell", "laut", "leise", "bunt", "müde", "lustig", "warm", "kalt", "nett", "dunkel"] };
+    const GROSSKLEIN = [["Der hund bellt laut.", "hund"], ["Wir spielen im garten.", "garten."], ["Lena Malt ein Bild.", "Malt"], ["Die sonne scheint hell.", "sonne"], ["Mein Bruder Isst gern Nudeln.", "Isst"], ["Am morgen frühstücken wir.", "morgen"], ["Das Auto ist Rot.", "Rot."], ["Oma backt einen kuchen.", "kuchen."], ["Tim Liest ein Buch.", "Liest"], ["Die katze schläft.", "katze"], ["im Winter schneit es.", "im"], ["Wir gehen in die schule.", "schule."], ["Der Ball ist Rund.", "Rund."], ["Papa kauft Brot und milch.", "milch."], ["Mia hat einen neuen ranzen.", "ranzen."], ["Die Kinder Lachen laut.", "Lachen"]];
+    const SATZZEICHEN = [["Wie heißt du", "?"], ["Ich wohne in Berlin", "."], ["Pass auf", "!"], ["Wo ist mein Ball", "?"], ["Heute ist Montag", "."], ["Hilfe", "!"], ["Kommst du mit", "?"], ["Wir gehen ins Kino", "."], ["Komm sofort her", "!"], ["Hast du Hunger", "?"], ["Der Hund schläft", "."], ["Was machst du da", "?"], ["Lauf schneller", "!"], ["Ich mag Erdbeeren", "."], ["Wann beginnt die Schule", "?"], ["Sei bitte leise", "!"], ["Mein Opa hat einen Garten", "."], ["Wer hat das gemalt", "?"]];
+    const RS = {
+        "ie/ei": zeilen("Bi_ne:ie|Kl_d:ei|Z_ge:ie|B_n:ei|Sp_gel:ie|Br_f:ie|Fl_ge:ie|Kr_de:ei|T_r:ie|_s:ei|L_ter:ei|W_se:ie|H_mat:ei|Fr_tag:ei|Sch_ne:ie|Z_t:ei"),
+        "ck/k": zeilen("Ja_e:ck|Zu_er:ck|Bä_er:ck|Ban_:k|Hen_el:k|Wol_e:k|Schne_e:ck|Glo_e:ck|Fal_e:k|Mü_e:ck|Bal_on:k|Ro_:ck|Dan_e:k|Pa_et:ck"),
+        "tz/z": zeilen("Ka_e:tz|Wur_el:z|Pla_:tz|Her_:z|Hi_e:tz|Pil_:z|Ta_e:tz|Sal_:z|Spi_e:tz|Kran_:z|Bli_:tz|Pel_:z|Schmu_:tz|Ker_e:z"),
+        "ss/ß": zeilen("Stra_e:ß|Wa_er:ss|Fu_:ß|Ka_e:ss|Schlo_:ss|Gru_:ß|Ta_e:ss|Flu_:ss|drau_en:ß|Gie_kanne:ß|Grö_e:ß|Fa_:ss|Kla_e:ss|So_e:ß")
+    };
+    const STEIGERN = zeilen("groß:größer:größten|klein:kleiner:kleinsten|schnell:schneller:schnellsten|alt:älter:ältesten|jung:jünger:jüngsten|warm:wärmer:wärmsten|kalt:kälter:kältesten|lang:länger:längsten|kurz:kürzer:kürzesten|laut:lauter:lautesten|leise:leiser:leisesten|gut:besser:besten|viel:mehr:meisten|hoch:höher:höchsten|schön:schöner:schönsten|stark:stärker:stärksten|klug:klüger:klügsten|nah:näher:nächsten").map(x => x.split(":"));
+    function andere(l, ohne, n) { return mische(l.filter(x => !ohne.includes(x))).slice(0, n); }
+    function macheDeAnlaut(k) {
+        const R = mitListe({ typ: "de_anlaut", items: [] });
+        mische(ANLAUT).slice(0, 6).forEach(x => { const b = x.w[0]; R.items.push({ x, f: reg(R, W(b, mische([b].concat(andere("ABDEFGHKLMNOPRSTWZ".split(""), [b], 2))))) }); });
+        return R;
+    }
+    function macheDeSilben(k) {
+        const R = mitListe({ typ: "de_silben", items: [] });
+        mische(SILBEN).slice(0, 6).forEach(s => { const n = s.split("-").length; R.items.push({ s, wort: s.replace(/-/g, ""), f: reg(R, W(String(n), ["1", "2", "3", "4"])) }); });
+        return R;
+    }
+    function macheDeReim(k) {
+        const R = mitListe({ typ: "de_reim", items: [] });
+        mische(REIME).slice(0, 5).forEach(([a, b]) => { const falsch = andere(REIME.flat(), [a, b], 2); R.items.push({ a, f: reg(R, W(b, mische([b].concat(falsch)))) }); });
+        return R;
+    }
+    function macheDeArtikel(k) {
+        const R = mitListe({ typ: "de_artikel", items: [] });
+        mische(ARTIKEL).slice(0, 6).forEach(x => R.items.push({ n: x.n, f: reg(R, W(x.a, ["der", "die", "das"])) }));
+        return R;
+    }
+    function mehrzahlFalsch(ez, mz) {
+        const umlaut = (w) => /au/.test(w) ? w.replace(/au(?!.*au)/, "äu") : w.replace(/([aou])(?=[^aeiouäöü]*$)/, (m) => ({ a: "ä", o: "ö", u: "ü" }[m]));
+        const kand = [ez + "s", ez + "en", ez + "e", ez + "er", umlaut(ez) + "e", umlaut(ez) + "er"].filter(x => !/[^e]n$/.test(x) || x === ez + "en");
+        return mische([...new Set(kand)].filter(x => x !== mz && x !== ez)).slice(0, 2);
+    }
+    function macheDeMehrzahl(k) {
+        const R = mitListe({ typ: "de_mehrzahl", items: [] });
+        mische(MEHRZAHL).slice(0, 6).forEach(([ez, mz]) => R.items.push({ ez, f: reg(R, W(mz, mische([mz].concat(mehrzahlFalsch(ez, mz))))) }));
+        return R;
+    }
+    function macheDeWortarten(k) {
+        const R = mitListe({ typ: "de_wortarten", items: [] });
+        const alle = Object.keys(WORTARTEN).flatMap(a => WORTARTEN[a].map(w => [w, a]));
+        mische(alle).slice(0, 6).forEach(([w, a]) => R.items.push({ w: k >= 3 ? w.toUpperCase() : w, f: reg(R, W(a, ["Nomen", "Verb", "Adjektiv"])) }));
+        return R;
+    }
+    function macheDeGrossklein(k) {
+        const R = mitListe({ typ: "de_grossklein", saetze: [] });
+        mische(GROSSKLEIN).slice(0, 4).forEach(([s, falsch]) => R.saetze.push({ f: reg(R, W(falsch, s.split(" "))) }));
+        return R;
+    }
+    function macheDeSatzzeichen(k) {
+        const R = mitListe({ typ: "de_satzzeichen", saetze: [] });
+        mische(SATZZEICHEN).slice(0, 6).forEach(([s, z]) => R.saetze.push({ s, f: reg(R, W(z, [".", "?", "!"])) }));
+        return R;
+    }
+    function macheDeRs(k) {
+        const R = mitListe({ typ: "de_rs", items: [] });
+        const gruppen = k <= 2 ? ["ie/ei"] : k === 3 ? ["ie/ei", "ck/k", "tz/z"] : ["ck/k", "tz/z", "ss/ß", "ie/ei"];
+        const pool = gruppen.flatMap(g => RS[g].map(x => [g, ...x.split(":")]));
+        mische(pool).slice(0, 6).forEach(([g, wort, soll]) => R.items.push({ wort, gruppe: g, f: reg(R, W(soll, g.split("/"))) }));
+        return R;
+    }
+    function macheDeSteigern(k) {
+        const R = mitListe({ typ: "de_steigern", zeilen: [] });
+        mische(STEIGERN).slice(0, 4).forEach(([p, ko, su]) => {
+            const leer = k <= 3 ? [pick([1, 2])] : [1, 2];
+            R.zeilen.push({ p, felder: [ko, su].map((x, i) => leer.includes(i + 1) ? reg(R, TX(x)) : Object.assign(TX(x), { gegeben: true })) });
+        });
+        return R;
+    }
+    Object.assign(DE_MACHER, { de_anlaut: macheDeAnlaut, de_silben: macheDeSilben, de_reim: macheDeReim, de_artikel: macheDeArtikel, de_mehrzahl: macheDeMehrzahl, de_wortarten: macheDeWortarten, de_grossklein: macheDeGrossklein, de_satzzeichen: macheDeSatzzeichen, de_rs: macheDeRs, de_steigern: macheDeSteigern });
+    DE_KLASSEN[1] = ["de_anlaut", "de_silben", "de_reim", "de_artikel", "de_abc"];
+    DE_KLASSEN[2] = ["de_finden", "de_grundform", "de_tabelle", "de_stamm", "de_abc", "de_artikel", "de_mehrzahl", "de_wortarten", "de_grossklein", "de_satzzeichen", "de_rs", "de_silben", "de_reim"];
+    DE_KLASSEN[3] = ["de_finden", "de_tabelle", "de_stamm", "de_zeiten", "de_abc", "de_grundform", "de_wortarten", "de_grossklein", "de_satzzeichen", "de_rs", "de_steigern", "de_mehrzahl"];
+    DE_KLASSEN[4] = ["de_zeiten", "de_tabelle", "de_finden", "de_abc", "de_wortarten", "de_rs", "de_steigern", "de_grossklein"];
+    DK[1] = "Klasse 1";
+    function inhaltDe2(R) {
+        const t = R.typ;
+        if (t === "de_anlaut") return `<div class="rr-raster2">${R.items.map(x => `<div class="rr-karte"><span class="rr-emo gross">${x.x.e}</span><small class="rr-wortleise" data-zeig="${x.f.id}">${esc(x.x.w)}</small>${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">Sprich das Wort langsam: Welchen Laut hörst du am Anfang?</p>`;
+        if (t === "de_silben") return `<div class="rr-raster2">${R.items.map(x => `<div class="rr-karte"><span class="rr-emo">${SILB_EMO[x.wort] || "🗣️"}</span><b class="rr-silbwort" data-silb="${x.f.id}" data-s="${esc(x.s)}">${esc(x.wort)}</b>${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">👏 Klatsch mit: Wie viele Silben hat das Wort?</p>`;
+        if (t === "de_reim") return `<div class="rr-raster1">${R.items.map(x => `<div class="rr-karte"><b class="rr-gross2">${esc(x.a)}</b>${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">Was reimt sich? Das Ende klingt gleich: Haus – Maus.</p>`;
+        if (t === "de_artikel") return `<div class="rr-raster2">${R.items.map(x => `<div class="rr-karte"><b class="rr-gross2">${esc(x.n)}</b>${feld(x.f)}</div>`).join("")}</div>`;
+        if (t === "de_mehrzahl") return `<div class="rr-raster1">${R.items.map(x => `<div class="rr-karte"><span>ein/eine <b class="rr-gross2">${esc(x.ez)}</b> → viele …</span>${feld(x.f)}</div>`).join("")}</div>`;
+        if (t === "de_wortarten") return `<div class="rr-raster1">${R.items.map(x => `<div class="rr-karte"><b class="rr-gross2">${esc(x.w)}</b>${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">Nomen: der/die/das passt davor · Verb: kann man tun · Adjektiv: sagt, wie etwas ist.</p>`;
+        if (t === "de_grossklein") return `<div class="rr-raster1">${R.saetze.map(x => `<div class="rr-karte rr-satzwahl">${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">🕵️ In jedem Satz ist <b>ein</b> Wort falsch geschrieben – groß oder klein? Tippe es an.</p>`;
+        if (t === "de_satzzeichen") return `<div class="rr-raster1">${R.saetze.map(x => `<div class="rr-karte"><b class="rr-satzz">${esc(x.s)}<span data-sz="${x.f.id}">_</span></b>${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">. Aussage · ? Frage · ! Ausruf oder Aufforderung</p>`;
+        if (t === "de_rs") return `<div class="rr-raster2">${R.items.map(x => `<div class="rr-karte"><b class="rr-gross2 rr-rswort">${esc(x.wort).replace("_", `<span class="rr-lgap" data-gap="${x.f.id}">_</span>`)}</b>${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">Sprich das Wort deutlich. Kurzer Laut davor? Dann oft ck, tz oder ss.</p>`;
+        if (t === "de_steigern") return `<div class="rr-raster1">${R.zeilen.map(z => `<div class="rr-karte rr-zeitkarte"><b class="rr-konjkopf">${esc(z.p)}</b><div class="rr-zeitzeile"><span>mehr:</span><span></span>${txtFeld(z.felder[0])}</div><div class="rr-zeitzeile"><span>am meisten:</span><span>am</span>${txtFeld(z.felder[1])}</div></div>`).join("")}</div><p class="rr-tipp">groß – größer – am größten · Achtung: gut – besser – am besten</p>`;
+        return "";
+    }
+    Object.assign(START_DE, { de_anlaut: "Mit welchem Buchstaben beginnt das Wort?", de_silben: "Wie viele Silben hat das Wort?", de_reim: "Welches Wort reimt sich?", de_artikel: "der, die oder das?", de_mehrzahl: "Wie heißt die Mehrzahl?", de_wortarten: "Nomen, Verb oder Adjektiv?", de_grossklein: "Finde das falsch geschriebene Wort!", de_satzzeichen: "Welches Satzzeichen fehlt?", de_rs: "Welche Buchstaben fehlen?", de_steigern: "Steigere die Adjektive." });
+    const DE_TIPP2 = { de_anlaut: "Sag das Wort ganz langsam. Der erste Laut ist der Anfangsbuchstabe.", de_silben: "Klatsch bei jeder Silbe einmal in die Hände.", de_reim: "Sprich beide Wörter: Klingt das Ende gleich?", de_artikel: "Sag es laut: der …, die …, das … – was klingt richtig?", de_mehrzahl: "Sag: ein … – viele … Oft wird a zu ä, o zu ö, u zu ü.", de_wortarten: "Kannst du der/die/das davor setzen? Dann Nomen. Kann man es tun? Dann Verb.", de_grossklein: "Nomen und Satzanfänge schreibt man groß, Verben und Adjektive klein.", de_satzzeichen: "Beginnt der Satz mit einem Fragewort (wie, wo, wann) oder dem Verb? Dann oft eine Frage.", de_rs: "ie klingt lang wie in Biene, ei wie in Eis. ck und tz nach kurzem Laut.", de_steigern: "Mehr: -er anhängen. Am meisten: am …-sten." };
+    // ---------- Englisch ----------
+    const EN_ZAHL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+    const EN_ZEHN = { 20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety", 100: "one hundred" };
+    const enZahl = (n) => n <= 20 ? EN_ZAHL[n] : n % 10 === 0 ? EN_ZEHN[n] : EN_ZEHN[n - n % 10] + "-" + EN_ZAHL[n % 10];
+    function macheEnZahlen(k) {
+        const R = mitListe({ typ: "en_zahlen", items: [] });
+        const max = k <= 1 ? 10 : k === 2 ? 20 : 100;
+        const zahlen = mische(Array.from({ length: max }, (_, i) => i + 1)).slice(0, 6);
+        zahlen.forEach((n, i) => {
+            const nah = mische(Array.from({ length: max }, (_, j) => j + 1).filter(x => x !== n && Math.abs(x - n) <= (max > 20 ? 30 : 6))).slice(0, 2);
+            if (i % 2 === 0) R.items.push({ zeig: String(n), f: reg(R, W(enZahl(n), mische([n].concat(nah)).map(enZahl))) });
+            else R.items.push({ zeig: enZahl(n), f: reg(R, W(String(n), mische([n].concat(nah)).map(String))) });
+        });
+        return R;
+    }
+    const FARBEN = { red: "#e53935", blue: "#1e88e5", yellow: "#fdd835", green: "#43a047", orange: "#fb8c00", pink: "#f48fb1", purple: "#8e24aa", brown: "#795548", black: "#212121", white: "#ffffff", grey: "#9e9e9e" };
+    function macheEnFarben(k) {
+        const R = mitListe({ typ: "en_farben", items: [] });
+        mische(Object.keys(FARBEN)).slice(0, 6).forEach(c => R.items.push({ c, f: reg(R, W(c, mische([c].concat(andere(Object.keys(FARBEN), [c], 3))))) }));
+        return R;
+    }
+    const EN_TAGE = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const EN_MONATE = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    function macheEnReihe(k) {
+        const R = mitListe({ typ: "en_reihe", reihen: [] });
+        for (let i = 0; i < 2; i++) {
+            let l, titel;
+            if (k <= 1) { const a = r(1, 6); l = Array.from({ length: 4 }, (_, j) => EN_ZAHL[a + j]); titel = "Zähle: klein → groß"; }
+            else if (k === 2) { const a = r(0, 3); l = EN_TAGE.slice(a, a + 4); titel = "Wochentage der Reihe nach"; }
+            else { const a = r(0, 7); l = EN_MONATE.slice(a, a + 5); titel = "Monate der Reihe nach"; }
+            const f = reg(R, KZ(l, "wort")); f.gemischt = mischeAnders(l); R.reihen.push({ titel, f });
+        }
+        return R;
+    }
+    const EN_STUNDE = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+    const enUhr = (h, m) => m === 0 ? `${EN_STUNDE[h]} o'clock` : m === 30 ? `half past ${EN_STUNDE[h]}` : m === 15 ? `quarter past ${EN_STUNDE[h]}` : `quarter to ${EN_STUNDE[h % 12 + 1]}`;
+    function macheEnUhr(k) {
+        const R = mitListe({ typ: "en_uhr", uhren: [] });
+        const ms = k <= 3 ? [0, 30, 0, 30] : [0, 15, 30, 45];
+        mische(ms).forEach(m => {
+            const h = r(1, 12), richtig = enUhr(h, m);
+            const falsch = [enUhr(h, (m + 15) % 60), enUhr(h % 12 + 1, m), enUhr(h, (m + 30) % 60)].filter(x => x !== richtig);
+            R.uhren.push({ h, m, f: reg(R, W(richtig, mische([richtig].concat([...new Set(falsch)].slice(0, 2))))) });
+        });
+        return R;
+    }
+    Object.assign(EN_MACHER, { en_zahlen: macheEnZahlen, en_farben: macheEnFarben, en_reihe: macheEnReihe, en_uhr: macheEnUhr });
+    ["en_zahlen", "en_farben", "en_reihe"].forEach(t => { VOK_KLASSEN[1].unshift(t); });
+    VOK_KLASSEN[2].unshift("en_zahlen", "en_farben", "en_reihe");
+    VOK_KLASSEN[3].unshift("en_zahlen", "en_uhr", "en_reihe");
+    VOK_KLASSEN[4].unshift("en_uhr", "en_zahlen", "en_reihe");
+    function inhaltEn2(R) {
+        const t = R.typ;
+        if (t === "en_zahlen") return `<div class="rr-raster1">${R.items.map(x => `<div class="rr-karte"><b class="rr-gross2">${esc(x.zeig)}</b>${feld(x.f)}</div>`).join("")}</div>`;
+        if (t === "en_farben") return `<div class="rr-raster2">${R.items.map(x => `<div class="rr-karte"><b class="rr-gross2">${x.c}</b><span class="rr-wahl rr-farbwahl" data-w="${x.f.id}">${x.f.optionen.map(o => `<button type="button" data-o="${o}" aria-label="${o}" style="background:${FARBEN[o]}"></button>`).join("")}</span></div>`).join("")}</div><p class="rr-tipp">Tippe auf die richtige Farbe!</p>`;
+        if (t === "en_reihe") return `<div class="rr-raster1">${R.reihen.map(x => `<div class="rr-karte"><small class="rr-de">${x.titel}</small>${kachelHtml2(x.f)}</div>`).join("")}</div>`;
+        if (t === "en_uhr") return `<div class="rr-raster1">${R.uhren.map(u => `<div class="rr-karte rr-fremd">${uhrSvg(u.h, u.m)}${feld(u.f)}</div>`).join("")}</div><p class="rr-tipp">o'clock = volle Stunde · half past = halb (nach!) · quarter past = Viertel nach · quarter to = Viertel vor</p>`;
+        return "";
+    }
+    Object.assign(START_EN, { en_zahlen: "Zahl und englisches Wort – was gehört zusammen?", en_farben: "Welche Farbe ist gemeint?", en_reihe: "Tippe die Wörter in der richtigen Reihenfolge an.", en_uhr: "Wie spät ist es auf Englisch?" });
+    const EN_TIPP2 = { en_zahlen: "Zähl auf Englisch: one, two, three … Bei Zehnern: twenty, thirty, forty …", en_farben: "red = rot, blue = blau, yellow = gelb, green = grün, pink = rosa, purple = lila, brown = braun, grey = grau.", en_reihe: "Was kommt zuerst? Sag die Reihe einmal laut auf.", en_uhr: "Achtung: half past three = halb VIER (3:30)!" };
     function macheRaetsel(typ, k, nr) {
         if (EN_MACHER[typ]) return EN_MACHER[typ](k);
         if (DE_MACHER[typ]) return DE_MACHER[typ](k);
@@ -1017,8 +1209,8 @@ ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>$
     const feld = (f, cls) => f.wahl ? `<span class="rr-wahl" data-w="${f.id}">${f.optionen.map(o => `<button type="button" data-o="${esc(o)}">${esc(o.length > 3 ? zahl(o) : o)}</button>`).join("")}</span>`
         : f.gegeben ? `<span class="rr-fix ${cls || ""}"${breite(f)}>${zahl(f.soll)}</span>` : `<input class="rr-in ${cls || ""}" data-f="${f.id}" inputmode="numeric" autocomplete="off" maxlength="${String(f.soll).length + 1}" aria-label="Zahl eintragen"${breite(f)}>`;
     function inhaltHtml(R) {
-        if (/^en_/.test(R.typ)) return inhaltEn(R);
-        if (/^de_/.test(R.typ)) return inhaltDe(R);
+        if (/^en_/.test(R.typ)) return inhaltEn(R) || inhaltEn2(R);
+        if (/^de_/.test(R.typ)) return inhaltDe(R) || inhaltDe2(R);
         const NEUH = inhaltNeu(R); if (NEUH) return NEUH;
         if (R.typ === "luecke") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile">${feld(z.a)}<span class="rr-op">${OPZ[z.op]}</span>${feld(z.b)}<span class="rr-op">=</span>${feld(z.c)}</div>`).join("")}</div>`;
         if (R.typ === "koffer") return `<div class="rr-koffer"><div class="rr-griff"></div><div class="rr-schild">${zahl(R.T)}</div><div class="rr-koffer-innen">${R.teile.map((t, i) => `<div class="rr-fach ${i % 2 ? "oval" : ""}">${feld(t.a)}<span class="rr-op">${OPZ[t.op]}</span>${feld(t.b)}</div>`).join("")}
@@ -1124,7 +1316,10 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     }
     function nachOk(f) {
         if (!S) return; const R = S.R, ro = root();
-        if (R.typ === "en_luecke") { const g = ro.querySelector(`[data-gap="${f.id}"]`); if (g) { g.textContent = f.soll; g.classList.add("da"); } }
+        { const g = ro.querySelector(`[data-gap="${f.id}"]`); if (g) { g.textContent = f.soll; g.classList.add("da"); } }
+        { const z = ro.querySelector(`[data-zeig="${f.id}"]`); if (z) z.classList.add("da"); }
+        { const z = ro.querySelector(`[data-sz="${f.id}"]`); if (z) { z.textContent = f.soll; z.classList.add("da"); } }
+        { const z = ro.querySelector(`[data-silb="${f.id}"]`); if (z) { z.textContent = z.dataset.s.replace(/-/g, " · "); z.classList.add("da"); } }
         if (R.typ === "en_fremd") { const t = ro.querySelector(`[data-th="${f.id}"]`); if (t) t.classList.add("da"); }
         if (R.typ === "en_loesung") {
             const z = R.zeilen.find(z => z.f === f); if (z) { const a = ro.querySelector(`[data-lm="${f.id}"]`), b = ro.querySelector(`[data-lw="${f.id}"]`); if (a) a.textContent = z.buchst.toUpperCase(); if (b) { b.textContent = z.buchst.toUpperCase(); b.classList.add("da"); } }
@@ -1222,7 +1417,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (schnell) { S.raten++; S.rateFolge++; } else S.rateFolge = 0;
         if (S.rateFolge >= 3) { S.rateFolge = 0; try { if (typeof lernzeitRaten === "function") lernzeitRaten("view-raetsel", 3); } catch (x) { } blase("🎲 Nicht raten! Überleg erst in Ruhe.", "warn"); }
         if (S.fehler[f.id] >= 2) { f.ok = true; f.hilfe = true; S.hilfenR++; S.hilfen++; const r2 = [...box.querySelectorAll("button")].find(x => x.dataset.o === String(f.soll)); if (r2) r2.classList.add("an", "hilfe"); box.querySelectorAll("button").forEach(x => x.disabled = true); blase(`Richtig wäre <b>${esc(f.soll)}</b> gewesen. ${f.soll === "<" || f.soll === ">" ? "Das Krokodil-Maul frisst die größere Zahl!" : ""}`, "tipp"); nachOk(f); pruefeFertig(); }
-        else if (S.R.typ === "de_finden") blase("Noch nicht – frag: Was tut jemand? 🤔", "warn");
+        else if (/^de_/.test(S.R.typ)) blase("Noch nicht – " + (S.R.typ === "de_finden" ? "frag: Was tut jemand? 🤔" : "schau noch mal genau hin. 🤔"), "warn");
         else blase("Noch nicht – " + (/^en_/.test(S.R.typ) ? (S.R.typ === "en_fremd" ? "welche drei Wörter gehören zu einem Thema?" : "sprich das Wort leise vor.") : S.R.typ === "ueberschlag" ? "runde die Zahlen und überschlage!" : "rechne beide Seiten aus und vergleiche."), "warn");
     }
     function tippFuer(f) {
@@ -1412,6 +1607,18 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-etage{position:relative}
 #view-raetsel .rr-etage::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2.5px solid var(--k)}
 @media (max-width:360px){#view-raetsel .rr-in,#view-raetsel .rr-fix{width:56px;font-size:1.2rem}#view-raetsel .rr-stein{width:66px}#view-raetsel .rr-stein .rr-in,#view-raetsel .rr-stein .rr-fix{width:56px}}
+#view-raetsel .rr-wortleise{opacity:0;font-weight:800;color:#6b5a55;transition:opacity .3s}
+#view-raetsel .rr-wortleise.da{opacity:1}
+#view-raetsel .rr-silbwort{font-size:1.3rem}
+#view-raetsel .rr-silbwort.da{color:#c2569b;letter-spacing:1px}
+#view-raetsel .rr-satzz{font-size:1.15rem;text-align:center}
+#view-raetsel .rr-satzz span{display:inline-block;min-width:22px;color:#c9b26a}
+#view-raetsel .rr-satzz span.da{color:#2f8a5b}
+#view-raetsel .rr-rswort .rr-lgap{width:auto;min-width:34px;padding:0 4px}
+#view-raetsel .rr-farbwahl{display:grid!important;grid-template-columns:repeat(2,52px);gap:8px;justify-content:center}
+#view-raetsel .rr-farbwahl button{width:52px!important;height:46px;border-radius:12px;border:3px solid #3d2b29!important}
+#view-raetsel .rr-farbwahl button.an{box-shadow:0 0 0 4px #2f8a5b}
+#view-raetsel .rr-farbwahl button.falsch{opacity:.35}
 #view-raetsel .rr-satzwahl .rr-wahl{flex-wrap:wrap;justify-content:center;gap:6px}
 #view-raetsel .rr-satzwahl .rr-wahl button{width:auto;min-width:0;padding:0 12px;font-size:1.1rem;text-transform:none;border-style:solid;border-color:#c9b9a8}
 #view-raetsel .rr-konj{align-items:stretch}
@@ -1600,8 +1807,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         fach = fa === "en" ? "en" : fa === "de" ? "de" : "mathe";
         if (fach === "en") vokLaden();
         const v = document.querySelector(".view:not(.hidden)"); if (v && v.id && v.id !== "view-raetsel") zurueckZu = v.id.replace(/^view-/, "");
-        const p = spieler(); const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) klasse = Math.max(fach === "de" ? 2 : 1, Math.min(fach === "en" ? 10 : 4, g)); else if (klasse > 4 && fach !== "en") klasse = 4;
-        if (fach === "de" && klasse < 2) klasse = 2;
+        const p = spieler(); const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) klasse = Math.max(1, Math.min(fach === "en" ? 10 : 4, g)); else if (klasse > 4 && fach !== "en") klasse = 4;
         if (typeof switchView === "function") switchView("raetsel");
         try { window.scrollTo(0, 0); } catch (x) { }
         start();
@@ -1654,7 +1860,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         return title;
     }
     window.raetselZuweisen = zuweisen;
-    window.RAETSEL_TYPEN = Object.keys(TYPEN).map(id => TYPEN[id].fach === "de" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "de", klassen: [2, 3, 4].filter(k => DE_KLASSEN[k].includes(id)) }) : TYPEN[id].fach === "en" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "en", klassen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => VOK_KLASSEN[k].includes(id)) }) : ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "mathe", klassen: [1, 2, 3, 4].filter(k => KLASSEN_TYPEN[k].includes(id)) }));
+    window.RAETSEL_TYPEN = Object.keys(TYPEN).map(id => TYPEN[id].fach === "de" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "de", klassen: [1, 2, 3, 4].filter(k => DE_KLASSEN[k].includes(id)) }) : TYPEN[id].fach === "en" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "en", klassen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => VOK_KLASSEN[k].includes(id)) }) : ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "mathe", klassen: [1, 2, 3, 4].filter(k => KLASSEN_TYPEN[k].includes(id)) }));
     window.VOK_KLASSEN = VOK_KLASSEN;
     window.RAETSEL_KLASSEN = KLASSEN_TYPEN;
     window.raetselTitel = titelVon;

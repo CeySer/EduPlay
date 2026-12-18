@@ -17,8 +17,8 @@
             titel: "Kurse & Videos", icon: "📚", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", text: "Kurse, Erklärvideos und Deutsch-Rätsel",
             teile: [
                 { icon: "🎓", name: "Kurse", text: "Lernpfade mit Lektionen und Test", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", los: () => window.showKurse && showKurse(), offen: p => anz(p.pendingKurse) + anz(p.pendingKurs) + anz(p.pendingLessons) + anz(p.pendingLesson) },
-                { icon: "🎬", name: "Videos", text: "Kurze Erklärvideos zu vielen Themen", farbe: "linear-gradient(140deg,#ec4899,#f43f5e)", los: () => window.showVideos && showVideos() },
-                { icon: "✏️", name: "Deutsch-Rätsel", text: "Verben, Wortstamm, Personalformen, ABC (Kl. 2–4)", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") }
+                { icon: "✏️", name: "Deutsch-Rätsel", text: "Anlaute, Silben, Artikel, Verben, Rechtschreibung (Kl. 1–4)", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") },
+                { icon: "🎬", name: "Videos", text: "Kurze Erklärvideos zu vielen Themen", farbe: "linear-gradient(140deg,#ec4899,#f43f5e)", los: () => window.showVideos && showVideos() }
             ]
         },
         rechnen: {
@@ -30,7 +30,7 @@
             ]
         },
         vokabeln: {
-            titel: "Vokabeln", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben, Karteikasten und Vokabel-Rätsel",
+            titel: "Englisch", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben, Karteikasten und Vokabel-Rätsel",
             teile: [
                 { icon: "🃏", name: "Vokabeltrainer", text: "Englisch üben nach Klasse und Thema", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.switchView && switchView("vokabeln") },
                 { icon: "🔤", name: "Vokabel-Rätsel", text: "Buchstaben-Salat, Kreuzworträtsel, Satz-Puzzle & mehr", farbe: "linear-gradient(140deg,#ec4899,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
@@ -77,6 +77,14 @@ ${n ? `<span class="lr-badge">📋 ${n}</span>` : ""}<span class="lr-pfeil">›<
         // Rechnen kommt hinter die Vokabeln
         if (!$("lr-kachel-rechnen")) { const nach = $("lr-kachel-vokabeln") || btn('button[onclick="showQuizSetup()"]'); if (nach) nach.insertAdjacentHTML("afterend", kachelHtml("rechnen")); }
         else { const k = $("lr-kachel-rechnen"), html = kachelHtml("rechnen"); if (k.outerHTML !== html) k.outerHTML = html; }
+        // Wissen und Kurse & Videos tauschen die Plätze (Wunsch 18.12.)
+        const wissen = btn('button[onclick="showQuizSetup()"]'), kk = $("lr-kachel-kurse");
+        if (wissen && kk && (kk.compareDocumentPosition(wissen) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+            const platz = document.createElement("span"); kk.before(platz); wissen.before(kk); platz.replaceWith(wissen);
+        }
+        const gNeu = $("lernen-gruppe-neu"), gUeben = $("lernen-gruppe-ueben");
+        if (gNeu) gNeu.textContent = "🧠 Schnell-Quiz";
+        if (gUeben) gUeben.textContent = "📚 Lernen & Üben";
         // Überschrift „Locker zwischendurch“ passt nur noch zu Suchsel
         const locker = $("lernen-gruppe-locker"); if (locker) locker.textContent = "🎲 Zwischendurch";
         return true;

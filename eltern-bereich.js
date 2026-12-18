@@ -974,7 +974,7 @@
         ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
         ['raetsel', '🧩', 'Rechen-Rätsel', 'Zahlenmauer, Koffer, Lösungswort & mehr (Kl. 1–4)'],
         ['vraetsel', '🔤', 'Vokabel-Rätsel', 'Englisch: Buchstaben-Salat, Kreuzworträtsel & mehr (Kl. 1–10)'],
-        ['draetsel', '✏️', 'Deutsch-Rätsel', 'Verben, Wortstamm, Personalformen, ABC (Kl. 2–4)'],
+        ['draetsel', '✏️', 'Deutsch-Rätsel', 'Anlaute, Silben, Artikel, Verben, Rechtschreibung (Kl. 1–4)'],
         ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
     const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel';
@@ -1055,7 +1055,7 @@
         } else {
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' ? '' : coinsWahl();
             if (w.typ === 'raetsel') {
-                const EN = w.rrFach === 'en', DE = w.rrFach === 'de', KMAX = EN ? 10 : 4, KMIN = DE ? 2 : 1;
+                const EN = w.rrFach === 'en', DE = w.rrFach === 'de', KMAX = EN ? 10 : 4, KMIN = 1;
                 if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(KMIN, Math.min(KMAX, kl || 2)); }
                 const RT = (window.RAETSEL_TYPEN || []).filter(t => (t.fach || 'mathe') === (w.rrFach || 'mathe') && (!t.klassen || t.klassen.indexOf(+w.rrK) !== -1));
                 w.rrTyp = (w.rrTyp || []).filter(id => RT.some(t => t.id === id));

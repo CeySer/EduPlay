@@ -9,3 +9,5 @@ store-assets/
 store-screenshots/
 desktop.ini
 Thumbs.db
+# Lernvideos vorerst nicht auf die Webseite (Dez 2026)
+_videos_lokal/

@@ -14,11 +14,11 @@
 
     const BEREICHE = {
         kurse: {
-            titel: "Kurse & Videos", icon: "📚", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", text: "Kurse, Erklärvideos und Deutsch-Rätsel",
+            titel: "Kurse & Rätsel", icon: "📚", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", text: "Kurse und Deutsch-Rätsel",
             teile: [
                 { icon: "🎓", name: "Kurse", text: "Lernpfade mit Lektionen und Test", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", los: () => window.showKurse && showKurse(), offen: p => anz(p.pendingKurse) + anz(p.pendingKurs) + anz(p.pendingLessons) + anz(p.pendingLesson) },
                 { icon: "✏️", name: "Deutsch-Rätsel", text: "Anlaute, Silben, Artikel, Verben, Rechtschreibung (Kl. 1–4)", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") },
-                { icon: "🎬", name: "Videos", text: "Kurze Erklärvideos zu vielen Themen", farbe: "linear-gradient(140deg,#ec4899,#f43f5e)", los: () => window.showVideos && showVideos() }
+                // Videos vorerst ausgeblendet (Dez 2026, Ordner videos/ liegt lokal in _videos_lokal/)
             ]
         },
         rechnen: {

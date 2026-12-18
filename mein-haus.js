@@ -2144,7 +2144,8 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
     const TRIKOTFORM = {
         fussball: "M38 8 Q60 18 82 8 L110 26 L100 48 L88 42 V114 H32 V42 L20 48 L10 26Z",
         torwart: "M38 8 Q60 18 82 8 L104 20 L116 82 L100 86 L88 46 V114 H32 V46 L20 86 L4 82 L16 20Z",
-        basketball: "M40 8 Q60 32 80 8 L88 10 Q86 32 96 42 V114 H24 V42 Q34 32 32 10Z"
+        basketball: "M40 8 Q60 32 80 8 L88 10 Q86 32 96 42 V114 H24 V42 Q34 32 32 10Z",
+        baseball: "M40 8 L60 30 L80 8 L110 24 L102 50 L88 44 V114 H32 V44 L18 50 L10 24Z"
     };
     const trikotNr = (n, x, y, gr, f) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${gr}" fill="${f}" stroke="${K}" stroke-width="2.2" paint-order="stroke">${n}</text>`;
     function bildTrikot([s, f, m, n]) {
@@ -2155,7 +2156,7 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
             schaerpe: `<path d="M0 30 L30 0 L120 90 L120 120Z" fill="${c2}"/>`,
             halb: `<rect x="60" y="0" width="60" height="120" fill="${c2}"/>`
         }[m] || "";
-        return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${c}"/><g clip-path="url(#${id})">${muster}</g>${s === "basketball" ? `<path d="M40 8 Q60 32 80 8" stroke="${c2}" stroke-width="4" fill="none"/>` : `<path d="M44 10 Q60 22 76 10" stroke="${c2}" stroke-width="5" fill="none"/>`}<path d="${d}" fill="none" ${S}/>${trikotNr(n, 60, 88, String(n).length > 1 ? 30 : 34, m === "uni" ? c2 : (f === "weiss" ? "#e04f3f" : "#fffaf0"))}`;
+        return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${c}"/><g clip-path="url(#${id})">${muster}</g>${s === "baseball" ? `<path d="M40 8 L60 30 L80 8" stroke="${c2}" stroke-width="4" fill="none"/><path d="M60 30 V114" stroke="${c2}" stroke-width="3"/>${[48, 66, 84, 102].map(y => `<circle cx="64" cy="${y}" r="2.2" fill="${c2}"/>`).join("")}` : s === "basketball" ? `<path d="M40 8 Q60 32 80 8" stroke="${c2}" stroke-width="4" fill="none"/>` : `<path d="M44 10 Q60 22 76 10" stroke="${c2}" stroke-width="5" fill="none"/>`}<path d="${d}" fill="none" ${S}/>${s === "baseball" ? trikotNr(n, 40, 76, 22, m === "uni" ? c2 : (f === "weiss" ? "#e04f3f" : "#fffaf0")) : trikotNr(n, 60, 88, String(n).length > 1 ? 30 : 34, m === "uni" ? c2 : (f === "weiss" ? "#e04f3f" : "#fffaf0"))}`;
     }
     const SHAKESORTE = opt({ schoko: ["Schoko", "#7a4a2e"], vanille: ["Vanille", "#f5e3b3"], erdbeere: ["Erdbeere", "#f29bb2"], banane: ["Banane", "#f6e27a"], beeren: ["Beeren", "#8f5bb0"], gruen: ["Grüner Smoothie", "#8ccf5a"], mango: ["Mango", "#ffb347"] });
     function bildShake([b, s, x]) {
@@ -2173,7 +2174,7 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
     }
     Object.assign(PRODUKTE, {
         f: { name: "Frisur", titel: "Frisur machen", vb: [0, -8, 120, 142], bild: bildFrisur, reihen: [["🎨 Haarfarbe", HAARFARBE], ["💇 Frisur", opt({ kurz: "Kurz", lang: "Lang & offen", pferd: "Pferdeschwanz", zoepfe: "Zwei Zöpfe", dutt: "Dutt", locken: "Locken", irokese: "Irokese" })], ["🎀 Schmuck", opt({ schleife: "Schleife", spange: "Haarspange", haarreif: "Haarreif", blume: "Blume", glitzer: "Glitzer", keine: "Ohne" })]], start: ["braun", "pferd", "schleife"] },
-        j: { name: "Trikot", titel: "Trikot gestalten", vb: [0, 0, 120, 118], bild: bildTrikot, reihen: [["🏅 Sportart", opt({ fussball: "Fußball", torwart: "Torwart (lange Ärmel)", basketball: "Basketball" })], ["🎨 Farbe", TRIKOTFARBE], ["✨ Muster", opt({ uni: "Einfarbig", streifen: "Streifen", quer: "Ringel", schaerpe: "Schärpe", halb: "Zweifarbig" })], ["🔢 Nummer", opt({ 1: "1", 7: "7", 9: "9", 10: "10", 11: "11", 23: "23", 99: "99" })]], start: ["fussball", "rot", "streifen", "10"] },
+        j: { name: "Trikot", titel: "Trikot gestalten", vb: [0, 0, 120, 118], bild: bildTrikot, reihen: [["🏅 Sportart", opt({ fussball: "Fußball", torwart: "Torwart (lange Ärmel)", basketball: "Basketball", baseball: "Baseball" })], ["🎨 Farbe", TRIKOTFARBE], ["✨ Muster", opt({ uni: "Einfarbig", streifen: "Streifen", quer: "Ringel", schaerpe: "Schärpe", halb: "Zweifarbig" })], ["🔢 Nummer", opt({ 1: "1", 7: "7", 9: "9", 10: "10", 11: "11", 23: "23", 99: "99" })]], start: ["fussball", "rot", "streifen", "10"] },
         q: { name: "Shake", titel: "Fitness-Shake mixen", vb: [0, -10, 110, 120], bild: bildShake, reihen: [["🥤 Becher", opt({ shaker: "Shaker", glas: "Glas mit Sahne", becher: "Becher zum Mitnehmen" })], ["🍫 Sorte", SHAKESORTE], ["➕ Dazu", opt({ banane: "Banane", beeren: "Beeren", riegel: "Müsliriegel", nuesse: "Nüsse", flasche: "Wasserflasche", keine: "Nichts" })]], start: ["shaker", "schoko", "banane"] }
     });
     LADENLISTE.push(
@@ -2185,6 +2186,7 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
         r = r || (t === "tb" ? 11 : 20);
         if (t === "bb") return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f2906c" ${S3}/><path d="M${x - r} ${y} H${x + r} M${x} ${y - r} V${y + r} M${x - r * .7} ${y - r * .7} Q${x} ${y} ${x - r * .7} ${y + r * .7} M${x + r * .7} ${y - r * .7} Q${x} ${y} ${x + r * .7} ${y + r * .7}" stroke="${K}" stroke-width="2" fill="none"/>`;
         if (t === "vb") return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fffaf0" ${S3}/><path d="M${x} ${y - r} Q${x - r * .3} ${y} ${x + r * .7} ${y + r * .7} M${x - r} ${y} Q${x} ${y - r * .2} ${x + r * .6} ${y - r * .8} M${x - r * .5} ${y + r * .85} Q${x} ${y + r * .2} ${x} ${y - r}" stroke="#5b8def" stroke-width="3" fill="none"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" ${S3}/>`;
+        if (t === "bsb") return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fffaf0" ${S3}/><path d="M${x - r * .55} ${y - r * .8} Q${x - r * .15} ${y} ${x - r * .55} ${y + r * .8} M${x + r * .55} ${y - r * .8} Q${x + r * .15} ${y} ${x + r * .55} ${y + r * .8}" stroke="#e04f3f" stroke-width="${Math.max(1.6, r / 7)}" stroke-dasharray="${Math.max(2, r / 5)} ${Math.max(1.5, r / 8)}" fill="none"/>`;
         if (t === "tb") return `<circle cx="${x}" cy="${y}" r="${r}" fill="#d7f05a" ${S3}/><path d="M${x - r} ${y - r * .3} Q${x} ${y + r * .3} ${x + r} ${y - r * .3}" stroke="#fff" stroke-width="2" fill="none"/>`;
         const naht = [[0, -.45], [.43, -.14], [.27, .36], [-.27, .36], [-.43, -.14]].map(([a, b]) => `M${x + a * r} ${y + b * r} L${x + a * r * 1.9} ${y + b * r * 1.9}`).join(" ");
         return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fffaf0" ${S3}/><path d="${naht}" stroke="${K}" stroke-width="${Math.max(1.5, r / 12)}"/><path d="M${x} ${y - r * .45} l${r * .43} ${r * .31} l${-r * .16} ${r * .5} h${-r * .54} l${-r * .16} ${-r * .5}Z" fill="${K}"/>`;
@@ -2216,7 +2218,7 @@ ${[["#33303a", "#fffaf0", 1], ["#3fa66b", "#fffaf0", 11], ["#8f7cf0", "#fffaf0",
 <rect x="24" y="214" width="152" height="8" fill="${HOLZ}" ${S3}/>${[30, 80, 130].map((x, i) => `<rect x="${x}" y="186" width="42" height="28" rx="3" fill="${["#f2906c", "#7cc4b0", "#8f7cf0"][i]}" ${S3}/>`).join("")}`,
         ballregal: () => `
 <rect x="6" y="10" width="228" height="214" rx="6" fill="${HOLZL}" ${S}/>${[80, 150, 214].map(y => `<rect x="6" y="${y}" width="228" height="10" fill="${HOLZ}" ${S3}/>`).join("")}
-<g class="mh-sp-baelle">${[[40, 58, "fb"], [100, 58, "bb"], [160, 58, "vb"], [208, 67, "tb"], [44, 128, "bb"], [104, 128, "fb"], [164, 128, "vb"], [70, 192, "fb"], [130, 192, "bb"], [196, 201, "tb"]].map(([x, y, t]) => sportBall(t, x, y)).join("")}</g>`,
+<g class="mh-sp-baelle">${[[40, 58, "fb"], [100, 58, "bb"], [160, 58, "vb"], [208, 67, "tb"], [44, 128, "bb"], [104, 128, "fb"], [164, 128, "vb"], [70, 192, "fb"], [130, 192, "bb"], [196, 199, "bsb"]].map(([x, y, t]) => sportBall(t, x, y)).join("")}</g>`,
         schuhwand: () => `
 <rect x="4" y="4" width="212" height="152" rx="6" fill="#fffaf0" ${S}/>${[50, 100, 150].map(y => `<rect x="4" y="${y - 4}" width="212" height="8" fill="${HOLZ}" ${S3}/>`).join("")}
 ${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => schuh(18 + c * 50, 44 + r * 50, ["#e04f3f", "#3b6fd8", "#58b487", "#ef6fa8", "#ffcf3f", "#8f7cf0"][(r * 4 + c) % 6])).join("")).join("")}`,
@@ -2256,6 +2258,7 @@ ${[0, 30, 60, 90, 120, 150].map(a => { const dx = (52 * Math.cos(a * Math.PI / 1
         springseil: () => `<circle cx="55" cy="8" r="6" fill="#83869a" ${S3}/><path d="M29 28 Q55 0 81 28" stroke="#ef6fa8" stroke-width="5" fill="none"/><path d="M29 60 Q18 140 55 144 Q92 140 81 60" stroke="#ef6fa8" stroke-width="5" fill="none"/><rect x="22" y="26" width="14" height="36" rx="6" fill="#5b8def" ${S3}/><rect x="74" y="26" width="14" height="36" rx="6" fill="#5b8def" ${S3}/>`,
         medizinball: () => `<circle cx="40" cy="42" r="36" fill="#8a5a3b" ${S}/><path d="M6 42 H74 M40 6 V78" stroke="#5c3a24" stroke-width="3"/><path d="M14 18 Q40 42 14 66 M66 18 Q40 42 66 66" stroke="#5c3a24" stroke-width="3" fill="none"/>${GLANZ("M18 28 Q24 16 36 12", 5)}`,
         fussball: () => sportBall("fb", 32, 32, 28),
+        baseball: () => sportBall("bsb", 25, 25, 22),
         tennisschlaeger: () => `
 <g transform="rotate(-12 40 80)"><ellipse cx="40" cy="48" rx="30" ry="40" fill="#e6f4fb"/>${[-16, -8, 0, 8, 16].map(d => `<path d="M${40 + d} 14 V82" stroke="#b8c0cc" stroke-width="1.5"/>`).join("")}${[26, 37, 48, 59, 70].map(y => `<path d="M16 ${y} H64" stroke="#b8c0cc" stroke-width="1.5"/>`).join("")}<ellipse cx="40" cy="48" rx="30" ry="40" fill="none" stroke="${K}" stroke-width="10"/><ellipse cx="40" cy="48" rx="30" ry="40" fill="none" stroke="#3b6fd8" stroke-width="6"/><rect x="34" y="88" width="12" height="70" rx="5" fill="#33303a" ${S3}/></g>${sportBall("tb", 64, 152, 10)}`,
         skateboard: () => `<path d="M14 12 Q4 12 6 22 Q8 28 20 28 H150 Q162 28 164 22 Q166 12 156 12Z" fill="#8f7cf0" ${S}/><path d="M24 18 H146" stroke="#ffcf3f" stroke-width="4" stroke-dasharray="10 8"/><rect x="34" y="28" width="20" height="6" fill="#83869a"/><rect x="116" y="28" width="20" height="6" fill="#83869a"/>${[32, 56, 114, 138].map(x => `<circle cx="${x}" cy="40" r="8" fill="#ffcf3f" ${S3}/>`).join("")}`,
@@ -2267,6 +2270,52 @@ ${[0, 30, 60, 90, 120, 150].map(a => { const dx = (52 * Math.cos(a * Math.PI / 1
         proteindose: () => `<rect x="8" y="20" width="54" height="66" rx="8" fill="#33303a" ${S}/><rect x="6" y="8" width="58" height="16" rx="5" fill="#e2573b" ${S}/><rect x="14" y="40" width="42" height="26" rx="4" fill="#fffaf0" ${S3}/><text x="35" y="58" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13" fill="#e2573b">FIT</text>`,
         wasserspender: () => `<rect x="14" y="80" width="62" height="136" rx="6" fill="#fffaf0" ${S}/><path d="M20 10 Q20 2 30 2 H60 Q70 2 70 10 V70 Q70 80 60 80 H30 Q20 80 20 70Z" fill="#9fd8f7" opacity=".85" ${S}/><path d="M28 30 H62" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="30" y="100" width="30" height="20" rx="3" fill="#4a4d5a" ${S3}/><rect x="34" y="120" width="8" height="8" fill="#5b8def"/><rect x="48" y="120" width="8" height="8" fill="#e04f3f"/><rect x="26" y="150" width="38" height="8" rx="2" fill="#83869a" ${S3}/>`,
         spinde: () => `${[0, 1, 2].map(i => `<rect x="${6 + i * 56}" y="6" width="56" height="248" rx="3" fill="${["#5b8def", "#e2573b", "#5b8def"][i]}" ${S}/>${[24, 34, 44].map(y => `<path d="M${16 + i * 56} ${y} H${52 + i * 56}" stroke="${K}" stroke-width="2.5" opacity=".5"/>`).join("")}<rect x="${44 + i * 56}" y="120" width="6" height="22" rx="2" fill="#c4c8d2" ${S3}/><circle cx="${34 + i * 56}" cy="70" r="10" fill="#fffaf0" ${S3}/><text x="${34 + i * 56}" y="74" text-anchor="middle" font-family="Arial" font-weight="900" font-size="12" fill="${K}">${i + 1}</text>`).join("")}`
+    });
+    // ---------------- Cap-Station, Baseball, Fitness-Wand, Heim-Fitness (v19) ----------------
+    const CAPSYMBOL = opt({ stern: "Stern", blitz: "Blitz", herz: "Herz", ball: "Fußball", baseball: "Baseball", krone: "Krone", flamme: "Flamme", keine: "Ohne" });
+    function bildCap([a, f, sf, sy]) {
+        const c = (TRIKOTFARBE[f] || TRIKOTFARBE.blau)[1], cs = sf === "gleich" ? c : (TRIKOTFARBE[sf] || TRIKOTFARBE.weiss)[1], hell = f === "weiss" || f === "gelb" ? "#33303a" : "#fffaf0";
+        let h = "";
+        if (a === "rueck") h += `<path d="M30 62 Q4 58 0 70 Q6 80 34 72Z" fill="${cs}" ${S}/>`;
+        h += `<path d="M18 66 Q18 14 60 12 Q102 14 102 66Z" fill="${c}" ${S}/><path d="M60 13 Q50 34 52 66 M60 13 Q72 34 74 66" stroke="${K}" stroke-opacity=".25" stroke-width="2" fill="none"/>${GLANZ("M30 46 Q32 26 48 20", 5)}`;
+        h += `<rect x="16" y="62" width="88" height="9" rx="4" fill="${cs}" ${S3}/><circle cx="60" cy="12" r="5" fill="${cs}" ${S3}/>`;
+        if (a === "rueck") h += `<path d="M48 40 Q60 34 72 40 V56 H48Z" fill="${K}" opacity=".18"/><path d="M50 48 H70" stroke="${hell}" stroke-width="3" stroke-dasharray="3 3"/>`;
+        else if (a === "flach") h += `<path d="M66 64 H122 V74 H66Z" fill="${cs}" ${S}/><path d="M70 69 H118" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>`;
+        else h += `<path d="M64 62 Q112 52 120 68 Q114 80 66 74Z" fill="${cs}" ${S}/>`;
+        const x = a === "rueck" ? 70 : 46, y = 40;
+        if (a !== "rueck") {
+            if (sy === "stern") h += stern5(x, y, 13, hell);
+            else if (sy === "blitz") h += `<path d="M${x + 4} ${y - 15} L${x - 8} ${y + 2} H${x} L${x - 4} ${y + 15} L${x + 9} ${y - 3} H${x + 1}Z" fill="#ffcf3f" ${S3}/>`;
+            else if (sy === "herz") h += herzForm(x, y + 2, 7, "#ef6fa8");
+            else if (sy === "ball") h += sportBall("fb", x, y, 12);
+            else if (sy === "baseball") h += sportBall("bsb", x, y, 12);
+            else if (sy === "krone") h += `<path d="M${x - 13} ${y + 9} V${y - 7} L${x - 6} ${y} L${x} ${y - 11} L${x + 6} ${y} L${x + 13} ${y - 7} V${y + 9}Z" fill="#ffcf3f" ${S3}/>`;
+            else if (sy === "flamme") h += `<path d="M${x} ${y + 13} Q${x - 13} ${y + 10} ${x - 9} ${y - 2} Q${x - 6} ${y + 3} ${x - 3} ${y} Q${x - 6} ${y - 10} ${x + 2} ${y - 15} Q${x + 1} ${y - 6} ${x + 8} ${y - 2} Q${x + 14} ${y + 10} ${x} ${y + 13}Z" fill="#f28c38" ${S3}/><path d="M${x} ${y + 10} Q${x - 5} ${y + 7} ${x - 2} ${y + 1} Q${x + 3} ${y + 4} ${x + 4} ${y + 7}Z" fill="#ffcf3f"/>`;
+        }
+        return h;
+    }
+    Object.assign(PRODUKTE, {
+        c: { name: "Cap", titel: "Cap gestalten", vb: [0, 4, 124, 78], bild: bildCap, reihen: [["🧢 Form", opt({ normal: "Baseball-Cap", flach: "Snapback (flach)", rueck: "Rückwärts getragen" })], ["🎨 Farbe", TRIKOTFARBE], ["🟦 Schirm", { gleich: ["Gleiche Farbe"], ...TRIKOTFARBE }], ["⭐ Symbol", CAPSYMBOL]], start: ["normal", "blau", "weiss", "stern"] }
+    });
+    const sl = LADENLISTE.find(l => l.id === "sportladen");
+    if (sl) sl.extra.push(["capstation", 2330, 600], ["fitnesswand", 1540, 330]);
+    Object.assign(ART, {
+        capstation: () => `
+<rect x="10" y="96" width="160" height="94" rx="6" fill="#2f9e5b" ${S}/><rect x="4" y="84" width="172" height="16" rx="6" fill="#fffaf0" ${S}/><path d="M90 100 V190" stroke="#fff" stroke-width="3" opacity=".5"/>
+<g transform="translate(14 30) scale(.62)">${bildCap(["normal", "rot", "weiss", "stern"])}</g><g class="mh-sp-cap" transform="translate(92 26) scale(.62)">${bildCap(["flach", "schwarz", "gelb", "blitz"])}</g>
+${[[30, "#5b8def"], [62, "#ffcf3f"], [94, "#e04f3f"], [126, "#3fa66b"]].map(([x, f]) => `<circle cx="${x}" cy="140" r="9" fill="${f}" ${S3}/>`).join("")}
+<rect x="30" y="0" width="120" height="24" rx="10" fill="#8f7cf0" ${S3}/><text x="90" y="17" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="11" fill="#fff">🧢 CAP GESTALTEN</text>`,
+        fitnesswand: () => `
+<rect x="4" y="4" width="212" height="136" rx="8" fill="#fdece6" ${S}/><rect x="4" y="4" width="212" height="24" rx="8" fill="#e2573b" ${S3}/><text x="110" y="21" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13" fill="#fff">FITNESS</text>
+<rect x="10" y="72" width="200" height="7" rx="3" fill="${HOLZ}" ${S3}/><rect x="10" y="128" width="200" height="7" rx="3" fill="${HOLZ}" ${S3}/>
+${[0, 1, 2].map(i => kurzhantel(30 + i * 34, 70, ["#e2573b", "#3b6fd8", "#58b487"][i], 1)).join("")}<g transform="translate(130 32)"><path d="M10 6 Q30 -6 50 6" stroke="#ef6fa8" stroke-width="3" fill="none"/><rect x="4" y="4" width="10" height="30" rx="4" fill="#5b8def" ${S3}/><rect x="46" y="4" width="10" height="30" rx="4" fill="#5b8def" ${S3}/></g>
+${[["#a3dccb", 22], ["#c9b3f0", 58], ["#f6aec7", 94]].map(([f, x]) => `<rect x="${x}" y="88" width="30" height="40" rx="12" fill="${f}" ${S3}/><path d="M${x + 6} 96 H${x + 24}" stroke="#fff" stroke-width="2" opacity=".7"/>`).join("")}
+<rect x="140" y="92" width="22" height="36" rx="6" fill="#33303a" ${S3}/><rect x="170" y="98" width="22" height="30" rx="6" fill="#7ec8f2" ${S3}/><rect x="174" y="90" width="14" height="9" rx="3" fill="#5b8def" ${S3}/>`,
+        baseballschlaeger: () => `<g transform="rotate(-8 30 90)"><path d="M24 168 L22 70 Q20 10 30 6 Q40 10 38 70 L36 168Z" fill="${HOLZL}" ${S}/><rect x="20" y="150" width="20" height="22" rx="4" fill="#33303a" ${S3}/><ellipse cx="30" cy="174" rx="12" ry="4" fill="#33303a" ${S3}/>${GLANZ("M27 20 Q25 50 26 90", 3)}</g>`,
+        baseballhandschuh: () => `<path d="M14 82 Q4 50 14 24 Q18 14 26 18 L30 40 L34 10 Q40 2 46 10 L48 38 L54 12 Q60 6 66 14 L64 42 L74 24 Q82 20 84 30 L76 62 Q78 84 56 92 H26Q18 90 14 82Z" fill="#b8763f" ${S}/><path d="M28 54 Q46 64 66 52" stroke="#7a4a2e" stroke-width="3" fill="none"/><path d="M32 18 L34 40 M48 14 L50 40 M64 18 L62 42" stroke="#7a4a2e" stroke-width="1.5" stroke-dasharray="3 3"/>${sportBall("bsb", 74, 76, 14)}`,
+        klimmzugstange: () => `<rect x="4" y="4" width="18" height="30" rx="4" fill="#83869a" ${S3}/><rect x="178" y="4" width="18" height="30" rx="4" fill="#83869a" ${S3}/><rect x="10" y="14" width="180" height="10" rx="5" fill="#c4c8d2" ${S}/><rect x="40" y="13" width="30" height="12" rx="5" fill="#33303a"/><rect x="130" y="13" width="30" height="12" rx="5" fill="#33303a"/>`,
+        minitrampolin: () => `<path d="M24 64 L14 96 M136 64 L146 96 M80 70 V98" stroke="#4a4d5a" stroke-width="7" stroke-linecap="round"/><g class="mh-sp-hebe"><ellipse cx="80" cy="56" rx="74" ry="18" fill="#5b8def" ${S}/><ellipse cx="80" cy="54" rx="58" ry="11" fill="#33303a"/>${GLANZ("M40 50 Q80 44 118 50", 3)}</g>`,
+        stepper: () => `<rect x="8" y="76" width="134" height="18" rx="8" fill="#33303a" ${S}/><g class="mh-sp-stemmen"><rect x="16" y="50" width="56" height="16" rx="5" fill="#ef6fa8" ${S3}/></g><rect x="78" y="56" width="56" height="16" rx="5" fill="#ef6fa8" ${S3}/><path d="M44 66 V76 M106 72 V76" stroke="#83869a" stroke-width="8"/><rect x="58" y="80" width="34" height="9" rx="3" fill="#58b487"/>`
     });
     const KATALOG = [
         { id: "sofa_blau", gruppe: "moebel", name: "Sofa", art: "sofa", stoff: "blau", kat: "boden", w: 300, h: 160, preis: 0 },
@@ -2666,6 +2715,15 @@ ${[0, 30, 60, 90, 120, 150].map(a => { const dx = (52 * Math.cos(a * Math.PI / 1
         { id: "trikotrahmen", gruppe: "sport", name: "Trikot im Rahmen", art: "trikotrahmen", kat: "wand", w: 150, h: 170, preis: 60 },
         { id: "sporttasche", gruppe: "sport", name: "Sporttasche", art: "sporttasche", kat: "deko", w: 130, h: 80, preis: 30, mass: 0.8 },
         { id: "sportschuhe", gruppe: "sport", name: "Sportschuhe", art: "sportschuhe", kat: "deko", w: 90, h: 40, preis: 25, mass: 0.7 },
+        // Cap, Baseball, Heim-Fitness (v19)
+        { id: "capstation", aktion: true, dauer: 700, oeffne: "bastel", produkt: "c", klang: "ploppEins", gruppe: "l_j", name: "Cap-Station", art: "capstation", kat: "boden", w: 180, h: 192, preis: 80 },
+        { id: "fitnesswand", gruppe: "l_j", name: "Fitness-Regal", art: "fitnesswand", kat: "wand", w: 220, h: 144, preis: 70 },
+        { id: "baseballschlaeger", gruppe: "sport", name: "Baseballschläger", art: "baseballschlaeger", kat: "wand", w: 60, h: 180, preis: 30 },
+        { id: "baseballhandschuh", gruppe: "sport", name: "Baseball-Handschuh", art: "baseballhandschuh", kat: "deko", w: 92, h: 96, preis: 25, mass: 0.75 },
+        { id: "baseball", gruppe: "sport", name: "Baseball", art: "baseball", kat: "deko", w: 50, h: 50, preis: 10, mass: 0.6 },
+        { id: "klimmzugstange", gruppe: "sport", name: "Klimmzugstange", art: "klimmzugstange", kat: "wand", w: 200, h: 40, preis: 35 },
+        { id: "minitrampolin", aktion: true, dauer: 1200, klang: "boing", gruppe: "sport", name: "Mini-Trampolin", art: "minitrampolin", kat: "boden", w: 160, h: 102, preis: 60 },
+        { id: "stepper", aktion: true, dauer: 1400, klang: "klack", gruppe: "sport", name: "Stepper", art: "stepper", kat: "boden", w: 150, h: 96, preis: 45 },
         ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: ({ y: 1.1, w: 0.95, k: 0.75, z: 0.65 })[t] || 0.5 }))
     ];
     const KAT = Object.fromEntries(KATALOG.map(k => [k.id, k]));
@@ -3836,7 +3894,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
                 if (k && k.schalt) schalten(o, el);
                 if (k && k.ton) spiele(k.ton, o);
                 if (k && k.aktion) { el.classList.remove("spielt"); void el.offsetWidth; el.classList.add("spielt"); clearTimeout(el._spielt); el._spielt = setTimeout(() => el.classList.remove("spielt"), k.dauer || 1300); (k.fxListe || (k.fx ? [[k.fx, k.fxVerz || 0, k.fxPos]] : [])).forEach(([f, v, p]) => setTimeout(() => effekt(k, o, f, p), v)); if (k.klang) klang(k.klang); }
-                if (k && k.oeffne) setTimeout(() => (k.oeffne === "bastel" ? bastelOeffnen : k.oeffne === "kasse" ? kasseSpiel : vitrineOeffnen)(), k.oeffne === "kasse" ? 1100 : 250);
+                if (k && k.oeffne) setTimeout(() => (k.oeffne === "bastel" ? () => bastelOeffnen(null, k.produkt) : k.oeffne === "kasse" ? kasseSpiel : vitrineOeffnen)(), k.oeffne === "kasse" ? 1100 : 250);
                 if (o && k) { try { beruehrt(o, el, k); } catch (x) { } }
             }
             werkzeug();
@@ -3972,7 +4030,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         bett_blau: ["quetschen", "zzz", "plumps"], bett_rosa: ["quetschen", "zzz", "plumps"], bett_lila: ["quetschen", "zzz", "plumps"], etagenbett: ["quetschen", "zzz", "plumps"], himmelbett: ["quetschen", "zzz", "plumps"], doppelbett: ["quetschen", "zzz", "plumps"], kinderbett: ["quetschen", "zzz", "plumps"], wiege: ["schaukeln", "zzz", "zzz"], hochbett: ["quetschen", "zzz", "plumps"],
         badewanne: ["", "blasen", "plitsch"], waschbecken: ["", "tropfen", "plitsch"], toilette: ["zittern", "blasen", "spuelen", "Wuuusch!"], handtuch: ["schwingen"], ente: ["huepfen", "blasen", "quietsch", "Quietsch!"], badschrank: ["wackeln", "", "knarz"], badematte: ["quetschen"], zahnputzbecher: ["wackeln", "blasen", "plitsch"], waschtisch: ["wackeln", "", "knarz"], badhochschrank: ["wackeln", "", "knarz"], handtuchleiter: ["wackeln"], handtuchstapel: ["quetschen"], bademantel: ["schwingen"], seifenspender: ["huepfen", "blasen", "plitsch"], shampoo: ["huepfen", "blasen", "plitsch"], foehn: ["zittern", "", "foehn"], haarbuerste: ["wackeln"], waage: ["huepfen", "", "boing", "Federleicht!"], klopapier: ["hoch", "", "plumps"], badekorb: ["wackeln"],
         baum: ["wiegen", "apfel", "rascheln"], rutsche: ["wackeln"], sandkasten: ["quetschen"], planschbecken: ["", "tropfen", "plitsch"], blumenbeet: ["wiegen", "blueten", "rascheln"], gartenbank: ["quetschen", "", "knarz"], hundehuette: ["zittern", "", "wuff", "Wuff!"], zaun: ["wackeln"], vogelhaus: ["wiegen", "noten", "piep"], trampolin: ["quetschen", "", "boing"], sonnenschirm: ["wiegen"], teich: ["huepfen", "blasen", "plitsch", "Quaak!"], fahrrad: ["zittern", "", "klingel"], gartenzwerg: ["huepfen", "", "quietsch", "Hallo!"],
-        sprossenwand: ["wackeln", "", "klopf"], turnmatte: ["quetschen"], ringe: ["schwingen"], gymnastikball: ["hoch", "", "boing"], hanteln: ["huepfen", "", "klong", "Stark!"], fussballtor: ["wackeln", "baelle", "klopf"], kletterwand: ["wackeln"], kletterseil: ["schwingen"], kletternetz: ["schwingen"], schaumwuerfel: ["hoch", "", "boing"], balancierbalken: ["wackeln"], sprungkasten: ["quetschen", "", "plumps"], weichboden: ["quetschen", "", "plumps"],
+        sprossenwand: ["wackeln", "", "klopf"], baseballschlaeger: ["schwingen", "", "klack", "Home Run!"], baseballhandschuh: ["huepfen", "", "plumps"], baseball: ["hoch", "", "klack"], klimmzugstange: ["wackeln", "", "klong", "Hoch mit dir!"], fitnesswand: ["wackeln", "", "klong"], turnmatte: ["quetschen"], ringe: ["schwingen"], gymnastikball: ["hoch", "", "boing"], hanteln: ["huepfen", "", "klong", "Stark!"], fussballtor: ["wackeln", "baelle", "klopf"], kletterwand: ["wackeln"], kletterseil: ["schwingen"], kletternetz: ["schwingen"], schaumwuerfel: ["hoch", "", "boing"], balancierbalken: ["wackeln"], sprungkasten: ["quetschen", "", "plumps"], weichboden: ["quetschen", "", "plumps"],
         werkbank: ["zittern", "funkenKlein", "klong"], werkzeugwand: ["wackeln", "", "klong"], werkzeugkasten: ["huepfen", "", "klong"], reifen: ["huepfen", "", "boing"], kanister: ["wackeln", "", "plitsch"], roller: ["zittern", "", "klingel"],
         pool: ["", "blasen", "plitsch"], liege: ["quetschen"], schwimmreif: ["hoch", "", "boing"], wasserball: ["hoch", "", "boing"], poolleiter: ["wackeln"],
         notenstaender: ["wackeln", "noten"], planet: ["drehen", "sterne"], astronaut: ["hoch", "sterne", "boing", "Hallo Erde!"], teleskop: ["wackeln", "sterne", "pling"], alien: ["huepfen", "", "piep", "Blib blob!"],
@@ -4247,12 +4305,13 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         const [typ, v] = produktTeile(code), P = PRODUKTE[typ];
         return P.reihen.map(([titel, liste], i) => `<span class="mh-bz"><i>${reiheName(titel)}:</i> <b>${liste[v[i]][0]}</b></span>`).join("");
     }
-    function bastelOeffnen(alterStand) {
-        const lad = aktLaden(), typ = lad.produkt, P = PRODUKTE[typ], st = (alterStand || P.start).slice(), code = () => typ + ":" + st.join(":");
+    function bastelOeffnen(alterStand, typWahl) {
+        const lad = aktLaden(), typ = (typWahl && PRODUKTE[typWahl]) ? typWahl : lad.produkt, P = PRODUKTE[typ], st = (alterStand || P.start).slice(), code = () => typ + ":" + st.join(":");
+        const bk = typ === lad.produkt ? raum : raum + ":" + typ;
         D.bestellungen = D.bestellungen || {};
         const modus = D.bastelModus || "bestellung";
-        if (modus === "bestellung" && !D.bestellungen[raum]) D.bestellungen[raum] = neueBestellung(typ);
-        const b = modus === "bestellung" ? D.bestellungen[raum] : null;
+        if (modus === "bestellung" && !D.bestellungen[bk]) D.bestellungen[bk] = neueBestellung(typ);
+        const b = modus === "bestellung" ? D.bestellungen[bk] : null;
         const reihe = ([titel, liste], ri) => `<div class="mh-bastelreihe"><b>${titel}</b><div>${Object.entries(liste).map(([id, [name, farbe]]) => {
             const punkt = farbe ? `<i style="background:${farbe.startsWith("url") ? "linear-gradient(90deg,#ff8f8f,#ffd86b,#8fe0a0,#8fc0ff,#c3a0ff)" : farbe}"></i>` : "";
             return `<button class="mh-chip${st[ri] === id ? " an" : ""}" data-r="${ri}" data-v="${id}">${punkt}${name}</button>`;
@@ -4269,25 +4328,25 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
             bild.innerHTML = produktSvg(code(), "mh-bastelbild hops");
             klang("ploppEins");
         });
-        m.querySelectorAll("[data-m]").forEach(x => x.onclick = () => { D.bastelModus = x.dataset.m; speichern(); sfx("tap"); bastelOeffnen(st); });
-        const nb = m.querySelector("[data-neu]"); if (nb) nb.onclick = () => { D.bestellungen[raum] = neueBestellung(typ); speichern(); klang("dingdong"); bastelOeffnen(st); };
+        m.querySelectorAll("[data-m]").forEach(x => x.onclick = () => { D.bastelModus = x.dataset.m; speichern(); sfx("tap"); bastelOeffnen(st, typ); });
+        const nb = m.querySelector("[data-neu]"); if (nb) nb.onclick = () => { D.bestellungen[bk] = neueBestellung(typ); speichern(); klang("dingdong"); bastelOeffnen(st, typ); };
         m.querySelector("[data-fertig]").onclick = () => {
             if (!b) return produktFertig(code());
             const [, soll] = produktTeile(b.code), unterschied = P.reihen.map(([titel, liste], i) => soll[i] !== st[i] ? `<li><i>${reiheName(titel)}</i><b class="soll">${liste[soll[i]][0]}</b><span>statt</span><b class="ist">${liste[st[i]][0]}</b></li>` : "").join("");
-            if (!unterschied) { const g = bonusCoins(2); D.bestellungen[raum] = neueBestellung(typ); speichern(); return produktFertig(code(), `${b.kunde} „Genau so wollte ich es – danke!“${g ? ` +${g} 🪙` : ""}`); }
+            if (!unterschied) { const g = bonusCoins(2); D.bestellungen[bk] = neueBestellung(typ); speichern(); return produktFertig(code(), `${b.kunde} „Genau so wollte ich es – danke!“${g ? ` +${g} 🪙` : ""}`); }
             sfx("wrong");
             $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-vergleich"><h3>${b.kunde} Hmm, das passt noch nicht!</h3>
 <div class="mh-vg-bilder"><figure><figcaption>So wollte ich es</figcaption>${produktSvg(b.code)}</figure><figure class="deins"><figcaption>Deins</figcaption>${produktSvg(code())}</figure></div>
 <p class="mh-vg-tipp">Ich wollte:</p><ul class="mh-fehlerliste">${unterschied}</ul>
 <div class="mh-vg-knoepfe"><button class="mh-ja" data-zurueck="1">✏️ Nochmal ändern</button><button class="mh-nein" data-trotzdem="1">Trotzdem fertig</button></div></div></div>`;
-            $("mh-modal").querySelector("[data-zurueck]").onclick = () => bastelOeffnen(st);
+            $("mh-modal").querySelector("[data-zurueck]").onclick = () => bastelOeffnen(st, typ);
             $("mh-modal").querySelector("[data-trotzdem]").onclick = () => produktFertig(code());
         };
     }
     function produktFertig(code, lob) {
         const [typ] = produktTeile(code), P = PRODUKTE[typ], draussen = istDraussenOrt(raum);
         klang("tada"); funken();
-        const name = typ === "n" ? "Deine Nägel sind" : (["Torte", "Pizza", "Sandburg", "Açaí-Bowl", "Frisur"].includes(P.name) ? "Deine " : "Dein ") + P.name + " ist";
+        const name = typ === "n" ? "Deine Nägel sind" : (["Torte", "Pizza", "Sandburg", "Açaí-Bowl", "Frisur", "Cap"].includes(P.name) ? "Deine " : "Dein ") + P.name + " ist";
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog"><div class="mh-bild">${produktSvg(code, "mh-bastelbild hops")}</div><h3>${lob || `Super! ${name} fertig ✨`}</h3><p>Und jetzt?</p>
 ${draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</button>` : `<button class="mh-ja" data-ziel="vitrine">🏪 In die Vitrine</button>`}${typ === "n" ? "" : `<button class="mh-ja" style="background:#7cc4b0" data-ziel="haus">🏠 Mit nach Hause nehmen</button>`}</div></div>`;
         const m = $("mh-modal");
@@ -4300,7 +4359,7 @@ ${draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</butto
         const h = m.querySelector('[data-ziel="haus"]'); if (h) h.onclick = () => raumFuerProdukt(code);
     }
     // Kasse: Wechselgeld ausrechnen
-    const PREISE = { u: [4, 14], d: [1.2, 3], t: [8, 24], e: [1, 4.5], p: [5, 12], b: [3, 6], g: [4, 9], s: [5, 15], n: [8, 20], a: [5, 9], k: [3, 19], z: [6, 25], y: [1, 3], w: [4, 12], f: [12, 35], j: [15, 45], q: [3, 7] };
+    const PREISE = { u: [4, 14], d: [1.2, 3], t: [8, 24], e: [1, 4.5], p: [5, 12], b: [3, 6], g: [4, 9], s: [5, 15], n: [8, 20], a: [5, 9], k: [3, 19], z: [6, 25], y: [1, 3], w: [4, 12], f: [12, 35], j: [15, 45], q: [3, 7], c: [8, 22] };
     const euro = (c) => (c / 100).toFixed(2).replace(".", ",") + " €";
     function kasseSpiel() {
         const lad = aktLaden(), [lo, hi] = PREISE[lad.produkt] || [1, 9], P = PRODUKTE[lad.produkt];

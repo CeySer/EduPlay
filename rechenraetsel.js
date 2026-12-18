@@ -48,6 +48,12 @@
         tafel: { name: "Zahlentafel", icon: "🔲", farbe: "#58b487", text: "Fehlende Zahlen eintragen", anzahl: 2 },
         pfeile: { name: "Pfeil-Wege", icon: "➡️", farbe: "#5b8def", text: "Wo landest du?", anzahl: 2 },
         nachbar: { name: "Wer bin ich?", icon: "🏘️", farbe: "#c2569b", text: "Nachbarn auf der Tafel", anzahl: 2 },
+        de_finden: { name: "Verb-Detektiv", icon: "🔍", farbe: "#e66a6a", text: "Finde das Verb im Satz", anzahl: 2, fach: "de" },
+        de_grundform: { name: "Grundform", icon: "🔎", farbe: "#5b8def", text: "er läuft → laufen", anzahl: 2, fach: "de" },
+        de_tabelle: { name: "Verb-Tabelle", icon: "👥", farbe: "#8f7cf0", text: "ich, du, er, wir, ihr, sie", anzahl: 2, fach: "de" },
+        de_stamm: { name: "Wortstamm-Schere", icon: "✂️", farbe: "#58b487", text: "spiel|st – wo endet der Stamm?", anzahl: 2, fach: "de" },
+        de_abc: { name: "ABC-Ordnen", icon: "🔤", farbe: "#d9a400", text: "Wörter nach dem Alphabet", anzahl: 2, fach: "de" },
+        de_zeiten: { name: "Zeitformen-Tabelle", icon: "⏳", farbe: "#c0563b", text: "spielt – spielte – hat gespielt", anzahl: 2, fach: "de" },
         en_bild: { name: "Bild-Paare", icon: "🖼️", farbe: "#e66a6a", text: "Welches Wort passt zum Bild?", anzahl: 2, fach: "en" },
         en_salat: { name: "Buchstaben-Salat", icon: "🔀", farbe: "#8f7cf0", text: "Buchstaben ordnen", anzahl: 2, fach: "en" },
         en_luecke: { name: "Lücken-Wort", icon: "🔡", farbe: "#5b8def", text: "Welcher Buchstabe fehlt?", anzahl: 2, fach: "en" },
@@ -70,7 +76,8 @@
     const NEU_IN = { 1: ["zehner", "vergleich", "punkte", "reihe", "tafel", "hundert"], 2: ["hundert", "tafel", "pfeile", "nachbar", "familie", "geld", "uhr"], 3: ["strahl", "magisch", "stellen", "rest", "hundert", "tafel", "pfeile", "nachbar"], 4: ["malkreuz", "denken", "ueberschlag", "million"] };
     const typListe = (id) => String(id || "").split("+").filter(t => TYPEN[t]);
     const istEn = (typ) => typListe(typ).some(t => TYPEN[t].fach === "en");
-    const titelVon = (typ, k, runden) => `${istEn(typ) ? "🔤 " : ""}${typListe(typ).length > 4 ? "Bunte Mischung" : typListe(typ).map(t => TYPEN[t].name).join(" + ")} · ${"Klasse " + k}${runden > 1 ? ` (${runden}×)` : ""}`;
+    const fachVon = (typ) => { const t = typListe(typ)[0]; return (t && TYPEN[t].fach) || "mathe"; };
+    const titelVon = (typ, k, runden) => `${istEn(typ) ? "🔤 " : fachVon(typ) === "de" ? "✏️ " : ""}${typListe(typ).length > 4 ? "Bunte Mischung" : typListe(typ).map(t => TYPEN[t].name).join(" + ")} · ${"Klasse " + k}${runden > 1 ? ` (${runden}×)` : ""}`;
 
     // ---------------- Zahlen passend zur Klasse ----------------
     // Eine Plus- oder Minus-Aufgabe a op b = c im Zahlenraum der Klasse
@@ -748,6 +755,126 @@
         R.nummern = nummer;
         return R;
     }
+
+    // =====================================================================
+    //  DEUTSCH-RÄTSEL (Verben & ABC, Klasse 2–4)
+    // =====================================================================
+    // Grundform: [du, er, Präteritum (er), Partizip, Hilfsverb, Stamm, Ergänzung]
+    const VB = {
+        spielen: ["spielst", "spielt", "spielte", "gespielt", "hat", "spiel", "Fußball"], malen: ["malst", "malt", "malte", "gemalt", "hat", "mal", "ein Bild"],
+        kochen: ["kochst", "kocht", "kochte", "gekocht", "hat", "koch", "Suppe"], bauen: ["baust", "baut", "baute", "gebaut", "hat", "bau", "eine Burg"],
+        kaufen: ["kaufst", "kauft", "kaufte", "gekauft", "hat", "kauf", "Brot"], hören: ["hörst", "hört", "hörte", "gehört", "hat", "hör", "Musik"],
+        suchen: ["suchst", "sucht", "suchte", "gesucht", "hat", "such", "den Ball"], lernen: ["lernst", "lernt", "lernte", "gelernt", "hat", "lern", "Englisch"],
+        lachen: ["lachst", "lacht", "lachte", "gelacht", "hat", "lach", "laut"], winken: ["winkst", "winkt", "winkte", "gewinkt", "hat", "wink", "Oma"],
+        trinken: ["trinkst", "trinkt", "trank", "getrunken", "hat", "trink", "Saft"], singen: ["singst", "singt", "sang", "gesungen", "hat", "sing", "ein Lied"],
+        schreiben: ["schreibst", "schreibt", "schrieb", "geschrieben", "hat", "schreib", "einen Brief"], springen: ["springst", "springt", "sprang", "gesprungen", "ist", "spring", "hoch"],
+        gehen: ["gehst", "geht", "ging", "gegangen", "ist", "geh", "nach Hause"], kommen: ["kommst", "kommt", "kam", "gekommen", "ist", "komm", "nach Hause"],
+        laufen: ["läufst", "läuft", "lief", "gelaufen", "ist", "lauf", "schnell"], fahren: ["fährst", "fährt", "fuhr", "gefahren", "ist", "fahr", "Rad"],
+        lesen: ["liest", "liest", "las", "gelesen", "hat", "les", "ein Buch"], essen: ["isst", "isst", "aß", "gegessen", "hat", "ess", "einen Apfel"],
+        sehen: ["siehst", "sieht", "sah", "gesehen", "hat", "seh", "einen Vogel"], schlafen: ["schläfst", "schläft", "schlief", "geschlafen", "hat", "schlaf", "lange"],
+        geben: ["gibst", "gibt", "gab", "gegeben", "hat", "geb", "dir den Ball"], helfen: ["hilfst", "hilft", "half", "geholfen", "hat", "helf", "Papa"]
+    };
+    const VB_REG = ["spielen", "malen", "kochen", "bauen", "kaufen", "hören", "suchen", "lernen", "lachen", "winken", "trinken", "singen", "schreiben", "springen", "gehen", "kommen"];
+    const VB_STARK = ["laufen", "fahren", "lesen", "essen", "sehen", "schlafen", "geben", "helfen"];
+    const PRON = ["ich", "du", "er/sie/es", "wir", "ihr", "sie"];
+    function vbForm(inf, p) {
+        const d = VB[inf], st = d[5];
+        return p === "ich" ? st + "e" : p === "du" ? d[0] : p === "er/sie/es" || p === "er" ? d[1] : p === "ihr" ? st + "t" : inf;
+    }
+    const SUBJ = [["Ich", "ich"], ["Du", "du"], ["Mama", "er"], ["Tim", "er"], ["Wir", "wir"], ["Ihr", "ihr"], ["Die Kinder", "sie"], ["Lea", "er"]];
+    const DE_KLASSEN = {
+        2: ["de_finden", "de_grundform", "de_tabelle", "de_stamm", "de_abc"],
+        3: ["de_finden", "de_tabelle", "de_stamm", "de_zeiten", "de_abc", "de_grundform"],
+        4: ["de_zeiten", "de_tabelle", "de_finden", "de_abc"]
+    };
+    const DK = { 2: "Klasse 2", 3: "Klasse 3", 4: "Klasse 4" };
+    function verbPool(k) { return k <= 2 ? VB_REG.concat(mische(VB_STARK).slice(0, 3)) : VB_REG.concat(VB_STARK); }
+    function macheDeFinden(k) {
+        const R = mitListe({ typ: "de_finden", saetze: [] });
+        mische(verbPool(k)).slice(0, 5).forEach((inf, i) => {
+            const [wer, p] = pick(SUBJ), vergangen = k >= 3 && i % 2 === 1;
+            const form = vergangen ? (p === "er" ? VB[inf][2] : null) : vbForm(inf, p);
+            const [w2, form2] = form ? [wer, form] : ["Mama", VB[inf][2]];
+            const woerter = (w2 + " " + form2 + " " + VB[inf][6]).split(" ");
+            R.saetze.push({ inf, f: reg(R, W(form2, woerter)) });
+        });
+        return R;
+    }
+    function macheDeGrundform(k) {
+        const R = mitListe({ typ: "de_grundform", zeilen: [] });
+        const l = k <= 2 ? mische(VB_REG).slice(0, 3).concat(mische(VB_STARK).slice(0, 2)) : mische(VB_STARK).slice(0, 3).concat(mische(VB_REG).slice(0, 2));
+        mische(l).forEach(inf => { const p = pick(["du", "er", "ihr", "ich"]); const anzeige = p === "er" ? pick(["er", "sie", "es"]) : p; R.zeilen.push({ text: anzeige + " " + vbForm(inf, p), f: reg(R, TX(inf)) }); });
+        return R;
+    }
+    function macheDeTabelle(k) {
+        const R = mitListe({ typ: "de_tabelle", tafeln: [] });
+        const verben = k <= 2 ? [pick(VB_REG), pick(VB_REG.concat(VB_STARK.slice(0, 2)))] : [pick(VB_REG), pick(VB_STARK)];
+        if (verben[0] === verben[1]) verben[1] = "spielen" === verben[0] ? "malen" : "spielen";
+        verben.forEach((inf, ti) => {
+            const gegeben = mische([0, 1, 2, 3, 4, 5]).slice(0, k <= 2 ? 2 : 1);
+            R.tafeln.push({ inf, zeilen: PRON.map((p, i) => ({ p, f: gegeben.includes(i) ? Object.assign(TX(vbForm(inf, p)), { gegeben: true }) : reg(R, TX(vbForm(inf, p))) })) });
+        });
+        return R;
+    }
+    function macheDeStamm(k) {
+        const R = mitListe({ typ: "de_stamm", woerter: [], buchst: [], zeilenEnde: [] });
+        let pos = 0;
+        mische(k <= 2 ? VB_REG : VB_REG.concat(["lesen", "helfen"])).forEach(inf => {
+            if (R.woerter.length >= 4) return;
+            const p = pick(["du", "er", "ich", "wir", "ihr"]), form = vbForm(inf, p), st = VB[inf][5];
+            if (!form.startsWith(st)) return;
+            const f = reg(R, Object.assign(F(st), { start: pos, ende: pos + st.length - 1, schlange: true }));
+            R.woerter.push({ inf, p: p === "er" ? "er" : p, form, f, start: pos });
+            form.split("").forEach(c => R.buchst.push(c)); pos += form.length; R.zeilenEnde.push(pos);
+        });
+        return R;
+    }
+    function macheDeAbc(k) {
+        const R = mitListe({ typ: "de_abc", reihen: [] });
+        const K2 = ["Apfel", "Ball", "Daumen", "Esel", "Fisch", "Gabel", "Hund", "Igel", "Kerze", "Lampe", "Maus", "Nase", "Ofen", "Puppe", "Rose", "Sonne", "Tisch", "Uhr", "Wolke", "Zebra"];
+        const K3 = [["Ball", "Banane", "Besen", "Birne", "Blume", "Boot", "Brot", "Buch"], ["Sand", "Schaf", "Seil", "Sofa", "Sonne", "Stern", "Suppe"], ["Katze", "Kerze", "Kino", "Koffer", "Kran", "Kuchen", "Kuh"], ["Maler", "Messer", "Milch", "Mond", "Mund", "Mütze?"]];
+        const K4 = [["Schaf", "Schal", "Schere", "Schiff", "Schule", "Schnee", "Schuh"], ["Bank", "Banane", "Ball", "Bad", "Bauch", "Baum", "Bach"], ["Stern", "Stein", "Stift", "Stuhl", "Stadt", "Stock"], ["Kater", "Katze", "Kamm", "Kanu", "Kasse", "Karte"]];
+        for (let i = 0; i < 2; i++) {
+            const n = k <= 2 ? 4 : 5;
+            let l = k <= 2 ? mische(K2).slice(0, n) : mische(pick(k === 3 ? K3 : K4).filter(w => !/\?/.test(w))).slice(0, n);
+            const sortiert = l.slice().sort((a, b) => a.localeCompare(b, "de"));
+            const f = reg(R, KZ(sortiert, "wort")); f.gemischt = mischeAnders(sortiert);
+            R.reihen.push({ f });
+        }
+        return R;
+    }
+    function macheDeZeiten(k) {
+        const R = mitListe({ typ: "de_zeiten", zeilen: [] });
+        mische(VB_REG.slice(0, 8)).slice(0, 2).concat(mische(VB_STARK.concat(["singen", "trinken", "schreiben", "gehen", "kommen"])).slice(0, 2)).forEach(inf => {
+            const d = VB[inf], sp = [inf, d[1], d[2], d[4] + " " + d[3]];
+            const leer = k <= 3 ? [2, 3] : mische([1, 2, 3]).slice(0, 2);
+            R.zeilen.push({ felder: sp.map((x, i) => i === 0 || !leer.includes(i) ? Object.assign(TX(x), { gegeben: true }) : reg(R, TX(x))) });
+        });
+        return R;
+    }
+    const DE_MACHER = { de_finden: macheDeFinden, de_grundform: macheDeGrundform, de_tabelle: macheDeTabelle, de_stamm: macheDeStamm, de_abc: macheDeAbc, de_zeiten: macheDeZeiten };
+    function inhaltDe(R) {
+        const t = R.typ;
+        if (t === "de_finden") return `<div class="rr-raster1">${R.saetze.map(x => `<div class="rr-karte rr-satzwahl">${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">Das Verb sagt, was jemand tut. Tippe es an!</p>`;
+        if (t === "de_grundform") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile"><span class="rr-term">${esc(z.text)}</span><span class="rr-op">→</span>${txtFeld(z.f)}</div>`).join("")}</div><p class="rr-tipp">Die Grundform passt zu „wir“: wir lauf<b>en</b> → laufen.</p>`;
+        if (t === "de_tabelle") return R.tafeln.map(T => `<div class="rr-karte rr-konj"><b class="rr-konjkopf">${esc(T.inf)}</b><table>${T.zeilen.map(z => `<tr><td>${z.p}</td><td>${txtFeld(z.f)}</td></tr>`).join("")}</table></div>`).join("") + `<p class="rr-tipp">ich -e · du -st · er/sie/es -t · wir -en · ihr -t · sie -en</p>`;
+        if (t === "de_stamm") return `<div class="rr-raster1">${R.woerter.map(w => `<div class="rr-karte"><div class="rr-de">${esc(w.p)} … (${esc(w.inf)})</div><div class="rr-schlange">${w.form.split("").map((c, i) => `<span class="rr-sl" data-i="${w.start + i}">${c}</span>`).join("")}</div></div>`).join("")}</div><p class="rr-tipp">✂️ Tippe auf den <b>letzten Buchstaben des Wortstamms</b>. Der Rest ist die Endung.</p>`;
+        if (t === "de_abc") return `<div class="rr-raster1">${R.reihen.map(x => `<div class="rr-karte">${kachelHtml2(x.f)}</div>`).join("")}</div><p class="rr-tipp">${S.k <= 2 ? "Schau auf den ersten Buchstaben." : "Gleicher Anfang? Dann entscheidet der nächste Buchstabe."}</p>`;
+        if (t === "de_zeiten") return `<div class="rr-raster1">${R.zeilen.map(z => `<div class="rr-karte rr-zeitkarte"><b class="rr-konjkopf">${esc(z.felder[0].soll)}</b>${[["jetzt", 1], ["Präteritum", 2], ["Perfekt", 3]].map(([n, i]) => `<div class="rr-zeitzeile"><span>${n}:</span><span>er</span>${txtFeld(z.felder[i])}</div>`).join("")}</div>`).join("")}</div>`;
+        return "";
+    }
+    const START_DE = { de_finden: "Welches Wort ist das Verb?", de_grundform: "Wie heißt die Grundform?", de_tabelle: "Fülle die Tabelle aus: Wie heißt das Verb bei ich, du, er …?", de_stamm: "Wo hört der Wortstamm auf?", de_abc: "Tippe die Wörter nach dem ABC an.", de_zeiten: "Trag die fehlenden Zeitformen ein." };
+    function tippDe(f) {
+        const R = S.R, t = R.typ;
+        if (t === "de_stamm") { const w = R.woerter.find(x => x.f === f); return `Die Grundform heißt „${w.inf}“. Nimm -en weg: ${f.soll}.`; }
+        if (t === "de_abc") return `Als Nächstes kommt das Wort mit „${f.tokens[f.pos].slice(0, S.k <= 2 ? 1 : 3)}…“.`;
+        if (t === "de_grundform") return `Sag es mit „wir“: wir ${f.soll}.`;
+        if (t === "de_tabelle") return "Endungen: ich -e, du -st, er -t, wir -en, ihr -t, sie -en. Achtung bei laufen, lesen, essen …";
+        if (t === "de_zeiten") return "Präteritum: -te oder neuer Stamm (lief). Perfekt: hat/ist + ge…";
+        if (t === "de_finden") return "Frag: Was tut jemand? Das Wort ist das Verb.";
+        return "Schau genau hin.";
+    }
+
     const EN_MACHER = { en_bild: macheEnBild, en_salat: macheEnSalat, en_luecke: macheEnLuecke, en_schlange: macheEnSchlange, en_fremd: macheEnFremd, en_satz: macheEnSatz, en_formen: macheEnFormen, en_puzzle: macheEnPuzzle, en_loesung: macheEnLoesung, en_kreuz: macheEnKreuz };
 
     // ---------- Darstellung ----------
@@ -792,6 +919,7 @@
 
     function macheRaetsel(typ, k, nr) {
         if (EN_MACHER[typ]) return EN_MACHER[typ](k);
+        if (DE_MACHER[typ]) return DE_MACHER[typ](k);
         const NEU = { tafel: macheTafel, pfeile: machePfeile, nachbar: macheNachbar, zehner: macheZehner, vergleich: macheVergleich, punkte: machePunkte, reihe: macheReihe, hundert: macheHundert, familie: macheFamilie, geld: macheGeld, uhr: macheUhr, strahl: macheStrahl, magisch: macheMagisch, stellen: macheStellen, rest: macheRest, malkreuz: macheMalkreuz, denken: macheDenken, ueberschlag: macheUeberschlag };
         if (typ === "million") return Object.assign(macheStellen(4), { typ: "million" });
         if (NEU[typ]) return NEU[typ](k);
@@ -853,10 +981,12 @@
             vokLaden(); setTimeout(() => { if (!S && fach === "en" && $("view-raetsel") && !$("view-raetsel").classList.contains("hidden")) start(); }, 700);
             return;
         }
-        const STU = EN ? VK : STUFEN, KT = EN ? VOK_KLASSEN : KLASSEN_TYPEN, NEU = EN ? {} : NEU_IN;
-        const d = daten(), offen = offeneRaetsel(spieler()).filter(t => istEn(t.id.split("~")[0]) === EN);
+        const DE = fach === "de";
+        const STU = EN ? VK : DE ? DK : STUFEN, KT = EN ? VOK_KLASSEN : DE ? DE_KLASSEN : KLASSEN_TYPEN, NEU = EN || DE ? {} : NEU_IN;
+        if (!KT[klasse]) klasse = DE ? 2 : 1;
+        const d = daten(), offen = offeneRaetsel(spieler()).filter(t => fachVon(t.id.split("~")[0]) === fach);
         const karte = (id) => { const T = TYPEN[id], st = d.sterne[id + "_" + klasse] || 0; return `<button class="rr-typ" style="--f:${T.farbe}" onclick="Raetsel.runde('${id}')"><span class="rr-typ-icon">${T.icon}</span><b>${T.name}</b><small>${T.text}</small><span class="rr-st">${"★".repeat(st)}${"☆".repeat(3 - st)}</span></button>`; };
-        root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>${EN ? "🔤 Vokabel-Rätsel" : "🧩 Rechen-Rätsel"}</h2></div>
+        root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>${EN ? "🔤 Vokabel-Rätsel" : DE ? "✏️ Deutsch-Rätsel" : "🧩 Rechen-Rätsel"}</h2></div>
 <div class="rr-inhalt">
 ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>${offen.map(t => `<button onclick="rrStartAufgabe('${esc(t.id)}')">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1} ▶</button>`).join("")}</div>` : ""}
 <div class="rr-klassen${EN ? " en" : ""}">${Object.keys(STU).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${EN ? (+k === klasse ? "Klasse " + k : k) : STU[k]}</button>`).join("")}</div>
@@ -888,6 +1018,7 @@ ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>$
         : f.gegeben ? `<span class="rr-fix ${cls || ""}"${breite(f)}>${zahl(f.soll)}</span>` : `<input class="rr-in ${cls || ""}" data-f="${f.id}" inputmode="numeric" autocomplete="off" maxlength="${String(f.soll).length + 1}" aria-label="Zahl eintragen"${breite(f)}>`;
     function inhaltHtml(R) {
         if (/^en_/.test(R.typ)) return inhaltEn(R);
+        if (/^de_/.test(R.typ)) return inhaltDe(R);
         const NEUH = inhaltNeu(R); if (NEUH) return NEUH;
         if (R.typ === "luecke") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile">${feld(z.a)}<span class="rr-op">${OPZ[z.op]}</span>${feld(z.b)}<span class="rr-op">=</span>${feld(z.c)}</div>`).join("")}</div>`;
         if (R.typ === "koffer") return `<div class="rr-koffer"><div class="rr-griff"></div><div class="rr-schild">${zahl(R.T)}</div><div class="rr-koffer-innen">${R.teile.map((t, i) => `<div class="rr-fach ${i % 2 ? "oval" : ""}">${feld(t.a)}<span class="rr-op">${OPZ[t.op]}</span>${feld(t.b)}</div>`).join("")}
@@ -947,6 +1078,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     }
     function startTipp(R) {
         if (START_EN[R.typ]) return START_EN[R.typ];
+        if (START_DE[R.typ]) return START_DE[R.typ];
         const NEUT = { tafel: "Trag die fehlenden Zahlen in die Tafel ein.", pfeile: "Folge den Pfeilen Schritt für Schritt.", nachbar: "Welche Zahl hat diese Nachbarn auf der Tafel?", zehner: "Wie viele fehlen bis zur vollen Zahl? Schau ins Zehnerfeld.", vergleich: "Tippe auf <, = oder >. Das Maul frisst immer die größere Zahl! 🐊", punkte: "Wie viele Punkte sind es zusammen?", reihe: "Finde die Regel: Um wie viel wird es immer mehr oder weniger?", hundert: "Ergänze die Ausschnitte der Hundertertafel.", familie: "Aus drei Zahlen werden vier Aufgaben.", geld: "Zähle erst die großen Scheine und Münzen, dann die kleinen.", uhr: "Wie spät ist es? Erst die Stunde, dann die Minuten.", strahl: "Wie groß ist ein Schritt zwischen zwei Strichen?", magisch: "Fang mit einer Reihe an, in der nur eine Zahl fehlt.", stellen: "Jedes Plättchen zählt so viel wie seine Spalte.", million: "Jede Stelle hat ihren Platz: HT ZT T H Z E.", rest: "Wie oft passt die Zahl hinein? Was bleibt übrig?", malkreuz: "Zerlege die Zahl und nimm jeden Teil einzeln mal.", denken: "Rechne rückwärts!", ueberschlag: "Runde und überschlage – welches Ergebnis ist möglich?" }[R.typ];
         if (NEUT) return NEUT;
         return { luecke: "Finde die fehlende Zahl. Tipp: Die Umkehraufgabe hilft!", koffer: "Ergänze die Aufgaben so, dass das Ergebnis auf dem Schild herauskommt.", tabelle: "Rechne die Zahl links mit der Zahl oben.", wort: "Rechne – das Schild mit deinem Ergebnis verrät den Buchstaben.", mauer: "Fang dort an, wo du zwei Zahlen schon kennst.", dreieck: "Fang bei einer Seite an, bei der du zwei Zahlen kennst.", kette: R.rueck ? "Rechne von hinten nach vorne – aus Plus wird Minus." : "Rechne Schritt für Schritt von links nach rechts.", haus: "Welche Zahl fehlt bis zur Dachzahl?" }[R.typ];
@@ -1039,8 +1171,10 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         }
     }
     function schlangeKlick(el) {
-        if (!S || S.gesperrt || S.R.typ !== "en_schlange") return;
-        const i = +el.dataset.i, f = S.R.liste.find(x => !x.ok); if (!f || i < f.start) return;
+        if (!S || S.gesperrt || (S.R.typ !== "en_schlange" && S.R.typ !== "de_stamm")) return;
+        const i = +el.dataset.i;
+        const f = S.R.typ === "de_stamm" ? (() => { const w = S.R.woerter.find(x => i >= x.start && i < x.start + x.form.length); return w && !w.f.ok ? w.f : null; })() : S.R.liste.find(x => !x.ok);
+        if (!f || i < f.start) return;
         const fertig = () => {
             f.ok = true; sfx("correct");
             const farbe = ["#e66a6a", "#5b8def", "#58b487", "#d9a400", "#8f7cf0"][S.R.liste.indexOf(f) % 5];
@@ -1088,10 +1222,12 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (schnell) { S.raten++; S.rateFolge++; } else S.rateFolge = 0;
         if (S.rateFolge >= 3) { S.rateFolge = 0; try { if (typeof lernzeitRaten === "function") lernzeitRaten("view-raetsel", 3); } catch (x) { } blase("🎲 Nicht raten! Überleg erst in Ruhe.", "warn"); }
         if (S.fehler[f.id] >= 2) { f.ok = true; f.hilfe = true; S.hilfenR++; S.hilfen++; const r2 = [...box.querySelectorAll("button")].find(x => x.dataset.o === String(f.soll)); if (r2) r2.classList.add("an", "hilfe"); box.querySelectorAll("button").forEach(x => x.disabled = true); blase(`Richtig wäre <b>${esc(f.soll)}</b> gewesen. ${f.soll === "<" || f.soll === ">" ? "Das Krokodil-Maul frisst die größere Zahl!" : ""}`, "tipp"); nachOk(f); pruefeFertig(); }
+        else if (S.R.typ === "de_finden") blase("Noch nicht – frag: Was tut jemand? 🤔", "warn");
         else blase("Noch nicht – " + (/^en_/.test(S.R.typ) ? (S.R.typ === "en_fremd" ? "welche drei Wörter gehören zu einem Thema?" : "sprich das Wort leise vor.") : S.R.typ === "ueberschlag" ? "runde die Zahlen und überschlage!" : "rechne beide Seiten aus und vergleiche."), "warn");
     }
     function tippFuer(f) {
         const R = S.R;
+        if (/^de_/.test(R.typ)) return tippDe(f);
         if (/^en_/.test(R.typ)) return tippEn(f);
         const NT = { tafel: "Schau auf die Zahl links daneben (+1) oder darüber (+10).", pfeile: "Rechne jeden Pfeil einzeln: → +1, ← −1, ↓ +10, ↑ −10.", nachbar: "Steht die Zahl über dir, rechnest du +10. Steht sie links, rechnest du +1.", zehner: "Zähle die leeren Kreise im Zehnerfeld.", punkte: "Zähle in Fünfer-Päckchen: 5, 10, 15 …", reihe: "Schau, wie viel zwischen zwei Zahlen liegt – das ist die Regel.", hundert: "Rechts +1, links −1, unten +10, oben −10.", familie: "Plus und Minus (oder Mal und Geteilt) gehören zusammen: Umkehraufgabe!", geld: "100 ct sind 1 €. Zähle von den großen zu den kleinen.", uhr: "Der kurze Zeiger zeigt die Stunde. Steht der lange auf der 3, sind es 15 Minuten.", strahl: "Zähle die Striche vom Anfang bis zum Pfeil und nimm sie mal den Schritt.", magisch: "Suche eine Reihe mit zwei bekannten Zahlen: Summe minus die beiden.", stellen: "Zähle die Plättchen in jeder Spalte – das ist die Ziffer.", million: "Jede Spalte bekommt genau eine Ziffer, auch die 0.", rest: "Nimm das größte Vielfache, das noch hineinpasst.", malkreuz: "Jedes Feld: Zahl links mal Zahl oben. Am Ende alles zusammenzählen.", denken: "Fang beim Ergebnis an und mach jeden Schritt rückgängig." }[R.typ];
         if (NT) return NT;
@@ -1276,6 +1412,18 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-etage{position:relative}
 #view-raetsel .rr-etage::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2.5px solid var(--k)}
 @media (max-width:360px){#view-raetsel .rr-in,#view-raetsel .rr-fix{width:56px;font-size:1.2rem}#view-raetsel .rr-stein{width:66px}#view-raetsel .rr-stein .rr-in,#view-raetsel .rr-stein .rr-fix{width:56px}}
+#view-raetsel .rr-satzwahl .rr-wahl{flex-wrap:wrap;justify-content:center;gap:6px}
+#view-raetsel .rr-satzwahl .rr-wahl button{width:auto;min-width:0;padding:0 12px;font-size:1.1rem;text-transform:none;border-style:solid;border-color:#c9b9a8}
+#view-raetsel .rr-konj{align-items:stretch}
+#view-raetsel .rr-zeitzeile{display:grid;grid-template-columns:92px 26px 1fr;align-items:center;gap:4px;width:100%;font-weight:800}
+#view-raetsel .rr-zeitzeile .rr-txtfix{justify-content:flex-start;white-space:nowrap}
+#view-raetsel .rr-zeitzeile span:first-child{color:#6b5a55;font-size:.9rem}
+#view-raetsel .rr-zeitzeile .rr-in.rr-txt,#view-raetsel .rr-zeitzeile .rr-txtfix{width:100%!important;margin:0;text-align:left;padding-left:8px}
+#view-raetsel .rr-konjkopf{text-align:center;font-size:1.3rem;color:var(--f)}
+#view-raetsel .rr-konj table{border-collapse:collapse;width:100%}
+#view-raetsel .rr-konj td{padding:4px 6px;font-weight:800;border-bottom:1.5px dashed rgba(61,43,41,.2)}
+#view-raetsel .rr-konj td:first-child{width:90px;color:#6b5a55}
+#view-raetsel .rr-konj .rr-in.rr-txt{width:100%!important;margin:0}
 #view-raetsel .rr-tafelknopf{display:block;margin:12px auto 0;padding:10px 18px;border-radius:14px;border:2.5px solid var(--k);background:#fff;font-weight:900;font-size:1rem;color:var(--k);box-shadow:0 3px 0 var(--f);cursor:pointer}
 #view-raetsel .rr-tafelfenster{position:fixed;inset:0;z-index:300;background:rgba(30,20,18,.55);display:flex;align-items:center;justify-content:center;padding:12px}
 #view-raetsel .rr-tafelbox{background:#fff8ec;border:3px solid var(--k);border-radius:20px;padding:12px;width:100%;max-width:460px}
@@ -1449,10 +1597,11 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     }
     function oeffne(fa) {
         einbauen();
-        fach = fa === "en" ? "en" : "mathe";
+        fach = fa === "en" ? "en" : fa === "de" ? "de" : "mathe";
         if (fach === "en") vokLaden();
         const v = document.querySelector(".view:not(.hidden)"); if (v && v.id && v.id !== "view-raetsel") zurueckZu = v.id.replace(/^view-/, "");
-        const p = spieler(); const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) klasse = Math.max(1, Math.min(fach === "en" ? 10 : 4, g)); else if (klasse > 4 && fach !== "en") klasse = 4;
+        const p = spieler(); const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) klasse = Math.max(fach === "de" ? 2 : 1, Math.min(fach === "en" ? 10 : 4, g)); else if (klasse > 4 && fach !== "en") klasse = 4;
+        if (fach === "de" && klasse < 2) klasse = 2;
         if (typeof switchView === "function") switchView("raetsel");
         try { window.scrollTo(0, 0); } catch (x) { }
         start();
@@ -1469,7 +1618,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (t.erledigt >= (t.runden || 1)) {
             p.pendingRaetsel = liste.filter(x => x !== t);
             p.rrNotices = [{ id: t.id, title: t.title, at: Date.now(), sterne, seen: false }].concat(p.rrNotices || []).slice(0, 8);
-            if (typeof showToast === "function") showToast(istEn(typ) ? "✅ Vokabel-Rätsel-Aufgabe erledigt!" : "✅ Rechen-Rätsel-Aufgabe erledigt!", "success");
+            if (typeof showToast === "function") showToast(istEn(typ) ? "✅ Vokabel-Rätsel-Aufgabe erledigt!" : fachVon(typ) === "de" ? "✅ Deutsch-Rätsel-Aufgabe erledigt!" : "✅ Rechen-Rätsel-Aufgabe erledigt!", "success");
             try { if (typeof addZeit === "function") addZeit(5); } catch (x) { }
         } else if (typeof showToast === "function") showToast(`🧩 Noch ${(t.runden || 1) - t.erledigt} Runde(n) für deine Aufgabe`, "info");
         speichern();
@@ -1477,9 +1626,9 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     }
     function rrStartAufgabe(id) {
         const [typ, k] = String(id).split("~");
-        const en = istEn(typ);
-        if (!typListe(typ).length) return oeffne(en ? "en" : "");
-        oeffne(en ? "en" : ""); klasse = +k || klasse;
+        const en = istEn(typ), fa = fachVon(typ);
+        if (!typListe(typ).length) return oeffne(fa);
+        oeffne(fa); klasse = +k || klasse;
         if (en && !vokDB()) { const warte = (n) => { if (vokDB()) return runde(typ); if (n > 0) setTimeout(() => warte(n - 1), 500); }; return warte(20); }
         runde(typ);
     }
@@ -1505,7 +1654,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         return title;
     }
     window.raetselZuweisen = zuweisen;
-    window.RAETSEL_TYPEN = Object.keys(TYPEN).map(id => TYPEN[id].fach === "en" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "en", klassen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => VOK_KLASSEN[k].includes(id)) }) : ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "mathe", klassen: [1, 2, 3, 4].filter(k => KLASSEN_TYPEN[k].includes(id)) }));
+    window.RAETSEL_TYPEN = Object.keys(TYPEN).map(id => TYPEN[id].fach === "de" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "de", klassen: [2, 3, 4].filter(k => DE_KLASSEN[k].includes(id)) }) : TYPEN[id].fach === "en" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "en", klassen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => VOK_KLASSEN[k].includes(id)) }) : ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "mathe", klassen: [1, 2, 3, 4].filter(k => KLASSEN_TYPEN[k].includes(id)) }));
     window.VOK_KLASSEN = VOK_KLASSEN;
     window.RAETSEL_KLASSEN = KLASSEN_TYPEN;
     window.raetselTitel = titelVon;

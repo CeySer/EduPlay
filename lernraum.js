@@ -8,16 +8,17 @@
     "use strict";
     const $ = (id) => document.getElementById(id);
     const spieler = () => (typeof currentPlayer !== "undefined" && currentPlayer) ? currentPlayer : null;
-    const rrAnz = (p, en) => (Array.isArray(p.pendingRaetsel) ? p.pendingRaetsel : []).filter(t => t && t.id && /^en_/.test(String(t.id)) === en).length;
+    const rrAnz = (p, fach) => (Array.isArray(p.pendingRaetsel) ? p.pendingRaetsel : []).filter(t => { if (!t || !t.id) return false; const f = /^en_/.test(String(t.id)) ? "en" : /^de_/.test(String(t.id)) ? "de" : "mathe"; return f === (fach === true ? "en" : fach === false ? "mathe" : fach); }).length;
     const anz = (l) => Array.isArray(l) ? l.filter(Boolean).length : (l ? 1 : 0);
     const KACHEL = "w-full flex items-center gap-4 p-5 rounded-2xl text-white text-left shadow-lg transition hover:scale-[1.02]";
 
     const BEREICHE = {
         kurse: {
-            titel: "Kurse & Videos", icon: "📚", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", text: "Neues lernen – Schritt für Schritt und mit Erklärvideos",
+            titel: "Kurse & Videos", icon: "📚", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", text: "Kurse, Erklärvideos und Deutsch-Rätsel",
             teile: [
                 { icon: "🎓", name: "Kurse", text: "Lernpfade mit Lektionen und Test", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", los: () => window.showKurse && showKurse(), offen: p => anz(p.pendingKurse) + anz(p.pendingKurs) + anz(p.pendingLessons) + anz(p.pendingLesson) },
-                { icon: "🎬", name: "Videos", text: "Kurze Erklärvideos zu vielen Themen", farbe: "linear-gradient(140deg,#ec4899,#f43f5e)", los: () => window.showVideos && showVideos() }
+                { icon: "🎬", name: "Videos", text: "Kurze Erklärvideos zu vielen Themen", farbe: "linear-gradient(140deg,#ec4899,#f43f5e)", los: () => window.showVideos && showVideos() },
+                { icon: "✏️", name: "Deutsch-Rätsel", text: "Verben, Wortstamm, Personalformen, ABC (Kl. 2–4)", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") }
             ]
         },
         rechnen: {
@@ -37,7 +38,7 @@
             ]
         }
     };
-    const KINDER = { kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel"] };
+    const KINDER = { kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video", "raetsel"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel"] };
     let hub = null;   // Bereich, aus dem das Kind gerade kommt
 
     function offenGesamt(id) {

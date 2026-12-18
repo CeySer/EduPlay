@@ -109,6 +109,7 @@
         "lektionen_k6_neu_mathe.js?v=1",
         "lektionen_k6_neu_deutsch.js?v=1",
         "lektionen_k6_neu_englisch.js?v=1",
+        "lektionen_verben_k2k4.js?v=1",
         "lektionen_zusammenlegen.js?v=1"
     ];
 

@@ -3328,7 +3328,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
 #view-haus .t-zzz{font-size:36px;font-weight:900;color:#8fb3ff;-webkit-text-stroke:1.5px #3d2b29}
 #view-haus .t-emo{font-size:32px}
 #view-haus .t-emo.gross{font-size:48px}
-#view-haus .mh-sprech{position:absolute;z-index:7100;transform:translate(-50%,-100%);background:#fff;border:3px solid #3d2b29;border-radius:16px;padding:6px 12px;font-weight:900;font-size:clamp(12px,1.6vw,18px);color:#3d2b29;white-space:nowrap;pointer-events:none;animation:mh-sprechAnim 1.9s ease-out both}
+#view-haus .mh-sprech{position:absolute;z-index:9100;transform:translate(-50%,-100%);background:#fff;border:3px solid #3d2b29;border-radius:16px;padding:6px 12px;font-weight:900;font-size:clamp(12px,1.6vw,18px);color:#3d2b29;white-space:nowrap;pointer-events:none;animation:mh-sprechAnim 1.9s ease-out both}
 #view-haus .mh-sprech::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#3d2b29}
 @keyframes mh-sprechAnim{0%{opacity:0;transform:translate(-50%,-80%) scale(.6)}12%{opacity:1;transform:translate(-50%,-100%) scale(1.05)}20%{transform:translate(-50%,-100%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-115%)}}
 #view-haus .mh-toastmeldung{position:fixed;left:50%;top:64px;z-index:9000;transform:translate(-50%,-30px);opacity:0;background:#3d2b29;color:#fff;border-radius:14px;padding:8px 16px;font-weight:800;font-size:14px;pointer-events:none;transition:all .3s;max-width:90vw;text-align:center}
@@ -4126,7 +4126,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         w.style.left = (Math.min(W - 70, Math.max(70, o.x)) / W * 100) + "%";
         if (o.y - h < 150) { w.style.top = (Math.min(H - 60, o.y) / H * 100) + "%"; w.style.transform = "translate(-50%, 12%)"; }
         else w.style.top = ((o.y - h) / H * 100) + "%";
-        w.innerHTML = (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Spiegeln" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
+        w.innerHTML = (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
         $("mh-buehne").appendChild(w);
     }
     function istAn(o) { const k = KAT[o.id]; if (!k || !k.schalt) return true; return o.an === undefined ? !k.startAus : !!o.an; }
@@ -4288,7 +4288,10 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
     function sprechblase(o, text) {
         const b = $("mh-buehne"), k = KAT[o.id]; if (!b || !k || !text) return;
         const s = tiefe(o), n = document.createElement("div"); n.className = "mh-sprech"; n.textContent = text;
-        n.style.left = (Math.min(W - 120, Math.max(120, o.x)) / W * 100) + "%"; n.style.top = (Math.max(30, o.y - (k.h + (k.oben || 0)) * s - 14) / H * 100) + "%";
+        n.style.left = (Math.min(W - 120, Math.max(120, o.x)) / W * 100) + "%";
+        // Ist der Gegenstand ausgewählt, steht dort die Werkzeugleiste – Blase darüber, sonst darunter
+        let y = o.y - (k.h + (k.oben || 0)) * s - 14; if (o.u === auswahl) { y -= 64; if (y < 40) y = Math.min(H - 8, o.y + 60); }
+        n.style.top = (Math.max(30, y) / H * 100) + "%";
         b.appendChild(n); setTimeout(() => n.remove(), 1900);
     }
     function elVon(o) { return document.querySelector(`#view-haus .mh-obj[data-u="${o.u}"]`); }

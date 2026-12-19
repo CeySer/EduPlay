@@ -786,7 +786,7 @@
         laufen: ["läufst", "läuft", "lief", "gelaufen", "ist", "lauf", "schnell"], fahren: ["fährst", "fährt", "fuhr", "gefahren", "ist", "fahr", "Rad"],
         lesen: ["liest", "liest", "las", "gelesen", "hat", "les", "ein Buch"], essen: ["isst", "isst", "aß", "gegessen", "hat", "ess", "einen Apfel"],
         sehen: ["siehst", "sieht", "sah", "gesehen", "hat", "seh", "einen Vogel"], schlafen: ["schläfst", "schläft", "schlief", "geschlafen", "hat", "schlaf", "lange"],
-        geben: ["gibst", "gibt", "gab", "gegeben", "hat", "geb", "dir den Ball"], helfen: ["hilfst", "hilft", "half", "geholfen", "hat", "helf", "Papa"]
+        geben: ["gibst", "gibt", "gab", "gegeben", "hat", "geb", "Oma den Ball"], helfen: ["hilfst", "hilft", "half", "geholfen", "hat", "helf", "Papa"]
     };
     const VB_REG = ["spielen", "malen", "kochen", "bauen", "kaufen", "hören", "suchen", "lernen", "lachen", "winken", "trinken", "singen", "schreiben", "springen", "gehen", "kommen"];
     const VB_STARK = ["laufen", "fahren", "lesen", "essen", "sehen", "schlafen", "geben", "helfen"];
@@ -803,14 +803,25 @@
     };
     const DK = { 2: "Klasse 2", 3: "Klasse 3", 4: "Klasse 4" };
     function verbPool(k) { return k <= 2 ? VB_REG.concat(mische(VB_STARK).slice(0, 3)) : VB_REG.concat(VB_STARK); }
+    // Verb-Detektiv: Verb steht mal vorne (Frage), mal in der Mitte (Zeit/Ort vorne), ab Kl. 3 auch zwei Verben (Modalverb, Perfekt)
+    const ZEITORT = ["Im Garten", "Nach der Schule", "Am Abend", "Jeden Tag", "In der Pause", "Am Wochenende", "Heute", "Morgen früh"];
+    const MODAL = { koennen: { ich: "kann", du: "kannst", er: "kann", wir: "können", ihr: "könnt", sie: "können" }, wollen: { ich: "will", du: "willst", er: "will", wir: "wollen", ihr: "wollt", sie: "wollen" }, muessen: { ich: "muss", du: "musst", er: "muss", wir: "müssen", ihr: "müsst", sie: "müssen" } };
+    const HILF = { hat: { ich: "habe", du: "hast", er: "hat", wir: "haben", ihr: "habt", sie: "haben" }, ist: { ich: "bin", du: "bist", er: "ist", wir: "sind", ihr: "seid", sie: "sind" } };
+    const kleinSubj = (w) => ["Ich", "Du", "Wir", "Ihr"].includes(w) ? w.toLowerCase() : w.replace(/^Die /, "die ");
     function macheDeFinden(k) {
         const R = mitListe({ typ: "de_finden", saetze: [] });
+        const muster = mische(k <= 2 ? ["normal", "vorne", "vorne", "frage", "frage"] : k === 3 ? ["vorne", "frage", "modal", "perfekt", "praet"] : ["frage", "modal", "perfekt", "modal", "vorne"]);
         mische(verbPool(k)).slice(0, 5).forEach((inf, i) => {
-            const [wer, p] = pick(SUBJ), vergangen = k >= 3 && i % 2 === 1;
-            const form = vergangen ? (p === "er" ? VB[inf][2] : null) : vbForm(inf, p);
-            const [w2, form2] = form ? [wer, form] : ["Mama", VB[inf][2]];
-            const woerter = (w2 + " " + form2 + " " + VB[inf][6]).split(" ");
-            R.saetze.push({ inf, f: reg(R, W(form2, woerter)) });
+            let [wer, p] = pick(SUBJ); const m = muster[i], erg = VB[inf][6];
+            let woerter, soll, mehr = null;
+            if (m === "praet") { [wer, p] = pick(SUBJ.filter(x => x[1] === "er")); soll = VB[inf][2]; woerter = [...pick(ZEITORT).split(" "), soll, ...kleinSubj(wer).split(" "), ...erg.split(" ")]; }
+            else if (m === "vorne") { soll = vbForm(inf, p); woerter = [...pick(ZEITORT).split(" "), soll, ...kleinSubj(wer).split(" "), ...erg.split(" ")]; }
+            else if (m === "frage") { const v = vbForm(inf, p); soll = v[0].toUpperCase() + v.slice(1); const rest = [...kleinSubj(wer).split(" "), ...erg.split(" ")]; rest[rest.length - 1] += "?"; woerter = [soll, ...rest]; }
+            else if (m === "modal") { const mv = MODAL[pick(Object.keys(MODAL))][p] || "kann"; soll = mv; mehr = [mv, inf]; woerter = [...wer.split(" "), mv, ...erg.split(" "), inf]; }
+            else if (m === "perfekt") { const hv = HILF[VB[inf][4]][p]; soll = hv; mehr = [hv, VB[inf][3]]; woerter = [...wer.split(" "), hv, ...erg.split(" "), VB[inf][3]]; }
+            else { soll = vbForm(inf, p); woerter = [...wer.split(" "), soll, ...erg.split(" ")]; }
+            const f = reg(R, W(soll, woerter)); if (mehr) f.mehr = mehr;
+            R.saetze.push({ inf, f, zwei: !!mehr });
         });
         return R;
     }
@@ -874,7 +885,7 @@
     const DE_MACHER = { de_finden: macheDeFinden, de_grundform: macheDeGrundform, de_tabelle: macheDeTabelle, de_stamm: macheDeStamm, de_abc: macheDeAbc, de_zeiten: macheDeZeiten };
     function inhaltDe(R) {
         const t = R.typ;
-        if (t === "de_finden") return `<div class="rr-raster1">${R.saetze.map(x => `<div class="rr-karte rr-satzwahl">${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">Das Verb sagt, was jemand tut. Tippe es an!</p>`;
+        if (t === "de_finden") return `<div class="rr-raster1">${R.saetze.map(x => `<div class="rr-karte rr-satzwahl">${x.zwei ? `<b class="rr-zwei">🔍🔍 Hier stecken 2 Verben!</b>` : ""}${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">Das Verb sagt, was jemand tut. Achtung: Es steht nicht immer an derselben Stelle!</p>`;
         if (t === "de_grundform") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile${z.f.wahl ? " rr-zeile-wahl" : ""}"><span class="rr-term">${esc(z.text)}</span><span class="rr-op">→</span>${z.f.wahl ? feld(z.f) : txtFeld(z.f)}</div>`).join("")}</div><p class="rr-tipp">Die Grundform passt zu „wir“: wir lauf<b>en</b> → laufen.</p>`;
         if (t === "de_tabelle") return R.tafeln.map(T => `<div class="rr-karte rr-konj"><b class="rr-konjkopf">${esc(T.inf)}</b><table>${T.zeilen.map(z => `<tr><td>${z.p}</td><td>${z.f.wahl ? feld(z.f) : txtFeld(z.f)}</td></tr>`).join("")}</table></div>`).join("") + `<p class="rr-tipp">ich -e · du -st · er/sie/es -t · wir -en · ihr -t · sie -en</p>`;
         if (t === "de_stamm") return `<div class="rr-raster1">${R.woerter.map(w => `<div class="rr-karte"><div class="rr-de">${esc(w.p)} … (${esc(w.inf)})</div><div class="rr-schlange">${w.form.split("").map((c, i) => `<span class="rr-sl" data-i="${w.start + i}">${c}</span>`).join("")}</div></div>`).join("")}</div><p class="rr-tipp">✂️ Tippe auf den <b>letzten Buchstaben des Wortstamms</b>. Der Rest ist die Endung.</p>`;
@@ -1344,6 +1355,7 @@
 #view-raetsel .rr-zeile-wahl .rr-wahl button{width:auto!important;min-width:0;padding:6px 12px;font-size:1.05rem}
 #view-raetsel .rr-konj .rr-wahl{display:flex;flex-wrap:nowrap;gap:3px}
 #view-raetsel .rr-konj .rr-wahl button{width:auto!important;min-width:0;padding:3px 6px;font-size:.85rem}
+#view-raetsel .rr-zwei{display:block;text-align:center;font-size:.85rem;color:#c2410c;margin-bottom:6px}
 #view-raetsel .rr-satzende{align-self:flex-end;font-weight:900;font-size:1.4rem;margin-left:-2px;padding-bottom:4px}
 #view-raetsel .rr-satzbau .rr-tok-ziel .rr-slot{min-width:46px}
 #view-raetsel .rr-satzloesung{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
@@ -1669,6 +1681,11 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     function wahlKlick(b) {
         if (!S || S.gesperrt) return;
         const box = b.closest(".rr-wahl"), f = findeFeld(box.dataset.w); if (!f || f.ok) return;
+        if (f.mehr && f.mehr.includes(b.dataset.o) && !(f.gef || []).includes(b.dataset.o)) {
+            (f.gef = f.gef || []).push(b.dataset.o); b.classList.add("an"); b.disabled = true; sfx("correct");
+            if (f.gef.length < f.mehr.length) { f.soll = f.mehr.find(x => !f.gef.includes(x)); blase("Super! In diesem Satz steckt noch ein zweites Verb. 🔍", "gut"); return; }
+            f.ok = true; box.classList.add("ok"); box.querySelectorAll("button").forEach(x => x.disabled = true); nachOk(f); pruefeFertig(); return;
+        }
         if (b.dataset.o === String(f.soll)) {
             f.ok = true; box.classList.add("ok"); b.classList.add("an"); sfx("correct");
             box.querySelectorAll("button").forEach(x => x.disabled = true);
@@ -1679,7 +1696,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         b.classList.add("falsch"); b.disabled = true;
         if (schnell) { S.raten++; S.rateFolge++; } else S.rateFolge = 0;
         if (S.rateFolge >= 3) { S.rateFolge = 0; try { if (typeof lernzeitRaten === "function") lernzeitRaten("view-raetsel", 3); } catch (x) { } blase("🎲 Nicht raten! Überleg erst in Ruhe.", "warn"); }
-        if (S.fehler[f.id] >= 2) { f.ok = true; f.hilfe = true; S.hilfenR++; S.hilfen++; const r2 = [...box.querySelectorAll("button")].find(x => x.dataset.o === String(f.soll)); if (r2) r2.classList.add("an", "hilfe"); box.querySelectorAll("button").forEach(x => x.disabled = true); blase(`Richtig wäre <b>${esc(f.soll)}</b> gewesen. ${f.soll === "<" || f.soll === ">" ? "Das Krokodil-Maul frisst die größere Zahl!" : ""}`, "tipp"); nachOk(f); pruefeFertig(); }
+        if (S.fehler[f.id] >= 2) { f.ok = true; f.hilfe = true; S.hilfenR++; S.hilfen++; [...box.querySelectorAll("button")].filter(x => (f.mehr || [String(f.soll)]).includes(x.dataset.o)).forEach(r2 => r2.classList.add("an", "hilfe")); box.querySelectorAll("button").forEach(x => x.disabled = true); blase(`Richtig wäre <b>${esc(f.soll)}</b> gewesen. ${f.soll === "<" || f.soll === ">" ? "Das Krokodil-Maul frisst die größere Zahl!" : ""}`, "tipp"); nachOk(f); pruefeFertig(); }
         else if (/^de_/.test(S.R.typ)) blase("Noch nicht – " + (S.R.typ === "de_finden" ? "frag: Was tut jemand? 🤔" : "schau noch mal genau hin. 🤔"), "warn");
         else blase("Noch nicht – " + (/^en_/.test(S.R.typ) ? (S.R.typ === "en_fremd" ? "welche drei Wörter gehören zu einem Thema?" : "sprich das Wort leise vor.") : S.R.typ === "ueberschlag" ? "runde die Zahlen und überschlage!" : "rechne beide Seiten aus und vergleiche."), "warn");
     }

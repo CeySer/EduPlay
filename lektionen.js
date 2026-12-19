@@ -17253,6 +17253,8 @@ function pruefeUndEmpfiehlKurs() {
 }
 
 function istLektionFreigeschaltet(lektion, liste) {
+    // Dez 2026: alle Lektionen frei – die Reihenfolge ist nur noch eine Empfehlung („Als Nächstes“)
+    if (lektion) return true;
     if (istLektionZugewiesen(lektion.id)) return true;
     if (istKursZugewiesen(lektion.kurs)) return true;
     if (istLektionAbgeschlossen(lektion.id)) return true;
@@ -17319,27 +17321,88 @@ function kursStufenFuerFach(fach) {
     return [...new Set(KURSE.filter(k => k.subject === fach).map(k => Number(k.grade)))].sort((a, b) => a - b);
 }
 
+// Kurs-Übersicht (Dez 2026): direkt die eigene Klasse, Fach-Reiter, „Weiter mit …“,
+// Lektionen klappen unter dem Kurs auf.
+let kursAuf = null;
+const KURS_FACH_KURZ = { mathe: "Mathe", deutsch: "Deutsch", englisch: "Englisch", sachunterricht: "Sachunterricht" };
+function kurseKlasse() {
+    const alle = [...new Set(KURSE.map(k => Number(k.grade)))].filter(Boolean).sort((a, b) => a - b);
+    if (currentKurseStufe && alle.includes(Number(currentKurseStufe))) return Number(currentKurseStufe);
+    const p = (typeof currentPlayer !== "undefined") ? currentPlayer : null;
+    let g = 0;
+    try { g = Number(typeof playerGrade === "function" ? playerGrade(p) : (p && (p.grade || p.klasse))) || 0; } catch (e) { g = Number(p && p.grade) || 0; }
+    if (!alle.length) return 0;
+    if (!alle.includes(g)) g = alle.reduce((b, x) => Math.abs(x - g) < Math.abs(b - g) ? x : b, alle[0]);
+    return g;
+}
+function naechsteLektion(kursId) {
+    return getLektionenForKurs(kursId).find(l => !l.locked && !istLektionAbgeschlossen(l.id)) || null;
+}
+function lektionButtonHtml(l, kurs, naechste) {
+    const fertig = istLektionAbgeschlossen(l.id), gesperrt = !!l.locked;
+    const catKey = "k" + kurs.grade + "_" + kurs.subject;
+    const schwelle = (typeof TOPIC_MIN_QUESTIONS !== "undefined") ? TOPIC_MIN_QUESTIONS : 8;
+    let wissenHinweis = "";
+    const topic = topicFuerLektion(l);
+    if (topic) {
+        const anzahl = (typeof questionsForTopic === "function") ? questionsForTopic(catKey, topic).length : 0;
+        if (anzahl >= schwelle) wissenHinweis = `<span class="block text-[10px] text-indigo-300 mt-0.5">🧠 ${anzahl} Fragen im Wissen-Modus</span>`;
+    }
+    const istNaechste = naechste && naechste.id === l.id;
+    return `<button type="button" ${gesperrt ? "disabled" : `onclick="openLektion('${l.id}')"`}
+        class="w-full flex items-center gap-3 p-3.5 rounded-2xl text-left transition ${gesperrt ? "opacity-50 cursor-not-allowed bg-white/5" : "bg-white/5 hover:bg-white/10"} border ${istNaechste ? "border-amber-400/70" : "border-white/10"}">
+        <span class="text-2xl shrink-0">${l.icon || "📘"}</span>
+        <span class="flex-1 min-w-0">
+            <span class="block font-black text-white text-sm">${l.title}</span>
+            <span class="block text-xs text-gray-400">${l.kurz || ""}</span>
+            ${istNaechste ? `<span class="inline-block mt-1 text-[10px] font-black text-amber-300">⭐ Als Nächstes</span>` : ""}
+            ${wissenHinweis}
+        </span>
+        <span class="text-lg shrink-0">${fertig ? "✅" : (gesperrt ? "🔒" : "▶️")}</span>
+    </button>`;
+}
 function showKurse() {
     const wrap = document.getElementById("kurse-liste");
     if (!wrap) return;
-
-    const vorhandeneFaecher = [...new Set(KURSE.map(k => k.subject))];
-    const faecher = [
-        ...KURS_FACH_ORDER.filter(f => vorhandeneFaecher.includes(f)),
-        ...vorhandeneFaecher.filter(f => !KURS_FACH_ORDER.includes(f))
-    ];
-    wrap.innerHTML = faecher.map(fach => {
-        const label = KURS_FACH_LABELS[fach] || { icon: "📘", label: fach };
-        const kurseImFach = KURSE.filter(k => k.subject === fach);
-        const lektionenImFach = kurseImFach.flatMap(k => getLektionenForKurs(k.id));
-        const fertig = lektionenImFach.filter(l => istLektionAbgeschlossen(l.id)).length;
-        const stufen = kursStufenFuerFach(fach);
-        const stufenText = klassenText(stufen);
-        const kurseText = `${kurseImFach.length} Kurs${kurseImFach.length === 1 ? "" : "e"}${stufenText ? " · " + stufenText : ""}`;
-        return kursButtonHtml(label.icon, label.label, kurseText, fertig, lektionenImFach.length, `openKursFach('${fach}')`);
-    }).join("");
+    const stufe = kurseKlasse();
+    currentKurseStufe = stufe;
+    const alleStufen = [...new Set(KURSE.map(k => Number(k.grade)))].filter(Boolean).sort((a, b) => a - b);
+    const inStufe = KURSE.filter(k => Number(k.grade) === stufe);
+    const vorhanden = [...new Set(inStufe.map(k => k.subject))];
+    const faecher = [...KURS_FACH_ORDER.filter(f => vorhanden.includes(f)), ...vorhanden.filter(f => !KURS_FACH_ORDER.includes(f))];
+    if (!faecher.includes(currentKurseFach)) currentKurseFach = faecher[0] || null;
+    const fach = currentKurseFach;
+    // „Weiter mit …“: angefangener Kurs der Klasse, aktuelles Fach zuerst
+    let weiter = null;
+    const sortiert = inStufe.slice().sort((a, b) => (a.subject === fach ? 0 : 1) - (b.subject === fach ? 0 : 1));
+    for (const k of sortiert) {
+        const ls = getLektionenForKurs(k.id), done = ls.filter(l => istLektionAbgeschlossen(l.id)).length;
+        if (done > 0 && done < ls.length) { const n = naechsteLektion(k.id); if (n) { weiter = { k, n }; break; } }
+    }
+    const weiterHtml = weiter ? `<button type="button" onclick="openLektion('${weiter.n.id}')" class="w-full flex items-center gap-3 p-4 rounded-2xl text-white text-left shadow-lg" style="background:linear-gradient(140deg,#10b981,#0ea5e9);">
+        <span class="text-3xl shrink-0">▶️</span><span class="flex-1 min-w-0"><span class="block text-xs font-bold opacity-80">Weiter mit …</span><span class="block text-base font-black">${weiter.n.title}</span><span class="block text-xs font-bold opacity-80">${weiter.k.icon} ${weiter.k.title}</span></span></button>` : "";
+    const klasseHtml = `<div class="flex items-center justify-between gap-2"><span class="text-sm font-black text-white">${KURS_STUFEN_ICONS[stufe] || "🎓"} Klasse ${stufe}</span>
+        <select class="input-modern text-xs font-bold" style="max-width:150px" onchange="kurseKlasseWahl(this.value)"><option value="">Andere Klasse …</option>${alleStufen.filter(x => x !== stufe).map(x => `<option value="${x}">Klasse ${x}</option>`).join("")}</select></div>`;
+    const reiterHtml = `<div class="grid gap-1.5" style="grid-template-columns:repeat(${Math.max(1, faecher.length)},minmax(0,1fr))">${faecher.map(f => {
+        const lab = KURS_FACH_LABELS[f] || { icon: "📘", label: f }, an = f === fach;
+        return `<button type="button" onclick="kurseFachWahl('${f}')" class="py-2 px-1 rounded-xl text-[11px] font-black text-center ${an ? "text-white" : "text-gray-300 bg-white/5"}" style="${an ? "background:linear-gradient(140deg,#f59e0b,#ef4444);" : ""}"><span class="block text-lg">${lab.icon}</span>${KURS_FACH_KURZ[f] || lab.label}</button>`;
+    }).join("")}</div>`;
+    const kurse = inStufe.filter(k => k.subject === fach);
+    const listeHtml = kurse.map(k => {
+        const ls = getLektionenForKurs(k.id), done = ls.filter(l => istLektionAbgeschlossen(l.id)).length;
+        const auf = kursAuf === k.id;
+        const kopf = kursButtonHtml(k.icon, k.title + (auf ? " ▴" : " ▾"), k.beschreibung, done, ls.length, `kursAufklappen('${k.id}')`);
+        if (!auf) return kopf;
+        const n = naechsteLektion(k.id);
+        return `<div id="kurs-auf-${k.id}" class="space-y-2">${kopf}<div class="space-y-2 pl-2 border-l-2 border-amber-400/40 ml-3">${ls.map(l => lektionButtonHtml(l, k, n)).join("")}</div></div>`;
+    }).join("") || `<p class="text-sm text-gray-400 text-center py-6">In Klasse ${stufe} gibt es dafür noch keine Kurse.</p>`;
+    wrap.innerHTML = weiterHtml + klasseHtml + reiterHtml + `<div class="space-y-3">${listeHtml}</div>`;
     switchView("kurse");
+    if (kursAuf) { const el = document.getElementById("kurs-auf-" + kursAuf); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }
 }
+function kurseFachWahl(f) { currentKurseFach = f; kursAuf = null; showKurse(); }
+function kurseKlasseWahl(g) { if (!g) return; currentKurseStufe = Number(g); kursAuf = null; showKurse(); }
+function kursAufklappen(id) { kursAuf = kursAuf === id ? null : id; showKurse(); }
 
 // Ebene 2: Klassenstufen eines Fachs. Gibt es nur eine Stufe,
 // wird sie übersprungen und direkt die Kursliste gezeigt.
@@ -17385,7 +17448,8 @@ function openKursStufe(fach, stufe) {
 
 // Zurück-Button im Fach-View: von der Kursliste zur Stufenliste,
 // von der Stufenliste zur Fächerübersicht.
-function backFromKursFach() {
+function backFromKursFach() { return showKurse(); }
+function backFromKursFachAlt() {
     const mehrereStufen = currentKurseFach ? kursStufenFuerFach(currentKurseFach).length > 1 : false;
     if (currentKurseStufe !== null && mehrereStufen) {
         openKursFach(currentKurseFach);
@@ -17395,7 +17459,8 @@ function backFromKursFach() {
 }
 
 // Zurück aus der Lektionsliste: dorthin, wo man hergekommen ist.
-function backToKursFach() {
+function backToKursFach() { return showKurse(); }
+function backToKursFachAlt() {
     if (currentKurseFach && currentKurseStufe !== null) {
         openKursStufe(currentKurseFach, currentKurseStufe);
     } else if (currentKurseFach) {
@@ -17410,6 +17475,8 @@ function openKurs(kursId) {
     if (!kurs) return;
     currentKurseFach = kurs.subject;
     currentKurseStufe = Number(kurs.grade);
+    kursAuf = kursId;
+    return showKurse();   // Dez 2026: Lektionen klappen in der Übersicht auf
     const lektionen = getLektionenForKurs(kursId);
     document.getElementById("kurs-lektionen-title").innerText = `${kurs.icon} ${kurs.title}`;
     const wrap = document.getElementById("kurs-lektionen-liste");

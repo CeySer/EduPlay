@@ -97,6 +97,7 @@
         ks.forEach(function (k) { const v = d.k[k]; if (!v) return; drin++; if (v[0] >= 5) sitzt++; if (v[1] <= t) faellig++; });
         return { n: ks.length, drin: drin, sitzt: sitzt, faellig: faellig };
     }
+    window.karteiIntroOk = function () { karteiIntroOk(); };
     window.karteiFaellig = function (p) { const d = daten(p); return d.decks.length ? (zaehlen(p).faellig + zaehlen(p).neuHeute) : 0; };
 
     // ---------------- Ansicht ----------------
@@ -104,6 +105,8 @@
     .kk-fach{flex:1;border-radius:14px;padding:10px 4px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
     .kk-fach b{display:block;font-size:22px;font-weight:900}
     .kk-fach span{font-size:10px;font-weight:800;opacity:.75}
+    .kk-stapel summary{list-style:none}.kk-stapel summary::-webkit-details-marker{display:none}
+    .kk-stapel[open] summary{margin-bottom:4px}
     .kk-karte{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;border-radius:24px;padding:22px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14)}
     .kk-frage{font-size:40px;font-weight:900;line-height:1.15}
     .kk-antwort{font-size:34px;font-weight:900;color:#6ee7b7}
@@ -118,12 +121,13 @@
         </div>
         <div id="kk-heute"></div>
         <div class="glass-card p-4 space-y-2">
-          <div class="text-xs font-bold text-gray-400">Deine 5 Fächer</div>
+          <div class="text-xs font-bold text-gray-400">So weit sind deine Karten</div>
           <div id="kk-faecher" class="flex gap-2"></div>
-          <p class="text-[11px] text-gray-500">Richtig → ein Fach weiter. Falsch → zurück in Fach 1. Je weiter hinten, desto seltener kommt die Karte.</p>
         </div>
-        <div id="kk-decks" class="space-y-2"></div>
-        <div class="glass-card p-4 space-y-2">
+        <details class="glass-card p-4 kk-stapel">
+          <summary class="text-sm font-black cursor-pointer">⚙️ Stapel ändern</summary>
+        <div id="kk-decks" class="space-y-2 mt-3"></div>
+        <div class="space-y-2 mt-3">
           <div class="text-sm font-black">➕ Stapel hinzufügen</div>
           <div class="grid grid-cols-2 gap-2">
             <button class="btn-secondary text-sm py-2.5" onclick="karteiDeckAdd('1x1')">✖️ Kleines 1×1</button>
@@ -135,6 +139,7 @@
           </div>
           <button class="btn-secondary w-full text-sm py-2.5" onclick="karteiDeckAddVok()">🇬🇧 Vokabeln hinzufügen</button>
         </div>
+        </details>
       </div>
       <div id="kk-play" class="hidden space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -177,16 +182,28 @@
         home();
     }
 
+    // Kindgerechte Stufen: Fach 1 = 🌱, Fach 2–3 = 🌿, Fach 4 = 🌳, Fach 5 = ⭐
+    const STUFEN = [["🌱", "Übe ich", "#f97316", [1]], ["🌿", "Wird besser", "#eab308", [2, 3]], ["🌳", "Fast sicher", "#22c55e", [4]], ["⭐", "Kann ich", "#14b8a6", [5]]];
+    function stufeVon(fach) { return STUFEN.find(function (s) { return s[3].indexOf(fach) !== -1; }) || STUFEN[0]; }
     function faecherHtml(z) {
-        const farben = ["", "#f43f5e", "#f97316", "#eab308", "#22c55e", "#14b8a6"];
-        const name = ["", "täglich", "2 Tage", "4 Tage", "8 Tage", "sitzt"];
-        let h = "";
-        for (let f = 1; f <= 5; f++) h += `<div class="kk-fach" style="border-color:${farben[f]}55"><span>Fach ${f}</span><b style="color:${farben[f]}">${z.faecher[f]}</b><span>${name[f]}</span></div>`;
-        return h;
+        return STUFEN.map(function (s) { const n = s[3].reduce(function (a, f) { return a + (z.faecher[f] || 0); }, 0); return `<div class="kk-fach" style="border-color:${s[2]}55"><div style="font-size:22px">${s[0]}</div><b style="color:${s[2]}">${n}</b><span>${s[1]}</span></div>`; }).join("");
     }
+    // Beim ersten Öffnen: passende Stapel zur Klasse automatisch einlegen
+    function autoStapel() {
+        const d = daten(), p = ich(); if (!p || d.auto || d.decks.length) return;
+        const g = Number(typeof playerGrade === "function" ? playerGrade(p) : p.grade) || 0;
+        if (g >= 2 && g <= 4) d.decks.push("1x1");
+        if (g >= 3 && g <= 4) d.decks.push("1x1g");
+        const vk = Math.min(10, Math.max(1, g || 1));
+        if (g >= 3 && vokSet(vk)) d.decks.push("vok:" + vk);
+        if (!d.decks.length && vokSet(vk)) d.decks.push("vok:" + vk);
+        d.auto = true; speichern();
+    }
+    function karteiIntroOk() { const d = daten(); d.intro = true; speichern(); home(); }
 
     function home() {
         zeige("kk-home");
+        autoStapel();
         const d = daten(), z = zaehlen();
         const box = document.getElementById("kk-heute");
         const p = ich();
@@ -196,16 +213,25 @@
                 <p class="text-sm text-gray-300">Füge unten einen Stapel hinzu, z. B. das Kleine 1×1 oder Vokabeln deiner Klasse. Jeden Tag kommen bis zu ${NEU_PRO_TAG} neue Karten dazu.</p></div>`;
         } else {
             const offen = z.faellig + z.neuHeute;
-            box.innerHTML = offen
+            const intro = d.intro ? "" : `<div class="glass-card p-4 space-y-3 mb-3" style="border-color:rgba(20,184,166,.45)">
+                    <div class="text-base font-black text-center">So funktioniert dein Karteikasten</div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                      <div><div class="text-3xl">🌱</div>Neue Karten übst du jeden Tag.</div>
+                      <div><div class="text-3xl">🌿</div>Weißt du sie, wachsen sie und kommen seltener.</div>
+                      <div><div class="text-3xl">⭐</div>Am Ende kannst du sie sicher!</div>
+                    </div>
+                    <p class="text-[11px] text-gray-400 text-center">Weißt du eine Karte nicht, fängt sie wieder bei 🌱 an. Kein Problem – so lernst du sie richtig.</p>
+                    <button onclick="karteiIntroOk()" class="btn-secondary w-full text-center text-sm">👍 Verstanden</button></div>`;
+            box.innerHTML = intro + (offen
                 ? `<div class="glass-card-glow p-5 space-y-3 text-center">
-                    <div class="text-sm font-bold text-gray-300">Heute dran${p && p.karteiPflicht ? " · ⭐ Aufgabe von deinen Eltern" : ""}</div>
-                    <div class="text-4xl font-black">${z.faellig} <span class="text-base text-gray-400">fällig</span> + ${z.neuHeute} <span class="text-base text-gray-400">neu</span></div>
-                    <button onclick="karteiStart()" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#14b8a6,#6366f1);">▶ Jetzt lernen</button></div>`
+                    ${p && p.karteiPflicht ? `<div class="text-sm font-bold text-amber-300">⭐ Aufgabe von deinen Eltern</div>` : ""}
+                    <button onclick="karteiStart()" class="btn-primary w-full text-center text-lg py-4" style="background:linear-gradient(140deg,#14b8a6,#6366f1);">▶ Heute lernen – ${offen} Karten</button>
+                    <p class="text-xs text-gray-300">Was du kannst, kommt seltener. Was du noch nicht weißt, kommt morgen wieder.</p></div>`
                 : `<div class="glass-card-glow p-5 text-center space-y-2"><div class="text-5xl">✅</div>
                     <div class="text-lg font-black">Für heute alles geschafft!</div>
                     <p class="text-sm text-gray-300">Morgen warten neue Karten auf dich.</p>
                     ${z.neuOffen ? `<button onclick="karteiStart('mehr')" class="btn-primary w-full text-center text-sm" style="background:linear-gradient(140deg,#14b8a6,#6366f1);">➕ ${Math.min(NEU_PRO_TAG, z.neuOffen)} neue Karten extra lernen</button>` : ""}
-                    ${z.faecher[1] + z.faecher[2] ? `<button onclick="karteiStart(true)" class="btn-secondary w-full text-center text-sm">🔁 Trotzdem üben (Fach 1–2)</button>` : ""}</div>`;
+                    ${z.faecher[1] + z.faecher[2] ? `<button onclick="karteiStart(true)" class="btn-secondary w-full text-center text-sm">🔁 Schwierige Karten nochmal üben</button>` : ""}</div>`);
         }
         document.getElementById("kk-faecher").innerHTML = faecherHtml(z);
         document.getElementById("kk-decks").innerHTML = d.decks.map(function (dk) {
@@ -299,7 +325,7 @@
         const key = sp.q[sp.i], k = karte(key), d = daten(), v = d.k[key];
         sp.key = key; sp.k = k; sp.eingabe = ""; sp.gezeigt = false; sp.sperre = false;
         document.getElementById("kk-info").innerText = (sp.i + 1) + " / " + sp.q.length;
-        document.getElementById("kk-fachinfo").innerText = sp.neu[key] && !v ? "✨ neue Karte" : "Fach " + (v ? v[0] : 1);
+        document.getElementById("kk-fachinfo").innerText = sp.neu[key] && !v ? "✨ neue Karte" : (function (s) { return s[0] + " " + s[1]; })(stufeVon(v ? v[0] : 1));
         document.getElementById("kk-bar").style.width = (sp.i / sp.q.length * 100) + "%";
         const kb = document.getElementById("kk-karte"), ak = document.getElementById("kk-aktion");
         if (k.art === "zahl") {
@@ -323,8 +349,8 @@
             + (k.formen ? `<div class="text-sm font-black text-amber-300">${e(k.formen)}</div>` : "")
             + (k.satz ? `<div class="text-sm italic text-gray-300">„${e(k.satz)}“</div>` : "");
         document.getElementById("kk-aktion").innerHTML = `<div class="grid grid-cols-2 gap-2">
-            <button onclick="karteiBewerten(false)" class="btn-secondary w-full text-center py-3" style="border-color:rgba(244,63,94,.5)">❌ Nicht gewusst</button>
-            <button onclick="karteiBewerten(true)" class="btn-primary w-full text-center py-3" style="background:linear-gradient(140deg,#10b981,#059669);">✅ Gewusst</button></div>`;
+            <button onclick="karteiBewerten(false)" class="btn-secondary w-full text-center py-3" style="border-color:rgba(244,63,94,.5)">🤔 Noch nicht</button>
+            <button onclick="karteiBewerten(true)" class="btn-primary w-full text-center py-3" style="background:linear-gradient(140deg,#10b981,#059669);">😀 Wusste ich</button></div>`;
     }
     function karteiTaste(t) {
         if (!sp || sp.sperre || sp.k.art !== "zahl") return;
@@ -384,7 +410,7 @@
             <div class="glass-card-glow p-6 text-center space-y-3">
               <div class="text-6xl">${s.falsch ? "💪" : "🏆"}</div>
               <h2 class="text-2xl font-black">${z.faellig ? "Runde geschafft!" : "Für heute fertig!"}</h2>
-              <div class="text-sm text-gray-300">${s.ok} richtig · ${s.falsch} zum Wiederholen${s.aufstieg ? " · " + s.aufstieg + " Karten ein Fach weiter" : ""}</div>
+              <div class="text-sm text-gray-300">${s.ok} richtig · ${s.falsch} zum Wiederholen</div>${s.aufstieg ? `<div class="text-base font-black text-emerald-300">🌿 ${s.aufstieg} ${s.aufstieg === 1 ? "Karte ist" : "Karten sind"} gewachsen!</div>` : ""}
               <div class="flex gap-2">${faecherHtml(z)}</div>
             </div>
             <button onclick="karteiOeffnen()" class="btn-primary w-full text-center">⬅ Zum Karteikasten</button>`;

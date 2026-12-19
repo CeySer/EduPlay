@@ -5,7 +5,7 @@
 // Wird NACH lektionen.js geladen.
 (function () {
     const extraKurse = [
-        { id: "plusminus100_k2", title: "Plus und Minus bis 100", icon: "💯", grade: 2, subject: "mathe", beschreibung: "Mit Zehnern rechnen, zum Hunderter ergänzen, Einer und Zehner dazu, über den Zehner." }
+        { id: "plusminus100_k2", title: "Plus und Minus bis 100", icon: "💯", grade: 2, subject: "mathe", beschreibung: "Mit Zehnern rechnen, zum Hunderter ergänzen, Einer und Zehner dazu, über den Zehner, Lücken finden." }
     ];
     const extraLektionen = [
     {

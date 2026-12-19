@@ -138,8 +138,9 @@
         for (let i = 0; i < n; i++) {
             const t = aufgabe(k);
             const wo = pick(t.op === "*" || t.op === "/" ? ["a", "b", "c"] : ["a", "b", "b", "c"]);
-            zeilen.push({ a: F(t.a, wo !== "a"), op: t.op, b: F(t.b, wo !== "b"), c: F(t.c, wo !== "c") });
+            zeilen.push({ a: F(t.a, wo !== "a"), op: t.op, b: F(t.b, wo !== "b"), c: F(t.c, wo !== "c"), rang: wo === "c" ? 0 : t.op === "+" || t.op === "*" ? 1 : wo === "b" ? 2 : 3 });
         }
+        zeilen.sort((x, y) => x.rang - y.rang);
         return { typ: "luecke", zeilen };
     }
     function macheKoffer(k) {
@@ -1356,6 +1357,11 @@
 #view-raetsel .rr-konj .rr-wahl{display:flex;flex-wrap:nowrap;gap:3px}
 #view-raetsel .rr-konj .rr-wahl button{width:auto!important;min-width:0;padding:3px 6px;font-size:.85rem}
 #view-raetsel .rr-zwei{display:block;text-align:center;font-size:.85rem;color:#c2410c;margin-bottom:6px}
+#view-raetsel .rr-zeigwie{display:block;margin:12px auto 0;padding:10px 18px;border-radius:14px;border:3px solid var(--k);background:#fff3b0;font-weight:900;font-size:1rem;box-shadow:0 3px 0 var(--k);cursor:pointer}
+#view-raetsel .rr-zeigkarte{margin-top:10px;padding:12px;border-radius:16px;border:3px dashed #d9a400;background:#fffbe6;text-align:center}
+#view-raetsel .rr-zeigkarte p{margin:6px 0 0;font-weight:700;font-size:.95rem}
+#view-raetsel .rr-zeigaufgabe{font-size:1.3rem;font-weight:900;margin:4px 0}
+#view-raetsel .rr-strahl{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
 #view-raetsel .rr-satzende{align-self:flex-end;font-weight:900;font-size:1.4rem;margin-left:-2px;padding-bottom:4px}
 #view-raetsel .rr-satzbau .rr-tok-ziel .rr-slot{min-width:46px}
 #view-raetsel .rr-satzloesung{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
@@ -1484,7 +1490,7 @@ ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>$
         if (/^en_/.test(R.typ)) return inhaltEn(R) || inhaltEn2(R);
         if (/^de_/.test(R.typ)) return inhaltDe(R) || inhaltDe2(R);
         const NEUH = inhaltNeu(R); if (NEUH) return NEUH;
-        if (R.typ === "luecke") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile">${feld(z.a)}<span class="rr-op">${OPZ[z.op]}</span>${feld(z.b)}<span class="rr-op">=</span>${feld(z.c)}</div>`).join("")}</div>`;
+        if (R.typ === "luecke") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile">${feld(z.a)}<span class="rr-op">${OPZ[z.op]}</span>${feld(z.b)}<span class="rr-op">=</span>${feld(z.c)}</div>`).join("")}</div><button type="button" class="rr-zeigwie" onclick="Raetsel.zeigWie()">💡 Zeig mir wie</button><div id="rr-zeigbox"></div>`;
         if (R.typ === "koffer") return `<div class="rr-koffer"><div class="rr-griff"></div><div class="rr-schild">${zahl(R.T)}</div><div class="rr-koffer-innen">${R.teile.map((t, i) => `<div class="rr-fach ${i % 2 ? "oval" : ""}">${feld(t.a)}<span class="rr-op">${OPZ[t.op]}</span>${feld(t.b)}</div>`).join("")}
 ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input class="rr-in rr-eig" data-e="${e.id}" data-s="0" inputmode="numeric" maxlength="4" aria-label="erste Zahl"><span class="rr-op">${OPZ[e.op]}</span><input class="rr-in rr-eig" data-e="${e.id}" data-s="1" inputmode="numeric" maxlength="4" aria-label="zweite Zahl"><button class="rr-ok" onclick="Raetsel.eigen('${e.id}')">✓</button></div>`).join("")}</div></div>
 <p class="rr-tipp">Alle Aufgaben im Koffer ergeben <b>${zahl(R.T)}</b>. Unten erfindest du zwei eigene Aufgaben!</p>`;
@@ -1492,7 +1498,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (R.typ === "wort") return `<div class="rr-schilder">${R.schilder.map(([b, n]) => `<div class="rr-tag"><i></i><b>${zahl(n)}</b><span>${b}</span></div>`).join("")}</div>
 <div class="rr-wortlisten">${R.zeilen.map((liste, wi) => `<div class="rr-wliste">${liste.map(t => `<div class="rr-zeile">${zahl(t.a)} ${OPZ[t.op]} ${zahl(t.b)} =${feld(t.c)}<span class="rr-buch" data-b="${t.c.id}">?</span></div>`).join("")}<div class="rr-wort" data-w="${wi}">${liste.map(t => `<span data-wb="${t.c.id}"></span>`).join("")}</div></div>`).join("")}</div>`;
         if (R.typ === "mauer") return `<div class="rr-mauer">${R.reihen.map(z => `<div class="rr-mreihe">${z.map(f => `<div class="rr-stein">${feld(f)}</div>`).join("")}</div>`).join("")}</div><p class="rr-tipp">Zwei Steine nebeneinander ergeben zusammen den Stein darüber.</p>`;
-        if (R.typ === "dreieck") { const f = R.felder; return `<div class="rr-dreieck"><svg viewBox="0 0 300 260" aria-hidden="true"><polygon points="150,22 22,238 278,238" fill="#fff3d6" stroke="#3d2b29" stroke-width="5" stroke-linejoin="round"/><polygon points="150,92 88,200 212,200" fill="#ffe2a8" stroke="#3d2b29" stroke-width="3" stroke-dasharray="7 6"/></svg>
+        if (R.typ === "dreieck") { const f = R.felder; return `<div class="rr-dreieck"><svg viewBox="0 0 330 310" aria-hidden="true"><polygon points="165,36 66,252 264,252" fill="#fff3d6" stroke="#3d2b29" stroke-width="5" stroke-linejoin="round"/><polygon points="165,108 116,212 214,212" fill="#ffe2a8" stroke="#3d2b29" stroke-width="3" stroke-dasharray="7 6"/></svg>
 <div class="rr-dp e0">${feld(f[0], "rund")}</div><div class="rr-dp e1">${feld(f[1], "rund")}</div><div class="rr-dp e2">${feld(f[2], "rund")}</div>
 <div class="rr-dp s0">${feld(f[3])}</div><div class="rr-dp s1">${feld(f[4])}</div><div class="rr-dp s2">${feld(f[5])}</div></div><p class="rr-tipp">Die zwei Zahlen an den Enden einer Seite ergeben zusammen die Zahl außen.</p>`; }
         if (R.typ === "kette") return `<div class="rr-kette">${R.glieder.map((g, i) => `${i ? `<span class="rr-pfeil">${OPZ[R.schritte[i - 1].op]}${zahl(R.schritte[i - 1].n)}</span>` : ""}<div class="rr-glied">${feld(g, "rund")}</div>`).join("")}</div>${R.rueck ? `<p class="rr-tipp">⏪ Rückwärts: Das Ende ist bekannt. Rechne mit der Umkehraufgabe zurück!</p>` : ""}`;
@@ -1863,11 +1869,11 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-stein .rr-in{background:#fff4ec}
 #view-raetsel .rr-stein .rr-fix{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 /* Dreieck */
-#view-raetsel .rr-dreieck{position:relative;width:300px;height:260px;margin:0 auto}
+#view-raetsel .rr-dreieck{position:relative;width:min(100%,330px);aspect-ratio:330/310;margin:0 auto}
 #view-raetsel .rr-dreieck svg{position:absolute;inset:0;width:100%;height:100%}
 #view-raetsel .rr-dp{position:absolute;transform:translate(-50%,-50%)}
-#view-raetsel .rr-dp.e0{left:150px;top:118px}#view-raetsel .rr-dp.e1{left:96px;top:192px}#view-raetsel .rr-dp.e2{left:204px;top:192px}
-#view-raetsel .rr-dp.s0{left:58px;top:118px}#view-raetsel .rr-dp.s1{left:150px;top:248px}#view-raetsel .rr-dp.s2{left:242px;top:118px}
+#view-raetsel .rr-dp.e0{left:50%;top:34.8%}#view-raetsel .rr-dp.e1{left:35.2%;top:68.4%}#view-raetsel .rr-dp.e2{left:64.8%;top:68.4%}
+#view-raetsel .rr-dp.s0{left:19.4%;top:40%}#view-raetsel .rr-dp.s1{left:50%;top:92%}#view-raetsel .rr-dp.s2{left:80.6%;top:40%}
 #view-raetsel .rr-dp .rr-in,#view-raetsel .rr-dp .rr-fix{width:58px;height:40px;font-size:1.15rem}
 #view-raetsel .rr-dp .rr-fix{background:#fff;border:2.5px solid var(--k)}
 #view-raetsel .rund{border-radius:50%!important;width:52px!important;height:52px!important}
@@ -1944,6 +1950,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-lb,#view-raetsel .rr-lgap{width:30px;height:40px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;border-bottom:3px solid var(--k)}
 #view-raetsel .rr-lgap{color:#c9b26a;background:#fff7d6;border-radius:6px 6px 0 0}
 #view-raetsel .rr-lgap.da{color:#1f6b45;background:#dcf5e6}
+#view-raetsel .rr-vfsatz .rr-lgap{width:auto;min-width:56px;height:auto;padding:0 6px;font-size:inherit;vertical-align:baseline}
 #view-raetsel .rr-shinw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
 #view-raetsel .rr-shinw > span{padding:4px 10px;border:2px dashed #c9b26a;border-radius:12px;background:#fffdf6}
 #view-raetsel .rr-shinw > span.da{border-style:solid;border-color:#2f8a5b;background:#dcf5e6;opacity:.7}
@@ -2218,7 +2225,55 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     }
     Object.assign(window, { rrDashToggle, rrZuweisen, rrZuruecknehmen, rrNoticeOk, rrDashRender, rrTypToggle });
 
+    // ---------- „Zeig mir wie“ bei Lücken-Aufgaben: Rechenweg am Zahlenstrahl ----------
+    let letztesFeld = null;
+    document.addEventListener("focusin", (e) => { const id = e.target && e.target.dataset && e.target.dataset.f; if (id) letztesFeld = id; });
+    function spruenge(von, bis) {
+        const out = [], dir = bis >= von ? 1 : -1; let x = von;
+        if (dir > 0) { const z = Math.ceil(x / 10) * 10; if (z !== x && z <= bis) { out.push([x, z]); x = z; } const t = Math.floor(bis / 10) * 10; if (t > x) { out.push([x, t]); x = t; } if (x < bis) out.push([x, bis]); }
+        else { const z = Math.floor(x / 10) * 10; if (z !== x && z >= bis) { out.push([x, z]); x = z; } const t = Math.ceil(bis / 10) * 10; if (t < x) { out.push([x, t]); x = t; } if (x > bis) out.push([x, bis]); }
+        return out;
+    }
+    // Erst die Zehner, dann die Einer (für Aufgaben, bei denen das Ergebnis gesucht ist)
+    function spruengeZE(von, wieviel) {
+        const out = [], z = Math.trunc(wieviel / 10) * 10, e = wieviel - z; let x = von;
+        if (z) { out.push([x, x + z]); x += z; } if (e) out.push([x, x + e]);
+        return out.length ? out : [[von, von]];
+    }
+    function strahlSvg(sp, frage) {
+        const pts = [...new Set(sp.flat())], lo = Math.min(...pts), hi = Math.max(...pts), W = 320, L = 18, Rr = 302;
+        const X = v => hi === lo ? 160 : L + (v - lo) / (hi - lo) * (Rr - L);
+        let h = `<line x1="8" y1="70" x2="312" y2="70" stroke="#3d2b29" stroke-width="3"/>`;
+        const schritt = hi - lo > 200 ? 100 : 10;
+        for (let t = Math.ceil(lo / schritt) * schritt; t <= hi; t += schritt) h += `<line x1="${X(t)}" y1="62" x2="${X(t)}" y2="78" stroke="#3d2b29" stroke-width="2"/>`;
+        const ende = sp[sp.length - 1][1];
+        let letzteX = -99;
+        pts.slice().sort((p, q) => X(p) - X(q)).forEach(v => { const weg = frage && v === ende, nah = !weg && (X(v) - letzteX < 26 || (frage && Math.abs(X(v) - X(ende)) < 26)); if (!nah) letzteX = X(v); h += `<circle cx="${X(v)}" cy="70" r="4" fill="${weg ? "#d9a400" : "#3d2b29"}"/>${nah ? "" : `<text x="${X(v)}" y="95" text-anchor="middle" font-size="13" font-weight="900" fill="${weg ? "#d9a400" : "#3d2b29"}">${weg ? "?" : v}</text>`}`; });
+        sp.forEach(([a, b], i) => { const x1 = X(a), x2 = X(b), m = (x1 + x2) / 2, hh = Math.max(16, Math.min(40, Math.abs(x2 - x1) / 2)); const d = b - a; h += `<path d="M${x1} 66 Q${m} ${66 - hh * 1.6} ${x2} 66" fill="none" stroke="${["#e66a6a", "#5b8def", "#58b487"][i % 3]}" stroke-width="3"/><text x="${m}" y="${60 - hh * 0.8}" text-anchor="middle" font-size="13" font-weight="900" fill="${["#c0392b", "#2c5aa0", "#2f8a5b"][i % 3]}">${(d > 0 ? "+" : "−") + Math.abs(d)}</text>`; });
+        return `<svg viewBox="0 0 ${W} 104" class="rr-strahl">${h}</svg>`;
+    }
+    function zeigWie() {
+        if (!S || !S.R || S.R.typ !== "luecke") return;
+        const zs = S.R.zeilen, offen = f => f && !f.gegeben && !f.ok;
+        let z = zs.find(z => [z.a, z.b, z.c].some(f => f.id === letztesFeld && offen(f))) || zs.find(z => [z.a, z.b, z.c].some(offen));
+        const box = document.getElementById("rr-zeigbox"); if (!box) return;
+        if (!z) { box.innerHTML = ""; return; }
+        const a = +z.a.soll, b = +z.b.soll, c = +z.c.soll, A = zahl(a), B = zahl(b), C = zahl(c), wo = offen(z.c) ? "c" : offen(z.b) ? "b" : "a";
+        const f = z[wo]; hilfeZaehlen(f);
+        let titel, text, bild = "";
+        const klein = Math.max(a, b, c) <= 1000 && (z.op === "+" || z.op === "-");
+        if (wo === "c") { titel = "Das Ergebnis fehlt"; text = `Rechne einfach: ${A} ${OPZ[z.op]} ${B}. Erst die Zehner, dann die Einer.`; if (klein) bild = strahlSvg(spruengeZE(a, z.op === "+" ? b : -b), true); }
+        else if (z.op === "+" && wo === "b") { titel = "Plus-Lücke: Wie viel fehlt?"; text = `Frag dich: Wie viel fehlt von ${A} bis ${C}? Spring erst zum nächsten Zehner, dann weiter. Alle Sprünge zusammen sind die Lücke.`; if (klein) bild = strahlSvg(spruenge(a, c)); }
+        else if (z.op === "+" && wo === "a") { titel = "Plus-Lücke vorne"; text = `Rechne rückwärts: ${C} − ${B}. Das ist die Umkehraufgabe.`; if (klein) bild = strahlSvg(spruengeZE(c, -b), true); }
+        else if (z.op === "-" && wo === "b") { titel = "Minus-Lücke: Wie viel wurde weggenommen?"; text = `Von ${C} bis ${A} – wie weit ist das? Die Sprünge zusammen sind die Lücke.`; if (klein) bild = strahlSvg(spruenge(c, a)); }
+        else if (z.op === "-" && wo === "a") { titel = "Minus-Lücke vorne: rückwärts denken!"; text = `Umkehraufgabe: Was übrig bleibt (${C}) plus was weggenommen wurde (${B}) ergibt die Startzahl. Rechne ${C} + ${B}.`; if (klein) bild = strahlSvg(spruengeZE(c, b), true); }
+        else if (z.op === "*") { titel = "Mal-Lücke"; text = wo === "c" ? `Rechne ${A} · ${B}.` : `Umkehraufgabe: ${C} : ${wo === "a" ? B : A}.`; }
+        else { titel = "Geteilt-Lücke"; text = wo === "a" ? `Umkehraufgabe: ${C} · ${B}.` : wo === "b" ? `Frag dich: ${A} : ? = ${C} – rechne ${A} : ${C}.` : `Rechne ${A} : ${B}.`; }
+        box.innerHTML = `<div class="rr-zeigkarte"><b>💡 ${titel}</b><div class="rr-zeigaufgabe">${wo === "a" ? "?" : A} ${OPZ[z.op]} ${wo === "b" ? "?" : B} = ${wo === "c" ? "?" : C}</div>${bild}<p>${text}</p></div>`;
+        sfx("tap"); box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
     window.Raetsel = {
+        zeigWie,
         oeffne, start, zurueck, runde, naechstes, eigen,
         klasse: (k) => { klasse = k; sfx("tap"); start(); },
         fach: () => fach,

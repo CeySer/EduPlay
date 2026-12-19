@@ -14,11 +14,18 @@
 
     const BEREICHE = {
         kurse: {
-            titel: "Kurse & Rätsel", icon: "📚", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", text: "Kurse und Deutsch-Rätsel",
+            titel: "Kurse", icon: "📚", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", text: "Lernpfade mit Lektionen und Test – alle Fächer", direkt: true,
             teile: [
                 { icon: "🎓", name: "Kurse", text: "Lernpfade mit Lektionen und Test", farbe: "linear-gradient(140deg,#f59e0b,#f97316)", los: () => window.showKurse && showKurse(), offen: p => anz(p.pendingKurse) + anz(p.pendingKurs) + anz(p.pendingLessons) + anz(p.pendingLesson) },
-                { icon: "✏️", name: "Deutsch-Rätsel", text: "Anlaute, Silben, Artikel, Verben, Rechtschreibung (Kl. 1–4)", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") },
                 // Videos vorerst ausgeblendet (Dez 2026, Ordner videos/ liegt lokal in _videos_lokal/)
+            ]
+        },
+        raetsel: {
+            titel: "Rätsel", icon: "🧩", farbe: "linear-gradient(140deg,#ec4899,#f97316)", text: "Deutsch-, Englisch- und Rechen-Rätsel",
+            teile: [
+                { icon: "✏️", name: "Deutsch-Rätsel", text: "Satzbau, Wortschlange, Artikel, Verben, Rechtschreibung", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") },
+                { icon: "🔤", name: "Englisch-Rätsel", text: "Buchstaben-Salat, Satzbau, Tiere, Tage & Monate", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
+                { icon: "🧮", name: "Rechen-Rätsel", text: "Zahlenmauer, Muster, Lineal, Brüche & mehr", farbe: "linear-gradient(140deg,#f97316,#eab308)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
             ]
         },
         rechnen: {
@@ -38,7 +45,7 @@
             ]
         }
     };
-    const KINDER = { kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video", "raetsel"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel"] };
+    const KINDER = { raetsel: ["raetsel"], kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video", "raetsel"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel"] };
     let hub = null;   // Bereich, aus dem das Kind gerade kommt
 
     function offenGesamt(id) {
@@ -47,7 +54,7 @@
     }
     function kachelHtml(id) {
         const B = BEREICHE[id], n = offenGesamt(id);
-        return `<button id="lr-kachel-${id}" onclick="lernBereich('${id}')" class="${KACHEL}" style="background:${B.farbe};position:relative">
+        return `<button id="lr-kachel-${id}" onclick="${B.direkt ? `lernBereichDirekt('${id}')` : `lernBereich('${id}')`}" class="${KACHEL}" style="background:${B.farbe};position:relative">
 <span class="text-3xl shrink-0">${B.icon}</span><span class="min-w-0"><span class="block text-base font-black">${B.titel}</span><span class="block text-xs font-bold" style="opacity:.85">${B.text}</span></span>
 ${n ? `<span class="lr-badge">📋 ${n}</span>` : ""}<span class="lr-pfeil">›</span></button>`;
     }
@@ -82,6 +89,9 @@ ${n ? `<span class="lr-badge">📋 ${n}</span>` : ""}<span class="lr-pfeil">›<
         if (wissen && kk && (kk.compareDocumentPosition(wissen) & Node.DOCUMENT_POSITION_FOLLOWING)) {
             const platz = document.createElement("span"); kk.before(platz); wissen.before(kk); platz.replaceWith(wissen);
         }
+        // Rätsel kommt direkt hinter Kurse
+        const kk2 = $("lr-kachel-kurse");
+        if (kk2) { const r = $("lr-kachel-raetsel"), html = kachelHtml("raetsel"); if (!r) kk2.insertAdjacentHTML("afterend", html); else { if (r.outerHTML !== html) r.outerHTML = html; const r2 = $("lr-kachel-raetsel"); if (r2.previousElementSibling !== kk2) kk2.after(r2); } }
         const gNeu = $("lernen-gruppe-neu"), gUeben = $("lernen-gruppe-ueben");
         if (gNeu) gNeu.textContent = "🧠 Schnell-Quiz";
         if (gUeben) gUeben.textContent = "📚 Lernen & Üben";
@@ -115,6 +125,7 @@ ${n ? `<span class="lr-badge">📋 ${n}</span>` : ""}<span class="lr-pfeil">›<
     }
     window.lernBereich = zeigeBereich;
     window.lernBereichStart = function (id, i) { hub = id; try { BEREICHE[id].teile[i].los(); } catch (x) { console.warn(x); } };
+    window.lernBereichDirekt = function (id) { hub = null; try { BEREICHE[id].teile[0].los(); } catch (x) { console.warn(x); } };
     window.lernBereichZurueck = function () { hub = null; if (typeof switchView === "function") switchView("lernen"); };
 
     // Zurück aus einem Unterbereich führt auf die Bereichs-Seite, nicht in den Lernraum

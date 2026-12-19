@@ -814,10 +814,15 @@
         });
         return R;
     }
+    // Auswahl für Klasse 1–2: richtige Form + zwei andere Formen desselben Verbs
+    function verbWahl(inf, soll) {
+        const andere = [...new Set(["ich", "du", "er", "ihr", "wir"].map(p => vbForm(inf, p)))].filter(x => x !== soll);
+        return mische([soll].concat(mische(andere).slice(0, 2)));
+    }
     function macheDeGrundform(k) {
         const R = mitListe({ typ: "de_grundform", zeilen: [] });
         const l = k <= 2 ? mische(VB_REG).slice(0, 3).concat(mische(VB_STARK).slice(0, 2)) : mische(VB_STARK).slice(0, 3).concat(mische(VB_REG).slice(0, 2));
-        mische(l).forEach(inf => { const p = pick(["du", "er", "ihr", "ich"]); const anzeige = p === "er" ? pick(["er", "sie", "es"]) : p; R.zeilen.push({ text: anzeige + " " + vbForm(inf, p), f: reg(R, TX(inf)) }); });
+        mische(l).forEach(inf => { const p = pick(["du", "er", "ihr", "ich"]); const anzeige = p === "er" ? pick(["er", "sie", "es"]) : p; R.zeilen.push({ text: anzeige + " " + vbForm(inf, p), f: reg(R, k <= 2 ? W(inf, verbWahl(inf, inf)) : TX(inf)) }); });
         return R;
     }
     function macheDeTabelle(k) {
@@ -826,7 +831,7 @@
         if (verben[0] === verben[1]) verben[1] = "spielen" === verben[0] ? "malen" : "spielen";
         verben.forEach((inf, ti) => {
             const gegeben = mische([0, 1, 2, 3, 4, 5]).slice(0, k <= 2 ? 2 : 1);
-            R.tafeln.push({ inf, zeilen: PRON.map((p, i) => ({ p, f: gegeben.includes(i) ? Object.assign(TX(vbForm(inf, p)), { gegeben: true }) : reg(R, TX(vbForm(inf, p))) })) });
+            R.tafeln.push({ inf, zeilen: PRON.map((p, i) => ({ p, f: gegeben.includes(i) ? Object.assign(TX(vbForm(inf, p)), { gegeben: true }) : reg(R, k <= 2 ? W(vbForm(inf, p), verbWahl(inf, vbForm(inf, p))) : TX(vbForm(inf, p))) })) });
         });
         return R;
     }
@@ -870,8 +875,8 @@
     function inhaltDe(R) {
         const t = R.typ;
         if (t === "de_finden") return `<div class="rr-raster1">${R.saetze.map(x => `<div class="rr-karte rr-satzwahl">${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">Das Verb sagt, was jemand tut. Tippe es an!</p>`;
-        if (t === "de_grundform") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile"><span class="rr-term">${esc(z.text)}</span><span class="rr-op">→</span>${txtFeld(z.f)}</div>`).join("")}</div><p class="rr-tipp">Die Grundform passt zu „wir“: wir lauf<b>en</b> → laufen.</p>`;
-        if (t === "de_tabelle") return R.tafeln.map(T => `<div class="rr-karte rr-konj"><b class="rr-konjkopf">${esc(T.inf)}</b><table>${T.zeilen.map(z => `<tr><td>${z.p}</td><td>${txtFeld(z.f)}</td></tr>`).join("")}</table></div>`).join("") + `<p class="rr-tipp">ich -e · du -st · er/sie/es -t · wir -en · ihr -t · sie -en</p>`;
+        if (t === "de_grundform") return `<div class="rr-luecke">${R.zeilen.map(z => `<div class="rr-zeile${z.f.wahl ? " rr-zeile-wahl" : ""}"><span class="rr-term">${esc(z.text)}</span><span class="rr-op">→</span>${z.f.wahl ? feld(z.f) : txtFeld(z.f)}</div>`).join("")}</div><p class="rr-tipp">Die Grundform passt zu „wir“: wir lauf<b>en</b> → laufen.</p>`;
+        if (t === "de_tabelle") return R.tafeln.map(T => `<div class="rr-karte rr-konj"><b class="rr-konjkopf">${esc(T.inf)}</b><table>${T.zeilen.map(z => `<tr><td>${z.p}</td><td>${z.f.wahl ? feld(z.f) : txtFeld(z.f)}</td></tr>`).join("")}</table></div>`).join("") + `<p class="rr-tipp">ich -e · du -st · er/sie/es -t · wir -en · ihr -t · sie -en</p>`;
         if (t === "de_stamm") return `<div class="rr-raster1">${R.woerter.map(w => `<div class="rr-karte"><div class="rr-de">${esc(w.p)} … (${esc(w.inf)})</div><div class="rr-schlange">${w.form.split("").map((c, i) => `<span class="rr-sl" data-i="${w.start + i}">${c}</span>`).join("")}</div></div>`).join("")}</div><p class="rr-tipp">✂️ Tippe auf den <b>letzten Buchstaben des Wortstamms</b>. Der Rest ist die Endung.</p>`;
         if (t === "de_abc") return `<div class="rr-raster1">${R.reihen.map(x => `<div class="rr-karte">${kachelHtml2(x.f)}</div>`).join("")}</div><p class="rr-tipp">${S.k <= 2 ? "Schau auf den ersten Buchstaben." : "Gleicher Anfang? Dann entscheidet der nächste Buchstabe."}</p>`;
         if (t === "de_zeiten") return `<div class="rr-raster1">${R.zeilen.map(z => `<div class="rr-karte rr-zeitkarte"><b class="rr-konjkopf">${esc(z.felder[0].soll)}</b>${[["jetzt", 1], ["Präteritum", 2], ["Perfekt", 3]].map(([n, i]) => `<div class="rr-zeitzeile"><span>${n}:</span><span>er</span>${txtFeld(z.felder[i])}</div>`).join("")}</div>`).join("")}</div>`;
@@ -1270,11 +1275,22 @@
         return `<svg class="rr-bruch rund" viewBox="0 0 100 100">${Array.from({ length: x.n }, (_, i) => `<path d="${sek(i)}" fill="${i < x.z ? "#e66a6a" : "#fffaf0"}" stroke="#3d2b29" stroke-width="2.5" stroke-linejoin="round"/>`).join("")}</svg>`;
     }
     const bruchText = (b) => { const [z, n] = String(b).split("/"); return `<span class="rr-bt"><b>${z}</b><i></i><b>${n}</b></span>`; };
-    const MACHER3 = { de_satzbau: macheDeSatzbau, de_schlange: macheDeSchlange, de_nomen: macheDeNomen, de_verbform: macheDeVerbform, de_satzarten: macheDeSatzarten, en_satzbau: macheEnSatzbau, en_tage: macheEnTage, en_tiere: macheEnTiere, muster: macheMuster, lineal: macheLineal, brueche: macheBrueche };
+    function macheDeVerbsalat(k) {
+        const R = mitListe({ typ: "de_verbsalat", woerter: [] });
+        const pool = k <= 2 ? VB_REG.concat(["laufen", "fahren", "lesen", "essen", "schlafen"]).filter(v => VB[v]) : Object.keys(VB);
+        mische(pool.filter(v => k >= 3 || v.length <= 8)).slice(0, 4).forEach(inf => {
+            const p = pick(["ich", "du", "er", "ihr"]), anzeige = p === "er" ? pick(["er", "sie", "es"]) : p;
+            const ziel = k >= 4 && Math.random() < 0.5 ? vbForm(inf, p) : inf;
+            R.woerter.push({ text: anzeige + " " + vbForm(inf, p), grundform: ziel === inf, f: reg(R, KZ(ziel.split(""), "buchst")) });
+        });
+        return R;
+    }
+    const MACHER3 = { de_verbsalat: macheDeVerbsalat, de_satzbau: macheDeSatzbau, de_schlange: macheDeSchlange, de_nomen: macheDeNomen, de_verbform: macheDeVerbform, de_satzarten: macheDeSatzarten, en_satzbau: macheEnSatzbau, en_tage: macheEnTage, en_tiere: macheEnTiere, muster: macheMuster, lineal: macheLineal, brueche: macheBrueche };
     function kachelSatz(x) { return kachelHtml2(x.f).replace('</div><div class="rr-tok-kacheln">', `<span class="rr-satzende">${x.z}</span></div><div class="rr-tok-kacheln">`).replace('class="rr-tok"', 'class="rr-tok rr-satzbau"'); }
     function inhalt3(R) {
         const t = R.typ;
         if (t === "de_satzbau" || t === "en_satzbau") return `<div class="rr-raster1">${R.saetze.map(x => `<div class="rr-karte">${kachelSatz(x)}</div>`).join("")}</div><p class="rr-tipp">${t === "de_satzbau" ? (S.k >= 4 ? "Bei <b>weil</b> und <b>dass</b> rutscht das Verb ganz ans Ende." : S.k === 3 ? "🔀 Oft gibt es mehrere richtige Sätze – das Verb steht aber immer an 2. Stelle." : "Tippe die Wörter nacheinander an. Am Anfang schreibt man groß.") : "Englisch: Wer? – tut was? – was/wo? (I like apples.)"}</p>`;
+        if (t === "de_verbsalat") return `<div class="rr-raster1">${R.woerter.map(x => `<div class="rr-karte"><p class="rr-vfsatz">${esc(x.text)} → <b>${x.grundform ? "Grundform?" : "so geschrieben?"}</b></p>${kachelHtml2(x.f)}</div>`).join("")}</div><p class="rr-tipp">🔀 Die Buchstaben sind durcheinander! Tippe sie in der richtigen Reihenfolge an.</p>`;
         if (t === "de_schlange") return `<div class="rr-karte"><div class="rr-schlange">${R.buchst.map((c, i) => `<span class="rr-sl" data-i="${i}">${c}</span>`).join("")}</div><div class="rr-shinw rr-satzloesung">${R.woerter.map(x => `<span data-sh="${x.f.id}">${esc(x.w)}</span>`).join(" ")}</div></div><p class="rr-tipp">🐍 Die Wörter kleben zusammen! Tippe auf den <b>letzten Buchstaben</b> jedes Wortes – von vorne nach hinten.</p>`;
         if (t === "de_nomen") return `<div class="rr-raster1">${R.items.map(x => `<div class="rr-karte"><span class="rr-komp">${x.art ? `<small>${x.x.a}</small> ` : ""}<b>${esc(x.x.w)}</b> + ${x.art ? `<small>${x.y.a}</small> ` : ""}<b>${esc(x.y.w)}</b> =${x.art ? ` <i>?</i> <b>${esc(x.z.w)}</b>` : ""}</span>${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">${R.items.some(x => x.art) ? "Das <b>letzte</b> Wort bestimmt den Artikel: das Haus + <b>die</b> Tür = <b>die</b> Haustür." : "Zwei Nomen werden zu einem neuen Wort – das zweite Wort sagt, was es ist."}</p>`;
         if (t === "de_verbform") return `<div class="rr-raster1">${R.saetze.map(x => `<div class="rr-karte"><p class="rr-vfsatz">${esc(x.subj)} <span class="rr-lgap" data-gap="${x.f.id}">___</span> ${esc(x.rest)}. <small>(${esc(x.inf)})</small></p>${feld(x.f)}</div>`).join("")}</div><p class="rr-tipp">ich spiel<b>e</b> · du spiel<b>st</b> · er/sie spiel<b>t</b> · wir spiel<b>en</b></p>`;
@@ -1286,8 +1302,9 @@
         if (t === "brueche") return `<div class="rr-raster2">${R.zeilen.map(z => `<div class="rr-karte">${bruchSvg(z)}<span class="rr-wahl rr-bruchwahl" data-w="${z.f.id}">${z.f.optionen.map(o => `<button type="button" data-o="${o}" aria-label="${o}">${bruchText(o)}</button>`).join("")}</span></div>`).join("")}</div><p class="rr-tipp">Unten: in wie viele <b>gleiche</b> Teile ist es geteilt? Oben: wie viele sind bunt?</p>`;
         return "";
     }
-    const START3 = { de_satzbau: "Bring die Wörter in die richtige Reihenfolge!", de_schlange: "Trenne die Wortschlange in Wörter!", de_nomen: "Zusammengesetzte Nomen – was entsteht?", de_verbform: "Welche Verbform passt in den Satz?", de_satzarten: "Welche Satzart ist das?", en_satzbau: "Bau den englischen Satz zusammen!", en_tage: "Wochentage und Monate – Deutsch oder Englisch?", en_tiere: "Wie heißt das Tier auf Englisch?", muster: "Setze das Muster fort!", lineal: "Miss mit dem Lineal: Wie lang ist es?", brueche: "Welcher Bruch ist bunt angemalt?" };
+    const START3 = { de_verbsalat: "Buchstaben-Salat: Bau das Verb wieder zusammen!", de_satzbau: "Bring die Wörter in die richtige Reihenfolge!", de_schlange: "Trenne die Wortschlange in Wörter!", de_nomen: "Zusammengesetzte Nomen – was entsteht?", de_verbform: "Welche Verbform passt in den Satz?", de_satzarten: "Welche Satzart ist das?", en_satzbau: "Bau den englischen Satz zusammen!", en_tage: "Wochentage und Monate – Deutsch oder Englisch?", en_tiere: "Wie heißt das Tier auf Englisch?", muster: "Setze das Muster fort!", lineal: "Miss mit dem Lineal: Wie lang ist es?", brueche: "Welcher Bruch ist bunt angemalt?" };
     const TIPP3 = {
+        de_verbsalat: (f) => `Das Wort fängt mit „${f.tokens[0]}“ an und hat ${f.tokens.length} Buchstaben.`,
         de_satzbau: (f) => `Der Satz geht so los: „${gross1(f.tokens[0])}${f.tokens[1] && f.pos >= 1 ? " " + f.tokens[1] : ""} …“`,
         en_satzbau: (f) => `The sentence starts with „${gross1(f.tokens[0])}“.`,
         de_schlange: (f) => `Das nächste Wort heißt „${f.soll}“.`,
@@ -1301,6 +1318,7 @@
         brueche: (f) => `Unten steht die Zahl aller Teile (${f.soll.split("/")[1]}), oben die bunten.`
     };
     Object.assign(TYPEN, {
+        de_verbsalat: { name: "Verb-Salat", icon: "🔀", farbe: "#e08a3c", text: "Buchstaben vertauscht: n-e-l-a-u-f → laufen", anzahl: 2, fach: "de" },
         de_satzbau: { name: "Satzbau", icon: "🧱", farbe: "#5b8def", text: "Wörter in die richtige Reihenfolge", anzahl: 2, fach: "de" },
         de_schlange: { name: "Wortschlange", icon: "🐍", farbe: "#58b487", text: "DERHUNDBELLT – Wörter trennen", anzahl: 2, fach: "de" },
         de_nomen: { name: "Nomen-Baukasten", icon: "🧩", farbe: "#e08a3c", text: "Haus + Tür = Haustür", anzahl: 2, fach: "de" },
@@ -1314,13 +1332,18 @@
         brueche: { name: "Brüche erkennen", icon: "🍕", farbe: "#e66a6a", text: "½, ¼, ¾ …", anzahl: 2 }
     });
     DE_KLASSEN[1].push("de_satzbau");
-    DE_KLASSEN[2].unshift("de_satzbau", "de_schlange", "de_nomen", "de_verbform");
-    DE_KLASSEN[3].unshift("de_satzbau", "de_schlange", "de_nomen", "de_verbform", "de_satzarten");
-    DE_KLASSEN[4].unshift("de_satzbau", "de_schlange", "de_nomen", "de_verbform", "de_satzarten");
+    DE_KLASSEN[2].unshift("de_satzbau", "de_schlange", "de_nomen", "de_verbform", "de_verbsalat");
+    DE_KLASSEN[3].unshift("de_verbsalat", "de_satzbau", "de_schlange", "de_nomen", "de_verbform", "de_satzarten");
+    DE_KLASSEN[4].unshift("de_verbsalat", "de_satzbau", "de_schlange", "de_nomen", "de_verbform", "de_satzarten");
     VOK_KLASSEN[1].push("en_tiere"); VOK_KLASSEN[2].push("en_tiere", "en_tage"); VOK_KLASSEN[3].push("en_satzbau", "en_tage", "en_tiere"); VOK_KLASSEN[4].push("en_satzbau", "en_tage");
     KLASSEN_TYPEN[1].push("muster"); KLASSEN_TYPEN[2].push("muster", "lineal"); KLASSEN_TYPEN[3].push("muster", "lineal", "brueche"); KLASSEN_TYPEN[4].push("lineal", "brueche", "muster");
     NEU_IN[1].push("muster"); NEU_IN[2].push("lineal"); NEU_IN[3].push("brueche");
     const CSS3 = `
+#view-raetsel .rr-zeile-wahl{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:6px}
+#view-raetsel .rr-zeile-wahl .rr-wahl{flex-basis:100%;display:flex;justify-content:center;gap:6px}
+#view-raetsel .rr-zeile-wahl .rr-wahl button{width:auto!important;min-width:0;padding:6px 12px;font-size:1.05rem}
+#view-raetsel .rr-konj .rr-wahl{display:flex;flex-wrap:nowrap;gap:3px}
+#view-raetsel .rr-konj .rr-wahl button{width:auto!important;min-width:0;padding:3px 6px;font-size:.85rem}
 #view-raetsel .rr-satzende{align-self:flex-end;font-weight:900;font-size:1.4rem;margin-left:-2px;padding-bottom:4px}
 #view-raetsel .rr-satzbau .rr-tok-ziel .rr-slot{min-width:46px}
 #view-raetsel .rr-satzloesung{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}

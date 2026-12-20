@@ -17419,8 +17419,7 @@ function showKurse() {
     }
     const weiterHtml = weiter ? `<button type="button" onclick="openLektion('${weiter.n.id}')" class="w-full flex items-center gap-3 p-4 rounded-2xl text-white text-left shadow-lg" style="background:linear-gradient(140deg,#10b981,#0ea5e9);">
         <span class="text-3xl shrink-0">▶️</span><span class="flex-1 min-w-0"><span class="block text-xs font-bold opacity-80">Weiter mit …</span><span class="block text-base font-black">${weiter.n.title}</span><span class="block text-xs font-bold opacity-80">${weiter.k.icon} ${weiter.k.title}</span></span></button>` : "";
-    const klasseHtml = `<div class="flex items-center justify-between gap-2"><span class="text-sm font-black text-white">${KURS_STUFEN_ICONS[stufe] || "🎓"} Klasse ${stufe}</span>
-        <select class="input-modern text-xs font-bold" style="max-width:150px" onchange="kurseKlasseWahl(this.value)"><option value="">Andere Klasse …</option>${alleStufen.filter(x => x !== stufe).map(x => `<option value="${x}">Klasse ${x}</option>`).join("")}</select></div>`;
+    const klasseHtml = kurseKlassenHtml(stufe, alleStufen);
     const reiterHtml = `<div class="grid gap-1.5" style="grid-template-columns:repeat(${Math.max(1, faecher.length)},minmax(0,1fr))">${faecher.map(f => {
         const lab = KURS_FACH_LABELS[f] || { icon: "📘", label: f }, an = f === fach;
         return `<button type="button" onclick="kurseFachWahl('${f}')" class="py-2 px-1 rounded-xl text-[11px] font-black text-center min-w-0 overflow-hidden whitespace-nowrap ${an ? "text-white" : "text-gray-300 bg-white/5"}" style="${an ? "background:linear-gradient(140deg,#f59e0b,#ef4444);" : ""}"><span class="block text-lg">${lab.icon}</span>${KURS_FACH_KURZ[f] || lab.label}</button>`;
@@ -17439,7 +17438,28 @@ function showKurse() {
     if (kursAuf) { const el = document.getElementById("kurs-auf-" + kursAuf); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }
 }
 function kurseFachWahl(f) { currentKurseFach = f; kursAuf = null; showKurse(); }
-function kurseKlasseWahl(g) { if (!g) return; currentKurseStufe = Number(g); kursAuf = null; showKurse(); }
+function kurseKlasseWahl(g) { if (!g) return; currentKurseStufe = Number(g); kursAuf = null; kurseKlasseOffen = false; showKurse(); }
+let kurseKlasseOffen = false;
+function kurseKlasseUmschalten() { kurseKlasseOffen = !kurseKlasseOffen; showKurse(); }
+// Klassenwahl als bunte Kacheln (gleiche Optik wie bei „Wissen“, Klassen mc-chip mc-bunt aus menue-chips.js)
+function kurseKlassenHtml(stufe, alleStufen) {
+    const FARB = [["#f59e0b", "#ef4444"], ["#6366f1", "#a855f7"], ["#0ea5e9", "#14b8a6"], ["#22c55e", "#0d9488"], ["#ec4899", "#f97316"], ["#8b5cf6", "#3b82f6"], ["#eab308", "#f97316"], ["#14b8a6", "#6366f1"]];
+    const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+    const kopf = `<button type="button" onclick="kurseKlasseUmschalten()" class="w-full flex items-center justify-between gap-2 p-3 rounded-2xl text-left" style="background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.10)">
+        <span class="text-base font-black text-white">${KURS_STUFEN_ICONS[stufe] || "🎓"} Klasse ${stufe}</span>
+        <span class="text-xs font-black px-3 py-1.5 rounded-full text-white" style="background:linear-gradient(140deg,#6366f1,#a855f7)">${kurseKlasseOffen ? "Schließen ▲" : "Klasse wechseln ▼"}</span></button>`;
+    if (!kurseKlasseOffen) return kopf;
+    let gruppe = null, i = 0, html = "";
+    const mehrere = alleStufen.some(x => x <= 4) && alleStufen.some(x => x >= 5);
+    alleStufen.forEach(x => {
+        const g = x <= 4 ? "Grundschule" : "Weiterführende Schule";
+        if (mehrere && g !== gruppe) { gruppe = g; html += `<div class="mc-gruppe">${g}</div>`; }
+        const fb = FARB[i++ % FARB.length], an = x === stufe;
+        html += `<div role="button" onclick="kurseKlasseWahl(${x})" class="mc-chip mc-bunt${an ? " an" : ""}" style="--mc-a:${fb[0]};--mc-b:${fb[1]};--mc-r:${rgba(fb[0], .45)};--mc-w1:${rgba(fb[0], .20)};--mc-w2:${rgba(fb[1], .10)};--mc-s:${rgba(fb[0], .35)};min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <span class="mc-ico">${KURS_STUFEN_ICONS[x] || "🎓"}</span>Klasse ${x}${an ? "<small>✓ gewählt</small>" : ""}</div>`;
+    });
+    return `<div class="space-y-2">${kopf}<div class="mc-chips" style="--mc-sp:2">${html}</div></div>`;
+}
 function kursAufklappen(id) { kursAuf = kursAuf === id ? null : id; showKurse(); }
 
 // Ebene 2: Klassenstufen eines Fachs. Gibt es nur eine Stufe,

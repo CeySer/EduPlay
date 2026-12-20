@@ -105,6 +105,8 @@
         const original = window.startQuiz;
 
         const ersatz = function () {
+            // Neue Stufen-Auswahl übergibt die Themen direkt – startQuiz lädt selbst nach
+            if (Array.isArray(arguments[0])) return original.apply(window, arguments);
             const feld = document.getElementById('sub-category');
             const cat = feld && feld.value;
 

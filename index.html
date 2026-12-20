@@ -2289,7 +2289,8 @@ VIEW: QUIZ SETUP
                     <button id="qmode-flashcards" onclick="setQuizMode('flashcards')">🃏 Karteikarten</button>
                 </div>
             </div>
-            <div>
+            <div id="quiz-stufen"></div>
+            <div id="quiz-auswahl-alt">
                 <label class="text-xs text-gray-400 font-bold block mb-1.5">Klasse / Bereich:</label>
                 <select id="quiz-area" class="input-modern font-bold mb-3"></select>
                 <label class="text-xs text-gray-400 font-bold block mb-1.5">Fach / Thema:</label>
@@ -2304,7 +2305,7 @@ VIEW: QUIZ SETUP
                 </label>
                 <div id="quiz-category-checks" class="hidden mt-2 max-h-40 overflow-y-auto space-y-1.5 p-2 rounded-xl bg-white/5 border border-white/10"></div>
             </div>
-            <button onclick="startQuiz()" class="btn-primary w-full text-center">Starten 🚀</button>
+            <button id="quiz-start-btn" onclick="quizStufenStart()" class="btn-primary w-full text-center">Starten 🚀</button>
         </div>
     </div>
 
@@ -2861,7 +2862,7 @@ VIEW: QUIZ SETUP
     <script src="ui-common.js?v=9.6"></script>
     <script src="ki-coach.js?v=1.1"></script>
     <script src="frage-melden.js?v=2"></script>
-    <script src="quiz-core.js?v=10.20"></script>
+    <script src="quiz-core.js?v=10.21"></script>
     <script src="eddi.js?v=2"></script>
     <!-- Die neun Kurs-Dateien (zusammen rund 2 MB) werden nicht mehr hier
          geladen, sondern von lektionen-loader.js im Leerlauf nachgeholt bzw.
@@ -2890,6 +2891,7 @@ VIEW: QUIZ SETUP
     <script src="kopf-arena.js?v=6"></script>
     <script src="bingo.js?v=12"></script>
     <script src="menue-chips.js?v=3"></script>
+    <script src="quiz-stufen.js?v=1"></script>
     <script src="karteikasten.js?v=4"></script>
     <script src="klassenarbeit.js?v=2"></script>
     <script src="lobby-avatar.js?v=11.1"></script>
@@ -2898,7 +2900,7 @@ VIEW: QUIZ SETUP
     <script src="startseite.js?v=3"></script>
     <script src="konto-loeschen.js?v=8.8"></script>
     <script src="email-bestaetigung.js?v=8.8"></script>
-    <script src="fragen-vorladen.js?v=8.8"></script>
+    <script src="fragen-vorladen.js?v=8.9"></script>
     <script src="zurueck-knopf.js?v=9.1"></script>
 
     <!-- Schalter anwenden: die Bereiche werden aus dem Dokument genommen,

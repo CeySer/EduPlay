@@ -12,7 +12,7 @@
 //  würde ihn nur stören.
 // ============================================================
 
-const CACHE = 'eduplay-v202';
+const CACHE = 'eduplay-v203';
 
 // Alles, was die App zum Starten braucht. Die Fragen-Dateien landen
 // beim ersten Laden automatisch im Cache (siehe unten), damit diese
@@ -43,6 +43,7 @@ const GRUNDGERUEST = [
     './kopf-arena.js',
     './bingo.js',
     './menue-chips.js',
+    './quiz-stufen.js',
     './duell-runden.js',
     './tv-cast.js',
     './live-duel.js',

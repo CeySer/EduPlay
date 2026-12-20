@@ -221,14 +221,14 @@
             launchQuiz(questions);
         }
 
-        async function startQuiz() {
+        async function startQuiz(keysVorgabe) {
             const formelView = document.getElementById('view-formel-setup');
             if (formelView && !formelView.classList.contains('hidden')) return startFormulaSession();
             if (typeof QUESTIONS_DATABASE === 'undefined') {
                 showToast("Fehler: Datenbank nicht geladen!", "error");
                 return;
             }
-            const keys = (typeof collectCategoryKeysFor === "function")
+            const keys = (Array.isArray(keysVorgabe) && keysVorgabe.length) ? keysVorgabe : (typeof collectCategoryKeysFor === "function")
                 ? collectCategoryKeysFor("quiz")
                 : [document.getElementById("sub-category")?.value].filter(Boolean);
             if (!keys.length) {
@@ -246,8 +246,10 @@
                     return;
                 }
             }
+            // Rundenlänge aus quiz-stufen.js (0 = alle)
+            const rundenLimit = (typeof window.quizRundenLimit === "function") ? (window.quizRundenLimit() || 0) : 0;
             let questions = (keys.length > 1 && typeof buildMixedQuestions === "function")
-                ? buildMixedQuestions(keys, 9999)
+                ? buildMixedQuestions(keys, rundenLimit || 9999)
                 : (questionsForKey(keys[0]) || []);
             if (!questions.length) {
                 const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
@@ -261,6 +263,7 @@
             } else if (keys.length === 1) {
                 questions = questions.slice().sort(() => Math.random() - 0.5);
             }
+            if (rundenLimit && questions.length > rundenLimit) questions = questions.slice(0, rundenLimit);
             if (typeof merkeLetzteAktivitaet === "function") merkeLetzteAktivitaet(keys[0]);
             launchQuiz(questions);
         }

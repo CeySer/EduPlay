@@ -1454,7 +1454,7 @@
         const STU = EN ? VK : DE ? DK : STUFEN, KT = EN ? VOK_KLASSEN : DE ? DE_KLASSEN : KLASSEN_TYPEN, NEU = EN || DE ? {} : NEU_IN;
         if (!KT[klasse]) klasse = DE ? 2 : 1;
         const d = daten(), offen = offeneRaetsel(spieler()).filter(t => fachVon(t.id.split("~")[0]) === fach);
-        const karte = (id) => { const T = TYPEN[id], st = d.sterne[id + "_" + klasse] || 0; return `<button class="rr-typ" style="--f:${T.farbe}" onclick="Raetsel.runde('${id}')"><span class="rr-typ-icon">${T.icon}</span><b>${T.name}</b><small>${T.text}</small><span class="rr-st">${"★".repeat(st)}${"☆".repeat(3 - st)}</span></button>`; };
+        const karte = (id) => { const T = TYPEN[id], st = d.sterne[id + "_" + klasse] || 0; return `<button class="rr-typ" style="--f:${T.farbe}" onclick="Raetsel.runde('${id}')"><span class="rr-typ-icon">${T.icon}</span><b>${T.name}</b><small>${T.text}</small><span class="rr-st">${st ? '<i class="rr-geloest">✅</i>' : ""}${"★".repeat(st)}${"☆".repeat(3 - st)}</span></button>`; };
         root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>${EN ? "🔤 Vokabel-Rätsel" : DE ? "✏️ Deutsch-Rätsel" : "🧩 Rechen-Rätsel"}</h2></div>
 <div class="rr-inhalt">
 ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>${offen.map(t => `<button onclick="rrStartAufgabe('${esc(t.id)}')">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1} ▶</button>`).join("")}</div>` : ""}
@@ -1768,12 +1768,15 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const st = S.hilfen === 0 ? 3 : S.hilfen <= 2 ? 2 : 1, d = daten(), key = S.id + "_" + S.k;
         if (st > (d.sterne[key] || 0)) d.sterne[key] = st;
         speichern();
-        aufgabeAbhaken(S.id, S.k, st);
+        const auf = aufgabeAbhaken(S.id, S.k, st);
         sfx("win");
-        try { if (typeof confetti === "function" && st === 3) confetti({ particleCount: 110, spread: 80, origin: { y: 0.7 } }); } catch (x) { }
+        try { if (typeof confetti === "function" && (st === 3 || (auf && auf.fertig))) confetti({ particleCount: auf && auf.fertig ? 160 : 110, spread: 80, origin: { y: 0.7 } }); } catch (x) { }
+        const aufHtml = !auf ? "" : auf.fertig
+            ? `<div class="rr-aufgabe fertig"><div class="rr-aufgabe-gross">✅</div><b>Aufgabe erledigt!</b><span>${esc(auf.title)}</span><small>Deine Eltern sehen, dass du fertig bist. +5 Min. Lernzeit</small></div>`
+            : `<div class="rr-aufgabe"><b>📋 Aufgabe: Runde ${auf.erledigt} von ${auf.runden} geschafft</b><span>${esc(auf.title)}</span><div class="rr-balken"><i style="width:${Math.round(100 * auf.erledigt / auf.runden)}%"></i></div><small>Noch ${auf.runden - auf.erledigt} Runde${auf.runden - auf.erledigt === 1 ? "" : "n"} – du schaffst das!</small></div>`;
         root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.start()">✕</button><h2>Runde geschafft!</h2></div><div class="rr-inhalt"><div class="rr-ende"><div class="rr-gross rr-sterne">${"★".repeat(st)}${"☆".repeat(3 - st)}</div>
-<p>${st === 3 ? "Alles ohne Hilfe – stark!" : st === 2 ? "Fast ohne Hilfe – sehr gut!" : "Gut geübt! Mit jeder Runde wird es leichter."}</p><p class="rr-coins">+${S.coins} 🪙</p>
-<button class="rr-knopf" onclick="Raetsel.runde('${S.id}')">Noch eine Runde</button><button class="rr-leise" onclick="Raetsel.start()">Andere Rätsel</button></div></div>`;
+<p>${st === 3 ? "Alles ohne Hilfe – stark!" : st === 2 ? "Fast ohne Hilfe – sehr gut!" : "Gut geübt! Mit jeder Runde wird es leichter."}</p><p class="rr-coins">+${S.coins} 🪙</p>${aufHtml}
+<button class="rr-knopf" onclick="Raetsel.runde('${S.id}')">${auf && !auf.fertig ? "Nächste Runde ›" : "Noch eine Runde"}</button><button class="rr-leise" onclick="Raetsel.start()">Andere Rätsel</button></div></div>`;
     }
 
     // ---------------- Ansicht einbauen ----------------
@@ -1823,6 +1826,15 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-tipp{font-size:.85rem;font-weight:700;opacity:.75;text-align:center;margin:10px 0 0}
 #view-raetsel .rr-ende{background:#fff;border:2.5px solid var(--k);border-radius:20px;padding:20px;text-align:center;box-shadow:0 5px 0 var(--k);font-weight:700}
 #view-raetsel .rr-gross{font-size:3rem}
+#view-raetsel .rr-geloest{font-style:normal;font-size:.8rem;margin-right:4px;letter-spacing:0}
+#view-raetsel .rr-aufgabe{margin:14px 0 6px;padding:14px;border-radius:16px;border:2.5px dashed var(--k);background:#fff3d6;display:flex;flex-direction:column;gap:4px;align-items:center}
+#view-raetsel .rr-aufgabe b{font-size:1.05rem;font-weight:900}
+#view-raetsel .rr-aufgabe span{font-size:.85rem;opacity:.75}
+#view-raetsel .rr-aufgabe small{font-size:.8rem;font-weight:800}
+#view-raetsel .rr-aufgabe.fertig{background:#dcf5e6;border-style:solid;border-color:#16a34a;animation:rr-hops .6s}
+#view-raetsel .rr-aufgabe-gross{font-size:2.6rem;line-height:1}
+#view-raetsel .rr-balken{width:100%;height:12px;border-radius:999px;border:2px solid var(--k);background:#fff;overflow:hidden}
+#view-raetsel .rr-balken i{display:block;height:100%;background:#22c55e}
 #view-raetsel .rr-sterne{color:#f5b301;letter-spacing:6px}
 #view-raetsel .rr-coins{font-size:1.3rem;font-weight:900}
 /* Koffer */
@@ -2107,8 +2119,9 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     window.offeneRaetsel = offeneRaetsel;
     function aufgabeAbhaken(typ, k, sterne) {
         const p = spieler(); if (!p) return;
-        const liste = offeneRaetsel(p), t = liste.find(x => x.id === typ + "~" + k); if (!t) return;
+        const liste = offeneRaetsel(p), t = liste.find(x => x.id === typ + "~" + k); if (!t) return null;
         t.erledigt = (t.erledigt || 0) + 1;
+        const stand = { title: t.title, erledigt: t.erledigt, runden: t.runden || 1, fertig: t.erledigt >= (t.runden || 1) };
         if (t.erledigt >= (t.runden || 1)) {
             p.pendingRaetsel = liste.filter(x => x !== t);
             p.rrNotices = [{ id: t.id, title: t.title, at: Date.now(), sterne, seen: false }].concat(p.rrNotices || []).slice(0, 8);
@@ -2117,6 +2130,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         } else if (typeof showToast === "function") showToast(`🧩 Noch ${(t.runden || 1) - t.erledigt} Runde(n) für deine Aufgabe`, "info");
         speichern();
         try { if (typeof renderAufgabenKarte === "function") renderAufgabenKarte(); } catch (x) { }
+        return stand;
     }
     function rrStartAufgabe(id) {
         const [typ, k] = String(id).split("~");

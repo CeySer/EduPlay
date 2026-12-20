@@ -4169,19 +4169,25 @@ auth.createUserWithEmailAndPassword(e, p)
         // Beide alten Namen zeigen jetzt auf dieselbe Sammelkarte.
         function renderPendingKursCard() { renderAufgabenKarte(); }
 
+        // Dez 2026: Zugeteilter Kurs startet direkt die nächste offene Lektion.
+        // Vorher öffnete sich nur die Kursübersicht (mit aufgeklappter Klassenwahl) –
+        // für Kinder sah das aus, als würde nichts starten.
         function startAssignedKurs(kursId) {
             const liste = offeneKurse(currentPlayer);
             const t = kursId ? liste.find(x => x.kursId === kursId) : liste[0];
-            if (!t || !t.kursId) return;
+            const id = (t && t.kursId) || kursId;
+            if (!id) return;
+            const los = function () {
+                const ls = (typeof getLektionenForKurs === "function") ? getLektionenForKurs(id) : [];
+                const n = (typeof naechsteLektion === "function" && naechsteLektion(id)) || ls[0];
+                const alleFertig = ls.length && typeof istLektionAbgeschlossen === "function" && ls.every(l => istLektionAbgeschlossen(l.id));
+                if (n && !alleFertig && typeof openLektion === "function") openLektion(n.id);
+                else if (typeof openKurs === "function") openKurs(id);
+                else showToast("Kurs nicht gefunden.", "error");
+            };
             if (typeof ladeLektionen === "function") {
-                ladeLektionen().then(function () {
-                    if (typeof openKurs === "function") openKurs(t.kursId);
-                });
-            } else if (typeof openKurs === "function") {
-                openKurs(t.kursId);
-            } else {
-                showToast("Kurs nicht gefunden.", "error");
-            }
+                ladeLektionen().then(los, function () { showToast("Kurs konnte nicht geladen werden. Bitte Internet prüfen.", "error"); });
+            } else los();
         }
         window.startAssignedKurs = startAssignedKurs;
 
@@ -4228,9 +4234,14 @@ auth.createUserWithEmailAndPassword(e, p)
         function startAssignedLesson(lektionId) {
             const liste = offeneLektionen(currentPlayer);
             const t = lektionId ? liste.find(x => x.lektionId === lektionId) : liste[0];
-            if (!t || !t.lektionId) return;
-            if (typeof openLektion === "function") openLektion(t.lektionId);
-            else showToast("Lektion nicht gefunden.", "error");
+            const id = (t && t.lektionId) || lektionId;
+            if (!id) return;
+            const los = function () {
+                if (typeof openLektion === "function") openLektion(id);
+                else showToast("Lektion nicht gefunden.", "error");
+            };
+            if (typeof ladeLektionen === "function") ladeLektionen().then(los, function () { showToast("Lektion konnte nicht geladen werden. Bitte Internet prüfen.", "error"); });
+            else los();
         }
         window.startAssignedLesson = startAssignedLesson;
 

@@ -91,7 +91,7 @@
     const typListe = (id) => String(id || "").split("+").filter(t => TYPEN[t]);
     const istEn = (typ) => typListe(typ).some(t => TYPEN[t].fach === "en");
     const fachVon = (typ) => { const t = typListe(typ)[0]; return (t && TYPEN[t].fach) || "mathe"; };
-    const titelVon = (typ, k, runden) => `${istEn(typ) ? "🔤 " : fachVon(typ) === "de" ? "✏️ " : ""}${typListe(typ).length > 4 ? "Bunte Mischung" : typListe(typ).map(t => TYPEN[t].name).join(" + ")} · ${"Klasse " + k}${runden > 1 ? ` (${runden}×)` : ""}`;
+    const titelVon = (typ, k, runden) => `${istEn(typ) ? "🇬🇧 " : fachVon(typ) === "de" ? "📖 " : ""}${typListe(typ).length > 4 ? "Bunte Mischung" : typListe(typ).map(t => TYPEN[t].name).join(" + ")} · ${"Klasse " + k}${runden > 1 ? ` (${runden}×)` : ""}`;
 
     // ---------------- Zahlen passend zur Klasse ----------------
     // Eine Plus- oder Minus-Aufgabe a op b = c im Zahlenraum der Klasse
@@ -1446,7 +1446,7 @@
         S = null; nachOben();
         const EN = fach === "en";
         if (EN && !vokDB()) {
-            root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>🔤 Vokabel-Rätsel</h2></div><div class="rr-inhalt"><p class="rr-hinweis">Die Vokabeln werden geladen … ⏳</p></div>`;
+            root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>🇬🇧 Englisch-Rätsel</h2></div><div class="rr-inhalt"><p class="rr-hinweis">Die Vokabeln werden geladen … ⏳</p></div>`;
             vokLaden(); setTimeout(() => { if (!S && fach === "en" && $("view-raetsel") && !$("view-raetsel").classList.contains("hidden")) start(); }, 700);
             return;
         }
@@ -1455,7 +1455,7 @@
         if (!KT[klasse]) klasse = DE ? 2 : 1;
         const d = daten(), offen = offeneRaetsel(spieler()).filter(t => fachVon(t.id.split("~")[0]) === fach);
         const karte = (id) => { const T = TYPEN[id], st = d.sterne[id + "_" + klasse] || 0; return `<button class="rr-typ" style="--f:${T.farbe}" onclick="Raetsel.runde('${id}')"><span class="rr-typ-icon">${T.icon}</span><b>${T.name}</b><small>${T.text}</small><span class="rr-st">${st ? '<i class="rr-geloest">✅</i>' : ""}${"★".repeat(st)}${"☆".repeat(3 - st)}</span></button>`; };
-        root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>${EN ? "🔤 Vokabel-Rätsel" : DE ? "✏️ Deutsch-Rätsel" : "🧩 Rechen-Rätsel"}</h2></div>
+        root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>${EN ? "🇬🇧 Englisch-Rätsel" : DE ? "📖 Deutsch-Rätsel" : "🧩 Mathe-Rätsel"}</h2></div>
 <div class="rr-inhalt">
 ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>${offen.map(t => `<button onclick="rrStartAufgabe('${esc(t.id)}')">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1} ▶</button>`).join("")}</div>` : ""}
 <div class="rr-klassen${EN ? " en" : ""}">${Object.keys(STU).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${EN ? (+k === klasse ? "Klasse " + k : k) : STU[k]}</button>`).join("")}</div>
@@ -2098,7 +2098,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
             b.id = "rr-kachel"; b.setAttribute("onclick", "Raetsel.oeffne()");
             b.className = vor.className;
             b.style.cssText = "background:linear-gradient(140deg,#f97316,#ec4899);color:#fff";
-            b.innerHTML = `<span class="text-3xl shrink-0">🧩</span><span><span class="block text-base font-black">Rechen-Rätsel</span><span class="block text-xs font-bold" style="opacity:.85">Zahlenmauer, Koffer, Lösungswort & mehr</span></span>`;
+            b.innerHTML = `<span class="text-3xl shrink-0">🧩</span><span><span class="block text-base font-black">Mathe-Rätsel</span><span class="block text-xs font-bold" style="opacity:.85">Zahlenmauer, Koffer, Lösungswort & mehr</span></span>`;
             vor.insertAdjacentElement("afterend", b);
         }
     }
@@ -2125,7 +2125,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (t.erledigt >= (t.runden || 1)) {
             p.pendingRaetsel = liste.filter(x => x !== t);
             p.rrNotices = [{ id: t.id, title: t.title, at: Date.now(), sterne, seen: false }].concat(p.rrNotices || []).slice(0, 8);
-            if (typeof showToast === "function") showToast(istEn(typ) ? "✅ Vokabel-Rätsel-Aufgabe erledigt!" : fachVon(typ) === "de" ? "✅ Deutsch-Rätsel-Aufgabe erledigt!" : "✅ Rechen-Rätsel-Aufgabe erledigt!", "success");
+            if (typeof showToast === "function") showToast(istEn(typ) ? "✅ Englisch-Rätsel-Aufgabe erledigt!" : fachVon(typ) === "de" ? "✅ Deutsch-Rätsel-Aufgabe erledigt!" : "✅ Mathe-Rätsel-Aufgabe erledigt!", "success");
             try { if (typeof addZeit === "function") addZeit(5); } catch (x) { }
         } else if (typeof showToast === "function") showToast(`🧩 Noch ${(t.runden || 1) - t.erledigt} Runde(n) für deine Aufgabe`, "info");
         speichern();
@@ -2173,7 +2173,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         ref.insertAdjacentHTML("afterend", `
         <div id="dash-rr-card" class="glass-card overflow-hidden">
             <button type="button" onclick="rrDashToggle()" class="w-full px-4 py-4 flex items-center justify-between hover:bg-white/5 transition">
-                <span class="text-base font-black text-pink-300">🧩 Rechen-Rätsel zuweisen</span>
+                <span class="text-base font-black text-pink-300">🧩 Mathe-Rätsel zuweisen</span>
                 <span id="dash-rr-arrow" class="text-gray-400 transition-transform">▼</span>
             </button>
             <div id="dash-rr-body" class="hidden px-4 pb-4 space-y-2">
@@ -2187,7 +2187,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
                 </div>
                 <label class="text-[11px] text-gray-500 font-bold block mb-1">Fällig bis (optional)</label>
                 <input type="date" id="dash-rr-deadline" class="input-modern text-sm">
-                <button type="button" onclick="rrZuweisen()" class="btn-primary w-full text-center">Rechen-Rätsel zuweisen 🧩</button>
+                <button type="button" onclick="rrZuweisen()" class="btn-primary w-full text-center">Mathe-Rätsel zuweisen 🧩</button>
                 <div id="dash-rr-notices" class="space-y-2"></div>
             </div>
         </div>`);
@@ -2214,7 +2214,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const key = dashKey();
         const t = zuweisen(key, $("dash-rr-typ").value, $("dash-rr-klasse").value, +$("dash-rr-runden").value || 1, $("dash-rr-deadline").value || "");
         if (!t) return typeof showToast === "function" && showToast("Kein Kind ausgewählt!", "error");
-        if (typeof showToast === "function") showToast("Rechen-Rätsel zugewiesen.", "success");
+        if (typeof showToast === "function") showToast("Mathe-Rätsel zugewiesen.", "success");
         rrDashRender();
         try { if (typeof renderAufgabenKarte === "function") renderAufgabenKarte(); } catch (x) { }
     }

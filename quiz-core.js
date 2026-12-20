@@ -305,6 +305,8 @@
             optsContainer.innerHTML = "";
             expBox.classList.add("hidden");
             document.getElementById("next-question-btn").classList.add("hidden");
+            // Neue Frage immer von oben zeigen
+            try { window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; } catch (x) { }
             // Nur gezeigte Fragen als „kürzlich“ merken (nicht den ganzen Pool beim Start)
             if (q && typeof rememberQuestionIds === "function") rememberQuestionIds([q]);
             if (typeof renderFrageGrafik === "function") renderFrageGrafik(q, "question-grafik");

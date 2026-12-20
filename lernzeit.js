@@ -7,7 +7,7 @@
     const BEREICHE = {
         "view-quiz": "Quiz", "view-kopfrechnen": "Kopfrechnen", "view-schriftlich": "Schriftlich rechnen",
         "view-kartei": "Karteikasten", "view-arbeit": "Klassenarbeit", "view-vokabeln": "Vokabeln",
-        "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel", get "view-raetsel"() { try { const f = window.Raetsel && Raetsel.fach ? Raetsel.fach() : ""; return f === "en" ? "Vokabel-Rätsel" : f === "de" ? "Deutsch-Rätsel" : "Rechen-Rätsel"; } catch (x) { return "Rechen-Rätsel"; } }
+        "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel", get "view-raetsel"() { try { const f = window.Raetsel && Raetsel.fach ? Raetsel.fach() : ""; return f === "en" ? "Englisch-Rätsel" : f === "de" ? "Deutsch-Rätsel" : "Mathe-Rätsel"; } catch (x) { return "Mathe-Rätsel"; } }
     };
     // Nachspielzeit: Normalzeit je Aufgabe (Sek.) und woran man eine neue Aufgabe erkennt
     const AUFGABE = {

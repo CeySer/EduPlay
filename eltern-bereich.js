@@ -889,8 +889,8 @@
         const zahl = c => alle.filter(a => a.st.code === c).length;
         const f = EB.filterAuf;
         const d = daten();
-        let html = `<div class="eb-row" style="margin-top:6px"><div class="eb-sp"><h1>Aufgaben</h1><div class="eb-sub">Alles, was du vergeben hast – mit Status</div></div>
-            <button class="eb-mini" onclick="ebWizard()">＋ Neu</button></div>`;
+        let html = `<div class="eb-row" style="margin-top:6px"><div class="eb-sp"><h1>Aufgaben</h1><div class="eb-sub">Alles, was du vergeben hast – mit Status</div></div></div>
+            <button class="eb-btn eb-amb" style="margin-top:12px;font-size:17px;padding:15px 14px;box-shadow:0 6px 18px rgba(245,158,11,.35)" onclick="ebWizard()">＋ Neue Aufgabe zuteilen</button>`;
         html += `<div class="eb-seg" style="margin-top:12px">` + [['alle', 'Alle ' + alle.filter(a => a.st.code !== 'weg').length], ['offen', 'Offen ' + zahl('offen')], ['begonnen', 'Begonnen ' + zahl('begonnen')], ['ueberfaellig', 'Überfällig ' + zahl('ueberfaellig')], ['erledigt', 'Erledigt ' + zahl('erledigt')]]
             .map(x => `<button class="${f === x[0] ? 'eb-on' : ''}" onclick="ebFilter('auf','${x[0]}')">${x[1]}</button>`).join('') + `</div>`;
         const ks = kinder();
@@ -971,9 +971,9 @@
         ['lern', '🎓', 'Kurse', 'ganzer Kurs oder einzelne Lektionen daraus'],
         ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
         ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
-        ['raetsel', '🧩', 'Rechen-Rätsel', 'Zahlenmauer, Koffer, Lösungswort & mehr (Kl. 1–4)'],
-        ['vraetsel', '🔤', 'Vokabel-Rätsel', 'Englisch: Buchstaben-Salat, Kreuzworträtsel & mehr (Kl. 1–10)'],
-        ['draetsel', '✏️', 'Deutsch-Rätsel', 'Anlaute, Silben, Artikel, Verben, Rechtschreibung (Kl. 1–4)'],
+        ['raetsel', '🧩', 'Mathe-Rätsel', 'Zahlenmauer, Muster, Lineal, Brüche & mehr (Kl. 1–4)'],
+        ['vraetsel', '🇬🇧', 'Englisch-Rätsel', 'Englisch: Buchstaben-Salat, Kreuzworträtsel & mehr (Kl. 1–10)'],
+        ['draetsel', '📖', 'Deutsch-Rätsel', 'Anlaute, Silben, Artikel, Verben, Rechtschreibung (Kl. 1–4)'],
         ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
     const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel';
@@ -1140,7 +1140,7 @@
                 const RT = (window.RAETSEL_TYPEN || []).filter(t => (t.fach || 'mathe') === (w.rrFach || 'mathe') && (!t.klassen || t.klassen.indexOf(+w.rrK) !== -1));
                 w.rrTyp = (w.rrTyp || []).filter(id => RT.some(t => t.id === id));
                 if (!w.rrTyp.length && RT.length) w.rrTyp = [RT[0].id];
-                body += `<div class="eb-sub" style="margin-top:0">${EN ? '🔤 Vokabel-Rätsel · ' : DE ? '✏️ Deutsch-Rätsel · ' : '🧩 Rechen-Rätsel · '}Klasse</div><div class="eb-seg" style="flex-wrap:wrap">` + Array.from({ length: KMAX - KMIN + 1 }, (_, i) => i + KMIN)
+                body += `<div class="eb-sub" style="margin-top:0">${EN ? '🇬🇧 Englisch-Rätsel · ' : DE ? '📖 Deutsch-Rätsel · ' : '🧩 Mathe-Rätsel · '}Klasse</div><div class="eb-seg" style="flex-wrap:wrap">` + Array.from({ length: KMAX - KMIN + 1 }, (_, i) => i + KMIN)
                     .map(x => `<button class="${String(w.rrK) === String(x) ? 'eb-on' : ''}" onclick="ebWiz('rrKlasse',${x})">Kl. ${x}</button>`).join('') + `</div>
                     <div class="eb-sub">Welche Rätsel? (mehrere = gemischt)</div><div class="eb-seg" style="flex-wrap:wrap">` + RT
                     .map(t => `<button data-was="rrTyp" data-wert="${t.id}" class="${(w.rrTyp || []).indexOf(t.id) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('rrTyp','${t.id}')">${t.icon} ${t.name}</button>`).join('') + `</div>

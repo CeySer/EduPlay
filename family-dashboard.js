@@ -4109,7 +4109,7 @@ auth.createUserWithEmailAndPassword(e, p)
                 const t = rr[0];
                 card.innerHTML =
                     `<div class="glass-card-glow p-5 text-white" style="${stil}">
-                        <div class="font-black text-lg mb-1">🧩 Rechen-Rätsel warten auf dich!</div>
+                        <div class="font-black text-lg mb-1">🧩 Mathe-Rätsel warten auf dich!</div>
                         <div class="text-xs opacity-80 mb-3">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1}${faelligText(t)}</div>
                         <button onclick="rrStartAufgabe('${esc(t.id)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#f97316,#ec4899);">Los geht's</button>
                     </div>`;
@@ -4152,7 +4152,7 @@ auth.createUserWithEmailAndPassword(e, p)
                     "kopfStartAufgabe('" + esc(t.id) + "')")))
                 .concat(sr.map(t => zeile("✏️", t.title, "Schriftlich rechnen · " + (t.erledigt || 0) + "/" + (t.runden || 1) + faelligText(t),
                     "srStartAufgabe('" + esc(t.id) + "')")))
-                .concat(rr.map(t => zeile("🧩", t.title, "Rechen-Rätsel · " + (t.erledigt || 0) + "/" + (t.runden || 1) + faelligText(t),
+                .concat(rr.map(t => zeile("🧩", t.title, "Mathe-Rätsel · " + (t.erledigt || 0) + "/" + (t.runden || 1) + faelligText(t),
                     "rrStartAufgabe('" + esc(t.id) + "')")))
                 .join("");
 

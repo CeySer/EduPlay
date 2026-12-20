@@ -21,26 +21,26 @@
             ]
         },
         raetsel: {
-            titel: "Rätsel", icon: "🧩", farbe: "linear-gradient(140deg,#ec4899,#f97316)", text: "Deutsch-, Englisch- und Rechen-Rätsel",
+            titel: "Rätsel", icon: "🧩", farbe: "linear-gradient(140deg,#ec4899,#f97316)", text: "Mathe-, Deutsch- und Englisch-Rätsel",
             teile: [
-                { icon: "✏️", name: "Deutsch-Rätsel", text: "Satzbau, Wortschlange, Artikel, Verben, Rechtschreibung", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") },
-                { icon: "🔤", name: "Englisch-Rätsel", text: "Buchstaben-Salat, Satzbau, Tiere, Tage & Monate", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
-                { icon: "🧮", name: "Rechen-Rätsel", text: "Zahlenmauer, Muster, Lineal, Brüche & mehr", farbe: "linear-gradient(140deg,#f97316,#eab308)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
+                { icon: "📖", name: "Deutsch-Rätsel", text: "Satzbau, Wortschlange, Artikel, Verben, Rechtschreibung", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") },
+                { icon: "🇬🇧", name: "Englisch-Rätsel", text: "Buchstaben-Salat, Satzbau, Tiere, Tage & Monate", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
+                { icon: "🧩", name: "Mathe-Rätsel", text: "Zahlenmauer, Muster, Lineal, Brüche & mehr", farbe: "linear-gradient(140deg,#f97316,#eab308)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
             ]
         },
         rechnen: {
-            titel: "Rechnen", icon: "🧮", farbe: "linear-gradient(140deg,#f97316,#eab308)", text: "Kopfrechnen, schriftlich rechnen und Rechen-Rätsel",
+            titel: "Rechnen", icon: "🧮", farbe: "linear-gradient(140deg,#f97316,#eab308)", text: "Kopfrechnen, schriftlich rechnen und Mathe-Rätsel",
             teile: [
                 { icon: "⚡", name: "Kopfrechnen", text: "Blitzrunde, 1×1-Training, Fehler üben", farbe: "linear-gradient(140deg,#f97316,#eab308)", los: () => window.kopfOeffnen && kopfOeffnen(), offen: p => anz(p.pendingKopfrechnen) },
                 { icon: "✏️", name: "Schriftlich rechnen", text: "Plus, Minus, Mal, Geteilt – Schritt für Schritt", farbe: "linear-gradient(140deg,#3b82f6,#8b5cf6)", los: () => window.Schriftlich && Schriftlich.oeffne(), offen: p => anz(p.pendingSchriftlich) },
-                { icon: "🧩", name: "Rechen-Rätsel", text: "Zahlenmauer, Koffer, Lösungswort & mehr", farbe: "linear-gradient(140deg,#f97316,#ec4899)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
+                { icon: "🧩", name: "Mathe-Rätsel", text: "Zahlenmauer, Muster, Lineal, Brüche & mehr", farbe: "linear-gradient(140deg,#f97316,#ec4899)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
             ]
         },
         vokabeln: {
-            titel: "Englisch", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben, Karteikasten und Vokabel-Rätsel",
+            titel: "Englisch", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben, Karteikasten und Englisch-Rätsel",
             teile: [
                 { icon: "🃏", name: "Vokabeltrainer", text: "Englisch üben nach Klasse und Thema", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.switchView && switchView("vokabeln") },
-                { icon: "🔤", name: "Vokabel-Rätsel", text: "Buchstaben-Salat, Kreuzworträtsel, Satz-Puzzle & mehr", farbe: "linear-gradient(140deg,#ec4899,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
+                { icon: "🇬🇧", name: "Englisch-Rätsel", text: "Buchstaben-Salat, Kreuzworträtsel, Satz-Puzzle & mehr", farbe: "linear-gradient(140deg,#ec4899,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
                 { icon: "🗂️", name: "Karteikasten", text: "1×1 und Vokabeln sicher auswendig lernen", farbe: "linear-gradient(140deg,#14b8a6,#6366f1)", los: () => window.karteiOeffnen && karteiOeffnen(), faellig: p => { try { return typeof window.karteiFaellig === "function" ? window.karteiFaellig(p) : 0; } catch (x) { return 0; } } }
             ]
         }

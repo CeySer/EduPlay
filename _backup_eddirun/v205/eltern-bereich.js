@@ -1399,15 +1399,20 @@
                 await zuweisungZuruecknehmen('pendingTest', k);
                 if (ALL_PROFILES[k] && ALL_PROFILES[k].pendingTest && ALL_PROFILES[k].pendingTest.createdAt === a.ref) return; // abgebrochen
             } else {
-                const feld = a.typ === 'lektion' ? 'pendingLesson' : 'pendingKurs';
-                const ids = a.ids || [];
-                const vorher = (a.typ === 'lektion' ? offeneLektionen(p) : offeneKurse(p)).length;
-                for (let i = 0; i < ids.length; i++) {
-                    await zuweisungZuruecknehmen(feld, k, ids[i]);
-                    const pp = ALL_PROFILES[k] || p;
-                    const jetzt = (a.typ === 'lektion' ? offeneLektionen(pp) : offeneKurse(pp)).length;
-                    if (i === 0 && jetzt === vorher) return; // abgebrochen
+                // Einmal fragen, dann nur die noch offenen Lektionen/Kurse dieser Aufgabe austragen
+                // (bereits erledigte stehen nicht mehr in der Liste – daran scheiterte es vorher)
+                const ok = typeof appConfirm === 'function' ? await appConfirm('Aufgabe zurücknehmen? Fortschritt geht nicht verloren.', { titel: 'Zurücknehmen', icon: '↩️', okText: 'Zurücknehmen', abbrechenText: 'Behalten' }) : confirm('Zurücknehmen?');
+                if (!ok) return;
+                const ids = new Set(a.ids || []);
+                const istL = a.typ === 'lektion';
+                const pp = ALL_PROFILES[k] || p;
+                if (pp) {
+                    const rest = (istL ? offeneLektionen(pp) : offeneKurse(pp)).filter(x => !ids.has(istL ? x.lektionId : x.kursId));
+                    const patch = istL ? setzeOffeneLektionen(pp, rest) : setzeOffeneKurse(pp, rest);
+                    if (activePlayerKey === k && currentPlayer && currentPlayer !== pp) { if (istL) setzeOffeneLektionen(currentPlayer, rest); else setzeOffeneKurse(currentPlayer, rest); }
+                    if (patch && Object.keys(patch).length) profilRef(k).update(patch).catch(() => { });
                 }
+                ['renderPendingLessonCard', 'renderPendingKursCard', 'renderDashLessonNotices', 'renderDashKursNotices'].forEach(fn => { try { if (typeof window[fn] === 'function') window[fn](); } catch (x) { } });
             }
         } else if (!a.alt) {
             const ok = typeof appConfirm === 'function' ? await appConfirm('Eintrag aus der Liste entfernen?', { titel: 'Aus Liste', icon: '🗑', okText: 'Entfernen', abbrechenText: 'Behalten' }) : confirm('Entfernen?');

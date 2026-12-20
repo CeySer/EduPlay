@@ -1600,13 +1600,15 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         else if (d === "figur") h += `<g transform="translate(40 ${top - 46}) scale(.4)">${bildKuscheltier(["baer", "braun", "schleife"])}</g>`;
         return h;
     }
-    const SORTE = { erdbeere: ["Erdbeere", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#fff3d6"], pistazie: ["Pistazie", "#b8e0a0"], blaubeere: ["Blaubeere", "#9fb8f7"], mango: ["Mango", "#ffcf6b"], kaugummi: ["Kaugummi", "#7ec8f2"], stracciatella: ["Stracciatella", "#fdf6ea"] };
+    const SORTE = { erdbeere: ["Erdbeere", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#ffe59a"], pistazie: ["Pistazie", "#b8e0a0"], blaubeere: ["Blaubeere", "#9fb8f7"], mango: ["Mango", "#ffcf6b"], kaugummi: ["Kaugummi", "#7ec8f2"], stracciatella: ["Stracciatella", "#fdf6ea"] };
     function bildEis([b, k1, k2, k3, t]) {
         let h = "";
         if (b === "becher") h += `<path d="M12 70 H68 L60 124 H20Z" fill="#ef8fb0" ${S}/><path d="M16 84 H64 M18 100 H62" stroke="#fff" stroke-width="5" opacity=".7"/>`;
         else h += `<path d="M18 70 H62 L40 128Z" fill="#e8b36a" ${S}/><path d="M24 80 L52 108 M32 72 L58 98 M56 80 L32 112 M46 72 L24 96" stroke="#c98b4a" stroke-width="2.5"/>`;
         const kugeln = [k1, k2, k3].filter(k => k && k !== "keine"), pos = [[40, 60, 21], [40, 34, 19], [40, 11, 17]];
         kugeln.forEach((k, i) => { const [x, y, r] = pos[i], f = SORTE[k][1]; h += `<path d="M${x - r} ${y + 2} A${r} ${r} 0 1 1 ${x + r} ${y + 2} Q${x + r - 4} ${y + r * 0.6} ${x + r * 0.4} ${y + r * 0.45} Q${x} ${y + r * 0.8} ${x - r * 0.4} ${y + r * 0.45} Q${x - r + 4} ${y + r * 0.6} ${x - r} ${y + 2}Z" fill="${f}" ${S}/><path d="M${x - r * 0.55} ${y - r * 0.4} q${r * 0.3} -${r * 0.35} ${r * 0.6} -${r * 0.35}" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`; });
+        // Stracciatella: deutliche Schoko-Stückchen, damit sie nicht wie Vanille aussieht
+        kugeln.forEach((k, i) => { if (k !== "stracciatella") return; const [x, y, r] = pos[i]; h += [[-0.5, -0.35], [0.25, -0.5], [0.05, 0.05], [-0.3, 0.25], [0.5, 0.0], [-0.65, -0.05]].map(([dx, dy], j) => `<path d="M${x + dx * r - 2.5} ${y + dy * r - 1.5} l5 ${j % 2 ? 2 : -1} l-1 3 l-5 -1Z" fill="#3d2418"/>`).join(""); });
         const [tx, ty, tr] = pos[Math.max(0, kugeln.length - 1)], oben = ty - tr;
         if (t === "sahne") h += `<path d="M${tx - 14} ${oben + 6} Q${tx - 16} ${oben - 4} ${tx - 6} ${oben - 6} Q${tx - 4} ${oben - 16} ${tx + 4} ${oben - 12} Q${tx + 14} ${oben - 12} ${tx + 12} ${oben - 2} Q${tx + 18} ${oben + 4} ${tx + 12} ${oben + 6}Z" fill="#fffaf0" ${S3}/>`;
         else if (t === "schoko") h += `<path d="M${tx - tr + 2} ${ty - 4} Q${tx - tr / 2} ${oben - 2} ${tx} ${oben + 1} Q${tx + tr / 2} ${oben - 2} ${tx + tr - 2} ${ty - 4} L${tx + tr - 4} ${ty + 6} L${tx + tr / 2} ${ty - 2} L${tx + 2} ${ty + 8} L${tx - tr / 2} ${ty} L${tx - tr + 4} ${ty + 6}Z" fill="#5a3420" opacity=".9"/>`;
@@ -2282,8 +2284,8 @@ ${[0, 30, 60, 90, 120, 150].map(a => { const dx = (52 * Math.cos(a * Math.PI / 1
         if (a === "rueck") h += `<path d="M48 40 Q60 34 72 40 V56 H48Z" fill="${K}" opacity=".18"/><path d="M50 48 H70" stroke="${hell}" stroke-width="3" stroke-dasharray="3 3"/>`;
         else if (a === "flach") h += `<path d="M66 64 H122 V74 H66Z" fill="${cs}" ${S}/><path d="M70 69 H118" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>`;
         else h += `<path d="M64 62 Q112 52 120 68 Q114 80 66 74Z" fill="${cs}" ${S}/>`;
-        const x = a === "rueck" ? 70 : 46, y = 40;
-        if (a !== "rueck") {
+        const x = a === "rueck" ? 35 : 46, y = a === "rueck" ? 42 : 40;
+        {
             if (sy === "stern") h += stern5(x, y, 13, hell);
             else if (sy === "blitz") h += `<path d="M${x + 4} ${y - 15} L${x - 8} ${y + 2} H${x} L${x - 4} ${y + 15} L${x + 9} ${y - 3} H${x + 1}Z" fill="#ffcf3f" ${S3}/>`;
             else if (sy === "herz") h += herzForm(x, y + 2, 7, "#ef6fa8");

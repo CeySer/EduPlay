@@ -17288,7 +17288,7 @@ function kursButtonHtml(icon, title, beschreibung, fertig, gesamt, onclick) {
         <span class="flex-1 min-w-0">
             <span class="block text-base font-black">${title}</span>
             <span class="block text-xs font-bold text-amber-100/80">${beschreibung}</span>
-            <span class="mt-2 block h-1.5 rounded-full bg-black/25 overflow-hidden">
+            <span class="mt-2 block h-1.5 rounded-full overflow-hidden" style="background:rgba(0,0,0,.25)">
                 <span class="block h-full rounded-full bg-white/80" style="width:${pct}%"></span>
             </span>
         </span>
@@ -17361,6 +17361,44 @@ function lektionButtonHtml(l, kurs, naechste) {
         <span class="text-lg shrink-0">${fertig ? "✅" : (gesperrt ? "🔒" : "▶️")}</span>
     </button>`;
 }
+const KURS_FARBE = {
+    mathe: ["#f59e0b", "#ef4444"], deutsch: ["#6366f1", "#a855f7"], englisch: ["#0ea5e9", "#14b8a6"],
+    sachunterricht: ["#22c55e", "#0d9488"]
+};
+function kursFarbe(fach) { return KURS_FARBE[fach] || KURS_FARBE.mathe; }
+function kursKachelHtml(k, fertig, gesamt, auf) {
+    const [a, b] = kursFarbe(k.subject), pct = gesamt ? Math.round(fertig / gesamt * 100) : 0, alles = gesamt && fertig === gesamt;
+    return `<button type="button" onclick="kursAufklappen('${k.id}')" class="relative w-full flex items-center gap-4 p-5 rounded-2xl text-white text-left shadow-lg transition hover:scale-[1.02] overflow-hidden"
+        style="background:linear-gradient(140deg,${a},${b});${auf ? "box-shadow:0 0 0 3px rgba(255,255,255,.55),0 10px 24px rgba(0,0,0,.3);" : ""}">
+        <span class="absolute text-8xl pointer-events-none" style="right:-16px;bottom:-24px;opacity:.15">${k.icon || "📘"}</span>
+        <span class="text-4xl shrink-0" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))">${k.icon || "📘"}</span>
+        <span class="flex-1 min-w-0 relative">
+            <span class="block text-base font-black leading-tight">${k.title}</span>
+            <span class="block text-xs font-bold mt-0.5" style="color:rgba(255,255,255,.82)">${k.beschreibung || ""}</span>
+            <span class="mt-2 block h-1.5 rounded-full overflow-hidden" style="background:rgba(0,0,0,.25)"><span class="block h-full rounded-full " style="width:${pct}%;background:rgba(255,255,255,.88)"></span></span>
+        </span>
+        <span class="relative flex flex-col items-center gap-1 shrink-0">
+            <span class="text-xs font-black bg-black/20 rounded-full px-2.5 py-1">${alles ? "🏆" : fertig + "/" + gesamt}</span>
+            <span class="text-xs font-black opacity-80">${auf ? "▲" : "▼"}</span>
+        </span>
+    </button>`;
+}
+function lektionKachelHtml(l, kurs, naechste, i) {
+    const fertig = istLektionAbgeschlossen(l.id), dran = naechste && naechste.id === l.id;
+    const [a, b] = kursFarbe(kurs.subject);
+    const bg = fertig ? "linear-gradient(150deg,rgba(16,185,129,.35),rgba(13,148,136,.25))"
+        : dran ? `linear-gradient(150deg,${a},${b})` : "linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.04))";
+    const marke = fertig ? `<span class="absolute text-base" style="top:8px;right:8px">✅</span>`
+        : dran ? `<span class="absolute text-[10px] font-black bg-white text-gray-900 rounded-full px-2 py-0.5" style="top:8px;right:8px">⭐ Jetzt</span>`
+            : `<span class="absolute text-[10px] font-black" style="top:8px;right:10px;color:rgba(255,255,255,.5)">${i + 1}</span>`;
+    return `<button type="button" onclick="openLektion('${l.id}')" class="relative flex flex-col items-start gap-1.5 p-3.5 rounded-2xl text-white text-left transition hover:scale-[1.02] ${dran ? "shadow-lg" : ""}"
+        style="background:${bg};border:1px solid ${dran ? "transparent" : "rgba(255,255,255,.10)"};min-height:118px;padding-top:16px">
+        ${marke}
+        <span class="text-3xl">${l.icon || "📘"}</span>
+        <span class="block font-black text-sm leading-tight" style="padding-right:28px">${l.title}</span>
+        <span class="block text-[11px] font-bold leading-snug" style="color:${dran ? "rgba(255,255,255,.85)" : "rgba(209,213,219,.8)"}">${l.kurz || ""}</span>
+    </button>`;
+}
 function showKurse() {
     const wrap = document.getElementById("kurse-liste");
     if (!wrap) return;
@@ -17385,29 +17423,18 @@ function showKurse() {
         <select class="input-modern text-xs font-bold" style="max-width:150px" onchange="kurseKlasseWahl(this.value)"><option value="">Andere Klasse …</option>${alleStufen.filter(x => x !== stufe).map(x => `<option value="${x}">Klasse ${x}</option>`).join("")}</select></div>`;
     const reiterHtml = `<div class="grid gap-1.5" style="grid-template-columns:repeat(${Math.max(1, faecher.length)},minmax(0,1fr))">${faecher.map(f => {
         const lab = KURS_FACH_LABELS[f] || { icon: "📘", label: f }, an = f === fach;
-        return `<button type="button" onclick="kurseFachWahl('${f}')" class="py-2 px-1 rounded-xl text-[11px] font-black text-center min-w-0 overflow-hidden whitespace-nowrap text-ellipsis ${an ? "text-white" : "text-gray-300 bg-white/5"}" style="${an ? "background:linear-gradient(140deg,#f59e0b,#ef4444);" : ""}"><span class="block text-lg">${lab.icon}</span>${KURS_FACH_KURZ[f] || lab.label}</button>`;
+        return `<button type="button" onclick="kurseFachWahl('${f}')" class="py-2 px-1 rounded-xl text-[11px] font-black text-center min-w-0 overflow-hidden whitespace-nowrap ${an ? "text-white" : "text-gray-300 bg-white/5"}" style="${an ? "background:linear-gradient(140deg,#f59e0b,#ef4444);" : ""}"><span class="block text-lg">${lab.icon}</span>${KURS_FACH_KURZ[f] || lab.label}</button>`;
     }).join("")}</div>`;
     const kurse = inStufe.filter(k => k.subject === fach);
     const listeHtml = kurse.map(k => {
         const ls = getLektionenForKurs(k.id), done = ls.filter(l => istLektionAbgeschlossen(l.id)).length;
         const auf = kursAuf === k.id;
-        const pct = ls.length ? Math.round(done / ls.length * 100) : 0, alles = ls.length && done === ls.length;
-        const kopf = `<button type="button" onclick="kursAufklappen('${k.id}')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-white transition"
-            style="background:${auf ? "linear-gradient(140deg,#f59e0b,#ef4444)" : "rgba(255,255,255,.06)"};border:1px solid ${auf ? "transparent" : "rgba(255,255,255,.1)"}">
-            <span class="text-2xl shrink-0">${k.icon || "📘"}</span>
-            <span class="flex-1 min-w-0">
-                <span class="block font-black text-[15px] truncate">${k.title}</span>
-                ${auf && k.beschreibung ? `<span class="block text-xs font-bold opacity-90 mt-0.5">${k.beschreibung}</span>` : ""}
-                <span class="block mt-1.5 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,.15)"><span class="block h-full rounded-full" style="width:${pct}%;background:${auf ? "#fff" : (alles ? "#34d399" : "#f59e0b")}"></span></span>
-            </span>
-            <span class="shrink-0 text-xs font-black ${alles ? "text-emerald-300" : ""}">${alles ? "✅" : done + "/" + ls.length}</span>
-            <span class="shrink-0 text-sm opacity-80">${auf ? "▴" : "▾"}</span>
-        </button>`;
+        const kopf = kursKachelHtml(k, done, ls.length, auf);
         if (!auf) return kopf;
         const n = naechsteLektion(k.id);
-        return `<div id="kurs-auf-${k.id}" class="space-y-2">${kopf}<div class="space-y-2 pl-2 border-l-2 border-amber-400/40 ml-3">${ls.map(l => lektionButtonHtml(l, k, n)).join("")}</div></div>`;
+        return `<div id="kurs-auf-${k.id}" class="space-y-2">${kopf}<div class="grid grid-cols-2 gap-2">${ls.map((l, i) => lektionKachelHtml(l, k, n, i)).join("")}</div></div>`;
     }).join("") || `<p class="text-sm text-gray-400 text-center py-6">In Klasse ${stufe} gibt es dafür noch keine Kurse.</p>`;
-    wrap.innerHTML = weiterHtml + klasseHtml + reiterHtml + `<div class="space-y-2">${listeHtml}</div>`;
+    wrap.innerHTML = weiterHtml + klasseHtml + reiterHtml + `<div class="space-y-3">${listeHtml}</div>`;
     switchView("kurse");
     if (kursAuf) { const el = document.getElementById("kurs-auf-" + kursAuf); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }
 }

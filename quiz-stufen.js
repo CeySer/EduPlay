@@ -37,17 +37,45 @@
         return getAreas(a.dataset.mode || "lernen");
     }
     function areaObj() { return areas().find(x => x.value === st.area) || null; }
-    function faecher() { const a = areaObj(); return a ? (a.subjects || []) : []; }
+    function anzahl(key) { try { return typeof questionCount === "function" ? questionCount(key) : 0; } catch (e) { return 0; } }
+    function ohneEmoji(t) { t = String(t || ""); const em = t.match(EMOJI); return em ? t.slice(em[0].length) : t; }
+    function basis(t) { return ohneEmoji(t).replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase(); }
+    // Alte Zusatz-Kategorien („Deutsch · Artikel“, „Mathe · Geld“ …) stehen im
+    // CURRICULUM als eigene Fächer. Hier werden sie ihrem Hauptfach zugeordnet
+    // und erscheinen in Schritt 3 als Thema.
+    function faecher() {
+        const a = areaObj(); const roh = a ? (a.subjects || []) : [];
+        const haupt = [], unter = [];
+        roh.forEach(s => (/\s·\s/.test(s.label) ? unter : haupt).push(s));
+        const out = haupt.map(h => ({ key: h.key, label: h.label, subs: [] }));
+        unter.forEach(u => {
+            const teile = ohneEmoji(u.label).split(/\s·\s/);
+            const pre = teile[0].trim().toLowerCase();
+            const rest = teile.slice(1).join(" · ").trim();
+            const em = String(u.label).match(EMOJI);
+            const g = out.find(h => u.key.indexOf(h.key + "_") === 0) || out.find(h => pre && basis(h.label).indexOf(pre) === 0);
+            if (g) g.subs.push({ key: u.key, label: (em ? em[1] + " " : "") + rest });
+            else out.push({ key: u.key, label: u.label, subs: [] });
+        });
+        return out;
+    }
     function fachObj() { return faecher().find(s => s.key === st.fach) || null; }
-    function themen(fachKey) {
+    function fachAnzahl(f) { return f ? anzahl(f.key) + f.subs.reduce((x, u) => x + anzahl(u.key), 0) : 0; }
+    function topicsVon(key) {
         if (typeof listTopicsForCategory !== "function") return [];
-        return listTopicsForCategory(fachKey).map(r => ({
-            key: "topic:" + fachKey + ":" + r.topic,
+        return listTopicsForCategory(key).map(r => ({
+            key: "topic:" + key + ":" + r.topic,
             label: (typeof TOPIC_LABELS !== "undefined" && TOPIC_LABELS[r.topic]) || (r.topic.charAt(0).toUpperCase() + r.topic.slice(1).replace(/_/g, " ")),
             count: r.count
         }));
     }
-    function anzahl(key) { try { return typeof questionCount === "function" ? questionCount(key) : 0; } catch (e) { return 0; } }
+    // Themen eines Fachs = Themen des Hauptfachs + seine Zusatz-Kategorien
+    function themen(fachKey) {
+        const f = faecher().find(x => x.key === fachKey);
+        const liste = topicsVon(fachKey);
+        if (f) f.subs.forEach(u => { const n = anzahl(u.key); if (n > 0) liste.push({ key: u.key, label: u.label, count: n }); });
+        return liste;
+    }
 
     // ---------- Bausteine ----------
     function kachel(text, sub, idx, an, onTap) {
@@ -153,7 +181,7 @@
         box.appendChild(titel("Fach wählen"));
         const r = raster();
         faecher().forEach((s, i) => {
-            r.appendChild(kachel(s.label, anzahl(s.key) + " Fragen", i, s.key === st.fach, () => {
+            r.appendChild(kachel(s.label, fachAnzahl(s) + " Fragen", i, s.key === st.fach, () => {
                 if (st.fach !== s.key) st.themen.clear();
                 st.fach = s.key; st.schritt = 3;
                 zeichne(); oben();
@@ -233,6 +261,9 @@
         const m = s.value.match(/^topic:(.+):([^:]+)$/);
         if (m) { st.fach = m[1]; st.themen.add(s.value); }
         else { st.fach = s.value; themen(st.fach).forEach(t => st.themen.add(t.key)); if (!st.themen.size) st.themen.add(st.fach); }
+        // Zusatz-Kategorie gezogen → ihrem Hauptfach zuordnen
+        const g = faecher().find(f => f.subs.some(u => u.key === st.fach));
+        if (g) { st.themen.clear(); st.themen.add(st.fach); st.fach = g.key; }
         st.schritt = 3;
         zeichne();
     }
@@ -244,7 +275,7 @@
         // „Alle mischen“: Fragen ohne Thema über das Fach mitnehmen
         const liste = themen(st.fach);
         if (liste.length && liste.every(t => st.themen.has(t.key))) {
-            const summe = liste.reduce((x, t) => x + t.count, 0);
+            const summe = liste.filter(t => t.key.indexOf("topic:" + st.fach + ":") === 0).reduce((x, t) => x + t.count, 0);
             if (anzahl(st.fach) > summe) keys.push(st.fach);
         }
         startQuiz(keys);

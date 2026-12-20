@@ -17439,7 +17439,7 @@ function showKurse() {
 }
 function kurseFachWahl(f) { currentKurseFach = f; kursAuf = null; showKurse(); }
 function kurseKlasseWahl(g) { if (!g) return; currentKurseStufe = Number(g); kursAuf = null; kurseKlasseOffen = false; showKurse(); }
-let kurseKlasseOffen = false;
+let kurseKlasseOffen = true;   // wie bei „Wissen“: offen, bis eine Klasse gewählt wurde
 function kurseKlasseUmschalten() { kurseKlasseOffen = !kurseKlasseOffen; showKurse(); }
 // Klassenwahl als bunte Kacheln (gleiche Optik wie bei „Wissen“, Klassen mc-chip mc-bunt aus menue-chips.js)
 function kurseKlassenHtml(stufe, alleStufen) {

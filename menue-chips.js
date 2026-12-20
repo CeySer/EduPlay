@@ -11,9 +11,17 @@
 // ============================================================
 (function () {
     "use strict";
-    const MAX_CHIPS = 8;          // mehr Einträge → Liste bleibt
-    const MAX_KLASSEN = 20;       // Klasse/Bereich (…-area) darf mehr haben
-    const SEL = '[id^="view-"][id$="-setup"] select';
+    // Dez 2026: bunte Kacheln überall – kurze Listen als Farb-Chips,
+    // lange Listen (Thema/Fach) als scrollbares Kachel-Raster.
+    const MAX_CHIPS = 60;         // mehr Einträge → Liste bleibt
+    const MAX_KLASSEN = 60;
+    const LANG_AB = 9;            // ab so vielen Einträgen: Kachel-Raster mit Scrollen
+    const VIEWS = ['[id^="view-"][id$="-setup"]', '#view-vokabeln', '#view-lernen', '#view-lesen', '#view-tv-quiz-host'];
+    const SEL = VIEWS.map(v => v + ' select').join(',');
+    const SEL_SICHTBAR = VIEWS.map(v => v + ':not(.hidden) select').join(',');
+    const FARBEN = [["#f59e0b", "#ef4444"], ["#6366f1", "#a855f7"], ["#0ea5e9", "#14b8a6"], ["#22c55e", "#0d9488"], ["#ec4899", "#f97316"], ["#8b5cf6", "#3b82f6"], ["#eab308", "#f97316"], ["#14b8a6", "#6366f1"]];
+    const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+    const EMOJI = /^\s*((?:[\u{1F1E6}-\u{1F1FF}]{2})|(?:\p{Extended_Pictographic}(?:\uFE0F|\u20E3)?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)|(?:[0-9#*]\uFE0F?\u20E3))\s*/u;
 
     function css() {
         if (document.getElementById("mc-stil")) return;
@@ -24,11 +32,18 @@ select.mc-weg{display:none!important}
 [id^="view-"][id$="-setup"] .dash-sub-nav button{padding:10px 6px;border-radius:12px;border:2px solid var(--border-color)!important;background:var(--bg-elevated)!important;color:var(--text-primary)!important;font-weight:800;font-size:.85rem;box-shadow:none!important}
 [id^="view-"][id$="-setup"] .dash-sub-nav button.active{border-color:var(--accent)!important;background:var(--accent-soft-strong)!important}
 .mc-chips{display:grid;grid-template-columns:repeat(var(--mc-sp,2),minmax(0,1fr));gap:8px}
+.mc-chips.mc-lang{max-height:340px;overflow-y:auto;padding:2px 4px 4px 2px;-webkit-overflow-scrolling:touch}
 .mc-chips.mc-aus{display:none}
 .mc-chip{padding:10px 6px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:800;font-size:.85rem;text-align:center;cursor:pointer;line-height:1.2;transition:border-color .12s,background .12s;-webkit-tap-highlight-color:transparent}
 .mc-gruppe{grid-column:1/-1;font-size:.68rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
 .mc-chip small{display:block;font-weight:700;font-size:.68rem;color:var(--text-secondary);margin-top:3px}
 .mc-chip.an{border-color:var(--accent);background:var(--accent-soft-strong)}
+.mc-chip.mc-bunt{position:relative;border:2px solid var(--mc-r);background:linear-gradient(140deg,var(--mc-w1),var(--mc-w2));overflow:hidden}
+.mc-chip.mc-bunt.an{border-color:transparent;background:linear-gradient(140deg,var(--mc-a),var(--mc-b));color:#fff;box-shadow:0 6px 16px var(--mc-s);transform:translateY(-1px)}
+.mc-chip.mc-bunt.an small{color:rgba(255,255,255,.85)}
+.mc-chip.mc-bunt.an::after{content:"✓";position:absolute;top:4px;right:7px;font-size:.75rem;font-weight:900;color:#fff}
+.mc-chip .mc-ico{display:block;font-size:1.55rem;line-height:1.15;margin-bottom:3px}
+.mc-lang .mc-chip{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 8px}
 .mc-chip.mc-zu{opacity:.4;pointer-events:none}
 .mc-chip:active{transform:scale(.97)}
 [id^="view-"][id$="-setup"] label.text-xs.text-gray-400.font-bold.block{text-transform:uppercase;letter-spacing:.04em;font-size:.72rem;font-weight:800;color:var(--text-secondary)}
@@ -51,7 +66,7 @@ select.mc-weg{display:none!important}
         return Array.from(sel.options).filter(o => !o.hidden && o.style.display !== "none");
     }
     function passt(sel) {
-        if (sel.multiple || (sel.querySelector("optgroup") && !/-area$/.test(sel.id))) return false;
+        if (sel.multiple) return false;
         const n = eintraege(sel).length;
         const max = /-area$/.test(sel.id) ? MAX_KLASSEN : MAX_CHIPS;
         return n >= 2 && n <= max;
@@ -63,8 +78,10 @@ select.mc-weg{display:none!important}
         const box = sel._mcBox;
         const liste = eintraege(sel);
         const mitSub = liste.some(o => teile(o.text)[1]);
-        const sp = mitSub ? (liste.length <= 2 ? 2 : 2) : (liste.length <= 3 ? liste.length : (liste.length === 4 ? 2 : 3));
+        const lang = liste.length >= LANG_AB;
+        const sp = lang || mitSub ? 2 : (liste.length <= 3 ? liste.length : (liste.length === 4 ? 2 : 3));
         box.style.setProperty("--mc-sp", sp);
+        box.classList.toggle("mc-lang", lang);
         box.innerHTML = "";
         let gruppe = null;
         const mitGruppen = !!sel.querySelector("optgroup") && sel.querySelectorAll("optgroup").length > 1;
@@ -74,11 +91,18 @@ select.mc-weg{display:none!important}
                 gruppe = g;
                 const h = document.createElement("div"); h.className = "mc-gruppe"; h.textContent = g; box.appendChild(h);
             }
-            const [haupt, sub] = teile(o.text);
+            let [haupt, sub] = teile(o.text);
             const c = document.createElement("div");
-            c.className = "mc-chip" + (o.value === sel.value ? " an" : "") + (o.disabled || sel.disabled ? " mc-zu" : "");
+            c.className = "mc-chip mc-bunt" + (o.value === sel.value ? " an" : "") + (o.disabled || sel.disabled ? " mc-zu" : "");
             c.setAttribute("role", "button");
-            c.textContent = haupt;
+            const f = FARBEN[(box.childElementCount) % FARBEN.length];
+            c.style.cssText = `--mc-a:${f[0]};--mc-b:${f[1]};--mc-r:${rgba(f[0], .45)};--mc-w1:${rgba(f[0], .20)};--mc-w2:${rgba(f[1], .10)};--mc-s:${rgba(f[0], .35)}`;
+            const em = haupt.match(EMOJI);
+            if (em && haupt.length > em[0].length) {
+                const ic = document.createElement("span"); ic.className = "mc-ico"; ic.textContent = em[1]; c.appendChild(ic);
+                haupt = haupt.slice(em[0].length);
+            }
+            c.appendChild(document.createTextNode(haupt));
             if (sub) { const s = document.createElement("small"); s.textContent = sub; c.appendChild(s); }
             c.addEventListener("click", () => {
                 if (sel.value === o.value) return;
@@ -112,7 +136,7 @@ select.mc-weg{display:none!important}
     }
     function lauf(nurSichtbar) {
         try {
-            document.querySelectorAll(nurSichtbar ? '[id^="view-"][id$="-setup"]:not(.hidden) select' : SEL).forEach(s => pruefe(s));
+            document.querySelectorAll(nurSichtbar ? SEL_SICHTBAR : SEL).forEach(s => pruefe(s));
         } catch (x) { console.warn("menue-chips", x); }
     }
     function start() {

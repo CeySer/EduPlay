@@ -17324,7 +17324,7 @@ function kursStufenFuerFach(fach) {
 // Kurs-Übersicht (Dez 2026): direkt die eigene Klasse, Fach-Reiter, „Weiter mit …“,
 // Lektionen klappen unter dem Kurs auf.
 let kursAuf = null;
-const KURS_FACH_KURZ = { mathe: "Mathe", deutsch: "Deutsch", englisch: "Englisch", sachunterricht: "Sachunterricht" };
+const KURS_FACH_KURZ = { mathe: "Mathe", deutsch: "Deutsch", englisch: "Englisch", sachunterricht: "Sachkunde" };
 function kurseKlasse() {
     const alle = [...new Set(KURSE.map(k => Number(k.grade)))].filter(Boolean).sort((a, b) => a - b);
     if (currentKurseStufe && alle.includes(Number(currentKurseStufe))) return Number(currentKurseStufe);
@@ -17385,18 +17385,29 @@ function showKurse() {
         <select class="input-modern text-xs font-bold" style="max-width:150px" onchange="kurseKlasseWahl(this.value)"><option value="">Andere Klasse …</option>${alleStufen.filter(x => x !== stufe).map(x => `<option value="${x}">Klasse ${x}</option>`).join("")}</select></div>`;
     const reiterHtml = `<div class="grid gap-1.5" style="grid-template-columns:repeat(${Math.max(1, faecher.length)},minmax(0,1fr))">${faecher.map(f => {
         const lab = KURS_FACH_LABELS[f] || { icon: "📘", label: f }, an = f === fach;
-        return `<button type="button" onclick="kurseFachWahl('${f}')" class="py-2 px-1 rounded-xl text-[11px] font-black text-center ${an ? "text-white" : "text-gray-300 bg-white/5"}" style="${an ? "background:linear-gradient(140deg,#f59e0b,#ef4444);" : ""}"><span class="block text-lg">${lab.icon}</span>${KURS_FACH_KURZ[f] || lab.label}</button>`;
+        return `<button type="button" onclick="kurseFachWahl('${f}')" class="py-2 px-1 rounded-xl text-[11px] font-black text-center min-w-0 overflow-hidden whitespace-nowrap text-ellipsis ${an ? "text-white" : "text-gray-300 bg-white/5"}" style="${an ? "background:linear-gradient(140deg,#f59e0b,#ef4444);" : ""}"><span class="block text-lg">${lab.icon}</span>${KURS_FACH_KURZ[f] || lab.label}</button>`;
     }).join("")}</div>`;
     const kurse = inStufe.filter(k => k.subject === fach);
     const listeHtml = kurse.map(k => {
         const ls = getLektionenForKurs(k.id), done = ls.filter(l => istLektionAbgeschlossen(l.id)).length;
         const auf = kursAuf === k.id;
-        const kopf = kursButtonHtml(k.icon, k.title + (auf ? " ▴" : " ▾"), k.beschreibung, done, ls.length, `kursAufklappen('${k.id}')`);
+        const pct = ls.length ? Math.round(done / ls.length * 100) : 0, alles = ls.length && done === ls.length;
+        const kopf = `<button type="button" onclick="kursAufklappen('${k.id}')" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left text-white transition"
+            style="background:${auf ? "linear-gradient(140deg,#f59e0b,#ef4444)" : "rgba(255,255,255,.06)"};border:1px solid ${auf ? "transparent" : "rgba(255,255,255,.1)"}">
+            <span class="text-2xl shrink-0">${k.icon || "📘"}</span>
+            <span class="flex-1 min-w-0">
+                <span class="block font-black text-[15px] truncate">${k.title}</span>
+                ${auf && k.beschreibung ? `<span class="block text-xs font-bold opacity-90 mt-0.5">${k.beschreibung}</span>` : ""}
+                <span class="block mt-1.5 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,.15)"><span class="block h-full rounded-full" style="width:${pct}%;background:${auf ? "#fff" : (alles ? "#34d399" : "#f59e0b")}"></span></span>
+            </span>
+            <span class="shrink-0 text-xs font-black ${alles ? "text-emerald-300" : ""}">${alles ? "✅" : done + "/" + ls.length}</span>
+            <span class="shrink-0 text-sm opacity-80">${auf ? "▴" : "▾"}</span>
+        </button>`;
         if (!auf) return kopf;
         const n = naechsteLektion(k.id);
         return `<div id="kurs-auf-${k.id}" class="space-y-2">${kopf}<div class="space-y-2 pl-2 border-l-2 border-amber-400/40 ml-3">${ls.map(l => lektionButtonHtml(l, k, n)).join("")}</div></div>`;
     }).join("") || `<p class="text-sm text-gray-400 text-center py-6">In Klasse ${stufe} gibt es dafür noch keine Kurse.</p>`;
-    wrap.innerHTML = weiterHtml + klasseHtml + reiterHtml + `<div class="space-y-3">${listeHtml}</div>`;
+    wrap.innerHTML = weiterHtml + klasseHtml + reiterHtml + `<div class="space-y-2">${listeHtml}</div>`;
     switchView("kurse");
     if (kursAuf) { const el = document.getElementById("kurs-auf-" + kursAuf); if (el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }
 }

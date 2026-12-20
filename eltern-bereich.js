@@ -968,7 +968,7 @@
     const WIZ_TYPEN = [
         ['zeit', '⏱', 'Lernzeit', 'z. B. 20 Min. Vokabeln heute'],
         ['test', '📝', 'Test', 'Themen wählen, Zeitlimit'],
-        ['lern', '📚', 'Lektion / Kurs', 'einzelne Lektionen oder ganze Kurse'],
+        ['lern', '🎓', 'Kurse', 'ganzer Kurs oder einzelne Lektionen daraus'],
         ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
         ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
         ['raetsel', '🧩', 'Rechen-Rätsel', 'Zahlenmauer, Koffer, Lösungswort & mehr (Kl. 1–4)'],
@@ -1068,7 +1068,7 @@
         let o = `<div class="eb-sub" style="margin-top:0">Für <b>${h(p ? p.name : '')}</b> · Klasse</div><div class="eb-seg">` +
             stufen.map(x => `<button class="${x === +w.lK ? 'eb-on' : ''}" onclick="ebWiz('lK',${x})">Kl. ${x}</button>`).join('') + `</div><div class="eb-seg">` +
             faecher.map(f => `<button class="${f === w.lFach ? 'eb-on' : ''}" onclick="ebWiz('lFach','${js(f)}')">${LERN_FACH[f] || h(f)}</button>`).join('') + `</div>
-            <div class="eb-sub">Kurs antippen → ganzen Kurs oder einzelne Lektionen wählen.</div>`;
+            <div class="eb-sub">Kurs antippen → ganzen Kurs oder einzelne Lektionen darunter wählen.</div>`;
         const liste = inK.filter(k => k.subject === w.lFach);
         if (!liste.length) o += `<div class="eb-sub">Hier gibt es noch keine Kurse.</div>`;
         liste.forEach(k => {

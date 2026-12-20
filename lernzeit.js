@@ -384,10 +384,21 @@
         o.classList.add("an");
         o.querySelector("button").onclick = () => { o.classList.remove("an"); pausiert = false; letzteEingabe = Date.now(); };
     }
+    let pillGescrollt = false;
+    function pillPlatz(el) {                                  // "Nächste Frage" nicht hinter der Leiste verstecken
+        const k = $("next-question-btn");
+        if (!k || k.classList.contains("hidden") || k.offsetParent === null) { pillGescrollt = false; return; }
+        if (pillGescrollt) return;
+        pillGescrollt = true;
+        const unten = k.getBoundingClientRect().bottom, oben = el && el.offsetHeight ? el.getBoundingClientRect().top : innerHeight - 120;
+        if (unten > oben - 12) k.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
     function pill(b) {
         let el = $("lz-pill");
         const p = spieler();
-        if (!b || !p) { if (el) el.style.display = "none"; return; }
+        if (!b || !p) { if (el) el.style.display = "none"; document.body.classList.remove("lz-pill-an"); return; }
+        document.body.classList.add("lz-pill-an");
+        pillPlatz(el);
         if (!el) { el = document.createElement("div"); el.id = "lz-pill"; document.body.appendChild(el); }
         const t = tag(p), a = auftrag(p), u = (x) => Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0");
         el.style.display = "";
@@ -716,6 +727,7 @@ ${log ? `<div class="space-y-0.5">${log}</div>` : ""}
 .lz-eltern .lz-ueben{margin-left:6px;background:#6366f1;color:#fff;border:0;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;cursor:pointer}
 .lz-eltern .lz-warn{margin-top:4px;background:rgba(245,158,11,.15);border:1px solid rgba(251,191,36,.4);color:#fcd34d;border-radius:10px;padding:4px 10px;font-size:12px;font-weight:800}
 #lz-pill.pause{background:rgba(107,114,128,.9)}
+body.lz-pill-an{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 #lz-hinweis{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:16px}
 #lz-hinweis.an{display:flex}
 #lz-hinweis .lz-box{background:#fffaf0;color:#3d2b29;border:4px solid #3d2b29;border-radius:22px;padding:18px;max-width:340px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(61,43,41,.35);max-height:calc(100dvh - 32px);overflow-y:auto}

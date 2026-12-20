@@ -2838,7 +2838,7 @@
      "subject": "mathe",
      "difficulty": "leicht",
      "points": 5,
-     "question": "Welchen Wert hat V?",
+     "question": "Welchen Wert hat das römische Zahlzeichen V?",
      "answers": [
       "1",
       "10",
@@ -2857,7 +2857,7 @@
      "subject": "mathe",
      "difficulty": "leicht",
      "points": 5,
-     "question": "Welchen Wert hat X?",
+     "question": "Welchen Wert hat das römische Zahlzeichen X?",
      "answers": [
       "5",
       "50",
@@ -2876,7 +2876,7 @@
      "subject": "mathe",
      "difficulty": "leicht",
      "points": 5,
-     "question": "Welche Zahl ist III?",
+     "question": "Welche Zahl ist die römische Zahl III?",
      "answers": [
       "3",
       "4",
@@ -2895,7 +2895,7 @@
      "subject": "mathe",
      "difficulty": "leicht",
      "points": 5,
-     "question": "Welche Zahl ist VII?",
+     "question": "Welche Zahl ist die römische Zahl VII?",
      "answers": [
       "8",
       "6",
@@ -2914,7 +2914,7 @@
      "subject": "mathe",
      "difficulty": "leicht",
      "points": 5,
-     "question": "Welchen Wert hat C?",
+     "question": "Welchen Wert hat das römische Zahlzeichen C?",
      "answers": [
       "100",
       "50",
@@ -2935,7 +2935,7 @@
      "subject": "mathe",
      "difficulty": "mittel",
      "points": 10,
-     "question": "Welche Zahl ist IV?",
+     "question": "Welche Zahl ist die römische Zahl IV?",
      "answers": [
       "5",
       "3",
@@ -2954,7 +2954,7 @@
      "subject": "mathe",
      "difficulty": "mittel",
      "points": 10,
-     "question": "Welche Zahl ist IX?",
+     "question": "Welche Zahl ist die römische Zahl IX?",
      "answers": [
       "10",
       "8",
@@ -2973,7 +2973,7 @@
      "subject": "mathe",
      "difficulty": "mittel",
      "points": 10,
-     "question": "Welche Zahl ist XIV?",
+     "question": "Welche Zahl ist die römische Zahl XIV?",
      "answers": [
       "15",
       "13",
@@ -2992,7 +2992,7 @@
      "subject": "mathe",
      "difficulty": "mittel",
      "points": 10,
-     "question": "Welche Zahl ist XIX?",
+     "question": "Welche Zahl ist die römische Zahl XIX?",
      "answers": [
       "20",
       "18",
@@ -3011,7 +3011,7 @@
      "subject": "mathe",
      "difficulty": "mittel",
      "points": 10,
-     "question": "Welchen Wert hat L?",
+     "question": "Welchen Wert hat das römische Zahlzeichen L?",
      "answers": [
       "5",
       "100",
@@ -3032,7 +3032,7 @@
      "subject": "mathe",
      "difficulty": "schwer",
      "points": 15,
-     "question": "Welche Zahl ist XLIV?",
+     "question": "Welche Zahl ist die römische Zahl XLIV?",
      "answers": [
       "45",
       "43",
@@ -3051,7 +3051,7 @@
      "subject": "mathe",
      "difficulty": "schwer",
      "points": 15,
-     "question": "Welche Zahl ist XCIX?",
+     "question": "Welche Zahl ist die römische Zahl XCIX?",
      "answers": [
       "100",
       "99",
@@ -3070,7 +3070,7 @@
      "subject": "mathe",
      "difficulty": "schwer",
      "points": 15,
-     "question": "Welche Zahl ist MCMXCIX?",
+     "question": "Welche Zahl ist die römische Zahl MCMXCIX?",
      "answers": [
       "2000",
       "1999",
@@ -3089,7 +3089,7 @@
      "subject": "mathe",
      "difficulty": "schwer",
      "points": 15,
-     "question": "Welche Zahl ist MMXXVI?",
+     "question": "Welche Zahl ist die römische Zahl MMXXVI?",
      "answers": [
       "2027",
       "2025",
@@ -3108,7 +3108,7 @@
      "subject": "mathe",
      "difficulty": "schwer",
      "points": 15,
-     "question": "Welchen Wert hat D?",
+     "question": "Welchen Wert hat das römische Zahlzeichen D?",
      "answers": [
       "500",
       "50",
@@ -3130,7 +3130,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welche Zahl ist VI?",
+    "question": "Welche Zahl ist die römische Zahl VI?",
     "answers": [
      "7",
      "5",
@@ -3149,7 +3149,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welche Zahl ist XII?",
+    "question": "Welche Zahl ist die römische Zahl XII?",
     "answers": [
      "13",
      "11",
@@ -3168,7 +3168,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welche Zahl ist XXIV?",
+    "question": "Welche Zahl ist die römische Zahl XXIV?",
     "answers": [
      "25",
      "23",
@@ -3187,7 +3187,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welche Zahl ist XL?",
+    "question": "Welche Zahl ist die römische Zahl XL?",
     "answers": [
      "41",
      "39",
@@ -3206,7 +3206,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welche Zahl ist XC?",
+    "question": "Welche Zahl ist die römische Zahl XC?",
     "answers": [
      "91",
      "90",
@@ -3225,7 +3225,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welchen Wert hat M?",
+    "question": "Welchen Wert hat das römische Zahlzeichen M?",
     "answers": [
      "1000",
      "100",
@@ -3244,7 +3244,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welche Zahl ist CL?",
+    "question": "Welche Zahl ist die römische Zahl CL?",
     "answers": [
      "151",
      "150",
@@ -3263,7 +3263,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welche Zahl ist CD?",
+    "question": "Welche Zahl ist die römische Zahl CD?",
     "answers": [
      "401",
      "400",
@@ -3476,7 +3476,7 @@
      "subject": "mathe",
      "difficulty": "mittel",
      "points": 10,
-     "question": "Wie oft darf ein Zeichen höchstens hintereinander stehen?",
+     "question": "Wie oft darf ein römisches Zahlzeichen höchstens hintereinander stehen?",
      "answers": [
       "2-mal",
       "4-mal",
@@ -3573,7 +3573,7 @@
      "subject": "mathe",
      "difficulty": "schwer",
      "points": 15,
-     "question": "Warum schreibt man 99 nicht IC?",
+     "question": "Warum schreibt man 99 in römischen Zahlen nicht als IC?",
      "answers": [
       "IC ist richtig.",
       "C ist zu groß.",

@@ -103,14 +103,15 @@
         "lektionen_k5_neu_mathe.js?v=1",
         "lektionen_k5_neu_deutsch.js?v=1",
         "lektionen_k5_neu_englisch.js?v=1",
-        "lektionen_k5_rest_mathe.js?v=1",
+        "lektionen_k5_rest_mathe.js?v=2",
         "lektionen_k5_rest_deutsch.js?v=1",
         "lektionen_k5_rest_englisch.js?v=1",
-        "lektionen_k5_zusatz.js?v=3",
+        "lektionen_k5_zusatz.js?v=4",
         "lektionen_k6_neu_mathe.js?v=1",
         "lektionen_k6_neu_deutsch.js?v=1",
         "lektionen_k6_neu_englisch.js?v=1",
         "lektionen_verben_k2k4.js?v=1",
+        "lektionen_teilbarkeit_k5.js?v=1",
         "lektionen_zusammenlegen.js?v=1"
     ];
 

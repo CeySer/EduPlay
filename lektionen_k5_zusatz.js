@@ -1328,7 +1328,7 @@
     "subject": "mathe",
     "difficulty": "mittel",
     "points": 10,
-    "question": "Welche Rechnung passt zu 4 Kindern in einer Reihe?",
+    "question": "4 Kinder stellen sich in eine Reihe. Mit welcher Rechnung findest du heraus, wie viele Reihenfolgen es gibt?",
     "answers": [
      "4 · 4",
      "4 + 3 + 2 + 1",
@@ -1336,7 +1336,7 @@
      "4 · 4 · 4 · 4"
     ],
     "correct": 2,
-    "explanation": "Jeder Platz hat ein Kind weniger zur Auswahl.",
+    "explanation": "Für Platz 1 gibt es 4 Kinder zur Auswahl, für Platz 2 noch 3, dann 2, dann 1: 4 · 3 · 2 · 1 = 24.",
     "topic": "kombinatorik"
    },
    {

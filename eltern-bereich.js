@@ -319,7 +319,7 @@
 
     // ---------- Bestehende Zuweisungen umhüllen ----------
     function wizCoins() { return (EB.wiz && EB.wiz.coins) || 0; }
-    function nachZuweisung() { if (EB.wiz) schliesseWiz(true); planeRender(); }
+    function nachZuweisung() { if (EB.wiz && !EB.wiz.lernLauf) schliesseWiz(true); planeRender(); }
 
     function umhuelle(name, vorher, nachher) {
         const orig = window[name];
@@ -968,8 +968,7 @@
     const WIZ_TYPEN = [
         ['zeit', '⏱', 'Lernzeit', 'z. B. 20 Min. Vokabeln heute'],
         ['test', '📝', 'Test', 'Themen wählen, Zeitlimit'],
-        ['lektion', '📚', 'Lektion', 'eine oder mehrere'],
-        ['kurs', '🎓', 'Kurs', 'ganzer Lernpfad'],
+        ['lern', '📚', 'Lektion / Kurs', 'einzelne Lektionen oder ganze Kurse'],
         ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
         ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
         ['raetsel', '🧩', 'Rechen-Rätsel', 'Zahlenmauer, Koffer, Lösungswort & mehr (Kl. 1–4)'],
@@ -982,8 +981,9 @@
     const SR_STUFE = { 3: 'Klasse 3', 4: 'Klasse 4', 5: 'Klasse 5+' };
     function ebWizard(typ, kind) {
         css();
+        if (typ === 'lektion' || typ === 'kurs') typ = 'lern';
         const ks = kinder();
-        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: ['luecke'], rrK: null, srK: null, srRunden: 1 };
+        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: ['luecke'], rrK: null, srK: null, srRunden: 1, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
         if (typ && kind) EB.wiz.schritt = 3;
         let m = document.getElementById('eb-modal');
         if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
@@ -1002,6 +1002,12 @@
         const id = { test: 'dash-assign-body', lektion: 'dash-lesson-body', kurs: 'dash-kurszuw-body', kopf: 'dash-kopf-body' }[typ];
         const el = id && document.getElementById(id);
         if (!el) return null;
+        altFokus(kind);
+        EB.altFormular = { el, parent: el.parentNode, next: el.nextSibling, warVersteckt: el.classList.contains('hidden') };
+        el.classList.remove('hidden');
+        return el;
+    }
+    function altFokus(kind) {
         // Kind im Fokus setzen, damit Themen/Lektionen zur Klasse passen
         try {
             if (typeof fillDashFocusProfile === 'function') fillDashFocusProfile();
@@ -1022,9 +1028,82 @@
                 }
             });
         } catch (e) { console.warn(e); }
-        EB.altFormular = { el, parent: el.parentNode, next: el.nextSibling, warVersteckt: el.classList.contains('hidden') };
-        el.classList.remove('hidden');
-        return el;
+        const t = document.getElementById('dash-test-profile');
+        if (t && t.value !== kind) { const o = document.createElement('option'); o.value = kind; o.textContent = kind; t.appendChild(o); t.value = kind; }
+    }
+
+    // ---------- Lektion / Kurs: eigene, aufgeräumte Auswahl (Dez 2026) ----------
+    const LERN_FACH = { mathe: '🧮 Mathe', deutsch: '📖 Deutsch', englisch: '🇬🇧 Englisch', sachunterricht: '🌍 Sachunterricht' };
+    function lekVon(kid) { return typeof getLektionenForKurs === 'function' ? getLektionenForKurs(kid) : []; }
+    function lernCss() {
+        if (document.getElementById('eb-lern-css')) return;
+        const st = document.createElement('style'); st.id = 'eb-lern-css';
+        st.textContent = `#eb-modal .eb-lk{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 12px;margin:8px 0 0;cursor:pointer}
+#eb-modal .eb-lk.eb-on{border-color:#6366f1;background:rgba(99,102,241,.16)}
+#eb-modal .eb-lk .eb-lt{flex:1;min-width:0}#eb-modal .eb-lk .eb-lt b{display:block;font-size:14px}
+#eb-modal .eb-bar{display:block;height:4px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:5px;overflow:hidden}#eb-modal .eb-bar i{display:block;height:100%;background:#f59e0b;border-radius:9px}
+#eb-modal .eb-ll{margin:4px 0 4px 14px;padding-left:10px;border-left:2px solid rgba(99,102,241,.45)}
+#eb-modal .eb-lz{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;margin-top:5px;background:rgba(255,255,255,.04);cursor:pointer;font-size:13px}
+#eb-modal .eb-lz.eb-on{background:rgba(99,102,241,.22)}#eb-modal .eb-lz.eb-aus{opacity:.55;cursor:default}
+#eb-modal .eb-lz small{display:block;font-size:11px;color:#9aa0c3;font-weight:700}#eb-modal .eb-lz .eb-ck{font-size:16px;width:18px;text-align:center}
+#eb-modal .eb-sum{position:sticky;bottom:-22px;background:#17183a;padding:10px 0 4px;margin-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+#eb-modal .eb-sum .eb-chip{cursor:pointer;background:rgba(99,102,241,.25);color:#e0e7ff;display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin:5px 5px 0 0}`;
+        document.head.appendChild(st);
+    }
+    function lernAuswahlHtml(w, p) {
+        lernCss();
+        const KU = (typeof KURSE !== 'undefined' && Array.isArray(KURSE)) ? KURSE : [];
+        const stufen = [...new Set(KU.map(k => +k.grade).filter(Boolean))].sort((a, b) => a - b);
+        if (!w.lK) {
+            const kl = typeof playerGrade === 'function' ? +playerGrade(p) || 0 : 0;
+            w.lK = stufen.includes(kl) ? kl : (stufen.length ? stufen.reduce((b, x) => Math.abs(x - kl) < Math.abs(b - kl) ? x : b, stufen[0]) : 0);
+        }
+        const inK = KU.filter(k => +k.grade === +w.lK && lekVon(k.id).length);
+        const FO = Object.keys(LERN_FACH), vorh = [...new Set(inK.map(k => k.subject))];
+        const faecher = [...FO.filter(f => vorh.includes(f)), ...vorh.filter(f => !FO.includes(f))];
+        if (!faecher.includes(w.lFach)) w.lFach = faecher[0] || null;
+        const done = (p && p.lektionen) || {}, fertig = id => !!(done[id] && done[id].bestanden);
+        const offL = (typeof offeneLektionen === 'function' && p ? offeneLektionen(p) : []).map(x => x.lektionId);
+        const offK = (typeof offeneKurse === 'function' && p ? offeneKurse(p) : []).map(x => x.kursId);
+        let o = `<div class="eb-sub" style="margin-top:0">Für <b>${h(p ? p.name : '')}</b> · Klasse</div><div class="eb-seg">` +
+            stufen.map(x => `<button class="${x === +w.lK ? 'eb-on' : ''}" onclick="ebWiz('lK',${x})">Kl. ${x}</button>`).join('') + `</div><div class="eb-seg">` +
+            faecher.map(f => `<button class="${f === w.lFach ? 'eb-on' : ''}" onclick="ebWiz('lFach','${js(f)}')">${LERN_FACH[f] || h(f)}</button>`).join('') + `</div>
+            <div class="eb-sub">Kurs antippen → ganzen Kurs oder einzelne Lektionen wählen.</div>`;
+        const liste = inK.filter(k => k.subject === w.lFach);
+        if (!liste.length) o += `<div class="eb-sub">Hier gibt es noch keine Kurse.</div>`;
+        liste.forEach(k => {
+            const ls = lekVon(k.id), n = ls.filter(l => fertig(l.id)).length, auf = w.lAuf === k.id;
+            const ganz = w.lKurs.indexOf(k.id) !== -1, anz = ls.filter(l => w.lLek.indexOf(l.id) !== -1).length;
+            const info = ganz ? '🎓 ganzer Kurs gewählt' : anz ? `☑ ${anz} Lektion${anz > 1 ? 'en' : ''} gewählt` : offK.indexOf(k.id) !== -1 ? '📌 Kurs schon zugewiesen' : (n === ls.length ? '✅ alles geschafft' : n ? `${n} von ${ls.length} geschafft` : 'noch nicht begonnen');
+            o += `<div class="eb-lk ${ganz || anz ? 'eb-on' : ''}" onclick="ebWiz('lAuf','${js(k.id)}')"><b style="font-size:22px">${k.icon || '📘'}</b>
+                <div class="eb-lt"><b>${h(k.title)}</b><span class="eb-sub" style="margin:0">${info}</span><span class="eb-bar"><i style="width:${Math.round(n / ls.length * 100)}%"></i></span></div>
+                <span class="eb-sub" style="margin:0">${n}/${ls.length} ${auf ? '▴' : '▾'}</span></div>`;
+            if (!auf) return;
+            const naechste = ls.find(l => !fertig(l.id));
+            o += `<div class="eb-ll"><div class="eb-lz ${ganz ? 'eb-on' : ''}" onclick="ebWiz('lKurs','${js(k.id)}')"><span class="eb-ck">${ganz ? '☑' : '☐'}</span><span>🎓 <b>Ganzer Kurs</b><small>alle ${ls.length} Lektionen nacheinander${offK.indexOf(k.id) !== -1 ? ' · 📌 schon zugewiesen' : ''}</small></span></div>` +
+                ls.map(l => {
+                    const sel = ganz || w.lLek.indexOf(l.id) !== -1;
+                    const st = fertig(l.id) ? '✅ geschafft' : offL.indexOf(l.id) !== -1 ? '📌 schon zugewiesen' : (naechste && naechste.id === l.id) ? '⭐ als Nächstes dran' : '';
+                    return `<div class="eb-lz ${sel ? 'eb-on' : ''} ${ganz ? 'eb-aus' : ''}" onclick="ebWiz('lLek','${js(l.id)}')"><span class="eb-ck">${sel ? '☑' : '☐'}</span><span>${l.icon || '📘'} ${h(l.title)}${st ? `<small>${st}</small>` : ''}</span></div>`;
+                }).join('') + `</div>`;
+        });
+        o += `<div class="eb-sub">Bis wann?</div>` + faelligWahl() + coinsWahl().replace('style="margin-top:0"', '');
+        o += `<div class="eb-seg"><button data-lteilen="1" class="${w.lTeilen ? 'eb-on' : ''}" onclick="ebWiz('lTeilen')">📤 auch per WhatsApp schicken</button></div>`;
+        const chips = w.lKurs.map(id => { const x = kurs(id); return `<span class="eb-chip" onclick="ebWiz('lKurs','${js(id)}')">🎓 ${h(x ? x.title : id)} ✕</span>`; })
+            .concat(w.lLek.map(id => { const l = lektion(id); return `<span class="eb-chip" onclick="ebWiz('lLek','${js(id)}')">📚 ${h(l ? l.title : id)} ✕</span>`; }));
+        o += `<div class="eb-sum"><b>Ausgewählt: ${chips.length || 'noch nichts'}</b><div>${chips.join('')}</div></div>`;
+        return o;
+    }
+    function lernTeilen(k, w) {
+        const p = daten()[k];
+        const ids = w.lKurs.map(id => ['K', id]).concat(w.lLek.map(id => ['L', id]));
+        const titel = ids.map(([t, id]) => { const x = t === 'K' ? kurs(id) : lektion(id); return (t === 'K' ? '🎓 ' : '') + (x ? x.title : id); });
+        const link = location.origin + location.pathname + '?aufgabe=' + ids.map(([t, id]) => t + '.' + id).join(',');
+        let frist = '';
+        if (w.faellig) { try { frist = ' – bis ' + new Date(w.faellig + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'numeric' }); } catch (e) { } }
+        const text = `📚 Neue Aufgabe für ${(p && p.name) || 'dich'}${frist}:\n` + titel.map(t => '• ' + t).join('\n') + `\n\nHier geht's direkt los 👉 ${link}`;
+        if (navigator.share) navigator.share({ text }).catch(() => { });
+        else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
     }
     function gibAltFormularZurueck() {
         const a = EB.altFormular;
@@ -1053,7 +1132,8 @@
             body = `<div class="eb-sub" style="margin-top:0">${multi ? 'Mehrere möglich.' : 'Ein Kind – Themen und Lektionen richten sich nach der Klasse.'}</div>` +
                 ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')"><div class="eb-ava" style="background:${h(farbe(k, d[k]))}">${h(kuerzel(d[k]))}</div><div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');
         } else {
-            body = w.typ === 'schriftlich' || w.typ === 'raetsel' ? '' : coinsWahl();
+            body = w.typ === 'schriftlich' || w.typ === 'raetsel' || w.typ === 'lern' ? '' : coinsWahl();
+            if (w.typ === 'lern') body += lernAuswahlHtml(w, d[w.kinder[0]]);
             if (w.typ === 'raetsel') {
                 const EN = w.rrFach === 'en', DE = w.rrFach === 'de', KMAX = EN ? 10 : 4, KMIN = 1;
                 if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(KMIN, Math.min(KMAX, kl || 2)); }
@@ -1088,6 +1168,8 @@
                     const sw = schwaechen(d[k], 3);
                     body += `<div class="eb-opt" style="cursor:default;display:block"><b>${h(d[k].name)}</b><div class="eb-sub" style="margin-top:4px">${sw.length ? sw.map(x => h(katLabel(x.cat)) + ' (' + Math.round(x.pct * 100) + ' %)').join(' · ') : 'Noch zu wenig geübt – keine Schwäche erkennbar.'}</div></div>`;
                 });
+            } else if (w.typ === 'lern') {
+                // Auswahl steht schon oben (lernAuswahlHtml)
             } else {
                 const kind = w.kinder[0];
                 body += `<div class="eb-sub">Wähle unten aus und tippe auf den Knopf zum Zuweisen. Fälligkeit und WhatsApp findest du dort.</div><div class="eb-alt" id="eb-alt"></div>`;
@@ -1100,7 +1182,10 @@
             }
         }
         const kannWeiter = (w.schritt === 1 && w.typ) || (w.schritt === 2 && w.kinder.length);
-        const eigenerAbschluss = w.schritt === 3 && (istMulti(w.typ));
+        const eigenerAbschluss = w.schritt === 3 && (istMulti(w.typ) || w.typ === 'lern');
+        const altSheet = m.querySelector('.eb-sheet'), altScroll = altSheet ? altSheet.scrollTop : 0, wizKey = w.schritt + ':' + w.typ;
+        const gleicheAnsicht = m.dataset.wk === wizKey;
+        m.dataset.wk = wizKey;
         m.innerHTML = `<div class="eb-sheet">
             <div style="display:flex;align-items:center;gap:10px"><b style="flex:1">Neue Aufgabe · ${titel}</b><button class="eb-mini" onclick="ebWizZu()">✕</button></div>
             <div class="eb-steps">${[1, 2, 3].map(i => `<i class="${i <= w.schritt ? 'eb-on' : ''}"></i>`).join('')}</div>
@@ -1110,6 +1195,7 @@
                 ${w.schritt < 3 ? `<button class="eb-btn" ${kannWeiter ? '' : 'disabled style="opacity:.4"'} onclick="ebWiz('schritt',1)">Weiter</button>` : ''}
                 ${eigenerAbschluss ? `<button class="eb-btn" onclick="ebWizFertig()">Vergeben ✓</button>` : ''}
             </div></div>`;
+        if (gleicheAnsicht) { const s = m.querySelector('.eb-sheet'); if (s) s.scrollTop = altScroll; }
     }
     function coinsWahl() {
         const w = EB.wiz;
@@ -1139,6 +1225,25 @@
             w.schritt = Math.max(1, Math.min(3, w.schritt + wert));
             if (w.schritt === 2 && wert > 0 && kinder().length === 1) w.schritt = 3;
             if (w.schritt === 2 && wert < 0 && kinder().length === 1) w.schritt = 1;
+        }
+        else if (was === 'lK') { w.lK = wert; w.lFach = null; w.lAuf = null; }
+        else if (was === 'lFach') { w.lFach = wert; w.lAuf = null; }
+        else if (was === 'lAuf') { w.lAuf = w.lAuf === wert ? null : wert; }
+        else if (was === 'lKurs') {
+            const i = w.lKurs.indexOf(wert);
+            if (i !== -1) w.lKurs.splice(i, 1);
+            else { w.lKurs.push(wert); const ids = lekVon(wert).map(l => l.id); w.lLek = w.lLek.filter(x => ids.indexOf(x) === -1); }
+        }
+        else if (was === 'lLek') {
+            const l = lektion(wert);
+            if (l && w.lKurs.indexOf(l.kurs) !== -1) return;
+            const i = w.lLek.indexOf(wert);
+            if (i !== -1) w.lLek.splice(i, 1); else w.lLek.push(wert);
+        }
+        else if (was === 'lTeilen') {
+            w.lTeilen = !w.lTeilen;
+            document.querySelectorAll('#eb-modal [data-lteilen]').forEach(b => b.classList.toggle('eb-on', w.lTeilen));
+            return;
         }
         else if (was === 'rrKlasse') { w.rrK = wert; }
         else if (was === 'rrTyp') {
@@ -1218,6 +1323,25 @@
                 profilRef(k).update({ pendingSchriftlich: liste }).catch(e => typeof handleError === 'function' && handleError('ebSchriftlich', e, 'Aufgabe konnte nicht gespeichert werden.'));
                 ok++;
             });
+        } else if (w.typ === 'lern') {
+            const k = w.kinder[0];
+            if (!w.lLek.length && !w.lKurs.length) { toast('Bitte mindestens eine Lektion oder einen Kurs wählen.', 'error'); return; }
+            if (d[k] && currentParentUser) {
+                altFokus(k);
+                const setz = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
+                w.lernLauf = true;
+                try {
+                    if (w.lLek.length && typeof window.assignLessonFromDashboard === 'function') {
+                        setz('dash-test-profile', k); setz('dash-lesson-id', w.lLek.join(',')); setz('dash-lesson-deadline', w.faellig || '');
+                        window.assignLessonFromDashboard(); ok++;
+                    }
+                    if (w.lKurs.length && typeof window.assignKursFromDashboard === 'function') {
+                        setz('dash-test-profile', k); setz('dash-kurszuw-id', w.lKurs.join(',')); setz('dash-kurs-deadline', w.faellig || '');
+                        window.assignKursFromDashboard(); ok++;
+                    }
+                } finally { w.lernLauf = false; }
+                if (ok && w.lTeilen) lernTeilen(k, w);
+            }
         } else if (w.typ === 'schwaeche') {
             w.kinder.forEach(k => {
                 const sw = schwaechen(d[k], 3);

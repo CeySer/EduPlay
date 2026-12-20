@@ -21,27 +21,31 @@
         mal: { name: "Mal", zeichen: "·", icon: "✖️", farbe: "#f2906c", text: "Schriftlich malnehmen" },
         geteilt: { name: "Geteilt", zeichen: ":", icon: "➗", farbe: "#8f7cf0", text: "Schriftlich teilen" }
     };
-    const STUFEN = { 3: "Klasse 3", 4: "Klasse 4", 5: "Klasse 5+" };
+    const STUFEN = { 3: "Klasse 3", 4: "Klasse 4", 5: "Klasse 5", 6: "Profi 6+" };
     function erzeuge(art, k) {
         if (art === "plus") {
             if (k === 3) { const a = zufall(120, 680), b = zufall(110, 999 - a); return { art, zahlen: [a, b] }; }
             if (k === 4) { const a = zufall(1200, 7800), b = zufall(500, 9999 - a); return { art, zahlen: [a, b] }; }
+            if (k === 5) { const a = zufall(10000, 59999), b = zufall(1000, 39999); return { art, zahlen: [a, b] }; }
             const a = zufall(10000, 60000), b = zufall(1000, 30000), c = zufall(100, 9999); return { art, zahlen: [a, b, c] };
         }
         if (art === "minus") {
             if (k === 3) { const a = zufall(300, 999), b = zufall(100, a - 50); return { art, zahlen: [a, b] }; }
             if (k === 4) { const a = zufall(2000, 9999), b = zufall(400, a - 300); return { art, zahlen: [a, b] }; }
+            if (k === 5) { const a = zufall(10000, 99999), b = zufall(1000, a - 1000); return { art, zahlen: [a, b] }; }
             const a = zufall(20000, 999999), b = zufall(1000, a - 1000); return { art, zahlen: [a, b] };
         }
         if (art === "mal") {
             const ohne0 = (lo, hi) => { let n; do n = zufall(lo, hi); while (String(n).includes("0")); return n; };
             if (k === 3) return { art, zahlen: [zufall(12, 98), zufall(2, 9)] };
             if (k === 4) return Math.random() < 0.5 ? { art, zahlen: [zufall(120, 989), zufall(3, 9)] } : { art, zahlen: [zufall(110, 899), ohne0(12, 49)] };
+            if (k === 5) return Math.random() < 0.5 ? { art, zahlen: [zufall(120, 989), ohne0(12, 49)] } : { art, zahlen: [zufall(1200, 4999), ohne0(3, 9)] };
             return { art, zahlen: [zufall(1200, 8999), Math.random() < 0.7 ? ohne0(12, 98) : ohne0(112, 389)] };
         }
         // geteilt
         if (k === 3) { const b = zufall(2, 9), q = zufall(11, Math.floor(999 / b)); return { art, zahlen: [b * q, b] }; }
         if (k === 4) { const b = zufall(3, 9), q = zufall(102, Math.floor(9999 / b)), r = Math.random() < 0.4 ? zufall(1, b - 1) : 0; return { art, zahlen: [b * q + r, b] }; }
+        if (k === 5) { const b = zufall(11, 25), q = zufall(12, 199), r = Math.random() < 0.3 ? zufall(1, b - 1) : 0; return { art, zahlen: [b * q + r, b] }; }
         const b = zufall(12, 48), q = zufall(41, Math.floor(9999 / b)), r = Math.random() < 0.4 ? zufall(1, b - 1) : 0;
         return { art, zahlen: [b * q + r, b] };
     }
@@ -204,7 +208,7 @@
         return g;
     }
     function startKlasse() {
-        try { if (typeof playerGrade === "function") { const g = +playerGrade(spieler()); if (g >= 5) return 5; if (g === 4) return 4; if (g) return 3; } } catch (x) { }
+        try { if (typeof playerGrade === "function") { const g = +playerGrade(spieler()); if (g >= 6) return 6; if (g === 5) return 5; if (g === 4) return 4; if (g) return 3; } } catch (x) { }
         return 4;
     }
 
@@ -587,7 +591,7 @@
     function srDashToggle() {
         const b = $("dash-sr-body"), a = $("dash-sr-arrow"), auf = b.classList.contains("hidden");
         b.classList.toggle("hidden", !auf); if (a) a.style.transform = auf ? "rotate(180deg)" : "";
-        if (auf) { const p = (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[dashKey()]) || null; const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) $("dash-sr-klasse").value = g >= 5 ? "5" : g === 4 ? "4" : "3"; srDashRender(); }
+        if (auf) { const p = (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[dashKey()]) || null; const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) $("dash-sr-klasse").value = g >= 6 ? "6" : g === 5 ? "5" : g === 4 ? "4" : "3"; srDashRender(); }
     }
     function srZuweisen(mitTeilen) {
         const key = dashKey(), p = (typeof ALL_PROFILES !== "undefined") && ALL_PROFILES[key];

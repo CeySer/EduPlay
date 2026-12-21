@@ -1633,8 +1633,10 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     };
     function bildPizza([s, b1, b2]) {
         const sf = { tomate: "#e0543f", pesto: "#6fae4a", weiss: "#fff3d6" }[s] || "#e0543f";
-        let h = `<ellipse cx="60" cy="56" rx="58" ry="44" fill="#e8b36a" ${S}/><ellipse cx="60" cy="54" rx="49" ry="36" fill="${sf}"/>`;
-        h += [[40, 40], [66, 34], [82, 56], [56, 64], [34, 62], [62, 48]].map(([x, y]) => `<path d="M${x - 9} ${y} q4 -8 10 -4 q8 -2 8 6 q-2 8 -10 6 q-8 2 -8 -8Z" fill="#ffe58a" opacity=".9"/>`).join("");
+        let h = `<ellipse cx="60" cy="56" rx="58" ry="44" fill="#e8b36a" ${S}/>`;
+        if (s === "keine") h += `<ellipse cx="60" cy="54" rx="49" ry="36" fill="#f3d29a"/>` + [[36, 44], [58, 36], [80, 48], [48, 66], [72, 68], [62, 54]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#d9a35a"/>`).join("");
+        else h += `<ellipse cx="60" cy="54" rx="49" ry="36" fill="${sf}"/>`;
+        if (s !== "keine") h += [[40, 40], [66, 34], [82, 56], [56, 64], [34, 62], [62, 48]].map(([x, y]) => `<path d="M${x - 9} ${y} q4 -8 10 -4 q8 -2 8 6 q-2 8 -10 6 q-8 2 -8 -8Z" fill="#ffe58a" opacity=".9"/>`).join("");
         h += [[30, 50], [44, 30], [64, 26], [84, 40], [88, 62], [70, 74], [46, 76], [58, 52]].map(([x, y], i) => belagStueck(b1, x, y, i)).join("");
         h += [[38, 40], [54, 38], [76, 32], [76, 56], [56, 66], [34, 66], [92, 52]].map(([x, y], i) => belagStueck(b2, x, y, i + 1)).join("");
         return h;
@@ -1727,7 +1729,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         d: { name: "Donut", titel: "Donut verzieren", vb: [0, -20, 100, 98], bild: bildDonut, reihen: [["🍫 Glasur", GLASUR], ["🌈 Streusel", opt({ bunt: "Bunte Streusel", schoko: "Schokoraspel", sterne: "Sterne", herzen: "Herzen", perlen: "Zuckerperlen", kokos: "Kokosraspel", keine: "Ohne" })], ["🍒 Extra", opt({ kirsche: "Kirsche", smarties: "Schokolinsen", schrift: "Zuckerschrift", glitzer: "Glitzer", erdbeere: "Erdbeere", marshmallow: "Marshmallows", keine: "Ohne" })]], start: ["erdbeere", "bunt", "keine"] },
         t: { name: "Torte", titel: "Torte backen", vb: [0, -50, 120, 156], bild: bildTorte, reihen: [["🎂 Stockwerke", opt({ 1: "1 Stock", 2: "2 Stöcke", 3: "3 Stöcke" })], ["🍰 Creme", CREME], ["🕯️ Deko", opt({ kerzen: "Kerzen", erdbeeren: "Erdbeeren", streusel: "Streusel", herz: "Herz", stern: "Stern", blumen: "Zuckerblumen", figur: "Teddy-Figur", keine: "Ohne" })]], start: ["2", "rosa", "kerzen"] },
         e: { name: "Eis", titel: "Eis zusammenstellen", vb: [0, -28, 80, 160], bild: bildEis, reihen: [["🍦 Waffel oder Becher", opt({ waffel: "Waffel", becher: "Becher" })], ["1. Kugel", SORTE], ["2. Kugel", MIT_OHNE(SORTE)], ["3. Kugel", MIT_OHNE(SORTE)], ["🍒 Topping", opt({ sahne: "Sahne", schoko: "Schokosoße", streusel: "Streusel", kirsche: "Kirsche", keks: "Keks", gummi: "Gummibärchen", keine: "Ohne" })]], start: ["waffel", "erdbeere", "vanille", "keine", "sahne"] },
-        p: { name: "Pizza", titel: "Pizza belegen", vb: [0, 0, 120, 104], bild: bildPizza, reihen: [["🍅 Soße", opt({ tomate: ["Tomate", "#e0543f"], pesto: ["Pesto", "#6fae4a"], weiss: ["Sahne", "#fff3d6"] })], ["🍕 Belag", opt(BELAG)], ["➕ Extra-Belag", opt(BELAG)]], start: ["tomate", "salami", "pilze"] },
+        p: { name: "Pizza", titel: "Pizza belegen", vb: [0, 0, 120, 104], bild: bildPizza, reihen: [["🍅 Soße", opt({ tomate: ["Tomate", "#e0543f"], pesto: ["Pesto", "#6fae4a"], weiss: ["Sahne", "#fff3d6"], keine: ["Ohne", "#e8b36a"] })], ["🍕 Belag", opt(BELAG)], ["➕ Extra-Belag", opt(BELAG)]], start: ["tomate", "salami", "pilze"], leer: ["keine", "keiner", "keiner"] },
         b: { name: "Bubble-Tea", titel: "Bubble-Tea mixen", vb: [0, -24, 80, 138], bild: bildBubbletea, reihen: [["🧋 Tee", TEE], ["⚫ Perlen", opt({ tapioka: "Tapioka", bunt: "Bunte Perlen", glitzer: "Glitzer-Perlen", jelly: "Fruchtwürfel", keine: "Ohne" })], ["🎩 Oben drauf", opt({ deckel: "Deckel", sahne: "Sahnehaube", obst: "Erdbeere", keine: "Ohne" })], ["🥤 Strohhalm", opt({ rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gelb: ["Gelb", "#ffcf3f"], gruen: ["Grün", "#58b487"] })]], start: ["milch", "tapioka", "deckel", "rosa"] },
         g: { name: "Burger", titel: "Burger stapeln", vb: [0, -20, 110, 122], bild: bildBurger, reihen: [["🍞 Brötchen", opt({ sesam: "Sesam", normal: "Normal", vollkorn: "Vollkorn", bunt: "Rosa Brötchen" })], ["🥩 Fleisch", opt({ 1: "1 Scheibe", 2: "2 Scheiben", 3: "3 Scheiben" })], ["🥬 Unten", opt(SCHICHT)], ["🧀 Oben", opt(SCHICHT)]], start: ["sesam", "1", "salat", "kaese"] },
         s: { name: "Blumenstrauß", titel: "Strauß binden", vb: [0, -6, 100, 132], bild: bildStrauss, reihen: [["🌹 Blumen", opt(BLUME)], ["🎨 Farbe", BFARBE], ["🌿 Dazu", opt({ schleier: "Schleierkraut", lavendel: "Lavendel", gruen: "Blätter", keine: "Ohne" })], ["🎀 Papier", opt({ kraft: ["Braun", "#d9b48a"], rosa: ["Rosa", "#f6aec7"], blau: ["Blau", "#9fd8f7"], lila: ["Lila", "#c9b3f0"], gruen: ["Grün", "#a3dccb"] })]], start: ["rose", "rot", "schleier", "kraft"] },
@@ -4536,7 +4538,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         return P.reihen.map(([titel, liste], i) => `<span class="mh-bz"><i>${reiheName(titel)}:</i> <b>${liste[v[i]][0]}</b></span>`).join("");
     }
     function bastelOeffnen(alterStand, typWahl) {
-        const lad = aktLaden(), typ = (typWahl && PRODUKTE[typWahl]) ? typWahl : lad.produkt, P = PRODUKTE[typ], st = (alterStand || P.start).slice(), code = () => typ + ":" + st.join(":");
+        const lad = aktLaden(), typ = (typWahl && PRODUKTE[typWahl]) ? typWahl : lad.produkt, P = PRODUKTE[typ], st = (alterStand || P.leer || P.start).slice(), code = () => typ + ":" + st.join(":");
         const bk = typ === lad.produkt ? raum : raum + ":" + typ;
         D.bestellungen = D.bestellungen || {};
         const modus = D.bastelModus || "bestellung";

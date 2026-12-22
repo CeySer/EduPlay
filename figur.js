@@ -205,7 +205,9 @@
 #fg-ed .fg-rechts{min-height:0;min-width:0;display:flex;flex-direction:column}
 #fg-ed .fg-vorl{display:flex;gap:6px;flex-wrap:wrap;padding:0 2px 8px;flex:none}
 #fg-ed .fg-vorl button{border:2.5px solid #3d2b29;background:#e8f0ff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.8rem;cursor:pointer;color:#3d2b29;font-family:inherit;box-shadow:0 2px 0 #3d2b29}
-#fg-ed .fg-typ{display:flex;gap:4px;padding:3px;border:2.5px solid #3d2b29;border-radius:999px;background:#fffaf0;margin:0 2px 8px;flex:none}
+#fg-ed .fg-zeile{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 2px 8px;flex:none}
+#fg-ed .fg-zeile .fg-sonder{border:2.5px solid #3d2b29;background:#ffcf3f;border-radius:999px;padding:5px 10px;font-weight:700;font-size:.8rem;cursor:pointer;color:#3d2b29;font-family:inherit;box-shadow:0 2px 0 #3d2b29;white-space:nowrap}
+#fg-ed .fg-typ{display:flex;gap:4px;padding:3px;border:2.5px solid #3d2b29;border-radius:999px;background:#fffaf0;flex:1 1 220px;min-width:0}
 #fg-ed .fg-typ button{flex:1;border:0;border-radius:999px;padding:5px 8px;font-weight:700;font-size:.82rem;cursor:pointer;background:none;color:#3d2b29;font-family:inherit}
 #fg-ed .fg-typ button.an{background:#ffcf3f;box-shadow:0 2px 0 #3d2b29}
 #fg-ed .fg-vorl .fg-sonder{background:#ffcf3f}
@@ -224,7 +226,12 @@
 #fg-ed .fg-ja{background:#ffcf3f}#fg-ed .fg-nein{background:#fffaf0}
 #fg-ed .fg-lid{animation:fg-blink 5s infinite}@keyframes fg-blink{0%,92%,98%,100%{opacity:0}93.5%,96.5%{opacity:1}}
 @media (max-width:520px){#fg-ed .fg-haupt{grid-template-columns:minmax(0,1fr)}#fg-ed .fg-bild{height:180px;width:140px;justify-self:center;margin:0 auto}}
-@media (max-height:520px) and (orientation:landscape){#fg-ed .fg-box{max-height:98vh}#fg-ed .fg-bild{height:200px}}`;
+@media (max-height:520px) and (orientation:landscape){#fg-ed .fg-box{max-height:98vh;max-width:760px}#fg-ed .fg-kopf{padding:6px 12px 2px}#fg-ed .fg-kopf h3{font-size:1rem}#fg-ed .fg-x{width:32px;height:32px}
+#fg-ed .fg-haupt{grid-template-columns:120px minmax(0,1fr);gap:10px}#fg-ed .fg-bild{height:min(200px,52vh)}
+#fg-ed .fg-zeile{padding-bottom:5px}#fg-ed .fg-typ button,#fg-ed .fg-zeile .fg-sonder{padding:3px 8px;font-size:.74rem}
+#fg-ed .fg-tabs{gap:4px;padding-bottom:5px}#fg-ed .fg-tab{padding:3px 7px;font-size:.68rem;border-radius:12px}#fg-ed .fg-tab b{font-size:1rem}
+#fg-ed .fg-opts{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}#fg-ed .fg-opt{padding:3px 2px;font-size:.68rem;border-radius:12px}#fg-ed .fg-opt .fg-mini{width:44px;height:44px}#fg-ed .fg-opt .fg-farbe{width:28px;height:28px}
+#fg-ed .fg-fuss{padding:6px 12px calc(6px + env(safe-area-inset-bottom))}#fg-ed .fg-fuss button{padding:7px;font-size:.95rem}}`;
         document.head.appendChild(st);
     }
     const TABS = [
@@ -260,7 +267,7 @@
             }).join("");
             m.innerHTML = `<div class="fg-box"><div class="fg-kopf"><h3>${esc(opt.titel || "Mein Avatar")}</h3><button class="fg-x" data-zu="1" aria-label="Schließen">✕</button></div>
 <div class="fg-haupt"><div class="fg-bild">${ganz(L, "lacht")}<button class="fg-z" data-zufall="1">🎲 Zufall</button></div>
-<div class="fg-rechts"><div class="fg-typ"><button data-typ="w" class="${typVon(L) === "w" ? "an" : ""}">👧 Mädchen / Frau</button><button data-typ="m" class="${typVon(L) === "m" ? "an" : ""}">👦 Junge / Mann</button></div><div class="fg-vorl">${VORLAGEN.map(([id, ic, n]) => `<button data-vorl="${id}">${ic} ${n}</button>`).join("")}${opt.start ? `<button data-start="1" class="fg-sonder">↩️ Wie am Anfang</button>` : ""}${opt.alsAvatar ? `<button data-avatar="1" class="fg-sonder">💾 Als Avatar</button>` : ""}</div><div class="fg-tabs">${tabs.map(t => `<button class="fg-tab${t[0] === tab ? " an" : ""}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("")}</div><div class="fg-opts">${opts}</div></div></div>
+<div class="fg-rechts"><div class="fg-zeile"><div class="fg-typ"><button data-typ="w" class="${typVon(L) === "w" ? "an" : ""}">👧 Mädchen</button><button data-typ="m" class="${typVon(L) === "m" ? "an" : ""}">👦 Junge</button></div>${opt.start ? `<button data-start="1" class="fg-sonder">↩️ Anfang</button>` : ""}${opt.alsAvatar ? `<button data-avatar="1" class="fg-sonder">💾 Als Avatar</button>` : ""}</div><div class="fg-tabs">${tabs.map(t => `<button class="fg-tab${t[0] === tab ? " an" : ""}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("")}</div><div class="fg-opts">${opts}</div></div></div>
 <div class="fg-fuss">${opt.ohne ? `<button class="fg-nein" data-ohne="1">Ohne Avatar</button>` : `<button class="fg-nein" data-zu="1">Abbrechen</button>`}<button class="fg-ja" data-ok="1">✨ ${esc(opt.okText || "Speichern")}</button></div></div>`;
             m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; tap(); zeichne(); });
             m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const sc = m.querySelector(".fg-opts").scrollTop; L[T[0]] = b.dataset.v; L.typ = typVon(L); tap(); zeichne(); m.querySelector(".fg-opts").scrollTop = sc; });

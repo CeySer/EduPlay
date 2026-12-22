@@ -2913,7 +2913,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     const FIG_MAEDCHEN = FIG_PRESETS.filter(p => p[4].typ === "w");
     const FIG_KATALOG = FIG_PRESETS.map(([id, name, preis, mass, look]) => {
         ART["fig_" + id] = () => figurInner(look, "froh");
-        return { id: "fig_" + id, gruppe: "figuren", name, art: "fig_" + id, kat: "deko", w: 120, h: 240, preis: preis || 40, mass, figur: look, versteckt: FIG_ALT.includes(id) };
+        return { id: "fig_" + id, gruppe: "figuren", name, art: "fig_" + id, kat: "deko", w: 120, h: 240, preis: preis || 40, mass, figur: look, versteckt: FIG_ALT.includes(id), fest: ["mama", "papa", "oma", "opa"].includes(id) };
     });
     function ichLook() { return (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.figur) || FIG_PRESETS[0][4]; }
     ART.fig_ich = () => figurInner(ichLook(), "froh");
@@ -2949,7 +2949,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         sfx("tap"); speichern(); werkzeug();
     }
     function figurEditor() {
-        const o = zimmer().dinge.find(x => x.u === auswahl); if (!o || !KAT[o.id].figur) return;
+        const o = zimmer().dinge.find(x => x.u === auswahl); if (!o || !KAT[o.id].figur || KAT[o.id].fest) return;
         figCss(); sfx("tap");
         if (window.Figur && Figur.editor) {
             // Gleiches Fenster wie beim Avatar (Reiter, Vorlagen, Bart …)
@@ -5164,7 +5164,7 @@ ${koepfe}
         const karte = (inner, attr, name, unten) => `<button ${attr}><svg viewBox="-6 -10 132 250" xmlns="http://www.w3.org/2000/svg">${inner}</svg><span>${name}</span>${unten || ""}</button>`;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-korbdlg"><h3>🧒 Figuren</h3>
 ${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><div class="mh-korbliste">${l.map((it, i) => karte(figurInner(lookVon(it), "froh"), `data-k="${i}" aria-label="Figur rausholen"`, (KAT[it.id] || {}).name || "Figur")).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle aus dem Korb holen</button>` : ""}` : ""}
-${[["w", "👧 Mädchen & Frauen"], ["m", "👦 Jungs & Männer"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id); return karte(figurInner(k.ich ? ichLook() : k.figur, "froh"), `data-f="${k.id}"`, k.name, hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen stellt die Figur ins Zimmer.</p>
+${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma & Opa"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id); return karte(figurInner(k.ich ? ichLook() : k.figur, "froh"), `data-f="${k.id}"`, k.name, hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen stellt die Figur ins Zimmer.</p>
 <p class="mh-figtipp">Tipp: Zieh eine Figur auf den 🧺 Korb unten links – so nimmst du sie in ein anderes Zimmer mit. Oder zieh sie an den Rand auf den Durchgang.</p>
 <button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
         const raus = (idx) => {
@@ -5365,7 +5365,7 @@ ${[["w", "👧 Mädchen & Frauen"], ["m", "👦 Jungs & Männer"]].map(([t, tite
         w.style.left = (Math.min(W - 70, Math.max(70, o.x)) / W * 100) + "%";
         if (o.y - h < 150) { w.style.top = (Math.min(H - 60, o.y) / H * 100) + "%"; w.style.transform = "translate(-50%, 12%)"; }
         else w.style.top = ((o.y - h) / H * 100) + "%";
-        w.innerHTML = (k.figur ? `<button aria-label="Anziehen" title="Anziehen" onclick="MeinHaus._figur()">👗</button><button aria-label="${lookVon(o).sitz ? "Aufstehen" : "Hinsetzen"}" title="${lookVon(o).sitz ? "Aufstehen" : "Hinsetzen"}" onclick="MeinHaus._sitz()">${lookVon(o).sitz ? "🧍" : "🪑"}</button>` : "") + (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
+        w.innerHTML = (k.figur ? `${k.fest ? "" : `<button aria-label="Anziehen" title="Anziehen" onclick="MeinHaus._figur()">👗</button>`}<button aria-label="${lookVon(o).sitz ? "Aufstehen" : "Hinsetzen"}" title="${lookVon(o).sitz ? "Aufstehen" : "Hinsetzen"}" onclick="MeinHaus._sitz()">${lookVon(o).sitz ? "🧍" : "🪑"}</button>` : "") + (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
         $("mh-buehne").appendChild(w);
     }
     function istAn(o) { const k = KAT[o.id]; if (!k || !k.schalt) return true; return o.an === undefined ? !k.startAus : !!o.an; }

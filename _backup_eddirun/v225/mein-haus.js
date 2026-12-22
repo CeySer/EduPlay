@@ -5766,10 +5766,13 @@ ${[["w", "👧 Mädchen & Frauen"], ["m", "👦 Jungs & Männer"]].map(([t, tite
         speichern(); return g;
     }
     const KUNDEN = ["👧", "👦", "👵", "🧑", "👩", "👴", "🧒", "👨"];
+    // Typische Frauen-Läden: Friseur, Nagelstudio, Schminken, Boutique, Schmuck → nur Kundinnen
+    const FRAU_PRODUKTE = ["f", "n", "m", "o", "x"];
+    const KUNDINNEN = ["👧", "👵", "👩", "👱‍♀️", "👩‍🦱", "👩‍🦰"];
     function neueBestellung(typ) {
         const P = PRODUKTE[typ];
         const v = P.reihen.map(([, liste]) => { const ids = Object.keys(liste), ohne = ids.filter(i => !/^(keine|keiner)$/.test(i)), pool = (Math.random() < 0.8 && ohne.length) ? ohne : ids; return pool[Math.floor(Math.random() * pool.length)]; });
-        return { code: typ + ":" + v.map((x, i) => x || P.start[i]).join(":"), kunde: KUNDEN[Math.floor(Math.random() * KUNDEN.length)] };
+        return { code: typ + ":" + v.map((x, i) => x || P.start[i]).join(":"), kunde: (FRAU_PRODUKTE.includes(typ) ? KUNDINNEN : KUNDEN)[Math.floor(Math.random() * (FRAU_PRODUKTE.includes(typ) ? KUNDINNEN : KUNDEN).length)] };
     }
     const reiheName = (t) => t.replace(/^\S+\s+/, "");
     function bestellText(code) {
@@ -5854,7 +5857,8 @@ ${draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</butto
         if (preis >= geld) preis = geld - 100;
         const soll = geld - preis;
         const werte = GELD.map(g => g[0]).filter(w => !leicht || w >= 100).filter(w => w < geld);
-        const kunde = FIG_PRESETS[Math.floor(Math.random() * FIG_PRESETS.length)];
+        const nurFrau = FRAU_PRODUKTE.includes(typ), kpool = nurFrau ? FIG_MAEDCHEN : FIG_PRESETS;
+        const kunde = kpool[Math.floor(Math.random() * kpool.length)];
         let schale = [], fehler = 0, tippen = !!D.kasseTippen, ein = "";
         figCss();
         const summe = () => schale.reduce((a, b) => a + b, 0);

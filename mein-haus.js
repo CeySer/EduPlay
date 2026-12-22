@@ -2943,6 +2943,22 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     function figurEditor() {
         const o = zimmer().dinge.find(x => x.u === auswahl); if (!o || !KAT[o.id].figur) return;
         figCss(); sfx("tap");
+        if (window.Figur && Figur.editor) {
+            // Gleiches Fenster wie beim Avatar (Reiter, Vorlagen, Bart …)
+            const ich = !!KAT[o.id].ich;
+            Figur.editor({
+                look: lookVon(o), titel: ich && typeof currentPlayer !== "undefined" && currentPlayer ? currentPlayer.name + " anziehen" : KAT[o.id].name + " anziehen",
+                okText: "Fertig!", start: Object.assign({}, ich ? ichLook() : KAT[o.id].figur),
+                alsAvatar: ich ? async (f) => { if (typeof activePlayerKey !== "undefined" && activePlayerKey && await Figur.speichern(activePlayerKey, f)) { toastZeigen("✨ Als Avatar gespeichert!"); klang2("party"); } } : null,
+                onSave: (L) => {
+                    if (!L) return;
+                    merke(); o.look = Object.assign({}, lookVon(o), L);
+                    const alt = elVon(o); if (alt) { const neu = objEl(o); neu.classList.add("gewaehlt", "platsch"); neu.dataset.emo = "lacht"; alt.replaceWith(neu); setTimeout(() => { neu.dataset.emo = "froh"; }, 1500); }
+                    sprechblase(o, "Danke! Ich sehe toll aus! ✨"); klang2("party"); speichern(); werkzeug();
+                }
+            });
+            return;
+        }
         const L = lookVon(o);
         const REIHEN = [["haut", "🙂 Haut", FG_HAUT, true], ["frisur", "💇 Frisur", FG_FRISUR], ["haar", "🎨 Haarfarbe", FG_HAAR, true], ["augen", "👀 Augen", FG_AUGEN, true],
             ["oben", "👕 Oberteil", FG_OBEN], ["obenF", "🎨 Farbe oben", FG_STOFF, true], ["unten", "👖 Unten", FG_UNTEN], ["untenF", "🎨 Farbe unten", FG_STOFF, true], ["schuhe", "👟 Schuhe", FG_STOFF, true], ["extra", "✨ Extra", FG_EXTRA], ["bart", "🧔 Bart", FG_BART]];

@@ -183,6 +183,7 @@
 #fg-ed .fg-rechts{min-height:0;min-width:0;display:flex;flex-direction:column}
 #fg-ed .fg-vorl{display:flex;gap:6px;flex-wrap:wrap;padding:0 2px 8px;flex:none}
 #fg-ed .fg-vorl button{border:2.5px solid #3d2b29;background:#e8f0ff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.8rem;cursor:pointer;color:#3d2b29;font-family:inherit;box-shadow:0 2px 0 #3d2b29}
+#fg-ed .fg-vorl .fg-sonder{background:#ffcf3f}
 #fg-ed .fg-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;flex:none}
 #fg-ed .fg-tabs::-webkit-scrollbar{display:none}
 #fg-ed .fg-tab{flex:none;border:2.5px solid #3d2b29;background:#fffaf0;border-radius:14px;padding:5px 9px;font-weight:700;font-size:.78rem;cursor:pointer;color:#3d2b29;font-family:inherit;line-height:1.1;text-align:center}
@@ -217,7 +218,7 @@
         const L = Object.assign({}, opt.look || zufall());
         let tab = "frisur";
         let m = document.getElementById("fg-ed"); if (m) m.remove();
-        m = document.createElement("div"); m.id = "fg-ed"; document.body.appendChild(m);
+        m = document.createElement("div"); m.id = "fg-ed"; (document.fullscreenElement || document.body).appendChild(m);
         const tap = () => { try { if (typeof SFX !== "undefined" && SFX.tap) SFX.tap(); } catch (e) { } };
         const zu = () => { m.remove(); if (opt.onClose) opt.onClose(); };
         const zeichne = () => {
@@ -233,11 +234,13 @@
             }).join("");
             m.innerHTML = `<div class="fg-box"><div class="fg-kopf"><h3>${esc(opt.titel || "Mein Avatar")}</h3><button class="fg-x" data-zu="1" aria-label="Schließen">✕</button></div>
 <div class="fg-haupt"><div class="fg-bild">${ganz(L, "lacht")}<button class="fg-z" data-zufall="1">🎲 Zufall</button></div>
-<div class="fg-rechts"><div class="fg-vorl">${VORLAGEN.map(([id, ic, n]) => `<button data-vorl="${id}">${ic} ${n}</button>`).join("")}</div><div class="fg-tabs">${tabs.map(t => `<button class="fg-tab${t[0] === tab ? " an" : ""}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("")}</div><div class="fg-opts">${opts}</div></div></div>
+<div class="fg-rechts"><div class="fg-vorl">${VORLAGEN.map(([id, ic, n]) => `<button data-vorl="${id}">${ic} ${n}</button>`).join("")}${opt.start ? `<button data-start="1" class="fg-sonder">↩️ Wie am Anfang</button>` : ""}${opt.alsAvatar ? `<button data-avatar="1" class="fg-sonder">💾 Als Avatar</button>` : ""}</div><div class="fg-tabs">${tabs.map(t => `<button class="fg-tab${t[0] === tab ? " an" : ""}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("")}</div><div class="fg-opts">${opts}</div></div></div>
 <div class="fg-fuss">${opt.ohne ? `<button class="fg-nein" data-ohne="1">Ohne Avatar</button>` : `<button class="fg-nein" data-zu="1">Abbrechen</button>`}<button class="fg-ja" data-ok="1">✨ ${esc(opt.okText || "Speichern")}</button></div></div>`;
             m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; tap(); zeichne(); });
             m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const sc = m.querySelector(".fg-opts").scrollTop; L[T[0]] = b.dataset.v; tap(); zeichne(); m.querySelector(".fg-opts").scrollTop = sc; });
             m.querySelectorAll("[data-zu]").forEach(b => b.onclick = zu);
+            const st = m.querySelector("[data-start]"); if (st) st.onclick = () => { Object.keys(L).forEach(k => delete L[k]); Object.assign(L, opt.start); tap(); zeichne(); };
+            const av = m.querySelector("[data-avatar]"); if (av) av.onclick = () => { const f = Object.assign({}, L); delete f.sitz; opt.alsAvatar(f); };
             m.querySelectorAll("[data-vorl]").forEach(b => b.onclick = () => { const v = VORLAGEN.find(x => x[0] === b.dataset.vorl); Object.assign(L, v[3]); delete L.unten; if (v[3].unten) L.unten = v[3].unten; tap(); zeichne(); });
             const z = m.querySelector("[data-zufall]"); if (z) z.onclick = () => { Object.assign(L, zufall()); tap(); zeichne(); };
             const oh = m.querySelector("[data-ohne]"); if (oh) oh.onclick = () => { m.remove(); if (opt.onSave) opt.onSave(null); };

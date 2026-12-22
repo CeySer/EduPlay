@@ -74,7 +74,7 @@
         let kopf = `<rect x="52" y="108" width="16" height="16" rx="4" fill="${haut}" ${FG_OL}/>
 <circle cx="17" cy="80" r="9" fill="${haut}" ${FG_OL}/><circle cx="103" cy="80" r="9" fill="${haut}" ${FG_OL}/>
 <circle cx="60" cy="72" r="44" fill="${haut}" ${FG_OL}/>
-<ellipse cx="34" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/><ellipse cx="86" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/>`;
+${L.typ === "m" || (L.bart && L.bart !== "keine") ? "" : `<ellipse cx="34" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/><ellipse cx="86" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/>`}`;
         const auge1 = (x) => `<ellipse cx="${x}" cy="78" rx="6.5" ry="8" fill="${auge}"/><ellipse cx="${x}" cy="79" rx="3.6" ry="4.6" fill="#1d1414"/><circle cx="${x + 2}" cy="75" r="2.2" fill="#fff"/><ellipse class="fg-lid" cx="${x}" cy="78" rx="7.5" ry="9" fill="${haut}" opacity="0"/>`;
         const lid = fgF(FG_LID, L.lid, "keine");
         if (lid !== "transparent") kopf += `<ellipse cx="44" cy="70" rx="9" ry="5" fill="${lid}" opacity=".85"/><ellipse cx="76" cy="70" rx="9" ry="5" fill="${lid}" opacity=".85"/>`;
@@ -149,7 +149,7 @@
 
     // Typ der Figur: Mädchen/Frau ("w") oder Junge/Mann ("m") – je eigene Sachen
     const FG_ERLAUBT = {
-        m: { oben: ["tshirt", "streifen", "hoodie", "hemd", "polo", "latz"], unten: ["hose", "shorts"], frisur: ["kurz", "stoppel", "scheitel", "igel", "glatze", "locken", "afro"], extra: ["keine", "brille", "cap", "krone"], bart: null },
+        m: { oben: ["tshirt", "streifen", "hoodie", "hemd", "polo", "latz"], unten: ["hose", "shorts"], frisur: ["kurz", "stoppel", "scheitel", "igel", "afro"], extra: ["keine", "brille", "cap", "krone"], bart: null },
         w: { oben: ["tshirt", "streifen", "hoodie", "kleid", "latz"], unten: ["hose", "shorts", "rock", "leggings"], frisur: ["kurz", "lang", "pferd", "zoepfe", "dutt", "locken", "afro", "pony"], extra: ["keine", "brille", "cap", "schleife", "haarreif", "blume", "ohrringe", "krone"], bart: ["keine"] }
     };
     const FG_STANDARD = { m: { oben: "tshirt", unten: "hose", frisur: "kurz", extra: "keine", bart: "keine" }, w: { oben: "tshirt", unten: "hose", frisur: "lang", extra: "keine", bart: "keine" } };

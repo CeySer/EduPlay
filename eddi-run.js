@@ -25,12 +25,12 @@
         holz1: "#c98a55", holz2: "#b5763f", papier: "#f8fbff", karo: "#b9d4f2", bahn: "#7fa8dc", rand: "#ef8a8a",
         stift: "#ffcf3f", stiftDunkel: "#d9a514", radierer: "#ff8fab", radiererBlau: "#5b8def",
         eule: "#a8693c", euleDunkel: "#8a5530", bauch: "#f3d9b1", schnabel: "#f59e0b", hut: "#6366f1",
-        stern: "#ffd43b", sternRand: "#e8a90c"
+        stern: "#ffd43b", sternRand: "#e8a90c", k: "#3d2b29"
     };
 
     // ---------------- Ansicht & Kachel ----------------
     const CSS = `
-#view-eddirun .er-karte{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:16px;color:var(--text-primary)}
+#view-eddirun .er-karte{background:var(--bg-card);border:3px solid var(--sb-k,#3d2b29);box-shadow:0 4px 0 var(--sb-k,#3d2b29);border-radius:20px;padding:16px;color:var(--text-primary)}
 #view-eddirun .er-h{font-weight:900;font-size:1.9rem;line-height:1.05;letter-spacing:-.01em}
 #view-eddirun .er-sub{font-size:.85rem;color:var(--text-secondary);line-height:1.4}
 #view-eddirun .er-lbl{font-size:.8rem;font-weight:800;color:var(--text-secondary);margin:14px 0 6px}
@@ -51,6 +51,15 @@
 #view-eddirun .er-neu{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:#ffcf3f;color:#2b1a05;font-weight:900;font-size:.8rem}
 #view-eddirun .er-zeile{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--border-color);font-weight:700;font-size:.9rem}
 #view-eddirun .er-btn2{width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:800;cursor:pointer}
+#view-eddirun .er-chip,#view-eddirun .er-modus,#view-eddirun .er-btn2{border:2.5px solid var(--sb-k,#3d2b29);box-shadow:0 3px 0 var(--sb-k,#3d2b29);border-radius:16px}
+#view-eddirun .er-chip.an,#view-eddirun .er-modus.an{border-color:var(--sb-k,#3d2b29);background:#ffcf3f;color:#3d2b29}
+#view-eddirun .er-modus.an small{color:#5e4a40}
+#view-eddirun .er-start{border:3px solid var(--sb-k,#3d2b29);box-shadow:0 5px 0 var(--sb-k,#3d2b29);border-radius:999px;font-weight:700}
+#view-eddirun .er-start:active{box-shadow:0 2px 0 var(--sb-k,#3d2b29)}
+#view-eddirun .er-buehne{border:3px solid var(--sb-k,#3d2b29);box-shadow:0 5px 0 var(--sb-k,#3d2b29)}
+#view-eddirun .er-knopf{border:2.5px solid #3d2b29;background:#fffaf0;box-shadow:0 3px 0 #3d2b29}
+#view-eddirun .er-h{font-weight:700}#view-eddirun .er-zahl{font-weight:700}
+#view-eddirun .er-ueber{background:rgba(61,43,41,.45)}
 `;
     function eule(px) {
         return `<svg viewBox="0 0 100 110" width="${px}" height="${px * 1.1}" aria-hidden="true"><path d="M22 30 L18 8 L36 22 Z" fill="#8a5530"/><path d="M78 30 L82 8 L64 22 Z" fill="#8a5530"/><ellipse cx="50" cy="64" rx="36" ry="40" fill="#a8693c"/><ellipse cx="50" cy="76" rx="22" ry="24" fill="#f3d9b1"/><ellipse cx="38" cy="47" rx="15" ry="15" fill="#c98a55"/><ellipse cx="62" cy="47" rx="15" ry="15" fill="#c98a55"/><circle cx="38" cy="47" r="11" fill="#fff"/><circle cx="62" cy="47" r="11" fill="#fff"/><circle cx="41" cy="48" r="6" fill="#2a1a10"/><circle cx="65" cy="48" r="6" fill="#2a1a10"/><path d="M45 57 L55 57 L50 66 Z" fill="#f59e0b"/><path d="M22 22 L50 10 L78 22 L50 34 Z" fill="#6366f1"/><ellipse cx="40" cy="103" rx="8" ry="4" fill="#f59e0b"/><ellipse cx="60" cy="103" rx="8" ry="4" fill="#f59e0b"/></svg>`;
@@ -130,9 +139,9 @@
         const rek = rekord(cfg.modus, cfg.stufe);
         root().innerHTML = `
 <div class="flex items-center justify-between gap-2"><button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('rewards')">Zurück</button><span class="text-sm font-bold text-gray-400">Eddi-Run</span></div>
-<div class="er-karte" style="background:linear-gradient(160deg,#2f5d50,#24493f);border-color:#3f7a63;color:#fff;display:flex;gap:14px;align-items:center">
+<div class="er-karte" style="background:linear-gradient(180deg,#8fd3ff,#d9f1ff);color:#3d2b29;display:flex;gap:14px;align-items:center">
  <div style="flex:none">${eule(78)}</div>
- <div><div class="er-h">Eddi-Run</div><div class="er-sub" style="color:rgba(255,255,255,.8);margin-top:6px">Lauf über die Heftseite, sammle Sterne, spring über Radiergummis und rutsch unter Linealen durch.${cfg.modus === "lernen" ? " Lauf durch das Tor mit der richtigen Antwort." : ""}</div></div>
+ <div><div class="er-h">Eddi-Run</div><div class="er-sub" style="color:#3d2b29;margin-top:6px">Lauf über die Heftseite, sammle Sterne, spring über Radiergummis und rutsch unter Linealen durch.${cfg.modus === "lernen" ? " Lauf durch das Tor mit der richtigen Antwort." : ""}</div></div>
 </div>
 <div class="er-karte">
  <div class="er-grid2">
@@ -328,13 +337,31 @@
         const c = document.createElement("canvas"), dpr = Math.min(2, window.devicePixelRatio || 1);
         c.width = W * dpr; c.height = H * dpr;
         const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, F.tafel1); gr.addColorStop(1, F.tafel2);
+        const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#8fd3ff"); gr.addColorStop(1, "#e3f5ff");
         x.fillStyle = gr; x.fillRect(0, 0, W, H);
-        x.fillStyle = "rgba(255,255,255,.28)"; x.font = "700 " + Math.round(H * 0.13) + "px 'Comic Sans MS', 'Chalkboard SE', sans-serif";
-        const kritzel = ["3 + 4 = 7", "★", "2 · 5", "abc", "10 − 3", "½", "✓", "7 · 8"];
-        for (let i = 0; i < 6; i++) { x.save(); x.translate(14 + (i * W / 6) + (i % 2) * 10, H * (0.58 + (i % 2) * 0.24)); x.rotate((i % 2 ? -1 : 1) * 0.08); x.fillText(kritzel[i % kritzel.length], 0, 0); x.restore(); }
-        x.fillStyle = "#7a4a26"; x.fillRect(0, H - 8, W, 8);
-        x.fillStyle = "rgba(255,255,255,.7)"; x.fillRect(W * 0.62, H - 14, 26, 6);
+        x.lineJoin = "round"; x.strokeStyle = F.k;
+        // Sonne
+        const sx = W * 0.83, sy = H * 0.3, sr = H * 0.16;
+        x.lineWidth = 3; x.lineCap = "round";
+        for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5; x.beginPath(); x.moveTo(sx + Math.cos(a) * sr * 1.3, sy + Math.sin(a) * sr * 1.3); x.lineTo(sx + Math.cos(a) * sr * 1.6, sy + Math.sin(a) * sr * 1.6); x.stroke(); }
+        x.fillStyle = "#ffd43b"; x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill(); x.stroke();
+        // Wolken (erst Kontur, dann Füllung = eine Umrisslinie)
+        const wolke = (cx, cy, r) => {
+            const k = [[0, 0, 1], [-0.9, 0.25, 0.7], [0.9, 0.25, 0.75], [-0.35, -0.35, 0.75], [0.4, -0.3, 0.8]];
+            x.fillStyle = F.k; for (const [dx, dy, f] of k) { x.beginPath(); x.arc(cx + dx * r, cy + dy * r, f * r + 3, 0, Math.PI * 2); x.fill(); }
+            x.fillStyle = "#ffffff"; for (const [dx, dy, f] of k) { x.beginPath(); x.arc(cx + dx * r, cy + dy * r, f * r, 0, Math.PI * 2); x.fill(); }
+        };
+        wolke(W * 0.2, H * 0.3, H * 0.12); wolke(W * 0.55, H * 0.2, H * 0.09);
+        // Hügel
+        const huegel = (y0, amp, farbe, ph) => {
+            x.fillStyle = farbe; x.lineWidth = 3; x.beginPath(); x.moveTo(-5, H + 5);
+            for (let i = 0; i <= 40; i++) { const t = i / 40; x.lineTo(t * W, y0 - Math.sin(t * Math.PI * 2.2 + ph) * amp - Math.sin(t * 9 + ph) * amp * 0.25); }
+            x.lineTo(W + 5, H + 5); x.closePath(); x.fill(); x.stroke();
+        };
+        huegel(H * 0.78, H * 0.09, "#8fd694", 0.6); huegel(H * 0.9, H * 0.06, "#5fbf6c", 2.1);
+        // Tischkante
+        x.fillStyle = "#a86a3a"; x.fillRect(0, H - 9, W, 9);
+        x.lineWidth = 3; x.beginPath(); x.moveTo(0, H - 9); x.lineTo(W, H - 9); x.stroke();
         return c;
     }
     function zeichne() {
@@ -345,7 +372,7 @@
         // Schreibtisch
         const hg = ctx.createLinearGradient(0, g.HY, 0, H); hg.addColorStop(0, F.holz2); hg.addColorStop(1, F.holz1);
         ctx.fillStyle = hg; ctx.fillRect(0, g.HY, W, H - g.HY);
-        ctx.strokeStyle = "rgba(90,50,20,.18)"; ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(61,43,41,.35)"; ctx.lineWidth = 2.5;
         for (let i = 1; i < 6; i++) { const y = g.HY + (H - g.HY) * (i / 6) ** 1.6; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y + 6); ctx.stroke(); }
         // Heftseite (Trapez)
         const pF = proj(ZF).p, pN = proj(-2).p;
@@ -353,6 +380,7 @@
         const rand = 1.32;
         ctx.fillStyle = F.papier;
         ctx.beginPath(); ctx.moveTo(W / 2 - g.RB * rand * pF, yF); ctx.lineTo(W / 2 + g.RB * rand * pF, yF); ctx.lineTo(W / 2 + g.RB * rand * pN, yN); ctx.lineTo(W / 2 - g.RB * rand * pN, yN); ctx.closePath(); ctx.fill();
+        ctx.save(); ctx.strokeStyle = F.k; ctx.lineWidth = 3.5; ctx.lineJoin = "round"; ctx.stroke(); ctx.restore();
         // Karo: Querlinien
         ctx.strokeStyle = F.karo; ctx.lineWidth = 1;
         const off = g.dist % 1.5;
@@ -388,8 +416,10 @@
         } else if (x.typ === "radierer") {
             const cx = laneX(x.lane, p), w = U * 0.72, h = U * 0.3;
             ctx.fillStyle = "rgba(0,0,0,.12)"; ctx.beginPath(); ctx.ellipse(cx, y, w * 0.55, h * 0.25, 0, 0, Math.PI * 2); ctx.fill();
-            runde(ctx, cx - w / 2, y - h, w * 0.55, h, h * 0.25, F.radierer);
-            runde(ctx, cx - w / 2 + w * 0.55, y - h, w * 0.45, h, h * 0.25, F.radiererBlau);
+            runde(ctx, cx - w / 2, y - h, w, h, h * 0.25, F.radiererBlau);
+            ctx.save(); rr(ctx, cx - w / 2, y - h, w, h, h * 0.25); ctx.clip(); ctx.fillStyle = F.radierer; ctx.fillRect(cx - w / 2, y - h, w * 0.55, h); ctx.restore();
+            kontur(ctx, cx - w / 2, y - h, w, h, h * 0.25, U);
+            ctx.strokeStyle = F.k; ctx.lineWidth = lw(U) * 0.7; ctx.beginPath(); ctx.moveTo(cx - w / 2 + w * 0.55, y - h); ctx.lineTo(cx - w / 2 + w * 0.55, y); ctx.stroke();
             ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(cx - w / 2 + 3, y - h + 3, w - 6, h * 0.18);
         } else if (x.typ === "lineal") {
             const cx = laneX(x.lane, p), w = U * 0.95, hS = U * 0.62, sw = U * 0.1;
@@ -399,10 +429,11 @@
                 ctx.fillStyle = F.stiftDunkel; ctx.fillRect(sx - sw / 2, y - hS, sw * 0.3, hS);
                 ctx.fillStyle = "#c0c4cc"; ctx.fillRect(sx - sw / 2, y - hS - sw * 0.35, sw, sw * 0.35);
                 ctx.fillStyle = F.radierer; ctx.fillRect(sx - sw / 2, y - hS - sw * 0.8, sw, sw * 0.45);
+                ctx.strokeStyle = F.k; ctx.lineWidth = lw(U) * 0.7; ctx.strokeRect(sx - sw / 2, y - hS - sw * 0.8, sw, hS + sw * 0.8);
             }
             const lh = U * 0.17, ly = y - hS - sw * 0.8 - lh;
             runde(ctx, cx - w / 2 - U * 0.05, ly, w + U * 0.1, lh, lh * 0.2, "rgba(255,244,200,.97)");
-            ctx.strokeStyle = "#c9a227"; ctx.lineWidth = Math.max(1, U * 0.012); rr(ctx, cx - w / 2 - U * 0.05, ly, w + U * 0.1, lh, lh * 0.2); ctx.stroke();
+            ctx.strokeStyle = F.k; ctx.lineWidth = lw(U); rr(ctx, cx - w / 2 - U * 0.05, ly, w + U * 0.1, lh, lh * 0.2); ctx.stroke();
             ctx.strokeStyle = "#5b4a1a"; ctx.lineWidth = Math.max(0.6, U * 0.008);
             for (let i = 0; i <= 20; i++) { const tx = cx - w / 2 + (w * i) / 20, th = i % 5 === 0 ? lh * 0.5 : lh * 0.25; ctx.beginPath(); ctx.moveTo(tx, ly); ctx.lineTo(tx, ly + th); ctx.stroke(); }
         } else if (x.typ === "buecher") {
@@ -412,19 +443,19 @@
             ctx.fillStyle = "rgba(0,0,0,.14)"; ctx.beginPath(); ctx.ellipse(cx, y, w * 0.6, U * 0.08, 0, 0, Math.PI * 2); ctx.fill();
             for (let i = 0; i < 4; i++) {
                 const h = U * 0.22, ww = w * (1 - (i % 2) * 0.08), dx = ((i * 37) % 7 - 3) * U * 0.015;
-                runde(ctx, cx - ww / 2 + dx, yy - h, ww, h, h * 0.18, farben[(i + Math.abs(x.lane)) % 4]);
+                runde(ctx, cx - ww / 2 + dx, yy - h, ww, h, h * 0.18, farben[(i + Math.abs(x.lane)) % 4]); kontur(ctx, cx - ww / 2 + dx, yy - h, ww, h, h * 0.18, U);
                 ctx.fillStyle = "#fffaf0"; ctx.fillRect(cx + ww / 2 + dx - ww * 0.12, yy - h + h * 0.2, ww * 0.1, h * 0.6);
                 yy -= h;
             }
         } else if (x.typ === "tor") {
             for (let i = 0; i < 3; i++) {
                 const cx = laneX(i - 1, p), w = U * 0.92, hPf = U * 1.25;
-                ctx.fillStyle = F.stift; ctx.fillRect(cx - w / 2, y - hPf, U * 0.08, hPf); ctx.fillRect(cx + w / 2 - U * 0.08, y - hPf, U * 0.08, hPf);
+                ctx.fillStyle = F.stift; ctx.strokeStyle = F.k; ctx.lineWidth = lw(U) * 0.7;
+                for (const px of [cx - w / 2, cx + w / 2 - U * 0.08]) { ctx.fillRect(px, y - hPf, U * 0.08, hPf); ctx.strokeRect(px, y - hPf, U * 0.08, hPf); }
                 const sh = U * 0.48, sy = y - hPf - sh * 0.2;
-                runde(ctx, cx - w / 2, sy, w, sh, sh * 0.2, "#ffffff");
-                ctx.strokeStyle = F.stiftDunkel; ctx.lineWidth = Math.max(1, U * 0.04); ctx.strokeRect(cx - w / 2 + 1, sy + 1, w - 2, sh - 2);
+                runde(ctx, cx - w / 2, sy, w, sh, sh * 0.25, "#fffaf0"); kontur(ctx, cx - w / 2, sy, w, sh, sh * 0.25, U);
                 const t = zahl(x.f.werte[i]);
-                ctx.fillStyle = "#1f2937"; ctx.font = "900 " + Math.round(Math.min(sh * 0.62, w * 1.4 / Math.max(2, t.length))) + "px system-ui, sans-serif";
+                ctx.fillStyle = F.k; ctx.font = "700 " + Math.round(Math.min(sh * 0.62, w * 1.4 / Math.max(2, t.length))) + "px Fredoka, system-ui, sans-serif";
                 ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(t, cx, sy + sh / 2 + 1);
             }
         }
@@ -443,13 +474,14 @@
         ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(cx, boden, s * 0.38 * sx * (1 - hoch / g.H), s * 0.08, 0, 0, Math.PI * 2); ctx.fill();
         ctx.save(); ctx.translate(cx, boden - hoch - wipp); ctx.scale(s / 100 * sx, s / 100 * sy);
         ctx.rotate((g.lane - g.laneX) * 0.25); ctx.translate(-50, -107);
+        ctx.strokeStyle = F.k; ctx.lineWidth = 3.2; ctx.lineJoin = "round";
         // Füße
-        if (!liegt) { ctx.fillStyle = F.schnabel; el(ctx, 40, 104 + lauf * 5, 8, 4); el(ctx, 60, 104 - lauf * 5, 8, 4); }
+        if (!liegt) { ctx.fillStyle = F.schnabel; elK(ctx, 40, 104 + lauf * 5, 8, 4); elK(ctx, 60, 104 - lauf * 5, 8, 4); }
         // Schwanzfedern
-        ctx.fillStyle = F.euleDunkel; ctx.beginPath(); ctx.moveTo(38, 92); ctx.lineTo(50, 108); ctx.lineTo(62, 92); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = F.euleDunkel; ctx.beginPath(); ctx.moveTo(38, 92); ctx.lineTo(50, 108); ctx.lineTo(62, 92); ctx.closePath(); ctx.fill(); ctx.stroke();
         // Ohrbüschel, Körper, Hinterkopf
-        tri(ctx, 22, 30, 18, 8, 36, 22); tri(ctx, 78, 30, 82, 8, 64, 22);
-        ctx.fillStyle = F.eule; el(ctx, 50, 64, 36, 40);
+        ctx.fillStyle = F.euleDunkel; triK(ctx, 22, 30, 18, 8, 36, 22); triK(ctx, 78, 30, 82, 8, 64, 22);
+        ctx.fillStyle = F.eule; elK(ctx, 50, 64, 36, 40);
         ctx.fillStyle = "#9a5e33"; el(ctx, 50, 42, 30, 22);
         // Federmuster auf dem Rücken
         ctx.strokeStyle = "#c98a55"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
@@ -457,33 +489,35 @@
         // Flügel
         const fl = g.sprung > 0 ? 0.9 : liegt ? 1.3 : lauf * 0.18;
         ctx.fillStyle = F.euleDunkel;
-        ctx.save(); ctx.translate(18, 52); ctx.rotate(fl); el(ctx, 0, 14, 9, 22); ctx.restore();
-        ctx.save(); ctx.translate(82, 52); ctx.rotate(-fl); el(ctx, 0, 14, 9, 22); ctx.restore();
+        ctx.strokeStyle = F.k; ctx.lineWidth = 3.2;
+        ctx.save(); ctx.translate(18, 52); ctx.rotate(fl); elK(ctx, 0, 14, 9, 22); ctx.restore();
+        ctx.save(); ctx.translate(82, 52); ctx.rotate(-fl); elK(ctx, 0, 14, 9, 22); ctx.restore();
         // Doktorhut von hinten mit Quaste
-        ctx.fillStyle = "#4f46e5"; runde(ctx, 34, 20, 32, 12, 4, "#4f46e5");
-        ctx.fillStyle = F.hut; ctx.beginPath(); ctx.moveTo(20, 20); ctx.lineTo(50, 9); ctx.lineTo(80, 20); ctx.lineTo(50, 27); ctx.closePath(); ctx.fill();
+        runde(ctx, 34, 20, 32, 12, 4, "#4f46e5"); ctx.strokeStyle = F.k; ctx.lineWidth = 3; rr(ctx, 34, 20, 32, 12, 4); ctx.stroke();
+        ctx.fillStyle = F.hut; ctx.beginPath(); ctx.moveTo(20, 20); ctx.lineTo(50, 9); ctx.lineTo(80, 20); ctx.lineTo(50, 27); ctx.closePath(); ctx.fill(); ctx.stroke();
         const q = Math.sin(g.zeit * 9) * 3 + (g.laneX - g.lane) * 18;
         ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(50, 17); ctx.lineTo(76 + q * 0.3, 22); ctx.lineTo(78 + q, 36); ctx.stroke();
-        ctx.fillStyle = "#facc15"; el(ctx, 78 + q, 38, 3, 5);
+        ctx.fillStyle = "#facc15"; ctx.lineWidth = 2; elK(ctx, 78 + q, 38, 3.5, 5.5);
         ctx.restore();
     }
     function hud() {
         const g = G, ctx = g.ctx, W = g.W;
-        ctx.fillStyle = "rgba(15,23,42,.45)"; rr(ctx, 6, 8, 98, 36, 14); ctx.fill(); rr(ctx, W - 150, 8, 96, 50, 14); ctx.fill();
+        ctx.fillStyle = "#fffaf0"; ctx.strokeStyle = F.k; ctx.lineWidth = 3;
+        for (const [bx, by, bw, bh] of [[6, 8, 98, 36], [W - 150, 8, 96, 50]]) { ctx.fillStyle = F.k; rr(ctx, bx, by + 3, bw, bh, 14); ctx.fill(); ctx.fillStyle = "#fffaf0"; rr(ctx, bx, by, bw, bh, 14); ctx.fill(); ctx.stroke(); }
         for (let i = 0; i < 3; i++) herz(ctx, 22 + i * 30, 26, 11, i < g.herzen);
-        ctx.font = "900 20px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
-        ctx.fillStyle = "#fff"; ctx.fillText(Math.floor(g.punkte).toLocaleString("de-DE"), W - 64, 24);
-        ctx.font = "800 13px system-ui, sans-serif"; ctx.fillText("★ " + g.sterne, W - 64, 45);
+        ctx.font = "700 20px Fredoka, system-ui, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillStyle = F.k; ctx.fillText(Math.floor(g.punkte).toLocaleString("de-DE"), W - 64, 24);
+        ctx.fillStyle = "#b7791f"; ctx.font = "700 13px Fredoka, system-ui, sans-serif"; ctx.fillText("★ " + g.sterne, W - 64, 45);
         if (g.banner) {
             const b = g.banner, bw = Math.min(W - 28, 340), bx = (W - bw) / 2, by = 66, bh = 54;
-            const farbe = b.art === "ok" ? "#d3f9d8" : b.art === "falsch" ? "#ffe3e3" : "#ffffff";
-            runde(ctx, bx, by, bw, bh, 16, farbe);
-            ctx.strokeStyle = b.art === "ok" ? "#2f9e44" : b.art === "falsch" ? "#e03131" : F.stiftDunkel; ctx.lineWidth = 3;
-            rr(ctx, bx, by, bw, bh, 16); ctx.stroke();
-            ctx.fillStyle = "#1f2937"; ctx.textAlign = "center";
+            const farbe = b.art === "ok" ? "#b9f3c9" : b.art === "falsch" ? "#ffd0d0" : "#fffaf0";
+            runde(ctx, bx, by + 4, bw, bh, 18, F.k); runde(ctx, bx, by, bw, bh, 18, farbe);
+            ctx.strokeStyle = F.k; ctx.lineWidth = 3;
+            rr(ctx, bx, by, bw, bh, 18); ctx.stroke();
+            ctx.fillStyle = F.k; ctx.textAlign = "center";
             const t = b.art === "falsch" ? "Richtig wäre: " + b.text : b.text;
-            let fs = 26; ctx.font = "900 " + fs + "px system-ui, sans-serif";
-            while (ctx.measureText(t).width > bw - 24 && fs > 13) { fs--; ctx.font = "900 " + fs + "px system-ui, sans-serif"; }
+            let fs = 26; ctx.font = "700 " + fs + "px Fredoka, system-ui, sans-serif";
+            while (ctx.measureText(t).width > bw - 24 && fs > 13) { fs--; ctx.font = "700 " + fs + "px Fredoka, system-ui, sans-serif"; }
             ctx.fillText(t, W / 2, by + bh / 2 + 1);
         }
     }
@@ -491,18 +525,22 @@
     function el(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill(); }
     function tri(c, a, b, d, f, g2, h) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, f); c.lineTo(g2, h); c.closePath(); c.fill(); }
     function rr(c, x, y, w, h, r) { r = Math.min(r, h / 2, w / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+    function lw(U) { return Math.max(1.2, U * 0.035); }
+    function kontur(c, x, y, w, h, r, U) { c.strokeStyle = F.k; c.lineWidth = lw(U); c.lineJoin = "round"; rr(c, x, y, w, h, r); c.stroke(); }
+    function elK(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    function triK(c, a, b, d, f, g2, h) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, f); c.lineTo(g2, h); c.closePath(); c.fill(); c.stroke(); }
     function runde(c, x, y, w, h, r, f) { c.fillStyle = f; rr(c, x, y, w, h, r); c.fill(); }
     function stern(c, x, y, R, r) {
         c.beginPath();
         for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; c.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); }
-        c.closePath(); c.fillStyle = F.stern; c.fill(); c.strokeStyle = F.sternRand; c.lineWidth = Math.max(1, R * 0.12); c.stroke();
+        c.closePath(); c.fillStyle = F.stern; c.fill(); c.strokeStyle = F.k; c.lineJoin = "round"; c.lineWidth = Math.max(1.2, R * 0.14); c.stroke();
     }
     function herz(c, x, y, s, voll) {
         c.beginPath(); c.moveTo(x, y + s * 0.9);
         c.bezierCurveTo(x - s * 1.4, y - s * 0.2, x - s * 0.6, y - s * 1.2, x, y - s * 0.35);
         c.bezierCurveTo(x + s * 0.6, y - s * 1.2, x + s * 1.4, y - s * 0.2, x, y + s * 0.9);
-        c.fillStyle = voll ? "#ff4d6d" : "rgba(255,255,255,.35)"; c.fill();
-        c.strokeStyle = "rgba(0,0,0,.25)"; c.lineWidth = 1.5; c.stroke();
+        c.fillStyle = voll ? "#ff4d6d" : "#e8dccb"; c.fill();
+        c.strokeStyle = F.k; c.lineWidth = 2.2; c.lineJoin = "round"; c.stroke();
     }
 
     // ---------------- Ende ----------------

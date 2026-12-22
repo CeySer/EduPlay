@@ -206,3 +206,102 @@ html.stil-buch body .app-shell { background: var(--bg-primary) !important; }
 html.stil-buch body .sb-logo-gross { display: block; width: 92px; height: 92px; margin: 0 auto 8px; filter: drop-shadow(0 4px 0 rgba(0,0,0,.15)); }
 html.stil-buch body .sb-titel { background: none !important; -webkit-text-fill-color: #1e3a8a !important; color: #1e3a8a !important; text-shadow: none !important; font-weight: 700 !important; }
 html.stil-buch body.dark-theme .sb-titel { -webkit-text-fill-color: #fdf3df !important; color: #fdf3df !important; }
+
+/* ============================================================
+   Lernen: Quiz, Lektionen, Kurse, Vokabeln, Karteikasten (v3)
+   ============================================================ */
+html.stil-buch body { --sb-karte: var(--surface-card); --sb-gruen: #34c77b; --sb-rot: #ff6b6b; }
+/* Frage */
+html.stil-buch body #question-text { color: #7c3aed; font-weight: 700; font-size: 20px; }
+html.stil-buch body.dark-theme #question-text { color: #ffd76a; }
+html.stil-buch body #question-image { border: 3px solid var(--sb-k) !important; border-radius: 16px !important; background: #fff !important; }
+/* Antwort-Knöpfe */
+html.stil-buch body #options-container > button {
+    background: var(--sb-karte) !important; color: var(--text-primary) !important; border: 3px solid var(--sb-k) !important;
+    border-radius: 18px !important; box-shadow: 0 4px 0 var(--sb-k) !important; font-weight: 700; font-size: 16px;
+    transition: transform .08s, box-shadow .08s; opacity: 1;
+}
+html.stil-buch body #options-container > button:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sb-k) !important; }
+html.stil-buch body #options-container > button.bg-emerald-600 { background: var(--sb-gruen) !important; color: #fff !important; text-shadow: 0 1px 0 rgba(0,0,0,.25); animation: sbHuepf .35s ease; }
+html.stil-buch body #options-container > button.bg-rose-600 { background: var(--sb-rot) !important; color: #fff !important; opacity: .85 !important; animation: sbWackel .35s ease; }
+html.stil-buch body #options-container > button.opacity-30 { opacity: .45 !important; box-shadow: 0 2px 0 var(--sb-k) !important; }
+html.stil-buch body #options-container > button > span[role="button"] { background: rgba(0,0,0,.06) !important; border-radius: 10px; }
+@keyframes sbHuepf { 0%{transform:scale(1)} 40%{transform:scale(1.04)} 100%{transform:scale(1)} }
+@keyframes sbWackel { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+/* Erklärung */
+html.stil-buch body #explanation-box.block { background: var(--sb-karte) !important; border: 3px solid var(--sb-k) !important; border-left-width: 8px !important; border-radius: 18px !important; box-shadow: 0 4px 0 var(--sb-k) !important; }
+html.stil-buch body #explanation-box.border-emerald-500 { border-left-color: var(--sb-gruen) !important; }
+html.stil-buch body #explanation-box.border-rose-500, html.stil-buch body #explanation-box.border-red-500 { border-left-color: var(--sb-rot) !important; }
+html.stil-buch body #explanation-box .text-gray-300 { color: var(--text-secondary) !important; }
+html.stil-buch body #test-timer-bar { border-radius: 999px; }
+
+/* Bunte Kacheln (Kurse, Lektionen, Fächer …) bekommen Kontur */
+html.stil-buch body .view [style*="linear-gradient"].rounded-2xl.text-white,
+html.stil-buch body .view [style*="linear-gradient"].rounded-3xl.text-white {
+    border: 3px solid var(--sb-k); box-shadow: 0 4px 0 var(--sb-k) !important; border-radius: 22px;
+}
+html.stil-buch body .view [style*="linear-gradient"].rounded-2xl.text-white:hover { transform: none; }
+html.stil-buch body .view [style*="linear-gradient"].rounded-2xl.text-white:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sb-k) !important; }
+
+/* Vokabeln */
+html.stil-buch body .vocab-face, html.stil-buch body .vocab-prompt {
+    background: #e8f0ff; border: 3px solid var(--sb-k); border-radius: 22px; box-shadow: 0 4px 0 var(--sb-k);
+}
+html.stil-buch body .vocab-face-back { background: #ffe6f1; }
+html.stil-buch body.dark-theme .vocab-face, html.stil-buch body.dark-theme .vocab-prompt { background: #2f3d7a; }
+html.stil-buch body.dark-theme .vocab-face-back { background: #5a2f5f; }
+html.stil-buch body .vocab-face-word, html.stil-buch body .vocab-prompt-word { font-weight: 700; font-size: 30px; }
+html.stil-buch body .vocab-face-label { color: var(--text-secondary); letter-spacing: .04em; }
+html.stil-buch body .vocab-mc-btn {
+    background: var(--sb-karte); border: 3px solid var(--sb-k); border-radius: 18px; box-shadow: 0 4px 0 var(--sb-k); font-size: 16px; transition: transform .08s, box-shadow .08s;
+}
+html.stil-buch body .vocab-mc-btn:hover:not(:disabled) { transform: none; background: var(--sb-karte); border-color: var(--sb-k); }
+html.stil-buch body .vocab-mc-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--sb-k); }
+html.stil-buch body .vocab-mc-correct { background: var(--sb-gruen) !important; color: #fff !important; border-color: var(--sb-k) !important; animation: sbHuepf .35s ease; }
+html.stil-buch body .vocab-mc-wrong { background: var(--sb-rot) !important; color: #fff !important; border-color: var(--sb-k) !important; animation: sbWackel .35s ease; }
+
+/* Karteikasten */
+html.stil-buch body .kk-karte { background: #fff7d6 !important; border: 3px solid var(--sb-k) !important; box-shadow: 0 5px 0 var(--sb-k) !important; color: #3d2b29; }
+html.stil-buch body.dark-theme .kk-karte { background: #2f3d7a !important; color: #fdf3df; }
+html.stil-buch body:not(.dark-theme) .kk-antwort { color: #15803d; }
+
+/* Ergebnis-Seiten */
+html.stil-buch body #view-test-result .glass-card-glow, html.stil-buch body #view-lektion-ergebnis .glass-card-glow { background: #fff7d6; }
+html.stil-buch body.dark-theme #view-test-result .glass-card-glow, html.stil-buch body.dark-theme #view-lektion-ergebnis .glass-card-glow { background: #2a3462; }
+
+/* ============================================================
+   Eltern-Bereich (eltern-bereich.js) – nur Farben & Schrift (v4)
+   Immer im Nacht-Ton, damit alle Texte lesbar bleiben.
+   ============================================================ */
+html.stil-buch body:has(#view-eltern:not(.hidden)) .app-shell { background: #1d2547 !important; }
+html.stil-buch body:not(.dark-theme):has(#view-eltern:not(.hidden)) .app-header { background: #172040; border-bottom-color: #0b0f24; }
+html.stil-buch body:not(.dark-theme):has(#view-eltern:not(.hidden)) .app-header .logo { color: #fdf3df; }
+html.stil-buch #eb-root, html.stil-buch #eb-modal { font-family: var(--sb-schrift); }
+html.stil-buch #eb-root { color: #fdf3df; }
+html.stil-buch #eb-root h1 { font-weight: 700; }
+html.stil-buch #eb-root .eb-h2, html.stil-buch #eb-root .eb-sub, html.stil-buch #eb-root .eb-days div { color: #b8bfe6; }
+html.stil-buch #eb-root .eb-card { background: #2a3462; border: 2.5px solid #0b0f24; box-shadow: 0 3px 0 #0b0f24; border-radius: 20px; }
+html.stil-buch #eb-root .eb-card.eb-klick:active { background: #323d70; transform: translateY(2px); box-shadow: 0 1px 0 #0b0f24; }
+html.stil-buch #eb-root .eb-ava { border: 2.5px solid #0b0f24; }
+html.stil-buch #eb-root .eb-bar { background: #1d2547; border: 1.5px solid #0b0f24; }
+html.stil-buch #eb-root .eb-bar > i { background: linear-gradient(90deg, #7c3aed, #c4a6ff); }
+html.stil-buch #eb-root .eb-chip { background: #1d2547; border: 1.5px solid #0b0f24; color: #e3e6ff; }
+html.stil-buch #eb-root .eb-btn { background: #7c3aed; border: 2.5px solid #0b0f24; box-shadow: 0 3px 0 #0b0f24; border-radius: 999px; font-weight: 700; }
+html.stil-buch #eb-root .eb-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b0f24; }
+html.stil-buch #eb-root .eb-btn.eb-sek { background: #323d70; }
+html.stil-buch #eb-root .eb-btn.eb-amb { background: #ffcf3f; color: #3d2b29; }
+html.stil-buch #eb-root .eb-mini { background: #323d70; border: 2px solid #0b0f24; border-radius: 999px; }
+html.stil-buch #eb-root .eb-nav { background: #172040; border-top: 3px solid #0b0f24; }
+html.stil-buch #eb-root .eb-nav button { color: #9aa2c8; font-weight: 700; }
+html.stil-buch #eb-root .eb-nav button.eb-on { color: #ffcf3f; }
+html.stil-buch #eb-root .eb-seg button { border: 2px solid #0b0f24; color: #c9cde6; background: #2a3462; }
+html.stil-buch #eb-root .eb-seg button.eb-on { background: #ffcf3f; color: #3d2b29; }
+html.stil-buch #eb-root .eb-tl { border-left-color: #3a4578; }
+html.stil-buch #eb-root .eb-days i { background: linear-gradient(#c4a6ff, #7c3aed); border: 1.5px solid #0b0f24; }
+html.stil-buch #eb-modal .eb-sheet { background: #1d2547; border: 3px solid #0b0f24; border-bottom: 0; color: #fdf3df; }
+html.stil-buch #eb-modal .eb-btn { background: #7c3aed; border: 2.5px solid #0b0f24; box-shadow: 0 3px 0 #0b0f24; border-radius: 999px; font-weight: 700; }
+html.stil-buch #eb-modal .eb-btn.eb-sek { background: #323d70; }
+html.stil-buch #eb-modal .eb-opt { background: #2a3462; border: 2px solid #0b0f24; }
+html.stil-buch #eb-modal .eb-opt.eb-on { background: #3a2f78; border-color: #ffcf3f; }
+html.stil-buch #eb-modal .eb-seg button.eb-on { background: #ffcf3f; color: #3d2b29; }
+html.stil-buch #eb-modal .eb-mini { background: #323d70; border: 2px solid #0b0f24; border-radius: 999px; }

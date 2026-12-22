@@ -1988,6 +1988,7 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         { id: "wasserpark", name: "Wasserpark", icon: "💦", produkt: "w", draussen: true, preis: 500, farbe: "#38bdf8", hell: "#e0f6ff", schild: "WASSERPARK", tapete: "himmel", boden: "parkfliesen", extra: [["ringstation", 1220, 600], ["wasserrutsche", 820, 560], ["wellenbecken", 1600, 630], ["wasserpilz", 1980, 580], ["sprungturm", 2230, 560], ["spritzpistole", 520, 630], ["mondsonne", 1700, 250]] }
     );
     const istDraussenOrt = (id) => LADENLISTE.some(l => l.id === id && l.draussen);
+    LADENLISTE.filter(l => l.draussen).forEach(l => l.extra.push(["spielkasse", 1000, 560]));
     const tropfenLinie = (x, y1, y2, n) => Array.from({ length: n }, (_, i) => `<ellipse class="mh-wtr t${i % 3}" cx="${x + (i % 2) * 6 - 3}" cy="${y1 + (y2 - y1) * i / n}" rx="2" ry="4" fill="#7ec8f2"/>`).join("");
     Object.assign(ART, {
         acaimixer: () => `
@@ -2301,6 +2302,188 @@ ${[0, 30, 60, 90, 120, 150].map(a => { const dx = (52 * Math.cos(a * Math.PI / 1
     Object.assign(PRODUKTE, {
         c: { name: "Cap", titel: "Cap gestalten", vb: [0, 4, 124, 78], bild: bildCap, reihen: [["🧢 Form", opt({ normal: "Baseball-Cap", flach: "Snapback (flach)", rueck: "Rückwärts getragen" })], ["🎨 Farbe", TRIKOTFARBE], ["🟦 Schirm", { gleich: ["Gleiche Farbe"], ...TRIKOTFARBE }], ["⭐ Symbol", CAPSYMBOL]], start: ["normal", "blau", "weiss", "stern"] }
     });
+    // ---------------- Neue Läden (Dez 2026): Hundesalon, Schmink-Studio, Boutique, Schmuck, Kekse ----------------
+    const FELL = opt({ weiss: ["Weiß", "#fffaf0"], braun: ["Braun", "#b07a4a"], schwarz: ["Schwarz", "#4a4246"], gold: ["Golden", "#e8b45a"], grau: ["Grau", "#b8bcc6"], rosa: ["Rosa (gefärbt)", "#f6aec7"] });
+    const FELL_D = { weiss: "#e2d3bf", braun: "#82532e", schwarz: "#2a2629", gold: "#c08a35", grau: "#8f949e", rosa: "#e57fa6" };
+    const NL_FARBE = opt({ rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gruen: ["Grün", "#58b487"], lila: ["Lila", "#9b7ce0"], gelb: ["Gelb", "#ffcf3f"], rot: ["Rot", "#e04f3f"], tuerkis: ["Türkis", "#4fbfd2"] });
+    const nlF = (k) => (NL_FARBE[k] || NL_FARBE.rosa)[1];
+    const stern4 = (x, y, r, f) => `<path d="M${x} ${y - r} Q${x + r * .2} ${y - r * .2} ${x + r} ${y} Q${x + r * .2} ${y + r * .2} ${x} ${y + r} Q${x - r * .2} ${y + r * .2} ${x - r} ${y} Q${x - r * .2} ${y - r * .2} ${x} ${y - r}Z" fill="${f || "#fff"}"/>`;
+    const herzP = (x, y, r, f, st) => `<path d="M${x} ${y + r} C${x - r * 1.6} ${y} ${x - r * .9} ${y - r * 1.1} ${x} ${y - r * .3} C${x + r * .9} ${y - r * 1.1} ${x + r * 1.6} ${y} ${x} ${y + r}Z" fill="${f}" ${st || ""}/>`;
+    const nlId = () => "nl" + Math.random().toString(36).slice(2, 8);
+    function bildHund([f, sch, ex, pf]) {
+        const F = (FELL[f] || FELL.weiss)[1], Dk = FELL_D[f] || FELL_D.weiss;
+        let h = "";
+        h += `<path d="M86 92 Q108 84 104 64" stroke="${K}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M86 92 Q108 84 104 64" stroke="${F}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+        if (sch === "pudel") h += `<circle cx="105" cy="60" r="8" fill="${F}" ${S3}/>`;
+        if (sch === "wuschel") h += [[34, 76], [40, 98], [80, 98], [86, 76], [60, 108]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${F}" ${S3}/>`).join("");
+        h += `<ellipse cx="60" cy="86" rx="30" ry="24" fill="${F}" ${S}/><rect x="44" y="90" width="11" height="24" rx="5" fill="${F}" ${S3}/><rect x="65" y="90" width="11" height="24" rx="5" fill="${F}" ${S3}/>`;
+        if (sch === "pudel") h += `<circle cx="49.5" cy="112" r="7" fill="${F}" ${S3}/><circle cx="70.5" cy="112" r="7" fill="${F}" ${S3}/>`;
+        if (sch === "wuschel") for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; h += `<circle cx="${60 + Math.cos(a) * 26}" cy="${44 + Math.sin(a) * 26}" r="8" fill="${F}" ${S3}/>`; }
+        if (sch === "pudel") h += `<circle cx="60" cy="18" r="13" fill="${F}" ${S3}/>`;
+        if (ex === "halstuch") h += `<path d="M40 64 H80 L60 82Z" fill="#e04f3f" ${S3}/><circle cx="56" cy="70" r="2" fill="#fff"/><circle cx="65" cy="69" r="2" fill="#fff"/>`;
+        h += `<circle cx="60" cy="44" r="26" fill="${F}" ${S}/>`;
+        h += sch === "zopf" ? `<path d="M36 30 Q24 44 30 66" stroke="${K}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M36 30 Q24 44 30 66" stroke="${Dk}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M84 30 Q96 44 90 66" stroke="${K}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M84 30 Q96 44 90 66" stroke="${Dk}" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="24" y="52" width="12" height="6" rx="2" fill="#ef6fa8" ${S3}/><rect x="84" y="52" width="12" height="6" rx="2" fill="#ef6fa8" ${S3}/>`
+            : `<ellipse cx="35" cy="46" rx="9" ry="19" fill="${Dk}" ${S3} transform="rotate(12 35 46)"/><ellipse cx="85" cy="46" rx="9" ry="19" fill="${Dk}" ${S3} transform="rotate(-12 85 46)"/>`;
+        h += `<ellipse cx="60" cy="54" rx="13" ry="10" fill="#fffaf0" opacity=".55"/><circle cx="50" cy="41" r="4" fill="${K}"/><circle cx="70" cy="41" r="4" fill="${K}"/><circle cx="51.3" cy="39.6" r="1.3" fill="#fff"/><circle cx="71.3" cy="39.6" r="1.3" fill="#fff"/>
+<ellipse cx="60" cy="50" rx="5.5" ry="4" fill="${K}"/><path d="M53 56 Q60 62 67 56" stroke="${K}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M58 59 Q60 66 63 59" fill="#ef8fb0" ${S3}/>`;
+        if (ex === "schleife") h += `<path d="M60 22 L46 14 V30Z M60 22 L74 14 V30Z" fill="#ef6fa8" ${S3}/><circle cx="60" cy="22" r="4" fill="#ef6fa8" ${S3}/>`;
+        else if (ex === "krone") h += `<path d="M44 24 L46 8 L54 16 L60 4 L66 16 L74 8 L76 24Z" fill="#ffcf3f" ${S3}/><circle cx="60" cy="18" r="2.5" fill="#e04f3f"/>`;
+        else if (ex === "brille") h += `<circle cx="50" cy="41" r="8" fill="#3d3a40" ${S3}/><circle cx="70" cy="41" r="8" fill="#3d3a40" ${S3}/><path d="M58 41 H62" stroke="${K}" stroke-width="3"/><path d="M46 38 l4 -2" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+        if (pf === "glanz") h += `<path d="M42 30 Q48 22 56 22" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/><path d="M40 78 Q46 70 54 70" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>`;
+        else if (pf === "glitzer") h += [[22, 30, 5], [98, 24, 6], [100, 90, 5], [16, 88, 4], [60, 72, 3]].map(([x, y, r]) => stern4(x, y, r, "#ffcf3f")).join("");
+        else if (pf === "duft") h += herzP(14, 22, 5, "#ef8fb0", S3) + herzP(104, 34, 4, "#ef8fb0", S3) + herzP(22, 8, 3, "#f6aec7", "");
+        return h;
+    }
+    function bildSchminke([mo, fa, gl]) {
+        const C = nlF(fa);
+        let h = `<path d="M14 58 Q10 10 55 10 Q100 10 96 58 Q100 80 90 96 H20 Q10 80 14 58Z" fill="#6b4a3a" ${S}/>`;
+        h += `<circle cx="55" cy="60" r="38" fill="#f6cfa9" ${S}/>`;
+        if (mo === "tiger") h += `<path d="M30 40 Q55 22 80 40 Q70 60 55 62 Q40 60 30 40Z" fill="${C}" opacity=".85"/><path d="M38 30 l6 8 M55 24 V36 M72 30 l-6 8 M20 58 l12 2 M22 68 l11 -2 M90 58 l-12 2 M88 68 l-11 -2" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="55" cy="70" rx="5" ry="3.5" fill="${K}"/>`;
+        else if (mo === "schmetterling") h += `<path d="M55 58 Q28 26 20 46 Q14 62 30 64 Q16 76 30 82 Q44 84 55 64Z" fill="${C}" ${S3}/><path d="M55 58 Q82 26 90 46 Q96 62 80 64 Q94 76 80 82 Q66 84 55 64Z" fill="${C}" ${S3}/><circle cx="30" cy="48" r="4" fill="#fff" opacity=".8"/><circle cx="80" cy="48" r="4" fill="#fff" opacity=".8"/><circle cx="34" cy="74" r="3" fill="#fff" opacity=".8"/><circle cx="76" cy="74" r="3" fill="#fff" opacity=".8"/><path d="M55 44 V70" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`;
+        else if (mo === "katze") h += `<path d="M24 34 L30 12 L44 28Z M86 34 L80 12 L66 28Z" fill="${C}" ${S3}/><ellipse cx="55" cy="68" rx="6" ry="4.5" fill="${C}" ${S3}/><path d="M30 70 H44 M30 76 L44 73 M80 70 H66 M80 76 L66 73" stroke="${K}" stroke-width="2" stroke-linecap="round"/><ellipse cx="38" cy="54" rx="11" ry="8" fill="${C}" opacity=".5"/><ellipse cx="72" cy="54" rx="11" ry="8" fill="${C}" opacity=".5"/>`;
+        else if (mo === "einhorn") h += `<path d="M48 30 L55 -6 L62 30Z" fill="#ffcf3f" ${S3}/><path d="M50 22 L60 18 M51 12 L59 9" stroke="${K}" stroke-width="2"/><path d="M30 40 q10 -10 20 0 M60 40 q10 -10 20 0" stroke="${C}" stroke-width="4" fill="none" stroke-linecap="round"/>${stern4(26, 74, 6, C)}${stern4(86, 70, 5, C)}`;
+        else if (mo === "superheld") h += `<path d="M16 52 Q55 36 94 52 Q90 66 76 66 Q64 66 55 58 Q46 66 34 66 Q20 66 16 52Z" fill="${C}" ${S3}/>`;
+        else h += [[28, 72, 1], [84, 70, .8], [30, 34, .7]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-8" rx="5" ry="8" fill="${C}" ${S3} transform="rotate(${a})"/>`).join("")}<circle r="5" fill="#ffcf3f" ${S3}/></g>`).join("");
+        h += `<path d="M22 32 Q30 14 55 14 Q80 14 88 32 Q70 22 55 26 Q40 22 22 32Z" fill="#6b4a3a" ${S3}/>`;
+        h += `<circle cx="40" cy="55" r="4.5" fill="${K}"/><circle cx="70" cy="55" r="4.5" fill="${K}"/><circle cx="41.5" cy="53.5" r="1.5" fill="#fff"/><circle cx="71.5" cy="53.5" r="1.5" fill="#fff"/><path d="M42 78 Q55 90 68 78" stroke="${K}" stroke-width="3" fill="#fff" stroke-linecap="round"/>`;
+        if (mo !== "tiger" && mo !== "katze") h += `<circle cx="32" cy="70" r="5" fill="#f2906c" opacity=".35"/><circle cx="78" cy="70" r="5" fill="#f2906c" opacity=".35"/>`;
+        if (gl === "ja") h += [[30, 44], [78, 44], [50, 34], [64, 76], [36, 82], [84, 82], [44, 66]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.4 + (i % 2)}" fill="${i % 2 ? "#fff" : "#ffcf3f"}"/>`).join("");
+        else if (gl === "sterne") h += stern4(24, 50, 5, "#ffcf3f") + stern4(88, 46, 4, "#fff") + stern4(66, 30, 3.5, "#ffcf3f");
+        return h;
+    }
+    const KLEID_FORM = {
+        kleid: "M38 24 L72 24 L78 46 L98 118 H12 L32 46Z",
+        shirt: "M32 24 H78 L100 42 L88 56 L80 50 V116 H30 V50 L22 56 L10 42Z",
+        pulli: "M32 24 H78 L104 64 L92 70 L80 50 V116 H30 V50 L18 70 L6 64Z",
+        rock: "M28 34 H82 L100 116 H10Z"
+    };
+    function bildOutfit([t, fa, mu, ex]) {
+        const C = nlF(fa), P = KLEID_FORM[t] || KLEID_FORM.kleid, id = nlId();
+        let h = `<path d="M55 2 q7 0 7 7 q0 5 -7 8 v6" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M16 30 L55 16 L94 30" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M16 30 L55 16 L94 30" stroke="#c98b4f" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+        if (t === "rock") h += `<path d="M34 30 V36 M76 30 V36" stroke="#83869a" stroke-width="4"/>`;
+        h += `<clipPath id="${id}"><path d="${P}"/></clipPath><path d="${P}" fill="${C}"/>`;
+        let m = "";
+        if (mu === "punkte") for (let y = 34; y < 120; y += 14) for (let x = 6 + (y % 28 ? 7 : 0); x < 106; x += 14) m += `<circle cx="${x}" cy="${y}" r="3.2" fill="#fffaf0" opacity=".9"/>`;
+        else if (mu === "streifen") for (let y = 34; y < 120; y += 14) m += `<rect x="0" y="${y}" width="110" height="6" fill="#fffaf0" opacity=".75"/>`;
+        else if (mu === "herzen") for (let y = 40; y < 120; y += 20) for (let x = 14 + (y % 40 ? 10 : 0); x < 106; x += 20) m += herzP(x, y, 4, "#fffaf0");
+        else if (mu === "sterne") for (let y = 40; y < 120; y += 20) for (let x = 14 + (y % 40 ? 10 : 0); x < 106; x += 20) m += stern4(x, y, 4.5, "#ffcf3f");
+        h += `<g clip-path="url(#${id})">${m}${t === "pulli" ? `<rect x="0" y="108" width="110" height="10" fill="#000" opacity=".12"/>` : ""}</g><path d="${P}" fill="none" ${S}/>`;
+        if (t === "rock") h += `<rect x="26" y="32" width="58" height="9" rx="3" fill="${C}" ${S3}/>`;
+        if (t === "shirt" || t === "pulli") h += `<path d="M46 24 Q55 32 64 24" stroke="${K}" stroke-width="3" fill="none"/>`;
+        if (ex === "schleife") h += `<path d="M55 ${t === "rock" ? 37 : 50} l-12 -7 v14Z M55 ${t === "rock" ? 37 : 50} l12 -7 v14Z" fill="#fffaf0" ${S3}/><circle cx="55" cy="${t === "rock" ? 37 : 50}" r="3.5" fill="#fffaf0" ${S3}/>`;
+        else if (ex === "tasche") h += `<path d="M84 74 Q92 58 100 74" stroke="${K}" stroke-width="3" fill="none"/><rect x="80" y="74" width="24" height="20" rx="5" fill="#ffcf3f" ${S3}/>`;
+        else if (ex === "glitzer") h += stern4(24, 56, 6, "#fff") + stern4(90, 92, 5, "#ffcf3f") + stern4(60, 104, 4, "#fff") + stern4(40, 84, 3.5, "#fff");
+        return h;
+    }
+    const STEIN = opt({ rubin: ["Rubin", "#e0435a"], saphir: ["Saphir", "#3f6fe0"], smaragd: ["Smaragd", "#2fae6b"], amethyst: ["Amethyst", "#9b5bd6"], perle: ["Perle", "#f6f1e7"] });
+    const METALL = opt({ gold: ["Gold", "#f2c94c"], silber: ["Silber", "#cfd3da"], rose: ["Rosé", "#f0a99a"] });
+    const edel = (x, y, r, st) => st === "perle" ? `<circle cx="${x}" cy="${y}" r="${r}" fill="#f6f1e7" ${S3}/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .3}" fill="#fff"/>`
+        : `<path d="M${x} ${y - r} L${x + r * .9} ${y - r * .2} L${x} ${y + r} L${x - r * .9} ${y - r * .2}Z" fill="${STEIN[st][1]}" ${S3}/><path d="M${x - r * .9} ${y - r * .2} H${x + r * .9} M${x} ${y - r} L${x - r * .3} ${y - r * .2} L${x} ${y + r} M${x} ${y - r} L${x + r * .3} ${y - r * .2}" stroke="#fff" stroke-width="1.2" opacity=".6" fill="none"/>`;
+    function bildSchmuck([art, st, me]) {
+        const M = (METALL[me] || METALL.gold)[1];
+        if (art === "armband") return `<ellipse cx="55" cy="58" rx="42" ry="20" fill="none" stroke="${K}" stroke-width="14"/><ellipse cx="55" cy="58" rx="42" ry="20" fill="none" stroke="${M}" stroke-width="8"/><path d="M22 66 Q55 82 88 66" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/>${edel(34, 72, 7, st)}${edel(55, 78, 9, st)}${edel(76, 72, 7, st)}`;
+        if (art === "krone") return `<path d="M14 82 L18 30 L36 56 L55 18 L74 56 L92 30 L96 82Z" fill="${M}" ${S}/><rect x="12" y="76" width="86" height="14" rx="4" fill="${M}" ${S3}/><circle cx="18" cy="28" r="5" fill="${M}" ${S3}/><circle cx="92" cy="28" r="5" fill="${M}" ${S3}/>${edel(55, 22, 7, st)}${edel(30, 83, 5, st)}${edel(55, 83, 6, st)}${edel(80, 83, 5, st)}<path d="M26 66 Q55 58 84 66" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>`;
+        let h = `<path d="M10 8 Q55 96 100 8" fill="none" stroke="${K}" stroke-width="7"/><path d="M10 8 Q55 96 100 8" fill="none" stroke="${M}" stroke-width="3.5" stroke-dasharray="5 3"/>`;
+        if (st === "perle") for (let i = 1; i < 10; i++) { const t = i / 10, x = (1 - t) * (1 - t) * 10 + 2 * (1 - t) * t * 55 + t * t * 100, y = (1 - t) * (1 - t) * 8 + 2 * (1 - t) * t * 96 + t * t * 8; if (Math.abs(t - .5) > .06) h += `<circle cx="${x}" cy="${y}" r="3.6" fill="#f6f1e7" ${S3}/>`; }
+        h += `<path d="M55 52 V60" stroke="${M}" stroke-width="3"/>${edel(55, 72, 13, st)}`;
+        return h;
+    }
+    const KEKS_FORM = {
+        rund: `<circle cx="55" cy="52" r="42"/>`,
+        stern: `<path d="M55 6 L67 38 L101 39 L74 60 L84 94 L55 74 L26 94 L36 60 L9 39 L43 38Z"/>`,
+        herz: `<path d="M55 94 C0 62 8 14 36 14 C46 14 52 20 55 28 C58 20 64 14 74 14 C102 14 110 62 55 94Z"/>`,
+        baer: `<circle cx="24" cy="22" r="15"/><circle cx="86" cy="22" r="15"/><circle cx="55" cy="56" r="40"/>`
+    };
+    const GLASUR_K = opt({ keine: ["Ohne", "#d9a86c"], weiss: ["Weiß", "#fffaf0"], rosa: ["Rosa", "#f6aec7"], schoko: ["Schoko", "#6b3f2a"], blau: ["Blau", "#9fd3f0"], gelb: ["Gelb", "#ffe07a"] });
+    function bildKeks([fo, gl, de]) {
+        const form = KEKS_FORM[fo] || KEKS_FORM.rund, G = (GLASUR_K[gl] || GLASUR_K.keine)[1];
+        let h = `<g fill="#d9a86c" ${S}>${form}</g>`;
+        h += gl !== "keine" ? `<g fill="${G}" transform="translate(55 54) scale(.8) translate(-55 -54)">${form}</g>` : `<g fill="#c4904f" opacity=".5">${[[40, 40], [70, 46], [50, 68], [72, 70], [34, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2"/>`).join("")}</g>`;
+        if (de === "streusel") h += [[38, 44, "#e04f3f", 20], [66, 38, "#5b8def", -30], [52, 60, "#58b487", 60], [74, 62, "#ffcf3f", 10], [40, 70, "#9b7ce0", -50], [60, 46, "#ef8fb0", 80], [30, 56, "#ffcf3f", 30], [80, 50, "#e04f3f", -10]].map(([x, y, f, r]) => `<rect x="${x - 4}" y="${y - 1.5}" width="8" height="3" rx="1.5" fill="${f}" transform="rotate(${r} ${x} ${y})"/>`).join("");
+        else if (de === "schokodrops") h += [[40, 44], [66, 40], [54, 60], [74, 64], [38, 68], [58, 78]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4.5" ry="3.5" fill="#4a2c1d"/>`).join("");
+        else if (de === "smiley") h += `<circle cx="44" cy="48" r="4" fill="${K}"/><circle cx="66" cy="48" r="4" fill="${K}"/><path d="M42 62 Q55 74 68 62" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/>${fo === "baer" ? `<ellipse cx="55" cy="57" rx="5" ry="3.5" fill="${K}"/>` : ""}`;
+        else if (de === "zucker") h += [[38, 42], [54, 36], [70, 44], [46, 58], [64, 60], [52, 74], [36, 66], [76, 70]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3" fill="${["#fff", "#ef8fb0", "#9fd3f0", "#ffcf3f"][i % 4]}" ${S3}/>`).join("");
+        return h;
+    }
+    Object.assign(PRODUKTE, {
+        h: { name: "Hund", titel: "Hund stylen", vb: [0, -2, 120, 120], bild: bildHund, reihen: [["🐶 Fell", FELL], ["✂️ Schnitt", opt({ kurz: "Kurz", wuschel: "Wuschelig", pudel: "Pudel-Bommel", zopf: "Ohr-Zöpfchen" })], ["🎀 Extra", opt({ schleife: "Schleife", halstuch: "Halstuch", krone: "Krönchen", brille: "Sonnenbrille", keine: "Ohne" })], ["🫧 Pflege", opt({ glanz: "Glanz", glitzer: "Glitzer", duft: "Duft-Herzen", keine: "Ohne" })]], start: ["weiss", "wuschel", "schleife", "glanz"] },
+        m: { name: "Kinderschminken", titel: "Gesicht schminken", vb: [0, -8, 110, 108], bild: bildSchminke, reihen: [["🎭 Motiv", opt({ tiger: "Tiger", schmetterling: "Schmetterling", katze: "Katze", einhorn: "Einhorn", superheld: "Superheld-Maske", blume: "Blumen" })], ["🌈 Farbe", NL_FARBE], ["✨ Glitzer", opt({ ja: "Glitzer", sterne: "Sternchen", keine: "Ohne" })]], start: ["schmetterling", "lila", "ja"] },
+        o: { name: "Outfit", titel: "Outfit entwerfen", vb: [0, 0, 110, 120], bild: bildOutfit, reihen: [["👗 Teil", opt({ kleid: "Kleid", shirt: "T-Shirt", pulli: "Pulli", rock: "Rock" })], ["🎨 Farbe", NL_FARBE], ["🌸 Muster", opt({ uni: "Einfarbig", punkte: "Punkte", streifen: "Streifen", herzen: "Herzen", sterne: "Sterne" })], ["🏷️ Extra", opt({ schleife: "Schleife", tasche: "Tasche", glitzer: "Glitzer", keine: "Ohne" })]], start: ["kleid", "rosa", "punkte", "schleife"] },
+        x: { name: "Schmuck", titel: "Schmuck machen", vb: [0, 0, 110, 96], bild: bildSchmuck, reihen: [["💍 Art", opt({ kette: "Kette", armband: "Armband", krone: "Krone" })], ["💎 Stein", STEIN], ["✨ Metall", METALL]], start: ["kette", "rubin", "gold"] },
+        r: { name: "Keks", titel: "Kekse verzieren", vb: [0, 2, 110, 96], bild: bildKeks, reihen: [["🍪 Form", opt({ rund: "Rund", stern: "Stern", herz: "Herz", baer: "Bär" })], ["🍰 Glasur", GLASUR_K], ["🍬 Deko", opt({ streusel: "Streusel", schokodrops: "Schokodrops", smiley: "Smiley", zucker: "Zuckerperlen", keine: "Ohne" })]], start: ["stern", "rosa", "streusel"] }
+    });
+    LADENLISTE.push(
+        { id: "hundesalon", name: "Hundesalon", icon: "🐶", produkt: "h", farbe: "#5aa9d6", hell: "#e6f4fb", schild: "HUNDESALON", tapete: "pfotenwand", boden: "fliesen_weiss", extra: [["hundewanne", 1860, 600], ["hundeleinen", 2140, 300], ["hundekorb", 2160, 610]] },
+        { id: "schminkstudio", name: "Schmink-Studio", icon: "🎭", produkt: "m", farbe: "#9b7ce0", hell: "#f0eafc", schild: "SCHMINKEN", tapete: "glitzerwand", boden: "marmor", extra: [["schminktisch", 1860, 600], ["farbpalette", 1110, 444]] },
+        { id: "boutique", name: "Boutique", icon: "👗", produkt: "o", farbe: "#e0609a", hell: "#fde8f1", schild: "BOUTIQUE", tapete: "boutiquewand", boden: "dielen", extra: [["kleiderstange", 1860, 600], ["umkleide", 2170, 610]] },
+        { id: "schmuckladen", name: "Schmuckladen", icon: "💍", produkt: "x", farbe: "#c9a227", hell: "#fff7dc", schild: "SCHMUCK", tapete: "schmuckwand", boden: "marmor", extra: [["schmuckvitrine", 1860, 600], ["spiegelbuste", 1110, 444]] },
+        { id: "keksbaeckerei", name: "Keks-Bäckerei", icon: "🍪", produkt: "r", farbe: "#c98b4f", hell: "#fbefe0", schild: "KEKSE", tapete: "kekswand", boden: "terrakotta", extra: [["keksofen", 1860, 600], ["keksdose", 1110, 444]] }
+    );
+    Object.assign(ART, {
+        hundewanne: () => `
+<rect x="26" y="112" width="12" height="54" fill="#83869a" ${S3}/><rect x="182" y="112" width="12" height="54" fill="#83869a" ${S3}/>
+<path d="M190 40 Q212 40 212 18 H196" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M190 40 Q212 40 212 18 H196" stroke="#c4c8d2" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="190" cy="18" rx="10" ry="6" fill="#c4c8d2" ${S3}/>
+<g transform="translate(70 0) scale(.75)">${bildHund(["gold", "kurz", "keine", "keine"]).replace(/<ellipse cx="60" cy="86"[^>]*>/, "")}</g>
+<path d="M10 64 H210 L198 118 Q196 126 188 126 H32 Q24 126 22 118Z" fill="#9fd3f0" ${S}/><path d="M24 80 H196" stroke="#fff" stroke-width="4" opacity=".6"/>
+${[30, 52, 76, 150, 172, 192].map((x, i) => `<circle cx="${x}" cy="${62 - (i % 2) * 6}" r="${11 + (i % 3) * 2}" fill="#fff" ${S3}/>`).join("")}`,
+        hundeleinen: () => `
+<rect x="6" y="8" width="168" height="22" rx="6" fill="#c98b4f" ${S}/>${[30, 70, 110, 150].map(x => `<circle cx="${x}" cy="19" r="5" fill="#83869a" ${S3}/>`).join("")}
+<path d="M30 24 Q22 70 34 100 Q40 110 30 112" stroke="#e04f3f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M70 24 Q78 64 66 96" stroke="#5b8def" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="100" rx="9" ry="6" fill="none" stroke="#5b8def" stroke-width="5"/>
+<path d="M110 24 V80" stroke="#58b487" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="92" r="13" fill="none" stroke="#ef6fa8" stroke-width="7"/><circle cx="110" cy="104" r="4" fill="#ffcf3f" ${S3}/>
+<path d="M150 24 Q140 60 156 90" stroke="#ffcf3f" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+        hundekorb: () => `
+<path d="M8 40 Q8 80 30 86 H130 Q152 80 152 40Z" fill="#c98b4f" ${S}/><ellipse cx="80" cy="40" rx="72" ry="16" fill="#e8b45a" ${S}/><ellipse cx="80" cy="42" rx="58" ry="10" fill="#f6aec7"/>
+<path d="M30 56 H130 M24 70 H136" stroke="#a8693d" stroke-width="3"/>`,
+        schminktisch: () => `
+<rect x="26" y="10" width="118" height="108" rx="50" fill="#e6f4fb" ${S}/><path d="M50 30 Q60 22 72 24" stroke="#fff" stroke-width="5" fill="none" opacity=".8" stroke-linecap="round"/>
+${[[26, 40], [26, 70], [144, 40], [144, 70], [60, 10], [110, 10], [85, 6]].map(([x, y]) => `<g class="mh-an"><circle cx="${x}" cy="${y}" r="10" fill="#fff3b8" opacity=".5"/></g><circle cx="${x}" cy="${y}" r="6" fill="#ffe07a" ${S3}/>`).join("")}
+<rect x="6" y="118" width="158" height="18" rx="5" fill="#fffaf0" ${S}/><rect x="16" y="136" width="138" height="56" rx="4" fill="#f6aec7" ${S}/><path d="M85 136 V192" ${S3}/><circle cx="74" cy="164" r="3" fill="${K}"/><circle cx="96" cy="164" r="3" fill="${K}"/>
+<rect x="20" y="192" width="10" height="36" fill="#f6aec7" ${S3}/><rect x="140" y="192" width="10" height="36" fill="#f6aec7" ${S3}/>
+<rect x="30" y="100" width="8" height="18" rx="2" fill="#e04f3f" ${S3}/><rect x="42" y="104" width="10" height="14" rx="3" fill="#9b7ce0" ${S3}/><circle cx="130" cy="110" r="8" fill="#ef8fb0" ${S3}/>`,
+        farbpalette: () => `
+<path d="M10 40 Q4 12 40 8 Q86 4 92 30 Q96 48 74 46 Q60 44 62 54 Q64 66 40 64 Q14 62 10 40Z" fill="#fffaf0" ${S}/>
+${[[28, 22, "#e04f3f"], [46, 16, "#ffcf3f"], [64, 18, "#58b487"], [78, 28, "#5b8def"], [24, 44, "#9b7ce0"], [42, 48, "#ef8fb0"]].map(([x, y, f]) => `<circle cx="${x}" cy="${y}" r="7" fill="${f}" ${S3}/>`).join("")}
+<path d="M70 58 L96 30" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M70 58 L96 30" stroke="#c98b4f" stroke-width="3.5" stroke-linecap="round"/><path d="M66 62 l6 -6" stroke="#ef6fa8" stroke-width="7" stroke-linecap="round"/>`,
+        kleiderstange: () => `
+<path d="M20 30 V222 M200 30 V222 M8 222 H40 M180 222 H212" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M20 30 V222 M200 30 V222" stroke="#c4c8d2" stroke-width="4"/><path d="M16 30 H204" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M16 30 H204" stroke="#c4c8d2" stroke-width="4" stroke-linecap="round"/>
+${[["kleid", "rosa", "punkte"], ["shirt", "blau", "streifen"], ["pulli", "gruen", "uni"], ["kleid", "lila", "sterne"]].map(([t, f, m], i) => `<g transform="translate(${26 + i * 44} 26) scale(.52)">${bildOutfit([t, f, m, "keine"])}</g>`).join("")}`,
+        umkleide: () => `
+<rect x="8" y="8" width="134" height="12" rx="4" fill="#c98b4f" ${S}/><rect x="10" y="20" width="10" height="236" fill="#c98b4f" ${S3}/><rect x="130" y="20" width="10" height="236" fill="#c98b4f" ${S3}/>
+<g class="mh-vorhang"><path d="M20 22 H130 V236 Q120 244 108 236 Q96 244 84 236 Q72 244 60 236 Q48 244 36 236 Q28 244 20 236Z" fill="#e0609a" ${S}/><path d="M42 26 V232 M64 26 V232 M86 26 V232 M108 26 V232" stroke="#b84a7c" stroke-width="3"/></g>
+<rect x="44" y="36" width="62" height="20" rx="5" fill="#fffaf0" ${S3}/><text x="75" y="51" text-anchor="middle" font-size="12" font-weight="900" fill="#e0609a" font-family="Arial Black,Arial,sans-serif">PROBE</text>`,
+        schmuckvitrine: () => `
+<rect x="10" y="96" width="180" height="70" rx="6" fill="#c9a227" ${S}/><rect x="22" y="108" width="156" height="12" rx="3" fill="#fff" opacity=".35"/>
+<path d="M14 96 V30 Q14 22 22 22 H178 Q186 22 186 30 V96Z" fill="#e6f4fb" opacity=".75" ${S}/><path d="M30 34 L54 84 M60 34 L76 66" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/>
+<rect x="24" y="80" width="152" height="14" rx="4" fill="#6b2d6b" ${S3}/>
+<g transform="translate(26 42) scale(.42)">${bildSchmuck(["kette", "rubin", "gold"])}</g><g transform="translate(78 48) scale(.42)">${bildSchmuck(["krone", "saphir", "silber"])}</g><g transform="translate(130 50) scale(.42)">${bildSchmuck(["armband", "smaragd", "rose"])}</g>
+${stern4(40, 30, 5, "#fff")}${stern4(160, 40, 6, "#fff")}`,
+        spiegelbuste: () => `
+<rect x="20" y="96" width="40" height="12" rx="4" fill="#c9a227" ${S3}/><path d="M34 96 V80 H46 V96" fill="#6b2d6b" ${S3}/>
+<path d="M10 80 Q14 40 40 36 Q66 40 70 80Z" fill="#6b2d6b" ${S}/><rect x="32" y="10" width="16" height="30" rx="6" fill="#6b2d6b" ${S3}/>
+<g transform="translate(12 30) scale(.5)">${bildSchmuck(["kette", "perle", "gold"])}</g>`,
+        keksofen: () => `
+<rect x="8" y="20" width="134" height="140" rx="10" fill="#e8e1d6" ${S}/><rect x="8" y="20" width="134" height="26" rx="10" fill="#c98b4f" ${S}/>
+${[30, 54, 78].map(x => `<circle cx="${x}" cy="33" r="6" fill="#fffaf0" ${S3}/>`).join("")}<rect x="100" y="27" width="30" height="12" rx="3" fill="#4a4d5a"/><text x="115" y="37" text-anchor="middle" font-size="9" font-weight="900" fill="#7cf0a0">180°</text>
+<rect x="22" y="58" width="106" height="84" rx="8" fill="#4a3a33" ${S}/><g class="mh-an"><rect x="26" y="62" width="98" height="76" rx="6" fill="#ffb347" opacity=".55"/></g>
+<rect x="28" y="108" width="94" height="6" fill="#83869a"/>${[42, 75, 108].map(x => `<g transform="translate(${x - 13} 84) scale(.24)">${bildKeks(["rund", "keine", "schokodrops"])}</g>`).join("")}
+<rect x="40" y="62" width="70" height="8" rx="4" fill="#c4c8d2" ${S3}/><g class="mh-dampf" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M60 16 q-6 -8 0 -14"/><path d="M84 16 q-6 -8 0 -14"/></g>`,
+        keksdose: () => `
+<rect x="10" y="26" width="64" height="62" rx="12" fill="#e6f4fb" opacity=".85" ${S}/><rect x="8" y="16" width="68" height="14" rx="6" fill="#ef8fb0" ${S}/><circle cx="42" cy="12" r="6" fill="#ef8fb0" ${S3}/>
+${[[28, 70, "rund"], [56, 68, "herz"], [42, 50, "stern"]].map(([x, y, f]) => `<g transform="translate(${x - 14} ${y - 14}) scale(.26)">${bildKeks([f, "keine", "keine"])}</g>`).join("")}`
+    });
+    const NEUE_LAEDEN_KAT = [
+        { id: "hundewanne", aktion: true, dauer: 1400, fx: "blasen", fxPos: [0.5, 0.25], klang: "plaetschern", gruppe: "l_h", name: "Hunde-Badewanne", art: "hundewanne", kat: "boden", w: 220, h: 170, preis: 90 },
+        { id: "hundeleinen", gruppe: "l_h", name: "Leinen-Brett", art: "hundeleinen", kat: "wand", w: 180, h: 116, preis: 30 },
+        { id: "hundekorb", gruppe: "l_h", name: "Hundekörbchen", art: "hundekorb", kat: "boden", w: 160, h: 90, preis: 30 },
+        { id: "schminktisch", schalt: true, licht: true, gruppe: "l_m", name: "Schminktisch mit Lichtern", art: "schminktisch", kat: "boden", w: 170, h: 230, preis: 90 },
+        { id: "farbpalette", aktion: true, dauer: 1300, fx: "konfetti", fxPos: [0.5, 0.2], klang: "pling", gruppe: "l_m", name: "Schminkfarben", art: "farbpalette", kat: "deko", w: 100, h: 68, preis: 25, mass: 0.75 },
+        { id: "kleiderstange", aktion: true, dauer: 1300, klang: "rascheln", gruppe: "l_o", name: "Kleiderstange", art: "kleiderstange", kat: "boden", w: 220, h: 230, preis: 80 },
+        { id: "umkleide", aktion: true, dauer: 1400, fx: "sterne", fxPos: [0.5, 0.3], klang: "rascheln", gruppe: "l_o", name: "Umkleide", art: "umkleide", kat: "boden", w: 150, h: 260, preis: 90 },
+        { id: "schmuckvitrine", aktion: true, dauer: 1300, fx: "sterne", fxPos: [0.5, 0.3], klang: "pling", gruppe: "l_x", name: "Schmuck-Vitrine", art: "schmuckvitrine", kat: "boden", w: 200, h: 170, preis: 100 },
+        { id: "spiegelbuste", gruppe: "l_x", name: "Ketten-Büste", art: "spiegelbuste", kat: "deko", w: 80, h: 110, preis: 30, mass: 0.8 },
+        { id: "keksofen", schalt: true, licht: true, gruppe: "l_r", name: "Keks-Ofen", art: "keksofen", kat: "boden", w: 150, h: 162, preis: 90 },
+        { id: "keksdose", aktion: true, dauer: 1300, fx: "konfetti", fxPos: [0.5, 0.1], klang: "plopp", gruppe: "l_r", name: "Keksdose", art: "keksdose", kat: "deko", w: 84, h: 92, preis: 20, mass: 0.75 }
+    ];
     const sl = LADENLISTE.find(l => l.id === "sportladen");
     if (sl) sl.extra.push(["capstation", 2330, 600], ["fitnesswand", 1540, 330]);
     Object.assign(ART, {
@@ -3576,11 +3759,13 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "bayramsuesses", gruppe: "ramadan", name: "Bayram-Süßigkeiten", art: "bayramsuesses", kat: "deko", w: 88, h: 58, preis: 10, mass: 0.7 },
         ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: ({ y: 1.1, w: 0.95, k: 0.75, z: 0.65 })[t] || 0.5 }))
     ];
-    KATALOG.push(...FIG_KATALOG, ...GERAET_KATALOG, ...NEUE_SACHEN);
+    KATALOG.push(...FIG_KATALOG, ...GERAET_KATALOG, ...NEUE_SACHEN, ...NEUE_LAEDEN_KAT,
+        { id: "spielkasse", neu: true, aktion: true, oeffne: "kasse", dauer: 1450, fx: "muenzen", fxPos: [0.5, 0.6], fxVerz: 450, klang: "kasse", gruppe: "spiel", name: "Spiel-Kasse (Wechselgeld)", art: "ladenkasse", kat: "deko", w: 120, h: 88, preis: 30 });
     const KAT = Object.fromEntries(KATALOG.map(k => [k.id, k]));
     const GRUPPEN = [["figuren", "🧒 Figuren"], ["moebel", "🛋️ Möbel"], ["betten", "🛏️ Betten"], ["tische", "🪑 Tische & TV-Möbel"], ["licht", "💡 Licht & LED"], ["technik", "🎮 Technik"], ["fenster", "🪟 Fenster"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["spass", "🎪 Spaß & Automaten"], ["laden", "🏪 Laden-Einrichtung"], ["l_d", "🍩 Donut-Sachen"], ["l_t", "🎂 Torten-Sachen"], ["l_e", "🍦 Eis-Sachen"], ["l_p", "🍕 Pizza-Sachen"], ["l_b", "🧋 Bubble-Tea-Sachen"], ["l_g", "🍔 Burger-Sachen"], ["l_s", "💐 Blumen-Sachen"], ["l_n", "💅 Nagel-Sachen"], ["l_a", "🥣 Açaí-Sachen"], ["l_k", "🛒 Supermarkt-Sachen"], ["l_z", "🧸 Spielzeug-Sachen"], ["l_y", "🛝 Spielplatz"], ["l_w", "💦 Wasserpark"], ["l_u", "🍣 Sushi-Sachen"], ["l_f", "💇 Friseur-Sachen"], ["l_j", "⚽ Sportladen-Sachen"], ["l_q", "🏋️ Fitness-Sachen"], ["halloween", "🎃 Halloween"], ["silvester", "🎆 Silvester"], ["weihnachten", "🎄 Weihnachten"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["sport", "🏀 Sport, Fitness & Klettern"], ["garage", "🔧 Garage"], ["wasser", "🏊 Schwimmbad"], ["musik", "🎵 Musik"], ["weltraum", "🚀 Weltraum"], ["schloss", "🏰 Schloss"], ["praxis", "🩺 Tierarzt"], ["baecker", "🥐 Bäckerei"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
     GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "garten"), 0, ["winter", "❄️ Winter"]);
     GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "winter"), 0, ["ramadan", "🌙 Ramadan"]);
+    GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "halloween"), 0, ["l_h", "🐶 Hundesalon-Sachen"], ["l_m", "🎭 Schmink-Sachen"], ["l_o", "👗 Boutique-Sachen"], ["l_x", "💍 Schmuck-Sachen"], ["l_r", "🍪 Keks-Sachen"]);
 
     // ---------------- Tapeten & Böden ----------------
     const TAPETEN = [
@@ -3644,6 +3829,12 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "kunstrasen", name: "Kunstrasen", preis: 40, bg: "#4caf6a", g: 120, gh: 60, p: `<rect width="60" height="60" fill="#45a362"/><path d="M0 58 H120" stroke="#fff" stroke-width="3" opacity=".5"/>` },
         { id: "teppichboden", name: "Teppichboden", preis: 40, bg: "#a9b6d6", g: 16, p: `<circle cx="4" cy="4" r="1.6" fill="#97a5c8"/><circle cx="12" cy="12" r="1.6" fill="#bac5e0"/>` }
     ];
+    TAPETEN.push(
+        { id: "pfotenwand", name: "Pfoten", preis: 40, bg: "#e6f4fb", g: 70, gh: 70, p: `<g fill="#b9dcf0"><ellipse cx="20" cy="24" rx="7" ry="6"/><circle cx="12" cy="14" r="3"/><circle cx="20" cy="10" r="3"/><circle cx="28" cy="14" r="3"/></g><g fill="#b9dcf0" transform="translate(36 34)"><ellipse cx="14" cy="24" rx="7" ry="6"/><circle cx="6" cy="14" r="3"/><circle cx="14" cy="10" r="3"/><circle cx="22" cy="14" r="3"/></g>` },
+        { id: "boutiquewand", name: "Boutique-Streifen", preis: 40, bg: "#fde8f1", g: 48, gh: 48, p: `<rect x="0" y="0" width="16" height="48" fill="#f9d2e3"/><circle cx="32" cy="24" r="3" fill="#ef9cc0"/>` },
+        { id: "schmuckwand", name: "Diamanten", preis: 50, bg: "#fff7dc", g: 60, gh: 60, p: `<path d="M30 14 L40 26 L30 44 L20 26Z" fill="#f3e2a3"/><path d="M0 0 L6 8 L0 16Z M60 30 l-6 8 l6 8Z" fill="#f3e2a3"/>` },
+        { id: "kekswand", name: "Kekse", preis: 40, bg: "#fbefe0", g: 70, gh: 70, p: `<circle cx="20" cy="20" r="10" fill="#ecc99b"/><circle cx="17" cy="18" r="1.8" fill="#8a5a33"/><circle cx="23" cy="23" r="1.8" fill="#8a5a33"/><path d="M52 46 l4 9 l10 1 l-7 6 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -6 l10 -1Z" fill="#f6c3d5"/>` }
+    );
     const RAEUME = [
         { id: "wohn", name: "Wohnzimmer", icon: "🛋️", preis: 0 },
         { id: "kueche", name: "Küche", icon: "🍳", preis: 0 },
@@ -3820,6 +4011,28 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 #view-haus .mh-haus::-webkit-scrollbar{display:none}
 #view-haus .mh-pfeil{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:56px;border-radius:14px;border:3px solid var(--mh-k);background:rgba(255,250,240,.92);color:var(--mh-k);font-size:1.6rem;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--mh-k);transition:opacity .2s}
 #view-haus .mh-pfeil.weg{opacity:0;pointer-events:none}
+#view-haus .mh-tuer{position:absolute;top:0;bottom:0;width:clamp(56px,12%,150px);z-index:5;overflow:hidden;cursor:pointer;opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease;border:0 solid var(--mh-k);background:#e9d8bd}
+#view-haus .mh-tuer.l{left:0;border-right-width:5px;transform:translateX(-100%);box-shadow:inset -10px 0 14px rgba(0,0,0,.25)}
+#view-haus .mh-tuer.r{right:0;border-left-width:5px;transform:translateX(100%);box-shadow:inset 10px 0 14px rgba(0,0,0,.25)}
+#view-haus .mh-tuer.zeig{opacity:1;pointer-events:auto;transform:none}
+#view-haus .mh-tuer-bild{position:absolute;inset:0;overflow:hidden;filter:brightness(.82) saturate(.9);pointer-events:none}
+#view-haus .mh-tuer-bild>div{position:absolute;inset:0}
+#view-haus .mh-tuer.zu .mh-tuer-bild{filter:brightness(.55) grayscale(.6)}
+#view-haus .mh-vorschau *{animation:none!important;transition:none!important}
+#view-haus .mh-tuer-name{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;max-width:92%;padding:6px 8px;border-radius:14px;border:3px solid var(--mh-k);background:rgba(255,250,240,.95);color:var(--mh-k);font-weight:800;font-size:12px;line-height:1.15;text-align:center;box-shadow:0 3px 0 var(--mh-k);white-space:normal}
+#view-haus .mh-tuer-name small{font-size:11px}
+#view-haus .mh-korb{position:absolute;left:10px;bottom:14px;z-index:7;width:76px;height:66px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 0 rgba(61,43,41,.35));transition:transform .15s}
+#view-haus .mh-korb svg{width:100%;height:100%;display:block}
+#view-haus .mh-korb b{position:absolute;right:-4px;top:-2px;min-width:24px;height:24px;border-radius:12px;background:#ef6fa8;color:#fff;border:2.5px solid var(--mh-k);font-size:13px;line-height:19px;font-weight:900;text-align:center}
+#view-haus .mh-korb.ziel{transform:scale(1.25) rotate(-4deg)}
+#view-haus .mh-korb.hops{animation:mhKorbHops .5s ease}
+@keyframes mhKorbHops{0%{transform:scale(1)}35%{transform:scale(1.25,.85)}70%{transform:scale(.92,1.12)}100%{transform:scale(1)}}
+#view-haus .mh-tuer.ziel{filter:drop-shadow(0 0 0 #ffcf3f);box-shadow:inset 0 0 0 6px #ffcf3f}
+#view-haus .mh-tuer.ziel .mh-tuer-name{background:#ffcf3f}
+#view-haus .mh-korbliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;max-height:46vh;overflow:auto;margin:8px 0}
+#view-haus .mh-korbliste button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:16px;border:3px solid var(--mh-k);background:#fffaf0;box-shadow:0 3px 0 var(--mh-k);cursor:pointer;font-weight:800;font-size:12px;color:var(--mh-k)}
+#view-haus .mh-korbliste svg{width:52px;height:96px}
+#view-haus .mh-tuer:active .mh-tuer-name{transform:translate(-50%,-46%);box-shadow:0 1px 0 var(--mh-k)}
 #view-haus .mh-lage{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);z-index:5;width:90px;height:8px;border-radius:99px;background:rgba(61,43,41,.25);pointer-events:none}
 #view-haus .mh-lage i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--mh-k)}
 #view-haus .mh-buehne{position:relative;height:100%;overflow:hidden}
@@ -4346,6 +4559,24 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 #view-haus .mh-schein{display:inline-block;background:linear-gradient(135deg,#a3dccb,#7cc4b0);border:2px solid var(--mh-k);border-radius:6px;padding:2px 10px;font-weight:900}
 #view-haus .mh-kein{font-size:1.7rem;font-weight:900;border:2.5px dashed #9fc4ec;border-radius:12px;background:#f6fbff;padding:4px;margin:6px auto;max-width:200px}
 #view-haus .mh-kassetipp{font-size:.85rem;font-weight:800;color:#2f6fd6;min-height:1em}
+#view-haus .mh-kasse{max-height:94vh;overflow-y:auto}
+@media (max-height:520px){#view-haus .mh-kasse h3{margin:0}#view-haus .mh-kkopf{width:44px;height:44px}#view-haus .mh-kblase{padding:3px 8px;font-size:.8rem}#view-haus .mh-schale{min-height:46px;padding:3px}#view-haus .mh-kasse p{margin:3px 0}}
+#view-haus .mh-kkunde{display:flex;align-items:center;gap:10px;text-align:left;margin:4px 0 6px}
+#view-haus .mh-kkunde.gross{justify-content:center}
+#view-haus .mh-kkopf{width:64px;height:64px;flex:none;border-radius:50%;background:#ffe9c7;border:3px solid var(--mh-k)}
+#view-haus .mh-kblase{position:relative;flex:1;background:#fff;border:3px solid var(--mh-k);border-radius:16px;padding:6px 10px;font-size:.92rem;line-height:1.35}
+#view-haus .mh-kblase .mh-geld{vertical-align:middle;margin-left:4px}
+#view-haus .mh-geld.schein{width:70px;height:38px}
+#view-haus .mh-geld.muenze{height:auto;display:block}
+#view-haus .mh-schale{min-height:64px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:6px;border-radius:18px;border:3px dashed var(--mh-k);background:#fff3df;margin:4px 0}
+#view-haus .mh-schale button,#view-haus .mh-kgeld button{border:0;background:none;padding:2px;cursor:pointer;display:flex;align-items:center}
+#view-haus .mh-schale-leer{font-size:.8rem;font-weight:700;opacity:.6}
+#view-haus .mh-ksumme{font-weight:800;margin:2px 0 4px}
+#view-haus .mh-kgeld{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:4px 0}
+#view-haus .mh-kgeld button:active{transform:translateY(2px)}
+#view-haus .mh-kunten{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#view-haus .mh-klink{border:0;background:none;font-weight:800;color:#2f6fd6;cursor:pointer;font-size:.85rem;font-family:inherit}
+#view-haus .mh-kunten .mh-nein{flex:1}
 #view-haus .mh-kpad{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0}
 #view-haus .mh-kpad button{padding:9px 0;border-radius:12px;border:2.5px solid var(--mh-k);background:#fff;font-weight:900;font-size:1.1rem;cursor:pointer;color:var(--mh-k);font-family:inherit;box-shadow:0 2px 0 var(--mh-k)}
 #view-haus .mh-kuehltuer{transform-origin:18px 120px}
@@ -4541,7 +4772,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         const r = $("mh-root"); if (!r) return;
         r.innerHTML = `
 <div class="mh-voll" id="mh-voll">
-<div class="mh-rahmen"><div class="mh-haus" id="mh-haus"><div class="mh-buehne" id="mh-buehne"></div></div><button class="mh-pfeil" id="mh-links" style="left:8px" aria-label="Nach links" onclick="MeinHaus._schieb(-1)">‹</button><button class="mh-pfeil" id="mh-rechts" style="right:8px" aria-label="Nach rechts" onclick="MeinHaus._schieb(1)">›</button><div class="mh-lage"><i id="mh-lage"></i></div></div>
+<div class="mh-rahmen"><div class="mh-haus" id="mh-haus"><div class="mh-buehne" id="mh-buehne"></div></div><div class="mh-tuer l" id="mh-tuer-l" onclick="MeinHaus._nachbar(-1)"><div class="mh-tuer-bild"><div id="mh-vor-l"></div></div><span class="mh-tuer-name" id="mh-tuer-nl"></span></div><div class="mh-tuer r" id="mh-tuer-r" onclick="MeinHaus._nachbar(1)"><div class="mh-tuer-bild"><div id="mh-vor-r"></div></div><span class="mh-tuer-name" id="mh-tuer-nr"></span></div><button class="mh-korb" id="mh-korb" onclick="MeinHaus._korb()" aria-label="Figuren-Korb"></button><button class="mh-pfeil" id="mh-links" style="left:8px" aria-label="Nach links" onclick="MeinHaus._schieb(-1)">‹</button><button class="mh-pfeil" id="mh-rechts" style="right:8px" aria-label="Nach rechts" onclick="MeinHaus._schieb(1)">›</button><div class="mh-lage"><i id="mh-lage"></i></div></div>
 <div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><button class="mh-rund" aria-label="Wetter" onclick="MeinHaus._wetterWahl()">🌦️</button><button class="mh-rund" id="mh-zeitknopf" aria-label="Tageszeit" onclick="MeinHaus._zeitWahl()">${ZEIT_ICON[tageszeitJetzt()]}</button><button class="mh-rund" aria-label="Entdecker-Album" onclick="MeinHaus._album()">📖</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
 <button class="mh-plus" onclick="MeinHaus._menu(true)"><b>＋</b> Einrichten</button>
 <div class="mh-schublade" id="mh-schublade"><div class="mh-sl-kopf"><h3>Einrichten</h3><button class="mh-leeren" onclick="MeinHaus._leerenFrage()">🧹 Zimmer leer räumen</button><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._menu(false)">✕</button></div>
@@ -4550,7 +4781,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 <div id="mh-modal"></div>
 </div>`;
         zeichneRaeume(); zeichneZimmer(); zeichneTabs(); zeichnePanel();
-        buehneSteuerung(); groesse(); mitte();
+        buehneSteuerung(); groesse(); mitte(); korbZeichnen();
         try { if (ro) ro.disconnect(); if (window.ResizeObserver) { ro = new ResizeObserver(() => groesse()); ro.observe($("mh-haus")); } } catch (x) { }
         setTimeout(groesse, 200);
         $("mh-haus").addEventListener("scroll", lage, { passive: true });
@@ -4641,6 +4872,123 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         const max = h.scrollWidth - h.clientWidth, a = h.clientWidth / h.scrollWidth;
         i.style.width = (a * 100) + "%"; i.style.left = (max > 0 ? h.scrollLeft / max * (1 - a) * 100 : 0) + "%";
         $("mh-links").classList.toggle("weg", h.scrollLeft < 4); $("mh-rechts").classList.toggle("weg", h.scrollLeft > max - 4);
+        tueren(h.scrollLeft < 4, h.scrollLeft > max - 4);
+    }
+    // ---------------- Nachbarzimmer (rüberwischen) ----------------
+    function nachbar(r) {
+        if (!D) return null;
+        const meine = RAEUME.filter(x => D.raeume.includes(x.id));
+        const i = meine.findIndex(x => x.id === raum);
+        const n = meine[i + r];
+        if (n) return { id: n.id, name: n.name, icon: n.icon, zu: false };
+        if (r > 0) { const z = RAEUME.find(x => !D.raeume.includes(x.id)); if (z) return { id: z.id, name: z.name, icon: z.icon, preis: z.preis, zu: true }; }
+        return null;
+    }
+    let tuerKey = "";
+    function tueren(links, rechts) {
+        const h = $("mh-haus"), b = $("mh-buehne"); if (!h || !b || !$("mh-tuer-l")) return;
+        const key = raum + ":" + b.offsetWidth + ":" + (D.raeume || []).length;
+        if (key !== tuerKey) {
+            tuerKey = key;
+            [[-1, "l"], [1, "r"]].forEach(([r, s]) => {
+                const n = nachbar(r), t = $("mh-tuer-" + s), v = $("mh-vor-" + s), nm = $("mh-tuer-n" + s);
+                t.classList.toggle("da", !!n); t.classList.toggle("zu", !!(n && n.zu));
+                v.innerHTML = "";
+                if (!n) return;
+                const st = document.createElement("div");
+                st.dataset.seite = s; st.style.width = b.offsetWidth + "px";
+                zeichneZimmer(st, n.id);
+                st.style.width = b.offsetWidth + "px"; st.style.height = "100%";
+                st.style.position = "absolute"; st.style.top = "0"; st.style[s === "l" ? "right" : "left"] = "0";
+                v.appendChild(st);
+                nm.innerHTML = n.zu ? `🔒 ${n.name}<small>🪙 ${n.preis}</small>` : (s === "l" ? `‹ ${n.icon} ${n.name}` : `${n.icon} ${n.name} ›`);
+            });
+        }
+        $("mh-tuer-l").classList.toggle("zeig", !!links && $("mh-tuer-l").classList.contains("da"));
+        $("mh-tuer-r").classList.toggle("zeig", !!rechts && $("mh-tuer-r").classList.contains("da"));
+    }
+    // ---------------- Figuren-Korb ----------------
+    function korbZeichnen(hops) {
+        const kb = $("mh-korb"); if (!kb) return;
+        figCss();
+        const l = D.korb || [];
+        const koepfe = l.slice(-3).map((it, i) => `<svg x="${8 + i * 30}" y="${4 + (i % 2) * 6}" width="44" height="44" viewBox="4 16 112 112" overflow="visible">${figurInner(lookVon(it), "froh")}</svg>`).join("");
+        kb.innerHTML = `<svg viewBox="0 0 112 96" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+<path d="M18 40 Q56 -6 94 40" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M18 40 Q56 -6 94 40" fill="none" stroke="#d9a86c" stroke-width="4" stroke-linecap="round"/>
+${koepfe}
+<path d="M6 40 H106 L96 90 Q95 94 90 94 H22 Q17 94 16 90Z" fill="#e0a96a" ${S}/>
+<path d="M12 54 H100 M14 68 H98 M16 82 H96" stroke="#b97a3f" stroke-width="3"/><path d="M30 42 L32 92 M56 42 V92 M82 42 L80 92" stroke="#b97a3f" stroke-width="3"/>
+<rect x="2" y="34" width="108" height="12" rx="6" fill="#c98b4f" ${S3}/></svg>${l.length ? `<b>${l.length}</b>` : ""}`;
+        if (hops) { kb.classList.remove("hops"); void kb.offsetWidth; kb.classList.add("hops"); }
+    }
+    function trifft(el, x, y, rand) {
+        if (!el) return false; const q = el.getBoundingClientRect(); rand = rand || 0;
+        return x >= q.left - rand && x <= q.right + rand && y >= q.top - rand && y <= q.bottom + rand;
+    }
+    function zielUnter(x, y) {
+        if (trifft($("mh-korb"), x, y, 14)) return { korb: true };
+        for (const [r, sd] of [[-1, "l"], [1, "r"]]) { const t = $("mh-tuer-" + sd); if (t && t.classList.contains("zeig") && !t.classList.contains("zu") && trifft(t, x, y)) return { tuer: r }; }
+        return null;
+    }
+    function zielMarkieren(z) {
+        const kb = $("mh-korb"); if (kb) kb.classList.toggle("ziel", !!(z && z.korb));
+        ["l", "r"].forEach((sd, i) => { const t = $("mh-tuer-" + sd); if (t) t.classList.toggle("ziel", !!(z && z.tuer === (i ? 1 : -1))); });
+    }
+    function inKorb(o) {
+        const z = zimmer(), i = z.dinge.findIndex(x => x.u === o.u); if (i < 0) return;
+        merke(); z.dinge.splice(i, 1);
+        const { u, x, y, ...rest } = o;
+        D.korb = D.korb || []; D.korb.push(rest);
+        auswahl = null; speichern(); zeichneZimmer(); korbZeichnen(true); sfx("coin");
+    }
+    function figurRueber(o, r) {
+        const n = nachbar(r); if (!n || n.zu || !D.zimmer[n.id]) return false;
+        const z = zimmer(), i = z.dinge.findIndex(x => x.u === o.u); if (i < 0) return false;
+        merke(); z.dinge.splice(i, 1);
+        const { u, ...rest } = o;
+        const neu = Object.assign({}, rest, { u: uidN++, x: r > 0 ? 320 : W - 320 });
+        grenzen(neu); D.zimmer[n.id].dinge.push(neu);
+        auswahl = null; speichern(); tuerKey = ""; zeichneZimmer();
+        gehNachbar(r, neu.u);
+        return true;
+    }
+    function korbOeffnen() {
+        sfx("tap"); figCss();
+        const l = D.korb || [];
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-korbdlg"><h3>🧺 Figuren-Korb</h3>
+${l.length ? `<p>Tipp eine Figur an, dann kommt sie in dieses Zimmer.</p><div class="mh-korbliste">${l.map((it, i) => `<button data-k="${i}" aria-label="Figur rausholen"><svg viewBox="-6 -10 132 250" xmlns="http://www.w3.org/2000/svg">${figurInner(lookVon(it), "froh")}</svg><span>${(KAT[it.id] || {}).name || "Figur"}</span></button>`).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle rausholen</button>` : ""}`
+                : `<p>Der Korb ist leer.</p><p><b>So geht's:</b> Zieh eine Figur auf den Korb – sie wartet hier, bis du sie in einem anderen Zimmer wieder rausholst.</p><p>Oder zieh eine Figur ganz an den Rand auf den Durchgang – dann läuft sie direkt ins Nachbarzimmer.</p>`}
+<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+        const raus = (idx) => {
+            const it = (D.korb || []).splice(idx, 1)[0]; if (!it) return;
+            const o = Object.assign({}, it, { u: uidN++, x: sichtMitte() + (Math.random() - 0.5) * 160, y: H - 70 });
+            grenzen(o); zimmer().dinge.push(o);
+            const el = objEl(o); el.classList.add("plopp"); $("mh-buehne").appendChild(el);
+        };
+        $("mh-modal").querySelectorAll("[data-k]").forEach(b => b.onclick = () => { if (!$("mh-buehne")) return; merke(); raus(+b.dataset.k); speichern(); korbZeichnen(true); sfx("coin"); $("mh-modal").innerHTML = ""; });
+        const alle = $("mh-modal").querySelector("[data-alle]");
+        if (alle) alle.onclick = () => { merke(); while ((D.korb || []).length) raus(0); speichern(); korbZeichnen(true); sfx("coin"); $("mh-modal").innerHTML = ""; };
+    }
+    let wechselt = false;
+    function gehNachbar(r, folgeU) {
+        const n = nachbar(r); if (!n || wechselt) return;
+        if (n.zu) return kaufDialog("raum", n.id);
+        const h = $("mh-haus"); if (!h) return;
+        wechselt = true; sfx("tap");
+        h.style.transition = "transform .22s ease-in, opacity .22s ease-in";
+        h.style.transform = `translateX(${-r * 40}%)`; h.style.opacity = "0";
+        setTimeout(() => {
+            filter = "hier"; bereichOffen = false; raum = n.id; auswahl = null;
+            zeichneRaeume(); zeichneZimmer(); zeichnePanel(); groesse();
+            h.style.transition = "none"; h.style.transform = `translateX(${r * 40}%)`;
+            h.scrollLeft = r > 0 ? 0 : h.scrollWidth;
+            void h.offsetWidth;
+            h.style.transition = "transform .28s ease-out, opacity .28s ease-out";
+            h.style.transform = ""; h.style.opacity = "";
+            lage(); korbZeichnen();
+            if (folgeU) { const fe = document.querySelector(`#mh-buehne .mh-obj[data-u="${folgeU}"]`); if (fe) { fe.classList.add("plopp"); } }
+            setTimeout(() => { h.style.transition = ""; wechselt = false; }, 300);
+        }, 220);
     }
     function schieb(r) { const h = $("mh-haus"); try { h.scrollBy({ left: r * h.clientWidth * 0.8, behavior: "smooth" }); } catch (x) { h.scrollLeft += r * h.clientWidth * 0.8; } }
     function sichtMitte() {
@@ -4650,18 +4998,33 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         if (menuAuf && sl && window.innerWidth > window.innerHeight) breite = Math.max(120, breite - sl.offsetWidth);
         return (h.scrollLeft + breite / 2) / h.scrollWidth * W;
     }
-    function zeichneZimmer() {
-        const z = zimmer(), b = $("mh-buehne");
+    // Vorschau eines anderen Zimmers (für den Blick ins Nachbarzimmer)
+    function zeichneZimmer(ziel, rid) {
+        if (ziel) { const alt = raum; raum = rid; try { zeichneZimmerIn(ziel, true); } catch (x) { } finally { raum = alt; } return; }
+        zeichneZimmerIn($("mh-buehne"), false);
+    }
+    function zeichneZimmerIn(b, vorschau) {
+        const z = zimmer();
         const tp = TAPETEN.find(t => t.id === z.tapete) || TAPETEN[0], bd = BOEDEN.find(t => t.id === z.boden) || BOEDEN[0];
         const tz = z.tz || 0, zeit = tageszeitJetzt();
         const ladenHier = istLaden(raum);
-        const zk = $("mh-zeitknopf"); if (zk) zk.textContent = ZEIT_ICON[zeit];
-        b.className = "mh-buehne" + (tz || zeit === "nacht" ? " nacht" : "") + (tz === 2 ? " zu" : "") + (!tz && (zeit === "morgen" || zeit === "abend") ? " t-" + zeit : "") + " w-" + wetterJetzt() + (ladenHier ? " laden" : "");
+        const zk = !vorschau && $("mh-zeitknopf"); if (zk) zk.textContent = ZEIT_ICON[zeit];
+        b.className = (vorschau ? "mh-vorschau " : "") + "mh-buehne" + (tz || zeit === "nacht" ? " nacht" : "") + (tz === 2 ? " zu" : "") + (!tz && (zeit === "morgen" || zeit === "abend") ? " t-" + zeit : "") + " w-" + wetterJetzt() + (ladenHier ? " laden" : "");
         if (ladenHier) b.style.setProperty("--lf", aktLaden().farbe);
         if (z.dinge.some(o => o.id === "mondsonne")) b.classList.add("hat-ms");
         b.innerHTML = `<div class="mh-wand">${muster("mh-tp", tp)}</div>${ladenHier ? '<div class="mh-markise"></div>' : ""}<div class="mh-boden">${muster("mh-bd", bd)}</div>
 <div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
         for (const o of z.dinge) b.appendChild(objEl(o));
+        if (vorschau) {
+            // eigene IDs für Muster/Verläufe, sonst zeigt die Vorschau die Tapete des aktuellen Zimmers
+            const ids = new Set(); b.querySelectorAll("[id]").forEach(x => ids.add(x.id));
+            const suf = "-v" + (b.dataset.seite || "x");
+            let html = b.innerHTML;
+            ids.forEach(id => { const q = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); html = html.replace(new RegExp('id="' + q + '"', "g"), 'id="' + id + suf + '"').replace(new RegExp("#" + q + "([)\"])", "g"), "#" + id + suf + "$1"); });
+            b.innerHTML = html;
+            b.querySelectorAll(".mh-obj").forEach(x => x.removeAttribute("data-u"));
+            return;
+        }
         uhrStellen();
         try { tiereStarten(); } catch (x) { }
         if (auswahl) werkzeug();
@@ -4728,19 +5091,40 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
             if (pan) {
                 const dx = ev.clientX - pan.sx;
                 if (!pan.bewegt && Math.abs(dx) < 6) return;
-                pan.bewegt = true; h.scrollLeft = pan.sl - dx; return;
+                pan.bewegt = true; h.scrollLeft = pan.sl - dx;
+                const soll = pan.sl - dx, max = h.scrollWidth - h.clientWidth;
+                const ueber = soll < 0 ? soll : (soll > max ? soll - max : 0);
+                pan.weiter = Math.abs(ueber) > Math.min(90, h.clientWidth * 0.12) ? Math.sign(ueber) : 0;
+                if (pan.weiter && !nachbar(pan.weiter)) pan.weiter = 0;
+                b.style.transform = ueber ? `translateX(${Math.max(-60, Math.min(60, -ueber * 0.35))}px)` : "";
+                return;
             }
             if (!zieh) return;
             if (!zieh.bewegt && Math.hypot(ev.clientX - zieh.sx, ev.clientY - zieh.sy) < 6) return;
             if (!zieh.bewegt) { zieh.bewegt = true; zieh.el.classList.add("zieht"); werkzeug(true); }
             letzt = { x: ev.clientX, y: ev.clientY };
             bewege(ev.clientX, ev.clientY);
+            if (KAT[zieh.o.id] && KAT[zieh.o.id].figur) zielMarkieren(zielUnter(ev.clientX, ev.clientY));
             if (!randRaf) randRaf = requestAnimationFrame(rand);
         });
         const ende = () => {
-            if (pan) { if (!pan.bewegt) { auswahl = null; werkzeug(); markiere(); } pan = null; return; }
+            if (pan) {
+                const weiter = pan.weiter; b.style.transition = "transform .2s"; b.style.transform = ""; setTimeout(() => { b.style.transition = ""; }, 220);
+                if (!pan.bewegt) { auswahl = null; werkzeug(); markiere(); }
+                pan = null; if (weiter) gehNachbar(weiter); return;
+            }
             if (!zieh) return;
-            const { el, bewegt } = zieh; zieh = null; letzt = null;
+            const { el, bewegt, o: gezogen } = zieh, lp = letzt; zieh = null; letzt = null;
+            zielMarkieren(null);
+            if (bewegt && lp && gezogen && KAT[gezogen.id] && KAT[gezogen.id].figur) {
+                const zl = zielUnter(lp.x, lp.y);
+                if (zl) {
+                    if (randRaf) cancelAnimationFrame(randRaf); randRaf = 0;
+                    if (wartend) wartend = null;
+                    if (zl.korb) { inKorb(gezogen); werkzeug(); return; }
+                    if (zl.tuer && figurRueber(gezogen, zl.tuer)) { werkzeug(); return; }
+                }
+            }
             if (randRaf) cancelAnimationFrame(randRaf); randRaf = 0;
             el.classList.remove("zieht");
             if (bewegt && wartend) { merke(wartend); wartend = null; }
@@ -5234,35 +5618,68 @@ ${draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</butto
         const h = m.querySelector('[data-ziel="haus"]'); if (h) h.onclick = () => raumFuerProdukt(code);
     }
     // Kasse: Wechselgeld ausrechnen
-    const PREISE = { u: [4, 14], d: [1.2, 3], t: [8, 24], e: [1, 4.5], p: [5, 12], b: [3, 6], g: [4, 9], s: [5, 15], n: [8, 20], a: [5, 9], k: [3, 19], z: [6, 25], y: [1, 3], w: [4, 12], f: [12, 35], j: [15, 45], q: [3, 7], c: [8, 22] };
+    const PREISE = { h: [15, 40], m: [3, 8], o: [10, 40], x: [5, 30], r: [1, 4], u: [4, 14], d: [1.2, 3], t: [8, 24], e: [1, 4.5], p: [5, 12], b: [3, 6], g: [4, 9], s: [5, 15], n: [8, 20], a: [5, 9], k: [3, 19], z: [6, 25], y: [1, 3], w: [4, 12], f: [12, 35], j: [15, 45], q: [3, 7], c: [8, 22] };
     const euro = (c) => (c / 100).toFixed(2).replace(".", ",") + " €";
+    // ---------------- Kasse mit Wechselgeld (Münzen & Scheine) ----------------
+    const GELD = [[1000, "s", "#e8737a"], [500, "s", "#9cc9b4"], [200, "m", "#f2c94c"], [100, "m", "#f2c94c"], [50, "c", "#e5b75a"], [20, "c", "#e5b75a"], [10, "c", "#e5b75a"]];
+    function geldSvg(w) {
+        const g = GELD.find(x => x[0] === w) || GELD[0], t = w >= 100 ? (w / 100) + "€" : w + "ct";
+        if (g[1] === "s") return `<svg viewBox="0 0 92 50" class="mh-geld schein"><rect x="2" y="2" width="88" height="46" rx="6" fill="${g[2]}" ${S3}/><circle cx="22" cy="25" r="11" fill="#fffaf0" opacity=".55"/><text x="60" y="33" text-anchor="middle" font-size="22" font-weight="900" fill="${K}" font-family="Fredoka,Arial,sans-serif">${t}</text></svg>`;
+        const r = w >= 100 ? 24 : w >= 50 ? 22 : w >= 20 ? 20 : 18;
+        const innen = g[1] === "m" ? `<circle cx="26" cy="26" r="${r - 7}" fill="${w === 200 ? "#f2c94c" : "#d9dce3"}"/>` : "";
+        return `<svg viewBox="0 0 52 52" class="mh-geld muenze" style="width:${r * 2 + 4}px"><circle cx="26" cy="26" r="${r}" fill="${w === 200 ? "#d9dce3" : w === 100 ? "#f2c94c" : g[2]}" ${S3}/>${innen}<text x="26" y="${w >= 100 ? 32 : 31}" text-anchor="middle" font-size="${w >= 100 ? 16 : 14}" font-weight="900" fill="${K}" font-family="Fredoka,Arial,sans-serif">${t}</text></svg>`;
+    }
+    function kasseKlasse() { try { if (typeof playerGrade === "function") return playerGrade(spieler()) || 0; } catch (x) { } return 0; }
     function kasseSpiel() {
-        const lad = aktLaden(), [lo, hi] = PREISE[lad.produkt] || [1, 9], P = PRODUKTE[lad.produkt];
-        const preis = Math.round((lo + Math.random() * (hi - lo)) * 10) * 10, geld = [500, 1000, 2000, 5000].find(g => g > preis) || 5000, soll = geld - preis;
-        let ein = "", fehler = 0;
-        const zeige = () => { const f = $("mh-kein"); if (f) f.textContent = ein ? ein + " €" : " "; };
-        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-kasse"><h3>💶 Kasse</h3>
-<p>${KUNDEN[Math.floor(Math.random() * KUNDEN.length)]} kauft ${P ? P.name : "etwas"} für <b>${euro(preis)}</b>.</p>
-<p>Bezahlt wird mit: <span class="mh-schein">${geld / 100} €</span></p><p><b>Wie viel Wechselgeld gibst du zurück?</b></p>
-<div class="mh-kein" id="mh-kein">&nbsp;</div><p class="mh-kassetipp" id="mh-ktipp"></p>
-<div class="mh-kpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, ",", 0, "⌫"].map(t => `<button data-t="${t}">${t}</button>`).join("")}</div>
-<button class="mh-ja" data-ok="1">Zurückgeben</button><button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
-        const m = $("mh-modal");
-        m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const t = b.dataset.t; if (t === "⌫") ein = ein.slice(0, -1); else if (t === "," ? !ein.includes(",") : ein.length < 7) ein += t; sfx("tap"); zeige(); });
-        m.querySelector("[data-ok]").onclick = () => {
-            const wert = Math.round(parseFloat((ein || "x").replace(",", ".")) * 100);
-            const tipp = $("mh-ktipp");
+        const imLaden = istLaden(raum) || istDraussenOrt(raum);
+        const typen = Object.keys(PRODUKTE).filter(t => PREISE[t]);
+        const typ = imLaden ? aktLaden().produkt : typen[Math.floor(Math.random() * typen.length)];
+        const [lo, hi] = PREISE[typ] || [1, 9], P = PRODUKTE[typ];
+        const leicht = (() => { const k = kasseKlasse(); return k > 0 && k <= 2; })();
+        let preis = leicht ? Math.max(1, Math.min(9, Math.round(lo + Math.random() * (Math.min(hi, 9) - lo)))) * 100 : Math.round((lo + Math.random() * (hi - lo)) * 10) * 10;
+        const geld = leicht ? (preis < 500 && Math.random() < 0.5 ? 500 : 1000) : ([500, 1000, 2000, 5000].find(g => g > preis) || 5000);
+        if (preis >= geld) preis = geld - 100;
+        const soll = geld - preis;
+        const werte = GELD.map(g => g[0]).filter(w => !leicht || w >= 100).filter(w => w < geld);
+        const kunde = FIG_PRESETS[Math.floor(Math.random() * FIG_PRESETS.length)];
+        let schale = [], fehler = 0, tippen = false, ein = "";
+        figCss();
+        const summe = () => schale.reduce((a, b) => a + b, 0);
+        const kopf = (emo) => `<svg viewBox="4 16 112 112" class="mh-kkopf">${figurInner(kunde[4], emo)}</svg>`;
+        const male = () => {
+            const m = $("mh-modal"); if (!m) return;
+            m.innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-kasse"><h3>💶 Kasse</h3>
+<div class="mh-kkunde">${kopf("froh")}<div class="mh-kblase"><b>${kunde[1]}</b> kauft ${P ? P.name : "etwas"} für <b>${euro(preis)}</b>.<br>Bezahlt mit: ${geldSvg(geld)}</div></div>
+<p><b>Gib das Wechselgeld zurück!</b></p>
+${tippen ? `<div class="mh-kein" id="mh-kein">${ein ? ein + " €" : "&nbsp;"}</div><div class="mh-kpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, ",", 0, "⌫"].map(t => `<button data-t="${t}">${t}</button>`).join("")}</div>`
+                    : `<div class="mh-schale" id="mh-schale">${schale.length ? schale.map((w, i) => `<button data-weg="${i}" aria-label="zurücknehmen">${geldSvg(w)}</button>`).join("") : `<span class="mh-schale-leer">Tippe unten auf Münzen und Scheine</span>`}</div>
+<div class="mh-ksumme">Du gibst: <b>${euro(summe())}</b></div>
+<div class="mh-kgeld">${werte.map(w => `<button data-w="${w}" aria-label="${euro(w)}">${geldSvg(w)}</button>`).join("")}</div>`}
+<p class="mh-kassetipp" id="mh-ktipp"></p>
+<button class="mh-ja" data-ok="1">Zurückgeben</button>
+<div class="mh-kunten"><button class="mh-klink" data-modus="1">${tippen ? "🪙 Mit Münzen geben" : "⌨️ Lieber tippen"}</button><button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div></div>`;
+            m.querySelectorAll("[data-w]").forEach(x => x.onclick = () => { if (schale.length >= 14) return; schale.push(+x.dataset.w); schale.sort((a, b) => b - a); klang("pling"); male(); });
+            m.querySelectorAll("[data-weg]").forEach(x => x.onclick = () => { schale.splice(+x.dataset.weg, 1); sfx("tap"); male(); });
+            m.querySelectorAll("[data-t]").forEach(x => x.onclick = () => { const t = x.dataset.t; if (t === "⌫") ein = ein.slice(0, -1); else if (t === "," ? !ein.includes(",") : ein.length < 7) ein += t; sfx("tap"); male(); });
+            m.querySelector("[data-modus]").onclick = () => { tippen = !tippen; sfx("tap"); male(); };
+            m.querySelector("[data-ok]").onclick = pruefe;
+        };
+        const tipp = (t) => { const e = $("mh-ktipp"); if (e) e.innerHTML = t; };
+        const pruefe = () => {
+            const wert = tippen ? Math.round(parseFloat((ein || "x").replace(",", ".")) * 100) : summe();
             if (wert === soll) {
                 const g = bonusCoins(1); klang("kasse");
-                m.querySelector(".mh-dialog").innerHTML = `<h3>✅ Richtig!</h3><p>${euro(geld)} − ${euro(preis)} = <b>${euro(soll)}</b></p><p>${g ? `+${g} 🪙` : "Für heute gibt es keine Bonus-Coins mehr – aber super gerechnet!"}</p><button class="mh-ja" onclick="MeinHaus._kasse()">Nächster Kunde</button><button class="mh-nein" onclick="MeinHaus._zu()">Fertig</button>`;
+                $("mh-modal").querySelector(".mh-dialog").innerHTML = `<div class="mh-kkunde gross">${kopf("lacht")}<div class="mh-kblase">Danke, stimmt genau! 😊</div></div><h3>✅ Richtig!</h3><p>${euro(geld)} − ${euro(preis)} = <b>${euro(soll)}</b></p><p>${g ? `+${g} 🪙` : "Für heute gibt es keine Bonus-Coins mehr – aber super gerechnet!"}</p><button class="mh-ja" onclick="MeinHaus._kasse()">Nächste Kundin</button><button class="mh-nein" onclick="MeinHaus._zu()">Fertig</button>`;
                 return;
             }
             fehler++; sfx("wrong");
-            if (fehler === 1) tipp.innerHTML = `Noch nicht. Tipp: Rechne von ${euro(preis)} hoch bis ${euro(geld)}.`;
-            else if (fehler === 2) { const voll = Math.ceil(preis / 100) * 100; tipp.innerHTML = `💡 Von ${euro(preis)} bis ${euro(voll)} sind ${euro(voll - preis)}. Von ${euro(voll)} bis ${euro(geld)} sind ${euro(geld - voll)}. Zusammen?`; }
-            else tipp.innerHTML = `So geht's: ${euro(geld)} − ${euro(preis)} = <b>${euro(soll)}</b>`;
-            ein = ""; zeige();
+            const k = $("mh-modal").querySelector(".mh-kkopf"); if (k) k.outerHTML = kopf("oh");
+            const vorne = isNaN(wert) ? "" : (wert > soll ? `Das ist ${euro(wert - soll)} zu viel. ` : `Da fehlen noch ${euro(soll - wert)}. `);
+            if (fehler === 1) tipp(vorne + `Tipp: Rechne von ${euro(preis)} hoch bis ${euro(geld)}.`);
+            else if (fehler === 2) { const voll = Math.ceil(preis / 100) * 100; tipp(vorne + `💡 Von ${euro(preis)} bis ${euro(voll)} sind ${euro(voll - preis)}. Von ${euro(voll)} bis ${euro(geld)} sind ${euro(geld - voll)}. Zusammen?`); }
+            else tipp(`So geht's: ${euro(geld)} − ${euro(preis)} = <b>${euro(soll)}</b>`);
         };
+        male();
     }
     function raumFuerProdukt(code, ausVitrine) {
         const liste = RAEUME.filter(r => D.raeume.includes(r.id) && !istLaden(r.id));
@@ -5519,7 +5936,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         _zeitWahl: zeitWahl, _album: album,
         _zeit: (id) => { D.tageszeit = id; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("tap"); },
         _wetter: (id) => { D.wetter = id; $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); if (wetterJetzt() === "gewitter") setTimeout(donner, 900); sfx("tap"); },
-        _schieb: schieb, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
+        _schieb: schieb, _nachbar: (r) => gehNachbar(r), _korb: korbOeffnen, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
         _drehenZu: () => { drehHinweisGesehen = true; const d = $("mh-drehen"); if (d) d.classList.remove("zeigen"); },
         _tab: (t) => { if (t !== tab) bereichOffen = false; tab = t; zeichneTabs(); zeichnePanel(); sfx("tap"); },
         _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken, _figur: figurEditor, _sitz: figurSitz, _salon: salonOeffnen,

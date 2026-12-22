@@ -915,10 +915,10 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
 
 
         // Theme beim Laden wiederherstellen (Standard = Light)
-        // Theme: Standard = Dark
+        // Theme: Standard = Hell (Dunkel nur, wenn so gewählt)
         document.addEventListener('DOMContentLoaded', function () {
             try {
-                if (localStorage.getItem('eduplayTheme') !== 'light') {
+                if (localStorage.getItem('eduplayTheme') === 'dark') {
                     document.body.classList.add('dark-theme');
                 }
             } catch (e) { }

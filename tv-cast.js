@@ -55,6 +55,205 @@
         let tvScrabbleCurrentRequired = "";
         let tvScrabbleLetzteRunde = -1;
 
+        // ============================================================
+        //  TV-EXTRAS: Avatare, Teams, faire Runde je Klasse,
+        //  Emoji-Reaktionen, Countdown, Zwischenstand, Siegerpodest
+        // ============================================================
+        const TV_TEAMS = { rot: { name: "Team Rot", farbe: "#ef4444", icon: "🔴" }, blau: { name: "Team Blau", farbe: "#3b82f6", icon: "🔵" } };
+        const TV_REAKTIONEN = ["👏", "😂", "😮", "🔥", "❤️", "😅"];
+        let tvSpielerCache = {};
+        let tvReaktGesehen = {};
+        let tvReaktLetzte = 0;
+
+        function tvExtrasCss() {
+            try { if (window.Figur && Figur.css) Figur.css(); } catch (e) { }
+            if (document.getElementById("tvx-css")) return;
+            const st = document.createElement("style"); st.id = "tvx-css";
+            st.textContent = `
+.tvx-kopf{display:inline-block;flex:none;border-radius:50%;overflow:hidden;background:#ffe9c7;border:2.5px solid #3d2b29;vertical-align:middle}
+.tvx-kopf-leer{display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#3d2b29;background:#c4b5fd}
+.tvx-opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 4px;flex:none}
+.tvx-opt{border:2.5px solid #3d2b29;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;background:#fffaf0;color:#3d2b29;box-shadow:0 3px 0 #3d2b29;cursor:pointer}
+.tvx-opt.an{background:#ffcf3f}
+.tvx-opt small{margin-left:4px;font-size:11px;font-weight:700;opacity:.75}
+.tvx-lp{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;border-radius:16px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12)}
+.tvx-lp.is-off{opacity:.5}
+.tvx-lp-name{flex:1;min-width:0;font-weight:800;text-align:left;line-height:1.15}
+.tvx-lp-name small{display:block;font-size:.75em;font-weight:700;opacity:.7}
+.tvx-team{border:2px solid #3d2b29;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;color:#fff;cursor:pointer;white-space:nowrap}
+.tvx-teams{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:clamp(14px,2.2vw,22px);margin:.2rem auto}
+.tvx-teams span{padding:4px 14px;border-radius:999px;border:2.5px solid #3d2b29;color:#fff;box-shadow:0 3px 0 #3d2b29}
+.tvx-fuer{display:inline-flex;align-items:center;gap:10px;margin:.15rem auto .35rem;padding:6px 16px 6px 6px;border-radius:999px;background:#ffcf3f;color:#3d2b29;border:3px solid #3d2b29;box-shadow:0 3px 0 #3d2b29;font-weight:800;font-size:clamp(14px,2.2vw,22px)}
+.tvx-cd{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(15,23,42,.55);animation:tvxCdWeg .3s 2.4s forwards}
+.tvx-cd span{position:absolute;font-weight:900;font-size:min(32vh,30vw);color:#ffcf3f;-webkit-text-stroke:6px #3d2b29;paint-order:stroke;opacity:0;transform:scale(.4);animation:tvxCd .6s ease-out forwards}
+.tvx-cd span:nth-child(2){animation-delay:.6s}.tvx-cd span:nth-child(3){animation-delay:1.2s}.tvx-cd span:nth-child(4){animation-delay:1.8s;font-size:min(22vh,20vw);color:#86efac}
+@keyframes tvxCd{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes tvxCdWeg{to{opacity:0;visibility:hidden}}
+.tvx-fire{color:#fb923c;font-weight:900;margin-left:4px;font-size:.9em}
+.tvx-plus{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#22c55e;color:#fff;font-weight:900;font-size:.8em;animation:tvxPlus .6s ease-out}
+.tvx-hoch{color:#4ade80;font-weight:900;margin-left:4px;font-size:.85em}
+@keyframes tvxPlus{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.tv-show-rank-row .tvx-kopf{margin-right:2px}
+.tv-show-scorestrip .tvx-teams{margin:0;gap:4px;font-size:13px}.tv-show-scorestrip .tvx-teams span{padding:2px 9px;border-width:2px;box-shadow:0 2px 0 #3d2b29}
+.tvx-blase{transform:translateY(-100%)}
+@media (max-height:520px){.tvx-fig{height:15vh}.tvx-blase{display:none}.tvx-p1 .tvx-stufe{height:12vh}.tvx-p2 .tvx-stufe{height:8.5vh}.tvx-p3 .tvx-stufe{height:6vh}.tvx-stufe b{font-size:20px}.tvx-stufe small{font-size:10px}.tvx-pname{font-size:11px;margin:0}.tvx-teamsieg{font-size:14px;padding:3px 12px;margin:0 auto .2rem}.tvx-podest{margin:.1rem auto .3rem}.tvx-blase{font-size:10px;padding:1px 6px}}
+.tvx-float{position:fixed;bottom:4vh;z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;animation:tvxFloat 2.8s ease-out forwards}
+.tvx-float b{font-size:min(12vh,64px);line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.tvx-float small{margin-top:2px;padding:1px 8px;border-radius:999px;background:#fffaf0;color:#3d2b29;border:2px solid #3d2b29;font-weight:800;font-size:13px}
+@keyframes tvxFloat{0%{transform:translateY(20px) scale(.5);opacity:0}15%{transform:translateY(0) scale(1.1);opacity:1}100%{transform:translateY(-62vh) scale(1);opacity:0}}
+.tvx-reakt{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tvx-reakt button{width:44px;height:44px;border-radius:14px;border:2.5px solid #3d2b29;background:#fffaf0;font-size:22px;box-shadow:0 3px 0 #3d2b29;cursor:pointer}
+.tvx-reakt button:active{transform:translateY(2px);box-shadow:0 1px 0 #3d2b29}
+.tvx-hinweis{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;padding:8px 12px;border-radius:16px;font-weight:800;font-size:15px;border:2.5px solid #3d2b29;background:#ffcf3f;color:#3d2b29}
+.tvx-hinweis.mit{background:#e0e7ff}
+.tvx-podest{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1vw,12px);margin:.3rem auto .6rem;padding-left:clamp(36px,6vw,90px);max-width:100%}
+.tvx-platz{display:flex;flex-direction:column;align-items:center;width:clamp(56px,8.5vw,130px);min-width:0}
+.tvx-fig{height:24vh;aspect-ratio:132/250;max-width:100%;animation:tvxHuepf 1.2s ease-in-out infinite}
+.tvx-p1 .tvx-fig{animation-delay:.2s}
+@keyframes tvxHuepf{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+.tvx-pname{font-weight:900;font-size:clamp(12px,1.8vw,18px);color:#fff;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0}
+.tvx-stufe{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:4px;border:3px solid #3d2b29;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12);color:#3d2b29}
+.tvx-stufe b{font-size:clamp(20px,3.5vw,40px);line-height:1}
+.tvx-stufe small{font-weight:800;font-size:clamp(11px,1.4vw,15px)}
+.tvx-p1 .tvx-stufe{height:clamp(60px,15vh,130px);background:#ffd43b}
+.tvx-p2 .tvx-stufe{height:clamp(44px,10vh,95px);background:#e5e7eb}
+.tvx-p3 .tvx-stufe{height:clamp(32px,7vh,70px);background:#f4b183}
+.tvx-eddi{position:absolute;left:0;bottom:0;width:clamp(36px,6vw,90px);animation:tvxHuepf 1s ease-in-out infinite}
+.tvx-blase{position:absolute;left:0;top:-4px;white-space:nowrap;background:#fffaf0;color:#3d2b29;border:2.5px solid #3d2b29;border-radius:14px;padding:2px 10px;font-weight:800;font-size:clamp(11px,1.5vw,16px)}
+.tvx-teamsieg{margin:.2rem auto .4rem;padding:6px 16px;border-radius:999px;border:3px solid #3d2b29;color:#fff;font-weight:900;font-size:clamp(15px,2.4vw,26px);box-shadow:0 3px 0 #3d2b29;display:inline-block}
+`;
+            document.head.appendChild(st);
+        }
+        function tvKopf(p, gr) {
+            gr = gr || 40; tvExtrasCss();
+            try { if (p && p.figur && window.Figur) return `<span class="tvx-kopf" style="width:${gr}px;height:${gr}px">${Figur.kopf(p.figur)}</span>`; } catch (e) { }
+            const n = String((p && p.name) || "?").trim().charAt(0).toUpperCase() || "?";
+            return `<span class="tvx-kopf tvx-kopf-leer" style="width:${gr}px;height:${gr}px;font-size:${Math.round(gr * .45)}px">${esc(n)}</span>`;
+        }
+        function tvGanz(p, emo) {
+            try { if (p && p.figur && window.Figur) return Figur.ganz(p.figur, emo || "lacht"); } catch (e) { }
+            const n = String((p && p.name) || "?").trim().charAt(0).toUpperCase() || "?";
+            return `<svg viewBox="0 0 120 240" style="width:100%;height:100%"><circle cx="60" cy="150" r="50" fill="#c4b5fd" stroke="#3d2b29" stroke-width="5"/><text x="60" y="170" text-anchor="middle" font-size="56" font-weight="800" fill="#3d2b29" font-family="Fredoka,system-ui">${esc(n)}</text></svg>`;
+        }
+        function tvEddiSvg(froh) { try { if (window.Eddi && Eddi.svg) return Eddi.svg(froh); } catch (e) { } return '<div style="font-size:48px">🦉</div>'; }
+        function tvMeineKlasse() {
+            try { if (window.KopfDuell && KopfDuell._klasse) return KopfDuell._klasse(currentPlayer) || 0; } catch (e) { }
+            try { return (typeof playerGrade === "function" ? playerGrade(currentPlayer) : 0) || 0; } catch (e) { return 0; }
+        }
+        function tvKlasseText(g) { return g >= 13 ? "Erwachsen" : (g ? "Klasse " + g : ""); }
+        function tvTeamVerteilen(players) {
+            const keys = Object.keys(players || {});
+            const n = { rot: 0, blau: 0 };
+            keys.forEach(k => { const t = players[k].team; if (t === "rot" || t === "blau") n[t]++; });
+            const upd = {};
+            keys.filter(k => !(players[k].team === "rot" || players[k].team === "blau"))
+                .sort((a, b) => (players[b].klasse || 0) - (players[a].klasse || 0))
+                .forEach(k => { const t = n.rot <= n.blau ? "rot" : "blau"; n[t]++; upd["players." + k + ".team"] = t; });
+            return upd;
+        }
+        async function tvTeamsUmschalten() {
+            if (!tvGameRef) return;
+            const d = (await tvGameRef.get()).data() || {};
+            const an = !d.teams, pl = bereinigeTVPlayers(d.players || {});
+            const upd = { teams: an };
+            if (an) {
+                // Schlange nach Klasse: Rot, Blau, Blau, Rot … → beide Teams gleich stark
+                Object.keys(pl).sort((a, b) => (pl[b].klasse || 0) - (pl[a].klasse || 0))
+                    .forEach((k, i) => { upd["players." + k + ".team"] = (i % 4 === 0 || i % 4 === 3) ? "rot" : "blau"; });
+            }
+            await tvGameRef.update(upd);
+            try { SFX.tap(); } catch (e) { }
+        }
+        async function tvTeamWechsel(k) {
+            if (!tvGameRef || !isTVHost) return;
+            const d = (await tvGameRef.get()).data() || {};
+            if (!d.teams || !d.players || !d.players[k]) return;
+            await tvGameRef.update({ ["players." + k + ".team"]: d.players[k].team === "rot" ? "blau" : "rot" });
+        }
+        async function tvFairUmschalten() {
+            if (!tvGameRef) return;
+            const d = (await tvGameRef.get()).data() || {};
+            await tvGameRef.update({ fair: !d.fair });
+            try { SFX.tap(); } catch (e) { }
+        }
+        // Teampunkte: Summe; ein kleineres Team wird hochgerechnet (fair bei 3 gegen 2)
+        function tvTeamStand(players) {
+            const st = { rot: { s: 0, n: 0 }, blau: { s: 0, n: 0 } };
+            Object.values(players || {}).forEach(p => { if (st[p.team]) { st[p.team].s += (p.score || 0); st[p.team].n++; } });
+            const maxN = Math.max(st.rot.n, st.blau.n, 1);
+            return {
+                rot: st.rot.n ? Math.round(st.rot.s * maxN / st.rot.n) : 0,
+                blau: st.blau.n ? Math.round(st.blau.s * maxN / st.blau.n) : 0,
+                rotN: st.rot.n, blauN: st.blau.n
+            };
+        }
+        function tvTeamLeisteHTML(players) {
+            const t = tvTeamStand(players);
+            if (!t.rotN && !t.blauN) return "";
+            return `<div class="tvx-teams"><span style="background:${TV_TEAMS.rot.farbe}">🔴 Rot ${t.rot}</span><b>:</b><span style="background:${TV_TEAMS.blau.farbe}">${t.blau} Blau 🔵</span></div>`;
+        }
+        // Faire Runde: jeder bekommt reihum Fragen aus seiner eigenen Klasse.
+        // Erwachsene (und Profile ohne Klasse) bekommen das gewählte Thema.
+        async function tvBaueFaireFragen(data, catKeys) {
+            const pl = bereinigeTVPlayers(data.players || {});
+            let keys = Object.keys(pl).filter(k => (typeof istAnwesend !== "function") || istAnwesend(pl[k]));
+            if (!keys.length) keys = Object.keys(pl);
+            if (!keys.length) return null;
+            const proKopf = Math.max(2, Math.min(5, Math.ceil(10 / keys.length)));
+            const listen = {};
+            for (const k of keys) {
+                const g = pl[k].klasse || 0;
+                const stufe = (typeof CURRICULUM !== "undefined" && g >= 1 && g <= 10) ? CURRICULUM.find(c => c.grade === g) : null;
+                const ck = stufe ? stufe.subjects.map(x => x.key) : (catKeys || []);
+                try { if (typeof ladeFragenFuer === "function") await ladeFragenFuer(ck); } catch (e) { }
+                let l = [];
+                try { l = (typeof buildMixedQuestions === "function") ? (buildMixedQuestions(ck, proKopf) || []) : []; } catch (e) { }
+                if (l.length < proKopf) l = l.concat(tvBuildQuestionPool(catKeys, proKopf).slice(0, proKopf - l.length));
+                listen[k] = l.slice(0, proKopf);
+            }
+            const out = [];
+            for (let i = 0; i < proKopf; i++) keys.forEach(k => {
+                const q = listen[k][i];
+                if (q) out.push(Object.assign({}, q, { fuer: k, fuerName: pl[k].name, fuerKlasse: pl[k].klasse || 0 }));
+            });
+            return out;
+        }
+        // Emoji-Reaktionen: Handy schickt, Fernseher lässt sie aufsteigen
+        function tvReaktHTML() {
+            return `<div class="tvx-reakt">${TV_REAKTIONEN.map(e => `<button type="button" onclick="tvReagiere('${e}')" aria-label="Reaktion ${e}">${e}</button>`).join("")}</div>`;
+        }
+        function tvReagiere(e) {
+            if (!tvGameRef || isTVHost || !activePlayerKey) return;
+            const jetzt = Date.now();
+            if (jetzt - tvReaktLetzte < 1200) return;
+            tvReaktLetzte = jetzt;
+            try { if (navigator.vibrate) navigator.vibrate(20); } catch (x) { }
+            tvGameRef.update({ ["players." + activePlayerKey + ".reaktion"]: { e: String(e), t: jetzt } }).catch(() => { });
+        }
+        function tvZeigeReaktionen(players) {
+            Object.keys(players || {}).forEach(k => {
+                const r = players[k] && players[k].reaktion;
+                if (!r || !r.t || TV_REAKTIONEN.indexOf(r.e) < 0) return;
+                if ((tvReaktGesehen[k] || 0) >= r.t) return;
+                tvReaktGesehen[k] = r.t;
+                if (Date.now() - r.t > 8000) return;
+                tvExtrasCss();
+                const el = document.createElement("div");
+                el.className = "tvx-float";
+                el.style.left = (8 + Math.random() * 80) + "vw";
+                el.innerHTML = `<b>${r.e}</b><small>${esc(players[k].name || "")}</small>`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3000);
+            });
+        }
+        function tvCountdownHTML() { return '<div class="tvx-cd" aria-hidden="true"><span>3</span><span>2</span><span>1</span><span>Los!</span></div>'; }
+        function tvFuerHTML(q) {
+            if (!q || !q.fuer) return "";
+            const p = tvSpielerCache[q.fuer] || { name: q.fuerName };
+            const kl = tvKlasseText(q.fuerKlasse || 0);
+            return `<div class="tvx-fuer">${tvKopf(p, 34)}<span>Frage für <b>${esc(q.fuerName || p.name || "")}</b>${kl ? " · " + kl : ""}</span></div>`;
+        }
+
         function tvHostPlayEl() {
             return document.getElementById("tv-host-play") || document.getElementById("view-tv-quiz-host");
         }
@@ -98,8 +297,14 @@
                 if (!doc.exists) return;
                 const data = doc.data();
                 data.players = bereinigeTVPlayers(data.players || {});
+                tvSpielerCache = data.players;
+                tvZeigeReaktionen(data.players);
                 if (data.status === "waiting") {
-                    renderTVPlayerList(data.players);
+                    if (data.teams && isTVHost) {
+                        const u = tvTeamVerteilen(data.players);
+                        if (Object.keys(u).length) tvGameRef.update(u).catch(() => { });
+                    }
+                    renderTVPlayerList(data.players, data);
                     return;
                 }
                 if (data.status === "finished" && isTVHost) {
@@ -174,7 +379,10 @@
                     }
                     starteTVRundenTimer(data);
                     const fristAbgelaufen = data.answerDeadline && Date.now() >= data.answerDeadline;
-                    if (totalCount > 0 && !isResolving && (ansCount >= totalCount || fristAbgelaufen)) {
+                    // Faire Runde: sobald der/die Dran-Spieler(in) geantwortet hat, wird aufgelöst
+                    const _fq = (data.mode === "quiz" && Array.isArray(tvQuestions)) ? tvQuestions[data.currentQuestionIndex || 0] : null;
+                    const fairFertig = !!(_fq && _fq.fuer && data.players[_fq.fuer] && data.players[_fq.fuer].hasAnswered);
+                    if (totalCount > 0 && !isResolving && (ansCount >= totalCount || fristAbgelaufen || fairFertig)) {
                         isResolving = true;
                         stoppeTVRundenTimer();
                         const ref0 = tvGameRef;
@@ -230,7 +438,8 @@
                                 </div>
                                 <button type="button" onclick="shareTVCode()" class="tv-lobby-share">📤 Code teilen</button>
                             </div>` : ""}
-                            <div id="tv-player-list" class="tv-lobby-players"></div>
+                            <div id="tv-lobby-opts" class="tvx-opts"></div>
+                        <div id="tv-player-list" class="tv-lobby-players"></div>
                             <button onclick="startTVGameLoop()" class="tv-lobby-start">Spiel starten! 🚀</button>
                             <button onclick="leaveTVGame()" class="tv-lobby-cancel">Lobby abbrechen</button>
                         </div>`);
@@ -409,7 +618,9 @@
         function setTVPlayerPlayHTML(html) {
             showTVPlayerPlay();
             const el = tvPlayerPlayEl();
-            if (el) el.innerHTML = html;
+            if (!el) return;
+            el.innerHTML = html;
+            if (tvGameRef && !isTVHost) { tvExtrasCss(); el.insertAdjacentHTML("beforeend", tvReaktHTML()); }
         }
         function stopTVRoundTimer() {
             if (tvRoundTimerInterval) {
@@ -698,6 +909,7 @@
                                 <button type="button" onclick="shareTVCode()" class="tv-lobby-share">📤 Teilen</button>
                             </div>
                         </div>` : ""}
+                        <div id="tv-lobby-opts" class="tvx-opts"></div>
                         <div id="tv-player-list" class="tv-lobby-players"></div>
                         <div class="tv-lobby-actions">
                             <button onclick="startTVGameLoop()" class="tv-lobby-start">Spiel starten 🚀</button>
@@ -715,9 +927,16 @@
             }
         }
 
-        function renderTVPlayerList(players) {
+        function renderTVPlayerList(players, data) {
             const list = document.getElementById("tv-player-list");
             if (!list) return;
+            data = data || {};
+            tvExtrasCss();
+            const opts = document.getElementById("tv-lobby-opts");
+            if (opts) {
+                opts.innerHTML = `<button type="button" class="tvx-opt ${data.teams ? "an" : ""}" onclick="tvTeamsUmschalten()">👥 Teams ${data.teams ? "an" : "aus"}<small>Rot gegen Blau</small></button>`
+                    + (data.mode === "quiz" ? `<button type="button" class="tvx-opt ${data.fair ? "an" : ""}" onclick="tvFairUmschalten()">⚖️ Jeder nach Klasse ${data.fair ? "an" : "aus"}<small>reihum eigene Fragen</small></button>` : "");
+            }
             const cleaned = bereinigeTVPlayers(players || {});
             const keys = Object.keys(cleaned);
             if (keys.length === 0) {
@@ -729,14 +948,24 @@
                 const p = cleaned[k];
                 const da = typeof istAnwesend === "function" ? istAnwesend(p) : true;
                 if (da) online++;
-                return `<div class="tv-lobby-player ${da ? "is-on" : "is-off"}">
-                    <span class="tv-lobby-player-dot"></span>
-                    <span class="tv-lobby-player-name">${esc(p.name)}${da ? "" : " · kurz weg"}${p.kopfStufe && window.KopfDuell ? `<span style="display:block;font-size:.8em;color:#fcd34d;font-weight:800">${esc(KopfDuell.kurz(p.kopfStufe))}</span>` : ""}</span>
+                const kl = tvKlasseText(p.klasse || 0);
+                const team = (data.teams && TV_TEAMS[p.team])
+                    ? `<button type="button" class="tvx-team" style="background:${TV_TEAMS[p.team].farbe}" onclick="tvTeamWechsel('${esc(k)}')">${TV_TEAMS[p.team].icon} ${p.team === "rot" ? "Rot" : "Blau"}</button>` : "";
+                return `<div class="tvx-lp ${da ? "is-on" : "is-off"}">
+                    ${tvKopf(p, 34)}
+                    <span class="tvx-lp-name">${esc(p.name)}${da ? "" : " · kurz weg"}<small>${esc(kl)}${p.kopfStufe && window.KopfDuell ? " · " + esc(KopfDuell.kurz(p.kopfStufe)) : ""}</small></span>
+                    ${team}
                 </div>`;
             }).join("");
             const kopf = keys.some(function (k) { return cleaned[k] && cleaned[k].kopfStufe; });
-            const bar = `<div class="tv-lobby-status">${online}/${keys.length} online${kopf ? " · 🧮 Stufe kann jeder am eigenen Handy ändern" : ""}</div>`;
+            const bar = `<div class="tv-lobby-status">${online}/${keys.length} online${kopf ? " · 🧮 Stufe kann jeder am eigenen Handy ändern" : ""}${data.teams ? " · Tippe aufs Team zum Wechseln" : ""}</div>`;
             list.innerHTML = bar + cards;
+            if (opts && data.teams) {
+                const n = { rot: 0, blau: 0 };
+                keys.forEach(k => { if (n[cleaned[k].team] != null) n[cleaned[k].team]++; });
+                const sm = opts.querySelector(".tvx-opt small");
+                if (sm) sm.textContent = "🔴 " + n.rot + " : " + n.blau + " 🔵";
+            }
         }
 
         function tvBuildQuestionPool(catKeys, want) {
@@ -787,6 +1016,7 @@
                 if (q.image) slim.image = String(q.image);
                 if (q.imageLocal) slim.imageLocal = String(q.imageLocal);
                 if (q.imageAlt) slim.imageAlt = String(q.imageAlt);
+                if (q.fuer) { slim.fuer = String(q.fuer); slim.fuerName = String(q.fuerName || ""); slim.fuerKlasse = q.fuerKlasse || 0; }
                 return slim;
             });
         }
@@ -801,9 +1031,23 @@
                     return;
                 }
                 const catKeys = (data.categoryKeys && data.categoryKeys.length) ? data.categoryKeys : [data.category];
+                if (data.fair && !data._fairFertig) {
+                    showToast("⚖️ Fragen für jede Klasse werden gesucht …", "info", "fair");
+                    tvBaueFaireFragen(data, catKeys).then(function (l) {
+                        if (!l || l.length < 2) { showToast("Zu wenige Fragen für die faire Runde.", "error"); return; }
+                        tvStarteQuizMit(data, l);
+                    }).catch(function (e) { handleError("fairTV", e, "Faire Runde konnte nicht starten."); });
+                    return;
+                }
                 tvQuestions = tvBuildQuestionPool(catKeys, 10);
                 if (typeof hinweisFragenPoolDuennt === "function") hinweisFragenPoolDuennt(tvQuestions.length, 10);
                 if (typeof merkeThemaStreak === "function") merkeThemaStreak(catKeys);
+                tvStarteQuizMit(data, tvQuestions);
+            });
+        }
+        function tvStarteQuizMit(data, liste) {
+                tvQuestions = liste;
+                {
                 if (tvQuestions.length < 3) {
                     showToast("Zu wenige Fragen – anderes Thema wählen oder Fragen laden.", "error");
                     return;
@@ -826,7 +1070,7 @@
                     answerCount: tvQuestions[0].answers.length
                 });
                 showTVHostQuestion(0);
-            });
+                }
         }
 
         // EduPlay-TV-Palette (kein Kahoot-Klon): Indigo, Emerald, Amber, Fuchsia
@@ -865,6 +1109,8 @@
                         <span class="tv-show-answer">${esc(ans)}</span>
                     </div>`;
             });
+            tvExtrasCss();
+            try { if (typeof SFX !== "undefined" && SFX.tick) { SFX.tick(); setTimeout(() => SFX.tick(), 600); setTimeout(() => SFX.tick(), 1200); } } catch (e) { }
             setTVHostPlayHTML(`
                 <div class="tv-show-stage">
                     <div class="tv-rotate-hint" id="tv-rotate-hint">📱 Für die beste TV-Ansicht: Handy <strong>quer</strong> drehen</div>
@@ -881,9 +1127,11 @@
                             ? `<div class="tv-show-grafik mx-auto mb-2" style="max-width:min(280px,40vw)">${tvCurrentQ.grafik}</div>`
                             : ((tvCurrentQ.image || tvCurrentQ.imageLocal) && typeof frageBildHTML === "function"
                                 ? `<div class="tv-show-grafik mx-auto mb-2">${frageBildHTML(tvCurrentQ, 220)}</div>` : "")}
+                        ${tvFuerHTML(tvCurrentQ)}
                         <h1 class="tv-show-question">${esc(tvCurrentQ.question)}</h1>
                     </div>
                     <div class="tv-show-grid">${answersHtml}</div>
+                    ${tvCountdownHTML()}
                     <div class="tv-show-footer">
                         <span id="tv-answer-counter" class="tv-show-counter">0 von 0 haben geantwortet</span>
                         <button onclick="forceTVQuizReveal()" class="tv-show-force">Runde auswerten ⏱️</button>
@@ -938,9 +1186,11 @@
 
             // Erster Richtiger (frühestes answeredAt)
             let firstKey = null, firstAt = Infinity;
+            const fuer = tvCurrentQ.fuer || null;
+            const zaehlt = (k) => !fuer || k === fuer;
             Object.keys(playersData).forEach(k => {
                 const p = playersData[k];
-                if (p.lastAnswer === correctIndex && p.answeredAt && p.answeredAt < firstAt) {
+                if (zaehlt(k) && p.lastAnswer === correctIndex && p.answeredAt && p.answeredAt < firstAt) {
                     firstAt = p.answeredAt;
                     firstKey = k;
                 }
@@ -949,7 +1199,10 @@
             if (!schonGewertet) Object.keys(playersData).forEach(k => {
                 const p = playersData[k];
                 const isRight = p.lastAnswer === correctIndex;
-                if (isRight) {
+                if (!zaehlt(k)) {
+                    p.lastRoundPoints = 0;
+                    p.lastRoundDetail = "👀 mitgetippt";
+                } else if (isRight) {
                     p.answerStreak = (p.answerStreak || 0) + 1;
                     const isFirst = (k === firstKey);
                     const b = (typeof calcAnswerBonus === "function")
@@ -998,10 +1251,14 @@
                     </div>`;
             });
 
-            const ranked = Object.values(playersData || {})
-                .sort(function (a, b) { return (b.score || 0) - (a.score || 0); })
-                .slice(0, 6)
-                .map(function (p, i) {
+            const eintraege = Object.entries(playersData || {});
+            const altRang = {};
+            eintraege.slice().sort((a, b) => ((b[1].score || 0) - (b[1].lastRoundPoints || 0)) - ((a[1].score || 0) - (a[1].lastRoundPoints || 0)))
+                .forEach(([k], i) => { altRang[k] = i; });
+            const ranked = eintraege
+                .sort(function (a, b) { return (b[1].score || 0) - (a[1].score || 0); })
+                .slice(0, 8)
+                .map(function ([k, p], i) {
                     const ai = p.lastAnswer;
                     let pick = "keine Antwort";
                     if (ai != null && tvCurrentQ.answers && tvCurrentQ.answers[ai] != null) {
@@ -1009,12 +1266,19 @@
                         const ok = ai === correctIndex ? " ✓" : "";
                         pick = lab + " · " + tvCurrentQ.answers[ai] + ok;
                     }
-                    return `<div class="tv-show-rank-row">
-                        <span class="tv-show-rank-pos">${i + 1}</span>
-                        <span class="tv-show-rank-name">${esc(p.name)}<span class="tv-show-rank-pick">${esc(pick)}</span></span>
-                        <span class="tv-show-rank-score">${p.score || 0}</span>
+                    if (fuer && k !== fuer && ai != null) pick = "👀 " + pick;
+                    const hoch = (altRang[k] != null && altRang[k] > i) ? `<span class="tvx-hoch">▲</span>` : "";
+                    const feuer = (p.answerStreak || 0) >= 2 ? `<span class="tvx-fire">🔥${p.answerStreak}</span>` : "";
+                    const plus = (p.lastRoundPoints || 0) > 0 ? `<span class="tvx-plus">+${p.lastRoundPoints}</span>` : "";
+                    const teamF = (TV_TEAMS[p.team] && Object.values(playersData).some(x => x.team)) ? `border-left:5px solid ${TV_TEAMS[p.team].farbe};` : "";
+                    return `<div class="tv-show-rank-row" style="${teamF}">
+                        <span class="tv-show-rank-pos">${i + 1}${hoch}</span>
+                        ${tvKopf(p, 24)}
+                        <span class="tv-show-rank-name">${esc(p.name)}${feuer}<span class="tv-show-rank-pick">${esc(pick)}</span></span>
+                        <span class="tv-show-rank-score">${p.score || 0}${plus}</span>
                     </div>`;
                 }).join("");
+            const teamLeiste = Object.values(playersData).some(x => TV_TEAMS[x.team]) ? tvTeamLeisteHTML(playersData) : "";
 
             setTVHostPlayHTML(`
                 <div class="tv-show-stage">
@@ -1035,7 +1299,7 @@
                             : ""}
                     </div>
                     <div class="tv-show-grid">${answersHtml}</div>
-                    <div class="tv-show-scorestrip">${ranked || ""}</div>
+                    <div class="tv-show-scorestrip">${teamLeiste}${ranked || ""}</div>
                     <div class="tv-show-footer">
                         <button onclick="nextTVQuestion()" class="tv-show-next">Nächste Frage ➔</button>
                         <div id="tv-auto-row" class="tv-show-auto">
@@ -1138,6 +1402,20 @@
             if (typeof clearTVWrTimers === "function") clearTVWrTimers();
             stopTVActionMode();
             const sorted = Object.values(playersData || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
+            tvExtrasCss();
+            const podPlatz = (p, n) => p ? `<div class="tvx-platz tvx-p${n}"><div class="tvx-fig">${tvGanz(p, n === 1 ? "lacht" : "froh")}</div><div class="tvx-pname">${esc(p.name)} · ${p.score || 0}</div><div class="tvx-stufe"><b>${n}</b></div></div>` : "";
+            const mitTeams = sorted.some(p => TV_TEAMS[p.team]);
+            let teamSieg = "";
+            if (mitTeams) {
+                const t = tvTeamStand(playersData);
+                teamSieg = t.rot === t.blau
+                    ? `<div class="tvx-teamsieg" style="background:#7c3aed">🤝 Teams gleichauf · ${t.rot} : ${t.blau}</div>`
+                    : `<div class="tvx-teamsieg" style="background:${t.rot > t.blau ? TV_TEAMS.rot.farbe : TV_TEAMS.blau.farbe}">🏆 ${t.rot > t.blau ? "Team Rot" : "Team Blau"} gewinnt! · ${t.rot} : ${t.blau}</div>`;
+            }
+            const podest = sorted.length ? `${teamSieg}<div class="tvx-podest">
+                <div class="tvx-eddi">${tvEddiSvg(true)}<span class="tvx-blase">Super gespielt!</span></div>
+                ${podPlatz(sorted[1], 2)}${podPlatz(sorted[0], 1)}${podPlatz(sorted[2], 3)}
+            </div>` : "";
             const medals = ["🥇", "🥈", "🥉"];
             const topScore = (sorted[0] && sorted[0].score) || 0;
             const tieCount = sorted.filter(p => (p.score || 0) === topScore && topScore > 0).length;
@@ -1146,7 +1424,7 @@
                 const rank = sorted.filter(x => (x.score || 0) > (p.score || 0)).length;
                 const medal = rank < 3 && (p.score || 0) > 0 ? medals[rank] : (rank + 1) + ".";
                 const top = rank === 0 && (p.score || 0) > 0 ? " is-first" : "";
-                ranks += `<div class="tv-podium-row${top}"><span class="tv-podium-medal">${medal}</span><span class="tv-podium-name">${esc(p.name)}</span><span class="tv-podium-score">${p.score || 0} Pkt</span></div>`;
+                ranks += `<div class="tv-podium-row${top}"><span class="tv-podium-medal">${medal}</span>${tvKopf(p, 30)}<span class="tv-podium-name">${esc(p.name)}${TV_TEAMS[p.team] ? " " + TV_TEAMS[p.team].icon : ""}</span><span class="tv-podium-score">${p.score || 0} Pkt</span></div>`;
             });
             const names = esc(sorted.map(p => p.name).join(", "));
             const html =
@@ -1155,6 +1433,7 @@
                     <div class="tv-podium-layout">
                         <div class="tv-podium-left">
                             <h1 class="tv-podium-title">${tieCount > 1 ? "🤝 Unentschieden" : "🏆 Siegerehrung"}</h1>
+                            ${podest}
                             <div class="tv-podium-list">${ranks}</div>
                         </div>
                         <div class="tv-podium-right">
@@ -1336,8 +1615,11 @@
                 const catSel = document.getElementById("tv-again-category");
                 const category = catSel ? catSel.value : null;
                 if (!category) return showToast("Bitte ein Thema wählen!", "error");
-                tvQuestions = tvBuildQuestionPool([category], 10);
-                if (tvQuestions.length < 3) return showToast("Zu wenige Fragen – anderes Thema wählen oder Fragen laden.", "error");
+                if (snap.data().fair) {
+                    const fl = await tvBaueFaireFragen(Object.assign({}, snap.data(), { players: playersData }), [category]);
+                    tvQuestions = (fl && fl.length >= 2) ? fl : tvBuildQuestionPool([category], 10);
+                } else tvQuestions = tvBuildQuestionPool([category], 10);
+                if (tvQuestions.length < 2) return showToast("Zu wenige Fragen – anderes Thema wählen oder Fragen laden.", "error");
                 await sicherPlayersUpdate(tvGameRef, {
                     status: "playing",
                     mode: "quiz",
@@ -2324,6 +2606,9 @@
                             hasAnswered: !!(already && already.hasAnswered),
                             lastAnswer: already ? already.lastAnswer : null,
                             coinsClaimed: !!(already && already.coinsClaimed),
+                            figur: currentPlayer.figur || null,
+                            klasse: tvMeineKlasse(),
+                            team: (already && already.team) || null,
                             lastSeen: Date.now(),
                             sessionId: window.DEVICE_SESSION_ID || null
                         }
@@ -2333,6 +2618,8 @@
                     await lobbyRef.update({
                         [`players.${activePlayerKey}.left`]: false,
                         [`players.${activePlayerKey}.name`]: currentPlayer.name,
+                        [`players.${activePlayerKey}.figur`]: currentPlayer.figur || null,
+                        [`players.${activePlayerKey}.klasse`]: tvMeineKlasse(),
                         [`players.${activePlayerKey}.lastSeen`]: Date.now(),
                         [`players.${activePlayerKey}.sessionId`]: window.DEVICE_SESSION_ID || null
                     }).catch(function () {});
@@ -2522,7 +2809,7 @@
                                 const pInfo = wordStatusInfo(myData.wordStatus, myData);
                                 const statusText = myData.wordStatus === "valid" ? "Erkannt! ✅" :
                                     `${pInfo.icon} ${pInfo.text}`;
-                                setTVPlayerPlayHTML(`<div class="${bg} h-[80vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-7xl mb-6">${points > 0 ? "✅" : "😅"}</div><h2 class="text-2xl font-black mb-2">Dein Wort: "${esc(myData.word || "-")}"</h2><p class="text-sm opacity-70 mb-2">${statusText}</p><p class="text-xl font-bold">+ ${points} Punkte diese Runde</p><p class="text-sm opacity-80 mt-2">Gesamt: ${myData.score || 0} Punkte</p></div>`);
+                                setTVPlayerPlayHTML(`<div class="${bg} h-[68vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-7xl mb-6">${points > 0 ? "✅" : "😅"}</div><h2 class="text-2xl font-black mb-2">Dein Wort: "${esc(myData.word || "-")}"</h2><p class="text-sm opacity-70 mb-2">${statusText}</p><p class="text-xl font-bold">+ ${points} Punkte diese Runde</p><p class="text-sm opacity-80 mt-2">Gesamt: ${myData.score || 0} Punkte</p></div>`);
                                 if (points > 0) {
                                     try { if (typeof confetti === 'function') confetti(); } catch (
                                     e) { } SFX.correct();
@@ -2534,7 +2821,7 @@
                                 const pInfo = (typeof wordStatusInfo === "function")
                                     ? wordStatusInfo(myData.wordStatus, myData) : { icon: "", text: "" };
                                 const statusText = myData.wordStatus === "valid" ? "Erkannt! ✅" : `${pInfo.icon || ""} ${pInfo.text || ""}`.trim();
-                                setTVPlayerPlayHTML(`<div class="${bg} h-[80vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-7xl mb-6">${points > 0 ? "✅" : "😅"}</div><h2 class="text-2xl font-black mb-2">Dein Wort: "${esc(myData.word || "-")}"</h2><p class="text-sm opacity-70 mb-2">${statusText || "gewertet"}</p><p class="text-xl font-bold">+ ${points} Punkte</p><p class="text-sm opacity-80 mt-3">Die anderen spielen noch…</p></div>`);
+                                setTVPlayerPlayHTML(`<div class="${bg} h-[68vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-7xl mb-6">${points > 0 ? "✅" : "😅"}</div><h2 class="text-2xl font-black mb-2">Dein Wort: "${esc(myData.word || "-")}"</h2><p class="text-sm opacity-70 mb-2">${statusText || "gewertet"}</p><p class="text-xl font-bold">+ ${points} Punkte</p><p class="text-sm opacity-80 mt-3">Die anderen spielen noch…</p></div>`);
                             } else if (!myData.hasAnswered) {
                                 const lettersKey = (data.currentLetters || []).join('');
                                 if (!tvPlayerBrauchtNeu("sc:" + (data.currentRound || 0) + ":" + lettersKey + ":" + (data.currentRequired || ""))) return;
@@ -2592,11 +2879,18 @@
                             const pts = (typeof myData.lastRoundPoints === "number") ? myData.lastRoundPoints : 0;
                             // Ohne Bremse liefen Konfetti und Ton bei jedem Lebenszeichen erneut.
                             if (!tvPlayerBrauchtNeu("qa:" + (data.currentQuestionIndex || 0) + ":" + myData.lastAnswer + ":" + pts)) return;
-                            const bg = isCorrect ? "bg-emerald-500" : "bg-rose-600";
-                            const icon = isCorrect ? "✅" : "❌";
-                            const text = isCorrect ? "Richtig!" : "Leider falsch!";
-                            const detail = myData.lastRoundDetail ? `<p class="text-sm opacity-80 mt-2">${myData.lastRoundDetail}</p>` : "";
-                            setTVPlayerPlayHTML(`<div class="${bg} h-[80vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-9xl mb-8">${icon}</div><h2 class="text-4xl font-black mb-4">${text}</h2><p class="text-2xl font-black">+${pts} Punkte</p>${detail}<p class="text-xl font-bold opacity-80 mt-3">Gesamt: ${myData.score || 0}</p></div>`);
+                            const _qa = (Array.isArray(data.questions) && data.questions[data.currentQuestionIndex || 0]) || null;
+                            const nurMit = !!(_qa && _qa.fuer && _qa.fuer !== activePlayerKey);
+                            const bg = nurMit ? "bg-indigo-500" : (isCorrect ? "bg-emerald-500" : "bg-rose-600");
+                            const icon = nurMit ? "👀" : (isCorrect ? "✅" : "❌");
+                            const text = nurMit ? (isCorrect ? "Mitgetippt: richtig!" : "Mitgetippt") : (isCorrect ? "Richtig!" : "Leider falsch!");
+                            const _alle = Object.values(data.players || {}).filter(p => p && p.name);
+                            const _platz = _alle.filter(p => (p.score || 0) > (myData.score || 0)).length + 1;
+                            const _feuer = (!nurMit && isCorrect && (myData.answerStreak || 0) >= 2) ? `<p class="text-2xl font-black mt-2">🔥 ${myData.answerStreak} in Folge!</p>` : "";
+                            const _team = (TV_TEAMS[myData.team]) ? `<p class="text-sm font-black mt-2">${TV_TEAMS[myData.team].icon} ${TV_TEAMS[myData.team].name}</p>` : "";
+                            const detail = (nurMit ? `<p class="text-base font-bold opacity-90 mt-2">Das war die Frage für ${esc(_qa.fuerName || "")} – zählt nicht.</p>` : (myData.lastRoundDetail ? `<p class="text-sm opacity-80 mt-2">${myData.lastRoundDetail}</p>` : ""))
+                                + _feuer + `<p class="text-lg font-black opacity-90 mt-2">Platz ${_platz} von ${_alle.length}</p>` + _team;
+                            setTVPlayerPlayHTML(`<div style="${nurMit ? "background:#6366f1" : ""}" class="${bg} h-[68vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-9xl mb-8">${icon}</div><h2 class="text-4xl font-black mb-4">${text}</h2>${nurMit ? "" : `<p class="text-2xl font-black">+${pts} Punkte</p>`}${detail}<p class="text-xl font-bold opacity-80 mt-3">Gesamt: ${myData.score || 0}</p></div>`);
                             if (isCorrect) {
                                 try { if (typeof confetti === 'function') confetti(); } catch (e) { }
                                 SFX.correct();
@@ -2616,7 +2910,11 @@
                                 : ["A", "B", "C", "D"];
                             const bild = (q && (q.image || q.imageLocal) && typeof frageBildHTML === "function")
                                 ? `<div class="mb-3">${frageBildHTML(q, 110)}</div>` : "";
-                            let btnHtml = bild + (bild ? `<div class="grid grid-cols-2 gap-4" style="height:58vh">` : `<div class="grid grid-cols-2 gap-4 h-[75vh]">`);
+                            const hinweis = (q && q.fuer) ? (q.fuer === activePlayerKey
+                                ? `<div class="tvx-hinweis">🎯 Deine Frage! Nur du punktest.</div>`
+                                : `<div class="tvx-hinweis mit">👀 Frage für ${esc(q.fuerName || "")} – tipp mit (zählt nicht)</div>`) : "";
+                            if (hinweis) tvExtrasCss();
+                            let btnHtml = hinweis + bild + (bild ? `<div class="grid grid-cols-2 gap-4" style="height:${hinweis ? 46 : 52}vh">` : `<div class="grid grid-cols-2 gap-4" style="height:${hinweis ? 58 : 64}vh">`);
                             const count = (q && q.answers) ? q.answers.length : (data.answerCount || 3);
                             for (let i = 0; i < count; i++) {
                                 btnHtml +=
@@ -2740,7 +3038,7 @@
             const requiredNow = tvScrabbleCurrentRequired || "";
             tvScrabbleSelected = [];
             tvPlayerRenderReset();
-            setTVPlayerPlayHTML(`<div class="bg-gray-800 h-[80vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-6xl mb-6 animate-spin">⏳</div><h2 class="text-2xl font-black text-amber-400 mb-3">Prüfe Wort…</h2></div>`);
+            setTVPlayerPlayHTML(`<div class="bg-gray-800 h-[68vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-6xl mb-6 animate-spin">⏳</div><h2 class="text-2xl font-black text-amber-400 mb-3">Prüfe Wort…</h2></div>`);
             let data = {};
             try {
                 const snap = await tvGameRef.get();
@@ -2778,7 +3076,7 @@
 
         async function submitTVAnswer(ansIndex) {
             tvPlayerRenderReset();
-            setTVPlayerPlayHTML(`<div class="bg-gray-800 h-[80vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-8xl mb-8 animate-spin">⏳</div><h2 class="text-3xl font-black text-indigo-400 mb-4">Eingeloggt!</h2><p class="text-lg font-bold text-gray-400">Schau auf den Fernseher...</p></div>`);
+            setTVPlayerPlayHTML(`<div class="bg-gray-800 h-[68vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-8xl mb-8 animate-spin">⏳</div><h2 class="text-3xl font-black text-indigo-400 mb-4">Eingeloggt!</h2><p class="text-lg font-bold text-gray-400">Schau auf den Fernseher...</p></div>`);
             await tvGameRef.update({
                 [`players.${activePlayerKey}.hasAnswered`]: true,
                 [`players.${activePlayerKey}.lastAnswer`]: ansIndex,

@@ -277,5 +277,5 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
     else start();
 
-    window.Eddi = { sage: sage, schweige: schweige };
+    window.Eddi = { sage: sage, schweige: schweige, svg: eulenSVG };
 })();

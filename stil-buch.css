@@ -113,3 +113,96 @@ html.stil-buch.sb-nacht {
 .stil-buch .sb-sheet::before { content: ""; display: block; width: 46px; height: 6px; border-radius: 9px; background: var(--sb-linie); margin: 0 auto 12px; }
 
 .stil-buch .sb-zurueck { font-family: var(--sb-schrift); font-weight: 700; font-size: .95rem; padding: 7px 14px; border-radius: 999px; border: 2.5px solid var(--sb-kontur); background: var(--sb-karte); color: var(--sb-text); box-shadow: var(--sb-kante-klein); cursor: pointer; }
+
+/* ============================================================
+   APP im Bilderbuch-Stil (nur mit html.stil-buch)
+   Überschreibt die Variablen aus styles.css und die Grundbausteine.
+   ============================================================ */
+html.stil-buch body { --sb-k: #3d2b29; font-family: var(--sb-schrift); }
+html.stil-buch body.dark-theme { --sb-k: #0b0f24; }
+html.stil-buch body:not(.dark-theme) {
+    --bg-primary: #fff3df; --bg-secondary: #ffe9c7; --bg-card: #fffaf0; --bg-card-hover: #fff6e6; --bg-elevated: #fffaf0;
+    --bg-header: rgba(255, 243, 223, .96); --border-color: #3d2b29; --border-light: #7a6658; --border-subtle: rgba(61, 43, 41, .18);
+    --text-primary: #3d2b29; --text-secondary: #5e4a40; --text-muted: #8a7466;
+    --accent: #7c3aed; --accent-soft: rgba(124, 58, 237, .12); --accent-soft-strong: rgba(124, 58, 237, .22);
+    --surface-btn: #fffaf0; --surface-btn-hover: #fff3df; --surface-card: #fffaf0; --surface-card-glow: #fffaf0;
+    --shadow-card: 0 4px 0 #3d2b29; --shadow-hover: 0 4px 0 #3d2b29; --shadow-btn: 0 4px 0 #3d2b29; --shadow-btn-hover: 0 4px 0 #3d2b29;
+    --glow-purple: none; --glow-pink: none; --glow-amber: none;
+}
+html.stil-buch body.dark-theme {
+    --bg-primary: #1d2547; --bg-secondary: #172040; --bg-card: #2a3462; --bg-card-hover: #323d70; --bg-elevated: #2a3462;
+    --bg-header: rgba(23, 32, 64, .96); --border-color: #0b0f24; --border-light: #3a4578; --border-subtle: rgba(0, 0, 0, .35);
+    --text-primary: #fdf3df; --text-secondary: #c9cde6; --text-muted: #9aa2c8;
+    --surface-btn: #2a3462; --surface-btn-hover: #323d70; --surface-card: #2a3462; --surface-card-glow: #2a3462;
+    --shadow-card: 0 4px 0 #0b0f24; --shadow-hover: 0 4px 0 #0b0f24; --shadow-btn: 0 4px 0 #0b0f24; --shadow-btn-hover: 0 4px 0 #0b0f24;
+    --glow-purple: none; --glow-pink: none; --glow-amber: none;
+}
+html.stil-buch body, html.stil-buch body input, html.stil-buch body button, html.stil-buch body select, html.stil-buch body textarea { font-family: var(--sb-schrift); }
+html.stil-buch body .font-black { font-weight: 700; }
+
+/* Kopfzeile mit Logo */
+html.stil-buch body .app-header { background: var(--bg-header); border-bottom: 3px solid var(--sb-k); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.stil-buch body .app-header .logo { font-family: var(--sb-schrift); font-weight: 700; background: none; -webkit-text-fill-color: currentColor; color: #1e3a8a; display: inline-flex; align-items: center; gap: 8px; }
+html.stil-buch body.dark-theme .app-header .logo { color: #fdf3df; }
+html.stil-buch body .app-header .logo .sb-play { color: #7c3aed; }
+html.stil-buch body.dark-theme .app-header .logo .sb-play { color: #c4a6ff; }
+html.stil-buch body .app-header .logo .sb-logo { width: 30px; height: 30px; display: inline-block; }
+html:not(.stil-buch) .sb-logo { display: none !important; }
+html:not(.stil-buch) .sb-play { color: inherit; -webkit-text-fill-color: inherit; }
+
+/* Karten */
+html.stil-buch body .glass-card, html.stil-buch body .glass-card-glow {
+    background: var(--surface-card); border: 3px solid var(--sb-k); border-radius: 20px; box-shadow: 0 4px 0 var(--sb-k);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html.stil-buch body .glass-card:hover, html.stil-buch body .glass-card-glow:hover { transform: none; border-color: var(--sb-k); box-shadow: 0 4px 0 var(--sb-k); }
+
+/* Knöpfe */
+html.stil-buch body .btn-primary {
+    background: #ffcf3f; color: #3d2b29; border: 3px solid var(--sb-k); border-radius: 999px; box-shadow: 0 4px 0 var(--sb-k);
+    font-weight: 700; font-size: 16px; transition: transform .08s, box-shadow .08s;
+}
+html.stil-buch body .btn-primary[style*="background"] { color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+html.stil-buch body:not(.dark-theme) .btn-primary:not([style*="background"]), html.stil-buch body:not(.dark-theme) .btn-primary:not([style*="background"]) * { color: #3d2b29 !important; }
+html.stil-buch body .btn-primary::before { display: none; }
+html.stil-buch body .btn-primary:hover { transform: none; box-shadow: 0 4px 0 var(--sb-k); }
+html.stil-buch body .btn-primary:active, html.stil-buch body .btn-secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sb-k); }
+html.stil-buch body .btn-secondary {
+    background: var(--surface-btn); color: var(--text-primary); border: 3px solid var(--sb-k); border-radius: 999px; box-shadow: 0 3px 0 var(--sb-k);
+    font-weight: 700; backdrop-filter: none; transition: transform .08s, box-shadow .08s;
+}
+html.stil-buch body .btn-secondary:hover { transform: none; border-color: var(--sb-k); box-shadow: 0 3px 0 var(--sb-k); }
+
+/* Eingabefelder & Umschalter */
+html.stil-buch body .input-modern { background: var(--bg-card); border: 3px solid var(--sb-k); border-radius: 14px; font-weight: 600; color: var(--text-primary); }
+html.stil-buch body .input-modern:focus { border-color: var(--sb-k); box-shadow: 0 0 0 4px rgba(255, 207, 63, .55); background: var(--bg-card); }
+html.stil-buch body .dash-sub-nav { background: transparent; border: 0; padding: 0; gap: 8px; backdrop-filter: none; }
+html.stil-buch body .dash-sub-nav button { background: var(--bg-card); border: 2.5px solid var(--sb-k); border-radius: 999px; color: var(--text-primary); box-shadow: 0 2px 0 var(--sb-k); font-weight: 700; }
+html.stil-buch body .dash-sub-nav button.active { background: #ffcf3f; color: #3d2b29; box-shadow: 0 2px 0 var(--sb-k); }
+
+/* Startseite & Bereiche (startseite.js / lernraum.js) */
+html.stil-buch body .sd-kachel, html.stil-buch body .sd-gitter { border: 3px solid var(--sb-k) !important; box-shadow: 0 4px 0 var(--sb-k) !important; }
+html.stil-buch body .sd-kachel:active, html.stil-buch body .sd-gitter:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sb-k) !important; }
+html.stil-buch body .sd-karte { border: 3px solid var(--sb-k) !important; border-radius: 18px !important; box-shadow: 0 4px 0 var(--sb-k) !important; background: var(--surface-card) !important; }
+html.stil-buch body #menu-avatar-disc { border: 3px solid var(--sb-k); border-radius: 50% !important; box-shadow: 0 2px 0 var(--sb-k); }
+html.stil-buch body .player-card { border: 3px solid var(--sb-k) !important; border-radius: 20px !important; box-shadow: 0 4px 0 var(--sb-k) !important; background: var(--surface-card) !important; }
+html.stil-buch body .player-disc { border: 3px solid var(--sb-k); }
+
+/* Menü-Chips (menue-chips.js) */
+html.stil-buch body .mc-chip.mc-bunt { border-color: var(--sb-k); box-shadow: 0 2px 0 var(--sb-k); }
+html.stil-buch body .mc-chip.mc-bunt.an { border-color: var(--sb-k); box-shadow: 0 3px 0 var(--sb-k); }
+
+/* Seitenmenü */
+html.stil-buch body .drawer { background: var(--bg-primary); border-left: 3px solid var(--sb-k); }
+html.stil-buch body .drawer-menu-item { border-radius: 14px; font-weight: 600; }
+
+/* Einstellung „Aussehen“ */
+.sb-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sb-wahl button { border-radius: 14px; padding: 10px 6px; font-weight: 800; font-size: 13px; border: 2px solid var(--border-color); background: var(--surface-btn); color: var(--text-primary); cursor: pointer; }
+.sb-wahl button.an { background: #ffcf3f; color: #3d2b29; border-color: #3d2b29; }
+html.stil-buch .sb-wahl button { border-width: 2.5px; border-color: var(--sb-k); box-shadow: 0 2px 0 var(--sb-k); }
+
+html.stil-buch body .app-shell { background: var(--bg-primary) !important; }
+html.stil-buch body .sb-logo-gross { display: block; width: 92px; height: 92px; margin: 0 auto 8px; filter: drop-shadow(0 4px 0 rgba(0,0,0,.15)); }
+html.stil-buch body .sb-titel { background: none !important; -webkit-text-fill-color: #1e3a8a !important; color: #1e3a8a !important; text-shadow: none !important; font-weight: 700 !important; }
+html.stil-buch body.dark-theme .sb-titel { -webkit-text-fill-color: #fdf3df !important; color: #fdf3df !important; }

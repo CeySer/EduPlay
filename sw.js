@@ -12,7 +12,7 @@
 //  würde ihn nur stören.
 // ============================================================
 
-const CACHE = 'eduplay-v219';
+const CACHE = 'eduplay-v220';
 
 // Alles, was die App zum Starten braucht. Die Fragen-Dateien landen
 // beim ersten Laden automatisch im Cache (siehe unten), damit diese
@@ -21,6 +21,12 @@ const GRUNDGERUEST = [
     './',
     './index.html',
     './styles.css',
+    './stil-buch.css',
+    './stil.js',
+    './fonts/fredoka-latin-400-normal.woff2',
+    './fonts/fredoka-latin-600-normal.woff2',
+    './fonts/fredoka-latin-700-normal.woff2',
+    './icons/logo.svg',
     './manifest.json',
     './datenbanken_loader.js',
     './lektionen-loader.js',

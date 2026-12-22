@@ -274,8 +274,6 @@ html.stil-buch body.dark-theme #view-test-result .glass-card-glow, html.stil-buc
    Immer im Nacht-Ton, damit alle Texte lesbar bleiben.
    ============================================================ */
 html.stil-buch body:has(#view-eltern:not(.hidden)) .app-shell { background: #1d2547 !important; }
-html.stil-buch body:not(.dark-theme):has(#view-eltern:not(.hidden)) .app-header { background: #172040; border-bottom-color: #0b0f24; }
-html.stil-buch body:not(.dark-theme):has(#view-eltern:not(.hidden)) .app-header .logo { color: #fdf3df; }
 html.stil-buch #eb-root, html.stil-buch #eb-modal { font-family: var(--sb-schrift); }
 html.stil-buch #eb-root { color: #fdf3df; }
 html.stil-buch #eb-root h1 { font-weight: 700; }
@@ -305,3 +303,40 @@ html.stil-buch #eb-modal .eb-opt { background: #2a3462; border: 2px solid #0b0f2
 html.stil-buch #eb-modal .eb-opt.eb-on { background: #3a2f78; border-color: #ffcf3f; }
 html.stil-buch #eb-modal .eb-seg button.eb-on { background: #ffcf3f; color: #3d2b29; }
 html.stil-buch #eb-modal .eb-mini { background: #323d70; border: 2px solid #0b0f24; border-radius: 999px; }
+
+/* ============================================================
+   Farb-Check 22.12. (v5)
+   ============================================================ */
+/* Hintergrund der App (id, nicht Klasse) + bunte Kugeln aus */
+html.stil-buch body #app-shell { background: var(--bg-primary) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.stil-buch .animated-bg { background: var(--bg-primary) !important; }
+html.stil-buch .animated-bg .orb, html.stil-buch .orb { display: none !important; }
+html.stil-buch body:has(#view-eltern:not(.hidden)) #app-shell { background: #1d2547 !important; }
+/* Coins auf Creme lesbar */
+html.stil-buch body:not(.dark-theme) .player-coins, html.stil-buch body:not(.dark-theme) .player-coins * { color: #a1620b !important; }
+html.stil-buch body:not(.dark-theme) .player-coins { background: #fff1c2 !important; border: 2px solid #3d2b29; }
+/* Rangliste: Woche / Gesamt */
+html.stil-buch button[onclick^="setLeaderboardMode"] { border: 2.5px solid var(--sb-k) !important; border-radius: 999px !important; background: var(--surface-card) !important; color: var(--text-secondary) !important; }
+html.stil-buch button[onclick^="setLeaderboardMode"].border { background: #ffcf3f !important; color: #3d2b29 !important; box-shadow: 0 2px 0 var(--sb-k); }
+html.stil-buch body:not(.dark-theme) #lernen-friends-card .sd-klapp-pfeil { color: #7c3aed; }
+/* Vorlesen: gewählte Stufe sichtbar (geht auch im klassischen Stil) */
+button[id^="vorlese-modus-"][aria-pressed="true"] { background: #6366f1 !important; color: #fff !important; }
+html.stil-buch button[id^="vorlese-modus-"] { border: 2.5px solid var(--sb-k); border-radius: 14px !important; background: var(--surface-card) !important; color: var(--text-secondary) !important; }
+html.stil-buch button[id^="vorlese-modus-"][aria-pressed="true"] { background: #ffcf3f !important; color: #3d2b29 !important; box-shadow: 0 2px 0 var(--sb-k); }
+/* Mein-Haus-Kachel: dunkle Schrift auf Gelb */
+html.stil-buch #mh-kachel, html.stil-buch #mh-kachel * { color: #3d2b29 !important; }
+/* Weiße Schrift auf bunten Kacheln: leichter Schatten für bessere Lesbarkeit */
+html.stil-buch .view [style*="gradient"].text-white, html.stil-buch .view [style*="gradient"] .text-white, html.stil-buch .btn-primary[style*="background"] { text-shadow: 0 1.5px 0 rgba(0, 0, 0, .28); }
+/* Neuer Spieler / Gast, Willkommens-Fenster: Creme statt Weiß */
+html.stil-buch body:not(.dark-theme) .hub-action-btn { background: var(--surface-card) !important; border-color: #7a6658 !important; }
+html.stil-buch body:not(.dark-theme) #onboarding-overlay .glass-card { background: #fffaf0 !important; border: 3px solid #3d2b29 !important; box-shadow: 0 4px 0 #3d2b29 !important; color: #3d2b29; }
+html.stil-buch body:not(.dark-theme) #onboard-title { color: #3d2b29 !important; }
+html.stil-buch body:not(.dark-theme) #onboard-body { color: #5e4a40 !important; }
+/* Eingabefelder: kein doppelter lila Rand beim Antippen */
+html.stil-buch .input-modern:focus, html.stil-buch textarea:focus { outline: none !important; }
+/* TV-Einrichtung: helle Unterzeilen auf bunten Kacheln bleiben hell */
+html.stil-buch body:not(.dark-theme) .view [style*="gradient"] .text-indigo-200, html.stil-buch body:not(.dark-theme) .view [style*="gradient"] .text-emerald-200, html.stil-buch body:not(.dark-theme) .view [class*="bg-indigo"] .text-indigo-200 { color: rgba(255, 255, 255, .88) !important; }
+/* Scroll-Leiste dezent */
+html.stil-buch * { scrollbar-color: #c9b59c transparent; }
+html.stil-buch ::-webkit-scrollbar-thumb { background: #c9b59c !important; border-radius: 6px; }
+html.stil-buch ::-webkit-scrollbar-track { background: transparent !important; }

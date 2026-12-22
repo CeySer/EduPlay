@@ -2892,20 +2892,28 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         return `${hinten}${beine}${oberteil}`;
     }
     const FIG_PRESETS = [
-        ["mia", "Mia", 0, 0.86, { haut: "hell", haar: "blond", frisur: "zoepfe", augen: "blau", oben: "kleid", obenF: "rosa", schuhe: "rot", extra: "schleife" }],
-        ["lina", "Lina", 0, 0.86, { haut: "braun", haar: "schwarz", frisur: "locken", augen: "braun", oben: "tshirt", obenF: "gelb", unten: "rock", untenF: "lila", schuhe: "weiss", extra: "haarreif" }],
-        ["ben", "Ben", 40, 0.86, { haut: "rosig", haar: "rot", frisur: "kurz", augen: "gruen", oben: "hoodie", obenF: "gruen", unten: "hose", untenF: "jeans", schuhe: "blau", extra: "keine" }],
-        ["emma", "Emma", 40, 0.86, { haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
-        ["amir", "Amir", 40, 0.86, { haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
-        ["zoe", "Zoe", 40, 0.86, { haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
-        ["mama", "Mama", 60, 1.08, { haut: "mittel", haar: "braun", frisur: "lang", augen: "gruen", oben: "kleid", obenF: "gruen", schuhe: "schwarz", extra: "ohrringe" }],
-        ["papa", "Papa", 60, 1.14, { haut: "rosig", haar: "schwarz", frisur: "scheitel", augen: "braun", oben: "hemd", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "brille", bart: "dreitage" }],
-        ["oma", "Oma", 60, 1.02, { haut: "hell", haar: "grau", frisur: "dutt", augen: "blau", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "brille" }],
-        ["opa", "Opa", 60, 1.08, { haut: "oliv", haar: "grau", frisur: "glatze", augen: "braun", oben: "polo", obenF: "orange", unten: "hose", untenF: "schwarz", schuhe: "schwarz", extra: "keine", bart: "schnurr" }]
+        ["mia", "Mia", 0, 0.86, { typ: "w", haut: "hell", haar: "blond", frisur: "zoepfe", augen: "blau", oben: "kleid", obenF: "rosa", schuhe: "rot", extra: "schleife" }],
+        ["lina", "Lina", 0, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "locken", augen: "braun", oben: "tshirt", obenF: "gelb", unten: "rock", untenF: "lila", schuhe: "weiss", extra: "haarreif" }],
+        ["ben", "Ben", 40, 0.86, { typ: "m", haut: "rosig", haar: "rot", frisur: "kurz", augen: "gruen", oben: "hoodie", obenF: "gruen", unten: "hose", untenF: "jeans", schuhe: "blau", extra: "keine" }],
+        ["emma", "Emma", 40, 0.86, { typ: "w", haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
+        ["amir", "Amir", 40, 0.86, { typ: "m", haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
+        ["zoe", "Zoe", 40, 0.86, { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
+        ["mama", "Mama", 60, 1.08, { typ: "w", haut: "mittel", haar: "braun", frisur: "lang", augen: "gruen", oben: "kleid", obenF: "gruen", schuhe: "schwarz", extra: "ohrringe" }],
+        ["papa", "Papa", 60, 1.14, { typ: "m", haut: "rosig", haar: "schwarz", frisur: "scheitel", augen: "braun", oben: "hemd", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "brille", bart: "dreitage" }],
+        ["oma", "Oma", 60, 1.02, { typ: "w", haut: "hell", haar: "grau", frisur: "dutt", augen: "blau", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "brille" }],
+        ["opa", "Opa", 60, 1.08, { typ: "m", haut: "oliv", haar: "grau", frisur: "glatze", augen: "braun", oben: "polo", obenF: "orange", unten: "hose", untenF: "schwarz", schuhe: "schwarz", extra: "keine", bart: "schnurr" }],
+        ["hana", "Hana", 40, 0.86, { typ: "w", haut: "hell", haar: "schwarz", frisur: "pony", augen: "braun", oben: "kleid", obenF: "tuerkis", schuhe: "weiss", extra: "haarreif" }],
+        ["aylin", "Aylin", 40, 0.86, { typ: "w", haut: "oliv", haar: "braun", frisur: "lang", augen: "gruen", oben: "hoodie", obenF: "lila", unten: "leggings", untenF: "schwarz", schuhe: "rosa", extra: "ohrringe" }],
+        ["sofia", "Sofia", 40, 0.86, { typ: "w", haut: "mittel", haar: "rot", frisur: "dutt", augen: "blau", oben: "streifen", obenF: "rosa", unten: "rock", untenF: "blau", schuhe: "gelb", extra: "blume" }],
+        ["ella", "Ella", 40, 0.86, { typ: "w", haut: "rosig", haar: "blond", frisur: "pferd", augen: "gruen", oben: "tshirt", obenF: "gelb", unten: "shorts", untenF: "jeans", schuhe: "blau", extra: "cap" }],
+        ["nora", "Nora", 40, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "zoepfe", augen: "braun", oben: "latz", obenF: "rot", schuhe: "weiss", extra: "schleife" }],
+        ["leni", "Leni", 40, 0.86, { typ: "w", haut: "hell", haar: "braun", frisur: "locken", augen: "grau", oben: "kleid", obenF: "lila", schuhe: "rosa", extra: "krone", faerb: "straehnen", haar2: "rosa" }]
     ];
+    const FIG_ALT = [];
+    const FIG_MAEDCHEN = FIG_PRESETS.filter(p => p[4].typ === "w");
     const FIG_KATALOG = FIG_PRESETS.map(([id, name, preis, mass, look]) => {
         ART["fig_" + id] = () => figurInner(look, "froh");
-        return { id: "fig_" + id, gruppe: "figuren", name, art: "fig_" + id, kat: "deko", w: 120, h: 240, preis: preis || 40, mass, figur: look };
+        return { id: "fig_" + id, gruppe: "figuren", name, art: "fig_" + id, kat: "deko", w: 120, h: 240, preis: preis || 40, mass, figur: look, versteckt: FIG_ALT.includes(id) };
     });
     function ichLook() { return (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.figur) || FIG_PRESETS[0][4]; }
     ART.fig_ich = () => figurInner(ichLook(), "froh");
@@ -3018,7 +3026,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     }
     function salonOeffnen() {
         figCss(); salonCss();
-        const p = FIG_PRESETS[Math.floor(Math.random() * FIG_PRESETS.length)];
+        const p = FIG_MAEDCHEN[Math.floor(Math.random() * FIG_MAEDCHEN.length)];
         const kunde = Object.assign({}, p[4], { frisur: rnd(["lang", "kurz", "pony", "locken", "lang"]), extra: p[4].extra === "brille" ? "brille" : "keine", faerb: "ganz", lid: "keine", lippe: "natur", sommer: Math.random() < 0.25, glitzer: false });
         const modus = D.bastelModus || "bestellung";
         let wunsch = null;
@@ -4211,6 +4219,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 #view-haus .mh-korbliste button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:16px;border:3px solid var(--mh-k);background:#fffaf0;box-shadow:0 3px 0 var(--mh-k);cursor:pointer;font-weight:800;font-size:12px;color:var(--mh-k)}
 #view-haus .mh-korbliste svg{width:52px;height:96px}
 #view-haus .mh-korbdlg{max-width:min(620px,96vw)}
+#view-haus .mh-korbdlg .mh-korbliste{max-height:none;overflow:visible}
 #view-haus .mh-korbliste button{position:relative}
 #view-haus .mh-figtitel{font-weight:800;margin:8px 0 0;text-align:left}
 #view-haus .mh-figpreis{position:absolute;top:4px;right:4px;background:#ffcf3f;border:2px solid var(--mh-k);border-radius:999px;padding:0 5px;font-size:10px}
@@ -5151,11 +5160,11 @@ ${koepfe}
     function korbOeffnen() {
         sfx("tap"); figCss();
         const l = D.korb || [];
-        const figs = KATALOG.filter(k => k.figur);
+        const figs = KATALOG.filter(k => k.figur && !k.versteckt);
         const karte = (inner, attr, name, unten) => `<button ${attr}><svg viewBox="-6 -10 132 250" xmlns="http://www.w3.org/2000/svg">${inner}</svg><span>${name}</span>${unten || ""}</button>`;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-korbdlg"><h3>🧒 Figuren</h3>
 ${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><div class="mh-korbliste">${l.map((it, i) => karte(figurInner(lookVon(it), "froh"), `data-k="${i}" aria-label="Figur rausholen"`, (KAT[it.id] || {}).name || "Figur")).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle aus dem Korb holen</button>` : ""}` : ""}
-<p class="mh-figtitel">Alle Figuren – antippen stellt sie ins Zimmer</p><div class="mh-korbliste">${figs.map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id); return karte(figurInner(k.ich ? ichLook() : k.figur, "froh"), `data-f="${k.id}"`, k.name, hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>
+${[["w", "👧 Mädchen & Frauen"], ["m", "👦 Jungs & Männer"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id); return karte(figurInner(k.ich ? ichLook() : k.figur, "froh"), `data-f="${k.id}"`, k.name, hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen stellt die Figur ins Zimmer.</p>
 <p class="mh-figtipp">Tipp: Zieh eine Figur auf den 🧺 Korb unten links – so nimmst du sie in ein anderes Zimmer mit. Oder zieh sie an den Rand auf den Durchgang.</p>
 <button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
         const raus = (idx) => {
@@ -5757,10 +5766,13 @@ ${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><
         speichern(); return g;
     }
     const KUNDEN = ["👧", "👦", "👵", "🧑", "👩", "👴", "🧒", "👨"];
+    // Typische Frauen-Läden: Friseur, Nagelstudio, Schminken, Boutique, Schmuck → nur Kundinnen
+    const FRAU_PRODUKTE = ["f", "n", "m", "o", "x"];
+    const KUNDINNEN = ["👧", "👵", "👩", "👱‍♀️", "👩‍🦱", "👩‍🦰"];
     function neueBestellung(typ) {
         const P = PRODUKTE[typ];
         const v = P.reihen.map(([, liste]) => { const ids = Object.keys(liste), ohne = ids.filter(i => !/^(keine|keiner)$/.test(i)), pool = (Math.random() < 0.8 && ohne.length) ? ohne : ids; return pool[Math.floor(Math.random() * pool.length)]; });
-        return { code: typ + ":" + v.map((x, i) => x || P.start[i]).join(":"), kunde: KUNDEN[Math.floor(Math.random() * KUNDEN.length)] };
+        return { code: typ + ":" + v.map((x, i) => x || P.start[i]).join(":"), kunde: (FRAU_PRODUKTE.includes(typ) ? KUNDINNEN : KUNDEN)[Math.floor(Math.random() * (FRAU_PRODUKTE.includes(typ) ? KUNDINNEN : KUNDEN).length)] };
     }
     const reiheName = (t) => t.replace(/^\S+\s+/, "");
     function bestellText(code) {
@@ -5845,7 +5857,8 @@ ${draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</butto
         if (preis >= geld) preis = geld - 100;
         const soll = geld - preis;
         const werte = GELD.map(g => g[0]).filter(w => !leicht || w >= 100).filter(w => w < geld);
-        const kunde = FIG_PRESETS[Math.floor(Math.random() * FIG_PRESETS.length)];
+        const nurFrau = FRAU_PRODUKTE.includes(typ), kpool = nurFrau ? FIG_MAEDCHEN : FIG_PRESETS;
+        const kunde = kpool[Math.floor(Math.random() * kpool.length)];
         let schale = [], fehler = 0, tippen = !!D.kasseTippen, ein = "";
         figCss();
         const summe = () => schale.reduce((a, b) => a + b, 0);

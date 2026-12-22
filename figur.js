@@ -135,24 +135,46 @@
         return `${hinten}${beine}${oberteil}`;
     }
     const FIG_PRESETS = [
-        ["mia", "Mia", 0, 0.86, { haut: "hell", haar: "blond", frisur: "zoepfe", augen: "blau", oben: "kleid", obenF: "rosa", schuhe: "rot", extra: "schleife" }],
-        ["lina", "Lina", 0, 0.86, { haut: "braun", haar: "schwarz", frisur: "locken", augen: "braun", oben: "tshirt", obenF: "gelb", unten: "rock", untenF: "lila", schuhe: "weiss", extra: "haarreif" }],
-        ["ben", "Ben", 40, 0.86, { haut: "rosig", haar: "rot", frisur: "kurz", augen: "gruen", oben: "hoodie", obenF: "gruen", unten: "hose", untenF: "jeans", schuhe: "blau", extra: "keine" }],
-        ["emma", "Emma", 40, 0.86, { haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
-        ["amir", "Amir", 40, 0.86, { haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
-        ["zoe", "Zoe", 40, 0.86, { haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
-        ["mama", "Mama", 60, 1.08, { haut: "mittel", haar: "braun", frisur: "lang", augen: "gruen", oben: "kleid", obenF: "gruen", schuhe: "schwarz", extra: "ohrringe" }],
-        ["papa", "Papa", 60, 1.14, { haut: "rosig", haar: "schwarz", frisur: "scheitel", augen: "braun", oben: "hemd", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "brille", bart: "dreitage" }],
-        ["oma", "Oma", 60, 1.02, { haut: "hell", haar: "grau", frisur: "dutt", augen: "blau", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "brille" }],
-        ["opa", "Opa", 60, 1.08, { haut: "oliv", haar: "grau", frisur: "glatze", augen: "braun", oben: "polo", obenF: "orange", unten: "hose", untenF: "schwarz", schuhe: "schwarz", extra: "keine", bart: "schnurr" }]
+        ["mia", "Mia", 0, 0.86, { typ: "w", haut: "hell", haar: "blond", frisur: "zoepfe", augen: "blau", oben: "kleid", obenF: "rosa", schuhe: "rot", extra: "schleife" }],
+        ["lina", "Lina", 0, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "locken", augen: "braun", oben: "tshirt", obenF: "gelb", unten: "rock", untenF: "lila", schuhe: "weiss", extra: "haarreif" }],
+        ["ben", "Ben", 40, 0.86, { typ: "m", haut: "rosig", haar: "rot", frisur: "kurz", augen: "gruen", oben: "hoodie", obenF: "gruen", unten: "hose", untenF: "jeans", schuhe: "blau", extra: "keine" }],
+        ["emma", "Emma", 40, 0.86, { typ: "w", haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
+        ["amir", "Amir", 40, 0.86, { typ: "m", haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
+        ["zoe", "Zoe", 40, 0.86, { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
+        ["mama", "Mama", 60, 1.08, { typ: "w", haut: "mittel", haar: "braun", frisur: "lang", augen: "gruen", oben: "kleid", obenF: "gruen", schuhe: "schwarz", extra: "ohrringe" }],
+        ["papa", "Papa", 60, 1.14, { typ: "m", haut: "rosig", haar: "schwarz", frisur: "scheitel", augen: "braun", oben: "hemd", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "brille", bart: "dreitage" }],
+        ["oma", "Oma", 60, 1.02, { typ: "w", haut: "hell", haar: "grau", frisur: "dutt", augen: "blau", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "brille" }],
+        ["opa", "Opa", 60, 1.08, { typ: "m", haut: "oliv", haar: "grau", frisur: "glatze", augen: "braun", oben: "polo", obenF: "orange", unten: "hose", untenF: "schwarz", schuhe: "schwarz", extra: "keine", bart: "schnurr" }]
     ];
 
+    // Typ der Figur: Mädchen/Frau ("w") oder Junge/Mann ("m") – je eigene Sachen
+    const FG_ERLAUBT = {
+        m: { oben: ["tshirt", "streifen", "hoodie", "hemd", "polo", "latz"], unten: ["hose", "shorts"], frisur: ["kurz", "stoppel", "scheitel", "igel", "glatze", "locken", "afro"], extra: ["keine", "brille", "cap", "krone"], bart: null },
+        w: { oben: ["tshirt", "streifen", "hoodie", "kleid", "latz"], unten: ["hose", "shorts", "rock", "leggings"], frisur: ["kurz", "lang", "pferd", "zoepfe", "dutt", "locken", "afro", "pony"], extra: ["keine", "brille", "cap", "schleife", "haarreif", "blume", "ohrringe", "krone"], bart: ["keine"] }
+    };
+    const FG_STANDARD = { m: { oben: "tshirt", unten: "hose", frisur: "kurz", extra: "keine", bart: "keine" }, w: { oben: "tshirt", unten: "hose", frisur: "lang", extra: "keine", bart: "keine" } };
+    function typVon(L) {
+        L = L || {};
+        if (L.typ === "m" || L.typ === "w") return L.typ;
+        if (L.bart && L.bart !== "keine") return "m";
+        return (["stoppel", "scheitel", "igel", "glatze", "kurz"].includes(L.frisur) && !["kleid", "rock", "leggings"].includes(L.oben) && !["rock", "leggings"].includes(L.unten) && !["schleife", "haarreif", "blume", "ohrringe"].includes(L.extra)) ? "m" : "w";
+    }
+    // Passt alles zum Typ? Sonst ersetzen (z. B. Kleid → T-Shirt beim Mann)
+    function passend(L) {
+        const t = typVon(L); L.typ = t;
+        const E = FG_ERLAUBT[t];
+        for (const key of ["oben", "unten", "frisur", "extra", "bart"]) if (E[key] && L[key] && !E[key].includes(L[key])) L[key] = FG_STANDARD[t][key];
+        if (t === "w") delete L.bart;
+        if (t === "m") { delete L.lid; delete L.lippe; delete L.glitzer; }
+        return L;
+    }
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const rnd = (o) => { const k = Array.isArray(o) ? o : Object.keys(o); return k[Math.floor(Math.random() * k.length)]; };
-    function zufall() {
-        const p = FIG_PRESETS[Math.floor(Math.random() * 6)][4];
-        const L = Object.assign({}, p, { haut: rnd(FG_HAUT), haar: rnd(["schwarz", "braun", "blond", "rot", "braun", "schwarz"]), frisur: rnd(FG_FRISUR), augen: rnd(FG_AUGEN), obenF: rnd(FG_STOFF), untenF: rnd(FG_STOFF), schuhe: rnd(FG_STOFF) });
-        L.oben = rnd(FG_OBEN); L.unten = rnd(FG_UNTEN); L.extra = Math.random() < 0.5 ? "keine" : rnd(FG_EXTRA);
+    function zufall(typ) {
+        const t = typ === "m" || typ === "w" ? typ : (Math.random() < 0.5 ? "m" : "w"), E = FG_ERLAUBT[t];
+        const L = { typ: t, haut: rnd(FG_HAUT), haar: rnd(["schwarz", "braun", "blond", "rot", "braun", "schwarz"]), frisur: rnd(E.frisur), augen: rnd(FG_AUGEN), obenF: rnd(FG_STOFF), untenF: rnd(FG_STOFF), schuhe: rnd(FG_STOFF) };
+        L.oben = rnd(E.oben); L.unten = rnd(E.unten); L.extra = Math.random() < 0.5 ? "keine" : rnd(E.extra);
+        if (t === "m") L.bart = Math.random() < 0.7 ? "keine" : rnd(FG_BART);
         return L;
     }
     function kopf(L, emo) { return `<svg viewBox="4 16 112 112" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;overflow:visible">${figurInner(L, emo || "froh")}</svg>`; }
@@ -183,6 +205,9 @@
 #fg-ed .fg-rechts{min-height:0;min-width:0;display:flex;flex-direction:column}
 #fg-ed .fg-vorl{display:flex;gap:6px;flex-wrap:wrap;padding:0 2px 8px;flex:none}
 #fg-ed .fg-vorl button{border:2.5px solid #3d2b29;background:#e8f0ff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.8rem;cursor:pointer;color:#3d2b29;font-family:inherit;box-shadow:0 2px 0 #3d2b29}
+#fg-ed .fg-typ{display:flex;gap:4px;padding:3px;border:2.5px solid #3d2b29;border-radius:999px;background:#fffaf0;margin:0 2px 8px;flex:none}
+#fg-ed .fg-typ button{flex:1;border:0;border-radius:999px;padding:5px 8px;font-weight:700;font-size:.82rem;cursor:pointer;background:none;color:#3d2b29;font-family:inherit}
+#fg-ed .fg-typ button.an{background:#ffcf3f;box-shadow:0 2px 0 #3d2b29}
 #fg-ed .fg-vorl .fg-sonder{background:#ffcf3f}
 #fg-ed .fg-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;flex:none}
 #fg-ed .fg-tabs::-webkit-scrollbar{display:none}
@@ -208,14 +233,14 @@
         ["schuhe", "👟", "Schuhe", FG_STOFF, "farbe"], ["extra", "✨", "Extra", FG_EXTRA, "bild"], ["bart", "🧔", "Bart", FG_BART, "bild"]
     ];
     const VORLAGEN = [
-        ["junge", "👦", "Junge", { frisur: "kurz", oben: "tshirt", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "rot", extra: "keine", bart: "keine" }],
-        ["mann", "👨", "Mann", { frisur: "scheitel", oben: "hemd", obenF: "weiss", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "keine", bart: "dreitage" }],
-        ["maedchen", "👧", "Mädchen", { frisur: "zoepfe", oben: "kleid", obenF: "rosa", schuhe: "rot", extra: "schleife", bart: "keine" }],
-        ["frau", "👩", "Frau", { frisur: "lang", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "ohrringe", bart: "keine" }]
+        ["junge", "👦", "Junge", { typ: "m", frisur: "kurz", oben: "tshirt", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "rot", extra: "keine", bart: "keine" }],
+        ["mann", "👨", "Mann", { typ: "m", frisur: "scheitel", oben: "hemd", obenF: "weiss", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "keine", bart: "dreitage" }],
+        ["maedchen", "👧", "Mädchen", { typ: "w", frisur: "zoepfe", oben: "kleid", obenF: "rosa", schuhe: "rot", extra: "schleife", bart: "keine" }],
+        ["frau", "👩", "Frau", { typ: "w", frisur: "lang", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "ohrringe", bart: "keine" }]
     ];
     function editor(opt) {
         css(); opt = opt || {};
-        const L = Object.assign({}, opt.look || zufall());
+        const L = passend(Object.assign({}, opt.look || zufall()));
         let tab = "frisur";
         let m = document.getElementById("fg-ed"); if (m) m.remove();
         m = document.createElement("div"); m.id = "fg-ed"; (document.fullscreenElement || document.body).appendChild(m);
@@ -224,8 +249,9 @@
         const zeichne = () => {
             const T = TABS.find(t => t[0] === tab) || TABS[0];
             const ohneUnten = L.oben === "kleid" || L.oben === "latz";
-            const tabs = TABS.filter(t => !(ohneUnten && t[0].startsWith("unten")));
-            const opts = Object.entries(T[3]).map(([id, v]) => {
+            const typ = typVon(L), E = FG_ERLAUBT[typ];
+            const tabs = TABS.filter(t => !(ohneUnten && t[0].startsWith("unten")) && !(typ === "w" && t[0] === "bart"));
+            const opts = Object.entries(T[3]).filter(([id]) => !E[T[0]] || E[T[0]].includes(id)).map(([id, v]) => {
                 const name = Array.isArray(v) ? v[0] : v, an = String(L[T[0]]) === id;
                 let bild;
                 if (T[4] === "farbe") bild = `<span class="fg-farbe" style="background:${v[1]}"></span>`;
@@ -234,15 +260,16 @@
             }).join("");
             m.innerHTML = `<div class="fg-box"><div class="fg-kopf"><h3>${esc(opt.titel || "Mein Avatar")}</h3><button class="fg-x" data-zu="1" aria-label="Schließen">✕</button></div>
 <div class="fg-haupt"><div class="fg-bild">${ganz(L, "lacht")}<button class="fg-z" data-zufall="1">🎲 Zufall</button></div>
-<div class="fg-rechts"><div class="fg-vorl">${VORLAGEN.map(([id, ic, n]) => `<button data-vorl="${id}">${ic} ${n}</button>`).join("")}${opt.start ? `<button data-start="1" class="fg-sonder">↩️ Wie am Anfang</button>` : ""}${opt.alsAvatar ? `<button data-avatar="1" class="fg-sonder">💾 Als Avatar</button>` : ""}</div><div class="fg-tabs">${tabs.map(t => `<button class="fg-tab${t[0] === tab ? " an" : ""}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("")}</div><div class="fg-opts">${opts}</div></div></div>
+<div class="fg-rechts"><div class="fg-typ"><button data-typ="w" class="${typVon(L) === "w" ? "an" : ""}">👧 Mädchen / Frau</button><button data-typ="m" class="${typVon(L) === "m" ? "an" : ""}">👦 Junge / Mann</button></div><div class="fg-vorl">${VORLAGEN.map(([id, ic, n]) => `<button data-vorl="${id}">${ic} ${n}</button>`).join("")}${opt.start ? `<button data-start="1" class="fg-sonder">↩️ Wie am Anfang</button>` : ""}${opt.alsAvatar ? `<button data-avatar="1" class="fg-sonder">💾 Als Avatar</button>` : ""}</div><div class="fg-tabs">${tabs.map(t => `<button class="fg-tab${t[0] === tab ? " an" : ""}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("")}</div><div class="fg-opts">${opts}</div></div></div>
 <div class="fg-fuss">${opt.ohne ? `<button class="fg-nein" data-ohne="1">Ohne Avatar</button>` : `<button class="fg-nein" data-zu="1">Abbrechen</button>`}<button class="fg-ja" data-ok="1">✨ ${esc(opt.okText || "Speichern")}</button></div></div>`;
             m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; tap(); zeichne(); });
-            m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const sc = m.querySelector(".fg-opts").scrollTop; L[T[0]] = b.dataset.v; tap(); zeichne(); m.querySelector(".fg-opts").scrollTop = sc; });
+            m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const sc = m.querySelector(".fg-opts").scrollTop; L[T[0]] = b.dataset.v; L.typ = typVon(L); tap(); zeichne(); m.querySelector(".fg-opts").scrollTop = sc; });
             m.querySelectorAll("[data-zu]").forEach(b => b.onclick = zu);
-            const st = m.querySelector("[data-start]"); if (st) st.onclick = () => { Object.keys(L).forEach(k => delete L[k]); Object.assign(L, opt.start); tap(); zeichne(); };
+            m.querySelectorAll("[data-typ]").forEach(b => b.onclick = () => { L.typ = b.dataset.typ; passend(L); if (tab === "bart" && L.typ === "w") tab = "frisur"; tap(); zeichne(); });
+            const st = m.querySelector("[data-start]"); if (st) st.onclick = () => { Object.keys(L).forEach(k => delete L[k]); Object.assign(L, opt.start); passend(L); tap(); zeichne(); };
             const av = m.querySelector("[data-avatar]"); if (av) av.onclick = () => { const f = Object.assign({}, L); delete f.sitz; opt.alsAvatar(f); };
-            m.querySelectorAll("[data-vorl]").forEach(b => b.onclick = () => { const v = VORLAGEN.find(x => x[0] === b.dataset.vorl); Object.assign(L, v[3]); delete L.unten; if (v[3].unten) L.unten = v[3].unten; tap(); zeichne(); });
-            const z = m.querySelector("[data-zufall]"); if (z) z.onclick = () => { Object.assign(L, zufall()); tap(); zeichne(); };
+            m.querySelectorAll("[data-vorl]").forEach(b => b.onclick = () => { const v = VORLAGEN.find(x => x[0] === b.dataset.vorl); Object.assign(L, v[3]); delete L.unten; if (v[3].unten) L.unten = v[3].unten; passend(L); tap(); zeichne(); });
+            const z = m.querySelector("[data-zufall]"); if (z) z.onclick = () => { const t = typVon(L); Object.keys(L).forEach(k => delete L[k]); Object.assign(L, zufall(t)); tap(); zeichne(); };
             const oh = m.querySelector("[data-ohne]"); if (oh) oh.onclick = () => { m.remove(); if (opt.onSave) opt.onSave(null); };
             m.querySelector("[data-ok]").onclick = () => { const erg = Object.assign({}, L); delete erg.sitz; m.remove(); if (opt.onSave) opt.onSave(erg); };
         };
@@ -297,5 +324,5 @@
     }
     function editErgebnis() { return editFigur; }
 
-    window.Figur = { css, inner: figurInner, kopf, ganz, scheibe, editor, zufall, speichern, menuScheibe, editBereich, editErgebnis, PRESETS: FIG_PRESETS };
+    window.Figur = { css, typVon, passend, inner: figurInner, kopf, ganz, scheibe, editor, zufall, speichern, menuScheibe, editBereich, editErgebnis, PRESETS: FIG_PRESETS };
 })();

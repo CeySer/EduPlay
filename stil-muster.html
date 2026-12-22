@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de" class="stil-buch">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduPlay – Bilderbuch-Stil (Muster)</title>
+<link rel="stylesheet" href="stil-buch.css?v=1">
+<style>
+body{margin:0;background:var(--sb-papier);transition:background .3s}
+.wrap{max-width:460px;margin:0 auto;padding:14px 16px 60px}
+.umschalter{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;padding:10px;background:var(--sb-papier2);border-bottom:3px solid var(--sb-kontur)}
+.kopf{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.avatar{width:52px;height:52px;border-radius:50%;border:3px solid var(--sb-kontur);background:#ffd6e7;overflow:hidden;box-shadow:var(--sb-kante-klein)}
+.avatar svg{width:100%;height:100%;display:block}
+.gitter{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stapel{display:grid;gap:12px}
+.eddi{display:flex;align-items:flex-start;gap:12px;margin:6px 0 4px}
+.eddi .bild{width:70px;height:78px;flex:none}
+.raster2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lk{position:relative;min-height:112px;padding:14px 12px 12px;border-radius:18px;border:3px solid var(--sb-kontur);box-shadow:var(--sb-kante);background:var(--sb-karte);color:var(--sb-text)}
+.lk.jetzt{background:var(--sb-mathe);color:#fff}
+.lk .m{position:absolute;top:8px;right:8px;font-size:.72rem;font-weight:700;background:#fff;color:#3d2b29;border:2px solid var(--sb-kontur);border-radius:999px;padding:0 7px}
+.lk b{display:block;font-weight:700;margin-top:6px}.lk small{font-weight:600;opacity:.8}
+.notiz{font-size:.8rem;color:var(--sb-text2);font-weight:600;margin-top:4px}
+</style></head>
+<body class="sb-seite">
+<div class="umschalter"><button class="sb-chip an" id="b-tag" onclick="modus(0)">☀️ Tag (hell)</button><button class="sb-chip" id="b-nacht" onclick="modus(1)">🌙 Nacht (dunkel)</button></div>
+<div class="wrap">
+  <div class="kopf"><div class="avatar"><svg viewBox="6 18 108 108"><rect x="41" y="176" width="16" height="52" rx="7" fill="#fde0c8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="63" y="176" width="16" height="52" rx="7" fill="#fde0c8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="48" cy="229" rx="13" ry="8" fill="#ef5a5a" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="72" cy="229" rx="13" ry="8" fill="#ef5a5a" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 126 Q48 118 60 118 Q72 118 82 126 L96 204 Q60 214 24 204Z" fill="#f59ac4" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 196 Q60 204 90 196" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M40 132 Q36 156 30 176" fill="none" stroke="#3d2b29" stroke-width="16" stroke-linecap="round"/><path d="M40 132 Q36 156 30 176" fill="none" stroke="#fde0c8" stroke-width="10" stroke-linecap="round"/><circle cx="30" cy="178" r="7.5" fill="#fde0c8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 132 Q84 156 90 176" fill="none" stroke="#3d2b29" stroke-width="16" stroke-linecap="round"/><path d="M80 132 Q84 156 90 176" fill="none" stroke="#fde0c8" stroke-width="10" stroke-linecap="round"/><circle cx="90" cy="178" r="7.5" fill="#fde0c8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="108" width="16" height="16" rx="4" fill="#fde0c8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="17" cy="80" r="9" fill="#fde0c8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="103" cy="80" r="9" fill="#fde0c8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="60" cy="72" r="44" fill="#fde0c8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="34" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/><ellipse cx="86" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/><ellipse cx="44" cy="78" rx="6.5" ry="8" fill="#3a78c9"/><ellipse cx="44" cy="79" rx="3.6" ry="4.6" fill="#1d1414"/><circle cx="46" cy="75" r="2.2" fill="#fff"/><ellipse class="fg-lid" cx="44" cy="78" rx="7.5" ry="9" fill="#fde0c8"/><ellipse cx="76" cy="78" rx="6.5" ry="8" fill="#3a78c9"/><ellipse cx="76" cy="79" rx="3.6" ry="4.6" fill="#1d1414"/><circle cx="78" cy="75" r="2.2" fill="#fff"/><ellipse class="fg-lid" cx="76" cy="78" rx="7.5" ry="9" fill="#fde0c8"/><path d="M36 64 Q44 59 52 63 M68 63 Q76 59 84 64" fill="none" stroke="#f2c75c" stroke-width="3.2" stroke-linecap="round"/><path d="M57 87 Q60 91 63 87" fill="none" stroke="#b9775a" stroke-width="2.5" stroke-linecap="round"/><g class="fg-m fg-m-lacht"><path d="M47 96 Q60 116 73 96Z" fill="#7a2e2e" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="60" cy="106" rx="6" ry="3" fill="#f27b8b"/></g><path d="M16 80 Q12 26 60 26 Q108 26 104 80 Q98 50 60 44 Q22 50 16 80Z" fill="#f2c75c" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 26 V44" stroke="#00000022" stroke-width="3"/><ellipse cx="12" cy="100" rx="8" ry="9" fill="#f2c75c" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="108" cy="100" rx="8" ry="9" fill="#f2c75c" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="12" cy="116" rx="8" ry="9" fill="#f2c75c" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="108" cy="116" rx="8" ry="9" fill="#f2c75c" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="12" cy="132" rx="8" ry="9" fill="#f2c75c" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="108" cy="132" rx="8" ry="9" fill="#f2c75c" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="144" r="5" fill="#f59ac4" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="108" cy="144" r="5" fill="#f59ac4" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 146 L6 160 M12 146 L18 160 M108 146 L102 160 M108 146 L114 160" stroke="#f2c75c" stroke-width="5" stroke-linecap="round"/><g transform="translate(88 36) rotate(18)"><path d="M0 0 L-16 -10 L-16 10Z M0 0 L16 -10 L16 10Z" fill="#f59ac4" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle r="5" fill="#f59ac4" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg></div><div style="flex:1"><div class="sb-klein">Hallo,</div><div class="sb-h1">Mia 👋</div></div><span class="sb-pille">🪙 1.250</span></div>
+  <div class="eddi"><div class="bild"><svg viewBox="0 0 100 112" width="100%" height="100%"><g stroke="#3d2b29" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="40" cy="104" rx="9" ry="5" fill="#f59e0b"/><ellipse cx="60" cy="104" rx="9" ry="5" fill="#f59e0b"/>
+<path d="M22 32 L16 8 L38 22Z M78 32 L84 8 L62 22Z" fill="#8a5530"/>
+<ellipse cx="50" cy="64" rx="37" ry="40" fill="#a8693c"/>
+<path d="M15 62 q-7 24 11 36 q-2 -18 4 -31Z M85 62 q7 24 -11 36 q2 -18 -4 -31Z" fill="#8a5530"/>
+<ellipse cx="50" cy="77" rx="22" ry="24" fill="#f3d9b1"/>
+<ellipse cx="37" cy="47" rx="16" ry="16" fill="#fff6e6"/><ellipse cx="63" cy="47" rx="16" ry="16" fill="#fff6e6"/>
+<path d="M44 58 L56 58 L50 68Z" fill="#f59e0b"/></g>
+<circle cx="39" cy="48" r="7" fill="#2a1a10"/><circle cx="65" cy="48" r="7" fill="#2a1a10"/><circle cx="41" cy="45" r="2.4" fill="#fff"/><circle cx="67" cy="45" r="2.4" fill="#fff"/>
+<path d="M40 74 q4 4 8 0 M52 74 q4 4 8 0 M44 84 q4 4 8 0 M56 84 q4 4 8 0" stroke="#d9b07c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="27" cy="60" rx="6" ry="3.5" fill="#ff8fa0" opacity=".5"/><ellipse cx="73" cy="60" rx="6" ry="3.5" fill="#ff8fa0" opacity=".5"/></svg></div><div class="sb-blase">Schön, dass du da bist! Heute wartet eine Lektion auf dich. ⭐</div></div>
+
+  <div class="sb-h2">🎒 Lernraum</div>
+  <div class="gitter">
+    <button class="sb-kachel" style="background:var(--sb-mathe)"><span class="sb-gross-ico">📚</span><span class="sb-ico">📚</span><b>Kurse</b><small>Lektionen & Tests</small></button>
+    <button class="sb-kachel" style="background:linear-gradient(140deg,#ec4899,#f97316)"><span class="sb-gross-ico">🧩</span><span class="sb-ico">🧩</span><b>Rätsel</b><small>Mathe, Deutsch, Englisch</small><span class="sb-zahl">2</span></button>
+    <button class="sb-kachel" style="background:var(--sb-englisch)"><span class="sb-gross-ico">🇬🇧</span><span class="sb-ico">🇬🇧</span><b>Englisch</b><small>Vokabeln & Karteikasten</small></button>
+    <button class="sb-kachel" style="background:var(--sb-deutsch)"><span class="sb-gross-ico">🧮</span><span class="sb-ico">🧮</span><b>Rechnen</b><small>Kopfrechnen & mehr</small></button>
+  </div>
+
+  <div class="sb-h2">⭐ Heute für dich</div>
+  <div class="stapel">
+    <div class="sb-karte sb-zeile"><span class="sb-symbol" style="background:#ffe7a3">🔍</span><span><b>Die Lücke finden</b><span class="sb-klein">Aufgabe von Mama · bis morgen</span></span><button class="sb-knopf sb-mini">Los</button></div>
+    <div class="sb-karte sb-zeile"><span class="sb-symbol" style="background:#cdeffd">🗂️</span><span><b>Karteikasten</b><span class="sb-klein">8 Karten warten</span></span><button class="sb-knopf sb-mini sb-zweit">Los</button></div>
+  </div>
+
+  <div class="sb-h2">🧮 Kurs</div>
+  <button class="sb-kachel" style="background:var(--sb-mathe);width:100%;min-height:96px"><span class="sb-gross-ico">💯</span><b>💯 Plus und Minus bis 100</b><small>Zehner, Einer, Lücken finden</small><span style="display:block;width:100%;margin-top:8px" class="sb-balken"><i style="width:25%;background:#fff"></i></span></button>
+  <div class="raster2" style="margin-top:10px">
+    <div class="lk"><span class="m">✅</span><span style="font-size:1.8rem">🔟</span><b>Mit Zehnern</b><small>30 + 40 = 70</small></div>
+    <div class="lk jetzt"><span class="m">⭐ Jetzt</span><span style="font-size:1.8rem">🔢</span><b>Einer und Zehner</b><small>34 + 5</small></div>
+  </div>
+
+  <div class="sb-h2">❓ Quiz</div>
+  <div class="sb-karte">
+    <div class="sb-klein">Frage 3 von 10</div>
+    <div class="sb-balken" style="margin:6px 0 12px"><i style="width:30%"></i></div>
+    <div style="font-weight:700;font-size:1.2rem;margin-bottom:12px">Wie viel ist 46 − 30?</div>
+    <div class="raster2"><div class="sb-antwort">6</div><div class="sb-antwort richtig">16 ✓</div><div class="sb-antwort falsch">76 ✗</div><div class="sb-antwort">13</div></div>
+  </div>
+
+  <div class="sb-h2">🎛️ Knöpfe & Auswahl</div>
+  <div class="sb-chips"><span class="sb-chip an">Klasse 2</span><span class="sb-chip">Klasse 3</span><span class="sb-chip">Klasse 4</span></div>
+  <div style="display:flex;gap:10px;margin:14px 0"><button class="sb-knopf">✨ Fertig!</button><button class="sb-knopf sb-zweit">Abbrechen</button></div>
+  <button class="sb-knopf sb-gross">▶ Heute lernen – 8 Karten</button>
+  <div style="margin-top:14px"><input class="sb-feld" placeholder="Deine Antwort …"></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:14px"><button class="sb-zurueck">‹ Zurück</button><span class="sb-toast">✓ Aufgabe vergeben</span></div>
+
+  <div class="sb-h2">📄 Fenster von unten</div>
+  <div class="sb-sheet"><div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="background:#d7f3e0"><svg viewBox="6 18 108 108"><rect x="41" y="176" width="16" height="52" rx="7" fill="#4b6fa8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="63" y="176" width="16" height="52" rx="7" fill="#4b6fa8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="48" cy="229" rx="13" ry="8" fill="#4f8ef0" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="72" cy="229" rx="13" ry="8" fill="#4f8ef0" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 132 Q36 122 48 120 L72 120 Q84 122 84 132 L86 182 Q86 188 80 188 L40 188 Q34 188 34 182Z" fill="#5cc07a" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 122 Q60 136 76 122" fill="none" stroke="#00000022" stroke-width="7" stroke-linecap="round"/><path d="M46 164 H74 L70 180 H50Z" fill="#00000022"/><path d="M54 128 V142 M66 128 V142" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M35 180 H85" stroke="#4b6fa8" stroke-width="8"/><path d="M40 132 Q36 156 30 176" fill="none" stroke="#3d2b29" stroke-width="16" stroke-linecap="round"/><path d="M40 132 Q36 156 30 176" fill="none" stroke="#f6c9a8" stroke-width="10" stroke-linecap="round"/><path d="M40 132 L36.5 152" fill="none" stroke="#3d2b29" stroke-width="18" stroke-linecap="round"/><path d="M40 132 L36.5 152" fill="none" stroke="#5cc07a" stroke-width="12" stroke-linecap="round"/><circle cx="30" cy="178" r="7.5" fill="#f6c9a8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 132 Q84 156 90 176" fill="none" stroke="#3d2b29" stroke-width="16" stroke-linecap="round"/><path d="M80 132 Q84 156 90 176" fill="none" stroke="#f6c9a8" stroke-width="10" stroke-linecap="round"/><path d="M80 132 L83.5 152" fill="none" stroke="#3d2b29" stroke-width="18" stroke-linecap="round"/><path d="M80 132 L83.5 152" fill="none" stroke="#5cc07a" stroke-width="12" stroke-linecap="round"/><circle cx="90" cy="178" r="7.5" fill="#f6c9a8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="108" width="16" height="16" rx="4" fill="#f6c9a8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="17" cy="80" r="9" fill="#f6c9a8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="103" cy="80" r="9" fill="#f6c9a8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="60" cy="72" r="44" fill="#f6c9a8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="34" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/><ellipse cx="86" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/><ellipse cx="44" cy="78" rx="6.5" ry="8" fill="#3f8f4f"/><ellipse cx="44" cy="79" rx="3.6" ry="4.6" fill="#1d1414"/><circle cx="46" cy="75" r="2.2" fill="#fff"/><ellipse class="fg-lid" cx="44" cy="78" rx="7.5" ry="9" fill="#f6c9a8"/><ellipse cx="76" cy="78" rx="6.5" ry="8" fill="#3f8f4f"/><ellipse cx="76" cy="79" rx="3.6" ry="4.6" fill="#1d1414"/><circle cx="78" cy="75" r="2.2" fill="#fff"/><ellipse class="fg-lid" cx="76" cy="78" rx="7.5" ry="9" fill="#f6c9a8"/><path d="M36 64 Q44 59 52 63 M68 63 Q76 59 84 64" fill="none" stroke="#c8572a" stroke-width="3.2" stroke-linecap="round"/><path d="M57 87 Q60 91 63 87" fill="none" stroke="#b9775a" stroke-width="2.5" stroke-linecap="round"/><path class="fg-m fg-m-froh" d="M50 98 Q60 108 70 98" fill="none" stroke="#3d2b29" stroke-width="3" stroke-linecap="round"/><path d="M16 76 Q12 26 60 26 Q108 26 104 76 Q98 52 82 46 Q72 57 54 50 Q34 52 16 76Z" fill="#c8572a" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div><b style="font-size:1.05rem">Ben hat 5 Sterne geschafft!</b><div class="sb-klein">Willst du weitermachen?</div></div></div><div style="display:flex;gap:10px;margin-top:14px"><button class="sb-knopf" style="flex:1">Weiter</button><button class="sb-knopf sb-zweit" style="flex:1">Später</button></div></div>
+  <p class="notiz">Dies ist nur eine Musterseite. Der jetzige Stil bleibt in den Einstellungen wählbar („Klassisch“).</p>
+</div>
+<script>function modus(n){document.documentElement.classList.toggle('sb-nacht',!!n);document.getElementById('b-tag').classList.toggle('an',!n);document.getElementById('b-nacht').classList.toggle('an',!!n);}</script>
+</body></html>

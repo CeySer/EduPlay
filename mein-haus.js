@@ -2584,7 +2584,10 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         ART["fig_" + id] = () => figurInner(look, "froh");
         return { id: "fig_" + id, gruppe: "figuren", name, art: "fig_" + id, kat: "deko", w: 120, h: 240, preis, mass, figur: look };
     });
-    function lookVon(o) { const k = KAT[o.id]; return Object.assign({}, k.figur || {}, o.look || {}); }
+    function ichLook() { return (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.figur) || FIG_PRESETS[0][4]; }
+    ART.fig_ich = () => figurInner(ichLook(), "froh");
+    FIG_KATALOG.unshift({ id: "fig_ich", gruppe: "figuren", name: "Ich (Avatar)", art: "fig_ich", kat: "deko", w: 120, h: 240, preis: 0, mass: 0.86, figur: FIG_PRESETS[0][4], ich: true });
+    function lookVon(o) { const k = KAT[o.id]; return Object.assign({}, k.ich ? ichLook() : (k.figur || {}), o.look || {}); }
     function figurSvg(o) { const L = lookVon(o); return `<svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" overflow="visible">${figurInner(L, "alle")}</svg>`; }
     function figCss() {
         if ($("mh-fig-css")) return;
@@ -2626,13 +2629,14 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
                     const name = Array.isArray(v) ? v[0] : v, punkt = farbig ? `<i style="background:${v[1]}"></i>` : "";
                     return `<button class="mh-chip${L[key] === id ? " an" : ""}" data-k="${key}" data-v="${id}">${punkt}${name}</button>`;
                 }).join("")}</div></div>`;
-            $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel"><div class="mh-bastel-links"><div class="mh-bild mh-figbild"><svg viewBox="-6 -10 132 250" xmlns="http://www.w3.org/2000/svg">${figurInner(L, "lacht")}</svg></div><h3>${esc2(KAT[o.id].name)} anziehen</h3></div>
-<div class="mh-bastel-rechts"><div class="mh-modus"><button data-zufall="1">🎲 Zufall</button><button data-reset="1">↩️ Wie am Anfang</button></div>${REIHEN.map(reihe).join("")}</div>
+            $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel"><div class="mh-bastel-links"><div class="mh-bild mh-figbild"><svg viewBox="-6 -10 132 250" xmlns="http://www.w3.org/2000/svg">${figurInner(L, "lacht")}</svg></div><h3>${esc2(KAT[o.id].ich && typeof currentPlayer !== "undefined" && currentPlayer ? currentPlayer.name : KAT[o.id].name)} anziehen</h3></div>
+<div class="mh-bastel-rechts"><div class="mh-modus"><button data-zufall="1">🎲 Zufall</button><button data-reset="1">↩️ Wie am Anfang</button>${KAT[o.id].ich && window.Figur ? `<button data-avatar="1">💾 Als Avatar</button>` : ""}</div>${REIHEN.map(reihe).join("")}</div>
 <div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
             const m = $("mh-modal"), sc = m.querySelector(".mh-bastel-rechts");
             m.querySelectorAll("[data-k]").forEach(x => x.onclick = () => { const top = sc.scrollTop; L[x.dataset.k] = x.dataset.v; klang("ploppEins"); zeichne(); $("mh-modal").querySelector(".mh-bastel-rechts").scrollTop = top; });
             m.querySelector("[data-zufall]").onclick = () => { const p = (t) => { const k = Object.keys(t); return k[Math.floor(Math.random() * k.length)]; }; REIHEN.forEach(([key, , liste]) => { L[key] = p(liste); }); if (Math.random() < 0.5) L.extra = "keine"; klang("ploppEins"); zeichne(); };
-            m.querySelector("[data-reset]").onclick = () => { Object.keys(L).forEach(k => delete L[k]); Object.assign(L, KAT[o.id].figur); sfx("tap"); zeichne(); };
+            m.querySelector("[data-reset]").onclick = () => { Object.keys(L).forEach(k => delete L[k]); Object.assign(L, KAT[o.id].ich ? ichLook() : KAT[o.id].figur); sfx("tap"); zeichne(); };
+            const av = m.querySelector("[data-avatar]"); if (av) av.onclick = async () => { const f = Object.assign({}, L); delete f.sitz; if (typeof activePlayerKey !== "undefined" && activePlayerKey && await Figur.speichern(activePlayerKey, f)) { toastZeigen("✨ Als Avatar gespeichert!"); klang2("party"); try { Figur.menuScheibe(); } catch (x) { } } };
             m.querySelector("[data-fertig]").onclick = () => {
                 merke(); o.look = Object.assign({}, L); $("mh-modal").innerHTML = "";
                 const alt = elVon(o); if (alt) { const neu = objEl(o); neu.classList.add("gewaehlt", "platsch"); neu.dataset.emo = "lacht"; alt.replaceWith(neu); setTimeout(() => { neu.dataset.emo = "froh"; }, 1500); }

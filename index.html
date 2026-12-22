@@ -1893,23 +1893,9 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
             <div id="view-edit-player" class="view hidden space-y-4">
                 <button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('family-hub')">Abbrechen</button>
                 <div class="glass-card p-5 space-y-4">
-                    <!-- AVATAR TEST-BEREICH -->
-                    <div class="flex flex-col items-center bg-white/5 p-4 rounded-xl mb-4 border border-white/5">
-                        <p class="text-xs font-bold text-gray-400 mb-2">Avatar anpassen</p>
-
-                        <!-- Das ist dein SVG. Später ersetzt du das durch deinen Canva-Code -->
-
-                        <img src="img_avatar/junge_koch.png" alt="Spieler Avatar" class="avatar-bild">
-
-                        <!-- Buttons zum Ändern der Farbe -->
-                        <div class="flex gap-3 mt-4">
-                            <button type="button" aria-label="T-Shirt rot" onclick="changeShirtColor('#f43f5e')"
-                                class="w-8 h-8 rounded-full bg-rose-500 shadow-md border-2 border-white/20 hover:scale-110 transition-transform"></button>
-                            <button type="button" aria-label="T-Shirt blau" onclick="changeShirtColor('#3b82f6')"
-                                class="w-8 h-8 rounded-full bg-blue-500 shadow-md border-2 border-white/20 hover:scale-110 transition-transform"></button>
-                            <button type="button" aria-label="T-Shirt grün" onclick="changeShirtColor('#10b981')"
-                                class="w-8 h-8 rounded-full bg-emerald-500 shadow-md border-2 border-white/20 hover:scale-110 transition-transform"></button>
-                        </div>
+                    <div class="flex flex-col items-center bg-white/5 p-4 rounded-xl mb-2 border border-white/5">
+                        <p class="text-xs font-bold text-gray-400 mb-2">🧒 Avatar</p>
+                        <div id="edit-figur-box" class="w-full"></div>
                     </div>
                     <h2 class="text-xl font-black text-emerald-400">✏️ Spieler bearbeiten</h2>
                     <div>
@@ -2857,7 +2843,8 @@ VIEW: QUIZ SETUP
     <script src="confetti.js?v=1"></script>
     <script src="app-config.js?v=13.26"></script>
     <script src="app-ui.js?v=9.5"></script>
-    <script src="family-dashboard.js?v=11.53"></script>
+    <script src="figur.js?v=1"></script>
+    <script src="family-dashboard.js?v=11.54"></script>
     <script src="dev-admin.js?v=1.8"></script>
     <script src="ui-common.js?v=9.6"></script>
     <script src="ki-coach.js?v=1.1"></script>
@@ -2887,7 +2874,7 @@ VIEW: QUIZ SETUP
     <script src="lernzeit.js?v=15"></script>
     <script src="lernraum.js?v=8"></script>
     <script src="eddi-run.js?v=3"></script>
-    <script src="mein-haus.js?v=28"></script>
+    <script src="mein-haus.js?v=29"></script>
     <script src="kopf-duell.js?v=5"></script>
     <script src="kopf-arena.js?v=6"></script>
     <script src="bingo.js?v=12"></script>
@@ -2897,7 +2884,7 @@ VIEW: QUIZ SETUP
     <script src="klassenarbeit.js?v=2"></script>
     <script src="lobby-avatar.js?v=11.1"></script>
     <script src="duell-runden.js?v=1"></script>
-    <script src="eltern-bereich.js?v=18"></script>
+    <script src="eltern-bereich.js?v=19"></script>
     <script src="startseite.js?v=3"></script>
     <script src="konto-loeschen.js?v=8.8"></script>
     <script src="email-bestaetigung.js?v=8.8"></script>

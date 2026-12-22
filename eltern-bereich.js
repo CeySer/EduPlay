@@ -83,6 +83,11 @@
         if (p && p.discColor) return p.discColor;
         return typeof colorForPlayer === 'function' ? colorForPlayer(k) : '#6366f1';
     }
+    function ava(k, p) {
+        const mitFigur = p && p.figur && window.Figur;
+        if (mitFigur) Figur.css();
+        return `<div class="eb-ava${mitFigur ? " fg-scheibe" : ""}" style="background:${h(farbe(k, p))}">${mitFigur ? Figur.kopf(p.figur) : h(kuerzel(p))}</div>`;
+    }
     function kuerzel(p) { return typeof initialsFor === 'function' ? initialsFor(p.name || '?') : (p.name || '?').slice(0, 2); }
     function klasse(p) { const g = typeof playerGrade === 'function' ? playerGrade(p) : null; return g ? 'Klasse ' + g : ''; }
 
@@ -744,7 +749,7 @@
             const zaehl = c => auf.filter(a => a.st.code === c).length;
             const erl = auf.filter(a => a.st.code === 'erledigt' && (a.st.fertigAm ? tag(a.st.fertigAm) === heute : a.tag === heute)).length;
             html += `<div class="eb-card eb-klick" onclick="ebKind('${js(k)}')">
-                <div class="eb-row"><div class="eb-ava" style="background:${h(farbe(k, p))}">${h(kuerzel(p))}</div>
+                <div class="eb-row">${ava(k, p)}
                 <div class="eb-sp"><b>${h(p.name)}</b> <span class="eb-sub">${klasse(p) ? '· ' + klasse(p) : ''}</span><div class="eb-sub">${h(aktivText(p))}</div></div>
                 <span class="eb-amp" title="${h(ampTxt)}" style="background:${farbeAmp}"></span></div>
                 <div class="eb-row" style="margin-top:10px"><div class="eb-sp eb-bar ${ziel && s >= ziel * 60 ? 'eb-gruen' : ''}"><i style="width:${pct}%"></i></div>
@@ -819,7 +824,7 @@
         if (!p) { EB.tab = 'uebersicht'; return renderUebersicht(); }
         const lv = typeof getLevelInfo === 'function' ? getLevelInfo(p.xp || 0) : null;
         let html = `<button class="eb-mini" style="margin-top:6px" onclick="ebTab('uebersicht')">‹ Übersicht</button>
-            <div class="eb-row" style="margin-top:10px"><div class="eb-ava" style="background:${h(farbe(k, p))}">${h(kuerzel(p))}</div>
+            <div class="eb-row" style="margin-top:10px">${ava(k, p)}
             <div class="eb-sp"><h1>${h(p.name)}</h1><div class="eb-sub">${[klasse(p), lv ? lv.current.icon + ' ' + lv.current.name : '', (p.coins || 0) + ' Coins'].filter(Boolean).join(' · ')}</div></div>
             <button class="eb-mini" onclick="ebWizard(null,'${js(k)}')">＋ Aufgabe</button></div>
             <button class="eb-btn eb-sek" style="margin-top:10px" onclick="ebStatistik('${js(k)}')">📊 Ganze Statistik: Lernzeit, Tests, Kurse, Stärken &amp; Schwächen</button>`;
@@ -946,7 +951,7 @@
             const p = d[k];
             const lv = typeof getLevelInfo === 'function' ? getLevelInfo(p.xp || 0) : null;
             const letzte = (p.redeemedRewards || [])[0];
-            html += `<div class="eb-card"><div class="eb-row"><div class="eb-ava" style="background:${h(farbe(k, p))}">${h(kuerzel(p))}</div>
+            html += `<div class="eb-card"><div class="eb-row">${ava(k, p)}
                 <div class="eb-sp"><b>${h(p.name)}</b><div class="eb-sub">${lv ? lv.current.icon + ' ' + h(lv.current.name) : ''}${letzte ? ' · zuletzt: ' + h(letzte.name) : ''}</div></div><b>${p.coins || 0} 🪙</b></div>
                 <button class="eb-mini" style="margin-top:8px" onclick="ebCoinsSchenken('${js(k)}')">🎁 Coins schenken</button></div>`;
         });
@@ -1130,7 +1135,7 @@
             body = WIZ_TYPEN.map(t => `<div class="eb-opt ${(t[0] === 'vraetsel' ? (w.typ === 'raetsel' && w.rrFach === 'en') : t[0] === 'draetsel' ? (w.typ === 'raetsel' && w.rrFach === 'de') : t[0] === 'raetsel' ? (w.typ === 'raetsel' && (w.rrFach || 'mathe') === 'mathe') : w.typ === t[0]) ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
         } else if (w.schritt === 2) {
             body = `<div class="eb-sub" style="margin-top:0">${multi ? 'Mehrere möglich.' : 'Ein Kind – Themen und Lektionen richten sich nach der Klasse.'}</div>` +
-                ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')"><div class="eb-ava" style="background:${h(farbe(k, d[k]))}">${h(kuerzel(d[k]))}</div><div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');
+                ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')">${ava(k, d[k])}<div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');
         } else {
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' || w.typ === 'lern' ? '' : coinsWahl();
             if (w.typ === 'lern') body += lernAuswahlHtml(w, d[w.kinder[0]]);

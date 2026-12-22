@@ -283,6 +283,7 @@ auth.createUserWithEmailAndPassword(e, p)
         <div class="player-coins"><span class="coin-icon">🪙</span> ${p.coins || 0}</div>
         <div class="player-meta"><span class="dot ${act.dot}"></span>${esc(act.text)}</div>
     `;
+            if (p.figur && window.Figur) Figur.scheibe(btn.querySelector(".player-disc"), p);
             btn.onclick = () => selectProfile(key);
             wrap.appendChild(btn);
 
@@ -628,7 +629,9 @@ auth.createUserWithEmailAndPassword(e, p)
                 const farbe = currentPlayer.discColor || (currentPlayer.isGuest ? GUEST_COLOR : colorForPlayer(key));
                 disc.style.background = farbe;
                 disc.style.color = "#0b1020";
+                disc.classList.remove("fg-scheibe");
             }
+            if (window.Figur) Figur.menuScheibe();
             renderPendingTestCard();
             if (typeof renderPendingLessonCard === "function") renderPendingLessonCard();
             if (typeof renderPendingKursCard === "function") renderPendingKursCard();
@@ -4603,6 +4606,7 @@ auth.createUserWithEmailAndPassword(e, p)
             const hint = document.getElementById("edit-player-hint");
             if (hint) hint.classList.add("hidden");
             updateAgePreview();
+            if (window.Figur) Figur.editBereich(key);
             switchView('edit-player');
         }
 
@@ -4638,11 +4642,17 @@ auth.createUserWithEmailAndPassword(e, p)
                     "-")
             };
             if (editingPlayerColor) update.discColor = editingPlayerColor;
+            const neueFigur = window.Figur ? Figur.editErgebnis() : undefined;
+            if (neueFigur) update.figur = neueFigur;
             try {
+                const dbUpdate = Object.assign({}, update);
+                if (neueFigur === null) dbUpdate.figur = firebase.firestore.FieldValue.delete();
                 await db.collection("parents").doc(currentParentUser.uid)
-                    .collection("profiles").doc(key).update(update);
+                    .collection("profiles").doc(key).update(dbUpdate);
                 Object.assign(ALL_PROFILES[key], update);
                 if (activePlayerKey === key && currentPlayer) Object.assign(currentPlayer, update);
+                if (neueFigur === null) { delete ALL_PROFILES[key].figur; if (activePlayerKey === key && currentPlayer) delete currentPlayer.figur; }
+                if (activePlayerKey === key && window.Figur) { const d = document.getElementById("menu-avatar-disc"); if (d && currentPlayer && currentPlayer.figur) Figur.scheibe(d, currentPlayer); }
                 showToast("Änderungen gespeichert!", "success");
                 renderFamilyHub();
                 switchView('family-hub');

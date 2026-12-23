@@ -1,11 +1,13 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "de.eduplayhub.app",
       "sha256_cert_fingerprints": [
-        "7A:12:40:3E:48:66:09:1B:8E:36:09:29:7F:BB:E3:9E:0F:AB:50:FC:A6:09:F5:A2:D3:21:AB:19:3B:56:26:0D"
+        "62:CF:B5:61:D6:A8:F2:D7:6D:C6:D0:83:F7:77:EB:B8:B1:55:D6:1A:79:92:F0:82:BE:A0:DE:58:78:2F:79:31"
       ]
     }
   }

@@ -3463,12 +3463,12 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "bild", gruppe: "wand", name: "Bild", art: "bild", kat: "wand", w: 130, h: 102, preis: 25 },
         { id: "uhr", gruppe: "wand", name: "Wanduhr", art: "uhr", kat: "wand", w: 80, h: 80, preis: 30 },
         { id: "sterne", gruppe: "wand", name: "Sternen-Mobile", art: "sterne", kat: "wand", w: 110, h: 90, preis: 25 },
-        { id: "kuehlschrank", schalt: true, startAus: true, gruppe: "kueche", name: "Kühlschrank", art: "kuehlschrank", stoff: "weiss", kat: "boden", w: 130, h: 260, preis: 0 },
-        { id: "herd", schalt: true, gruppe: "kueche", name: "Herd", art: "herd", kat: "boden", w: 140, h: 170, preis: 0 },
-        { id: "spuele", schalt: true, startAus: true, gruppe: "kueche", name: "Spüle", art: "spuele", stoff: "mint", kat: "boden", w: 190, h: 168, preis: 0 },
+        { id: "kuehlschrank", schalt: true, startAus: true, gruppe: "kueche", name: "Kühlschrank", art: "kuehlschrank", stoff: "weiss", kat: "boden", w: 130, h: 260, preis: 90 },
+        { id: "herd", schalt: true, gruppe: "kueche", name: "Herd", art: "herd", kat: "boden", w: 140, h: 170, preis: 80 },
+        { id: "spuele", schalt: true, startAus: true, gruppe: "kueche", name: "Spüle", art: "spuele", stoff: "mint", kat: "boden", w: 190, h: 168, preis: 80 },
         { id: "haengeschrank", schalt: true, startAus: true, gruppe: "kueche", name: "Hängeschrank", art: "haengeschrank", stoff: "mint", kat: "wand", w: 190, h: 100, preis: 60 },
-        { id: "esstisch", gruppe: "tische", name: "Esstisch", art: "esstisch", kat: "boden", w: 210, h: 118, preis: 0 },
-        { id: "stuhl", gruppe: "kueche", name: "Stuhl", art: "stuhl", kat: "boden", w: 80, h: 146, preis: 0 },
+        { id: "esstisch", gruppe: "tische", name: "Esstisch", art: "esstisch", kat: "boden", w: 210, h: 118, preis: 60 },
+        { id: "stuhl", gruppe: "kueche", name: "Stuhl", art: "stuhl", kat: "boden", w: 80, h: 146, preis: 25 },
         { id: "obst", gruppe: "kueche", name: "Obstschale", art: "obst", kat: "deko", w: 90, h: 54, preis: 20, mass: 0.7 },
         { id: "kaffee", schalt: true, startAus: true, gruppe: "kueche", name: "Kaffeemaschine", art: "kaffee", kat: "deko", w: 66, h: 88, preis: 35, mass: 1.0 },
         { id: "bett_blau", variante: true, gruppe: "betten", name: "Bett Blau", art: "bett", stoff: "blau", kat: "boden", w: 280, h: 152, preis: 150 },
@@ -3760,7 +3760,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "countdown", aktion: true, dauer: 3300, fx: "konfetti", fxPos: [0.5, 0.4], fxVerz: 2100, klang: "countdown", gruppe: "silvester", name: "Countdown-Uhr", art: "countdown", kat: "wand", w: 160, h: 108, preis: 40 },
         { id: "gluecksschwein", aktion: true, dauer: 1100, klang: "oink", gruppe: "silvester", name: "Glücksschwein", art: "gluecksschwein", kat: "deko", w: 100, h: 84, preis: 20, mass: 0.8 },
         { id: "kleeblatt", aktion: true, dauer: 1050, fx: "sterne", fxPos: [0.5, 0.3], fxVerz: 400, klang: "pling", gruppe: "silvester", name: "Glücksklee", art: "kleeblatt", kat: "deko", w: 70, h: 90, preis: 15, mass: 0.75 },
-        { id: "lichtschalter", gruppe: "licht", name: "Lichtschalter (alle Lampen)", art: "lichtschalter", kat: "wand", w: 46, h: 66, preis: 0 },
+        { id: "lichtschalter", gruppe: "licht", name: "Lichtschalter (alle Lampen)", art: "lichtschalter", kat: "wand", w: 46, h: 66, preis: 15 },
         { id: "mondsonne", tagnacht: 2, gruppe: "garten", name: "Sonne & Mond (Tag/Nacht)", art: "mondsonne", kat: "wand", w: 110, h: 110, preis: 0 },
         { id: "ladentuer", schalt: true, aktion: true, dauer: 1000, klang: "dingdong", gruppe: "laden", name: "Ladentür", art: "ladentuer", kat: "boden", w: 140, h: 290, preis: 40 },
         { id: "schaufenster", gruppe: "laden", name: "Schaufenster", art: "schaufenster", kat: "wand", w: 320, h: 210, preis: 60 },
@@ -3946,25 +3946,25 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
     // ---------------- Tapeten & Böden ----------------
     const TAPETEN = [
         { id: "creme", name: "Creme", preis: 0, bg: "#f6ead7", p: "" , g: 40 },
-        { id: "kacheln", name: "Kacheln", preis: 0, bg: "#f2f6f8", g: 44, p: `<rect x="0" y="0" width="44" height="44" fill="none" stroke="#d6e0e6" stroke-width="3"/>` },
+        { id: "kacheln", name: "Kacheln", preis: 40, bg: "#f2f6f8", g: 44, p: `<rect x="0" y="0" width="44" height="44" fill="none" stroke="#d6e0e6" stroke-width="3"/>` },
         { id: "streifen", name: "Streifen Mint", preis: 30, bg: "#dcf2e8", g: 48, p: `<rect x="0" y="0" width="16" height="48" fill="#c4e8d8"/>` },
         { id: "punkte", name: "Punkte Rosa", preis: 30, bg: "#fde6ee", g: 40, p: `<circle cx="10" cy="10" r="5" fill="#f6c3d5"/><circle cx="30" cy="30" r="5" fill="#f6c3d5"/>` },
         { id: "blumen", name: "Blümchen", preis: 40, bg: "#e4eefc", g: 60, p: `<g fill="#c5d7f6"><circle cx="15" cy="9" r="5"/><circle cx="21" cy="15" r="5"/><circle cx="15" cy="21" r="5"/><circle cx="9" cy="15" r="5"/></g><circle cx="15" cy="15" r="3.5" fill="#ffd56b"/><g fill="#c5d7f6" transform="translate(30 30)"><circle cx="15" cy="9" r="5"/><circle cx="21" cy="15" r="5"/><circle cx="15" cy="21" r="5"/><circle cx="9" cy="15" r="5"/></g><circle cx="45" cy="45" r="3.5" fill="#ffd56b"/>` },
         { id: "karo", name: "Karo Gelb", preis: 30, bg: "#fff3cf", g: 40, p: `<path d="M0 0 H40 M0 0 V40" stroke="#f5dc92" stroke-width="6"/>` },
         { id: "nacht", name: "Sternennacht", preis: 60, bg: "#2f3a6b", g: 90, p: `<path d="M20 14 l3 6 l6 1 l-5 4 l2 6 l-6 -3 l-6 3 l2 -6 l-5 -4 l6 -1Z" fill="#ffd86b"/><circle cx="64" cy="30" r="2.2" fill="#fff"/><circle cx="40" cy="64" r="1.8" fill="#fff"/><path d="M70 60 l2 4 l4 1 l-3 3 l1 4 l-4 -2 l-4 2 l1 -4 l-3 -3 l4 -1Z" fill="#ffd86b" opacity=".8"/>` },
-        { id: "himmel", name: "Himmel", preis: 0, bg: "#9fd8f7", verlauf: ["#7cc8f2", "#d8f1fd"], ohneLeiste: true, g: 520, gh: 400, p: `<g fill="#fff" opacity=".9"><path d="M60 110 q0 -26 26 -26 q10 -20 34 -10 q24 -4 24 20 q18 4 14 16Z"/><path d="M330 60 q0 -18 18 -18 q8 -14 24 -6 q18 -2 16 14 q12 2 10 10Z"/><path d="M250 220 q0 -14 14 -14 q6 -12 20 -6 q14 0 12 12 q8 2 8 8Z" opacity=".7"/></g>` },
-        { id: "fliesen_bad", name: "Badfliesen", preis: 0, bg: "#dff0fb", g: 40, p: `<rect width="40" height="40" fill="none" stroke="#b8dcf3" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#b8dcf3"/>` },
+        { id: "himmel", name: "Himmel", preis: 40, bg: "#9fd8f7", verlauf: ["#7cc8f2", "#d8f1fd"], ohneLeiste: true, g: 520, gh: 400, p: `<g fill="#fff" opacity=".9"><path d="M60 110 q0 -26 26 -26 q10 -20 34 -10 q24 -4 24 20 q18 4 14 16Z"/><path d="M330 60 q0 -18 18 -18 q8 -14 24 -6 q18 -2 16 14 q12 2 10 10Z"/><path d="M250 220 q0 -14 14 -14 q6 -12 20 -6 q14 0 12 12 q8 2 8 8Z" opacity=".7"/></g>` },
+        { id: "fliesen_bad", name: "Badfliesen", preis: 40, bg: "#dff0fb", g: 40, p: `<rect width="40" height="40" fill="none" stroke="#b8dcf3" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="#b8dcf3"/>` },
         { id: "regenbogen", name: "Regenbogen", preis: 50, bg: "#fff6fa", g: 120, p: `<rect y="0" width="120" height="14" fill="#ffd6df"/><rect y="20" width="120" height="14" fill="#ffe8c2"/><rect y="40" width="120" height="14" fill="#fff4b8"/><rect y="60" width="120" height="14" fill="#d6f3df"/><rect y="80" width="120" height="14" fill="#d6e6fb"/><rect y="100" width="120" height="14" fill="#e6dcfb"/>` },
         { id: "herzen", name: "Herzchen", preis: 40, bg: "#fff0f5", g: 56, p: `<path d="M14 22 C 4 15 5 6 11 6 C 13 6 14 8 14 9 C 14 8 15 6 17 6 C 23 6 24 15 14 22Z" fill="#f9c4d6"/><path d="M42 50 C 32 43 33 34 39 34 C 41 34 42 36 42 37 C 42 36 43 34 45 34 C 51 34 52 43 42 50Z" fill="#d9ccfb"/>` },
-        { id: "halle", name: "Turnhalle", preis: 0, bg: "#f3ead8", g: 200, gh: 400, p: `<rect y="300" width="200" height="10" fill="#e66a6a" opacity=".55"/><rect y="320" width="200" height="6" fill="#5b8def" opacity=".55"/>` },
-        { id: "beton", name: "Beton", preis: 0, bg: "#c9ccd1", g: 120, gh: 80, p: `<circle cx="20" cy="20" r="3" fill="#b4b8be"/><circle cx="80" cy="56" r="3" fill="#b4b8be"/><path d="M0 79 H120 M60 0 V80" stroke="#bcc0c6" stroke-width="2"/>` },
-        { id: "ziegel", name: "Ziegel", preis: 0, bg: "#c9765a", g: 80, gh: 40, p: `<path d="M0 0 H80 M0 20 H80 M40 0 V20 M0 20 V40 M80 20 V40" stroke="#e8c4b2" stroke-width="3"/>` },
-        { id: "tuerkis", name: "Türkis-Fliesen", preis: 0, bg: "#bfeaf0", g: 36, p: `<rect width="36" height="36" fill="none" stroke="#97d8e2" stroke-width="3"/>` },
-        { id: "noten", name: "Musiknoten", preis: 0, bg: "#efe7fb", g: 120, p: `<text x="14" y="40" font-size="30" fill="#d4c6f3">♪</text><text x="70" y="96" font-size="30" fill="#d4c6f3">♫</text>` },
-        { id: "weltall", name: "Weltall", preis: 0, bg: "#141b3f", g: 220, gh: 200, p: `<circle cx="30" cy="40" r="2" fill="#fff"/><circle cx="120" cy="20" r="1.5" fill="#fff"/><circle cx="180" cy="90" r="2" fill="#ffe07a"/><circle cx="70" cy="140" r="1.5" fill="#fff"/><circle cx="150" cy="170" r="2.5" fill="#cfe0ff"/><path d="M96 100 l3 6 l6 1 l-5 4 l2 6 l-6 -3 l-6 3 l2 -6 l-5 -4 l6 -1Z" fill="#ffe07a"/>` },
-        { id: "schloss", name: "Schlossmauer", preis: 0, bg: "#f3d6e0", g: 100, gh: 50, p: `<path d="M0 0 H100 M0 25 H100 M50 0 V25 M0 25 V50 M100 25 V50" stroke="#e5b8c8" stroke-width="3"/>` },
-        { id: "baeckerei", name: "Bäckerei", preis: 0, bg: "#fbeedd", g: 60, p: `<rect width="60" height="60" fill="none" stroke="#f0d6b4" stroke-width="3"/><circle cx="30" cy="30" r="4" fill="#f0d6b4"/>` },
-        { id: "arcade", name: "Spielhalle", preis: 0, bg: "#3b2f74", g: 160, p: `<path d="M24 22 l5 10 l11 2 l-8 8 l2 11 l-10 -5 l-10 5 l2 -11 l-8 -8 l11 -2Z" fill="#ffcf3f" opacity=".45"/><circle cx="110" cy="40" r="9" fill="none" stroke="#ef8fb0" stroke-width="4" opacity=".5"/><path d="M60 110 l12 -12 l12 12 l12 -12 l12 12" stroke="#7cc4b0" stroke-width="4" fill="none" opacity=".5"/><circle cx="20" cy="130" r="4" fill="#9fd8f7" opacity=".5"/><path d="M130 110 l8 14 h-16Z" fill="#f2906c" opacity=".45"/>` },
+        { id: "halle", name: "Turnhalle", preis: 40, bg: "#f3ead8", g: 200, gh: 400, p: `<rect y="300" width="200" height="10" fill="#e66a6a" opacity=".55"/><rect y="320" width="200" height="6" fill="#5b8def" opacity=".55"/>` },
+        { id: "beton", name: "Beton", preis: 40, bg: "#c9ccd1", g: 120, gh: 80, p: `<circle cx="20" cy="20" r="3" fill="#b4b8be"/><circle cx="80" cy="56" r="3" fill="#b4b8be"/><path d="M0 79 H120 M60 0 V80" stroke="#bcc0c6" stroke-width="2"/>` },
+        { id: "ziegel", name: "Ziegel", preis: 40, bg: "#c9765a", g: 80, gh: 40, p: `<path d="M0 0 H80 M0 20 H80 M40 0 V20 M0 20 V40 M80 20 V40" stroke="#e8c4b2" stroke-width="3"/>` },
+        { id: "tuerkis", name: "Türkis-Fliesen", preis: 40, bg: "#bfeaf0", g: 36, p: `<rect width="36" height="36" fill="none" stroke="#97d8e2" stroke-width="3"/>` },
+        { id: "noten", name: "Musiknoten", preis: 40, bg: "#efe7fb", g: 120, p: `<text x="14" y="40" font-size="30" fill="#d4c6f3">♪</text><text x="70" y="96" font-size="30" fill="#d4c6f3">♫</text>` },
+        { id: "weltall", name: "Weltall", preis: 40, bg: "#141b3f", g: 220, gh: 200, p: `<circle cx="30" cy="40" r="2" fill="#fff"/><circle cx="120" cy="20" r="1.5" fill="#fff"/><circle cx="180" cy="90" r="2" fill="#ffe07a"/><circle cx="70" cy="140" r="1.5" fill="#fff"/><circle cx="150" cy="170" r="2.5" fill="#cfe0ff"/><path d="M96 100 l3 6 l6 1 l-5 4 l2 6 l-6 -3 l-6 3 l2 -6 l-5 -4 l6 -1Z" fill="#ffe07a"/>` },
+        { id: "schloss", name: "Schlossmauer", preis: 40, bg: "#f3d6e0", g: 100, gh: 50, p: `<path d="M0 0 H100 M0 25 H100 M50 0 V25 M0 25 V50 M100 25 V50" stroke="#e5b8c8" stroke-width="3"/>` },
+        { id: "baeckerei", name: "Bäckerei", preis: 40, bg: "#fbeedd", g: 60, p: `<rect width="60" height="60" fill="none" stroke="#f0d6b4" stroke-width="3"/><circle cx="30" cy="30" r="4" fill="#f0d6b4"/>` },
+        { id: "arcade", name: "Spielhalle", preis: 40, bg: "#3b2f74", g: 160, p: `<path d="M24 22 l5 10 l11 2 l-8 8 l2 11 l-10 -5 l-10 5 l2 -11 l-8 -8 l11 -2Z" fill="#ffcf3f" opacity=".45"/><circle cx="110" cy="40" r="9" fill="none" stroke="#ef8fb0" stroke-width="4" opacity=".5"/><path d="M60 110 l12 -12 l12 12 l12 -12 l12 12" stroke="#7cc4b0" stroke-width="4" fill="none" opacity=".5"/><circle cx="20" cy="130" r="4" fill="#9fd8f7" opacity=".5"/><path d="M130 110 l8 14 h-16Z" fill="#f2906c" opacity=".45"/>` },
         { id: "grusel", name: "Gruselnacht", preis: 40, bg: "#3a2a5a", g: 200, p: `<path d="M156 30 a10 10 0 1 0 7 17 a8 8 0 1 1 -7 -17Z" fill="#ffe07a" opacity=".35"/><path d="M40 60 q-10 -10 -22 -2 q8 2 6 8 q6 -4 10 2 q2 -6 6 -8 q4 2 6 8 q4 -6 10 -2 q-2 -6 6 -8 q-12 -8 -22 2Z" fill="#1d1430" opacity=".7"/><path d="M120 140 q-6 -6 -14 -1 q5 1 4 5 q4 -3 6 1 q1 -4 4 -5 q3 1 4 5 q2 -4 6 -1 q-1 -4 4 -5 q-8 -5 -14 1Z" fill="#1d1430" opacity=".6"/><circle cx="30" cy="160" r="2" fill="#fff" opacity=".6"/><circle cx="90" cy="100" r="1.6" fill="#fff" opacity=".6"/><circle cx="180" cy="120" r="2" fill="#fff" opacity=".6"/>` },
         { id: "silvesternacht", name: "Silvesternacht", preis: 40, bg: "#1c2452", g: 180, p: `<path d="M40 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3Z" fill="#ffcf3f" opacity=".7"/><path d="M130 110 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2Z" fill="#ef8fb0" opacity=".7"/><circle cx="100" cy="30" r="2" fill="#fff" opacity=".7"/><circle cx="20" cy="130" r="2.4" fill="#7cc4b0" opacity=".7"/><circle cx="160" cy="160" r="1.8" fill="#ffcf3f" opacity=".7"/><path d="M70 150 q6 -10 12 0" stroke="#8f7cf0" stroke-width="2.5" fill="none" opacity=".6"/>` },
         { id: "donut", name: "Donut-Streusel", preis: 40, bg: "#ffe3ee", g: 90, p: `${[[12, 14, "#e66a6a", 30], [50, 10, "#5b8def", 120], [74, 40, "#ffcf3f", 60], [30, 52, "#58b487", 150], [60, 76, "#8f7cf0", 20], [14, 80, "#fff", 90]].map(([x, y, f, r]) => `<rect x="${x}" y="${y}" width="12" height="4" rx="2" fill="${f}" transform="rotate(${r} ${x + 6} ${y + 2})"/>`).join("")}` },
@@ -3984,19 +3984,19 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
     ];
     const BOEDEN = [
         { id: "dielen", name: "Dielen hell", preis: 0, bg: "#e2b98a", g: 120, gh: 34, p: `<rect y="31" width="120" height="3" fill="#c99b6a"/><rect x="58" y="0" width="3" height="34" fill="#c99b6a"/>` },
-        { id: "schach", name: "Schachbrett", preis: 0, bg: "#f4f1ea", g: 60, p: `<rect width="30" height="30" fill="#4a4d5a"/><rect x="30" y="30" width="30" height="30" fill="#4a4d5a"/>` },
+        { id: "schach", name: "Schachbrett", preis: 40, bg: "#f4f1ea", g: 60, p: `<rect width="30" height="30" fill="#4a4d5a"/><rect x="30" y="30" width="30" height="30" fill="#4a4d5a"/>` },
         { id: "dunkel", name: "Dielen dunkel", preis: 40, bg: "#9c6a44", g: 120, gh: 34, p: `<rect y="31" width="120" height="3" fill="#7e5233"/><rect x="58" y="0" width="3" height="34" fill="#7e5233"/>` },
         { id: "terrakotta", name: "Terrakotta", preis: 40, bg: "#d98b6a", g: 50, p: `<path d="M0 0 H50 M0 0 V50" stroke="#c4704f" stroke-width="4"/>` },
-        { id: "wiese", name: "Wiese", preis: 0, bg: "#7cc85a", g: 90, p: `<path d="M10 30 l3 -10 l3 10 M50 60 l3 -10 l3 10 M70 20 l3 -10 l3 10 M30 82 l3 -10 l3 10" stroke="#5fae42" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="80" cy="70" r="3" fill="#fffaf0"/><circle cx="24" cy="50" r="3" fill="#ffcf3f"/>` },
-        { id: "fliesen_blau", name: "Blaue Fliesen", preis: 0, bg: "#9fc7ee", g: 48, p: `<path d="M0 0 H48 M0 0 V48" stroke="#7faedd" stroke-width="4"/>` },
+        { id: "wiese", name: "Wiese", preis: 40, bg: "#7cc85a", g: 90, p: `<path d="M10 30 l3 -10 l3 10 M50 60 l3 -10 l3 10 M70 20 l3 -10 l3 10 M30 82 l3 -10 l3 10" stroke="#5fae42" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="80" cy="70" r="3" fill="#fffaf0"/><circle cx="24" cy="50" r="3" fill="#ffcf3f"/>` },
+        { id: "fliesen_blau", name: "Blaue Fliesen", preis: 40, bg: "#9fc7ee", g: 48, p: `<path d="M0 0 H48 M0 0 V48" stroke="#7faedd" stroke-width="4"/>` },
         { id: "pflaster", name: "Pflaster", preis: 40, bg: "#c9c3bb", g: 60, gh: 30, p: `<rect x="1" y="1" width="28" height="13" rx="3" fill="#d8d2ca"/><rect x="31" y="1" width="28" height="13" rx="3" fill="#bdb6ad"/><rect x="16" y="16" width="28" height="13" rx="3" fill="#d1cac1"/>` },
-        { id: "hallenboden", name: "Hallenboden", preis: 0, bg: "#e2b98a", g: 300, gh: 240, p: `<path d="M0 60 H300" stroke="#e66a6a" stroke-width="5"/><path d="M0 150 H300" stroke="#5b8def" stroke-width="5"/><rect y="0" width="300" height="2" fill="#c99b6a"/>` },
-        { id: "sportmatte", name: "Sportmatte", preis: 0, bg: "#7ea8f6", g: 80, gh: 40, p: `<path d="M0 0 H80 M40 0 V40" stroke="#6b95e0" stroke-width="3"/>` },
-        { id: "betonboden", name: "Betonboden", preis: 0, bg: "#9aa0a8", g: 100, p: `<circle cx="30" cy="40" r="3" fill="#8a9098"/><path d="M0 0 H100" stroke="#8a9098" stroke-width="2"/>` },
-        { id: "fliesen_weiss", name: "Weiße Fliesen", preis: 0, bg: "#f6f8fa", g: 50, p: `<path d="M0 0 H50 M0 0 V50" stroke="#dde3e8" stroke-width="3"/>` },
-        { id: "metall", name: "Metallboden", preis: 0, bg: "#8f98a6", g: 60, p: `<path d="M10 10 l10 10 M40 10 l10 10 M10 40 l10 10 M40 40 l10 10" stroke="#a9b1bd" stroke-width="3"/><path d="M0 0 H60" stroke="#7b8492" stroke-width="2"/>` },
-        { id: "marmor", name: "Marmor Rosa", preis: 0, bg: "#fbeaf0", g: 80, p: `<rect width="40" height="40" fill="#f3d3df"/><rect x="40" y="40" width="40" height="40" fill="#f3d3df"/>` },
-        { id: "arcadeboden", name: "Spielhallen-Teppich", preis: 0, bg: "#24306b", g: 90, p: `<circle cx="16" cy="18" r="5" fill="#ef8fb0" opacity=".6"/><path d="M50 10 l8 14 h-16Z" fill="#ffcf3f" opacity=".6"/><path d="M14 60 q8 -10 16 0 q8 10 16 0" stroke="#7cc4b0" stroke-width="3" fill="none" opacity=".6"/><rect x="62" y="56" width="10" height="10" fill="#8f7cf0" opacity=".7" transform="rotate(20 67 61)"/>` },
+        { id: "hallenboden", name: "Hallenboden", preis: 40, bg: "#e2b98a", g: 300, gh: 240, p: `<path d="M0 60 H300" stroke="#e66a6a" stroke-width="5"/><path d="M0 150 H300" stroke="#5b8def" stroke-width="5"/><rect y="0" width="300" height="2" fill="#c99b6a"/>` },
+        { id: "sportmatte", name: "Sportmatte", preis: 40, bg: "#7ea8f6", g: 80, gh: 40, p: `<path d="M0 0 H80 M40 0 V40" stroke="#6b95e0" stroke-width="3"/>` },
+        { id: "betonboden", name: "Betonboden", preis: 40, bg: "#9aa0a8", g: 100, p: `<circle cx="30" cy="40" r="3" fill="#8a9098"/><path d="M0 0 H100" stroke="#8a9098" stroke-width="2"/>` },
+        { id: "fliesen_weiss", name: "Weiße Fliesen", preis: 40, bg: "#f6f8fa", g: 50, p: `<path d="M0 0 H50 M0 0 V50" stroke="#dde3e8" stroke-width="3"/>` },
+        { id: "metall", name: "Metallboden", preis: 40, bg: "#8f98a6", g: 60, p: `<path d="M10 10 l10 10 M40 10 l10 10 M10 40 l10 10 M40 40 l10 10" stroke="#a9b1bd" stroke-width="3"/><path d="M0 0 H60" stroke="#7b8492" stroke-width="2"/>` },
+        { id: "marmor", name: "Marmor Rosa", preis: 40, bg: "#fbeaf0", g: 80, p: `<rect width="40" height="40" fill="#f3d3df"/><rect x="40" y="40" width="40" height="40" fill="#f3d3df"/>` },
+        { id: "arcadeboden", name: "Spielhallen-Teppich", preis: 40, bg: "#24306b", g: 90, p: `<circle cx="16" cy="18" r="5" fill="#ef8fb0" opacity=".6"/><path d="M50 10 l8 14 h-16Z" fill="#ffcf3f" opacity=".6"/><path d="M14 60 q8 -10 16 0 q8 10 16 0" stroke="#7cc4b0" stroke-width="3" fill="none" opacity=".6"/><rect x="62" y="56" width="10" height="10" fill="#8f7cf0" opacity=".7" transform="rotate(20 67 61)"/>` },
         { id: "spinnenteppich", name: "Grusel-Teppich", preis: 40, bg: "#4a3b5c", g: 110, p: `<g stroke="#f2906c" stroke-width="2" fill="none" opacity=".55"><path d="M55 20 V90 M20 55 H90 M30 30 L80 80 M80 30 L30 80"/><circle cx="55" cy="55" r="14"/><circle cx="55" cy="55" r="28"/></g>` },
         { id: "rosaschach", name: "Rosa Fliesen", preis: 40, bg: "#fff6fa", g: 70, p: `<rect width="35" height="35" fill="#f9c4d6"/><rect x="35" y="35" width="35" height="35" fill="#f9c4d6"/>` },
         { id: "ladenfliesen", name: "Ladenfliesen", preis: 40, bg: "#eef0f3", g: 80, p: `<rect x="1" y="1" width="78" height="78" fill="none" stroke="#d3d7de" stroke-width="2"/>` },
@@ -4035,7 +4035,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
     );
     const RAEUME = [
         { id: "wohn", name: "Wohnzimmer", icon: "🛋️", preis: 0 },
-        { id: "kueche", name: "Küche", icon: "🍳", preis: 0 },
+        { id: "kueche", name: "Küche", icon: "🍳", preis: 200, tapete: "kacheln", boden: "schach", geschenk: [["kuehlschrank", 956, 512], ["spuele", 1116, 512], ["herd", 1280, 512], ["fenster", 1620, 345], ["esstisch", 1620, 614], ["stuhl", 1515, 603], ["stuhl", 1725, 603]] },
         { id: "kinder", name: "Kinderzimmer", icon: "🧸", preis: 300, tapete: "herzen", boden: "teppichboden", geschenk: [["bett_rosa", 1100, 560], ["teddy", 1300, 600], ["fenster", 1500, 345]] },
         { id: "bad", name: "Bad", icon: "🛁", preis: 250, tapete: "fliesen_bad", boden: "fliesen_blau", geschenk: [["badewanne", 1100, 560], ["waschbecken", 1360, 520], ["ente", 1050, 470]] },
         { id: "garten", name: "Garten", icon: "🌳", preis: 400, tapete: "himmel", boden: "wiese", geschenk: [["baum", 900, 470], ["zaun", 1250, 440], ["zaun", 1490, 440], ["blumenbeet", 1300, 600], ["mondsonne", 1700, 250]] },
@@ -4053,11 +4053,11 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         ...LADENLISTE.map(l => ({ id: l.id, name: l.name, icon: l.icon, preis: l.preis || 400, tapete: l.tapete, boden: l.boden, laden: !l.draussen, geschenk: l.draussen ? l.extra : [...LADEN_BASIS, ...l.extra] }))
     ];
     const START = {
-        besitz: ["mondsonne", "sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster", "kuehlschrank", "herd", "spuele", "esstisch", "stuhl"],
-        tapeten: ["creme", "kacheln"], boeden: ["dielen", "schach"], raeume: ["wohn", "kueche"],
+        besitz: ["mondsonne", "sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster"],
+        tapeten: ["creme"], boeden: ["dielen"], raeume: ["wohn"],
         zimmer: {
             wohn: { tapete: "creme", boden: "dielen", dinge: [["fenster", 1080, 345], ["fenster", 1640, 345], ["teppich", 1210, 594], ["sofa_blau", 1210, 540], ["couchtisch", 1210, 615], ["stehlampe", 1440, 548]] },
-            kueche: { tapete: "kacheln", boden: "schach", dinge: [["kuehlschrank", 956, 512], ["spuele", 1116, 512], ["herd", 1280, 512], ["fenster", 1620, 345], ["esstisch", 1620, 614], ["stuhl", 1515, 603], ["stuhl", 1725, 603]] },
+            kueche: { tapete: "creme", boden: "dielen", dinge: [] },
             kinder: { tapete: "creme", boden: "dielen", dinge: [] },
             bad: { tapete: "creme", boden: "dielen", dinge: [] },
             garten: { tapete: "creme", boden: "dielen", dinge: [] },
@@ -4235,6 +4235,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 #view-haus .mh-korbdlg{max-width:min(620px,96vw)}
 #view-haus .mh-korbdlg .mh-korbliste{max-height:none;overflow:visible}
 #view-haus .mh-korbliste button{position:relative}
+#view-haus .mh-alle{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 10px;font-weight:700;cursor:pointer}#view-haus .mh-alle input{width:22px;height:22px;accent-color:#ffb300}
 #view-haus .mh-figtitel{font-weight:800;margin:8px 0 0;text-align:left}
 #view-haus .mh-figpreis{position:absolute;top:4px;right:4px;background:#ffcf3f;border:2px solid var(--mh-k);border-radius:999px;padding:0 5px;font-size:10px}
 #view-haus .mh-figtipp{font-size:.78rem;opacity:.75;margin:8px 0}
@@ -5155,7 +5156,7 @@ ${koepfe}
     }
     function inKorb(o) {
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === o.u); if (i < 0) return;
-        merke(); z.dinge.splice(i, 1);
+        ohneRueck(); z.dinge.splice(i, 1);
         const { u, x, y, auf, ...rest } = o;
         D.korb = D.korb || []; D.korb.push(rest);
         auswahl = null; speichern(); zeichneZimmer(); korbZeichnen(true); sfx("coin");
@@ -5163,13 +5164,32 @@ ${koepfe}
     function figurRueber(o, r) {
         const n = nachbar(r); if (!n || n.zu || !D.zimmer[n.id]) return false;
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === o.u); if (i < 0) return false;
-        merke(); z.dinge.splice(i, 1);
+        ohneRueck(); z.dinge.splice(i, 1);
         const { u, auf, ...rest } = o; if (auf) rest.y = H - 70;
         const neu = Object.assign({}, rest, { u: uidN++, x: r > 0 ? 320 : W - 320 });
         grenzen(neu); D.zimmer[n.id].dinge.push(neu);
         auswahl = null; speichern(); tuerKey = ""; zeichneZimmer();
         gehNachbar(r, neu.u);
         return true;
+    }
+    // 🚪 Figur (oder alle) in einen anderen Raum mitnehmen
+    function raumFuerFigur() {
+        const o = zimmer().dinge.find(x => x.u === auswahl); if (!o || !KAT[o.id].figur) return;
+        sfx("tap");
+        const ziele = RAEUME.filter(r => D.raeume.includes(r.id) && r.id !== raum), viele = imZimmer((id, k) => !!k.figur).length > 1;
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit"><h3>🚪 Wohin soll die Figur gehen?</h3>
+${viele ? `<label class="mh-alle"><input type="checkbox" id="mh-alle-mit"> Alle Figuren aus diesem Zimmer mitnehmen</label>` : ""}
+${ziele.length ? `<div class="mh-zimmer">${ziele.map(r => `<button class="mh-zkarte" data-r="${r.id}"><span class="mh-zicon">${r.icon}</span><b>${r.name}</b></button>`).join("")}</div>` : `<p>Du hast noch keinen anderen Raum. Lern weiter und kauf dir den nächsten! 🏠</p>`}
+<button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div>`;
+        $("mh-modal").querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+            const alle = $("mh-alle-mit") && $("mh-alle-mit").checked, z = zimmer();
+            const mit = z.dinge.filter(x => alle ? KAT[x.id] && KAT[x.id].figur : x.u === o.u), ziel = D.zimmer[b.dataset.r];
+            ohneRueck(); z.dinge = z.dinge.filter(x => !mit.includes(x));
+            mit.forEach((x, i) => { const { auf, ...rest } = x, n = Object.assign(rest, { u: uidN++, x: W / 2 + (i - (mit.length - 1) / 2) * 120, y: H - 60 }); grenzen(n); ziel.dinge.push(n); });
+            $("mh-modal").innerHTML = ""; filter = "hier"; bereichOffen = false; raum = b.dataset.r; auswahl = null; tuerKey = "";
+            speichern(); zeichneRaeume(); zeichneZimmer(); zeichnePanel(); mitte(); korbZeichnen(); sfx("coin");
+            toastZeigen(mit.length > 1 ? "🚪 Alle sind mitgekommen!" : "🚪 Da bin ich!");
+        });
     }
     function korbOeffnen() {
         sfx("tap"); figCss();
@@ -5179,7 +5199,7 @@ ${koepfe}
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-korbdlg"><h3>🧒 Figuren</h3>
 ${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><div class="mh-korbliste">${l.map((it, i) => karte(figurInner(lookVon(it), "froh"), `data-k="${i}" aria-label="Figur rausholen"`, "")).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle aus dem Korb holen</button>` : ""}` : ""}
 ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Erwachsene"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.set ? "set" : k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id); return karte(figurInner(k.ich ? ichLook() : k.figur, "froh"), `data-f="${k.id}" aria-label="Figur"`, k.set || k.ich ? k.name : "", hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen stellt die Figur ins Zimmer. Kaufst du eine Figur, gehört dir auch ihre Kleidung – alle Figuren und dein Avatar können sie anziehen.</p>
-<p class="mh-figtipp">Tipp: Zieh eine Figur auf den 🧺 Korb unten links – so nimmst du sie in ein anderes Zimmer mit. Oder zieh sie an den Rand auf den Durchgang.<br>Auf Sofa, Stuhl oder Bett gezogen setzt oder legt sie sich hin. Kleine Dinge nimmt sie in die Hand: einfach auf die Figur ziehen und dann antippen!</p>
+<p class="mh-figtipp">So kommt eine Figur in ein anderes Zimmer: antippen und 🚪 wählen. Oder zieh sie an den Rand auf den Durchgang oder in den 🧺 Korb unten links.<br>Auf Sofa, Stuhl oder Bett gezogen setzt oder legt sie sich hin. Kleine Dinge nimmt sie in die Hand: einfach auf die Figur ziehen und dann antippen!</p>
 <button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
         const raus = (idx) => {
             const it = (D.korb || []).splice(idx, 1)[0]; if (!it) return;
@@ -5388,6 +5408,8 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         b.addEventListener("pointerup", ende); b.addEventListener("pointercancel", ende);
     }
     function markiere() { document.querySelectorAll("#view-haus .mh-obj").forEach(e => e.classList.toggle("gewaehlt", String(auswahl) === e.dataset.u)); }
+    // Hoodie als Zeichen fürs Anziehen – passt für Mädchen und Jungen
+    const HOODIE = `<svg viewBox="0 0 48 48" width="1.25em" height="1.25em" style="display:block;margin:auto" xmlns="http://www.w3.org/2000/svg"><g stroke="${K}" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"><path d="M15 12 L6 18 L2 36 L9 39 L13 28 V43 H35 V28 L39 39 L46 36 L42 18 L33 12Z" fill="#5cc07a"/><path d="M15 12 Q14 3 24 3 Q34 3 33 12 Q31 20 24 21 Q17 20 15 12Z" fill="#46a063"/><path d="M19 12 Q19 8 24 8 Q29 8 29 12 Q28 16 24 17 Q20 16 19 12Z" fill="#2f6f45"/><path d="M18 31 H30 L32 39 H16Z" fill="#7dd39a"/></g><path d="M21 21 V27 M27 21 V27" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></svg>`;
     function werkzeug(verstecken) {
         const alt = document.querySelector("#view-haus .mh-werkzeug"); if (alt) alt.remove();
         if (!auswahl || verstecken) return;
@@ -5397,7 +5419,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         w.style.left = (Math.min(W - 70, Math.max(70, o.x)) / W * 100) + "%";
         if (o.y - h < 150) { w.style.top = (Math.min(H - 60, o.y) / H * 100) + "%"; w.style.transform = "translate(-50%, 12%)"; }
         else w.style.top = ((o.y - h) / H * 100) + "%";
-        w.innerHTML = (k.figur ? `${k.fest ? "" : `<button aria-label="Anziehen" title="Anziehen" onclick="MeinHaus._figur()">👗</button>`}${o.auf ? `<button aria-label="Aufstehen" title="Aufstehen" onclick="MeinHaus._sitz()">🧍</button>` : ""}${o.hand ? `<button aria-label="Ablegen" title="Ablegen" onclick="MeinHaus._ablegen()">👐</button>` : ""}` : "") + (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
+        w.innerHTML = (k.figur ? `${k.fest ? "" : `<button aria-label="Anziehen" title="Anziehen" onclick="MeinHaus._figur()">${HOODIE}</button>`}${o.auf ? `<button aria-label="Aufstehen" title="Aufstehen" onclick="MeinHaus._sitz()">🧍</button>` : ""}${k.figur ? `<button aria-label="In einen anderen Raum" title="In einen anderen Raum" onclick="MeinHaus._raumFigur()">🚪</button>` : ""}${o.hand ? `<button aria-label="Ablegen" title="Ablegen" onclick="MeinHaus._ablegen()">👐</button>` : ""}` : "") + (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
         $("mh-buehne").appendChild(w);
     }
     function istAn(o) { const k = KAT[o.id]; if (!k || !k.schalt) return true; return o.an === undefined ? !k.startAus : !!o.an; }
@@ -5979,6 +6001,8 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     }
     let verlauf = [], wartend = null;
     function schnappschuss() { return { raum, z: JSON.stringify(D.zimmer[raum]) }; }
+    // Figur verlässt den Raum: alte Schritte dieses Raums vergessen, sonst käme sie doppelt zurück
+    function ohneRueck() { verlauf = verlauf.filter(v => v.raum !== raum); undoKnopf(); }
     function merke(sn) { verlauf.push(sn || schnappschuss()); if (verlauf.length > 40) verlauf.shift(); undoKnopf(); }
     function undoKnopf() { const b = $("mh-undo"); if (b) b.classList.toggle("leer", !verlauf.length); }
     function rueckgaengig() {
@@ -6191,7 +6215,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         _schieb: schieb, _nachbar: (r) => gehNachbar(r), _korb: korbOeffnen, _figuren: korbOeffnen, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
         _drehenZu: () => { drehHinweisGesehen = true; const d = $("mh-drehen"); if (d) d.classList.remove("zeigen"); },
         _tab: (t) => { if (t !== tab) bereichOffen = false; tab = t; zeichneTabs(); zeichnePanel(); sfx("tap"); },
-        _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken, _figur: figurEditor, _sitz: figurSitz, _ablegen: handAblegen, _salon: salonOeffnen,
+        _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken, _figur: figurEditor, _sitz: figurSitz, _ablegen: handAblegen, _raumFigur: raumFuerFigur, _salon: salonOeffnen,
         _flaeche: flaeche, _kauf: kaufDialog, _kaufen: kaufen, _zu: () => { $("mh-modal").innerHTML = ""; },
         _svg: (id) => svgVon(KAT[id]), _ids: () => KATALOG.map(k => k.id),
         _stand: () => D,

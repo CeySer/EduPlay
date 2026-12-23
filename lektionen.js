@@ -17706,7 +17706,7 @@ function finishLektion(pct) {
             currentPlayer.lektionen[daten.id] = { bestanden, pct, datum: Date.now() };
         }
         // Wiederholen lohnt sich, aber Bonus-Minuten gibt es nur beim ersten Bestehen.
-        if (bestanden && typeof addXP === "function") addXP(schonBestanden ? 10 : 50);
+        if (bestanden && typeof addXP === "function") addXP(schonBestanden ? 10 : 80);
         if (bestanden && !schonBestanden && typeof addZeit === "function") addZeit(5);
         if (bestanden) {
             const notice = {

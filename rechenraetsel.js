@@ -15,7 +15,7 @@
     const mische = (l) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
     const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const zahl = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    const TAG_MAX = 40;
+    const TAG_MAX = 80;
     const ZR = { 1: 20, 2: 100, 3: 1000, 4: 1000 };
     const STUFEN = { 1: "Klasse 1", 2: "Klasse 2", 3: "Klasse 3", 4: "Klasse 4" };
     const OPZ = { "+": "+", "-": "−", "*": "·", "/": ":" };
@@ -1461,7 +1461,7 @@ ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>$
 <div class="rr-klassen${EN ? " en" : ""}">${Object.keys(STU).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${EN ? (+k === klasse ? "Klasse " + k : k) : STU[k]}</button>`).join("")}</div>
 <div class="rr-typen">${KT[klasse].map(id => karte(id).replace('class="rr-typ"', `class="rr-typ${(NEU[klasse] || []).includes(id) ? " neu" : ""}"`)).join("")}</div>
 <button class="rr-mix" onclick="Raetsel.runde('${KT[klasse].join("+")}')">🎲 Bunte Mischung Klasse ${klasse}</button>
-<p class="rr-hinweis">Für jedes Rätsel ohne Hilfe gibt es 2 🪙, mit Hilfe 1 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
+<p class="rr-hinweis">Für jedes Rätsel ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
     }
 
     // ---------------- Runde ----------------
@@ -1750,7 +1750,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (S.R.typ === "koffer" && Object.keys(S.eigeneOk).length < S.R.eigene.length) { blase("Jetzt noch deine eigenen Aufgaben unten im Koffer! ✍️", "tipp"); const e = root().querySelector("input.rr-eig:not([readonly])"); if (e) e.focus(); return; }
         const ohne = S.hilfenR === 0, geraten = S.raten >= 3;
         if (geraten) S.rundeRaten++;
-        const c = geraten ? 0 : coinsGeben(ohne ? 2 : 1); S.coins += c;
+        const c = geraten ? 0 : coinsGeben(ohne ? 5 : 3); S.coins += c;
         const d = daten(); d.geloest++; speichern();
         sfx("correct");
         const letzte = S.nr >= S.plan.length;

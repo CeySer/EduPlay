@@ -12,8 +12,8 @@
 
     const BLITZ_SEK = 60;
     const RUNDE_N = 20;
-    const COINS_PRO_TAG = 40;
-    const REKORD_BONUS = 5;
+    const COINS_PRO_TAG = 80;
+    const REKORD_BONUS = 10;
 
     function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }

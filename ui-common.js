@@ -82,7 +82,6 @@
             const nameField = document.getElementById("feedback-name");
             const textField = document.getElementById("feedback-text");
             const hint = document.getElementById("feedback-hint");
-            if (nameField && currentPlayer && !nameField.value) nameField.value = currentPlayer.name || "";
             if (hint) hint.classList.add("hidden");
             if (textField) {
                 textField.oninput = () => {
@@ -156,9 +155,6 @@
                     name: name || null,
                     text: text,
                     bewertung: appRatingStars || null,
-                    familyUid: (typeof currentParentUser !== "undefined" && currentParentUser) ? currentParentUser.uid : null,
-                    spieler: (typeof currentPlayer !== "undefined" && currentPlayer) ? currentPlayer.name : null,
-                    geraet: navigator.userAgent,
                     erstellt: firebase.firestore.FieldValue.serverTimestamp()
                 }).then(function () {
                     document.getElementById("feedback-text").value = "";

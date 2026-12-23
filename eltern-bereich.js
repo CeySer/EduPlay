@@ -976,9 +976,9 @@
         ['lern', '🎓', 'Kurse', 'ganzer Kurs oder einzelne Lektionen daraus'],
         ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
         ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
-        ['raetsel', '🧩', 'Mathe-Rätsel', 'Zahlenmauer, Muster, Lineal, Brüche & mehr (Kl. 1–4)'],
+        ['raetsel', '🧩', 'Mathe-Rätsel', 'Prozent, Dreisatz, Brüche, Zahlenmauer & mehr (Kl. 1–10)'],
         ['vraetsel', '🇬🇧', 'Englisch-Rätsel', 'Englisch: Buchstaben-Salat, Kreuzworträtsel & mehr (Kl. 1–10)'],
-        ['draetsel', '📖', 'Deutsch-Rätsel', 'Anlaute, Silben, Artikel, Verben, Rechtschreibung (Kl. 1–4)'],
+        ['draetsel', '📖', 'Deutsch-Rätsel', 'Silben, Verben, Kommas, das/dass, Satzglieder & mehr (Kl. 1–10)'],
         ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
     const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel';
@@ -1140,7 +1140,7 @@
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' || w.typ === 'lern' ? '' : coinsWahl();
             if (w.typ === 'lern') body += lernAuswahlHtml(w, d[w.kinder[0]]);
             if (w.typ === 'raetsel') {
-                const EN = w.rrFach === 'en', DE = w.rrFach === 'de', KMAX = EN ? 10 : 4, KMIN = 1;
+                const EN = w.rrFach === 'en', DE = w.rrFach === 'de', KMAX = 10, KMIN = 1;
                 if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(KMIN, Math.min(KMAX, kl || 2)); }
                 const RT = (window.RAETSEL_TYPEN || []).filter(t => (t.fach || 'mathe') === (w.rrFach || 'mathe') && (!t.klassen || t.klassen.indexOf(+w.rrK) !== -1));
                 w.rrTyp = (w.rrTyp || []).filter(id => RT.some(t => t.id === id));

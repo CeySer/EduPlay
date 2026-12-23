@@ -23,9 +23,9 @@
         raetsel: {
             titel: "Rätsel", icon: "🧩", farbe: "linear-gradient(140deg,#ec4899,#f97316)", text: "Mathe-, Deutsch- und Englisch-Rätsel",
             teile: [
-                { icon: "📖", name: "Deutsch-Rätsel", text: "Satzbau, Wortschlange, Artikel, Verben, Rechtschreibung", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") },
+                { icon: "📖", name: "Deutsch-Rätsel", text: "Kommas, das/dass, Satzglieder, Verben, Rechtschreibung", farbe: "linear-gradient(140deg,#e66a6a,#d9a400)", los: () => window.Raetsel && Raetsel.oeffne("de"), offen: p => rrAnz(p, "de") },
                 { icon: "🇬🇧", name: "Englisch-Rätsel", text: "Buchstaben-Salat, Satzbau, Tiere, Tage & Monate", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
-                { icon: "🧩", name: "Mathe-Rätsel", text: "Zahlenmauer, Muster, Lineal, Brüche & mehr", farbe: "linear-gradient(140deg,#f97316,#eab308)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
+                { icon: "🧩", name: "Mathe-Rätsel", text: "Prozent, Dreisatz, Brüche, Zahlenmauer & mehr", farbe: "linear-gradient(140deg,#f97316,#eab308)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
             ]
         },
         rechnen: {
@@ -33,7 +33,7 @@
             teile: [
                 { icon: "⚡", name: "Kopfrechnen", text: "Blitzrunde, 1×1-Training, Fehler üben", farbe: "linear-gradient(140deg,#f97316,#eab308)", los: () => window.kopfOeffnen && kopfOeffnen(), offen: p => anz(p.pendingKopfrechnen) },
                 { icon: "✏️", name: "Schriftlich rechnen", text: "Plus, Minus, Mal, Geteilt – Schritt für Schritt", farbe: "linear-gradient(140deg,#3b82f6,#8b5cf6)", los: () => window.Schriftlich && Schriftlich.oeffne(), offen: p => anz(p.pendingSchriftlich) },
-                { icon: "🧩", name: "Mathe-Rätsel", text: "Zahlenmauer, Muster, Lineal, Brüche & mehr", farbe: "linear-gradient(140deg,#f97316,#ec4899)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
+                { icon: "🧩", name: "Mathe-Rätsel", text: "Prozent, Dreisatz, Brüche, Zahlenmauer & mehr", farbe: "linear-gradient(140deg,#f97316,#ec4899)", los: () => window.Raetsel && Raetsel.oeffne(), offen: p => rrAnz(p, false) }
             ]
         },
         vokabeln: {

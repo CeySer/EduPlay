@@ -1,5 +1,5 @@
 // ============================================================
-//  EduPlay Hub – Rechen-Rätsel (Klasse 1–4)
+//  EduPlay Hub – Rechen-Rätsel (Klasse 1–10)
 //  Lücke finden, Zahlenkoffer, Rechentabelle, Lösungswort,
 //  Zahlenmauer, Rechendreieck, Rechenkette, Zahlenhaus.
 //  Baut Ansicht (view-raetsel), CSS (rr-*), Kachel und
@@ -1385,6 +1385,1110 @@
 #view-raetsel .rr-bt i{display:block;width:16px;height:2.5px;background:currentColor;margin:2px 0}
 #view-raetsel .rr-bruchwahl button{min-width:44px;height:auto;padding:4px 8px}
 `;
+    // ================= Mathe ab Klasse 5 (Dez 2026): Brüche, Prozent, Dreisatz … =================
+    // Karte: { kopf, bild, zeilen: [[Text | Feld | {bf:[z,n]}]], weg, tip } – „weg“ erscheint, sobald die Karte gelöst ist
+    const rund = (n, s) => { const p = Math.pow(10, s == null ? 6 : s); return Math.round((n + Number.EPSILON) * p) / p; };
+    const roh = (n) => String(rund(n)).replace(".", ",");
+    const dz = (n) => { const [g, d] = String(rund(Math.abs(n))).split("."); return (n < 0 ? "−" : "") + zahl(g) + (d ? "," + d : ""); };
+    const euro = (n) => { const x = rund(n, 2); return (Number.isInteger(x) ? dz(x) : zahl(Math.floor(x)) + "," + x.toFixed(2).split(".")[1]) + " €"; };
+    const ggT = (a, b) => b ? ggT(b, a % b) : Math.abs(a), kgV = (a, b) => a * b / ggT(a, b);
+    const Z = (v, vz) => ({ id: "f" + (++fid), soll: roh(v), sek: true, vz: !!vz });
+    const WS = (soll, opts, br) => { const o = [...new Set(opts.map(String))]; return Object.assign(W(soll, o), { sek: true, br: !!br }); };
+    const BR = (z, n) => bruchText(z + "/" + n);
+    const kl = (n) => n < 0 ? `(${dz(n)})` : dz(n);
+    const ohneDoppel = (fn, n) => { const l = [], g = new Set(); for (let i = 0; i < n * 25 && l.length < n; i++) { const x = fn(l.length); if (!x) continue; const s = x.kopf + JSON.stringify(x.zeilen.flat().map(p => typeof p === "string" ? p : "")) + (x.sig || ""); if (g.has(s)) continue; g.add(s); l.push(x); } return l; };
+    function macheSek(typ, fn, n) {
+        const R = mitListe({ typ, sek: true, items: ohneDoppel(fn, n || 3) });
+        R.items.forEach(it => { it.f = []; it.zeilen.forEach(z => z.forEach((p, j) => { if (p.id && z[j + 1] === "€") p.geld = true; })); it.zeilen.flat().forEach(p => (p && p.bf ? p.bf : [p]).forEach(f => { if (f && f.id) { it.f.push(f); reg(R, f); f.karte = it; } })); });
+        return R;
+    }
+    const feldSek = (f) => f.wahl ? `<span class="rr-wahl${f.br ? " rr-bruchwahl" : f.wort ? " rr-worte" : ""}" data-w="${f.id}">${f.optionen.map(o => `<button type="button" data-o="${esc(o)}">${f.br ? bruchText(o) : esc(f.wort ? o.split("|")[1] : o)}</button>`).join("")}</span>`
+        : `<span class="rr-sekf">${f.vz ? `<button type="button" class="rr-pm" data-pm="${f.id}" aria-label="Vorzeichen wechseln">±</button>` : ""}<input class="rr-in rr-dez" data-f="${f.id}" inputmode="decimal" autocomplete="off" maxlength="10" aria-label="Zahl eintragen"></span>`;
+    const teilSek = (p) => typeof p === "string" ? `<span>${p}</span>` : p.bf ? `<span class="rr-bf">${p.bf.map(x => x.id ? feldSek(x) : `<b>${dz(x)}</b>`).join("<i></i>")}</span>` : feldSek(p);
+    // Einheit bleibt beim Feld, damit sie nie allein in der nächsten Zeile steht
+    function zeileSek(z) {
+        let h = ""; for (let i = 0; i < z.length; i++) { const p = z[i], n = z[i + 1]; if (p.id && !p.wahl && typeof n === "string" && n !== "=" && n.trim()) { h += `<span class="rr-paar">${teilSek(p)}${teilSek(n)}</span>`; i++; } else h += teilSek(p); }
+        return `<div class="rr-zeile">${h}</div>`;
+    }
+    const zeigSek = (f) => (f.geld && /,\d$/.test(f.soll) ? f.soll + "0" : f.soll).replace("-", "−");
+    function inhaltSek(R) {
+        const m = MERK[R.typ], merk = typeof m === "function" ? m(S ? S.k : 7) : m;
+        return `<div class="rr-raster1">${R.items.map((it, i) => `<div class="rr-karte rr-sek">${it.kopf ? `<p>${it.kopf}</p>` : ""}${it.bild || ""}${it.zeilen.map(zeileSek).join("")}<div class="rr-lsgweg" data-weg="${i}">✏️ ${it.weg}</div></div>`).join("")}</div>${merk ? `<details class="rr-merk"><summary>💡 So geht's</summary><div>${merk}</div></details>` : ""}`;
+    }
+    // Komma, Punkt und Vorzeichen verstehen; „1.250“ ist 1250, „1.25“ ist 1,25
+    function lesarten(t) {
+        let v = String(t).replace(/[−–]/g, "-").replace(/[^\d.,-]/g, ""); if (!v) return [];
+        const l = [v.replace(/\./g, ",")]; if (/^-?\d{1,3}(\.\d{3})+(,\d*)?$/.test(v)) l.push(v.replace(/\./g, ""));
+        return l.map(x => x.replace(/^(-?),/, "$10,").replace(/^(-?)0+(?=\d)/, "$1"));
+    }
+    const ganz = (x) => x.includes(",") ? x.replace(/,?0*$/, "") : x;
+    function eingabeSek(inp, f, fertig) {
+        // „7,20“ gilt schon ab „7,2“ – die übrige Null soll nicht im nächsten Feld landen
+        if (S.sprung && Date.now() - S.sprung < 1200 && /^[.,]?0*$/.test(inp.value) && !f.soll.startsWith("0")) { S.sprung = Date.now(); inp.value = ""; return; }
+        const l = lesarten(inp.value); if (!l.length || inp.classList.contains("falsch")) return;
+        if (l.some(x => x === f.soll || (x.includes(",") && ganz(x) === f.soll))) {
+            f.ok = true; inp.value = zeigSek(f); inp.classList.add("ok"); inp.readOnly = true; sfx("correct");
+            nachOk(f); S.sprung = Date.now(); weiterFokus(inp); return pruefeFertig();
+        }
+        const anfang = f.soll.startsWith(inp.value.replace(/[−–]/g, "-").replace(/\./g, "")) || l.some(x => f.soll.startsWith(x) || x === "-" || (x.includes(",") && f.soll.startsWith(ganz(x)) && /,0*$/.test(x)));
+        if (anfang) { if (fertig) blase("Ist das schon die ganze Zahl? 🤔", "warn"); return; }
+        if (!fertig && l[0].length < f.soll.length) return;
+        if (f.vz && l.some(x => x.replace("-", "") === f.soll.replace("-", ""))) { S.vzHinweis = true; }
+        falsch(inp, f);
+    }
+    function vorzeichen(b) {
+        if (!S || S.gesperrt) return; const inp = root().querySelector(`input[data-f="${b.dataset.pm}"]`); if (!inp || inp.readOnly || inp.classList.contains("falsch")) return;
+        inp.value = /^[-−]/.test(inp.value) ? inp.value.slice(1) : "−" + inp.value; sfx("tap"); inp.focus(); eingabe(inp);
+    }
+
+    // ---------- Bilder ----------
+    const TINTE = "#3d2b29";
+    function balkenSvg(p, links, rechts) {
+        const x = 10 + 280 * Math.min(100, p) / 100, m = Math.max(24, Math.min(276, x));
+        let t = ""; for (let i = 1; i < 10; i++) t += `<path d="M${10 + 28 * i} 26 v28" stroke="${TINTE}" stroke-width="1" opacity=".25"/>`;
+        return `<svg class="rr-svg" viewBox="0 0 300 84"><rect x="10" y="26" width="280" height="28" rx="7" fill="#fff"/><rect x="10" y="26" width="${x - 10}" height="28" rx="7" fill="#ffcf3f"/>${t}<rect x="10" y="26" width="280" height="28" rx="7" fill="none" stroke="${TINTE}" stroke-width="2.5"/><path d="M${x} 20 V60" stroke="#e66a6a" stroke-width="3"/><text x="${m}" y="15" text-anchor="middle" font-size="14" font-weight="800" fill="#c0392b">${links[0]}</text><text x="${m}" y="77" text-anchor="middle" font-size="14" font-weight="800" fill="#c0392b">${links[1]}</text>${m < 225 ? `<text x="290" y="15" text-anchor="end" font-size="13" font-weight="800" fill="${TINTE}">${rechts[0]}</text><text x="290" y="77" text-anchor="end" font-size="13" font-weight="800" fill="${TINTE}">${rechts[1]}</text>` : ""}</svg>`;
+    }
+    const txt = (x, y, t, o) => `<text x="${x}" y="${y}" text-anchor="${(o && o.a) || "middle"}" font-size="${(o && o.g) || 14}" font-weight="800" fill="${(o && o.f) || TINTE}">${t}</text>`;
+    const poly = (p, f) => `<polygon points="${p.map(q => q.map(x => x.toFixed(1)).join(",")).join(" ")}" fill="${f || "#cfe3ff"}" stroke="${TINTE}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    const svg = (w, h, inhalt, k) => `<svg class="rr-svg ${k || ""}" viewBox="0 0 ${w} ${h}">${inhalt}</svg>`;
+    function linieSvg(a, von, bis) {
+        const X = v => 14 + (v - von) / (bis - von) * 272; let t = `<path d="M6 26 H294" stroke="${TINTE}" stroke-width="2.5"/>`;
+        for (let v = von; v <= bis; v++) { const g = v % 5 === 0; t += `<path d="M${X(v)} ${g ? 18 : 21} V${g ? 34 : 31}" stroke="${TINTE}" stroke-width="${v === 0 ? 3.5 : 1.5}"/>`; if (g) t += txt(X(v), 48, dz(v), { g: 11 }); }
+        return svg(300, 54, t + `<circle cx="${X(a)}" cy="26" r="6" fill="#e66a6a" stroke="${TINTE}" stroke-width="2"/>`);
+    }
+    const waageSvg = (l, rr) => svg(300, 92, `<path d="M150 22 V80 M120 82 H180" stroke="${TINTE}" stroke-width="5" stroke-linecap="round"/><path d="M50 26 H250" stroke="${TINTE}" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="20" r="6" fill="#ffcf3f" stroke="${TINTE}" stroke-width="2.5"/><rect x="8" y="34" width="118" height="34" rx="10" fill="#cfe3ff" stroke="${TINTE}" stroke-width="2.5"/><rect x="174" y="34" width="118" height="34" rx="10" fill="#dcf5e6" stroke="${TINTE}" stroke-width="2.5"/>${txt(67, 57, l, { g: 17 })}${txt(233, 57, rr, { g: 17 })}`);
+    function winkelSvg(grad, extra) {
+        const a = grad * Math.PI / 180, x = 80 + 66 * Math.cos(a), y = 84 - 66 * Math.sin(a), bx = 80 + 24 * Math.cos(a), by = 84 - 24 * Math.sin(a);
+        return svg(160, 96, `<path d="M80 84 L104 84 A24 24 0 0 0 ${bx.toFixed(1)} ${by.toFixed(1)}Z" fill="#ffe2a8"/><path d="M${extra ? 12 : 80} 84 H148 M80 84 L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${TINTE}" stroke-width="3" stroke-linecap="round" fill="none"/>${extra || ""}`, "klein");
+    }
+    function dreieckRe(a, b, c) { return svg(200, 120, poly([[30, 100], [160, 100], [160, 22]]) + `<path d="M146 100 V86 H160" fill="none" stroke="${TINTE}" stroke-width="2"/><circle cx="153.5" cy="93.5" r="1.6" fill="${TINTE}"/>` + txt(95, 116, a) + txt(166, 66, b, { a: "start" }) + txt(86, 52, c, { a: "end" }), "klein"); }
+    function graphSvg(m, b) {
+        const X = v => 100 + v * 16, Y = v => 100 - v * 16; let t = "";
+        for (let i = -6; i <= 6; i++) t += `<path d="M${X(i)} 4 V196 M4 ${Y(i)} H196" stroke="#5b8def" stroke-width=".7" opacity=".4"/>`;
+        t += `<path d="M4 100 H196 M100 196 V4" stroke="${TINTE}" stroke-width="2"/>` + txt(191, 95, "x", { g: 12 }) + txt(108, 13, "y", { g: 12 }) + [-4, -2, 2, 4].map(v => txt(X(v), 113, dz(v), { g: 9 }) + txt(94, Y(v) + 3, dz(v), { g: 9, a: "end" })).join("");
+        return `<svg class="rr-svg graph" viewBox="0 0 200 200"><defs><clipPath id="rrg${++fid}"><rect x="4" y="4" width="192" height="192"/></clipPath></defs>${t}<path clip-path="url(#rrg${fid})" d="M${X(-7)} ${Y(-7 * m + b)} L${X(7)} ${Y(7 * m + b)}" stroke="#e04f5f" stroke-width="3"/></svg>`;
+    }
+    const kugeln = (l) => { const f = { rot: "#e66a6a", blau: "#5b8def", gelb: "#ffcf3f", grün: "#58b487" }, a = mische(l.flatMap(([c, n]) => Array(n).fill(c))); const w = 24 * Math.ceil(a.length / 2) + 24; return svg(w, 66, `<rect x="4" y="4" width="${w - 8}" height="58" rx="14" fill="#fff8ec" stroke="${TINTE}" stroke-width="2.5"/>` + a.map((c, i) => `<circle cx="${24 + 24 * Math.floor(i / 2)}" cy="${21 + 24 * (i % 2)}" r="9.5" fill="${f[c]}" stroke="${TINTE}" stroke-width="2"/>`).join(""), "kugeln"); };
+
+    // ---------- Brüche ----------
+    const echt = (n) => { let z; do z = r(1, n - 1); while (ggT(z, n) > 1); return z; };
+    // Ergebnis z/n; wenn man noch kürzen kann, kommt ein zweiter Schritt
+    function bruchErgebnis(z, n, nenner) {
+        const g = ggT(z, n), teile = [{ bf: nenner ? [Z(z), n] : [Z(z), Z(n)] }];
+        if (g > 1) { if (n / g === 1) teile.push("=", Z(z / g)); else teile.push("=", { bf: [Z(z / g), Z(n / g)] }); }
+        return teile;
+    }
+    const kurz = (z, n) => { const g = ggT(z, n); return n / g === 1 ? dz(z / g) : BR(z / g, n / g); };
+    function sBruchAnteil(k) {
+        const D = [["Kindern", "gehen zu Fuß zur Schule", "Kinder"], ["Seiten", "hat Mia schon gelesen", "Seiten"], ["Karten", "gehören Ben", "Karten"], ["Euro", "sind schon gespart", "€"], ["Minuten", "sind vorbei", "Minuten"], ["Bonbons", "sind rot", "Bonbons"]];
+        return macheSek("b_anteil", (i) => {
+            const n = pick(k <= 4 ? [2, 3, 4, 5, 10] : [3, 4, 5, 6, 8, 10]), z = k <= 4 && i === 0 ? 1 : echt(n), t = r(2, k <= 4 ? 10 : 15), G = n * t, d = pick(D);
+            if (k >= 5 && i === 2) return { kopf: `${BR(z, n)} einer Zahl sind <b>${dz(z * t)}</b>. Wie heißt die ganze Zahl?`, zeilen: [["Die Zahl ist", Z(G)]], tip: `Wie viel ist ${z === 1 ? "das" : `1/${n}? Teile ${z * t} durch ${z}, dann`} mal ${n}.`, weg: `${BR(1, n)} sind ${z * t} : ${z} = ${t}. Das Ganze: ${t} · ${n} = ${dz(G)}.` };
+            return { kopf: `Von <b>${G}</b> ${d[0]} ${d[1].replace(/^/, "")}: ${BR(z, n)}.`, bild: n <= 10 && i === 0 ? bruchSvg({ z, n, form: "balken" }) : "", zeilen: [["Das sind", Z(z * t), d[2]]], tip: `Teile ${G} durch ${n} (unten), dann mal ${z} (oben).`, weg: `${G} : ${n} = ${t}, dann ${t} · ${z} = <b>${z * t}</b>.` };
+        }, 4);
+    }
+    function sBruchKuerzen(k) {
+        return macheSek("b_kuerzen", (i) => {
+            const n = r(2, k <= 5 ? 9 : 12), z = echt(n), e = r(2, k <= 5 ? 6 : 9);
+            if (i % 2 === 0) { const oben = Math.random() < .5; return { kopf: "Erweitern", zeilen: [[BR(z, n), "=", { bf: oben ? [Z(z * e), n * e] : [z * e, Z(n * e)] }]], tip: oben ? `${n} · ? = ${n * e}. Oben mit derselben Zahl malnehmen.` : `${z} · ? = ${z * e}. Unten mit derselben Zahl malnehmen.`, weg: `Oben und unten <b>mal ${e}</b>.` }; }
+            return { kopf: "Kürze so weit wie möglich", zeilen: [[BR(z * e, n * e), "=", { bf: [Z(z), Z(n)] }]], tip: `Durch welche Zahl kannst du ${z * e} und ${n * e} teilen? Die größte ist ${e}.`, weg: `Oben und unten <b>durch ${e}</b> geteilt: ${BR(z, n)}.` };
+        }, 4);
+    }
+    function sBruchPlus(k) {
+        return macheSek("b_plusminus", (i) => {
+            const gleich = i === 0 && k <= 6; let a = r(2, k <= 6 ? 8 : 12), b = gleich ? a : r(2, k <= 6 ? 8 : 12); if (gleich && a < 3) a = b = 5; if (!gleich && a === b) return null;
+            const h = kgV(a, b); if (h > (k <= 6 ? 24 : 60)) return null;
+            let x = echt(a), y = echt(b); const minus = i % 2 === 1; if (minus && x / a < y / b) { [x, a, y, b] = [y, b, x, a]; } if (minus && x * b === y * a) return null;
+            const x2 = x * h / a, y2 = y * h / b, e = minus ? x2 - y2 : x2 + y2, op = minus ? "−" : "+";
+            const zeilen = gleich ? [[BR(x, a), op, BR(y, b), "="].concat(bruchErgebnis(e, h, true))] : [[BR(x, a), op, BR(y, b)], ["=", { bf: [Z(x2), h] }, op, { bf: [Z(y2), h] }], ["="].concat(bruchErgebnis(e, h, true))];
+            return { kopf: "", sig: [x, a, y, b, op].join(), zeilen, tip: gleich ? "Gleicher Nenner: nur oben rechnen, unten bleibt es gleich." : `Beide Brüche auf Nenner ${h} bringen, dann oben rechnen. Am Ende kürzen.`, weg: `${gleich ? "" : `Hauptnenner ${h}. `}${x2} ${op} ${y2} = ${e} → ${BR(e, h)}${ggT(e, h) > 1 ? ` = ${kurz(e, h)}` : ""}` };
+        }, 3);
+    }
+    function sBruchMal(k) {
+        return macheSek("b_malgeteilt", (i) => {
+            const m = k <= 6 ? 7 : 9; let a = r(2, m), b = r(2, m), x = echt(a), y = echt(b); const geteilt = i % 2 === 1;
+            if (i === 0) { const g = r(2, 6); return { kopf: "", sig: "g" + g + x + "/" + a, zeilen: [[dz(g), "·", BR(x, a), "="].concat(bruchErgebnis(g * x, a, true))], tip: `Ganze Zahl mal oben: ${g} · ${x}. Unten bleibt ${a}.`, weg: `${g} · ${x} = ${g * x} → ${BR(g * x, a)}${ggT(g * x, a) > 1 ? ` = ${kurz(g * x, a)}` : ""}` }; }
+            if (geteilt) { const z = x * b, n = a * y; return { kopf: "", sig: [x, a, y, b, ":"].join(), zeilen: [[BR(x, a), ":", BR(y, b)], ["=", BR(x, a), "·", { bf: [Z(b), Z(y)] }], ["="].concat(bruchErgebnis(z, n))], tip: "Durch einen Bruch teilen heißt: mal den Kehrbruch (oben und unten tauschen).", weg: `Kehrbruch von ${BR(y, b)} ist ${BR(b, y)}. ${x} · ${b} = ${z}, ${a} · ${y} = ${n}${ggT(z, n) > 1 ? `, gekürzt ${kurz(z, n)}` : ""}.` }; }
+            const z = x * y, n = a * b; return { kopf: "", sig: [x, a, y, b, "*"].join(), zeilen: [[BR(x, a), "·", BR(y, b), "="].concat(bruchErgebnis(z, n))], tip: "Oben mal oben, unten mal unten. Dann kürzen.", weg: `${x} · ${y} = ${z} und ${a} · ${b} = ${n}${ggT(z, n) > 1 ? `, gekürzt ${kurz(z, n)}` : ""}.` };
+        }, 3);
+    }
+    function sBruchVergleich(k) {
+        return macheSek("b_vergleich", () => {
+            const m = k <= 5 ? 8 : 12, a = r(2, m), b = r(2, m), x = echt(a), e = Math.random() < .2 && b * 2 <= 16; let y = echt(b), n2 = b; if (e) { const q = r(2, 3); y = x * q; n2 = a * q; }
+            const h = kgV(a, n2); if (h > (k <= 5 ? 40 : 90) || (a === n2 && x === y)) return null;
+            const x2 = x * h / a, y2 = y * h / n2;
+            return { kopf: "", sig: [x, a, y, n2].join(), zeilen: [[BR(x, a), WS(x2 < y2 ? "<" : x2 > y2 ? ">" : "=", ["<", "=", ">"]), BR(y, n2)]], tip: a === n2 ? "Gleicher Nenner: Schau nur nach oben." : x === y ? "Oben gleich? Dann ist der Bruch mit dem kleineren Nenner größer." : `Bring beide auf den Nenner ${h}.`, weg: `${BR(x2, h)} ${x2 < y2 ? "&lt;" : x2 > y2 ? "&gt;" : "="} ${BR(y2, h)}` };
+        }, 5);
+    }
+    function sUmwandeln(k) {
+        const L = [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10]].concat(k >= 7 ? [[1, 20], [3, 20], [7, 20], [9, 20], [1, 25], [3, 25], [6, 25], [1, 8], [3, 8], [5, 8], [7, 8], [1, 50], [7, 50], [5, 4], [3, 2]] : [[1, 20], [3, 20], [1, 100], [7, 100]]);
+        return macheSek("umwandeln", (i) => {
+            const [z, n] = pick(L), d = rund(z / n), p = rund(100 * d), weg = `${BR(z, n)} ${100 % n === 0 ? `= ${BR(z * 100 / n, 100)} ` : `= ${z} : ${n} `}= ${dz(d)} = ${dz(p)} %`;
+            if (i % 2 === 0) return { kopf: "Bruch → Komma → Prozent", sig: z + "/" + n, zeilen: [[BR(z, n), "=", Z(d), "=", Z(p), "%"]], tip: 100 % n === 0 ? `Erweitere auf Hundertstel: mal ${100 / n}.` : `Rechne ${z} : ${n}. Prozent heißt: mal 100.`, weg };
+            return { kopf: "Prozent → Komma → Bruch (gekürzt)", sig: "p" + p, zeilen: [[`${dz(p)} %`, "=", Z(d), "=", { bf: [Z(z), Z(n)] }]], tip: "Prozent heißt Hundertstel: Schreib die Zahl über 100 und kürze.", weg };
+        }, 4);
+    }
+    // ---------- Dezimalzahlen, Runden, Größen ----------
+    function sDezimal(k) {
+        return macheSek("dezimal", (i) => {
+            const s = k <= 5 ? 1 : 2, q = Math.pow(10, s), zuf = (a, b, st) => rund(r(a * Math.pow(10, st), b * Math.pow(10, st)) / Math.pow(10, st));
+            let t, e, tip, weg;
+            if (i === 0) { const a = zuf(1, 30, 1), b = zuf(1, 20, 2); e = a + b; t = `${dz(a)} + ${dz(b)}`; tip = "Schreib die Zahlen untereinander: Komma unter Komma. Fehlende Stellen sind Nullen."; weg = `${rund(a).toFixed(2).replace(".", ",")} + ${rund(b).toFixed(2).replace(".", ",")} = <b>${dz(e)}</b>`; }
+            else if (i === 1) { const a = r(5, 30), b = zuf(1, 4, s + (k > 5 ? 0 : 1)); e = a - b; t = `${a} − ${dz(b)}`; tip = `Stell dir ${a} als ${a},00 vor.`; weg = `${a},00 − ${rund(b).toFixed(2).replace(".", ",")} = <b>${dz(e)}</b>`; }
+            else if (i === 2) { const a = zuf(1, 40, 2), m = pick([10, 100]), g = Math.random() < .4; if (Number.isInteger(a)) return null; const x = g ? rund(a * 10, 1) : a; e = g ? x / m : x * m; t = `${dz(x)} ${g ? ":" : "·"} ${m}`; tip = `Das Komma rutscht um ${m === 10 ? "eine Stelle" : "zwei Stellen"} nach ${g ? "links" : "rechts"}.`; weg = `Komma ${m === 10 ? "1 Stelle" : "2 Stellen"} nach ${g ? "links" : "rechts"}: <b>${dz(e)}</b>`; }
+            else if (k <= 5) { const a = zuf(1, 9, 1), b = r(2, 9); if (Number.isInteger(a)) return null; e = a * b; t = `${dz(a)} · ${b}`; tip = `Rechne erst ohne Komma: ${rund(a * 10)} · ${b}.`; weg = `${rund(a * 10)} · ${b} = ${dz(a * 10 * b)}, dann eine Stelle abtrennen: <b>${dz(e)}</b>`; }
+            else if (Math.random() < .5) { const a = r(2, 29), b = r(2, 9); if (a % 10 === 0) return null; e = a * b / 100; t = `${dz(a / 10)} · ${dz(b / 10)}`; tip = `Rechne ${a} · ${b}. Zusammen gibt es zwei Stellen hinter dem Komma.`; weg = `${a} · ${b} = ${a * b}, zwei Stellen abtrennen: <b>${dz(e)}</b>`; }
+            else { const b = r(2, 9), c = r(2, 15); e = c; t = `${dz(b * c / 10)} : ${dz(b / 10)}`; tip = "Schieb bei beiden Zahlen das Komma um eine Stelle nach rechts."; weg = `Beide mal 10: ${b * c} : ${b} = <b>${c}</b>`; }
+            return { kopf: "", sig: t, zeilen: [[t, "=", Z(e)]], tip, weg };
+        }, 4);
+    }
+    function sRunden(k) {
+        return macheSek("runden", (i) => {
+            let v, st, name;
+            if (k >= 5 && i >= 2) { st = pick([0, 1, 2]); v = rund(r(1000, 99999) / 1000); if (Number.isInteger(rund(v * 100)) || st === 2 && k <= 5) return null; name = ["Ganze", "Zehntel (1 Stelle)", "Hundertstel (2 Stellen)"][st]; const e = rund(v, st); return { kopf: `Runde auf <b>${name}</b>`, sig: "" + v + st, zeilen: [[dz(v), "≈", Z(e)]], tip: `Entscheidend ist nur die Ziffer direkt dahinter: ${String(v.toFixed(3)).split(".")[1][st]}.`, weg: `Ziffer dahinter: ${v.toFixed(3).split(".")[1][st]} → ${+v.toFixed(3).split(".")[1][st] >= 5 ? "aufrunden" : "abrunden"}: <b>${dz(e)}</b>` }; }
+            st = pick(k <= 4 ? [10, 100, 1000] : [100, 1000, 10000]); name = { 10: "Zehner", 100: "Hunderter", 1000: "Tausender", 10000: "Zehntausender" }[st]; v = r(st * 2, st * 90); if (v % st === 0) return null;
+            const e = Math.round(v / st) * st, zi = Math.floor(v / (st / 10)) % 10; return { kopf: `Runde auf <b>${name}</b>`, sig: "" + v + st, zeilen: [[dz(v), "≈", Z(e)]], tip: `Schau auf die Ziffer rechts vom ${name}: Das ist die ${zi}. Bis 4 ab, ab 5 auf.`, weg: `Ziffer dahinter: ${zi} → ${zi >= 5 ? "aufrunden" : "abrunden"}: <b>${dz(e)}</b>` };
+        }, 4);
+    }
+    const EINH = [["km", "m", 1000], ["m", "cm", 100], ["cm", "mm", 10], ["kg", "g", 1000], ["t", "kg", 1000], ["l", "ml", 1000], ["h", "min", 60], ["min", "s", 60], ["€", "ct", 100]];
+    const EINH2 = [["m²", "dm²", 100], ["dm²", "cm²", 100], ["cm²", "mm²", 100], ["ha", "m²", 10000], ["m³", "l", 1000], ["dm³", "cm³", 1000], ["Tage", "h", 24]];
+    function sMasse(k) {
+        return macheSek("masse", (i) => {
+            const [a, b, m] = pick(k >= 5 && i >= 3 ? EINH2 : EINH), zeit = m === 60 || m === 24, komma = k >= 5 && !zeit && Math.random() < .5;
+            const x = komma ? rund(r(11, 95) / 10) : r(2, 12); if (komma && x * m % 1) return null;
+            if (i % 2 === 0) return { kopf: "", sig: a + x, zeilen: [[`${dz(x)} ${a}`, "=", Z(x * m), b]], tip: `1 ${a === "Tage" ? "Tag" : a} = ${dz(m)} ${b}. Zur kleineren Einheit: mal ${dz(m)}.`, weg: `${dz(x)} · ${dz(m)} = <b>${dz(x * m)} ${b}</b>` };
+            return { kopf: "", sig: b + x, zeilen: [[`${dz(x * m)} ${b}`, "=", Z(x), a]], tip: `${dz(m)} ${b} = 1 ${a === "Tage" ? "Tag" : a}. Zur größeren Einheit: geteilt durch ${dz(m)}.`, weg: `${dz(x * m)} : ${dz(m)} = <b>${dz(x)} ${a}</b>` };
+        }, 5);
+    }
+    function sMassstab(k) {
+        return macheSek("masstab", (i) => {
+            const [m, e, f] = pick([[1000, "m", 100], [500, "m", 100], [25000, "km", 100000], [50000, "km", 100000], [100000, "km", 100000], [200000, "km", 100000], [100, "m", 100]]), c = r(2, 15), w = rund(c * m / f);
+            const was = m >= 25000 ? "Wanderkarte" : m === 100 ? "Zimmerplan" : "Stadtplan";
+            if (i % 2 === 0) return { kopf: `${was} im Maßstab <b>1 : ${dz(m)}</b>. Auf dem Plan sind es <b>${c} cm</b>.`, zeilen: [["In echt:", Z(w), e]], tip: `1 cm ist in echt ${dz(m)} cm. Das sind ${dz(m / f)} ${e}.`, weg: `${c} · ${dz(m)} cm = ${dz(c * m)} cm = <b>${dz(w)} ${e}</b>` };
+            return { kopf: `${was} im Maßstab <b>1 : ${dz(m)}</b>. In echt sind es <b>${dz(w)} ${e}</b>.`, zeilen: [["Auf dem Plan:", Z(c), "cm"]], tip: `${dz(m / f)} ${e} in echt sind 1 cm auf dem Plan.`, weg: `${dz(w)} : ${dz(m / f)} = <b>${c} cm</b>` };
+        }, 3);
+    }
+    // ---------- Prozent, Rabatt, Zinsen ----------
+    const PROZ = [["Kinder", (G) => `In einer Schule sind ${G} Kinder.`, (p) => `${p} fahren mit dem Bus.`, "Buskinder"], ["Zuschauer", (G) => `Beim Spiel sind ${G} Zuschauer.`, (p) => `${p} tragen einen Schal.`, "mit Schal"], ["Lose", (G) => `Im Topf sind ${G} Lose.`, (p) => `${p} sind Gewinne.`, "Gewinne"], ["Autos", (G) => `Auf dem Parkplatz stehen ${G} Autos.`, (p) => `${p} sind Elektroautos.`, "E-Autos"], ["Seiten", (G) => `Ein Buch hat ${G} Seiten.`, (p) => `${p} hast du gelesen.`, "gelesen"]];
+    function sProzent(k) {
+        const ps = k <= 6 ? [10, 20, 25, 50, 75, 5, 30, 40] : k === 7 ? [5, 10, 15, 20, 25, 30, 35, 40, 45, 60, 65, 70, 80, 85, 90, 12, 8] : [3, 4, 6, 7, 9, 12, 14, 17, 18, 22, 24, 28, 32, 35, 38, 42, 45, 48, 55, 62, 68, 72, 85, 95];
+        const arten = mische(k <= 6 ? ["W", "W", "p"] : ["W", "p", "G"]);
+        return macheSek("prozent", (i) => {
+            const p = pick(ps), G = (k <= 6 ? 20 : k === 7 ? 20 : 25) * r(2, k <= 6 ? 20 : 40), w = G * p / 100; if (!Number.isInteger(w)) return null;
+            const t = pick(PROZ), art = arten[i], g = dz(G), e = dz(G / 100);
+            const bild = balkenSvg(p, [art === "p" ? "? %" : p + " %", art === "W" ? "?" : dz(w)], ["100 %", art === "G" ? "?" : g]);
+            if (art === "W") return { kopf: `${t[1](g)} <b>${p} %</b> ${t[2]("").trim()}`, bild, zeilen: [["Das sind", Z(w), t[0]]], tip: `1 % sind ${g} : 100 = ${e}. Dann mal ${p}.`, weg: `1 % = ${g} : 100 = ${e} → ${p} % = ${e} · ${p} = <b>${dz(w)}</b>` };
+            if (art === "p") return { kopf: `${t[1](g)} <b>${dz(w)}</b> davon ${t[2]("").trim()}`, bild, zeilen: [["Das sind", Z(p), "%"]], tip: `Teile den Teil durch das Ganze: ${dz(w)} : ${g}. Dann mal 100.`, weg: `${dz(w)} : ${g} = ${dz(p / 100)} = <b>${p} %</b>` };
+            return { kopf: `<b>${p} %</b> sind <b>${dz(w)}</b> ${t[0]}. Wie viele sind es insgesamt?`, bild, zeilen: [["100 % sind", Z(G), t[0]]], tip: `Erst 1 %: ${dz(w)} : ${p}. Dann mal 100.`, weg: `1 % = ${dz(w)} : ${p} = ${e} → 100 % = <b>${g}</b>` };
+        }, 3);
+    }
+    function sRabatt(k) {
+        const D = [["👟", "Turnschuhe", "kosten"], ["🎧", "Ein Kopfhörer", "kostet"], ["🚲", "Ein Fahrrad", "kostet"], ["🧥", "Eine Jacke", "kostet"], ["🎮", "Ein Spiel", "kostet"], ["🛹", "Ein Skateboard", "kostet"], ["📱", "Ein Handy", "kostet"]];
+        return macheSek("rabatt", (i) => {
+            const d = pick(D), P = 10 * r(3, k <= 7 ? 20 : 60), p = pick(k <= 7 ? [10, 20, 25, 30, 50] : [5, 15, 20, 30, 35, 40, 12, 8]), w = rund(P * p / 100);
+            if (i === 1) { const st = pick([19, 7]), N = 100 * r(1, 9), m = N * st / 100; return { kopf: `🧾 Netto <b>${euro(N)}</b>, dazu ${st} % Mehrwertsteuer.`, zeilen: [["Steuer:", Z(m), "€"], ["Brutto:", Z(N + m), "€"]], tip: `${st} % von ${N} ausrechnen und dazuzählen.`, weg: `${N} · ${dz(st / 100)} = ${euro(m)} → ${N} + ${dz(m)} = <b>${euro(N + m)}</b>` }; }
+            if (k >= 9 && i === 2) { const n = rund(P - w); return { kopf: `${d[0]} ${d[1]} ${d[2]} nach <b>${p} % Rabatt</b> noch <b>${euro(n)}</b>.`, zeilen: [["Das sind noch", Z(100 - p), "%"], ["Alter Preis:", Z(P), "€"]], tip: `${euro(n)} sind ${100 - p} %. Rechne auf 100 % zurück.`, weg: `${dz(n)} : ${dz((100 - p) / 100)} = <b>${euro(P)}</b>` }; }
+            if (k >= 8 && i === 0) return { kopf: `${d[0]} ${d[1]} ${d[2]} <b>${euro(P)}</b> und wird <b>${p} % teurer</b>.`, zeilen: [["Faktor: mal", Z(1 + p / 100)], ["Neuer Preis:", Z(P + w), "€"]], tip: `${p} % mehr heißt ${100 + p} %. Als Kommazahl?`, weg: `${100 + p} % = ${dz(1 + p / 100)} → ${dz(P)} · ${dz(1 + p / 100)} = <b>${euro(P + w)}</b>` };
+            return { kopf: `${d[0]} ${d[1]} ${d[2]} <b>${euro(P)}</b>. Heute gibt es <b>${p} % Rabatt</b>.`, zeilen: [["Du sparst", Z(w), "€"], ["Du zahlst", Z(P - w), "€"]], tip: `Erst ${p} % von ${dz(P)} ausrechnen, dann abziehen.`, weg: `${dz(P)} : 100 · ${p} = ${euro(w)} → ${dz(P)} − ${dz(w)} = <b>${euro(P - w)}</b>` };
+        }, 3);
+    }
+    function sZinsen(k) {
+        return macheSek("zinsen", (i) => {
+            const K = 100 * r(3, 60), p = pick([1, 2, 3, 4, 5, 1.5, 2.5]), J = rund(K * p / 100);
+            if (i === 0) return { kopf: `💰 Du legst <b>${euro(K)}</b> für 1 Jahr an. Zinssatz: <b>${dz(p)} %</b>.`, zeilen: [["Zinsen:", Z(J), "€"]], tip: `${dz(p)} % von ${dz(K)}: durch 100, mal ${dz(p)}.`, weg: `${dz(K)} : 100 · ${dz(p)} = <b>${euro(J)}</b>` };
+            if (i === 1) { const m = pick([3, 4, 6, 9, 8]), z = J * m / 12; if (Math.abs(rund(z, 2) - z) > 1e-9) return null; return { kopf: `💰 <b>${euro(K)}</b> zu <b>${dz(p)} %</b> für nur <b>${m} Monate</b>.`, zeilen: [["Im ganzen Jahr:", Z(J), "€"], [`In ${m} Monaten:`, Z(z), "€"]], tip: `Erst die Jahreszinsen, dann mal ${m} und durch 12.`, weg: `${euro(J)} · ${m} : 12 = <b>${euro(z)}</b>` }; }
+            if (k >= 9) { const K2 = 1000 * r(1, 9), q = pick([2, 3, 4, 5, 10]), a = rund(K2 * (1 + q / 100)), b = rund(a * (1 + q / 100)); return { kopf: `📈 Zinseszins: <b>${euro(K2)}</b>, jedes Jahr <b>${q} %</b>.`, zeilen: [["Nach 1 Jahr:", Z(a), "€"], ["Nach 2 Jahren:", Z(b), "€"]], tip: `Jedes Jahr mal ${dz(1 + q / 100)}. Das 2. Jahr startet mit dem neuen Betrag.`, weg: `${dz(K2)} · ${dz(1 + q / 100)}² = <b>${euro(b)}</b>` }; }
+            return { kopf: `💰 <b>${euro(K)}</b> bringen in 1 Jahr <b>${euro(J)}</b> Zinsen.`, zeilen: [["Zinssatz:", Z(p), "%"]], tip: `Zinsen durch Kapital, mal 100: ${dz(J)} : ${dz(K)} · 100.`, weg: `${dz(J)} : ${dz(K)} = ${dz(p / 100)} = <b>${dz(p)} %</b>` };
+        }, 3);
+    }
+    // ---------- Dreisatz ----------
+    const DS = [["🥨", "Brezeln", "Brezel", [.6, .7, .8, .9, 1.1]], ["🍦", "Kugeln Eis", "Kugel Eis", [1.2, 1.3, 1.5, 1.6]], ["📒", "Hefte", "Heft", [.5, .8, .9, 1.2]], ["🎟️", "Tickets", "Ticket", [4, 6, 7, 9, 12]], ["🍎", "kg Äpfel", "kg Äpfel", [2, 2.5, 3, 1.8]], ["🎨", "Stifte", "Stift", [.4, .6, 1.5, 2]]];
+    const DA = [["👷", "Arbeiter", "Arbeiter", "Tage", "brauchen", "braucht"], ["🚰", "Pumpen", "Pumpe", "Stunden", "brauchen", "braucht"], ["🐴", "Pferden", "Pferd", "Tage", "Futter reicht bei", ""], ["🖨️", "Drucker", "Drucker", "Minuten", "brauchen", "braucht"]];
+    const dsTab = (a, b, rows) => ({ tab: true, a, b, rows });
+    function sDreisatz(k) {
+        return macheSek("dreisatz", (i) => {
+            const anti = k >= 7 && i === 1;
+            const wahl = (gr) => k >= 8 ? [["Je mehr, desto", WS(gr ? "weniger" : "mehr", ["mehr", "weniger"])]] : [];
+            if (anti) {
+                const d = pick(DA), a = r(2, 6), t = r(2, 12), n = a * t, tl = []; for (let j = 2; j <= 12; j++) if (n % j === 0 && j !== a) tl.push(j); if (!tl.length) return null; const c = pick(tl);
+                const satz = d[0] === "🐴" ? `Das Futter reicht bei <b>${a}</b> ${d[1]} <b>${t} ${d[3]}</b>. Wie lange bei <b>${c}</b>?` : `<b>${a}</b> ${d[1]} brauchen <b>${t} ${d[3]}</b>. Wie lange brauchen <b>${c}</b>?`;
+                return { kopf: `${d[0]} ${satz}`, zeilen: wahl(true).concat([[`<b>1</b> ${d[2]}:`, `<small>· ${a}</small>`, Z(n), d[3]], [`<b>${c}</b> ${d[1]}:`, `<small>: ${c}</small>`, Z(n / c), d[3]]]), tip: `Einer allein ist ${a}-mal so lange dran: ${t} · ${a}. Dann durch ${c}.`, weg: `1 → ${t} · ${a} = ${n} ${d[3]}, ${c} → ${n} : ${c} = <b>${dz(n / c)} ${d[3]}</b>` };
+            }
+            if (i === 2) {
+                const [e, x, y] = pick([[3, "Litern", "km"], [4, "Stunden", "km"], [5, "Minuten", "Seiten"]]), f = e === 3 ? r(14, 20) : e === 4 ? r(60, 110) : r(8, 30), a = r(3, 8), c = r(2, 12); if (a === c) return null;
+                const was = e === 3 ? `🚗 Ein Auto fährt mit <b>${a} Litern</b> <b>${dz(a * f)} km</b>. Wie weit mit <b>${c} Litern</b>?` : e === 4 ? `🚆 Ein Zug fährt in <b>${a} Stunden</b> <b>${dz(a * f)} km</b>. Wie weit in <b>${c} Stunden</b>?` : `🖨️ Ein Drucker druckt in <b>${a} Minuten</b> <b>${dz(a * f)} Seiten</b>. Wie viele in <b>${c} Minuten</b>?`;
+                const ein = e === 3 ? ["Liter", "Liter"] : e === 4 ? ["Stunde", "Stunden"] : ["Minute", "Minuten"];
+                return { kopf: was, zeilen: wahl(false).concat([[`<b>1</b> ${ein[0]}:`, `<small>: ${a}</small>`, Z(f), y], [`<b>${c}</b> ${ein[1]}:`, `<small>· ${c}</small>`, Z(f * c), y]]), tip: `Erst auf 1: ${dz(a * f)} : ${a}. Dann mal ${c}.`, weg: `1 → ${dz(a * f)} : ${a} = ${f} ${y}, ${c} → ${f} · ${c} = <b>${dz(f * c)} ${y}</b>` };
+            }
+            const d = pick(DS), pr = pick(d[3]), a = r(2, 6), c = r(3, 12); if (a === c) return null;
+            return { kopf: `${d[0]} <b>${a} ${d[1]}</b> kosten <b>${euro(a * pr)}</b>. Wie viel kosten <b>${c}</b>?`, zeilen: wahl(false).concat([[`<b>1</b> ${d[2]}:`, `<small>: ${a}</small>`, Z(pr), "€"], [`<b>${c}</b> ${d[1]}:`, `<small>· ${c}</small>`, Z(pr * c), "€"]]), tip: `Erst auf 1: ${dz(a * pr)} : ${a}. Dann mal ${c}.`, weg: `1 → ${euro(pr)}, ${c} → ${dz(pr)} · ${c} = <b>${euro(pr * c)}</b>` };
+        }, 3);
+    }
+    // ---------- Rechnen: Vorrang, negative Zahlen, Teiler, Potenzen ----------
+    function sVorfahrt(k) {
+        return macheSek("vorfahrt", (i) => {
+            const a = r(2, 12), b = r(2, 9), c = r(2, 9), d = r(2, 9); let t, e, erst;
+            const L = [() => [`${a} + ${b} · ${c}`, a + b * c, `${b} · ${c} = ${b * c}`], () => [`(${a} + ${b}) · ${c}`, (a + b) * c, `${a} + ${b} = ${a + b}`], () => [`${a + b * c} − ${b} · ${c}`, a, `${b} · ${c} = ${b * c}`], () => [`${a} · ${b} + ${c} · ${d}`, a * b + c * d, `${a} · ${b} = ${a * b} und ${c} · ${d} = ${c * d}`], () => [`${b * c} : ${b} + ${a}`, c + a, `${b * c} : ${b} = ${c}`]];
+            if (k >= 6) L.push(() => [`${a * 10} − (${b} + ${c}) · ${d <= 4 ? d : 2}`, a * 10 - (b + c) * (d <= 4 ? d : 2), `${b} + ${c} = ${b + c}`], () => [`(${a} + ${b}) · (${c + d} − ${d})`, (a + b) * c, `${a + b} und ${c}`], () => [`${a} + ${b}²`, a + b * b, `${b}² = ${b * b}`]);
+            if (k >= 7) L.push(() => [`${a} − ${b} · ${c}`, a - b * c, `${b} · ${c} = ${b * c}`], () => [`(−${a}) + ${b} · ${c}`, -a + b * c, `${b} · ${c} = ${b * c}`]);
+            [t, e, erst] = pick(k >= 7 && i >= 2 ? L.slice(5) : L)(); if (e < 0 && k < 7) return null;
+            return { kopf: "", sig: t, zeilen: [[t, "=", Z(e, k >= 7)]], tip: `Was kommt zuerst? Klammer, dann Hoch, dann Punkt vor Strich. Fang so an: ${erst}.`, weg: `Zuerst ${erst}, dann der Rest: <b>${dz(e)}</b>` };
+        }, 4);
+    }
+    function sNegativ(k) {
+        return macheSek("negativ", (i) => {
+            if (k <= 6 && i < 2) { const a = r(-12, 6), d = r(3, 14) * (i ? -1 : 1), e = a + d; if (Math.abs(e) > 18 || a === 0) return null; return { kopf: `🌡️ Es sind <b>${dz(a)} °C</b>. Es wird <b>${Math.abs(d)} Grad ${d > 0 ? "wärmer" : "kälter"}</b>.`, bild: linieSvg(a, -20, 20), zeilen: [["Jetzt:", Z(e, true), "°C"]], tip: `Geh auf der Zahlengeraden von ${dz(a)} aus ${Math.abs(d)} Schritte nach ${d > 0 ? "rechts" : "links"}.`, weg: `${dz(a)} ${d > 0 ? "+" : "−"} ${Math.abs(d)} = <b>${dz(e)}</b>` }; }
+            const a = r(-15, 15), b = r(-12, 12); if (a === 0 || b === 0 || (a > 0 && b > 0)) return null;
+            const op = pick(k <= 6 ? ["+", "-"] : ["+", "-", "*", "/"]); let x = a, e;
+            if (op === "/") { x = a * b; e = a; } else e = rechne(a, op, b);
+            const tip = op === "+" || op === "-" ? (b < 0 ? (op === "-" ? `Minus und Minus wird Plus: ${dz(a)} + ${-b}.` : `Plus und Minus wird Minus: ${dz(a)} − ${-b}.`) : `Geh ${b} Schritte nach ${op === "+" ? "rechts" : "links"}.`) : "Gleiche Vorzeichen → plus. Verschiedene Vorzeichen → minus.";
+            return { kopf: "", sig: x + op + b, zeilen: [[`${dz(x)} ${OPZ[op]} ${kl(b)}`, "=", Z(e, true)]], tip, weg: op === "*" || op === "/" ? `${x * b > 0 ? "Gleiche Vorzeichen → plus" : "Verschiedene Vorzeichen → minus"}: <b>${dz(e)}</b>` : `${dz(a)} ${(op === "+") === (b > 0) ? "+" : "−"} ${Math.abs(b)} = <b>${dz(e)}</b>` };
+        }, 4);
+    }
+    const istPrim = (n) => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+    const zerlege = (n) => { const l = []; for (let p = 2; n > 1; p++) while (n % p === 0) { l.push(p); n /= p; } return l; };
+    function sTeiler(k) {
+        return macheSek("primzahl", (i) => {
+            if (i === 0) { const m = k <= 5 ? 50 : 99, pr = []; for (let n = 11; n <= m; n++) if (istPrim(n)) pr.push(n); const p = pick(pr), nein = []; while (nein.length < 3) { const n = r(5, (m - 1) / 2 | 0) * 2 + 1; if (!istPrim(n) && !nein.includes(n)) nein.push(n); } return { kopf: "Welche Zahl ist eine <b>Primzahl</b>?", sig: p, zeilen: [[WS(p, mische([p].concat(nein)))]], tip: "Eine Primzahl kannst du nur durch 1 und sich selbst teilen. Probier 3, 5 und 7.", weg: nein.map(n => `${n} = ${zerlege(n)[0]} · ${n / zerlege(n)[0]}`).join(", ") + ` – nur <b>${p}</b> ist prim.` }; }
+            if (i === 1) { const g = r(2, 12), a = r(2, 7), b = r(2, 7); if (a === b || ggT(a, b) > 1) return null; return { kopf: "Größter gemeinsamer Teiler", zeilen: [[`ggT(${g * a}, ${g * b})`, "=", Z(g)]], tip: "Welche größte Zahl teilt beide ohne Rest?", weg: `${g * a} = ${g} · ${a} und ${g * b} = ${g} · ${b} → <b>${g}</b>` }; }
+            if (i === 2) { const a = r(3, 12), b = r(3, 15); if (a === b || b % a === 0 || a % b === 0) return null; const e = kgV(a, b); return { kopf: "Kleinstes gemeinsames Vielfaches", zeilen: [[`kgV(${a}, ${b})`, "=", Z(e)]], tip: `Zähle die Reihe der ${Math.max(a, b)} auf, bis ${Math.min(a, b)} hineinpasst.`, weg: `${e} = ${a} · ${e / a} = ${b} · ${e / b}` }; }
+            const n = pick([12, 18, 20, 28, 30, 42, 45, 50, 60, 66, 70, 75, 84, 90]), l = zerlege(n), w = r(0, l.length - 1); return { kopf: "Primfaktoren", sig: n, zeilen: [[`${n} = ` + l.slice(0, w).map(x => x + " · ").join(""), Z(l[w]), l.slice(w + 1).map(x => "· " + x).join(" ") || " "]], tip: `Teile ${n} nacheinander durch die Zahlen, die schon dastehen.`, weg: `${n} = ${l.join(" · ")}` };
+        }, 4);
+    }
+    function sPotenz(k) {
+        return macheSek("potenz", (i) => {
+            let t, e, tip, weg;
+            if (k <= 7) { const [b, x] = pick(k <= 5 ? [[r(2, 12), 2], [10, r(2, 5)], [r(2, 5), 3]] : [[r(5, 15), 2], [2, r(3, 7)], [3, r(3, 4)], [r(2, 6), 3], [10, r(3, 6)]]); return { kopf: "", sig: b + "^" + x, zeilen: [[`${b}<sup>${x}</sup>`, "=", Z(Math.pow(b, x))]], tip: `Das heißt: ${Array(x).fill(b).join(" · ")}. Nicht ${b} · ${x}!`, weg: `${Array(x).fill(b).join(" · ")} = <b>${dz(Math.pow(b, x))}</b>` }; }
+            if (i === 0 || (k === 8 && i < 3)) { const w = r(3, 20), kom = k >= 9 && Math.random() < .4, v = kom ? w / 10 : w; if (kom && w === 10) return null; return { kopf: "Wurzel", sig: v, zeilen: [[`√<span class="rr-wur">${dz(v * v)}</span>`, "=", Z(v)]], tip: "Welche Zahl mal sich selbst ergibt das?", weg: `${dz(v)} · ${dz(v)} = ${dz(v * v)}` }; }
+            const b = r(2, 7), m = r(3, 7), n = r(2, m - 1);
+            if (i === 1) { const mal = Math.random() < .5; e = mal ? m + n : m - n; return { kopf: "Potenzgesetz: Welche Hochzahl?", sig: b + mal + m + n, zeilen: [[`${b}<sup>${m}</sup> ${mal ? "·" : ":"} ${b}<sup>${n}</sup> = ${b}<sup>?</sup>`, "? =", Z(e)]], tip: `Gleiche Grundzahl: Hochzahlen ${mal ? "zusammenzählen" : "abziehen"}.`, weg: `${m} ${mal ? "+" : "−"} ${n} = <b>${e}</b>` }; }
+            if (i === 2) return { kopf: "Potenz einer Potenz", sig: b + m + n, zeilen: [[`(${b}<sup>${m}</sup>)<sup>${n}</sup> = ${b}<sup>?</sup>`, "? =", Z(m * n)]], tip: "Hochzahlen malnehmen.", weg: `${m} · ${n} = <b>${m * n}</b>` };
+            const h = r(3, 6), q = r(11, 99); if (q % 10 === 0) return null; return { kopf: "Große Zahlen", sig: q + "e" + h, zeilen: [[`${dz(q / 10)} · 10<sup>${h}</sup>`, "=", Z(q / 10 * Math.pow(10, h))]], tip: `Das Komma rutscht ${h} Stellen nach rechts.`, weg: `Komma ${h} Stellen nach rechts: <b>${dz(q / 10 * Math.pow(10, h))}</b>` };
+        }, 4);
+    }
+    // ---------- Gleichungen, Terme, Funktionen ----------
+    const gl = (a, b, v) => { const x = a === 0 ? "" : a === 1 ? v : a === -1 ? "−" + v : dz(a) + v; if (!x) return dz(b); return b === 0 ? x : `${x} ${b < 0 ? "−" : "+"} ${dz(Math.abs(b))}`; };
+    function sGleichung(k) {
+        return macheSek("gleichung", (i) => {
+            const vz = k >= 7; let x = r(2, 12) * (vz && i === 2 ? -1 : 1), l, rr, weg, tip;
+            if (k <= 6 && i < 2) { const a = r(3, k <= 5 ? 20 : 60), m = r(2, 9), art = pick(["+", "-", "*", "/"]); if (art === "+") { l = `x + ${a}`; rr = x + a; weg = `${rr} − ${a}`; tip = `Auf beiden Seiten − ${a}.`; } else if (art === "-") { x += a; l = `x − ${a}`; rr = x - a; weg = `${rr} + ${a}`; tip = `Auf beiden Seiten + ${a}.`; } else if (art === "*") { l = `${m}x`; rr = m * x; weg = `${rr} : ${m}`; tip = `${m}x heißt ${m} · x. Auf beiden Seiten : ${m}.`; } else { rr = x; x = x * m; l = `x : ${m}`; weg = `${rr} · ${m}`; tip = `Auf beiden Seiten · ${m}.`; } return { kopf: "", bild: waageSvg(l, rr), sig: l + rr, zeilen: [["x =", Z(x)]], tip, weg: `x = ${weg} = <b>${x}</b>` }; }
+            const a = r(2, 9), b = r(2, 20) * (Math.random() < .5 ? -1 : 1);
+            if (k >= 9 && i === 0) { const q = r(1, 9) * (Math.random() < .5 ? -1 : 1), s = a * (x + q); return { kopf: "", bild: waageSvg(`${a}(${gl(1, q, "x")})`, dz(s)), sig: "k" + a + q + x, zeilen: [["x =", Z(x, vz)]], tip: `Teile erst beide Seiten durch ${a}, dann bleibt x ${q < 0 ? "−" : "+"} ${Math.abs(q)}.`, weg: `${gl(1, q, "x")} = ${dz(s / a)} → x = <b>${dz(x)}</b>` }; }
+            if (k >= 8) { let c = r(1, 8); if (c >= a) return null; const d = a * x + b - c * x; if (d === 0) return null; return { kopf: "", bild: waageSvg(gl(a, b, "x"), gl(c, d, "x")), sig: [a, b, c, d].join(), zeilen: [["x =", Z(x, vz)]], tip: `Bring die x auf eine Seite: beide Seiten − ${gl(c, 0, "x")}.`, weg: `${gl(a - c, b, "x")} = ${dz(d)} → ${gl(a - c, 0, "x")} = ${dz(d - b)} → x = <b>${dz(x)}</b>` }; }
+            const s = a * x + b; if (s < 0 && !vz) return null; return { kopf: "", bild: waageSvg(gl(a, b, "x"), dz(s)), sig: [a, b, x].join(), zeilen: [["x =", Z(x, vz)]], tip: `Erst ${b < 0 ? "+" : "−"} ${Math.abs(b)} auf beiden Seiten, dann : ${a}.`, weg: `${a}x = ${dz(s - b)} → x = <b>${dz(x)}</b>` };
+        }, 3);
+    }
+    function sTerme(k) {
+        return macheSek("terme", (i) => {
+            const v = pick(["a", "x", "y"]), a = r(2, 9), b = r(2, 9), c = r(1, 6);
+            if (i === 0) { const x = k >= 8 ? r(-5, 6) : r(2, 10), q = k >= 8 && Math.random() < .5; if (x === 0) return null; const e = (q ? x * x : a * x) + b; return { kopf: `Setze ein: <b>${v} = ${dz(x)}</b>`, sig: q + "" + a + b + x, zeilen: [[q ? `${v}² + ${b}` : `${a}${v} + ${b}`, "=", Z(e, k >= 8)]], tip: q ? `${v}² heißt ${kl(x)} · ${kl(x)}.` : `${a}${v} heißt ${a} · ${kl(x)}.`, weg: `${q ? `${kl(x)} · ${kl(x)}` : `${a} · ${kl(x)}`} + ${b} = <b>${dz(e)}</b>` }; }
+            if (i === 1) { if (a + b - c <= 1) return null; return { kopf: "Fasse zusammen", sig: [a, b, c].join(), zeilen: [[`${a}${v} + ${b}${v} − ${c === 1 ? "" : c}${v}`, "="], [Z(a + b - c), v]], tip: `Zähle, wie viele ${v} es sind: ${a} + ${b} − ${c}.`, weg: `${a} + ${b} − ${c} = ${a + b - c} → <b>${a + b - c}${v}</b>` }; }
+            if (k >= 9 || (k === 8 && i === 3)) { const m = Math.random() < .5; if (i === 2 || k === 8) return { kopf: "Binomische Formel", sig: b + "b" + m, zeilen: [[`(x ${m ? "−" : "+"} ${b})² = x² ${m ? "−" : "+"}`, Z(2 * b), "x +", Z(b * b)]], tip: `Mitte: 2 · ${b}. Ende: ${b} · ${b}.`, weg: `x² ${m ? "−" : "+"} 2 · ${b} · x + ${b}² = <b>x² ${m ? "−" : "+"} ${2 * b}x + ${b * b}</b>` }; return { kopf: "3. binomische Formel", sig: "3" + b, zeilen: [[`(x + ${b})(x − ${b}) = x² −`, Z(b * b)]], tip: "Das Mittelstück fällt weg. Hinten: Zahl mal Zahl.", weg: `x² − ${b}² = <b>x² − ${b * b}</b>` }; }
+            if (i === 2) return { kopf: "Klammer auflösen", sig: "k" + a + b, zeilen: [[`${a}(${v} + ${b}) =`, Z(a), `${v} +`, Z(a * b)]], tip: `Die ${a} wird mit beiden Teilen in der Klammer malgenommen.`, weg: `${a} · ${v} + ${a} · ${b} = <b>${a}${v} + ${a * b}</b>` };
+            return { kopf: "Ausklammern", sig: "a" + a + b, zeilen: [[`${a}${v} + ${a * b} = ${a} · (${v} +`, Z(b), ")"]], tip: `${a} · ? = ${a * b}`, weg: `${a * b} : ${a} = <b>${b}</b>` };
+        }, 4);
+    }
+    function sLinear(k) {
+        return macheSek("linear", (i) => {
+            const vz = (l) => pick(l) * (Math.random() < .4 ? -1 : 1), m = vz(k >= 9 ? [1, 2, 3, .5] : [1, 2, 3]), b = r(-4, 4);
+            if (i === 0) return { kopf: "Lies die Gerade ab: <b>y = m · x + b</b>", bild: graphSvg(m, b), sig: m + "|" + b, zeilen: [["m =", Z(m, true)], ["b =", Z(b, true)]], tip: "b: Wo schneidet die Gerade die y-Achse? m: 1 nach rechts – wie viel hoch oder runter?", weg: `Schnitt mit der y-Achse bei ${dz(b)}, Steigung ${dz(m)}: <b>y = ${gl(m, b, "x")}</b>` };
+            if (i === 1) { const x = r(-5, 8); if (!b || !x) return null; return { kopf: `<b>y = ${gl(m, b, "x")}</b>`, sig: "w" + m + b + x, zeilen: [[`Für x = ${dz(x)} ist y =`, Z(m * x + b, true)]], tip: `Setze ein: ${dz(m)} · ${kl(x)} ${b < 0 ? "−" : "+"} ${Math.abs(b)}.`, weg: `${dz(m)} · ${kl(x)} ${b < 0 ? "−" : "+"} ${Math.abs(b)} = <b>${dz(m * x + b)}</b>` }; }
+            const n = r(-6, 6); if (!n) return null; if (k >= 9 && Math.random() < .6) return { kopf: `Nullstelle von <b>y = ${gl(m, -m * n, "x")}</b>`, sig: "n" + m + n, zeilen: [["x =", Z(n, true)]], tip: "Setze y = 0 und löse nach x auf.", weg: `${gl(m, 0, "x")} = ${dz(m * n)} → x = <b>${dz(n)}</b>` };
+            const g = r(3, 12), p = pick([.5, 1.5, 2, 3]), h = r(4, 20); return { kopf: `🚕 Ein Taxi kostet <b>${euro(g)}</b> Grundpreis und <b>${euro(p)}</b> pro km.`, sig: "t" + g + p + h, zeilen: [[`Für ${h} km:`, Z(g + p * h), "€"]], tip: `${dz(p)} · ${h}, dann plus ${g}.`, weg: `y = ${dz(p)} · ${h} + ${g} = <b>${euro(g + p * h)}</b>` };
+        }, 3);
+    }
+    function sQuadratisch(k) {
+        return macheSek("quadratisch", (i) => {
+            const a = r(-9, 9), b = r(-9, 9), lo = Math.min(a, b), hi = Math.max(a, b), zwei = (x, y) => [["kleinere Lösung:", Z(x, true)], ["größere Lösung:", Z(y, true)]];
+            if (i === 0) { const w = r(2, 15), c = pick([0, 0, r(1, 20)]); return { kopf: `<b>x² ${c ? `− ${c} ` : ""}= ${w * w - c}</b>`, zeilen: zwei(-w, w), tip: `${c ? `Erst + ${c}. ` : ""}Welche Zahl mal sich selbst ergibt ${w * w}? Es gibt zwei!`, weg: `x² = ${w * w} → x = <b>−${w}</b> und <b>${w}</b>` }; }
+            if (lo === hi || !lo || !hi) return null; const kla = (z) => `(x ${z < 0 ? "+" : "−"} ${Math.abs(z)})`;
+            if (i === 1) return { kopf: `<b>${kla(a)} · ${kla(b)} = 0</b>`, sig: lo + "|" + hi, zeilen: zwei(lo, hi), tip: "Ein Produkt ist 0, wenn eine Klammer 0 ist.", weg: `${kla(a)} = 0 → x = ${dz(a)}, ${kla(b)} = 0 → x = ${dz(b)}` };
+            const p = -(a + b), q = a * b; if (!p) return null; const gt = `x² ${p < 0 ? "−" : "+"} ${Math.abs(p) === 1 ? "" : Math.abs(p)}x ${q < 0 ? "−" : "+"} ${Math.abs(q)} = 0`;
+            return { kopf: `<b>${gt}</b>`, zeilen: zwei(lo, hi), tip: `pq-Formel mit p = ${dz(p)}, q = ${dz(q)}. Oder: zwei Zahlen mit Summe ${dz(-p)} und Produkt ${dz(q)}.`, weg: `x = ${dz(-p / 2)} ± √<span class="rr-wur">${dz(p * p / 4 - q)}</span> → <b>${dz(lo)}</b> und <b>${dz(hi)}</b>` };
+        }, 3);
+    }
+    // ---------- Geometrie ----------
+    const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [1.5, 2, 2.5], [15, 20, 25]];
+    function sPythagoras(k) {
+        return macheSek("pythagoras", (i) => {
+            let [a, b, c] = pick(TRIP); if (Math.random() < .5) [a, b] = [b, a];
+            if (i === 0) return { kopf: "Wie lang ist die längste Seite c?", bild: dreieckRe(dz(a) + " cm", dz(b) + " cm", "c"), sig: "c" + c + a, zeilen: [["c² =", Z(a * a + b * b)], ["c =", Z(c), "cm"]], tip: `a² + b² = c²: ${dz(a)}² + ${dz(b)}².`, weg: `${dz(a * a)} + ${dz(b * b)} = ${dz(c * c)}, √ = <b>${dz(c)} cm</b>` };
+            if (i === 1) return { kopf: "Wie lang ist die kurze Seite a?", bild: dreieckRe("a", dz(b) + " cm", dz(c) + " cm"), sig: "a" + c + a, zeilen: [["a² =", Z(a * a)], ["a =", Z(a), "cm"]], tip: `Umstellen: a² = c² − b² = ${dz(c)}² − ${dz(b)}².`, weg: `${dz(c * c)} − ${dz(b * b)} = ${dz(a * a)}, √ = <b>${dz(a)} cm</b>` };
+            const s = Math.random() < .5; [a, b, c] = pick(s ? [[1.5, 2, 2.5], [3, 4, 5], [5, 12, 13]] : [[30, 40, 50], [60, 80, 100], [90, 120, 150]]);
+            return s ? { kopf: `🪜 Eine Leiter ist <b>${dz(c)} m</b> lang. Unten steht sie <b>${dz(a)} m</b> von der Wand weg.`, zeilen: [["Sie reicht", Z(b), "m hoch"]], tip: "Die Leiter ist die längste Seite c: also c² − a².", weg: `${dz(c * c)} − ${dz(a * a)} = ${dz(b * b)}, √ = <b>${dz(b)} m</b>` } : { kopf: `📺 Ein Bildschirm ist <b>${b} cm</b> breit und <b>${a} cm</b> hoch.`, zeilen: [["Diagonale:", Z(c), "cm"]], tip: `${b}² + ${a}², dann die Wurzel.`, weg: `${dz(b * b)} + ${dz(a * a)} = ${dz(c * c)}, √ = <b>${c} cm</b>` };
+        }, 3);
+    }
+    function sTrigo() {
+        return macheSek("trigo", (i) => {
+            const [a, b, c] = pick(TRIP.filter(t => t[0] % 1 === 0)), f = ["sin", "cos", "tan"][i], e = [b + "/" + c, a + "/" + c, b + "/" + a][i];
+            const bild = dreieckRe(a, b, c).replace("</svg>", `<path d="M56 100 A26 26 0 0 0 52 87" fill="none" stroke="#e04f5f" stroke-width="2.5"/>${txt(68, 95, "α", { f: "#c0392b", g: 13 })}</svg>`);
+            return { kopf: `Welcher Bruch ist <b>${f}(α)</b>?`, bild, zeilen: [[WS(e, mische([b + "/" + c, a + "/" + c, b + "/" + a]), true)]], tip: ["Gegenkathete durch Hypotenuse", "Ankathete durch Hypotenuse", "Gegenkathete durch Ankathete"][i] + ".", weg: `Gegenüber von α: ${b}, daneben: ${a}, längste Seite: ${c}. ${f}(α) = ${bruchText(e)}` };
+        }, 3);
+    }
+    function sFlaeche(k) {
+        const rechteck = (a, b) => svg(200, 104, poly([[30, 12], [170, 12], [170, 82], [30, 82]]) + txt(100, 98, a + " cm") + txt(176, 52, b + " cm", { a: "start", g: 11 }), "klein");
+        return macheSek("flaeche", (i) => {
+            const a = r(3, 12), b = r(2, 9);
+            if (k >= 8) { const rr = pick(k === 8 ? [1, 2, 3, 5, 10] : [4, 5, 6, 10, 20]), d = i === 1; if (i < 2) return { kopf: `Kreis mit ${d ? `Durchmesser <b>${2 * rr} cm</b>` : `Radius <b>${rr} cm</b>`} (π ≈ 3,14)`, sig: "" + rr + d, bild: svg(110, 96, `<circle cx="55" cy="48" r="42" fill="#cfe3ff" stroke="${TINTE}" stroke-width="2.5"/><circle cx="55" cy="48" r="2.5" fill="${TINTE}"/><path d="M${d ? 13 : 55} 48 H97" stroke="#e04f5f" stroke-width="2.5"/>${txt(d ? 55 : 76, 40, (d ? 2 * rr : rr) + " cm", { g: 11 })}`, "klein"), zeilen: [["Umfang:", Z(rund(6.28 * rr)), "cm"], ["Fläche:", Z(rund(3.14 * rr * rr)), "cm²"]], tip: `U = 2 · π · r, A = π · r². r ist ${rr}.`, weg: `U = 2 · 3,14 · ${rr} = <b>${dz(6.28 * rr)} cm</b>, A = 3,14 · ${rr * rr} = <b>${dz(3.14 * rr * rr)} cm²</b>` }; }
+            if (k <= 5 && i === 2) { const c = r(1, a - 2), d = r(1, b); return { kopf: "Fläche der ganzen Figur?", sig: [a, b, c, d].join(), bild: svg(200, 122, poly([[30, 12], [30 + 60, 12], [90, 52], [170, 52], [170, 102], [30, 102]]) + `<path d="M30 52 H90" stroke="${TINTE}" stroke-width="1.5" stroke-dasharray="4 4"/>` + txt(100, 117, a + " cm") + txt(175, 82, b + " cm", { a: "start", g: 11 }) + txt(60, 36, `${c} × ${d}`, { g: 12 }), "klein"), zeilen: [["A =", Z(a * b + c * d), "cm²"]], tip: `Zerlege: unten ${a} · ${b}, oben ${c} · ${d}.`, weg: `${a * b} + ${c * d} = <b>${a * b + c * d} cm²</b>` }; }
+            if (k >= 6 && i >= 1) { const art = i === 1 ? "d" : pick(k >= 7 ? ["p", "t"] : ["p"]), c = a - r(1, a - 2), g2 = art === "d" ? a * b / 2 : art === "p" ? a * b : (a + c) * b / 2; const pk = art === "d" ? [[30, 88], [170, 88], [75, 16]] : art === "p" ? [[20, 88], [140, 88], [176, 16], [56, 16]] : [[22, 88], [172, 88], [140, 16], [58, 16]], hx = art === "d" ? 75 : art === "p" ? 56 : 58;
+                return { kopf: { d: "Dreieck", p: "Parallelogramm", t: "Trapez" }[art], sig: art + a + b + c, bild: svg(200, 106, poly(pk) + `<path d="M${hx} 16 V88" stroke="#e04f5f" stroke-width="2" stroke-dasharray="4 3"/>` + txt(art === "d" ? 100 : 96, 102, a + " cm") + txt(hx + 5, 62, b + " cm", { a: "start", f: "#c0392b", g: 12 }) + (art === "t" ? txt(99, 12, c + " cm", { g: 11 }) : ""), "klein"), zeilen: [["A =", Z(g2), "cm²"]], tip: { d: "Grundseite mal Höhe, dann durch 2.", p: "Grundseite mal Höhe (rote Linie).", t: `Beide parallelen Seiten addieren, mal Höhe, durch 2.` }[art], weg: { d: `${a} · ${b} : 2`, p: `${a} · ${b}`, t: `(${a} + ${c}) · ${b} : 2` }[art] + ` = <b>${dz(g2)} cm²</b>` }; }
+            if (k >= 5 && i === 1) return { kopf: `Ein Rechteck hat <b>${a * b} cm²</b> und ist <b>${a} cm</b> lang.`, zeilen: [["Breite:", Z(b), "cm"]], tip: `${a} · ? = ${a * b}`, weg: `${a * b} : ${a} = <b>${b} cm</b>` };
+            return { kopf: "Rechteck", bild: rechteck(a, b), sig: a + "r" + b, zeilen: [["Umfang:", Z(2 * (a + b)), "cm"], ["Fläche:", Z(a * b), "cm²"]], tip: "Umfang: alle vier Seiten zusammen. Fläche: Länge mal Breite.", weg: `U = 2 · ${a} + 2 · ${b} = <b>${2 * (a + b)} cm</b>, A = ${a} · ${b} = <b>${a * b} cm²</b>` };
+        }, k >= 8 ? 2 : 3);
+    }
+    function sKoerper(k) {
+        const quader = (a, b, c) => svg(200, 124, poly([[30, 104], [134, 104], [134, 44], [30, 44]]) + poly([[30, 44], [62, 16], [166, 16], [134, 44]], "#e6f0ff") + poly([[134, 104], [166, 76], [166, 16], [134, 44]], "#a9c8f5") + txt(82, 119, a) + txt(24, 78, c, { a: "end", g: 12 }) + txt(156, 100, b, { a: "start" }), "klein");
+        const rundK = (art, rr, h) => svg(170, 128, (art === "zyl" ? `<path d="M40 24 V100 A40 13 0 0 0 120 100 V24Z" fill="#cfe3ff" stroke="${TINTE}" stroke-width="2.5"/><ellipse cx="80" cy="24" rx="40" ry="13" fill="#e6f0ff" stroke="${TINTE}" stroke-width="2.5"/><path d="M80 24 H120" stroke="#e04f5f" stroke-width="2.5"/>` : `<path d="M40 100 L80 10 L120 100 A40 13 0 0 1 40 100Z" fill="#cfe3ff" stroke="${TINTE}" stroke-width="2.5"/><path d="M80 10 V100 H120" fill="none" stroke="#e04f5f" stroke-width="2" stroke-dasharray="4 3"/>`) + txt(100, art === "zyl" ? 20 : 94, "r = " + rr, { g: 11, f: "#c0392b" }) + txt(126, 66, "h = " + h, { a: "start", g: 11 }), "klein");
+        return macheSek("koerper", (i) => {
+            const a = r(2, 10), b = r(2, 8), c = r(2, 8);
+            if (k >= 9) { const rr = pick([1, 2, 5, 10]), kegel = i % 2 === 1, h = kegel ? 3 * r(1, 5) : r(3, 12), v = rund(3.14 * rr * rr * h / (kegel ? 3 : 1)); return { kopf: `${kegel ? "Kegel" : "Zylinder"} (in cm, π ≈ 3,14)`, bild: rundK(kegel ? "keg" : "zyl", rr, h), sig: kegel + "" + rr + h, zeilen: [["Volumen:", Z(v), "cm³"]], tip: `Grundfläche π · r², mal Höhe${kegel ? ", durch 3" : ""}.`, weg: `3,14 · ${rr * rr} · ${h}${kegel ? " : 3" : ""} = <b>${dz(v)} cm³</b>` }; }
+            if (k >= 7 && i === 1) { const g2 = a * b; if (g2 % 2) return null; return { kopf: `Prisma mit <b>Dreieck</b> als Grundfläche: Grundseite <b>${a} cm</b>, Höhe im Dreieck <b>${b} cm</b>, Länge des Prismas <b>${c} cm</b>.`, zeilen: [["Dreieck:", Z(g2 / 2), "cm²"], ["Volumen:", Z(g2 / 2 * c), "cm³"]], tip: `Dreieck: ${a} · ${b} : 2. Dann mal die Länge ${c}.`, weg: `${g2 / 2} · ${c} = <b>${dz(g2 / 2 * c)} cm³</b>` }; }
+            if (i === 1) return { kopf: `Ein Würfel hat die Kante <b>${b} cm</b>.`, zeilen: [["Volumen:", Z(b * b * b), "cm³"], ["Oberfläche:", Z(6 * b * b), "cm²"]], tip: `Volumen: ${b} · ${b} · ${b}. Oberfläche: 6 Quadrate.`, weg: `V = ${b}³ = <b>${b * b * b} cm³</b>, O = 6 · ${b * b} = <b>${6 * b * b} cm²</b>` };
+            const o = 2 * (a * b + a * c + b * c); return { kopf: "Quader (in cm)", bild: quader(a, b, c), sig: [a, b, c].join(), zeilen: [["Volumen:", Z(a * b * c), "cm³"]].concat(k >= 6 ? [["Oberfläche:", Z(o), "cm²"]] : []), tip: `Volumen: ${a} · ${b} · ${c}.${k >= 6 ? " Oberfläche: je zwei gleiche Rechtecke." : ""}`, weg: `V = ${a} · ${b} · ${c} = <b>${dz(a * b * c)} cm³</b>${k >= 6 ? `, O = 2 · (${a * b} + ${a * c} + ${b * c}) = <b>${dz(o)} cm²</b>` : ""}` };
+        }, 2);
+    }
+    function sWinkel(k) {
+        return macheSek("winkel", (i) => {
+            if (k <= 6 && i === 0) { const g = pick([r(20, 80), 90, r(105, 165)]), s = g < 90 ? "spitz" : g === 90 ? "recht" : "stumpf"; return { kopf: "Welche Winkelart ist das?", bild: winkelSvg(g), sig: g, zeilen: [[WS(s, ["spitz", "recht", "stumpf"])]], tip: "Vergleiche mit der Ecke von einem Blatt Papier: Die ist genau 90°.", weg: `Kleiner als 90° = spitz, genau 90° = recht, größer = stumpf. Hier: <b>${g}°</b>` }; }
+            if (i <= 1) { const g = 5 * r(6, 29); if (g === 90) return null; const a = (g + 180) / 2 * Math.PI / 180; return { kopf: "Nebenwinkel: Wie groß ist <b>β</b>?", sig: "n" + g, bild: winkelSvg(g, txt(80 + 44 * Math.cos(g / 2 * Math.PI / 180), 84 - 38 * Math.sin(g / 2 * Math.PI / 180) + 2, g + "°", { g: 12 }) + txt(80 + 34 * Math.cos(a), 84 - 30 * Math.sin(a), "β", { f: "#c0392b" })), zeilen: [["β =", Z(180 - g), "°"]], tip: "Beide zusammen ergeben eine gerade Linie: 180°.", weg: `180° − ${g}° = <b>${180 - g}°</b>` }; }
+            if (k >= 7 && i === 2) { const sp = 2 * r(10, 70); return { kopf: `Gleichschenkliges Dreieck: Der Winkel an der Spitze ist <b>${sp}°</b>.`, zeilen: [["Jeder Winkel unten:", Z((180 - sp) / 2), "°"]], tip: `Beide unteren Winkel sind gleich groß: (180° − ${sp}°) : 2.`, weg: `(180° − ${sp}°) : 2 = <b>${(180 - sp) / 2}°</b>` }; }
+            if (i === 3) { const a = 5 * r(12, 24), b = 5 * r(12, 24), c = 5 * r(10, 20), d = 360 - a - b - c; if (d < 30 || d > 150) return null; return { kopf: `Viereck mit <b>${a}°, ${b}°, ${c}°</b>`, zeilen: [["Der 4. Winkel:", Z(d), "°"]], tip: "Im Viereck sind es zusammen 360°.", weg: `360° − ${a + b + c}° = <b>${d}°</b>` }; }
+            const a = r(25, 90), b = r(25, 80), c = 180 - a - b, A = a * Math.PI / 180, B = b * Math.PI / 180, w = 140, h0 = w / (1 / Math.tan(A) + 1 / Math.tan(B)), sk = Math.min(1, 84 / h0), l = w * sk, h = h0 * sk, x0 = (200 - l) / 2, sx = x0 + h / Math.tan(A);
+            return { kopf: "Dreieck: Wie groß ist <b>γ</b>?", sig: a + "d" + b, bild: svg(200, 108, poly([[x0, 98], [x0 + l, 98], [sx, 98 - h]]) + txt(x0 - 4, 94, a + "°", { a: "end", g: 12 }) + txt(x0 + l + 4, 94, b + "°", { a: "start", g: 12 }) + txt(sx, 98 - h + Math.min(34, h * .5), "γ", { f: "#c0392b" }), "klein"), zeilen: [["γ =", Z(c), "°"]], tip: "Im Dreieck sind alle drei zusammen 180°.", weg: `180° − ${a}° − ${b}° = <b>${c}°</b>` };
+        }, 4);
+    }
+    // ---------- Daten & Zufall ----------
+    function sStatistik(k) {
+        const D = [["🌡️ Temperaturen", "°C"], ["📏 Weitsprung", "cm"], ["🎯 Punkte", "Punkte"], ["💶 Taschengeld", "€"]];
+        return macheSek("statistik", () => {
+            const n = k <= 6 ? 5 : pick([5, 6, 7]), d = pick(D), g = d[1] === "cm" ? [180, 320] : d[1] === "€" ? [5, 40] : [8, 30], l = Array.from({ length: n }, () => r(g[0], g[1])), s = l.reduce((x, y) => x + y, 0), rest = s % n; l[0] += rest ? n - rest : 0;
+            const so = l.slice().sort((x, y) => x - y), m = l.reduce((x, y) => x + y, 0), med = n % 2 ? so[(n - 1) / 2] : (so[n / 2 - 1] + so[n / 2]) / 2; if (so[0] === so[n - 1]) return null;
+            return { kopf: `${d[0]}: <b>${mische(l).join(" · ")}</b>`, zeilen: [["Durchschnitt:", Z(m / n), d[1]], ["Median (Mitte):", Z(med), d[1]], ["Spannweite:", Z(so[n - 1] - so[0]), d[1]]], tip: `Durchschnitt: alles addieren, durch ${n}. Median: der Größe nach ordnen, Mitte nehmen. Spannweite: größter minus kleinster.`, weg: `${m} : ${n} = <b>${m / n}</b>; geordnet ${so.join(", ")} → Mitte <b>${dz(med)}</b>; ${so[n - 1]} − ${so[0]} = <b>${so[n - 1] - so[0]}</b>` };
+        }, 2);
+    }
+    function sZufall(k) {
+        return macheSek("wahrscheinlich", (i) => {
+            const [f1, f2] = mische(["rot", "blau", "gelb", "grün"]), a = r(1, 6), b = r(2, 7), n = a + b, wie = (f) => f === "rot" ? "rote" : f === "blau" ? "blaue" : f === "gelb" ? "gelbe" : "grüne";
+            if (i === 0) return { kopf: `Du ziehst blind. Wie wahrscheinlich ist eine <b>${wie(f1)}</b> Kugel?`, bild: kugeln([[f1, a], [f2, b]]), sig: "u" + a + b, zeilen: [["P =", { bf: [Z(a), Z(n)] }]], tip: `Oben: Wie viele ${wie(f1)} gibt es? Unten: Wie viele Kugeln sind es zusammen? (Nicht kürzen.)`, weg: `${a} von ${n} Kugeln: ${BR(a, n)}` };
+            if (k >= 8 && i === 1) return { kopf: `Ziehen, <b>zurücklegen</b>, wieder ziehen: beide Male <b>${wie(f1)}</b>?`, bild: kugeln([[f1, a], [f2, b]]), sig: "z" + a + b, zeilen: [[BR(a, n), "·", BR(a, n), "=", { bf: [Z(a * a), Z(n * n)] }]], tip: "Am Baum entlang wird malgenommen: oben mal oben, unten mal unten.", weg: `${a} · ${a} = ${a * a}, ${n} · ${n} = ${n * n} → ${BR(a * a, n * n)}` };
+            if (k >= 9 && i === 2) { if (a < 2) return null; return { kopf: `Ziehen <b>ohne Zurücklegen</b>: beide Male <b>${wie(f1)}</b>?`, bild: kugeln([[f1, a], [f2, b]]), sig: "o" + a + b, zeilen: [[BR(a, n), "·", { bf: [Z(a - 1), Z(n - 1)] }, "=", { bf: [Z(a * (a - 1)), Z(n * (n - 1))] }]], tip: "Beim zweiten Zug fehlt eine Kugel: oben und unten eins weniger.", weg: `${BR(a, n)} · ${BR(a - 1, n - 1)} = ${BR(a * (a - 1), n * (n - 1))}` }; }
+            if (i === 1) { const [t, g] = pick([["eine gerade Zahl", 3], ["eine 6", 1], ["mehr als 4", 2], ["höchstens 4", 4], ["keine 1", 5]]); return { kopf: `🎲 Würfel: Wie wahrscheinlich ist <b>${t}</b>?`, zeilen: [["P =", { bf: [Z(g), 6] }]], tip: "Zähle, welche der Zahlen 1 bis 6 passen.", weg: `${g} von 6 Zahlen passen: ${BR(g, 6)}` }; }
+            const p = 5 * r(1, 19); return { kopf: `🌧️ Es regnet mit <b>${p} %</b> Wahrscheinlichkeit.`, zeilen: [["Es bleibt trocken:", Z(100 - p), "%"]], tip: "Regen und kein Regen ergeben zusammen 100 %.", weg: `100 % − ${p} % = <b>${100 - p} %</b>` };
+        }, 3);
+    }
+    const SEK = { b_anteil: sBruchAnteil, b_kuerzen: sBruchKuerzen, b_plusminus: sBruchPlus, b_malgeteilt: sBruchMal, b_vergleich: sBruchVergleich, umwandeln: sUmwandeln, dezimal: sDezimal, runden: sRunden, masse: sMasse, masstab: sMassstab, prozent: sProzent, rabatt: sRabatt, zinsen: sZinsen, dreisatz: sDreisatz, vorfahrt: sVorfahrt, negativ: sNegativ, primzahl: sTeiler, potenz: sPotenz, gleichung: sGleichung, terme: sTerme, linear: sLinear, quadratisch: sQuadratisch, pythagoras: sPythagoras, trigo: sTrigo, flaeche: sFlaeche, koerper: sKoerper, winkel: sWinkel, statistik: sStatistik, wahrscheinlich: sZufall };
+    Object.assign(MACHER3, SEK);
+    const MERK = {
+        b_anteil: `${BR(3, 4)} von 20: Erst <b>durch die Zahl unten</b> (20 : 4 = 5), dann <b>mal die Zahl oben</b> (5 · 3 = 15).`,
+        b_kuerzen: "Erweitern: oben und unten <b>mal</b> dieselbe Zahl. Kürzen: oben und unten <b>geteilt</b> durch dieselbe Zahl. Der Bruch bleibt gleich groß.",
+        b_plusminus: `Erst gleiche Nenner machen, dann nur oben rechnen: ${BR(1, 2)} + ${BR(1, 3)} = ${BR(3, 6)} + ${BR(2, 6)} = ${BR(5, 6)}. Am Ende kürzen.`,
+        b_malgeteilt: `Mal: oben · oben, unten · unten. Geteilt: mal den <b>Kehrbruch</b>. ${BR(1, 2)} : ${BR(3, 4)} = ${BR(1, 2)} · ${BR(4, 3)} = ${BR(4, 6)} = ${BR(2, 3)}`,
+        b_vergleich: "Bring beide Brüche auf denselben Nenner. Dann ist der mit der größeren Zahl oben größer.",
+        umwandeln: `Prozent heißt „von 100“: ${BR(1, 4)} = ${BR(25, 100)} = 0,25 = 25 %.`,
+        dezimal: "Plus und Minus: Komma unter Komma. Mal: erst ohne Komma rechnen, dann so viele Stellen abtrennen, wie beide Zahlen zusammen haben. Geteilt: bei beiden das Komma gleich weit schieben.",
+        runden: "Schau auf die Ziffer direkt hinter der gesuchten Stelle: 0 bis 4 abrunden, 5 bis 9 aufrunden.",
+        masse: (k) => "1 km = 1.000 m · 1 m = 100 cm · 1 cm = 10 mm · 1 t = 1.000 kg · 1 kg = 1.000 g · 1 l = 1.000 ml · 1 h = 60 min" + (k >= 5 ? "<br>Flächen: 1 m² = 100 dm² = 10.000 cm² · Raum: 1 m³ = 1.000 l" : ""),
+        masstab: "1 : 50.000 heißt: 1 cm auf der Karte sind 50.000 cm in echt. 100.000 cm = 1 km.",
+        prozent: "<b>Grundwert</b> = das Ganze (100 %). <b>Prozentwert</b> = der Teil. Erst auf 1 % rechnen: Ganzes : 100. Dann mal die Prozentzahl.",
+        rabatt: "Rabatt: Prozentwert ausrechnen und <b>abziehen</b>. Steuer und Erhöhung: <b>dazuzählen</b>. Schneller mit Faktor: 20 % weniger = mal 0,8, 20 % mehr = mal 1,2.",
+        zinsen: "Jahreszinsen = Kapital · Zinssatz : 100. Für Monate: Jahreszinsen · Monate : 12. Beim Zinseszins werden die Zinsen im nächsten Jahr mitverzinst.",
+        dreisatz: (k) => "3 Sätze: Was ist gegeben? → Wie viel ist es bei <b>1</b>? → Wie viel bei der gesuchten Zahl?<br><b>Je mehr, desto mehr:</b> erst geteilt, dann mal." + (k >= 7 ? "<br><b>Je mehr, desto weniger</b> (z. B. Arbeiter und Tage): erst mal, dann geteilt." : ""),
+        vorfahrt: "Reihenfolge: <b>Klammer</b> → <b>Hoch</b> → <b>Punkt</b> (· und :) → <b>Strich</b> (+ und −).",
+        negativ: (k) => "Auf der Zahlengeraden: plus geht nach rechts, minus nach links. − (−5) wird + 5." + (k >= 7 ? "<br>Mal und geteilt: gleiche Vorzeichen → plus, verschiedene → minus." : "") + "<br>Mit <b>±</b> machst du das Minus vor die Zahl.",
+        primzahl: "Primzahl: nur durch 1 und sich selbst teilbar. ggT: größte Zahl, die beide teilt. kgV: kleinste Zahl, die in beiden Reihen vorkommt.",
+        potenz: (k) => "5³ = 5 · 5 · 5 = 125. Die Wurzel ist die Umkehrung vom Quadrat: √49 = 7." + (k >= 9 ? "<br>a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup> · a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup> · (a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup>" : ""),
+        gleichung: "Stell dir eine <b>Waage</b> vor: Mach auf beiden Seiten immer dasselbe, bis x allein steht. 3x + 4 = 19 → 3x = 15 → x = 5.",
+        terme: (k) => "Gleiche Buchstaben kannst du zusammenzählen: 5a + 2a = 7a. Klammer: 3(x + 4) = 3x + 12." + (k >= 8 ? "<br>(x + a)² = x² + 2ax + a² · (x + a)(x − a) = x² − a²" : ""),
+        linear: "y = m · x + b: <b>b</b> ist der Schnitt mit der y-Achse, <b>m</b> die Steigung (1 nach rechts, m nach oben oder unten).",
+        quadratisch: "pq-Formel für x² + px + q = 0: x = −p/2 ± √((p/2)² − q). Ein Produkt ist 0, wenn ein Faktor 0 ist.",
+        pythagoras: "Im rechtwinkligen Dreieck gilt a² + b² = c². c ist die längste Seite (gegenüber vom rechten Winkel).",
+        trigo: "sin = Gegenkathete : Hypotenuse · cos = Ankathete : Hypotenuse · tan = Gegenkathete : Ankathete",
+        flaeche: (k) => k >= 8 ? "Kreis: Umfang = 2 · π · r, Fläche = π · r². Der Durchmesser ist 2 · r." : "Rechteck: A = Länge · Breite, U = alle Seiten." + (k >= 6 ? " Parallelogramm: A = g · h. Dreieck: A = g · h : 2." : "") + (k >= 7 ? " Trapez: A = (a + c) · h : 2." : ""),
+        koerper: (k) => k >= 9 ? "Zylinder: V = π · r² · h. Kegel: V = π · r² · h : 3." : "Quader: V = a · b · c, Oberfläche = alle 6 Seiten. Prisma: Grundfläche · Länge.",
+        winkel: "Gerade Linie: 180°. Dreieck: zusammen 180°. Viereck: zusammen 360°.",
+        statistik: "<b>Durchschnitt:</b> alles addieren und durch die Anzahl teilen. <b>Median:</b> ordnen, die Mitte nehmen (bei zwei Zahlen: genau dazwischen). <b>Spannweite:</b> größter − kleinster.",
+        wahrscheinlich: "P = günstige Fälle : alle Fälle. Zwei Züge hintereinander: malnehmen."
+    };
+    const sekTyp = (name, icon, farbe, text, anzahl) => ({ name, icon, farbe, text, anzahl: anzahl || 2 });
+    Object.assign(TYPEN, {
+        prozent: sekTyp("Prozentrechnung", "💯", "#e66a6a", "25 % von 80 – Teil, Ganzes, Prozent"), dreisatz: sekTyp("Dreisatz", "⚖️", "#5b8def", "4 Brezeln kosten … und 7?"), rabatt: sekTyp("Rabatt & Steuer", "🏷️", "#e08a3c", "Sale, Aufschlag, Mehrwertsteuer"), zinsen: sekTyp("Zinsrechnung", "💰", "#d9a400", "Was bringt mein Geld?"),
+        b_anteil: sekTyp("Bruchteile", "🍕", "#e08a3c", "¾ von 20 sind …"), b_kuerzen: sekTyp("Kürzen & Erweitern", "✂️", "#58b487", "6/8 = 3/4"), b_plusminus: sekTyp("Brüche plus & minus", "➕", "#5b8def", "½ + ⅓ mit Hauptnenner"), b_malgeteilt: sekTyp("Brüche mal & geteilt", "✖️", "#8f7cf0", "Kehrbruch und Co."), b_vergleich: sekTyp("Brüche vergleichen", "🐊", "#2a9d8f", "Welcher ist größer?"), umwandeln: sekTyp("Bruch, Komma, Prozent", "🔄", "#c2569b", "¾ = 0,75 = 75 %"),
+        dezimal: sekTyp("Kommazahlen", "🔢", "#58b487", "Rechnen mit Komma"), runden: sekTyp("Runden", "🎯", "#e66a6a", "Aufrunden oder abrunden?"), masse: sekTyp("Einheiten umrechnen", "📐", "#d9a400", "km, m, kg, g, l, h …"), masstab: sekTyp("Maßstab", "🗺️", "#58b487", "Wie weit ist es in echt?"),
+        vorfahrt: sekTyp("Punkt vor Strich", "🚦", "#e66a6a", "Klammern und Reihenfolge"), negativ: sekTyp("Negative Zahlen", "🌡️", "#5b8def", "Unter null rechnen"), primzahl: sekTyp("Teiler & Primzahlen", "🔎", "#8f7cf0", "ggT, kgV, Primfaktoren"), potenz: sekTyp("Potenzen & Wurzeln", "⚡", "#c2569b", "5², 2⁶, √81"),
+        gleichung: sekTyp("Gleichungen", "⚖️", "#2a9d8f", "Wie groß ist x?"), terme: sekTyp("Terme", "🅰️", "#8f7cf0", "Einsetzen, zusammenfassen"), linear: sekTyp("Lineare Funktionen", "📈", "#e04f5f", "y = mx + b ablesen"), quadratisch: sekTyp("Quadratische Gleichungen", "🎢", "#c0563b", "x² und pq-Formel"),
+        pythagoras: sekTyp("Pythagoras", "📐", "#5b8def", "a² + b² = c²"), trigo: sekTyp("Sinus, Kosinus, Tangens", "🔺", "#8f7cf0", "Welches Verhältnis ist es?"), flaeche: sekTyp("Fläche & Umfang", "⬛", "#58b487", "Rechteck, Dreieck, Kreis"), koerper: sekTyp("Körper & Volumen", "📦", "#e08a3c", "Quader, Würfel, Zylinder"), winkel: sekTyp("Winkel", "📏", "#d9a400", "Wie groß ist der Winkel?"),
+        statistik: sekTyp("Daten auswerten", "📊", "#2a9d8f", "Durchschnitt, Median"), wahrscheinlich: sekTyp("Wahrschein\u00ADlichkeit", "🎲", "#c2569b", "Kugeln, Würfel, Regen")
+    });
+    Object.assign(START3, {
+        prozent: "Was ist gesucht: der Teil, das Ganze oder die Prozent?", dreisatz: "Rechne immer erst auf 1 – dann weiter.", rabatt: "Wird es billiger oder teurer? Lies genau.", zinsen: "Zinsrechnung ist Prozentrechnung mit Geld und Zeit.",
+        b_anteil: "Erst durch die Zahl unten, dann mal die Zahl oben.", b_kuerzen: "Oben und unten immer dasselbe tun.", b_plusminus: "Erst gleiche Nenner, dann rechnen.", b_malgeteilt: "Beim Teilen: mal den Kehrbruch!", b_vergleich: "Welcher Bruch ist größer?", umwandeln: "Ein Wert, drei Schreibweisen!",
+        dezimal: "Pass aufs Komma auf!", runden: "Nur die Ziffer dahinter entscheidet.", masse: "Größere oder kleinere Einheit? Mal oder geteilt?", masstab: "Wie weit ist es wirklich?", vorfahrt: "Wer hat Vorfahrt? Klammer, Hoch, Punkt, Strich.", negativ: "Mit ± setzt du das Minus vor die Zahl.", primzahl: "Suche Teiler und Vielfache.", potenz: "Hoch heißt: mehrmals mit sich selbst malnehmen.",
+        gleichung: "Halte die Waage im Gleichgewicht!", terme: "Rechnen mit Buchstaben – gar nicht so schwer.", linear: "y = mx + b: Steigung und y-Abschnitt.", quadratisch: "Meistens gibt es zwei Lösungen.", pythagoras: "a² + b² = c²", trigo: "Schau, wo α liegt: Was ist gegenüber, was daneben?", flaeche: "Welche Formel passt?", koerper: "Wie viel passt hinein?", winkel: "Dreieck 180°, Viereck 360°.", statistik: "Erst ordnen, dann ablesen.", wahrscheinlich: "Günstige Fälle durch alle Fälle."
+    });
+    Object.keys(SEK).forEach(t => { TIPP3[t] = (f) => f.karte.tip; });
+    KLASSEN_TYPEN[4].push("b_anteil", "masse", "runden", "flaeche"); NEU_IN[4].push("b_anteil", "masse", "runden", "flaeche");
+    Object.assign(KLASSEN_TYPEN, {
+        5: ["brueche", "b_anteil", "b_kuerzen", "b_vergleich", "dezimal", "runden", "masse", "vorfahrt", "negativ", "primzahl", "potenz", "gleichung", "flaeche", "koerper", "winkel", "masstab", "statistik", "malkreuz", "ueberschlag"],
+        6: ["b_plusminus", "b_malgeteilt", "b_kuerzen", "b_anteil", "b_vergleich", "umwandeln", "dezimal", "prozent", "dreisatz", "negativ", "gleichung", "vorfahrt", "primzahl", "runden", "masse", "masstab", "flaeche", "koerper", "winkel", "statistik", "wahrscheinlich"],
+        7: ["prozent", "dreisatz", "rabatt", "umwandeln", "b_plusminus", "b_malgeteilt", "negativ", "gleichung", "terme", "vorfahrt", "dezimal", "potenz", "flaeche", "koerper", "winkel", "statistik", "wahrscheinlich"],
+        8: ["prozent", "rabatt", "zinsen", "dreisatz", "gleichung", "terme", "linear", "negativ", "umwandeln", "b_plusminus", "b_malgeteilt", "potenz", "flaeche", "koerper", "wahrscheinlich", "statistik"],
+        9: ["prozent", "rabatt", "zinsen", "dreisatz", "gleichung", "terme", "linear", "quadratisch", "pythagoras", "trigo", "potenz", "flaeche", "koerper", "wahrscheinlich"],
+        10: ["prozent", "rabatt", "zinsen", "dreisatz", "gleichung", "terme", "linear", "quadratisch", "pythagoras", "trigo", "potenz", "flaeche", "koerper", "wahrscheinlich"]
+    });
+    for (let i = 5; i <= 10; i++) STUFEN[i] = "Klasse " + i;
+    const CSS4 = `
+#view-raetsel .rr-sek{justify-content:flex-start;text-align:center}
+#view-raetsel .rr-sek p{margin:0;font-size:1.02rem;line-height:1.45;color:var(--k)}
+#view-raetsel .rr-sek .rr-zeile{font-size:1.15rem;font-weight:900;padding:3px 0}
+#view-raetsel .rr-sek .rr-zeile small{opacity:.6;font-size:.85rem;background:#fff3b0;border-radius:8px;padding:2px 6px}
+#view-raetsel .rr-sek sup{font-size:.68em;line-height:0;vertical-align:.6em}
+#view-raetsel .rr-wur{border-top:2.5px solid currentColor;padding:0 2px}
+#view-raetsel .rr-svg{width:100%;max-width:320px;height:auto;display:block}
+#view-raetsel .rr-svg.klein{max-width:210px;overflow:visible}#view-raetsel .rr-paar{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#view-raetsel .rr-svg.graph{max-width:230px;background:#fff;border:2.5px solid var(--k);border-radius:10px}#view-raetsel .rr-svg.kugeln{width:auto;max-width:100%;height:66px}
+#view-raetsel .rr-sekf{display:inline-flex;align-items:center;gap:3px}
+#view-raetsel .rr-in.rr-dez{width:86px}
+#view-raetsel .rr-pm{width:32px;height:46px;border-radius:10px;border:2.5px solid var(--k);background:#ffcf3f;font-weight:900;font-size:1.1rem;color:var(--k);cursor:pointer;padding:0}
+#view-raetsel .rr-bf{display:inline-flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1}
+#view-raetsel .rr-bf>i{display:block;width:100%;min-width:34px;height:3px;background:var(--k);border-radius:2px}
+#view-raetsel .rr-bf .rr-in.rr-dez{width:60px;height:40px;font-size:1.15rem}
+#view-raetsel .rr-sek .rr-bt{font-size:1.15rem}#view-raetsel .rr-sek .rr-bt i{width:100%;min-width:18px}
+#view-raetsel .rr-sek .rr-wahl button{min-width:52px}
+#view-raetsel .rr-lsgweg{display:none;width:100%;box-sizing:border-box;margin-top:4px;padding:7px 10px;border-radius:12px;background:#dcf5e6;color:#1f5a3b;font-size:.92rem;font-weight:700;line-height:1.5}
+#view-raetsel .rr-lsgweg.da{display:block}
+#view-raetsel .rr-lsgweg .rr-bt,#view-raetsel .rr-merk .rr-bt{font-size:.8rem;vertical-align:middle;margin:0 2px}
+#view-raetsel .rr-sek p .rr-bt{font-size:.95rem;vertical-align:middle;margin:0 3px}
+#view-raetsel .rr-merk{margin-top:12px;border:2.5px solid var(--k);border-radius:14px;background:#fff3b0;color:var(--k);font-weight:700}
+#view-raetsel .rr-merk summary{padding:10px 14px;font-weight:900;cursor:pointer;list-style:none;text-align:center}
+#view-raetsel .rr-merk summary::-webkit-details-marker{display:none}
+#view-raetsel .rr-merk div{padding:0 14px 12px;font-size:.95rem;line-height:1.6;text-align:center}
+`;
+    // ================= Deutsch ab Klasse 5 (Dez 2026) =================
+    // Zeilen: "Klasse:Text|Antwort|…" – die Klasse vorne ist die niedrigste, ab der die Zeile kommt
+    const deZeilen = (t) => t.trim().split("\n").map(z => { const m = z.trim().match(/^(\d+):(.*)$/); return { ab: +m[1], t: m[2].split("|").map(x => x.trim()) }; });
+    const deZuletzt = {};
+    function deZiehe(typ, bank, k, n) {
+        const pool = bank.filter(x => x.ab <= k), alt = deZuletzt[typ] = deZuletzt[typ] || [];
+        const frisch = mische(pool.filter(x => !alt.includes(x)));
+        const l = frisch.concat(mische(pool.filter(x => alt.includes(x)))).slice(0, n);
+        deZuletzt[typ] = l.concat(alt).slice(0, Math.floor(pool.length * 0.7)); return mische(l);
+    }
+    const deMark = (t) => esc(t).replace(/\[(.+?)\]/g, "<mark>$1</mark>");
+    const deLuecke = (t) => esc(t).replace("___", '<span class="rr-dl">___</span>');
+    function deRaetsel(typ, bank, k, n, karte) { const l = deZiehe(typ, bank, k, n); return macheSek(typ, (i) => l[i] ? karte(l[i].t, k) : null, l.length); }
+    // Auswahl mit festen Antworten
+    const deFest = (typ, bank, opts, n, tip, weg) => (k) => deRaetsel(typ, bank, k, n, ([s, a, w]) => ({ kopf: s.includes("___") ? deLuecke(s) : deMark(s), zeilen: [[WS(a, typeof opts === "function" ? opts(k) : opts)]], tip: typeof tip === "function" ? tip(k) : tip, weg: weg(a, w, s) }));
+    // Auswahl mit eigenen falschen Antworten (durch ; getrennt)
+    const deFrei = (typ, bank, n, tip, weg) => (k) => deRaetsel(typ, bank, k, n, ([s, a, f, w]) => ({ kopf: s.includes("___") ? deLuecke(s) : deMark(s), zeilen: [[WS(a, mische([a].concat(f.split(";").map(x => x.trim()))))]], tip, weg: weg(a, w, s) }));
+    const fett = (a) => `<b>${esc(a)}</b>`;
+    const gefuellt = (s, a) => esc(s).replace("___", `<b>${esc(a)}</b>`);
+
+    // ---------- das / dass ----------
+    const DE_DASS = deZeilen(`
+5:Ich hoffe, ___ du kommst.|dass|K
+5:___ Fahrrad steht im Keller.|Das|A
+5:Das Buch, ___ ich lese, ist spannend.|das|R
+5:Mia sagt, ___ sie Hunger hat.|dass|K
+5:Weißt du, ___ morgen schulfrei ist?|dass|K
+5:___ habe ich nicht gewusst!|Das|D
+5:Ich freue mich, ___ du da bist.|dass|K
+5:Das Haus, ___ dort steht, ist alt.|das|R
+5:Er glaubt, ___ es regnet.|dass|K
+5:Ist ___ dein Ernst?|das|D
+5:Schön, ___ ihr gewonnen habt!|dass|K
+5:Wo ist ___ Heft von Ben?|das|A
+6:Das Mädchen, ___ neben mir sitzt, heißt Lea.|das|R
+6:Oma hat Angst, ___ wir uns erkälten.|dass|K
+6:Es war so laut, ___ niemand etwas verstand.|dass|K
+6:Ich habe das Spiel, ___ du mir geliehen hast, noch nicht gespielt.|das|R
+6:Kannst du mir ___ bitte erklären?|das|D
+6:Der Lehrer möchte, ___ alle zuhören.|dass|K
+7:___ er zu spät kommt, wundert mich nicht.|Dass|K
+7:Es ist möglich, ___ der Zug ausfällt.|dass|K
+7:Ein Spiel, ___ allen Spaß macht, ist Uno.|das|R
+7:Ich finde es gut, ___ du ehrlich bist.|dass|K
+8:Sie rannte so schnell, ___ sie den Bus noch bekam.|dass|K
+8:Er behauptet, ___ Geld gefunden zu haben.|das|A
+8:Das Problem ist, ___ uns die Zeit fehlt.|dass|K
+8:Ein Thema, ___ alle betrifft, ist das Klima.|das|R
+9:Angenommen, ___ stimmt: Was tun wir dann?|das|D
+9:Daraus folgt, ___ die These nicht haltbar ist.|dass|K
+9:Das Argument, ___ er anführt, überzeugt mich nicht.|das|R
+9:Das Argument, ___ Handys ablenken, überzeugt viele.|dass|K`);
+    const DASS_W = { K: "„dieses“ oder „welches“ passt hier nicht: Bindewort <b>dass</b>.", A: "Artikel: Du kannst „dieses“ einsetzen.", R: "Du kannst „welches“ einsetzen: Es bezieht sich auf das Nomen davor.", D: "Du kannst „dieses“ oder „es“ einsetzen." };
+    function mDass(k) { return deRaetsel("de_dass", DE_DASS, k, 6, ([s, a, w]) => ({ kopf: deLuecke(s), zeilen: [[WS(a, /^D/.test(a) ? ["Das", "Dass"] : ["das", "dass"])]], tip: "Probe: Passt „dieses“ oder „welches“? Dann „das“ mit einem s.", weg: DASS_W[w] })); }
+
+    // ---------- Kommas (Kommas stehen im Satz, werden versteckt) ----------
+    const DE_KOMMA = deZeilen(`
+5:Ich kaufe Äpfel, Birnen und Bananen.|A
+5:Wir spielen Fußball, Tennis oder Handball.|A
+5:Mia lacht, weil Ben einen Witz erzählt.|N
+5:Ich komme, wenn ich fertig bin.|N
+5:Er bleibt zu Hause, weil er krank ist.|N
+5:Als es dunkel wurde, gingen wir heim.|N
+5:Sie ist müde, aber glücklich.|G
+5:Der Hund ist klein, frech und schnell.|A
+5:Ich glaube, dass es regnet.|N
+5:Wenn du willst, helfe ich dir.|N
+5:Tom, kommst du bitte?|R
+5:Das ist nicht rot, sondern blau.|G
+6:Der Junge, der dort steht, heißt Ali.|L
+6:Das Buch, das ich lese, ist spannend.|L
+6:Obwohl es kalt war, gingen wir schwimmen.|N
+6:Nachdem wir gegessen hatten, spülten wir ab.|N
+6:Ich mag Hunde, aber keine Katzen.|G
+6:Die Frau, die uns half, war sehr nett.|L
+6:Er fragte, ob wir mitkommen.|N
+7:Sie lernt, um die Prüfung zu bestehen.|I
+7:Er ging, ohne sich zu verabschieden.|I
+7:Statt zu üben, spielte er am Handy.|I
+7:Berlin, die Hauptstadt Deutschlands, ist groß.|E
+7:Herr Yilmaz, unser Nachbar, repariert Autos.|E
+7:Sie weiß, dass er lügt, sagt aber nichts.|N
+8:Je länger ich warte, desto nervöser werde ich.|N
+8:Der Film, den wir sahen, dauerte drei Stunden.|L
+8:Anstatt zu helfen, schaute er nur zu.|I
+8:Ich hoffe, dass du kommst, wenn du Zeit hast.|N
+9:Wer das behauptet, muss es auch beweisen.|N
+9:Goethe, der berühmte Dichter, lebte in Weimar.|E
+9:Da die Quelle fehlt, bleibt die Aussage unsicher.|N`);
+    const KOMMA_W = { A: "Aufzählung: Komma zwischen den Teilen, aber nicht vor „und“ oder „oder“.", N: "Hauptsatz und Nebensatz werden mit Komma getrennt.", G: "Vor „aber“ und „sondern“ steht ein Komma.", R: "Nach einer Anrede steht ein Komma.", L: "Relativsatz: Er wird vorne und hinten mit Komma abgetrennt.", I: "„um … zu“, „ohne … zu“, „(an)statt … zu“: immer mit Komma.", E: "Eingeschobene Erklärung: Komma davor und danach." };
+    function mKomma(k) {
+        return deRaetsel("de_komma", DE_KOMMA, k, 4, ([s, w]) => {
+            const wo = s.split(" "), ok = wo.map((x, i) => /,$/.test(x) ? i : -1).filter(i => i >= 0), o = wo.map((x, i) => i + "|" + x.replace(/,$/, ""));
+            const f = WS(o[ok[0]], o); f.mehr = ok.map(i => o[i]); f.wort = true; f.nochEins = "Richtig! Ein Komma fehlt noch.";
+            return { kopf: ok.length > 1 ? `Hier fehlen <b>${ok.length} Kommas</b>.` : "Hier fehlt <b>1 Komma</b>.", sig: s, zeilen: [[f]], tip: "Lies den Satz laut. Wo beginnt ein neuer Teil? Achte auf weil, dass, wenn, der/die/das.", weg: `${esc(s)}<br>${KOMMA_W[w]}` };
+        });
+    }
+
+    // ---------- Fälle, Satzglieder, Wortarten ----------
+    const DE_FALL = deZeilen(`
+5:[Der Hund] bellt laut.|Nominativ
+5:Ich sehe [den Hund].|Akkusativ
+5:Ich helfe [dem Kind].|Dativ
+5:Das ist das Rad [meines Bruders].|Genitiv
+5:[Die Lehrerin] erklärt die Aufgabe.|Nominativ
+5:Papa kauft [einen Kuchen].|Akkusativ
+5:Das Auto gehört [meiner Tante].|Dativ
+5:Die Farbe [des Hauses] ist schön.|Genitiv
+5:Oma schenkt [mir] ein Buch.|Dativ
+5:Wir besuchen [unsere Großeltern].|Akkusativ
+5:Morgen kommt [mein Cousin].|Nominativ
+5:Das Ende [der Geschichte] war traurig.|Genitiv
+6:Der Arzt hilft [den Kranken].|Dativ
+6:[Den Schlüssel] habe ich gefunden.|Akkusativ
+6:Er antwortet [seiner Mutter] nicht.|Dativ
+6:Im Garten spielen [die Kinder].|Nominativ
+6:Trotz [des Regens] gingen wir raus.|Genitiv
+6:Ich danke [dir] für alles.|Dativ
+6:Für [meinen Bruder] tue ich alles.|Akkusativ
+7:Während [der Ferien] schlafe ich lange.|Genitiv
+7:Der Polizist folgt [dem Dieb].|Dativ
+7:Sie wurde [Ärztin].|Nominativ
+7:Wegen [eines Unfalls] gab es Stau.|Genitiv
+7:Ohne [seinen Helm] fährt er nie.|Akkusativ`);
+    const FALL_W = { Nominativ: "<b>Wer oder was?</b> → 1. Fall, Nominativ", Genitiv: "<b>Wessen?</b> → 2. Fall, Genitiv", Dativ: "<b>Wem?</b> → 3. Fall, Dativ", Akkusativ: "<b>Wen oder was?</b> → 4. Fall, Akkusativ" };
+    const mFall = deFest("de_fall", DE_FALL, ["Nominativ", "Genitiv", "Dativ", "Akkusativ"], 5, "Frag nach dem gelben Teil: Wer? Wessen? Wem? Wen?", (a, w, s) => /^(Trotz|Während|Wegen|Für|Ohne) /.test(s) ? `Nach „${s.split(" ")[0].toLowerCase()}“ steht immer der <b>${a}</b>.` : s.startsWith("Sie wurde") ? "Nach „sein, werden, bleiben“ steht der <b>Nominativ</b>." : FALL_W[a]);
+    const DE_GLIED = deZeilen(`
+5:[Mein Bruder] spielt Fußball.|Subjekt|Wer spielt?
+5:Der Hund [schläft] im Korb.|Prädikat|Was tut er?
+5:Ich esse [einen Apfel].|Akkusativobjekt|Wen oder was esse ich?
+5:Wir helfen [der Nachbarin].|Dativobjekt|Wem helfen wir?
+5:Oma wohnt [in Köln].|Ort|Wo wohnt sie?
+5:[Am Montag] schreiben wir eine Arbeit.|Zeit|Wann?
+5:Lena [malt] ein Bild.|Prädikat|Was tut sie?
+5:Im Zoo sahen wir [einen Löwen].|Akkusativobjekt|Wen oder was sahen wir?
+5:Heute kommt [der Postbote] spät.|Subjekt|Wer kommt?
+5:Das Buch gehört [meinem Freund].|Dativobjekt|Wem gehört es?
+5:Der Ball liegt [unter dem Tisch].|Ort|Wo liegt er?
+5:Wir fahren [im Sommer] ans Meer.|Zeit|Wann fahren wir?
+6:Papa schenkt [Mama] Blumen.|Dativobjekt|Wem schenkt er sie?
+6:Papa schenkt Mama [Blumen].|Akkusativobjekt|Wen oder was schenkt er?
+6:[Den Kuchen] hat Ali gebacken.|Akkusativobjekt|Wen oder was hat er gebacken?
+6:Nach dem Essen [räumt] Tim den Tisch [ab].|Prädikat|Was tut er? Es hat zwei Teile.
+6:Gestern [hat] es stark [geregnet].|Prädikat|Das Verb hat zwei Teile.
+7:Sie singt [sehr laut].|Art und Weise|Wie singt sie?
+7:[Wegen des Sturms] fiel der Zug aus.|Grund|Warum fiel er aus?
+7:Er lief [so schnell wie möglich] weg.|Art und Weise|Wie lief er?
+7:[Aus Angst] sagte sie nichts.|Grund|Warum sagte sie nichts?
+7:Der Bus fährt [zum Bahnhof].|Ort|Wohin fährt er?
+7:[Seit drei Jahren] lernt er Gitarre.|Zeit|Seit wann?
+8:[Vorsichtig] öffnete sie die Tür.|Art und Weise|Wie öffnete sie sie?
+8:Vor Freude weinte [die ganze Mannschaft].|Subjekt|Wer weinte?`);
+    const mGlied = deFest("de_satzglied", DE_GLIED, (k) => ["Subjekt", "Prädikat", "Dativobjekt", "Akkusativobjekt", "Ort", "Zeit"].concat(k >= 7 ? ["Art und Weise", "Grund"] : []), 4, "Stell die Frage: Wer? Was tut er? Wem? Wen oder was? Wo? Wann?", (a, w) => `${esc(w)} → ${/^(Ort|Zeit|Art und Weise|Grund)$/.test(a) ? `adverbiale Bestimmung: ${fett(a)}` : fett(a)}`);
+    const DE_WART = deZeilen(`
+5:Der [Hund] bellt.|Nomen|Du kannst einen Artikel davorsetzen.
+5:Wir [laufen] zur Schule.|Verb|Es sagt, was jemand tut.
+5:Das ist ein [schöner] Tag.|Adjektiv|Es sagt, wie etwas ist.
+5:[Sie] kommt gleich.|Pronomen|Es steht für ein Nomen.
+5:Das Buch liegt [auf] dem Tisch.|Präposition|Verhältniswort: Wo?
+5:Ich esse Brot [und] Käse.|Konjunktion|Es verbindet zwei Teile.
+5:[Ein] Vogel singt.|Artikel|Begleiter vom Nomen.
+5:Die [Freundschaft] ist wichtig.|Nomen|Endung -schaft: immer Nomen.
+5:Er bleibt, [weil] er müde ist.|Konjunktion|Es verbindet zwei Sätze.
+5:Wir gehen [ohne] Jacke raus.|Präposition|Verhältniswort vor dem Nomen.
+5:Hast du [mein] Handy gesehen?|Pronomen|Besitzanzeigendes Pronomen.
+5:Der Test war [schwierig].|Adjektiv|Man kann es steigern: schwieriger.
+6:[Heute] gehen wir ins Kino.|Adverb|Es sagt wann und bleibt immer gleich.
+6:Komm [hierher]!|Adverb|Es sagt wohin und bleibt immer gleich.
+6:Er [hat] gewonnen.|Verb|Hilfsverb: gehört zum Verb.
+6:Ich komme, [obwohl] es regnet.|Konjunktion|Es verbindet zwei Sätze.
+6:[Während] der Pause schläft er.|Präposition|Vor einem Nomen: Verhältniswort.
+6:Das [Lachen] der Kinder war laut.|Nomen|Mit Artikel wird das Verb zum Nomen.
+6:Sie singt [gern].|Adverb|Es bleibt immer gleich.
+7:Der Mann, [der] dort steht, ist mein Onkel.|Pronomen|Relativpronomen: „welcher“ passt.
+7:[Niemand] hat etwas gehört.|Pronomen|Es steht für eine Person.
+7:Er ist [leider] krank.|Adverb|Es bleibt immer gleich.
+7:Das [Schönste] kommt noch.|Nomen|Mit Artikel wird das Adjektiv zum Nomen.
+7:Trink [aus] dem Glas!|Präposition|Verhältniswort vor dem Nomen.`);
+    const mWart = deFest("de_wortart", DE_WART, (k) => ["Nomen", "Verb", "Adjektiv", "Artikel", "Pronomen", "Präposition", "Konjunktion"].concat(k >= 6 ? ["Adverb"] : []), 4, "Kannst du es steigern? Adjektiv. Kannst du „ich, du, er“ davorsetzen? Verb. Verbindet es Sätze? Konjunktion.", (a, w) => `${esc(w)} → ${fett(a)}`);
+
+    // ---------- Zeitformen, Aktiv/Passiv, Konjunktiv ----------
+    const DE_ZEIT = deZeilen(`
+5:Ich [gehe] nach Hause.|Präsens
+5:Ich [ging] nach Hause.|Präteritum
+5:Ich [bin] nach Hause [gegangen].|Perfekt
+5:Ich [war] nach Hause [gegangen].|Plusquamperfekt
+5:Ich [werde] nach Hause [gehen].|Futur I
+5:Mia [schreibt] einen Brief.|Präsens
+5:Mia [schrieb] einen Brief.|Präteritum
+5:Mia [hat] einen Brief [geschrieben].|Perfekt
+5:Mia [hatte] einen Brief [geschrieben].|Plusquamperfekt
+5:Mia [wird] einen Brief [schreiben].|Futur I
+5:Wir [aßen] Pizza.|Präteritum
+5:Wir [haben] Pizza [gegessen].|Perfekt
+5:Ihr [werdet] staunen.|Futur I
+5:Er [rief] laut um Hilfe.|Präteritum
+6:Nachdem es [geregnet hatte], schien die Sonne.|Plusquamperfekt
+6:Die Kinder [sind] schnell [gerannt].|Perfekt
+6:Sie [trägt] eine rote Jacke.|Präsens
+6:Damals [wohnten] wir in Bonn.|Präteritum
+6:Morgen [wird] es [schneien].|Futur I
+6:Er [hatte] den Schlüssel [verloren].|Plusquamperfekt
+8:Bis morgen [wird] er es [geschafft haben].|Futur II
+8:Bald [werden] sie [angekommen sein].|Futur II`);
+    const ZEIT_W = { Präsens: "Es passiert jetzt.", Präteritum: "Einfache Vergangenheit: ein Wort (ging, schrieb).", Perfekt: "haben/sein im <b>Präsens</b> + Partizip (hat geschrieben).", Plusquamperfekt: "haben/sein im <b>Präteritum</b> + Partizip (hatte geschrieben).", "Futur I": "werden + Grundform (wird schreiben).", "Futur II": "werden + Partizip + haben/sein." };
+    const mZeit = deFest("de_zeitform", DE_ZEIT, (k) => ["Präsens", "Präteritum", "Perfekt", "Plusquamperfekt", "Futur I"].concat(k >= 8 ? ["Futur II"] : []), 5, "Schau aufs Hilfsverb: hat/ist = Perfekt, hatte/war = Plusquamperfekt, wird = Futur.", (a) => `${fett(a)}: ${ZEIT_W[a]}`);
+    const DE_STARK = deZeilen(`
+5:gehen|ging|gegangen|gehte
+5:schreiben|schrieb|geschrieben|schreibte
+5:laufen|lief|gelaufen|laufte
+5:singen|sang|gesungen|singte
+5:trinken|trank|getrunken|trinkte
+5:sehen|sah|gesehen|sehte
+5:essen|aß|gegessen|esste
+5:fahren|fuhr|gefahren|fahrte
+5:schwimmen|schwamm|geschwommen|schwimmte
+5:nehmen|nahm|genommen|nehmte
+5:finden|fand|gefunden|findete
+5:helfen|half|geholfen|helfte
+5:werfen|warf|geworfen|werfte
+5:lesen|las|gelesen|leste
+5:schlafen|schlief|geschlafen|schlafte
+6:bringen|brachte|gebracht|bringte
+6:denken|dachte|gedacht|denkte
+6:wissen|wusste|gewusst|wisste
+6:rufen|rief|gerufen|rufte
+6:fallen|fiel|gefallen|fallte
+6:ziehen|zog|gezogen|ziehte
+6:lügen|log|gelogen|lügte
+6:beißen|biss|gebissen|beißte
+6:schneiden|schnitt|geschnitten|schneidete
+7:reißen|riss|gerissen|reißte
+7:gießen|goss|gegossen|gießte
+7:leihen|lieh|geliehen|leihte
+7:stehlen|stahl|gestohlen|stehlte
+7:verzeihen|verzieh|verziehen|verzeihte
+7:schweigen|schwieg|geschwiegen|schweigte`);
+    function mStark(k) { return deRaetsel("de_stark", DE_STARK, k, 4, ([v, pt, pz, f]) => { const f2 = "ge" + (v.startsWith("ver") ? v.replace(/en$/, "t") : f.replace(/te$/, "t").replace(/et$/, "et")); const ist = ["gehen", "laufen", "fahren", "schwimmen", "fallen"].includes(v), falschPz = v.startsWith("ver") ? "verzeiht" : f2 === pz ? "ge" + v : f2; return { kopf: `<b>${v}</b>`, zeilen: [["gestern", "er", WS(pt, mische([pt, f]))], ["er", ist ? "ist" : "hat", WS(pz, mische([pz, falschPz]))]], tip: "Starke Verben ändern ihren Vokal. Sprich es laut: Was klingt richtig?", weg: `${v} – <b>${pt}</b> – <b>${pz}</b>` }; }); }
+    const DE_PASSIV = deZeilen(`
+7:Der Koch kocht die Suppe.|Aktiv
+7:Die Suppe wird vom Koch gekocht.|Passiv
+7:Das Auto wurde repariert.|Passiv
+7:Der Mechaniker repariert das Auto.|Aktiv
+7:Die Tür wird geöffnet.|Passiv
+7:Morgen wird Lena das Spiel gewinnen.|Aktiv
+7:Der Brief ist gestern verschickt worden.|Passiv
+7:Ben hat das Fenster geputzt.|Aktiv
+7:Hier wird nicht geraucht.|Passiv
+7:Der Hund wurde vom Tierarzt untersucht.|Passiv
+7:Der Tierarzt untersuchte den Hund.|Aktiv
+7:Es wird bald regnen.|Aktiv
+8:Die Brücke soll nächstes Jahr gebaut werden.|Passiv
+8:Er ist sehr mutig geworden.|Aktiv
+8:In dem Laden werden viele Sprachen gesprochen.|Passiv
+8:Die Schüler sind schnell nach Hause gelaufen.|Aktiv`);
+    const DE_UMFORM = deZeilen(`
+7:Der Bäcker backt das Brot.|Das Brot wird vom Bäcker gebacken.|Das Brot hat den Bäcker gebacken.;Das Brot wird den Bäcker backen.
+7:Mia malte das Bild.|Das Bild wurde von Mia gemalt.|Das Bild wird von Mia gemalt.;Das Bild hat Mia gemalt.
+7:Der Hund jagt die Katze.|Die Katze wird vom Hund gejagt.|Die Katze jagt den Hund.;Die Katze wurde vom Hund gejagt.
+7:Die Polizei fasste den Dieb.|Der Dieb wurde von der Polizei gefasst.|Der Dieb wird von der Polizei gefasst.;Der Dieb fasste die Polizei.
+8:Der Arzt hat den Patienten geheilt.|Der Patient ist vom Arzt geheilt worden.|Der Patient wurde vom Arzt heilen.;Der Patient hat den Arzt geheilt.
+8:Die Firma wird das Haus bauen.|Das Haus wird von der Firma gebaut werden.|Das Haus wurde von der Firma gebaut.;Das Haus hat die Firma gebaut.`);
+    function mPassiv(k) {
+        const a = deZiehe("de_passiv", DE_PASSIV, k, 3), b = deZiehe("de_passivU", DE_UMFORM, k, 1), l = a.map(x => ({ kopf: esc(x.t[0]), zeilen: [[WS(x.t[1], ["Aktiv", "Passiv"])]], tip: "Tut das Subjekt etwas (Aktiv) oder wird etwas mit ihm gemacht (Passiv)?", weg: x.t[1] === "Passiv" ? "<b>Passiv</b>: werden + Partizip II. Mit dem Subjekt wird etwas gemacht." : "<b>Aktiv</b>: Das Subjekt tut selbst etwas (oder ist etwas)." })).concat(b.map(x => ({ kopf: `Setze ins <b>Passiv</b>: ${esc(x.t[0])}`, zeilen: [[WS(x.t[1], mische([x.t[1]].concat(x.t[2].split(";"))))]], tip: "Das Akkusativobjekt wird zum Subjekt. Die Zeitform bleibt gleich!", weg: `<b>${esc(x.t[1])}</b>` })));
+        return macheSek("de_passiv", (i) => l[i], l.length);
+    }
+    const DE_KONJ = deZeilen(`
+8:Wenn ich reich ___, würde ich reisen.|wäre|war;bin|II
+8:Wenn er Zeit ___, käme er mit.|hätte|hatte;hat|II
+8:Ich ___ gern fliegen.|würde|wurde;werde|II
+8:An deiner Stelle ___ ich das nicht tun.|würde|wurde;werde|II
+8:___ du mir bitte helfen?|Könntest|Konntest;Gekonnt|II
+8:Wenn es doch endlich ___!|schneite|schneit;geschneit|II
+8:Tim sagt, er ___ krank.|sei|ist;war|I
+8:Lena sagt, sie ___ keine Zeit.|habe|hat;hatte|I
+8:Der Zeuge sagt, er ___ nichts gesehen.|habe|hat;hatte|I
+8:Mama sagt, das Essen ___ fertig.|sei|ist;wird|I
+8:Der Minister erklärt, er ___ zurücktreten.|werde|wird;wurde|I
+8:Sie behauptet, sie ___ alles allein.|könne|kann;konnte|I
+8:Er meint, man ___ mehr Sport treiben.|müsse|muss;musste|I
+8:Er sagt, sie ___ morgen.|komme|kommt;kam|I
+8:Hätte ich das gewusst, ___ ich gekommen.|wäre|war;bin|II
+8:Wenn sie es ___, würde sie es sagen.|wüsste|wusste;weiß|II
+8:Er tut so, als ___ er nichts gehört.|hätte|hatte;hat|II
+10:Die Zeitung schreibt, die Lage ___ ernst.|sei|ist;war|I
+10:Der Autor schreibt, Armut ___ jeden treffen.|könne|kann;konnte|I`);
+    const mKonj = deFrei("de_konjunktiv", DE_KONJ, 5, "Wunsch oder Bedingung: Konjunktiv II (wäre, hätte). Jemand gibt wieder, was gesagt wurde: Konjunktiv I (sei, habe).", (a, w, s) => `${gefuellt(s, a)}<br>${w === "II" ? "Nicht wirklich, nur gedacht oder höflich: <b>Konjunktiv II</b>" : "Indirekte Rede: <b>Konjunktiv I</b>"}`);
+
+    // ---------- Rechtschreibung ----------
+    const DE_GROSS = deZeilen(`
+5:Beim ___ höre ich Musik.|Laufen|laufen|„beim“ = bei dem: Das Verb wird zum Nomen.
+5:Wir ___ jeden Tag.|laufen|Laufen|Hier ist es ein normales Verb.
+5:Das ___ macht mir Spaß.|Schwimmen|schwimmen|Artikel davor: Das Verb wird zum Nomen.
+5:Der ___ Ball gehört mir.|rote|Rote|Adjektiv vor dem Nomen: klein.
+5:Ich wünsche dir alles ___.|Gute|gute|Nach „alles“ wird das Adjektiv zum Nomen.
+5:Am ___ spielen wir Karten.|Abend|abend|Tageszeit mit „am“: Nomen.
+5:Ich gehe ___ schwimmen.|abends|Abends|Mit -s am Ende: klein.
+5:Zum ___ gibt es Suppe.|Essen|essen|„zum“ = zu dem: Nomen.
+5:Heute gibt es nichts ___.|Neues|neues|Nach „nichts, etwas, viel“ groß.
+5:Er kann gut ___.|kochen|Kochen|Normales Verb: klein.
+5:Wir treffen uns heute ___.|Nachmittag|nachmittag|Nach „heute, morgen, gestern“ groß.
+5:Das ___ an der Reise war das Meer.|Beste|beste|Artikel davor und kein Nomen dahinter: groß.
+5:Ich habe etwas ___ gesehen.|Schönes|schönes|Nach „etwas“ groß.
+5:Lena rennt am ___.|schnellsten|Schnellsten|„am …sten“: Wie rennt sie? Klein.
+5:Sein lautes ___ nervt.|Schnarchen|schnarchen|Begleiter davor: Nomen.
+5:Er kommt immer ___ zu spät.|montags|Montags|Mit -s am Ende: klein.
+7:Ohne ___ kein Preis.|Fleiß|fleiß|Nomen: groß.
+7:Im ___ und Ganzen war es gut.|Großen|großen|Feste Wendung: „im Großen und Ganzen“.
+7:Er ist ___ daran.|schuld|Schuld|Mit „sein“: schuld, klein.
+7:Er hat ___ daran.|Schuld|schuld|Mit „haben“: Schuld, groß.
+7:Das ist mir ___.|recht|Recht|Mit „sein“: recht, klein.
+8:Wir haben vor, ins ___ zu fahren.|Blaue|blaue|„ins“ = in das: groß.
+8:Mir wird ___ und bange.|angst|Angst|Mit „werden“: angst, klein.
+8:Seit ___ warten wir.|Langem|Langen|Seit Langem (auch „seit langem“) – aber nie mit n.
+9:Das ist nicht der ___ wert.|Rede|rede|Artikel davor: Nomen.
+9:Im ___ gilt Folgendes.|Allgemeinen|allgemeinen|„im“ = in dem: groß.`);
+    const mGross = deFrei("de_gross", DE_GROSS, 5, "Steht ein Begleiter davor (das, beim, zum, etwas, nichts)? Dann groß.", (a, w, s) => `${gefuellt(s, a)}<br>${esc(w)}`);
+    const DE_RS5 = deZeilen(`
+5:___ wann wohnst du hier?|Seit|Seid|Seit = Zeit. Seid = ihr seid.
+5:Ihr ___ zu spät.|seid|seit|Ihr <b>seid</b> kommt von „sein“.
+5:Komm bald ___!|wieder|wider|Wieder = noch einmal.
+5:Die Straße ist ___.|nass|naß|Kurzer Vokal: ss.
+5:Er ist sehr ___.|groß|gross|Langer Vokal: ß.
+5:Ich ___ es nicht.|weiß|weis|Von „wissen“: weiß mit ß.
+5:Das ___ man nicht.|macht|machd|Endung bei er/sie/es/man: -t.
+5:Der ___ ist rund.|Kreis|Kreiß|Mehrzahl Kreise: weiches s.
+5:Kannst du ___ helfen?|ihm|im|Ihm = wem? Im = in dem.
+5:Er ist größer ___ ich.|als|wie|Unterschied: größer <b>als</b>. Gleich: so groß <b>wie</b>.
+5:Sie ist so schnell ___ er.|wie|als|Gleich: so schnell <b>wie</b>.
+5:Der ___ ist kalt.|Wind|Wint|Mehrzahl Winde: mit d.
+5:Wir ___ in die Schule.|fahren|faren|Dehnungs-h: fahren.
+5:Kannst du das ___?|lesen|leßen|Weiches s: lesen.
+6:Der Fisch ist ___.|tot|tod|Tot = Eigenschaft. Der Tod = Nomen.
+6:Er hat ___ Angst.|ein bisschen|ein bischen|Kurzer Vokal: ss, dann -chen.
+6:Der ___ war spannend.|Schluss|Schluß|Kurzer Vokal: ss.
+6:Ich bin ___ müde.|ziemlich|zimlich|Langes i: ie.
+6:___ sagt, Lachen ist gesund.|Man|Mann|Man = irgendwer. Mann = Herr Müller.
+6:Sie ist krank, ___ sie hustet.|denn|den|Denn = weil. Den = Artikel.
+7:Das ___ mir nicht.|widerspricht|wiederspricht|Wider = gegen: widersprechen.
+7:Er hat sich ___.|entschuldigt|endschuldigt|Vorsilbe ent-, nicht „Ende“.
+7:Sie kam ___ doch noch.|endlich|entlich|Kommt von „Ende“: end-.
+7:Das ist ein ___ Fehler.|dummer|dumer|Kurzer Vokal: doppeltes m.
+7:Wir haben viel ___.|Spaß|Spas|Langer Vokal, scharfes s: ß.
+8:Das Echo hallt ___.|wider|wieder|Zurück/gegen: wider.
+8:Ein ___ Beispiel.|typisches|tüpisches|Griechisches Wort: y.
+8:Wir müssen das ___ besprechen.|noch mal|nochmahl|Mal ohne h (Mahl = Essen).
+9:Er ist ___ nett.|eigentlich|eigendlich|Von „eigen“ + t: eigentlich.
+9:Der Plan ist ___ gut.|insgesamt|insgesammt|Gesamt mit einem m.
+9:Sei doch nicht so ___!|nachtragend|nachtragent|Partizip I: Endung -end.`);
+    const mRs5 = deFrei("de_rs5", DE_RS5, 5, "Kurzer Vokal: ss. Langer Vokal: ß. Oder verlängere das Wort und hör genau hin.", (a, w, s) => `${gefuellt(s, a)}<br>${w}`);
+    const DE_GETR = deZeilen(`
+7:Willst du mit mir ___?|Rad fahren|radfahren|Nomen + Verb: meist getrennt.
+7:Ich will am Meer ___.|spazieren gehen|spazierengehen|Verb + Verb: getrennt.
+7:Er möchte ___.|Fußball spielen|fußballspielen|Nomen + Verb: getrennt.
+7:Du musst gut ___.|aufpassen|auf passen|Vorsilbe auf-: zusammen.
+7:Wir können ___ gehen.|zusammen|zu sammen|Ein Wort: zusammen.
+7:Kommst du ___ mit?|vielleicht|viel leicht|Ein Wort: vielleicht.
+7:Das kommt ___ vor.|gar nicht|garnicht|Gar nicht wird gar nicht zusammengeschrieben.
+7:Ich habe ___ Hunger.|überhaupt keinen|überhauptkeinen|Immer getrennt.
+7:Bitte die Tür ___.|zumachen|zu machen|Vorsilbe zu-: zusammen.
+7:Möchtest du ihn ___?|kennenlernen|kennen-lernen|Zusammen (oder „kennen lernen“), nie mit Strich.
+7:Er war ___ gut.|besonders|beson ders|Ein Wort.
+7:Warte nicht ___!|so lange|solange|So lange = Dauer. Solange = während (Bindewort).
+7:___ es regnet, bleiben wir drin.|Solange|So lange|Bindewort: zusammen.
+7:Ich rufe an, ___ ich da bin.|sobald|so bald|Bindewort: zusammen.
+7:Er wird sich ___ melden.|irgendwann|irgend wann|Irgend- immer zusammen.
+7:___ hat angerufen.|Irgendjemand|Irgend jemand|Irgend- immer zusammen.
+9:Sie ist ___ gekommen.|infolgedessen nicht|in folge dessen nicht|Infolgedessen: ein Wort.
+9:Wir sollten ___ sein.|umweltfreundlich|umwelt freundlich|Nomen + Adjektiv: zusammen.
+9:Er hat ___ Bücher.|zu viele|zuviele|Zu viel, zu viele: immer getrennt.`);
+    const mGetr = deFrei("de_getrennt", DE_GETR, 5, "Verb + Verb und Nomen + Verb meist getrennt. Vorsilben (auf-, zu-, mit-) zusammen.", (a, w, s) => `${gefuellt(s, a)}<br>${esc(w)}`);
+    const DE_FREMD = deZeilen(`
+7:Interesse|Neugier, etwas gut finden|Streit;Langeweile|Intresse;Interrese
+7:Rhythmus|gleichmäßiger Takt|schnelles Lied;lauter Ton|Rytmus;Rhytmus
+7:Temperatur|wie warm oder kalt es ist|Gewicht;Laune|Temparatur;Tempratur
+7:Diskussion|Gespräch mit verschiedenen Meinungen|Streich;Tanz|Diskusion;Disskussion
+7:Medikament|Mittel gegen Krankheit|Werkzeug;Getränk|Medikamment;Medekament
+7:Akzeptieren|annehmen, einverstanden sein|ablehnen;vergessen|Akzeptiren;Akseptieren
+7:Atmosphäre|Stimmung oder Lufthülle|Gebäude;Speise|Atmosfäre;Athmosphäre
+7:Kompromiss|Einigung in der Mitte|großer Sieg;Versprechen|Kompromis;Komprommiss
+7:Symptom|Anzeichen einer Krankheit|Heilmittel;Arztpraxis|Syntom;Simptom
+7:Katastrophe|schlimmes Unglück|Feier;Überraschung|Katastrofe;Kathastrophe
+7:Ressource|Vorrat, zum Beispiel Rohstoff|Abfall;Gesetz|Resource;Ressurce
+7:Toleranz|andere so sein lassen|Strenge;Faulheit|Tolleranz;Tolerantz
+7:Argument|Begründung für eine Meinung|Beleidigung;Frage|Argumment;Argumend
+7:Recherche|gezielte Suche nach Informationen|Erfindung;Rechnung|Rechersche;Recherge
+7:Priorität|was am wichtigsten ist|Zufall;Pause|Prioriteht;Priorietät
+9:Konsequenz|Folge von etwas|Ursache;Zufall|Konsiquenz;Konsequens
+9:Hypothese|Vermutung, die man prüft|bewiesene Tatsache;Zusammenfassung|Hypotese;Hüpothese
+9:Kontroverse|heftige Auseinandersetzung|Einigung;Kontrolle|Kontroferse;Kontroversse
+9:Ambivalent|zwiespältig|eindeutig;mutig|Ambiwalent;Ambivallent
+9:Authentisch|echt und glaubwürdig|künstlich;altmodisch|Autentisch;Authentich
+10:Empathie|sich in andere hineinfühlen|Wut;Müdigkeit|Empatie;Emphatie
+10:Plausibel|einleuchtend|unmöglich;geheim|Plausiebel;Plausibl`);
+    function mFremd(k) { return deRaetsel("de_fremd", DE_FREMD, k, 3, ([w, b, fb, fs]) => ({ kopf: `Gesucht: <b>${esc(b)}</b>`, sig: w, zeilen: [["Wie schreibt man es?"], [WS(w, mische([w].concat(fs.split(";"))))]], tip: "Denk an typische Bausteine: th, ph, y, ss, -ieren, -ion.", weg: `<b>${esc(w)}</b> = ${esc(b)}` })); }
+    function mBedeutung(k) { return deRaetsel("de_bedeutung", DE_FREMD, k, 4, ([w, b, fb]) => ({ kopf: `Was bedeutet <b>${esc(w)}</b>?`, zeilen: [[WS(b, mische([b].concat(fb.split(";"))))]], tip: "Wo hast du das Wort schon gehört? Denk an einen Satz damit.", weg: `${esc(w)} = <b>${esc(b)}</b>` })); }
+
+    // ---------- Sätze verbinden ----------
+    const DE_BINDE = deZeilen(`
+5:Ich nehme den Schirm, ___ es regnet.|weil|obwohl;damit|Grund
+5:Er spielt draußen, ___ es regnet.|obwohl|damit;ob|Gegen die Erwartung
+5:Ich lerne, ___ ich eine gute Note bekomme.|damit|als;ob|Zweck
+5:___ ich klein war, hatte ich ein Dreirad.|Als|Wenn;Ob|Einmal in der Vergangenheit
+5:Ruf an, ___ du da bist.|wenn|als;ob|Zeitpunkt oder Bedingung
+5:Ich weiß nicht, ___ er kommt.|ob|weil;damit|Unsichere Frage
+5:Wir warten, ___ der Bus kommt.|bis|damit;ob|Ende der Zeit
+5:___ wir gegessen hatten, gingen wir spazieren.|Nachdem|Damit;Falls|Vorher passiert
+5:Wasch dir die Hände, ___ du isst.|bevor|nachdem;obwohl|Zuerst Hände waschen
+5:___ ich koche, deckst du den Tisch.|Während|Ob;Dass|Gleichzeitig
+5:Er war so müde, ___ er sofort einschlief.|dass|weil;ob|Folge
+5:Nimm eine Jacke mit, ___ dir nicht kalt wird.|damit|obwohl;nachdem|Zweck
+7:___ du nicht übst, wird es schwer.|Falls|Obwohl;Damit|Bedingung
+7:Sie kam zu spät, ___ sie früh losgefahren war.|obwohl|weil;sodass|Gegen die Erwartung
+7:Es schneite stark, ___ der Bus ausfiel.|sodass|obwohl;damit|Folge
+8:___ er krank war, konnte er nicht kommen.|Da|Obwohl;Damit|Grund
+8:Man lernt eine Sprache, ___ man sie spricht.|indem|obwohl;ob|Art und Weise
+8:___ mehr du liest, desto besser wird es.|Je|Als;Ob|Je …, desto …
+9:___ die Preise steigen, bleiben die Löhne gleich.|Während|Damit;Ob|Gegensatz`);
+    const mBinde = deFrei("de_bindewort", DE_BINDE, 5, "Frag dich: Ist es ein Grund, ein Ziel, eine Zeit, eine Bedingung oder ein Gegensatz?", (a, w, s) => `${gefuellt(s, a)}<br>${esc(w)}`);
+    const DE_REL = deZeilen(`
+6:Der Mann, ___ dort steht, ist mein Onkel.|der|den;dem|Wer steht dort? Nominativ
+6:Der Film, ___ wir sahen, war lustig.|den|der;dem|Wen sahen wir? Akkusativ
+6:Das Kind, ___ ich helfe, ist neu hier.|dem|das;den|Wem helfe ich? Dativ
+6:Die Frau, ___ mich anruft, ist meine Tante.|die|der;deren|Wer ruft an? Nominativ
+6:Die Freundin, ___ ich schreibe, wohnt in Wien.|der|die;deren|Wem schreibe ich? Dativ
+6:Der Hund, ___ laut bellt, gehört Ben.|der|den;dem|Wer bellt? Nominativ
+6:Das Spiel, ___ ich mag, ist ausverkauft.|das|dem;dass|Wen oder was mag ich? Akkusativ
+7:Der Junge, ___ Rad kaputt ist, geht zu Fuß.|dessen|deren;dem|Wessen Rad? Genitiv
+7:Die Nachbarin, ___ Katze weg ist, weint.|deren|dessen;der|Wessen Katze? Genitiv
+7:Die Kinder, ___ ich vorlese, hören zu.|denen|die;deren|Wem lese ich vor? Dativ Mehrzahl
+6:Der Freund, mit ___ ich spiele, heißt Emre.|dem|den;der|„mit“ + Dativ
+6:Der Weg, auf ___ wir gehen, ist steil.|dem|den;der|Wo? Dativ
+7:Die Leute, für ___ er kocht, sind nett.|die|denen;deren|„für“ + Akkusativ
+8:Das Team, ___ Trainer kündigte, verlor.|dessen|deren;das|Wessen Trainer? Genitiv
+8:Die Stadt, in ___ ich wohne, ist klein.|der|die;dem|Wo? Dativ`);
+    const mRel = deFrei("de_relativ", DE_REL, 5, "Frag im Nebensatz: Wer? Wen? Wem? Wessen? Das Wort davor sagt: der, die oder das.", (a, w, s) => `${gefuellt(s, a)}<br>${esc(w)}`);
+    const DE_NEBEN = deZeilen(`
+7:Ich bleibe hier, [weil ich müde bin].|Kausalsatz
+7:[Wenn es regnet], bleiben wir drin.|Konditionalsatz
+7:[Obwohl er krank war], ging er arbeiten.|Konzessivsatz
+7:Sie übt, [damit sie gewinnt].|Finalsatz
+7:[Nachdem wir ankamen], schliefen wir.|Temporalsatz
+7:Der Hund, [der dort liegt], ist alt.|Relativsatz
+7:[Da es spät war], fuhren wir heim.|Kausalsatz
+7:Er wartet, [bis sie kommt].|Temporalsatz
+7:[Falls du Hilfe brauchst], ruf an.|Konditionalsatz
+8:Es war so kalt, [dass der See zufror].|Konsekutivsatz
+7:[Bevor du gehst], mach das Licht aus.|Temporalsatz
+7:Er half mir, [obwohl er keine Zeit hatte].|Konzessivsatz
+7:Sprich lauter, [damit dich alle hören].|Finalsatz
+8:Sie rannte, [sodass sie außer Atem war].|Konsekutivsatz
+7:Das Haus, [in dem ich wohne], ist blau.|Relativsatz
+9:[Sofern nichts dazwischenkommt], treffen wir uns.|Konditionalsatz
+9:[Auch wenn es schwer ist], gebe ich nicht auf.|Konzessivsatz`);
+    const NEBEN_W = { Kausalsatz: "Grund (weil, da)", Konditionalsatz: "Bedingung (wenn, falls, sofern)", Konzessivsatz: "Gegengrund (obwohl, auch wenn)", Finalsatz: "Zweck oder Ziel (damit)", Temporalsatz: "Zeit (als, bevor, nachdem, bis)", Relativsatz: "Er erklärt ein Nomen genauer (der, die, das, in dem)", Konsekutivsatz: "Folge (sodass, so … dass)" };
+    const mNeben = deFest("de_nebensatz", DE_NEBEN, (k) => ["Kausalsatz", "Konditionalsatz", "Konzessivsatz", "Finalsatz", "Temporalsatz", "Relativsatz"].concat(k >= 8 ? ["Konsekutivsatz"] : []), 4, "Schau aufs erste Wort im gelben Teil. Grund, Bedingung, Gegengrund, Ziel, Zeit?", (a) => `${fett(a)}: ${NEBEN_W[a]}`);
+
+    // ---------- Sprache & Texte ----------
+    const DE_REDE = deZeilen(`
+5:Tomaten auf den Augen haben|etwas Offensichtliches nicht sehen|viel Gemüse essen;schlafen
+5:die Daumen drücken|jemandem Glück wünschen|jemanden ärgern;sich verletzen
+5:ins Fettnäpfchen treten|etwas Peinliches sagen oder tun|die Küche putzen;ausrutschen
+5:auf dem Schlauch stehen|etwas gerade nicht verstehen|den Garten gießen;wütend sein
+5:jemanden auf den Arm nehmen|jemanden veräppeln|jemanden trösten;jemanden tragen
+5:die Nase voll haben|genug von etwas haben|erkältet sein;neugierig sein
+5:Schwein haben|Glück haben|schmutzig sein;Hunger haben
+5:den Nagel auf den Kopf treffen|genau das Richtige sagen|handwerklich geschickt sein;Kopfweh haben
+5:die Katze im Sack kaufen|etwas ungeprüft kaufen|ein Tier retten;sparsam sein
+5:um den heißen Brei herumreden|nicht zur Sache kommen|gut kochen;laut streiten
+5:jemandem einen Bären aufbinden|jemandem etwas Falsches erzählen|jemanden beschenken;jemanden beschützen
+5:aus einer Mücke einen Elefanten machen|etwas stark übertreiben|gut zaubern;Tiere mögen
+5:zwei Fliegen mit einer Klappe schlagen|zwei Dinge auf einmal schaffen|sehr schnell sein;grausam sein
+7:den roten Faden verlieren|nicht mehr wissen, was man sagen wollte|beim Nähen scheitern;sich verlaufen
+7:Öl ins Feuer gießen|einen Streit verschlimmern|einen Brand löschen;gut heizen
+7:die Kirche im Dorf lassen|nicht übertreiben|gläubig sein;umziehen
+7:auf Nummer sicher gehen|kein Risiko eingehen|vorsichtig laufen;ein Lotto-Los kaufen
+8:etwas durch die Blume sagen|etwas nur andeuten|jemandem Blumen schenken;laut schimpfen
+8:den Bock zum Gärtner machen|den Ungeeignetsten beauftragen|einen Garten anlegen;Tiere züchten
+8:Eulen nach Athen tragen|etwas Überflüssiges tun|weit reisen;Weisheit suchen
+8:das Zünglein an der Waage sein|den Ausschlag geben|abnehmen wollen;schlecht schmecken`);
+    const mRede = deFrei("de_redewendung", DE_REDE, 4, "Nicht wörtlich nehmen! Wann sagt man das?", (a) => `Bedeutung: ${fett(a)}`);
+    const DE_STIL = deZeilen(`
+7:Er ist stark wie ein Bär.|Vergleich|Erkennbar an „wie“.
+7:Milch macht müde Männer munter.|Alliteration|Gleicher Anfangslaut: m, m, m …
+7:Die Sonne lacht vom Himmel.|Personifikation|Ein Ding tut etwas Menschliches.
+7:Ich habe dir das tausendmal gesagt!|Übertreibung|Hyperbel: stark übertrieben.
+7:Du bist die Sonne meines Lebens.|Metapher|Bild ohne „wie“.
+7:Der Wind flüstert in den Bäumen.|Personifikation|Wind kann nicht flüstern: vermenschlicht.
+7:Sie schwimmt wie ein Fisch.|Vergleich|Erkennbar an „wie“.
+7:Er weinte ein Meer von Tränen.|Übertreibung|Niemand weint ein ganzes Meer.
+7:Fischers Fritze fischt frische Fische.|Alliteration|Gleicher Anfangslaut: f.
+7:Das Leben ist eine Achterbahn.|Metapher|Bild ohne „wie“.
+8:Wer möchte schon gern verlieren?|Rhetorische Frage|Die Antwort ist klar: niemand.
+8:Ich will lernen. Ich will wachsen. Ich will frei sein.|Anapher|Gleicher Satzanfang wiederholt.
+8:Haben wir nicht alle schon Fehler gemacht?|Rhetorische Frage|Es wird keine Antwort erwartet.
+8:Das hast du ja toll gemacht! (Die Vase ist kaputt.)|Ironie|Gemeint ist das Gegenteil.
+8:Super, schon wieder Stau!|Ironie|Gemeint ist das Gegenteil.
+8:Mal lacht er. Mal weint er. Mal schweigt er.|Anapher|Gleicher Satzanfang wiederholt.
+9:Ein lautes Schweigen lag im Raum.|Oxymoron|Zwei Wörter, die sich widersprechen.
+9:Weniger ist mehr.|Paradoxon|Scheinbarer Widerspruch, der doch Sinn ergibt.
+9:Ich weiß, dass ich nichts weiß.|Paradoxon|Scheinbarer Widerspruch, der doch Sinn ergibt.
+9:Er lebt in bitterer Süße.|Oxymoron|Zwei Wörter, die sich widersprechen.
+9:Er ist entschlafen.|Euphemismus|Beschönigung für „gestorben“.
+9:Wir müssen Personal freisetzen.|Euphemismus|Beschönigung für „entlassen“.`);
+    const STIL_ALLE = (k) => ["Vergleich", "Metapher", "Personifikation", "Alliteration", "Übertreibung"].concat(k >= 8 ? ["Rhetorische Frage", "Anapher", "Ironie"] : []).concat(k >= 9 ? ["Oxymoron", "Paradoxon", "Euphemismus"] : []);
+    function mStil(k) { return deRaetsel("de_stil", DE_STIL, k, 4, ([s, a, w]) => { const nah = { Oxymoron: ["Paradoxon", "Metapher", "Personifikation"], Paradoxon: ["Oxymoron"], Euphemismus: ["Metapher"], Metapher: ["Übertreibung"], Anapher: ["Alliteration"], Vergleich: ["Übertreibung", "Metapher"], Übertreibung: ["Metapher"], Personifikation: ["Metapher"] }[a] || []; return { kopf: `„${esc(s)}“`, zeilen: [[WS(a, mische([a].concat(mische(STIL_ALLE(k).filter(x => x !== a && !nah.includes(x))).slice(0, 3))))]], tip: "Steht „wie“ da? Wiederholt sich etwas? Tut ein Ding etwas wie ein Mensch?", weg: `${fett(a)}: ${esc(w)}` }; }); }
+    const DE_TEXT = deZeilen(`
+5:Beginnt oft mit „Es war einmal“. Es gibt Zauber, Gut und Böse.|Märchen|Fabel;Bericht;Gedicht
+5:Tiere sprechen und handeln wie Menschen. Am Ende steht eine Lehre.|Fabel|Märchen;Bericht;Sage
+5:Sachlich, im Präteritum, beantwortet die W-Fragen.|Bericht|Märchen;Gedicht;Fabel
+5:Es hat Verse und Strophen und reimt sich oft.|Gedicht|Bericht;Fabel;Brief
+5:Erklärt Schritt für Schritt, wie man etwas macht.|Anleitung|Sage;Gedicht;Märchen
+5:Erzählt von einem echten Ort oder einer Person und hat einen wahren Kern.|Sage|Fabel;Anleitung;Bericht
+5:Beschreibt genau und sachlich, wie etwas aussieht.|Beschreibung|Märchen;Fabel;Gedicht
+7:Ein erzählendes Gedicht mit spannender Handlung und Dialogen.|Ballade|Bericht;Fabel;Kurzgeschichte
+7:Fasst einen Text kurz, sachlich und im Präsens zusammen.|Inhaltsangabe|Ballade;Leserbrief;Kurzgeschichte
+7:Jemand schreibt der Zeitung seine Meinung zu einem Artikel.|Leserbrief|Inhaltsangabe;Ballade;Sage
+8:Beginnt mitten im Geschehen, hat ein offenes Ende und spielt im Alltag.|Kurzgeschichte|Märchen;Ballade;Inhaltsangabe
+8:Wägt Argumente dafür und dagegen ab.|Erörterung|Ballade;Kurzgeschichte;Bericht
+8:Wird auf der Bühne gespielt, mit Akten und Szenen.|Drama|Roman;Ballade;Sage
+9:Sehr langer erzählender Text mit vielen Figuren.|Roman|Drama;Gedicht;Kurzgeschichte
+9:Übertreibt und verspottet Missstände mit Humor.|Satire|Bericht;Inhaltsangabe;Sage
+9:Der Autor sagt in der Zeitung deutlich seine Meinung zu einem Thema.|Kommentar|Nachricht;Bericht;Reportage`);
+    const mText = deFrei("de_textart", DE_TEXT, 4, "Achte auf Hinweise: Tiere? Verse? W-Fragen? Meinung?", (a) => `Das ist typisch für: ${fett(a)}`);
+    const DE_ARG = deZeilen(`
+8:Handys sollten in der Pause erlaubt sein.|Behauptung
+8:Denn Schüler können so wichtige Nachrichten bekommen.|Begründung
+8:Meine Mutter schrieb mir zum Beispiel, dass der Bus ausfällt.|Beispiel
+8:Jeder sollte schwimmen lernen.|Behauptung
+8:Weil man damit Leben retten kann.|Begründung
+8:Letzten Sommer rettete zum Beispiel ein Junge seinen Freund im See.|Beispiel
+8:Hausaufgaben sind sinnvoll.|Behauptung
+8:Denn durch Wiederholen merkt man sich den Stoff besser.|Begründung
+8:So konnte ich nach dem Üben alle Vokabeln im Test.|Beispiel
+8:Städte brauchen mehr Radwege.|Behauptung
+8:Da Radfahrer sonst zwischen Autos in Gefahr geraten.|Begründung
+8:In unserer Stadt gab es an der Hauptstraße letztes Jahr zum Beispiel vier Unfälle.|Beispiel
+8:Plastiktüten gehören verboten.|Behauptung
+8:Weil sie sich im Meer erst nach vielen Jahren zersetzen.|Begründung
+8:So fand man in einem gestrandeten Wal mehrere Kilo Plastik.|Beispiel`);
+    const mArg = deFest("de_argument", DE_ARG, ["Behauptung", "Begründung", "Beispiel"], 5, "Meinung = Behauptung. „weil, denn, da“ = Begründung. Ein echter Fall = Beispiel.", (a) => `${fett(a)}: ${{ Behauptung: "Das ist die Meinung, die man beweisen will.", Begründung: "Sie sagt, warum (denn, weil, da).", Beispiel: "Es zeigt einen konkreten Fall." }[a]}`);
+    const DE_SYN = deZeilen(`
+5:mutig|=tapfer|ängstlich;müde
+5:schnell|=flink|langsam;leise
+5:hell|#dunkel|klar;bunt
+5:traurig|=betrübt|fröhlich;wütend
+5:fleißig|#faul|eifrig;klug
+5:großzügig|#geizig|nett;reich
+5:schlau|=klug|dumm;stark
+5:mager|=dünn|dick;hungrig
+5:höflich|#frech|freundlich;ruhig
+5:vergangen|#zukünftig|früher;alt
+5:beginnen|=anfangen|aufhören;warten
+5:erlauben|#verbieten|gestatten;fragen
+5:außergewöhnlich|=ungewöhnlich|normal;langweilig
+5:verbergen|=verstecken|zeigen;suchen
+7:sparsam|#verschwenderisch|geizig;arm
+7:optimistisch|#pessimistisch|zuversichtlich;ehrlich
+7:bescheiden|#eingebildet|genügsam;arm
+7:behutsam|=vorsichtig|grob;schnell
+7:erschöpft|=ausgelaugt|munter;hungrig
+8:objektiv|#subjektiv|sachlich;genau
+8:konkret|#abstrakt|genau;hart
+8:präzise|=genau|ungefähr;teuer
+8:oberflächlich|#gründlich|flüchtig;flach
+8:skeptisch|=misstrauisch|gutgläubig;neugierig`);
+    function mSyn(k) { return deRaetsel("de_synonym", DE_SYN, k, 5, ([w, a, f]) => { const g = a[0] === "#", s = a.slice(1); return { kopf: `${g ? "↔️ <b>Gegenteil</b>" : "🟰 <b>Gleiche Bedeutung</b>"} von „${esc(w)}“`, zeilen: [[WS(s, mische([s].concat(f.split(";"))))]], tip: g ? "Achtung: Gesucht ist das Gegenteil, nicht ein ähnliches Wort!" : "Setz das Wort in einen Satz ein. Bleibt der Sinn gleich?", weg: `${esc(w)} ${g ? "↔" : "="} ${fett(s)}` }; }); }
+
+    const SEK_DE = { de_dass: mDass, de_komma: mKomma, de_fall: mFall, de_satzglied: mGlied, de_wortart: mWart, de_zeitform: mZeit, de_stark: mStark, de_passiv: mPassiv, de_konjunktiv: mKonj, de_gross: mGross, de_rs5: mRs5, de_getrennt: mGetr, de_fremd: mFremd, de_bedeutung: mBedeutung, de_bindewort: mBinde, de_relativ: mRel, de_nebensatz: mNeben, de_redewendung: mRede, de_stil: mStil, de_textart: mText, de_argument: mArg, de_synonym: mSyn };
+    Object.assign(MACHER3, SEK_DE);
+    Object.keys(SEK_DE).forEach(t => { TIPP3[t] = (f) => f.karte.tip; });
+    Object.assign(MERK, {
+        de_dass: "Kannst du <b>dieses</b>, <b>jenes</b> oder <b>welches</b> einsetzen? Dann <b>das</b>. Sonst <b>dass</b>.",
+        de_komma: "Komma bei: Aufzählung (nicht vor und/oder), vor <b>aber</b> und <b>sondern</b>, zwischen Haupt- und Nebensatz (weil, dass, wenn, ob, der/die/das …), bei <b>um/ohne/statt … zu</b>.",
+        de_fall: "<b>Nominativ:</b> Wer oder was? · <b>Genitiv:</b> Wessen? · <b>Dativ:</b> Wem? · <b>Akkusativ:</b> Wen oder was?",
+        de_satzglied: (k) => "<b>Subjekt:</b> Wer oder was? · <b>Prädikat:</b> Was tut er? · <b>Dativobjekt:</b> Wem? · <b>Akkusativobjekt:</b> Wen oder was?<br><b>Adverbiale Bestimmung:</b> Wo/wohin? (Ort) · Wann? (Zeit)" + (k >= 7 ? " · Wie? (Art und Weise) · Warum? (Grund)" : ""),
+        de_wortart: (k) => "Nomen: der/die/das davor · Verb: ich, du, er davor · Adjektiv: wie ist es? · Pronomen: ersetzt oder begleitet ein Nomen · Präposition: auf, unter, mit · Konjunktion: und, weil, obwohl" + (k >= 6 ? " · Adverb: heute, hier, gern (bleibt immer gleich)" : ""),
+        de_zeitform: "Präsens: er geht · Präteritum: er ging · Perfekt: er <b>ist</b> gegangen · Plusquamperfekt: er <b>war</b> gegangen · Futur I: er <b>wird</b> gehen",
+        de_stark: "Starke Verben ändern den Vokal: singen – sang – gesungen. Die drei Formen am besten zusammen auswendig lernen.",
+        de_passiv: "<b>Aktiv:</b> Wer tut etwas? Der Koch kocht die Suppe.<br><b>Passiv:</b> Was wird gemacht? Die Suppe <b>wird</b> (vom Koch) <b>gekocht</b>.",
+        de_konjunktiv: "<b>Konjunktiv II</b> (wäre, hätte, würde): Wunsch, Bedingung, höfliche Bitte.<br><b>Konjunktiv I</b> (sei, habe, könne): indirekte Rede.",
+        de_gross: "Verben und Adjektive werden groß, wenn ein Begleiter davorsteht: <b>das</b> Laufen, <b>beim</b> Essen, <b>etwas</b> Schönes, <b>nichts</b> Neues.",
+        de_rs5: "Nach kurzem Vokal <b>ss</b> (nass), nach langem Vokal oder ei/au <b>ß</b> (groß, weiß). Verlängern hilft: Wind – Winde.",
+        de_getrennt: "Getrennt: Rad fahren, spazieren gehen, gar nicht, zu viel. Zusammen: aufpassen, irgendwann, sobald.",
+        de_fremd: "Viele Fremdwörter haben <b>th</b>, <b>ph</b>, <b>rh</b> oder <b>y</b>. Merk dir das Wortbild.",
+        de_bedeutung: "Überlege, in welchem Satz du das Wort schon gehört hast.",
+        de_bindewort: "Grund: weil, da · Gegengrund: obwohl · Ziel: damit · Zeit: als, bevor, nachdem, während · Bedingung: wenn, falls · Folge: sodass",
+        de_relativ: "Das Nomen davor sagt, ob der, die oder das. Der Fall kommt aus dem Nebensatz: Wer? Wen? Wem? Wessen?",
+        de_nebensatz: "Kausal: Grund · Konditional: Bedingung · Konzessiv: Gegengrund · Final: Ziel · Temporal: Zeit · Relativsatz: erklärt ein Nomen",
+        de_redewendung: "Redewendungen sind Bilder. Such nicht die wörtliche Bedeutung.",
+        de_stil: "Vergleich: mit „wie“ · Metapher: Bild ohne „wie“ · Personifikation: Ding wie ein Mensch · Alliteration: gleicher Anfangslaut",
+        de_textart: "Märchen: Zauber · Fabel: sprechende Tiere und Lehre · Sage: wahrer Kern · Bericht: W-Fragen · Gedicht: Verse",
+        de_argument: "Ein starkes Argument hat drei Teile: <b>Behauptung</b> (Meinung) → <b>Begründung</b> (weil …) → <b>Beispiel</b>.",
+        de_synonym: "Synonym = gleiche Bedeutung. Gegenteil = Antonym."
+    });
+    const deTyp = (name, icon, farbe, text) => ({ name, icon, farbe, text, anzahl: 2, fach: "de" });
+    Object.assign(TYPEN, {
+        de_dass: deTyp("das oder dass?", "🤷", "#e66a6a", "Ein s oder zwei?"), de_komma: deTyp("Kommas setzen", "✒️", "#5b8def", "Tippe, wo das Komma hinkommt"), de_fall: deTyp("Die vier Fälle", "4️⃣", "#8f7cf0", "Wer? Wessen? Wem? Wen?"), de_satzglied: deTyp("Satzglieder", "🧱", "#58b487", "Subjekt, Prädikat, Objekt"),
+        de_wortart: deTyp("Wortarten", "🧺", "#d9a400", "Pronomen, Präposition & Co."), de_zeitform: deTyp("Zeitformen", "⏳", "#c0563b", "Perfekt oder Präteritum?"), de_stark: deTyp("Starke Verben", "💪", "#2a9d8f", "singen – sang – gesungen"), de_passiv: deTyp("Aktiv & Passiv", "🔄", "#e08a3c", "Wer tut was – und wem?"),
+        de_konjunktiv: deTyp("Konjunktiv", "💭", "#8f7cf0", "wäre, hätte, sei, habe"), de_gross: deTyp("Groß oder klein?", "🔠", "#e66a6a", "beim Laufen, etwas Schönes"), de_rs5: deTyp("Rechtschreib-Fallen", "🪤", "#c2569b", "seit/seid, ss/ß, wider/wieder"), de_getrennt: deTyp("Getrennt oder zusammen?", "✂️", "#58b487", "Rad fahren, irgendwann"),
+        de_fremd: deTyp("Fremdwörter schreiben", "🌍", "#5b8def", "Rhythmus, Atmosphäre"), de_bedeutung: deTyp("Fremdwörter verstehen", "📚", "#2a9d8f", "Was heißt das eigentlich?"), de_bindewort: deTyp("Bindewörter", "🔗", "#e08a3c", "weil, obwohl, damit"), de_relativ: deTyp("Relativpronomen", "👉", "#c0563b", "der, den, dem, dessen"),
+        de_nebensatz: deTyp("Nebensatz-Arten", "🌳", "#58b487", "Kausal, Final, Temporal"), de_redewendung: deTyp("Redewendungen", "🍅", "#e66a6a", "Tomaten auf den Augen"), de_stil: deTyp("Stilmittel", "🎭", "#c2569b", "Metapher, Vergleich, Ironie"), de_textart: deTyp("Welche Textart?", "📜", "#d9a400", "Fabel, Ballade, Bericht"),
+        de_argument: deTyp("Argumente bauen", "⚖️", "#5b8def", "Behauptung, Begründung, Beispiel"), de_synonym: deTyp("Synonyme & Gegenteile", "↔️", "#8f7cf0", "mutig = tapfer")
+    });
+    Object.assign(START3, {
+        de_dass: "Mach die Probe: Passt „dieses“ oder „welches“?", de_komma: "Tippe auf das Wort, <b>nach</b> dem das Komma kommt.", de_fall: "In welchem Fall steht der gelbe Teil?", de_satzglied: "Welches Satzglied ist gelb?", de_wortart: "Welche Wortart ist das gelbe Wort?", de_zeitform: "Welche Zeitform ist das?", de_stark: "Wie heißen die Vergangenheitsformen?", de_passiv: "Aktiv oder Passiv?", de_konjunktiv: "Welche <b>Konjunktiv</b>-Form passt?", de_gross: "Groß oder klein?", de_rs5: "Welche Schreibung stimmt?", de_getrennt: "Ein Wort oder zwei?", de_fremd: "Wie schreibt man das Fremdwort?", de_bedeutung: "Was bedeutet das Fremdwort?", de_bindewort: "Welches Bindewort passt?", de_relativ: "Welches Wort passt in die Lücke?", de_nebensatz: "Welche Art Nebensatz ist gelb?", de_redewendung: "Was bedeutet die Redewendung?", de_stil: "Welches Stilmittel steckt im Satz?", de_textart: "Welche Textart wird beschrieben?", de_argument: "Behauptung, Begründung oder Beispiel?", de_synonym: "Lies genau: gleiche Bedeutung oder Gegenteil?"
+    });
+    Object.assign(DE_KLASSEN, {
+        5: ["de_dass", "de_komma", "de_gross", "de_rs5", "de_fall", "de_satzglied", "de_wortart", "de_zeitform", "de_stark", "de_bindewort", "de_synonym", "de_redewendung", "de_textart"],
+        6: ["de_dass", "de_komma", "de_gross", "de_rs5", "de_fall", "de_satzglied", "de_wortart", "de_zeitform", "de_stark", "de_bindewort", "de_relativ", "de_synonym", "de_redewendung", "de_textart"],
+        7: ["de_dass", "de_komma", "de_gross", "de_rs5", "de_getrennt", "de_satzglied", "de_fall", "de_wortart", "de_passiv", "de_relativ", "de_nebensatz", "de_stark", "de_stil", "de_fremd", "de_bedeutung", "de_synonym", "de_redewendung", "de_textart"],
+        8: ["de_dass", "de_komma", "de_gross", "de_rs5", "de_getrennt", "de_konjunktiv", "de_passiv", "de_nebensatz", "de_satzglied", "de_zeitform", "de_stil", "de_argument", "de_fremd", "de_bedeutung", "de_synonym", "de_redewendung", "de_textart"],
+        9: ["de_dass", "de_komma", "de_gross", "de_rs5", "de_getrennt", "de_konjunktiv", "de_passiv", "de_nebensatz", "de_bindewort", "de_stil", "de_argument", "de_fremd", "de_bedeutung", "de_textart"],
+        10: ["de_dass", "de_komma", "de_gross", "de_rs5", "de_getrennt", "de_konjunktiv", "de_nebensatz", "de_stil", "de_argument", "de_fremd", "de_bedeutung", "de_textart"]
+    });
+    for (let i = 5; i <= 10; i++) DK[i] = "Klasse " + i;
+    const CSS5 = `
+#view-raetsel .rr-sek mark{background:#ffe28a;color:var(--k);border-radius:6px;padding:1px 5px;font-weight:900;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#view-raetsel .rr-sek .rr-dl{letter-spacing:1px;color:#c2410c;font-weight:900}
+#view-raetsel .rr-karte.rr-sek .rr-wahl button{height:auto;min-height:44px;padding:6px 11px;line-height:1.25;font-size:1rem;max-width:100%;white-space:normal}
+#view-raetsel .rr-karte.rr-sek .rr-worte{gap:4px 2px}
+#view-raetsel .rr-karte.rr-sek .rr-worte button{min-width:0;min-height:40px;padding:4px 7px;border:2px solid transparent;border-bottom:2px dashed #c9b9a8;border-radius:8px;background:transparent;font-size:1.1rem}
+#view-raetsel .rr-karte.rr-sek .rr-worte button.an{border:2px solid #2f8a5b;background:#dcf5e6}
+#view-raetsel .rr-karte.rr-sek .rr-worte button.an::after{content:",";color:#c2410c;font-weight:900}
+#view-raetsel .rr-karte.rr-sek .rr-worte button.falsch{border:2px solid #e04f5f;background:#ffd6d6}
+`;
     function macheRaetsel(typ, k, nr) {
         if (MACHER3[typ]) return MACHER3[typ](k);
         if (EN_MACHER[typ]) return EN_MACHER[typ](k);
@@ -1458,7 +2562,7 @@
         root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>${EN ? "🇬🇧 Englisch-Rätsel" : DE ? "📖 Deutsch-Rätsel" : "🧩 Mathe-Rätsel"}</h2></div>
 <div class="rr-inhalt">
 ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>${offen.map(t => `<button onclick="rrStartAufgabe('${esc(t.id)}')">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1} ▶</button>`).join("")}</div>` : ""}
-<div class="rr-klassen${EN ? " en" : ""}">${Object.keys(STU).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${EN ? (+k === klasse ? "Klasse " + k : k) : STU[k]}</button>`).join("")}</div>
+<div class="rr-klassen en">${Object.keys(STU).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${+k === klasse ? "Klasse " + k : k}</button>`).join("")}</div>
 <div class="rr-typen">${KT[klasse].map(id => karte(id).replace('class="rr-typ"', `class="rr-typ${(NEU[klasse] || []).includes(id) ? " neu" : ""}"`)).join("")}</div>
 <button class="rr-mix" onclick="Raetsel.runde('${KT[klasse].join("+")}')">🎲 Bunte Mischung Klasse ${klasse}</button>
 <p class="rr-hinweis">Für jedes Rätsel ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
@@ -1486,6 +2590,7 @@ ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>$
     const feld = (f, cls) => f.wahl ? `<span class="rr-wahl" data-w="${f.id}">${f.optionen.map(o => `<button type="button" data-o="${esc(o)}">${esc(o.length > 3 ? zahl(o) : o)}</button>`).join("")}</span>`
         : f.gegeben ? `<span class="rr-fix ${cls || ""}"${breite(f)}>${zahl(f.soll)}</span>` : `<input class="rr-in ${cls || ""}" data-f="${f.id}" inputmode="numeric" autocomplete="off" maxlength="${String(f.soll).length + 1}" aria-label="Zahl eintragen"${breite(f)}>`;
     function inhaltHtml(R) {
+        if (R.sek) return inhaltSek(R);
         const H3 = inhalt3(R); if (H3) return H3;
         if (/^en_/.test(R.typ)) return inhaltEn(R) || inhaltEn2(R);
         if (/^de_/.test(R.typ)) return inhaltDe(R) || inhaltDe2(R);
@@ -1568,6 +2673,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (!S || S.gesperrt) return;
         const f = findeFeld(inp.dataset.f); if (!f || f.ok) return;
         if (f.text) return eingabeText(inp, f);
+        if (f.sek) return eingabeSek(inp, f);
         let v = inp.value.replace(/\D/g, ""); if (v !== inp.value) inp.value = v;
         if (!v) return;
         if (v.length > 1 && v[0] === "0" && String(f.soll) !== v) v = v.replace(/^0+(?=\d)/, "");
@@ -1595,6 +2701,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     }
     function nachOk(f) {
         if (!S) return; const R = S.R, ro = root();
+        if (R.sek) { const i = R.items.findIndex(x => x.f.includes(f)); if (i >= 0 && R.items[i].f.every(x => x.ok)) { const w = ro.querySelector(`[data-weg="${i}"]`); if (w) w.classList.add("da"); } return; }
         { const g = ro.querySelector(`[data-gap="${f.id}"]`); if (g) { g.textContent = f.soll; g.classList.add("da"); } }
         { const z = ro.querySelector(`[data-zeig="${f.id}"]`); if (z) z.classList.add("da"); }
         { const z = ro.querySelector(`[data-sz="${f.id}"]`); if (z) { z.textContent = f.soll; z.classList.add("da"); } }
@@ -1677,11 +2784,12 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         }
         setTimeout(() => { inp.classList.remove("falsch"); if (!f.ok) inp.value = f.text ? gutPrefix(inp.value, f) : ""; }, 650);
         const n = S.fehler[f.id];
-        if (n === 1) blase(f.text ? "Noch nicht – achte auf die Schreibweise. 🤔" : "Noch nicht – rechne nochmal nach. 🤔", "warn");
+        if (n === 1 && S.vzHinweis) { S.vzHinweis = false; blase("Fast! Schau noch mal aufs Vorzeichen. ±", "warn"); }
+        else if (n === 1) blase(f.text ? "Noch nicht – achte auf die Schreibweise. 🤔" : "Noch nicht – rechne nochmal nach. 🤔", "warn");
         else if (n === 2) blase("💡 " + tippFuer(f), "tipp");
         else {
             f.ok = true; f.hilfe = true; S.hilfenR++; S.hilfen++;
-            setTimeout(() => { inp.value = String(f.soll); inp.classList.add("hilfe"); inp.readOnly = true; if (S.R.typ === "wort") buchstabe(f.id); if (f.text) nachOk(f); blase(f.text ? `Ich habe es dir eingetragen: <b>${esc(f.soll)}</b>. Merk es dir gut!` : `Ich habe es dir eingetragen: <b>${zahl(f.soll)}</b>. Schau dir an, wie man darauf kommt!`, "tipp"); if (f.kz) kzWeiter(f); else weiterFokus(inp); pruefeFertig(); }, 700);
+            setTimeout(() => { inp.value = f.sek ? zeigSek(f) : String(f.soll); inp.classList.add("hilfe"); inp.readOnly = true; if (S.R.typ === "wort") buchstabe(f.id); if (f.text || f.sek) nachOk(f); blase(f.text ? `Ich habe es dir eingetragen: <b>${esc(f.soll)}</b>. Merk es dir gut!` : `Ich habe es dir eingetragen: <b>${f.sek ? zeigSek(f) : zahl(f.soll)}</b>. Schau dir an, wie man darauf kommt!`, "tipp"); if (f.kz) kzWeiter(f); else weiterFokus(inp); pruefeFertig(); }, 700);
         }
     }
     function wahlKlick(b) {
@@ -1689,7 +2797,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const box = b.closest(".rr-wahl"), f = findeFeld(box.dataset.w); if (!f || f.ok) return;
         if (f.mehr && f.mehr.includes(b.dataset.o) && !(f.gef || []).includes(b.dataset.o)) {
             (f.gef = f.gef || []).push(b.dataset.o); b.classList.add("an"); b.disabled = true; sfx("correct");
-            if (f.gef.length < f.mehr.length) { f.soll = f.mehr.find(x => !f.gef.includes(x)); blase("Super! In diesem Satz steckt noch ein zweites Verb. 🔍", "gut"); return; }
+            if (f.gef.length < f.mehr.length) { f.soll = f.mehr.find(x => !f.gef.includes(x)); blase(f.nochEins || "Super! In diesem Satz steckt noch ein zweites Verb. 🔍", "gut"); return; }
             f.ok = true; box.classList.add("ok"); box.querySelectorAll("button").forEach(x => x.disabled = true); nachOk(f); pruefeFertig(); return;
         }
         if (b.dataset.o === String(f.soll)) {
@@ -1702,7 +2810,8 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         b.classList.add("falsch"); b.disabled = true;
         if (schnell) { S.raten++; S.rateFolge++; } else S.rateFolge = 0;
         if (S.rateFolge >= 3) { S.rateFolge = 0; try { if (typeof lernzeitRaten === "function") lernzeitRaten("view-raetsel", 3); } catch (x) { } blase("🎲 Nicht raten! Überleg erst in Ruhe.", "warn"); }
-        if (S.fehler[f.id] >= 2) { f.ok = true; f.hilfe = true; S.hilfenR++; S.hilfen++; [...box.querySelectorAll("button")].filter(x => (f.mehr || [String(f.soll)]).includes(x.dataset.o)).forEach(r2 => r2.classList.add("an", "hilfe")); box.querySelectorAll("button").forEach(x => x.disabled = true); blase(`Richtig wäre <b>${esc(f.soll)}</b> gewesen. ${f.soll === "<" || f.soll === ">" ? "Das Krokodil-Maul frisst die größere Zahl!" : ""}`, "tipp"); nachOk(f); pruefeFertig(); }
+        if (S.fehler[f.id] >= 2) { f.ok = true; f.hilfe = true; S.hilfenR++; S.hilfen++; [...box.querySelectorAll("button")].filter(x => (f.mehr || [String(f.soll)]).includes(x.dataset.o)).forEach(r2 => r2.classList.add("an", "hilfe")); box.querySelectorAll("button").forEach(x => x.disabled = true); blase(f.wort ? "Schau dir an, wo das Komma hingehört." : `Richtig wäre <b>${f.br ? bruchText(f.soll) : esc(f.soll)}</b> gewesen. ${!f.sek && f.soll === "<" || f.soll === ">" ? "Das Krokodil-Maul frisst die größere Zahl!" : ""}`, "tipp"); nachOk(f); pruefeFertig(); }
+        else if (f.sek) blase("Noch nicht. 💡 " + tippFuer(f), "tipp");
         else if (/^de_/.test(S.R.typ)) blase("Noch nicht – " + (S.R.typ === "de_finden" ? "frag: Was tut jemand? 🤔" : "schau noch mal genau hin. 🤔"), "warn");
         else blase("Noch nicht – " + (/^en_/.test(S.R.typ) ? (S.R.typ === "en_fremd" ? "welche drei Wörter gehören zu einem Thema?" : "sprich das Wort leise vor.") : S.R.typ === "ueberschlag" ? "runde die Zahlen und überschlage!" : "rechne beide Seiten aus und vergleiche."), "warn");
     }
@@ -2083,12 +3192,15 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     function einbauen() {
         try { dashboardEinbauen(); } catch (x) { }
         if (!$("view-raetsel")) {
-            const st = document.createElement("style"); st.textContent = CSS + CSS3; document.head.appendChild(st);
+            const st = document.createElement("style"); st.textContent = CSS + CSS3 + CSS4 + CSS5; document.head.appendChild(st);
             const sp = $("view-lernen") || document.querySelector(".view"), eltern = sp ? sp.parentNode : document.body;
             const d = document.createElement("div"); d.id = "view-raetsel"; d.className = "view hidden"; d.innerHTML = '<div id="rr-root"></div>';
             eltern.appendChild(d);
             d.addEventListener("input", (e) => { const t = e.target; if (t && t.matches && t.matches("input.rr-in[data-f]")) eingabe(t); else if (t && t.matches && t.matches("input.rr-eig")) t.value = t.value.replace(/\D/g, ""); });
-            d.addEventListener("click", (e) => { const c = e.target.closest ? e.target : null; if (!c) return; const b = c.closest(".rr-wahl button"); if (b) return wahlKlick(b); const k = c.closest(".rr-kach"); if (k) return kachelKlick(k); const sl = c.closest(".rr-sl"); if (sl) return schlangeKlick(sl); });
+            // Verlassen des Feldes oder „Fertig“: auch zu kurze falsche Zahlen melden
+            d.addEventListener("change", (e) => { const t = e.target; if (!S || S.gesperrt || !t.matches || !t.matches("input.rr-dez")) return; const f = findeFeld(t.dataset.f); if (f && !f.ok) eingabeSek(t, f, true); });
+            d.addEventListener("mousedown", (e) => { if (e.target.closest && e.target.closest(".rr-pm")) e.preventDefault(); });
+            d.addEventListener("click", (e) => { const c = e.target.closest ? e.target : null; if (!c) return; const pm = c.closest(".rr-pm"); if (pm) return vorzeichen(pm); const b = c.closest(".rr-wahl button"); if (b) return wahlKlick(b); const k = c.closest(".rr-kach"); if (k) return kachelKlick(k); const sl = c.closest(".rr-sl"); if (sl) return schlangeKlick(sl); });
             d.addEventListener("keydown", (e) => { const t = e.target; if (e.key === "Enter" && t && t.matches && t.matches("input.rr-eig")) eigen(t.dataset.e); });
         }
         if (!$("rr-kachel")) {
@@ -2098,7 +3210,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
             b.id = "rr-kachel"; b.setAttribute("onclick", "Raetsel.oeffne()");
             b.className = vor.className;
             b.style.cssText = "background:linear-gradient(140deg,#f97316,#ec4899);color:#fff";
-            b.innerHTML = `<span class="text-3xl shrink-0">🧩</span><span><span class="block text-base font-black">Mathe-Rätsel</span><span class="block text-xs font-bold" style="opacity:.85">Zahlenmauer, Koffer, Lösungswort & mehr</span></span>`;
+            b.innerHTML = `<span class="text-3xl shrink-0">🧩</span><span><span class="block text-base font-black">Mathe-Rätsel</span><span class="block text-xs font-bold" style="opacity:.85">Prozent, Brüche, Dreisatz, Zahlenmauer & mehr</span></span>`;
             vor.insertAdjacentElement("afterend", b);
         }
     }
@@ -2107,7 +3219,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         fach = fa === "en" ? "en" : fa === "de" ? "de" : "mathe";
         if (fach === "en") vokLaden();
         const v = document.querySelector(".view:not(.hidden)"); if (v && v.id && v.id !== "view-raetsel") zurueckZu = v.id.replace(/^view-/, "");
-        const p = spieler(); const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) klasse = Math.max(1, Math.min(fach === "en" ? 10 : 4, g)); else if (klasse > 4 && fach !== "en") klasse = 4;
+        const p = spieler(); const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) klasse = Math.max(1, Math.min(10, g));
         if (typeof switchView === "function") switchView("raetsel");
         try { window.scrollTo(0, 0); } catch (x) { }
         start();
@@ -2162,7 +3274,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         return title;
     }
     window.raetselZuweisen = zuweisen;
-    window.RAETSEL_TYPEN = Object.keys(TYPEN).map(id => TYPEN[id].fach === "de" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "de", klassen: [1, 2, 3, 4].filter(k => DE_KLASSEN[k].includes(id)) }) : TYPEN[id].fach === "en" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "en", klassen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => VOK_KLASSEN[k].includes(id)) }) : ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "mathe", klassen: [1, 2, 3, 4].filter(k => KLASSEN_TYPEN[k].includes(id)) }));
+    window.RAETSEL_TYPEN = Object.keys(TYPEN).map(id => TYPEN[id].fach === "de" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "de", klassen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => DE_KLASSEN[k].includes(id)) }) : TYPEN[id].fach === "en" ? ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "en", klassen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => VOK_KLASSEN[k].includes(id)) }) : ({ id, name: TYPEN[id].name, icon: TYPEN[id].icon, fach: "mathe", klassen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(k => KLASSEN_TYPEN[k].includes(id)) }));
     window.VOK_KLASSEN = VOK_KLASSEN;
     window.RAETSEL_KLASSEN = KLASSEN_TYPEN;
     window.raetselTitel = titelVon;
@@ -2208,7 +3320,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
     function rrDashToggle() {
         const b = $("dash-rr-body"), a = $("dash-rr-arrow"), auf = b.classList.contains("hidden");
         b.classList.toggle("hidden", !auf); if (a) a.style.transform = auf ? "rotate(180deg)" : "";
-        if (auf) { const p = (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[dashKey()]) || null; const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) $("dash-rr-klasse").value = String(Math.max(1, Math.min(4, g))); rrDashKlasse(); rrDashRender(); }
+        if (auf) { const p = (typeof ALL_PROFILES !== "undefined" && ALL_PROFILES[dashKey()]) || null; const g = p && typeof playerGrade === "function" ? +playerGrade(p) : 0; if (g) $("dash-rr-klasse").value = String(Math.max(1, Math.min(10, g))); rrDashKlasse(); rrDashRender(); }
     }
     function rrZuweisen() {
         const key = dashKey();
@@ -2254,7 +3366,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         if (z) { out.push([x, x + z]); x += z; } if (e) out.push([x, x + e]);
         return out.length ? out : [[von, von]];
     }
-    function strahlSvg(sp, frage) {
+    function sprungSvg(sp, frage) {
         const pts = [...new Set(sp.flat())], lo = Math.min(...pts), hi = Math.max(...pts), W = 320, L = 18, Rr = 302;
         const X = v => hi === lo ? 160 : L + (v - lo) / (hi - lo) * (Rr - L);
         let h = `<line x1="8" y1="70" x2="312" y2="70" stroke="#3d2b29" stroke-width="3"/>`;
@@ -2276,11 +3388,11 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const f = z[wo]; hilfeZaehlen(f);
         let titel, text, bild = "";
         const klein = Math.max(a, b, c) <= 1000 && (z.op === "+" || z.op === "-");
-        if (wo === "c") { titel = "Das Ergebnis fehlt"; text = `Rechne einfach: ${A} ${OPZ[z.op]} ${B}. Erst die Zehner, dann die Einer.`; if (klein) bild = strahlSvg(spruengeZE(a, z.op === "+" ? b : -b), true); }
-        else if (z.op === "+" && wo === "b") { titel = "Plus-Lücke: Wie viel fehlt?"; text = `Frag dich: Wie viel fehlt von ${A} bis ${C}? Spring erst zum nächsten Zehner, dann weiter. Alle Sprünge zusammen sind die Lücke.`; if (klein) bild = strahlSvg(spruenge(a, c)); }
-        else if (z.op === "+" && wo === "a") { titel = "Plus-Lücke vorne"; text = `Rechne rückwärts: ${C} − ${B}. Das ist die Umkehraufgabe.`; if (klein) bild = strahlSvg(spruengeZE(c, -b), true); }
-        else if (z.op === "-" && wo === "b") { titel = "Minus-Lücke: Wie viel wurde weggenommen?"; text = `Von ${C} bis ${A} – wie weit ist das? Die Sprünge zusammen sind die Lücke.`; if (klein) bild = strahlSvg(spruenge(c, a)); }
-        else if (z.op === "-" && wo === "a") { titel = "Minus-Lücke vorne: rückwärts denken!"; text = `Umkehraufgabe: Was übrig bleibt (${C}) plus was weggenommen wurde (${B}) ergibt die Startzahl. Rechne ${C} + ${B}.`; if (klein) bild = strahlSvg(spruengeZE(c, b), true); }
+        if (wo === "c") { titel = "Das Ergebnis fehlt"; text = `Rechne einfach: ${A} ${OPZ[z.op]} ${B}. Erst die Zehner, dann die Einer.`; if (klein) bild = sprungSvg(spruengeZE(a, z.op === "+" ? b : -b), true); }
+        else if (z.op === "+" && wo === "b") { titel = "Plus-Lücke: Wie viel fehlt?"; text = `Frag dich: Wie viel fehlt von ${A} bis ${C}? Spring erst zum nächsten Zehner, dann weiter. Alle Sprünge zusammen sind die Lücke.`; if (klein) bild = sprungSvg(spruenge(a, c)); }
+        else if (z.op === "+" && wo === "a") { titel = "Plus-Lücke vorne"; text = `Rechne rückwärts: ${C} − ${B}. Das ist die Umkehraufgabe.`; if (klein) bild = sprungSvg(spruengeZE(c, -b), true); }
+        else if (z.op === "-" && wo === "b") { titel = "Minus-Lücke: Wie viel wurde weggenommen?"; text = `Von ${C} bis ${A} – wie weit ist das? Die Sprünge zusammen sind die Lücke.`; if (klein) bild = sprungSvg(spruenge(c, a)); }
+        else if (z.op === "-" && wo === "a") { titel = "Minus-Lücke vorne: rückwärts denken!"; text = `Umkehraufgabe: Was übrig bleibt (${C}) plus was weggenommen wurde (${B}) ergibt die Startzahl. Rechne ${C} + ${B}.`; if (klein) bild = sprungSvg(spruengeZE(c, b), true); }
         else if (z.op === "*") { titel = "Mal-Lücke"; text = wo === "c" ? `Rechne ${A} · ${B}.` : `Umkehraufgabe: ${C} : ${wo === "a" ? B : A}.`; }
         else { titel = "Geteilt-Lücke"; text = wo === "a" ? `Umkehraufgabe: ${C} · ${B}.` : wo === "b" ? `Frag dich: ${A} : ? = ${C} – rechne ${A} : ${C}.` : `Rechne ${A} : ${B}.`; }
         box.innerHTML = `<div class="rr-zeigkarte"><b>💡 ${titel}</b><div class="rr-zeigaufgabe">${wo === "a" ? "?" : A} ${OPZ[z.op]} ${wo === "b" ? "?" : B} = ${wo === "c" ? "?" : C}</div>${bild}<p>${text}</p></div>`;

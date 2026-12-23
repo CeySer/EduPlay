@@ -2,7 +2,7 @@ rules_version = '2';
 
 // ============================================================
 //  EduPlay Hub – Firestore Sicherheitsregeln
-//  Stand: 07.08.2026
+//  Stand: 23.12.2026
 //
 //  Einspielen: Firebase Console → Firestore → Regeln →
 //  Inhalt ersetzen → „Veröffentlichen".
@@ -35,7 +35,8 @@ service cloud.firestore {
     // Entwickler-Konto (E-Mail im Auth-Token). UID kannst du ergänzen.
     function istEntwickler() {
       return angemeldet()
-             && request.auth.token.email == 'cu.oezdemir@gmail.com';
+             && request.auth.token.email == 'cu.oezdemir@gmail.com'
+             && request.auth.token.email_verified == true;
     }
 
     // Welche Felder ändert dieser Schreibvorgang?

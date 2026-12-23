@@ -2768,7 +2768,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     const FG_HAAR = { schwarz: ["Schwarz", "#2b2220"], braun: ["Braun", "#6b4226"], blond: ["Blond", "#f2c75c"], rot: ["Rot", "#c8572a"], grau: ["Grau", "#c4bfb8"], rosa: ["Rosa", "#f39ac0"], blau: ["Blau", "#5ab0f0"], lila: ["Lila", "#a77be0"], gruen: ["Grün", "#6cc46a"] };
     const FG_STOFF = { rot: ["Rot", "#ef5a5a"], rosa: ["Rosa", "#f59ac4"], orange: ["Orange", "#f7a04a"], gelb: ["Gelb", "#ffd34d"], gruen: ["Grün", "#5cc07a"], tuerkis: ["Türkis", "#3cc4c0"], blau: ["Blau", "#4f8ef0"], lila: ["Lila", "#9b6fe0"], weiss: ["Weiß", "#f4f1ec"], schwarz: ["Schwarz", "#3a3646"], jeans: ["Jeans", "#4b6fa8"] };
     const FG_AUGEN = { braun: ["Braun", "#5a3622"], blau: ["Blau", "#3a78c9"], gruen: ["Grün", "#3f8f4f"], grau: ["Grau", "#5d6876"] };
-    const FG_FRISUR = { kurz: "Kurz", stoppel: "Ganz kurz", lang: "Lang", pferd: "Pferdeschwanz", zoepfe: "Zöpfe", dutt: "Dutt", locken: "Locken", afro: "Afro", pony: "Bob mit Pony", scheitel: "Seitenscheitel", igel: "Stachelig", glatze: "Halbglatze" };
+    const FG_FRISUR = { kurz: "Kurz", stoppel: "Ganz kurz", lang: "Lang", pferd: "Pferdeschwanz", zoepfe: "Zöpfe", dutt: "Dutt", locken: "Locken", afro: "Afro", pony: "Bob mit Pony", scheitel: "Scheitel", igel: "Stachelig", glatze: "Halbglatze" };
     const FG_OBEN = { tshirt: "T-Shirt", streifen: "Ringelshirt", hoodie: "Hoodie", kleid: "Kleid", latz: "Latzhose", hemd: "Hemd", polo: "Polo-Shirt" };
     const FG_UNTEN = { hose: "Hose", shorts: "Shorts", rock: "Rock", leggings: "Leggings" };
     const FG_BART = { keine: "Ohne", dreitage: "Dreitagebart", schnurr: "Schnurrbart", kinn: "Kinnbart", voll: "Vollbart" };
@@ -2778,152 +2778,159 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     const FG_LID = { keine: ["Ohne", "transparent"], blau: ["Blau", "#6fb3f2"], rosa: ["Rosa", "#f59ac4"], lila: ["Lila", "#b48cf0"], gold: ["Gold", "#f2c94c"], gruen: ["Grün", "#7fd38f"] };
     const FG_LIPPE = { natur: ["Natur", ""], rot: ["Rot", "#e0384a"], pink: ["Pink", "#f0559b"], lila: ["Lila", "#9b59d0"], koralle: ["Koralle", "#ff7a5c"] };
     const FG_FAERB = { ganz: "Ganz", straehnen: "Strähnchen", ombre: "Ombré", regenbogen: "Regenbogen" };
-    function figurInner(L, emo, Z) {
-        L = L || {}; Z = Z || {};
-        const haut = fgF(FG_HAUT, L.haut, "hell"), haar0 = fgF(FG_HAAR, L.haar, "braun"), auge = fgF(FG_AUGEN, L.augen, "braun");
-        const haar = Z.nass ? haar0 + "" : haar0, haar2 = fgF(FG_HAAR, L.haar2, "rosa"), faerb = L.faerb || "ganz";
-        const gid = "hg" + Math.random().toString(36).slice(2, 8);
-        let defs = "";
-        if (faerb === "ombre") defs = `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="150"><stop offset="0" stop-color="${haar}"/><stop offset="1" stop-color="${haar2}"/></linearGradient>`;
-        if (faerb === "regenbogen") defs = `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="114" y2="0">${["#ef5a5a", "#f7a04a", "#ffd34d", "#5cc07a", "#4f8ef0", "#9b6fe0"].map((c, i) => `<stop offset="${(i / 5).toFixed(2)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
-        const hf = defs ? `url(#${gid})` : haar;
-        const ob = fgF(FG_STOFF, L.obenF, "blau"), un = fgF(FG_STOFF, L.untenF, "jeans"), sch = fgF(FG_STOFF, L.schuhe, "rot");
-        const fr = L.frisur || "kurz", oben = L.oben || "tshirt", unten = oben === "kleid" || oben === "latz" ? "-" : (L.unten || "hose"), ex = L.extra || "keine", sitz = !!L.sitz;
-        const dunkler = "#00000022";
-        let hinten = "", vorne = "", h = "";
-        // Haare hinten
-        if (fr === "lang") hinten = `<path d="M18 60 Q4 120 14 170 Q38 180 60 172 Q82 180 106 170 Q116 120 102 60Z" fill="${haar}" ${FG_OL}/>`;
-        if (fr === "pferd") hinten = `<path d="M94 40 Q128 58 120 112 Q116 134 104 142 Q110 106 90 58Z" fill="${haar}" ${FG_OL}/><circle cx="96" cy="46" r="6" fill="${ob}" ${FG_OL}/>`;
-        if (fr === "dutt") hinten = `<circle cx="60" cy="24" r="17" fill="${haar}" ${FG_OL}/>`;
-        if (fr === "afro") hinten = `<circle cx="60" cy="62" r="60" fill="${haar}" ${FG_OL}/>`;
-        if (fr === "locken") hinten = [[14, 96], [106, 96], [10, 120], [110, 120], [16, 142], [104, 142]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14" fill="${haar}" ${FG_OL}/>`).join("");
-        if (fr === "pony") hinten = `<path d="M16 64 Q8 108 20 124 L100 124 Q112 108 104 64Z" fill="${haar}" ${FG_OL}/>`;
-        // Beine & Schuhe
-        let beine = "";
-        const beinF = unten === "hose" || unten === "leggings" ? un : haut;
-        if (!sitz) {
-            beine += `<rect x="41" y="176" width="16" height="52" rx="7" fill="${beinF}" ${FG_OL}/><rect x="63" y="176" width="16" height="52" rx="7" fill="${beinF}" ${FG_OL}/>`;
-            if (unten === "shorts") beine += `<path d="M38 174 H82 L84 200 H62 L60 190 L58 200 H36Z" fill="${un}" ${FG_OL}/>`;
-            beine += `<ellipse cx="48" cy="229" rx="13" ry="8" fill="${sch}" ${FG_OL}/><ellipse cx="72" cy="229" rx="13" ry="8" fill="${sch}" ${FG_OL}/>`;
-        } else {
-            beine += `<rect x="40" y="200" width="18" height="22" rx="8" fill="${beinF}" ${FG_OL}/><rect x="62" y="200" width="18" height="22" rx="8" fill="${beinF}" ${FG_OL}/>`;
-            beine += `<ellipse cx="49" cy="226" rx="12" ry="9" fill="${sch}" ${FG_OL}/><ellipse cx="71" cy="226" rx="12" ry="9" fill="${sch}" ${FG_OL}/>`;
-        }
-        // Körper
-        let koerper = "";
-        if (oben === "kleid") koerper = `<path d="M38 126 Q48 118 60 118 Q72 118 82 126 L96 204 Q60 214 24 204Z" fill="${ob}" ${FG_OL}/><path d="M30 196 Q60 204 90 196" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>`;
-        else {
-            if (oben === "latz") koerper = `<path d="M36 132 Q36 122 48 120 L72 120 Q84 122 84 132 L86 182 Q86 188 80 188 L40 188 Q34 188 34 182Z" fill="#f4f1ec" ${FG_OL}/><path d="M42 142 H78 V186 Q60 192 42 186Z" fill="${ob}" ${FG_OL}/><path d="M42 142 L40 124 M78 142 L80 124" ${FG_OL} stroke-width="5" stroke="${ob}"/><circle cx="46" cy="148" r="2.6" fill="#ffd34d"/><circle cx="74" cy="148" r="2.6" fill="#ffd34d"/>`;
-            else koerper = `<path d="M36 132 Q36 122 48 120 L72 120 Q84 122 84 132 L86 182 Q86 188 80 188 L40 188 Q34 188 34 182Z" fill="${ob}" ${FG_OL}/>`;
-            if (oben === "streifen") koerper += `<path d="M36 146 H84 M35 162 H85 M35 178 H85" stroke="#fff" stroke-width="6" opacity=".75"/>`;
-            if (oben === "hemd") koerper += `<path d="M60 134 V186" stroke="${dunkler}" stroke-width="2.5"/>${[148, 162, 176].map(y => `<circle cx="60" cy="${y}" r="2.2" fill="#fff" ${FG_OL} stroke-width="1"/>`).join("")}<path d="M47 120 L60 134 L50 141Z M73 120 L60 134 L70 141Z" fill="#fffaf0" ${FG_OL}/>`;
-            if (oben === "polo") koerper += `<path d="M48 120 L60 130 L53 138Z M72 120 L60 130 L67 138Z" fill="${ob}" ${FG_OL}/><path d="M60 130 V146" stroke="${dunkler}" stroke-width="2.5"/><circle cx="60" cy="137" r="1.8" fill="#fff"/><circle cx="60" cy="144" r="1.8" fill="#fff"/>`;
-            if (oben === "hoodie") koerper += `<path d="M44 122 Q60 136 76 122" fill="none" stroke="${dunkler}" stroke-width="7" stroke-linecap="round"/><path d="M46 164 H74 L70 180 H50Z" fill="${dunkler}"/><path d="M54 128 V142 M66 128 V142" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
-            if (unten === "rock") koerper += `<path d="M36 176 H84 L94 206 Q60 214 26 206Z" fill="${un}" ${FG_OL}/>`;
-            if (unten === "hose" || unten === "leggings") koerper += `<path d="M35 180 H85" stroke="${un}" stroke-width="8"/>`;
-        }
-        // Arme
-        const arm = (x1, x2) => `<path d="M${x1} 132 Q${x1 + (x2 - x1) * 0.4} 156 ${x2} 176" fill="none" stroke="${K}" stroke-width="16" stroke-linecap="round"/><path d="M${x1} 132 Q${x1 + (x2 - x1) * 0.4} 156 ${x2} 176" fill="none" stroke="${haut}" stroke-width="10" stroke-linecap="round"/>` +
-            (oben === "kleid" ? "" : `<path d="M${x1} 132 L${x1 + (x2 - x1) * 0.35} 152" fill="none" stroke="${K}" stroke-width="18" stroke-linecap="round"/><path d="M${x1} 132 L${x1 + (x2 - x1) * 0.35} 152" fill="none" stroke="${oben === "latz" ? "#f4f1ec" : ob}" stroke-width="12" stroke-linecap="round"/>`) +
-            `<circle cx="${x2}" cy="178" r="7.5" fill="${haut}" ${FG_OL}/>`;
-        const arme = arm(40, 30) + arm(80, 90);
-        // Kopf
-        let kopf = `<rect x="52" y="108" width="16" height="16" rx="4" fill="${haut}" ${FG_OL}/>
-<circle cx="17" cy="80" r="9" fill="${haut}" ${FG_OL}/><circle cx="103" cy="80" r="9" fill="${haut}" ${FG_OL}/>
-<circle cx="60" cy="72" r="44" fill="${haut}" ${FG_OL}/>
-${L.typ === "m" || (L.bart && L.bart !== "keine") ? "" : `<ellipse cx="34" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/><ellipse cx="86" cy="92" rx="8" ry="5" fill="#ff8fa0" opacity=".45"/>`}`;
-        const auge1 = (x) => `<ellipse cx="${x}" cy="78" rx="6.5" ry="8" fill="${auge}"/><ellipse cx="${x}" cy="79" rx="3.6" ry="4.6" fill="#1d1414"/><circle cx="${x + 2}" cy="75" r="2.2" fill="#fff"/><ellipse class="fg-lid" cx="${x}" cy="78" rx="7.5" ry="9" fill="${haut}" opacity="0"/>`;
-        const lid = fgF(FG_LID, L.lid, "keine");
-        if (lid !== "transparent") kopf += `<ellipse cx="44" cy="70" rx="9" ry="5" fill="${lid}" opacity=".85"/><ellipse cx="76" cy="70" rx="9" ry="5" fill="${lid}" opacity=".85"/>`;
-        kopf += auge1(44) + auge1(76);
-        if (L.sommer) kopf += [[29, 88], [35, 85], [32, 93], [91, 88], [85, 85], [88, 93]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="#b9774f"/>`).join("");
-        if (L.glitzer) kopf += [[24, 72, 5], [96, 72, 5], [30, 102, 4], [90, 102, 4]].map(([x, y, r]) => `<path d="M${x} ${y - r} L${x + r * 0.3} ${y - r * 0.3} L${x + r} ${y} L${x + r * 0.3} ${y + r * 0.3} L${x} ${y + r} L${x - r * 0.3} ${y + r * 0.3} L${x - r} ${y} L${x - r * 0.3} ${y - r * 0.3}Z" fill="#ffe066" stroke="#e0a800" stroke-width="1"/>`).join("");
-        const lip = fgF(FG_LIPPE, L.lippe, "natur");
-        kopf += `<path d="M36 64 Q44 59 52 63 M68 63 Q76 59 84 64" fill="none" stroke="${fr === "afro" || fr === "locken" ? haar : haar}" stroke-width="3.2" stroke-linecap="round"/>`;
-        kopf += `<path d="M57 87 Q60 91 63 87" fill="none" stroke="#b9775a" stroke-width="2.5" stroke-linecap="round"/>`;
-        const mund = {
-            froh: `<path class="fg-m fg-m-froh" d="M50 98 Q60 108 70 98" fill="none" stroke="${lip || K}" stroke-width="${lip ? 4.5 : 3}" stroke-linecap="round"/>`,
-            lacht: `<g class="fg-m fg-m-lacht"><path d="M47 96 Q60 116 73 96Z" fill="#7a2e2e" ${FG_OL}${lip ? ` style="stroke:${lip};stroke-width:4"` : ""}/><ellipse cx="60" cy="106" rx="6" ry="3" fill="#f27b8b"/></g>`,
-            oh: `<ellipse class="fg-m fg-m-oh" cx="60" cy="102" rx="5" ry="6.5" fill="#7a2e2e" ${FG_OL}${lip ? ` style="stroke:${lip};stroke-width:4"` : ""}/>`
-        };
-        const bart = L.bart || "keine";
-        if (bart === "dreitage") kopf += `<path d="M22 84 Q26 116 60 118 Q94 116 98 84 Q92 104 60 108 Q28 104 22 84Z" fill="${haar}" opacity=".38"/><path d="M48 93 Q60 89 72 93" stroke="${haar}" stroke-width="4" opacity=".45" fill="none" stroke-linecap="round"/>`;
-        else if (bart === "voll") kopf += `<path d="M20 74 Q18 124 60 126 Q102 124 100 74 Q96 92 86 94 Q76 106 60 104 Q44 106 34 94 Q24 92 20 74Z" fill="${haar}" ${FG_OL}/><path d="M44 94 Q52 87 60 91 Q68 87 76 94 Q68 99 60 96 Q52 99 44 94Z" fill="${haar}" ${FG_OL}/>`;
-        else if (bart === "schnurr") kopf += `<path d="M42 95 Q51 87 60 92 Q69 87 78 95 Q70 99 60 96 Q50 99 42 95Z" fill="${haar}" ${FG_OL}/>`;
-        else if (bart === "kinn") kopf += `<path d="M49 110 Q60 128 71 110 Q60 115 49 110Z" fill="${haar}" ${FG_OL}/><path d="M45 94 Q60 88 75 94 Q60 98 45 94Z" fill="${haar}" ${FG_OL}/>`;
-        kopf += emo === "alle" ? mund.froh + mund.lacht + mund.oh : (mund[emo] || mund.froh);
-        // Haare vorne
-        const HV = {
-            kurz: `<path d="M16 76 Q12 26 60 26 Q108 26 104 76 Q98 52 82 46 Q72 57 54 50 Q34 52 16 76Z" fill="${haar}" ${FG_OL}/>`,
-            stoppel: `<path d="M18 66 Q20 28 60 28 Q100 28 102 66 Q92 44 60 42 Q28 44 18 66Z" fill="${haar}" ${FG_OL}/>`,
-            lang: `<path d="M16 82 Q12 26 60 26 Q108 26 104 82 Q100 56 86 48 Q76 60 60 52 Q44 60 34 50 Q20 58 16 82Z" fill="${haar}" ${FG_OL}/><path d="M17 70 Q12 102 22 122 L30 118 Q24 98 27 74Z M103 70 Q108 102 98 122 L90 118 Q96 98 93 74Z" fill="${haar}" ${FG_OL}/>`,
-            pferd: `<path d="M16 76 Q14 26 60 26 Q106 26 104 76 Q100 48 72 42 Q60 52 40 46 Q24 54 16 76Z" fill="${haar}" ${FG_OL}/>`,
-            zoepfe: `<path d="M16 80 Q12 26 60 26 Q108 26 104 80 Q98 50 60 44 Q22 50 16 80Z" fill="${haar}" ${FG_OL}/><path d="M60 26 V44" stroke="${dunkler}" stroke-width="3"/>` +
-                [100, 116, 132].map(y => `<ellipse cx="12" cy="${y}" rx="8" ry="9" fill="${haar}" ${FG_OL}/><ellipse cx="108" cy="${y}" rx="8" ry="9" fill="${haar}" ${FG_OL}/>`).join("") +
-                `<circle cx="12" cy="144" r="5" fill="${ob}" ${FG_OL}/><circle cx="108" cy="144" r="5" fill="${ob}" ${FG_OL}/><path d="M12 146 L6 160 M12 146 L18 160 M108 146 L102 160 M108 146 L114 160" stroke="${haar}" stroke-width="5" stroke-linecap="round"/>`,
-            dutt: `<path d="M16 74 Q16 28 60 28 Q104 28 104 74 Q96 44 60 40 Q24 44 16 74Z" fill="${haar}" ${FG_OL}/>`,
-            locken: Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (1.08 + i * 0.105); return `<circle cx="${(60 + Math.cos(a) * 42).toFixed(1)}" cy="${(70 + Math.sin(a) * 42).toFixed(1)}" r="14" fill="${haar}" ${FG_OL}/>`; }).join(""),
-            afro: `<path d="M20 70 Q20 30 60 30 Q100 30 100 70 Q90 48 60 46 Q30 48 20 70Z" fill="${haar}" ${FG_OL}/>`,
-            scheitel: `<path d="M16 74 Q12 26 60 26 Q108 26 104 74 Q100 50 82 42 Q62 38 44 48 Q32 40 24 52 Q18 62 16 74Z" fill="${haar}" ${FG_OL}/><path d="M44 30 Q41 40 44 48" stroke="${dunkler}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-            igel: `<path d="M18 70 Q16 46 24 38 L22 22 L34 32 L38 14 L48 28 L56 10 L64 28 L74 12 L80 30 L92 20 L94 36 L102 32 Q106 48 102 70 Q94 48 60 46 Q26 48 18 70Z" fill="${haar}" ${FG_OL}/>`,
-            glatze: `<path d="M15 84 Q13 66 20 54 Q28 64 27 84Z M105 84 Q107 66 100 54 Q92 64 93 84Z" fill="${haar}" ${FG_OL}/><path d="M42 40 Q50 34 62 33" stroke="#fff" stroke-width="4" opacity=".55" fill="none" stroke-linecap="round"/>`,
-            pony: `<path d="M16 80 Q12 26 60 26 Q108 26 104 80 Q104 62 98 58 L22 58 Q16 62 16 80Z" fill="${haar}" ${FG_OL}/>`
-        };
-        vorne = HV[fr] || HV.kurz;
-        // Extras
-        const EX = {
-            brille: `<g fill="#ffffff40" ${FG_OL}><circle cx="44" cy="79" r="12"/><circle cx="76" cy="79" r="12"/></g><path d="M56 78 Q60 74 64 78" fill="none" ${FG_OL}/>`,
-            schleife: `<g transform="translate(88 36) rotate(18)"><path d="M0 0 L-16 -10 L-16 10Z M0 0 L16 -10 L16 10Z" fill="${ob}" ${FG_OL}/><circle r="5" fill="${ob}" ${FG_OL}/></g>`,
-            cap: `<path d="M16 58 Q18 18 60 18 Q102 18 104 58 Q60 50 16 58Z" fill="${ob}" ${FG_OL}/><path d="M58 54 Q96 50 120 60 Q112 68 96 64 Q76 60 58 62Z" fill="${ob}" ${FG_OL}/><circle cx="60" cy="20" r="4" fill="${ob}" ${FG_OL}/>`,
-            haarreif: `<path d="M18 62 Q60 12 102 62" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M18 62 Q60 12 102 62" fill="none" stroke="${ob}" stroke-width="5" stroke-linecap="round"/>`,
-            blume: `<g transform="translate(92 40)">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * 8).toFixed(1)}" cy="${(Math.sin(a * Math.PI / 180) * 8).toFixed(1)}" r="6.5" fill="#fff" ${FG_OL}/>`).join("")}<circle r="5" fill="#ffd34d" ${FG_OL}/></g>`,
-            ohrringe: `<circle cx="17" cy="96" r="4" fill="#ffd34d" ${FG_OL}/><circle cx="103" cy="96" r="4" fill="#ffd34d" ${FG_OL}/>`,
-            krone: `<path d="M34 34 L40 10 L50 26 L60 6 L70 26 L80 10 L86 34Z" fill="#ffd34d" ${FG_OL}/><circle cx="60" cy="24" r="3.5" fill="#ef5a5a"/>`
-        };
-        const extra = EX[ex] || "";
-        if (hf !== haar) { hinten = hinten.split(`fill="${haar}"`).join(`fill="${hf}"`); vorne = vorne.split(`fill="${haar}"`).join(`fill="${hf}"`); }
-        if (faerb === "straehnen" && fr !== "afro") vorne += `<path d="M40 34 Q34 46 31 60 M60 27 V48 M80 34 Q86 46 89 60" stroke="${haar2}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".95"/>`;
-        if (Z.nass) vorne += `<path d="M20 70 q-3 6 0 9 q3 -3 0 -9Z M100 70 q-3 6 0 9 q3 -3 0 -9Z M30 104 q-3 6 0 9 q3 -3 0 -9Z" fill="#7cc8f5" ${FG_OL} stroke-width="1.5"/><path d="M24 40 Q60 20 96 40" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>`;
-        if (Z.schaum) vorne += [[36, 34], [52, 24], [70, 24], [86, 34], [26, 52], [96, 52], [60, 38], [44, 44]].slice(0, Z.schaum).map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${11 + (i % 3) * 2}" fill="#fff" stroke="#bcd9ee" stroke-width="2"/><circle cx="${x - 3}" cy="${y - 4}" r="2.5" fill="#d8ecfa"/>`).join("");
-        if (Z.wind) vorne += `<path d="M108 40 h14 M110 52 h18 M106 64 h12" stroke="#9fd0f2" stroke-width="3.5" stroke-linecap="round"/>`;
-        if (defs) vorne = `<defs>${defs}</defs>` + vorne;
-        const oberteil = `${koerper}${arme}${kopf}${vorne}${extra}`;
-        if (sitz) return `${beine}<g transform="translate(0 28)">${hinten}${koerper}${arme}</g><g transform="translate(0 28)">${kopf}${vorne}${extra}</g>`;
-        return `${hinten}${beine}${oberteil}`;
-    }
+    // Zeichnung liegt nur noch in figur.js (eine Stelle für alles)
+    function figurInner(L, emo, Z) { return window.Figur && Figur.inner ? Figur.inner(L, emo, Z) : ""; }
     const FIG_PRESETS = [
         ["mia", "Mia", 0, 0.86, { typ: "w", haut: "hell", haar: "blond", frisur: "zoepfe", augen: "blau", oben: "kleid", obenF: "rosa", schuhe: "rot", extra: "schleife" }],
-        ["lina", "Lina", 0, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "locken", augen: "braun", oben: "tshirt", obenF: "gelb", unten: "rock", untenF: "lila", schuhe: "weiss", extra: "haarreif" }],
-        ["ben", "Ben", 40, 0.86, { typ: "m", haut: "rosig", haar: "rot", frisur: "kurz", augen: "gruen", oben: "hoodie", obenF: "gruen", unten: "hose", untenF: "jeans", schuhe: "blau", extra: "keine" }],
-        ["emma", "Emma", 40, 0.86, { typ: "w", haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
-        ["amir", "Amir", 40, 0.86, { typ: "m", haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
-        ["zoe", "Zoe", 40, 0.86, { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
-        ["mama", "Mama", 60, 1.08, { typ: "w", haut: "mittel", haar: "braun", frisur: "lang", augen: "gruen", oben: "kleid", obenF: "gruen", schuhe: "schwarz", extra: "ohrringe" }],
-        ["papa", "Papa", 60, 1.14, { typ: "m", haut: "rosig", haar: "schwarz", frisur: "scheitel", augen: "braun", oben: "hemd", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "brille", bart: "dreitage" }],
-        ["oma", "Oma", 60, 1.02, { typ: "w", haut: "hell", haar: "grau", frisur: "dutt", augen: "blau", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "brille" }],
-        ["opa", "Opa", 60, 1.08, { typ: "m", haut: "oliv", haar: "grau", frisur: "glatze", augen: "braun", oben: "polo", obenF: "orange", unten: "hose", untenF: "schwarz", schuhe: "schwarz", extra: "keine", bart: "schnurr" }],
-        ["hana", "Hana", 40, 0.86, { typ: "w", haut: "hell", haar: "schwarz", frisur: "pony", augen: "braun", oben: "kleid", obenF: "tuerkis", schuhe: "weiss", extra: "haarreif" }],
-        ["aylin", "Aylin", 40, 0.86, { typ: "w", haut: "oliv", haar: "braun", frisur: "lang", augen: "gruen", oben: "hoodie", obenF: "lila", unten: "leggings", untenF: "schwarz", schuhe: "rosa", extra: "ohrringe" }],
-        ["sofia", "Sofia", 40, 0.86, { typ: "w", haut: "mittel", haar: "rot", frisur: "dutt", augen: "blau", oben: "streifen", obenF: "rosa", unten: "rock", untenF: "blau", schuhe: "gelb", extra: "blume" }],
-        ["ella", "Ella", 40, 0.86, { typ: "w", haut: "rosig", haar: "blond", frisur: "pferd", augen: "gruen", oben: "tshirt", obenF: "gelb", unten: "shorts", untenF: "jeans", schuhe: "blau", extra: "cap" }],
-        ["nora", "Nora", 40, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "zoepfe", augen: "braun", oben: "latz", obenF: "rot", schuhe: "weiss", extra: "schleife" }],
-        ["leni", "Leni", 40, 0.86, { typ: "w", haut: "hell", haar: "braun", frisur: "locken", augen: "grau", oben: "kleid", obenF: "lila", schuhe: "rosa", extra: "krone", faerb: "straehnen", haar2: "rosa" }]
+        ["lina", "Lina", 80, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "locken", augen: "braun", oben: "tshirt", obenF: "gelb", unten: "rock", untenF: "lila", schuhe: "weiss", extra: "haarreif" }],
+        ["ben", "Ben", 0, 0.86, { typ: "m", haut: "rosig", haar: "rot", frisur: "kurz", augen: "gruen", oben: "hoodie", obenF: "gruen", unten: "hose", untenF: "jeans", schuhe: "blau", extra: "keine" }],
+        ["emma", "Emma", 80, 0.86, { typ: "w", haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
+        ["amir", "Amir", 80, 0.86, { typ: "m", haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
+        ["zoe", "Zoe", 80, 0.86, { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
+        ["mama", "Mama", 80, 1.08, { erw: true, typ: "w", haut: "mittel", haar: "braun", frisur: "lang", augen: "gruen", oben: "kleid", obenF: "gruen", schuhe: "schwarz", extra: "ohrringe" }],
+        ["papa", "Papa", 80, 1.14, { erw: true, typ: "m", haut: "rosig", haar: "schwarz", frisur: "scheitel", augen: "braun", oben: "hemd", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "brille", bart: "dreitage" }],
+        ["oma", "Oma", 80, 1.02, { erw: true, typ: "w", haut: "hell", haar: "grau", frisur: "dutt", augen: "blau", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "brille" }],
+        ["opa", "Opa", 80, 1.08, { erw: true, typ: "m", haut: "oliv", haar: "grau", frisur: "glatze", augen: "braun", oben: "polo", obenF: "orange", unten: "hose", untenF: "schwarz", schuhe: "schwarz", extra: "keine", bart: "schnurr" }],
+        ["hana", "Hana", 80, 0.86, { typ: "w", haut: "hell", haar: "schwarz", frisur: "pony", augen: "braun", oben: "kleid", obenF: "tuerkis", schuhe: "weiss", extra: "haarreif" }],
+        ["aylin", "Aylin", 80, 0.86, { typ: "w", haut: "oliv", haar: "braun", frisur: "lang", augen: "gruen", oben: "hoodie", obenF: "lila", unten: "leggings", untenF: "schwarz", schuhe: "rosa", extra: "ohrringe" }],
+        ["sofia", "Sofia", 80, 0.86, { typ: "w", haut: "mittel", haar: "rot", frisur: "dutt", augen: "blau", oben: "streifen", obenF: "rosa", unten: "rock", untenF: "blau", schuhe: "gelb", extra: "blume" }],
+        ["ella", "Ella", 80, 0.86, { typ: "w", haut: "rosig", haar: "blond", frisur: "pferd", augen: "gruen", oben: "tshirt", obenF: "gelb", unten: "shorts", untenF: "jeans", schuhe: "blau", extra: "cap" }],
+        ["nora", "Nora", 80, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "zoepfe", augen: "braun", oben: "latz", obenF: "rot", schuhe: "weiss", extra: "schleife" }],
+        ["leni", "Leni", 80, 0.86, { typ: "w", haut: "hell", haar: "braun", frisur: "locken", augen: "grau", oben: "kleid", obenF: "lila", schuhe: "rosa", extra: "krone", faerb: "straehnen", haar2: "rosa" }]
     ];
     const FIG_ALT = [];
     const FIG_MAEDCHEN = FIG_PRESETS.filter(p => p[4].typ === "w");
+    // Kleider-Sets aus figur.js: jedes Set bringt seine eigene Figur mit
+    const FIG_SETS = ((window.Figur && Figur.SETS) || []).filter(x => x.figur);
+    FIG_SETS.forEach(x => FIG_PRESETS.push(["set_" + x.id, x.icon + " " + x.name, x.preis, 0.86, Object.assign({}, x.figur, x.kleid)]));
     const FIG_KATALOG = FIG_PRESETS.map(([id, name, preis, mass, look]) => {
         ART["fig_" + id] = () => figurInner(look, "froh");
-        return { id: "fig_" + id, gruppe: "figuren", name, art: "fig_" + id, kat: "deko", w: 120, h: 240, preis: preis || 40, mass, figur: look, versteckt: FIG_ALT.includes(id), fest: ["mama", "papa", "oma", "opa"].includes(id) };
+        return { id: "fig_" + id, gruppe: "figuren", name: id.startsWith("set_") ? name : "Figur", set: id.startsWith("set_"), art: "fig_" + id, kat: "deko", w: 120, h: 240, preis, mass, figur: look, versteckt: FIG_ALT.includes(id), fest: ["mama", "papa", "oma", "opa"].includes(id) };
     });
     function ichLook() { return (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.figur) || FIG_PRESETS[0][4]; }
     ART.fig_ich = () => figurInner(ichLook(), "froh");
-    FIG_KATALOG.unshift({ id: "fig_ich", gruppe: "figuren", name: "Ich (Avatar)", art: "fig_ich", kat: "deko", w: 120, h: 240, preis: 0, mass: 0.86, figur: FIG_PRESETS[0][4], ich: true });
-    function lookVon(o) { const k = KAT[o.id]; return Object.assign({}, k.ich ? ichLook() : (k.figur || {}), o.look || {}); }
-    function figurSvg(o) { const L = lookVon(o); return `<svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" overflow="visible">${figurInner(L, "alle")}</svg>`; }
+    FIG_KATALOG.unshift({ id: "fig_ich", gruppe: "figuren", name: "Ich", art: "fig_ich", kat: "deko", w: 120, h: 240, preis: 0, mass: 0.86, figur: FIG_PRESETS[0][4], ich: true });
+    function lookVon(o) {
+        const k = KAT[o.id], p = o.auf && platzVon(o.auf);
+        return Object.assign({}, k.ich ? ichLook() : (k.figur || {}), k.fest ? {} : (o.look || {}), { sitz: !!(p && !p[2]), liegt: !!(p && p[2]) });
+    }
+    // ---------- Hinsetzen: Plätze je Möbel [x, Höhe der Sitzfläche, 1 = liegen] in Möbel-Koordinaten ----------
+    const PLAETZE = {
+        sofa: [[98, 100], [202, 100]], sessel: [[85, 102]], stuhl: [[40, 82]], polsterstuhl: [[46, 90]], sitzsack: [[65, 68]], schaukelpferd: [[86, 50]], toilette: [[50, 76]],
+        schaukel: [[110, 190]], gartenbank: [[55, 68], [145, 68]], hocker: [[54, 34]], haengesessel: [[40, 168]], barhocker: [[40, 26]], thron: [[80, 160]], gamingstuhl: [[56, 128]],
+        friseurstuhl: [[75, 100]], waschsessel: [[70, 126]], hantelbank: [[110, 136]], kuschelecke: [[65, 90], [161, 90]], ecksofa: [[128, 110], [214, 110], [42, 118]], ohrensessel: [[60, 106]],
+        schaukelstuhl: [[64, 92]], bettbank: [[52, 30], [138, 30]], eckbank: [[56, 74]], zweisitzer: [[68, 90], [152, 90]], chesterfield: [[82, 92], [178, 92]], liegesofa: [[96, 78], [168, 78]],
+        relaxsessel: [[72, 98]], hochstuhl: [[48, 86]], tritthocker: [[45, 16]], wippe: [[32, 54], [168, 54]], picknick: [[60, 24], [170, 24]],
+        bett: [[130, 130, 1]], etagenbett: [[118, 86, 1], [118, 220, 1]], himmelbett: [[142, 186, 1]], doppelbett: [[160, 136, 1]], kinderbett: [[118, 114, 1]], hochbett: [[124, 112, 1]], liege: [[106, 56, 1]], haengematte: [[122, 86, 1]]
+    };
+    function platzVon(auf) { const m = PLAETZE[auf.art]; return m && m[auf.i]; }
+    function platzPunkt(m, i) { const k = KAT[m.id], s = tiefe(m), p = PLAETZE[k.art][i]; return { x: m.x + (p[0] - k.w / 2) * s * (m.f ? -1 : 1), y: m.y - (k.h - p[1]) * s, liegt: !!p[2] }; }
+    function aufPlatz(o, m) {
+        const p = platzPunkt(m, o.auf.i), fs = tiefe(o);
+        o.x = p.x + (p.liegt ? (m.f ? 1 : -1) * 10 * fs : 0); o.y = p.y + (p.liegt ? 70 : 31) * fs;
+        if (p.liegt) o.f = m.f ? 1 : 0;
+    }
+    // Freier Platz unter dem Finger? → { m: Möbel, i: Platz }
+    function sitzUnter(o, p) {
+        let best = null, bd = 1e9;
+        zimmer().dinge.forEach(m => {
+            const k = KAT[m.id]; if (!k || k.figur || !PLAETZE[k.art]) return;
+            PLAETZE[k.art].forEach((_, i) => {
+                if (zimmer().dinge.some(x => x !== o && x.auf && x.auf.u === m.u && x.auf.i === i)) return;
+                const q = platzPunkt(m, i), dx = Math.abs(p.x - q.x), dy = p.y - q.y;
+                if (dx > (q.liegt ? 120 : 75) * tiefe(m) || dy < -150 || dy > 60) return;
+                const d = dx + Math.abs(dy + 40) * 0.6; if (d < bd) { bd = d; best = { m, i }; }
+            });
+        });
+        return best;
+    }
+    function hinsetzen(o, z) {
+        o.auf = { u: z.m.u, i: z.i, art: KAT[z.m.id].art }; aufPlatz(o, z.m);
+        const el = neuZeichnen(o), p = platzVon(o.auf), mel = elVon(z.m);
+        if (el) { el.classList.add("platsch"); if (!p[2]) { el.dataset.emo = "lacht"; setTimeout(() => { el.dataset.emo = "froh"; }, 1300); } }
+        if (mel) bewegung(mel, "wackeln", 700);
+        sprechblase(o, p[2] ? "Zzz … 😴" : pick2(["Ah, gemütlich! 😌", "Hier sitze ich gut!", "Mein Platz! 😊", "Setz dich zu mir!"]));
+    }
+    function aufstehen(o) {
+        const m = o.auf && zimmer().dinge.find(x => x.u === o.auf.u); delete o.auf;
+        if (m) o.y = Math.min(H - 6, m.y + 14); else o.y = Math.max(BODEN + 60, o.y);
+    }
+    // Wer sitzt, fährt mit, wenn das Möbel verschoben oder umgedreht wird
+    function sitzerNach(m) { zimmer().dinge.forEach(x => { if (x.auf && x.auf.u === m.u) { aufPlatz(x, m); const e = elVon(x); if (e) setzePos(e, x); } }); }
+
+    // ---------- In die Hand nehmen ----------
+    const NICHT_HALTEN = ["toaster", "kaffee", "kaffeemaschine", "mikrowelle", "wasserkocher", "kasse", "ladenkasse", "spielkasse", "spielkonsole", "dvdplayer", "zimmerbrunnen", "nageltrockner", "gymnastikball", "kuerbis", "mixer", "waffeleisen", "reiskocher", "spiegelbuste", "brotkasten", "obstwaage", "saftpresse", "acaimixer", "xylophon", "plattenspieler"];
+    function haltbar(o) { const k = o && KAT[o.id]; return !!(k && k.kat === "deko" && !k.figur && !NICHT_HALTEN.includes(k.art) && !NICHT_HALTEN.includes(k.id) && (TIERE[k.id] || Math.max(k.w, k.h) * tiefe(o) <= 94)); }
+    function figurUnter(o, p) {
+        let best = null, bd = 1e9;
+        zimmer().dinge.forEach(f => {
+            if (f === o || !KAT[f.id] || !KAT[f.id].figur) return;
+            const l = lookVon(f); if (l.liegt) return;
+            const s = tiefe(f), dx = Math.abs(p.x - f.x), oben = f.y - (l.sitz ? 200 : 232) * s;
+            if (dx > 58 * s || p.y < oben || p.y > f.y - (l.sitz ? 20 : 45) * s) return;
+            if (dx < bd) { bd = dx; best = f; }
+        });
+        return best;
+    }
+    function handBild(o) {
+        const it = o.hand, k = it && KAT[it.id]; if (!k) return null;
+        const hh = k.h + (k.oben || 0), f = Math.min(tiefe(it) / tiefe(o), 84 / Math.max(k.w, hh));
+        return { svg: svgVon(k, `width="${k.w}" height="${hh}"`, it.c, it), w: k.w * f, h: hh * f, vb: `0 0 ${k.w} ${hh}` };
+    }
+    function nimmInHand(f, o) {
+        const z = zimmer(), i = z.dinge.findIndex(x => x.u === o.u); if (i < 0) return;
+        z.dinge.splice(i, 1); const alt = f.hand; const oe = elVon(o); if (oe) oe.remove();
+        const { x, y, u, auf, ...rest } = o; f.hand = rest;
+        if (alt) legHin(f, alt);
+        const el = neuZeichnen(f); if (el) { bewegung(el, "fighops", 800); el.dataset.emo = "lacht"; setTimeout(() => { el.dataset.emo = "froh"; }, 1300); }
+        auswahl = f.u; markiere(); sprechblase(f, H_KUSCHEL.test(KAT[o.id].id) || TIERE[o.id] ? "Oh, wie süß! 🥰" : pick2(["Danke! 😊", "Für mich? Juhu!", "Hab ich! 👍"]));
+        sfx("coin");
+    }
+    function legHin(f, it, p) {
+        const s = tiefe(f), n = Object.assign({}, it, { u: uidN++, x: p ? p.x : f.x + (f.f ? -1 : 1) * 85 * s, y: p ? p.y : f.y });
+        grenzen(n); zimmer().dinge.push(n); const el = objEl(n); $("mh-buehne").appendChild(el); return { o: n, el };
+    }
+    const H_KUSCHEL = /teddy|einhorn|dino|hase_pluesch|alien|rentier|^pr_z$|kissen|plaid|gluecksschwein/, H_ESSEN = /cupcakes|kuchen|brezel|^brot$|^obst$|lokum|dattelschale|suessigkeiten|lebkuchenhaus|zuckerstangen|bayramsuesses|muesli|keksdose|keksglas|^pizza$|backblech|^pr_[dtepgaur]$/, H_TRINKEN = /^pr_[bq]$|kakao$|trinkflasche|punsch|milchkanne|teeglaeser/, H_BALL = /ball$/, H_BUCH = /buch|buecher|rahle/, H_MUSIK = /trompete|radio|spieluhr/, H_PUTZ = /zahnbuerste|zahnputzbecher/;
+    // Antippen, wenn die Figur etwas hält
+    function handBenutzen(o) {
+        const it = o.hand, k = KAT[it.id], id = k.id, B = BEHAELTER[k.art];
+        const zeig = (emo, text, mund, ton) => {
+            const el = neuZeichnen(o); if (!el) return;
+            el.dataset.emo = emo; if (mund) el.classList.add("mund"); bewegung(el, mund ? "figkau" : "fighops", mund ? 1500 : 800);
+            clearTimeout(el._emo); el._emo = setTimeout(() => { el.dataset.emo = "froh"; el.classList.remove("mund"); }, 1700);
+            if (ton) klang(ton); sprechblase(o, text);
+        };
+        if (B) {
+            if (!it.fuell) return zeig("traurig", "Leer! Stell mich unter den Hahn oder die Kaffeemaschine. ☕");
+            const g = it.fuell; it.n = (it.n || B.max) - 1; if (it.n <= 0) { it.fuell = null; it.n = 0; }
+            zeig("isst", pick2(TRINK_SAGEN[g] || ["Lecker!"]), true, "blubb"); speichern(); return;
+        }
+        if (H_TRINKEN.test(id)) return zeig("isst", pick2(["Schlürf! 😋", "Mmh, erfrischend!", "Lecker! 🥤"]), true, "blubb");
+        if (H_ESSEN.test(id)) return zeig("isst", pick2(["Mampf! 😋", "Mmh, lecker!", "Knusper knusper!", "Noch ein Stück!"]), true, "ploppEins");
+        if (H_PUTZ.test(id)) return zeig("isst", "Schrubb, schrubb! 🪥", true, "blubb");
+        if (TIERE[id]) { zeig("lacht", pick2(["Braves Tier! 🥰", "So weich!", "Kuschelzeit! 💛"])); klang2(TIERE[id]); effekt(KAT[o.id], o, "herzen", [0.7, 0.4]); return; }
+        if (H_KUSCHEL.test(id)) { zeig("lacht", pick2(["Ganz fest drücken! 🤗", "Mein Kuschelfreund! 🥰"])); effekt(KAT[o.id], o, "herzen", [0.7, 0.4]); return; }
+        if (H_BALL.test(id)) return zeig("lacht", pick2(["Fang! ⚽", "Hepp! 🤾", "Spielst du mit?"]), false, "ploppEins");
+        if (H_BUCH.test(id)) return zeig("oh", pick2(["Es war einmal … 📖", "Das Buch ist spannend!"]));
+        if (H_MUSIK.test(id)) { if (k.klang) klang(k.klang); return zeig("lacht", "La la la! 🎵"); }
+        zeig("lacht", pick2(["Schau mal! ✨", "Das gefällt mir!", "Toll, oder?"]), false, k.klang);
+    }
+    function handAblegen() {
+        const o = zimmer().dinge.find(x => x.u === auswahl); if (!o || !o.hand) return;
+        merke(); const it = o.hand; delete o.hand; neuZeichnen(o); legHin(o, it); sfx("tap"); speichern(); werkzeug();
+    }
+    function figurSvg(o) { const L = lookVon(o); return `<svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" overflow="visible">${figurInner(L, "alle", { hand: handBild(o) })}</svg>`; }
     function figCss() {
         if ($("mh-fig-css")) return;
         const st = document.createElement("style"); st.id = "mh-fig-css";
-        st.textContent = `#view-haus .mh-fig .fg-m{display:none}#view-haus .mh-fig[data-emo="froh"] .fg-m-froh,#view-haus .mh-fig[data-emo="lacht"] .fg-m-lacht,#view-haus .mh-fig[data-emo="oh"] .fg-m-oh{display:inline}
+        st.textContent = `#view-haus .mh-fig .fg-m{display:none}#view-haus .mh-fig[data-emo="froh"] .fg-m-froh,#view-haus .mh-fig[data-emo="lacht"] .fg-m-lacht,#view-haus .mh-fig[data-emo="oh"] .fg-m-oh,#view-haus .mh-fig[data-emo="isst"] .fg-m-isst,#view-haus .mh-fig[data-emo="traurig"] .fg-m-traurig,#view-haus .mh-fig.liegt[data-emo="froh"] .fg-m-schlaf{display:inline}
+#view-haus .mh-fig.liegt[data-emo="froh"] .fg-m-froh{display:none}
+#view-haus .mh-fig.mund .fg-arm-mund{display:inline!important}#view-haus .mh-fig.mund .fg-arm-halt{display:none}
+#view-haus .mh-fig .fg-kopf{transform-box:view-box;transform-origin:60px 118px;animation:fg-wipp 7s ease-in-out infinite;animation-delay:var(--bd,0s)}#view-haus .mh-fig.liegt .fg-kopf{animation:none}
+@keyframes fg-wipp{0%,60%,100%{transform:rotate(0)}70%,78%{transform:rotate(-2.5deg)}88%{transform:rotate(2deg)}}
+#view-haus .mh-fig.rx-figkau{animation:fg-kau .5s ease-in-out 3}@keyframes fg-kau{0%,100%{transform:scale(1)}50%{transform:scale(1.015,.985)}}
+#view-haus .mh-obj.mh-ziel>svg{filter:drop-shadow(0 0 7px #ffcf3f) drop-shadow(0 0 3px #ffb300)}
+@media (prefers-reduced-motion:reduce){#view-haus .mh-fig .fg-kopf{animation:none}}
 #view-haus .mh-fig .fg-lid,#mh-modal .fg-lid{animation:fg-blink 5s infinite;animation-delay:var(--bd,0s)}
 @keyframes fg-blink{0%,92%,98%,100%{opacity:0}93.5%,96.5%{opacity:1}}
 #view-haus .mh-fig.rx-fighops{animation:fg-hops .7s ease}@keyframes fg-hops{0%,100%{transform:translateY(0)}35%{transform:translateY(-9%) scale(1.02,.98)}60%{transform:translateY(0) scale(1.04,.95)}}
@@ -2932,8 +2939,10 @@ ${L.typ === "m" || (L.bart && L.bart !== "keine") ? "" : `<ellipse cx="34" cy="9
     }
     const FIG_SAGEN = ["Hallo! 👋", "Hihi! 😄", "Was spielen wir? 🎲", "Ich hab Hunger! 🍕", "Juhu! 🎉", "Schick, oder? 💇", "Kitzelt! 😂", "Ich bin müde … 😴", "Lass uns tanzen! 💃", "Hast du Lust auf Eis? 🍦"];
     function figurAngetippt(o, el) {
+        if (o.hand && KAT[o.hand.id] && !lookVon(o).liegt) { handBenutzen(o); return; }
         const tasse = zimmer().dinge.find(c => c.fuell && KAT[c.id] && BEHAELTER[KAT[c.id].art] && Math.abs(c.x - o.x) < 200 && Math.abs(c.y - o.y) < 260);
         if (tasse && Math.random() < 0.7) { const ce = elVon(tasse); if (ce) { trinken(tasse, ce, KAT[tasse.id]); return; } }
+        if (lookVon(o).liegt) { sprechblase(o, pick2(["Zzz … 😴", "Pssst, ich träume! 💤", "Noch fünf Minuten …"])); sfx("tap"); return; }
         const emo = Math.random() < 0.5 ? "lacht" : "oh";
         el.dataset.emo = emo; bewegung(el, "fighops", 800); sfx("tap");
         if (nachtJetzt()) sprechblase(o, "Gähn … Gute Nacht! 😴");
@@ -2944,7 +2953,7 @@ ${L.typ === "m" || (L.bart && L.bart !== "keine") ? "" : `<ellipse cx="34" cy="9
     }
     function figurSitz() {
         const o = zimmer().dinge.find(x => x.u === auswahl); if (!o || !KAT[o.id].figur) return;
-        merke(); o.look = Object.assign({}, o.look || {}, { sitz: !lookVon(o).sitz });
+        if (!o.auf) return; merke(); aufstehen(o);
         const alt = elVon(o); if (alt) { const neu = objEl(o); neu.classList.add("gewaehlt", "platsch"); alt.replaceWith(neu); }
         sfx("tap"); speichern(); werkzeug();
     }
@@ -2955,7 +2964,7 @@ ${L.typ === "m" || (L.bart && L.bart !== "keine") ? "" : `<ellipse cx="34" cy="9
             // Gleiches Fenster wie beim Avatar (Reiter, Vorlagen, Bart …)
             const ich = !!KAT[o.id].ich;
             Figur.editor({
-                look: lookVon(o), titel: ich && typeof currentPlayer !== "undefined" && currentPlayer ? currentPlayer.name + " anziehen" : KAT[o.id].name + " anziehen",
+                look: Object.assign({}, lookVon(o), { sitz: false, liegt: false }), titel: ich && typeof currentPlayer !== "undefined" && currentPlayer ? currentPlayer.name + " anziehen" : "Figur anziehen",
                 okText: "Fertig!", start: Object.assign({}, ich ? ichLook() : KAT[o.id].figur),
                 alsAvatar: ich ? async (f) => { if (typeof activePlayerKey !== "undefined" && activePlayerKey && await Figur.speichern(activePlayerKey, f)) { toastZeigen("✨ Als Avatar gespeichert!"); klang2("party"); } } : null,
                 onSave: (L) => {
@@ -2976,7 +2985,7 @@ ${L.typ === "m" || (L.bart && L.bart !== "keine") ? "" : `<ellipse cx="34" cy="9
                     const name = Array.isArray(v) ? v[0] : v, punkt = farbig ? `<i style="background:${v[1]}"></i>` : "";
                     return `<button class="mh-chip${L[key] === id ? " an" : ""}" data-k="${key}" data-v="${id}">${punkt}${name}</button>`;
                 }).join("")}</div></div>`;
-            $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel"><div class="mh-bastel-links"><div class="mh-bild mh-figbild"><svg viewBox="-6 -10 132 250" xmlns="http://www.w3.org/2000/svg">${figurInner(L, "lacht")}</svg></div><h3>${esc2(KAT[o.id].ich && typeof currentPlayer !== "undefined" && currentPlayer ? currentPlayer.name : KAT[o.id].name)} anziehen</h3></div>
+            $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel"><div class="mh-bastel-links"><div class="mh-bild mh-figbild"><svg viewBox="-16 -10 152 250" xmlns="http://www.w3.org/2000/svg">${figurInner(L, "lacht")}</svg></div><h3>${esc2(KAT[o.id].ich && typeof currentPlayer !== "undefined" && currentPlayer ? currentPlayer.name : KAT[o.id].name)} anziehen</h3></div>
 <div class="mh-bastel-rechts"><div class="mh-modus"><button data-zufall="1">🎲 Zufall</button><button data-reset="1">↩️ Wie am Anfang</button>${KAT[o.id].ich && window.Figur ? `<button data-avatar="1">💾 Als Avatar</button>` : ""}</div>${REIHEN.map(reihe).join("")}</div>
 <div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
             const m = $("mh-modal"), sc = m.querySelector(".mh-bastel-rechts");
@@ -3034,7 +3043,7 @@ ${L.typ === "m" || (L.bart && L.bart !== "keine") ? "" : `<ellipse cx="34" cy="9
             wunsch = Object.assign({}, kunde, { frisur: rnd(SALON_STYLE), haar: rnd(["braun", "blond", "schwarz", "rot", "rosa", "blau", "lila"]), extra: rnd(SALON_SCHMUCK), faerb: rnd(["ganz", "ganz", "straehnen", "ombre", "regenbogen"]), haar2: rnd(["rosa", "blau", "lila", "blond", "gruen"]) });
             if (wunsch.frisur === kunde.frisur) wunsch.frisur = "zoepfe";
         }
-        SAL = { id: p[0], name: p[1], L: Object.assign({}, kunde), wunsch, Z: { schaum: 0, nass: false, wind: false }, schritt: "waschen", fertig: {}, foehn: 0 };
+        SAL = { id: p[0], name: "Kundin", L: Object.assign({}, kunde), wunsch, Z: { schaum: 0, nass: false, wind: false }, schritt: "waschen", fertig: {}, foehn: 0 };
         salonZeichnen();
     }
     function salonBild(fx) {
@@ -3128,12 +3137,15 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         klang("tada"); funken();
         const lob = perfekt ? `${esc2(S2.name)}: „Genau so wollte ich es – danke!“${g ? ` +${g} 🪙` : ""}` : `${esc2(S2.name)}: „Wow, ich sehe toll aus! 😍“`;
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog"><div class="mh-bild mh-salonbild" style="height:190px"></div><h3>${lob}</h3><p>Und jetzt?</p>
-<button class="mh-ja" data-ziel="bleib">🧒 ${esc2(S2.name)} bleibt hier</button><button class="mh-nein" data-ziel="tschuess">👋 Tschüss – nächste Kundin</button></div></div>`;
+<button class="mh-ja" data-ziel="bleib">🧒 Bleibt hier${D.besitz.includes("fig_" + S2.id) || !KAT["fig_" + S2.id].preis ? "" : " · 🪙 " + KAT["fig_" + S2.id].preis}</button><button class="mh-nein" data-ziel="tschuess">👋 Tschüss – nächste Kundin</button></div></div>`;
         salonBild("lacht");
         const m = $("mh-modal");
         m.querySelector('[data-ziel="bleib"]').onclick = () => {
             const id = "fig_" + S2.id;
-            if (!D.besitz.includes(id)) D.besitz.push(id);
+            if (!D.besitz.includes(id)) {
+                const preis = KAT[id].preis; if (coins() < preis) { toastZeigen(`Dir fehlen noch ${preis - coins()} 🪙 – lern noch ein bisschen!`); return; }
+                if (preis) zahle(preis); D.besitz.push(id); kleiderGeben(id); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE");
+            }
             merke();
             const o = { u: uidN++, id, x: sichtMitte() + (Math.random() - 0.5) * 160, y: H - 110, f: 0, look: Object.assign({}, L, { sitz: false }) };
             grenzen(o); zimmer().dinge.push(o); $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("coin");
@@ -4119,6 +4131,8 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         for (const r of RAEUME) if (!d.zimmer[r.id]) d.zimmer[r.id] = { tapete: "creme", boden: "dielen", dinge: [] };
         for (const r of Object.values(d.zimmer)) for (const o of r.dinge) uidN = Math.max(uidN, (o.u || 0) + 1);
         D = d;
+        // Schon gekaufte Figuren: ihre Kleidung gehört dem Kind auch
+        d.besitz.forEach(id => { if (/^fig_/.test(id)) kleiderGeben(id); });
     }
     let speichernT = 0;
     function speichern() {
@@ -5117,7 +5131,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         const kb = $("mh-korb"); if (!kb) return;
         figCss();
         const l = D.korb || [];
-        const koepfe = l.slice(-3).map((it, i) => `<svg x="${8 + i * 30}" y="${4 + (i % 2) * 6}" width="44" height="44" viewBox="4 16 112 112" overflow="visible">${figurInner(lookVon(it), "froh")}</svg>`).join("");
+        const koepfe = l.slice(-3).map((it, i) => `<svg x="${8 + i * 30}" y="${4 + (i % 2) * 6}" width="44" height="44" viewBox="-6 1 132 132" overflow="visible">${figurInner(lookVon(it), "froh")}</svg>`).join("");
         kb.innerHTML = `<svg viewBox="0 0 112 96" xmlns="http://www.w3.org/2000/svg" overflow="visible">
 <path d="M18 40 Q56 -6 94 40" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M18 40 Q56 -6 94 40" fill="none" stroke="#d9a86c" stroke-width="4" stroke-linecap="round"/>
 ${koepfe}
@@ -5142,7 +5156,7 @@ ${koepfe}
     function inKorb(o) {
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === o.u); if (i < 0) return;
         merke(); z.dinge.splice(i, 1);
-        const { u, x, y, ...rest } = o;
+        const { u, x, y, auf, ...rest } = o;
         D.korb = D.korb || []; D.korb.push(rest);
         auswahl = null; speichern(); zeichneZimmer(); korbZeichnen(true); sfx("coin");
     }
@@ -5150,7 +5164,7 @@ ${koepfe}
         const n = nachbar(r); if (!n || n.zu || !D.zimmer[n.id]) return false;
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === o.u); if (i < 0) return false;
         merke(); z.dinge.splice(i, 1);
-        const { u, ...rest } = o;
+        const { u, auf, ...rest } = o; if (auf) rest.y = H - 70;
         const neu = Object.assign({}, rest, { u: uidN++, x: r > 0 ? 320 : W - 320 });
         grenzen(neu); D.zimmer[n.id].dinge.push(neu);
         auswahl = null; speichern(); tuerKey = ""; zeichneZimmer();
@@ -5161,11 +5175,11 @@ ${koepfe}
         sfx("tap"); figCss();
         const l = D.korb || [];
         const figs = KATALOG.filter(k => k.figur && !k.versteckt);
-        const karte = (inner, attr, name, unten) => `<button ${attr}><svg viewBox="-6 -10 132 250" xmlns="http://www.w3.org/2000/svg">${inner}</svg><span>${name}</span>${unten || ""}</button>`;
+        const karte = (inner, attr, name, unten) => `<button ${attr}><svg viewBox="-16 -10 152 250" xmlns="http://www.w3.org/2000/svg">${inner}</svg><span>${name}</span>${unten || ""}</button>`;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-korbdlg"><h3>🧒 Figuren</h3>
-${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><div class="mh-korbliste">${l.map((it, i) => karte(figurInner(lookVon(it), "froh"), `data-k="${i}" aria-label="Figur rausholen"`, (KAT[it.id] || {}).name || "Figur")).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle aus dem Korb holen</button>` : ""}` : ""}
-${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma & Opa"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id); return karte(figurInner(k.ich ? ichLook() : k.figur, "froh"), `data-f="${k.id}"`, k.name, hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen stellt die Figur ins Zimmer.</p>
-<p class="mh-figtipp">Tipp: Zieh eine Figur auf den 🧺 Korb unten links – so nimmst du sie in ein anderes Zimmer mit. Oder zieh sie an den Rand auf den Durchgang.</p>
+${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><div class="mh-korbliste">${l.map((it, i) => karte(figurInner(lookVon(it), "froh"), `data-k="${i}" aria-label="Figur rausholen"`, "")).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle aus dem Korb holen</button>` : ""}` : ""}
+${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Erwachsene"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.set ? "set" : k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id); return karte(figurInner(k.ich ? ichLook() : k.figur, "froh"), `data-f="${k.id}" aria-label="Figur"`, k.set || k.ich ? k.name : "", hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen stellt die Figur ins Zimmer. Kaufst du eine Figur, gehört dir auch ihre Kleidung – alle Figuren und dein Avatar können sie anziehen.</p>
+<p class="mh-figtipp">Tipp: Zieh eine Figur auf den 🧺 Korb unten links – so nimmst du sie in ein anderes Zimmer mit. Oder zieh sie an den Rand auf den Durchgang.<br>Auf Sofa, Stuhl oder Bett gezogen setzt oder legt sie sich hin. Kleine Dinge nimmt sie in die Hand: einfach auf die Figur ziehen und dann antippen!</p>
 <button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
         const raus = (idx) => {
             const it = (D.korb || []).splice(idx, 1)[0]; if (!it) return;
@@ -5246,7 +5260,7 @@ ${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma &
         const k = KAT[o.id], el = document.createElement("div");
         el.className = "mh-obj" + (istAn(o) ? "" : " aus") + (["baum", "pflanze", "blumenbeet", "vogelhaus", "palme", "kaktus", "blume", "tannenbaum"].includes((KAT[o.id] || {}).art) ? " mh-pflanze" : ""); el.dataset.u = o.u;
         geraetCss();
-        if (k.figur) { figCss(); el.classList.add("mh-fig"); el.dataset.emo = "froh"; el.style.setProperty("--bd", (o.u % 7) * 0.7 + "s"); }
+        if (k.figur) { figCss(); el.classList.add("mh-fig"); if (lookVon(o).liegt) el.classList.add("liegt"); el.dataset.emo = "froh"; el.style.setProperty("--bd", (o.u % 7) * 0.7 + "s"); }
         el.innerHTML = (k.kat === "boden" ? '<div class="mh-schatten"></div>' : "") + (k.figur ? figurSvg(o) : svgVon(k, o.f ? 'style="transform:scaleX(-1)"' : "", o.c, o));
         setzePos(el, o);
         return el;
@@ -5278,7 +5292,10 @@ ${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma &
             const p = logisch({ clientX: cx, clientY: cy });
             zieh.o.x = p.x + zieh.dx; zieh.o.y = p.y + zieh.dy; grenzen(zieh.o);
             setzePos(zieh.el, zieh.o);
+            if (PLAETZE[KAT[zieh.o.id].art]) sitzerNach(zieh.o);
         };
+        // Leuchten zeigt: hier setzt sich die Figur hin / diese Figur nimmt das Ding
+        const helles = (o) => { b.querySelectorAll(".mh-ziel").forEach(e => { if (!o || e.dataset.u !== String(o.u)) e.classList.remove("mh-ziel"); }); const e = o && elVon(o); if (e) e.classList.add("mh-ziel"); };
         const rand = () => {
             randRaf = 0;
             if (!zieh || !zieh.bewegt || !letzt) return;
@@ -5297,7 +5314,7 @@ ${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma &
             ev.preventDefault();
             const p = logisch(ev);
             wartend = schnappschuss();
-            zieh = { o, el, dx: o.x - p.x, dy: o.y - p.y, sx: ev.clientX, sy: ev.clientY, bewegt: false };
+            zieh = { o, el, dx: o.x - p.x, dy: o.y - p.y, sx: ev.clientX, sy: ev.clientY, bewegt: false, hand: !!(o.hand && [...el.querySelectorAll(".fg-hand")].some(q => q.getBoundingClientRect().width && trifft(q, ev.clientX, ev.clientY))) };
             auswahl = o.u; markiere(); werkzeug(true);
         });
         b.addEventListener("pointermove", ev => {
@@ -5314,10 +5331,20 @@ ${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma &
             }
             if (!zieh) return;
             if (!zieh.bewegt && Math.hypot(ev.clientX - zieh.sx, ev.clientY - zieh.sy) < 6) return;
+            if (!zieh.bewegt && zieh.hand && zieh.o.hand) {
+                // Ding aus der Hand ziehen
+                const f = zieh.o, it = f.hand, p = logisch(ev); delete f.hand; neuZeichnen(f);
+                const n = legHin(f, it, { x: p.x, y: p.y + KAT[it.id].h * tiefe(Object.assign({ x: 0, y: H }, it)) / 2 });
+                zieh.o = n.o; zieh.el = n.el; zieh.dx = n.o.x - p.x; zieh.dy = n.o.y - p.y; auswahl = n.o.u; markiere();
+            } else if (!zieh.bewegt && zieh.o.auf) {
+                const p = logisch(ev), f = zieh.o, lag = lookVon(f).liegt; delete f.auf;
+                const neu = neuZeichnen(f); if (neu) zieh.el = neu; if (lag) { zieh.dx = 0; zieh.dy = 90 * tiefe(f); }
+            }
             if (!zieh.bewegt) { zieh.bewegt = true; zieh.el.classList.add("zieht"); werkzeug(true); }
             letzt = { x: ev.clientX, y: ev.clientY };
             bewege(ev.clientX, ev.clientY);
-            if (KAT[zieh.o.id] && KAT[zieh.o.id].figur) zielMarkieren(zielUnter(ev.clientX, ev.clientY));
+            if (KAT[zieh.o.id] && KAT[zieh.o.id].figur) { const zl = zielUnter(ev.clientX, ev.clientY); zielMarkieren(zl); const si = zl ? null : sitzUnter(zieh.o, logisch(ev)); helles(si && si.m); }
+            else if (haltbar(zieh.o)) helles(figurUnter(zieh.o, logisch(ev)));
             if (!randRaf) randRaf = requestAnimationFrame(rand);
         });
         const ende = () => {
@@ -5328,7 +5355,7 @@ ${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma &
             }
             if (!zieh) return;
             const { el, bewegt, o: gezogen } = zieh, lp = letzt; zieh = null; letzt = null;
-            zielMarkieren(null);
+            zielMarkieren(null); helles(null);
             if (bewegt && lp && gezogen && KAT[gezogen.id] && KAT[gezogen.id].figur) {
                 const zl = zielUnter(lp.x, lp.y);
                 if (zl) {
@@ -5341,6 +5368,11 @@ ${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma &
             if (randRaf) cancelAnimationFrame(randRaf); randRaf = 0;
             el.classList.remove("zieht");
             if (bewegt && wartend) { merke(wartend); wartend = null; }
+            if (bewegt && lp && gezogen && KAT[gezogen.id]) {
+                const p = logisch({ clientX: lp.x, clientY: lp.y });
+                if (KAT[gezogen.id].figur) { const si = sitzUnter(gezogen, p); if (si) { hinsetzen(gezogen, si); sfx("tap"); speichern(); werkzeug(); return; } }
+                else if (haltbar(gezogen)) { const f = figurUnter(gezogen, p); if (f) { nimmInHand(f, gezogen); speichern(); werkzeug(); return; } }
+            }
             if (bewegt) { el.classList.remove("platsch"); void el.offsetWidth; el.classList.add("platsch"); sfx("tap"); speichern(); }
             else {
                 const o = zimmer().dinge.find(x => String(x.u) === el.dataset.u), k = o && KAT[o.id];
@@ -5365,7 +5397,7 @@ ${[["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Mama, Papa, Oma &
         w.style.left = (Math.min(W - 70, Math.max(70, o.x)) / W * 100) + "%";
         if (o.y - h < 150) { w.style.top = (Math.min(H - 60, o.y) / H * 100) + "%"; w.style.transform = "translate(-50%, 12%)"; }
         else w.style.top = ((o.y - h) / H * 100) + "%";
-        w.innerHTML = (k.figur ? `${k.fest ? "" : `<button aria-label="Anziehen" title="Anziehen" onclick="MeinHaus._figur()">👗</button>`}<button aria-label="${lookVon(o).sitz ? "Aufstehen" : "Hinsetzen"}" title="${lookVon(o).sitz ? "Aufstehen" : "Hinsetzen"}" onclick="MeinHaus._sitz()">${lookVon(o).sitz ? "🧍" : "🪑"}</button>` : "") + (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
+        w.innerHTML = (k.figur ? `${k.fest ? "" : `<button aria-label="Anziehen" title="Anziehen" onclick="MeinHaus._figur()">👗</button>`}${o.auf ? `<button aria-label="Aufstehen" title="Aufstehen" onclick="MeinHaus._sitz()">🧍</button>` : ""}${o.hand ? `<button aria-label="Ablegen" title="Ablegen" onclick="MeinHaus._ablegen()">👐</button>` : ""}` : "") + (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
         $("mh-buehne").appendChild(w);
     }
     function istAn(o) { const k = KAT[o.id]; if (!k || !k.schalt) return true; return o.an === undefined ? !k.startAus : !!o.an; }
@@ -5862,14 +5894,14 @@ ${draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</butto
         let schale = [], fehler = 0, tippen = !!D.kasseTippen, ein = "";
         figCss();
         const summe = () => schale.reduce((a, b) => a + b, 0);
-        const kopf = (emo) => `<svg viewBox="4 16 112 112" class="mh-kkopf">${figurInner(kunde[4], emo)}</svg>`;
+        const kopf = (emo) => `<svg viewBox="-6 1 132 132" class="mh-kkopf">${figurInner(kunde[4], emo)}</svg>`;
         let schonDa = false;
         const male = () => {
             const m = $("mh-modal"); if (!m) return;
             setTimeout(() => { schonDa = true; }, 0);
             m.innerHTML = `<div class="mh-modal${schonDa ? " ruhig" : ""}" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-kasse"${schonDa ? ' style="animation:none"' : ""}>
 <div class="mh-klinks"><div class="mh-kkopfzeile"><h3>💶 Kasse</h3><div class="mh-kmodus"><button data-modus="m" class="${tippen ? "" : "an"}">🪙 Geld legen</button><button data-modus="t" class="${tippen ? "an" : ""}">🔢 Ausrechnen</button></div></div>
-<div class="mh-kkunde">${kopf("froh")}<div class="mh-kblase"><b>${kunde[1]}</b> kauft ${P ? P.name : "etwas"} für <b>${euro(preis)}</b>.<br>Bezahlt mit: ${geldSvg(geld)}</div></div>
+<div class="mh-kkunde">${kopf("froh")}<div class="mh-kblase"><b>${kunde[4].typ === "m" ? "Der Kunde" : "Die Kundin"}</b> kauft ${P ? P.name : "etwas"} für <b>${euro(preis)}</b>.<br>Bezahlt mit: ${geldSvg(geld)}</div></div>
 <p><b>${tippen ? "Wie viel Wechselgeld bekommt sie? Tipp die Zahl ein." : "Gib das Wechselgeld zurück!"}</b></p>
 ${tippen ? `<div class="mh-kein" id="mh-kein">${ein ? ein + " €" : "&nbsp;"}</div>` : `<div class="mh-ksumme">Du gibst: <b>${euro(summe())}</b></div>`}
 <p class="mh-kassetipp" id="mh-ktipp"></p>
@@ -5966,13 +5998,13 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     }
     function spiegeln() {
         const o = zimmer().dinge.find(x => x.u === auswahl); if (!o) return;
-        merke(); o.f = o.f ? 0 : 1; const el = document.querySelector(`#view-haus .mh-obj[data-u="${o.u}"]`);
+        merke(); if (o.auf && lookVon(o).liegt) return; o.f = o.f ? 0 : 1; sitzerNach(o); const el = document.querySelector(`#view-haus .mh-obj[data-u="${o.u}"]`);
         if (el) { setzePos(el, o); el.classList.remove("platsch"); void el.offsetWidth; el.classList.add("platsch"); }
         sfx("tap"); speichern();
     }
     function einpacken() {
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === auswahl); if (i < 0) return;
-        merke(); const weg = z.dinge.splice(i, 1)[0]; auswahl = null; sfx("tap");
+        merke(); const weg = z.dinge.splice(i, 1)[0]; if (weg.hand) { legHin(weg, weg.hand); delete weg.hand; } z.dinge.forEach(x => { if (x.auf && x.auf.u === weg.u) { delete x.auf; x.y = Math.min(H - 6, weg.y + 14); } }); auswahl = null; sfx("tap");
         if (weg && weg.c && /^pr_/.test(weg.id) && !(LADENLISTE.find(l => l.produkt === produktTeile(weg.c)[0]) || {}).draussen) { if (inVitrine(weg.c)) meldung("😋 Die Vitrine war voll – das älteste Stück ist weg!"); else meldung("🏪 Zurück in der Vitrine vom Laden"); }
         speichern(); zeichneZimmer();
     }
@@ -6098,14 +6130,16 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     }
 
     // ---------------- Kaufen ----------------
+    // Wer eine Figur kauft, bekommt ihre Kleidung für alle Figuren und den Avatar dazu
+    function kleiderGeben(id) { const k = KAT[id]; if (k && k.figur && !k.ich && window.Figur && Figur.schenke) Figur.schenke(spieler(), k.figur); }
     function kaufDialog(art, id) {
-        let name, preis, bild;
-        if (art === "ding") { const k = KAT[id]; name = k.name; preis = k.preis; bild = svgVon(k); }
+        let name, preis, bild, zusatz = "";
+        if (art === "ding") { const k = KAT[id]; name = k.name; preis = k.preis; bild = svgVon(k); if (k.figur) zusatz = "Ihre Kleidung und Frisur bekommst du dazu – für alle Figuren und deinen Avatar!"; }
         else if (art === "raum") { const r = RAEUME.find(x => x.id === id); name = r.name; preis = r.preis; bild = `<span style="font-size:5rem;line-height:1">${r.icon}</span>`; }
         else { const t = (art === "tapete" ? TAPETEN : BOEDEN).find(x => x.id === id); name = (art === "tapete" ? "Tapete " : "Boden ") + t.name; preis = t.preis; bild = `<span class="mh-muster" style="display:block;width:150px;height:100px;border-radius:14px;overflow:hidden;border:4px solid #3d2b29">${muster("mh-dl", t)}</span>`; }
         const hab = coins(), fehlt = preis - hab;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog">
-<div class="mh-bild">${bild}</div><h3>${name}</h3><p>Kostet 🪙 ${preis} · Du hast 🪙 ${hab.toLocaleString("de-DE")}</p>
+<div class="mh-bild">${bild}</div><h3>${name}</h3>${zusatz ? `<p>${zusatz}</p>` : ""}<p>Kostet 🪙 ${preis} · Du hast 🪙 ${hab.toLocaleString("de-DE")}</p>
 ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noch ein bisschen, dann klappt's!</p><button class="mh-nein" onclick="MeinHaus._zu()">Okay</button>`
                 : `<button class="mh-ja" onclick="MeinHaus._kaufen('${art}','${id}')">Kaufen</button><button class="mh-nein" onclick="MeinHaus._zu()">Lieber nicht</button>`}
 </div></div>`;
@@ -6117,7 +6151,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         else preis = (art === "tapete" ? TAPETEN : BOEDEN).find(x => x.id === id).preis;
         if (coins() < preis) return kaufDialog(art, id);
         zahle(preis); $("mh-modal").innerHTML = ""; sfx("win");
-        if (art === "ding") { D.besitz.push(id); zeichnePanel(); hinstellen(id); }
+        if (art === "ding") { D.besitz.push(id); kleiderGeben(id); zeichnePanel(); hinstellen(id); }
         else if (art === "raum") {
             const r = RAEUME.find(x => x.id === id), z = D.zimmer[id];
             D.raeume.push(id); raum = id; auswahl = null;
@@ -6157,7 +6191,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         _schieb: schieb, _nachbar: (r) => gehNachbar(r), _korb: korbOeffnen, _figuren: korbOeffnen, _zimmerwahl: zimmerwahl, _zurueck: zurueck, _vollbild: vollbild, _menu: menu,
         _drehenZu: () => { drehHinweisGesehen = true; const d = $("mh-drehen"); if (d) d.classList.remove("zeigen"); },
         _tab: (t) => { if (t !== tab) bereichOffen = false; tab = t; zeichneTabs(); zeichnePanel(); sfx("tap"); },
-        _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken, _figur: figurEditor, _sitz: figurSitz, _salon: salonOeffnen,
+        _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken, _figur: figurEditor, _sitz: figurSitz, _ablegen: handAblegen, _salon: salonOeffnen,
         _flaeche: flaeche, _kauf: kaufDialog, _kaufen: kaufen, _zu: () => { $("mh-modal").innerHTML = ""; },
         _svg: (id) => svgVon(KAT[id]), _ids: () => KATALOG.map(k => k.id),
         _stand: () => D,

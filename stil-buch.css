@@ -340,3 +340,84 @@ html.stil-buch body:not(.dark-theme) .view [style*="gradient"] .text-indigo-200,
 html.stil-buch * { scrollbar-color: #c9b59c transparent; }
 html.stil-buch ::-webkit-scrollbar-thumb { background: #c9b59c !important; border-radius: 6px; }
 html.stil-buch ::-webkit-scrollbar-track { background: transparent !important; }
+
+
+/* ============================================================
+   TV-Quiz (Dez 2026): Schrift immer gut lesbar
+   Die allgemeinen Hell-Regeln färben Schrift dunkel – auf farbigen und
+   dunklen Flächen muss sie hell bleiben.
+   ============================================================ */
+/* Weiße Schrift auf kräftigen Farben (alle Stile) */
+body:not(.dark-theme) .text-white[style*="background:#"],
+body:not(.dark-theme) .text-white:is(.bg-emerald-500, .bg-emerald-600, .bg-rose-500, .bg-rose-600, .bg-red-500, .bg-red-600, .bg-indigo-500, .bg-indigo-600, .bg-blue-500, .bg-blue-600, .bg-gray-700, .bg-gray-800, .bg-sky-600\/80) { color: #fff !important; }
+body #tv-player-play :is(.bg-emerald-500, .bg-rose-600, .bg-indigo-500, .bg-gray-700, .bg-gray-800) :is(h2, p) { color: #fff !important; }
+body #tv-player-exit { background: #e11d48 !important; }
+
+body #tv-host-play .tv-show-correct { padding-right: clamp(2.4rem, 6cqw, 4.5rem); }
+body #tv-host-play .tv-show-check { right: 2.5%; }
+body #tv-host-play .tvx-plus { color: #fff !important; }
+
+/* Klassischer Stil, helles Design: Die Show bleibt dunkel, also helle Schrift */
+html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-question, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-answer, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-label, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-check, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-rank-row, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-rank-name, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-podium-title, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-podium-name, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-wr-score-name, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-wr-letter.is-open, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-join b, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tvx-pname { color: #fff !important; }
+html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-qnum, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-counter, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-join, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-auto, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-rank-pick, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-podium-again-title, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-podium-again-sub { color: #c7d2fe !important; }
+html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-explain, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-show-rank-score, html:not(.stil-buch) body:not(.dark-theme) #tv-host-play .tv-podium-score { color: #6ee7b7 !important; }
+
+/* Bilderbuch-Stil: helle Show mit Himmel, Konturen und bunten Antworten */
+html.stil-buch body #tv-host-play .tv-show-stage { background: linear-gradient(180deg, #bfe6fb 0%, #e6f4f3 34%, var(--sb-papier) 72%); border: 3px solid var(--sb-kontur); color: var(--sb-text) !important; }
+html.stil-buch.sb-nacht body #tv-host-play .tv-show-stage { background: linear-gradient(180deg, #2b3570 0%, #232c58 45%, var(--sb-papier) 100%); }
+html.stil-buch body #tv-host-play .tv-show-question { background: var(--sb-karte); color: var(--sb-text) !important; border: 3px solid var(--sb-kontur); border-radius: 20px; box-shadow: var(--sb-kante); padding: .35em .8em; text-shadow: none; width: fit-content; max-width: min(56rem, 100%); }
+html.stil-buch body #tv-host-play .tv-show-qnum, html.stil-buch body #tv-host-play .tv-show-counter, html.stil-buch body #tv-host-play .tv-show-auto, html.stil-buch body #tv-host-play .tv-podium-title, html.stil-buch body #tv-host-play .tv-podium-again-title, html.stil-buch body #tv-host-play .tv-wr-score-name, html.stil-buch body #tv-host-play .tvx-pname, html.stil-buch body #tv-host-play .tvx-teams b { color: var(--sb-text) !important; text-shadow: none; }
+html.stil-buch body #tv-host-play .tv-podium-again-sub, html.stil-buch body #tv-host-play .tv-show-rank-pick { color: var(--sb-text2) !important; }
+html.stil-buch body #tv-host-play .tv-show-join { background: var(--sb-karte); border: 2.5px solid var(--sb-kontur); color: var(--sb-text) !important; }
+html.stil-buch body #tv-host-play .tv-show-join b { color: #7c3aed !important; }
+html.stil-buch.sb-nacht body #tv-host-play .tv-show-join b { color: var(--sb-gelb) !important; }
+html.stil-buch body #tv-host-play .tv-show-exit, html.stil-buch body #tv-host-play .tv-show-auto-btn, html.stil-buch body #tv-host-play .tv-podium-leave { background: var(--sb-karte); border: 2.5px solid var(--sb-kontur); color: var(--sb-text) !important; box-shadow: var(--sb-kante-klein); }
+html.stil-buch body #tv-host-play .tv-show-timer-track { background: var(--sb-karte); border: 2.5px solid var(--sb-kontur); height: 16px; }
+html.stil-buch body #tv-host-play .tv-show-timer-bar { background: linear-gradient(90deg, #3cc4a0, #ffcf3f 60%, #ef5a7a); }
+html.stil-buch body #tv-host-play .tv-show-tile { border: 3px solid var(--sb-kontur); box-shadow: var(--sb-kante); }
+html.stil-buch body #tv-host-play .tv-show-answer, html.stil-buch body #tv-host-play .tv-show-check, html.stil-buch body #tv-host-play .tv-show-label { color: #fff !important; text-shadow: 0 2px 0 rgba(0, 0, 0, .28); }
+html.stil-buch body #tv-host-play .tv-show-label { background: rgba(0, 0, 0, .25); border-color: #fff; }
+html.stil-buch body #tv-host-play .tv-show-correct { box-shadow: 0 0 0 5px var(--sb-gelb), 0 8px 0 var(--sb-kontur) !important; }
+html.stil-buch body #tv-host-play .tv-show-wrong { opacity: .42; filter: grayscale(.6); }
+html.stil-buch body #tv-host-play .tv-show-explain { background: #d9f5e6; color: #14613f !important; border: 2.5px solid var(--sb-kontur); border-radius: 14px; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; padding: .15em .7em; }
+html.stil-buch body #tv-host-play .tv-show-rank-row, html.stil-buch body #tv-host-play .tv-podium-row, html.stil-buch body #tv-host-play .tv-wr-score-chip { background: var(--sb-karte); border: 2.5px solid var(--sb-kontur); color: var(--sb-text) !important; }
+html.stil-buch body #tv-host-play .tv-show-rank-name, html.stil-buch body #tv-host-play .tv-podium-name { color: var(--sb-text) !important; }
+html.stil-buch body #tv-host-play .tv-show-rank-pos { color: #fff; }
+html.stil-buch body #tv-host-play .tv-show-rank-score, html.stil-buch body #tv-host-play .tv-podium-score, html.stil-buch body #tv-host-play .tv-wr-score-pts { color: #15803d !important; }
+html.stil-buch.sb-nacht body #tv-host-play .tv-show-rank-score, html.stil-buch.sb-nacht body #tv-host-play .tv-podium-score, html.stil-buch.sb-nacht body #tv-host-play .tv-wr-score-pts { color: #6ee7b7 !important; }
+html.stil-buch body #tv-host-play .tvx-plus { background: #15803d; color: #fff !important; }
+html.stil-buch body #tv-host-play .tv-show-grid { padding: 6px; }
+@media (max-height: 520px) {
+    html.stil-buch body #tv-host-play .tv-show-stage { gap: .35rem; padding-top: .4rem; padding-bottom: .5rem; }
+    html.stil-buch body #tv-host-play .tv-show-question { padding: .12em .7em; border-width: 2.5px; box-shadow: 0 2px 0 var(--sb-kontur); }
+    html.stil-buch body #tv-host-play .tv-show-tile { min-height: 2.1em; border-width: 2.5px; box-shadow: 0 2px 0 var(--sb-kontur); }
+    html.stil-buch body #tv-host-play .tv-show-explain { margin-top: .25rem; border-width: 2px; padding: 0 .7em; }
+    html.stil-buch body #tv-host-play .tv-show-timer-track { height: 12px; margin: .2rem auto .35rem; }
+    html.stil-buch body #tv-host-play :is(.tv-show-force, .tv-show-next) { border-width: 2.5px; box-shadow: 0 2px 0 var(--sb-kontur); padding-top: .35rem; padding-bottom: .35rem; }
+    html.stil-buch body #tv-host-play .tv-show-exit { padding: .1rem .7rem; min-height: 0; height: 34px; }
+    html.stil-buch body #tv-host-play .tv-show-meta { margin-bottom: .1rem; }
+    html.stil-buch body #tv-host-play .tv-show-rank-row { padding: .02rem .6rem; border-width: 2px; line-height: 1.1; }
+    html.stil-buch body #tv-host-play .tv-show-rank-row .tvx-kopf { width: 24px !important; height: 24px !important; }
+    html.stil-buch body #tv-host-play .tv-show-scorestrip { gap: .25rem .5rem; }
+    html.stil-buch body #tv-host-play .tv-show-grid { padding: 4px 6px; flex-shrink: 0; }
+    html.stil-buch body #tv-host-play .tv-show-correct { box-shadow: 0 0 0 4px var(--sb-gelb) !important; }
+}
+html.stil-buch body #tv-host-play .tv-podium-row.is-first { background: #ffe9a3; }
+html.stil-buch body #tv-host-play .tv-podium-row.is-first :is(.tv-podium-name, .tv-podium-medal) { color: #3d2b29 !important; }
+html.stil-buch body #tv-host-play .tv-podium-row.is-first .tv-podium-score { color: #14613f !important; }
+html.stil-buch body #tv-host-play .tv-podium-right { background: var(--sb-karte); border: 3px solid var(--sb-kontur); box-shadow: var(--sb-kante); }
+html.stil-buch body #tv-host-play .tv-show-force, html.stil-buch body #tv-host-play .tv-show-next, html.stil-buch body #tv-host-play .tv-podium-start { border: 3px solid var(--sb-kontur); box-shadow: var(--sb-kante); color: #3d2b29 !important; background: var(--sb-gelb) !important; text-shadow: none; }
+html.stil-buch body #tv-host-play .tv-wr-letter { background: var(--sb-karte); border: 2.5px solid var(--sb-kontur); color: var(--sb-text2); }
+html.stil-buch body #tv-host-play .tv-wr-letter.is-open, html.stil-buch body #tv-host-play .tv-wr-score-chip.is-turn { background: #bfe6fb; border-color: var(--sb-kontur); color: #3d2b29 !important; }
+html.stil-buch body #tv-host-play .tv-wr-score-chip.is-turn .tv-wr-score-name { color: #3d2b29 !important; }
+html.stil-buch body #tv-host-play .tv-wr-score-chip.is-turn .tv-wr-score-pts { color: #14613f !important; }
+html.stil-buch body #tv-host-play .tv-scrabble-results > div { background: var(--sb-karte) !important; border: 2.5px solid var(--sb-kontur) !important; }
+html.stil-buch:not(.sb-nacht) body #tv-host-play .tv-scrabble-results .text-amber-300 { color: #a1520b !important; }
+html.stil-buch:not(.sb-nacht) body #tv-host-play .tv-scrabble-results .text-emerald-400 { color: #15803d !important; }
+html.stil-buch:not(.sb-nacht) body #tv-host-play .tv-lobby-code { color: #7c3aed !important; text-shadow: none; }
+html.stil-buch:not(.sb-nacht) body #tv-host-play :is(.tv-lobby-status, .tv-lobby-cancel, .tv-lobby-empty) { color: var(--sb-text2) !important; }
+html.stil-buch body #tv-host-play .tv-lobby-card { background: var(--sb-karte); border: 3px solid var(--sb-kontur) !important; box-shadow: var(--sb-kante); }
+html.stil-buch body #tv-host-play .tvx-lp { background: var(--sb-karte); border: 2.5px solid var(--sb-kontur); }
+/* Handy: Antwort-Tasten und Ergebnis mit Kontur */
+html.stil-buch body #tv-player-play .grid > button[onclick^="submitTVAnswer"] { border: 3px solid var(--sb-kontur); box-shadow: var(--sb-kante) !important; color: #fff !important; text-shadow: 0 4px 0 rgba(0, 0, 0, .28); }
+html.stil-buch body #tv-player-play :is(.bg-emerald-500, .bg-rose-600, .bg-indigo-500, .bg-gray-700, .bg-gray-800).rounded-3xl { border: 3px solid var(--sb-kontur); box-shadow: var(--sb-kante); }

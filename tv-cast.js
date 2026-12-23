@@ -85,7 +85,7 @@
 .tvx-teams span{padding:4px 14px;border-radius:999px;border:2.5px solid #3d2b29;color:#fff;box-shadow:0 3px 0 #3d2b29}
 .tvx-fuer{display:inline-flex;align-items:center;gap:10px;margin:.15rem auto .35rem;padding:6px 16px 6px 6px;border-radius:999px;background:#ffcf3f;color:#3d2b29;border:3px solid #3d2b29;box-shadow:0 3px 0 #3d2b29;font-weight:800;font-size:clamp(14px,2.2vw,22px)}
 .tvx-cd{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(15,23,42,.55);animation:tvxCdWeg .3s 2.4s forwards}
-.tvx-cd span{position:absolute;font-weight:900;font-size:min(32vh,30vw);color:#ffcf3f;-webkit-text-stroke:6px #3d2b29;paint-order:stroke;opacity:0;transform:scale(.4);animation:tvxCd .6s ease-out forwards}
+.tvx-cd span{position:absolute;font-weight:900;font-size:min(32vh,30vw);color:#ffcf3f;color:#ffcf3f!important;text-shadow:-4px 0 #3d2b29,4px 0 #3d2b29,0 -4px #3d2b29,0 4px #3d2b29,-3px -3px #3d2b29,3px -3px #3d2b29,-3px 3px #3d2b29,3px 3px #3d2b29,0 10px 0 #3d2b29;opacity:0;transform:scale(.4);animation:tvxCd .6s ease-out forwards}
 .tvx-cd span:nth-child(2){animation-delay:.6s}.tvx-cd span:nth-child(3){animation-delay:1.2s}.tvx-cd span:nth-child(4){animation-delay:1.8s;font-size:min(22vh,20vw);color:#86efac}
 @keyframes tvxCd{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
 @keyframes tvxCdWeg{to{opacity:0;visibility:hidden}}
@@ -1076,7 +1076,7 @@
         // EduPlay-TV-Palette (kein Kahoot-Klon): Indigo, Emerald, Amber, Fuchsia
         // Etwas dunklere Toene als vorher: weisse Schrift darauf ist aus
         // drei Metern Abstand deutlich besser lesbar (vor allem das Gelb).
-        const TV_SHOW_COLORS = ["#4338ca", "#047857", "#b45309", "#a21caf"];
+        const TV_SHOW_COLORS = ["#4a63e0", "#1c8a5e", "#cc5f14", "#b03cae"];
         const TV_SHOW_LABELS = ["A", "B", "C", "D"];
 
         // Kleiner Hinweis oben im Bild: solange eine Runde laeuft, koennen

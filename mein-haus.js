@@ -2812,7 +2812,14 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     FIG_KATALOG.unshift({ id: "fig_ich", gruppe: "figuren", name: "Ich", art: "fig_ich", kat: "deko", w: 120, h: 240, preis: 0, mass: 0.86, figur: FIG_PRESETS[0][4], ich: true });
     function lookVon(o) {
         const k = KAT[o.id], p = o.auf && platzVon(o.auf);
-        return Object.assign({}, k.ich ? ichLook() : (k.figur || {}), k.fest ? {} : (o.look || {}), { sitz: !!(p && !p[2]), liegt: !!(p && p[2]) });
+        return Object.assign({}, k.ich ? ichLook() : (k.figur || {}), k.fest ? {} : (o.look || {}), { sitz: !!(p && !p[2]), liegt: !!(p && p[2]) }, p && p[2] ? { decke: deckeVon(o.auf) } : {});
+    }
+    // Zudecke in der Farbe des Bettes
+    function deckeVon(auf) {
+        const m = D && Object.values(D.zimmer).flatMap(z => z.dinge).find(x => x.u === auf.u), k = m && KAT[m.id];
+        if (auf.art === "haengematte") return "#f7a04a";
+        const c = k && (STOFF[m.c] || STOFF[k.stoff]); if (!c) return undefined;
+        return auf.art === "etagenbett" && auf.i === 1 ? c.a : auf.art === "kinderbett" ? c.l : c.m;
     }
     // ---------- Hinsetzen: Plätze je Möbel [x, Höhe der Sitzfläche, 1 = liegen] in Möbel-Koordinaten ----------
     const PLAETZE = {
@@ -2860,7 +2867,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
 
     // ---------- In die Hand nehmen ----------
     const NICHT_HALTEN = ["toaster", "kaffee", "kaffeemaschine", "mikrowelle", "wasserkocher", "kasse", "ladenkasse", "spielkasse", "spielkonsole", "dvdplayer", "zimmerbrunnen", "nageltrockner", "gymnastikball", "kuerbis", "mixer", "waffeleisen", "reiskocher", "spiegelbuste", "brotkasten", "obstwaage", "saftpresse", "acaimixer", "xylophon", "plattenspieler"];
-    function haltbar(o) { const k = o && KAT[o.id]; return !!(k && k.kat === "deko" && !k.figur && !NICHT_HALTEN.includes(k.art) && !NICHT_HALTEN.includes(k.id) && (TIERE[k.id] || Math.max(k.w, k.h) * tiefe(o) <= 94)); }
+    function haltbar(o) { const k = o && KAT[o.id]; return !!(k && k.kat === "deko" && !k.figur && !NICHT_HALTEN.includes(k.art) && !NICHT_HALTEN.includes(k.id) && (TIERE[k.id] || Math.max(k.w, k.h) * tiefe(o) <= 98)); }
     function figurUnter(o, p) {
         let best = null, bd = 1e9;
         zimmer().dinge.forEach(f => {
@@ -2874,7 +2881,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     }
     function handBild(o) {
         const it = o.hand, k = it && KAT[it.id]; if (!k) return null;
-        const hh = k.h + (k.oben || 0), f = Math.min(tiefe(it) / tiefe(o), 84 / Math.max(k.w, hh));
+        const hh = k.h + (k.oben || 0), f = Math.min(tiefe(it) / tiefe(o), (BEHAELTER[k.art] ? 54 : 84) / Math.max(k.w, hh));
         return { svg: svgVon(k, `width="${k.w}" height="${hh}"`, it.c, it), w: k.w * f, h: hh * f, vb: `0 0 ${k.w} ${hh}` };
     }
     function nimmInHand(f, o) {
@@ -3157,11 +3164,18 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 
     // ---------------- Gegenstände, die funktionieren (Dez 2026) ----------------
     // Getränke: Name, Farbe, helle Oberfläche, heiß?
-    const GETRAENK = { kaffee: ["Kaffee", "#6b3e22", "#c8945a", true], tee: ["Tee", "#c46a2a", "#e8a25a", true], wasser: ["Wasser", "#8fd0f5", "#d4effd", false], kakao: ["Kakao", "#7a4a2e", "#b07a54", true], smoothie: ["Smoothie", "#f2849f", "#ffc0cf", false], saft: ["Orangensaft", "#ffa53a", "#ffd18a", false], milch: ["Milch", "#fbfaf5", "#ffffff", false] };
+    const GETRAENK = { kaffee: ["Kaffee", "#6b3e22", "#c8945a", true], tee: ["Tee", "#c46a2a", "#e8a25a", true], wasser: ["Wasser", "#8fd0f5", "#d4effd", false], kakao: ["Kakao", "#7a4a2e", "#b07a54", true], smoothie: ["Smoothie", "#f2849f", "#ffc0cf", false], saft: ["Orangensaft", "#ffa53a", "#ffd18a", false], milch: ["Milch", "#fbfaf5", "#ffffff", false], limo: ["Limonade", "#ffdf5e", "#fff0a8", false] };
     // Behälter: innere Form (oben links/rechts/y, unten links/rechts/y)
     const BEHAELTER = {
         tasse: { oben: [10, 38, 17], unten: [13, 35, 44], max: 3 },
-        glas: { oben: [8, 32, 9], unten: [10, 30, 50], max: 3 }
+        glas: { oben: [8, 32, 9], unten: [10, 30, 50], max: 3 },
+        becher: { oben: [9, 49, 16], unten: [9, 49, 57], max: 4 },
+        teeglas: { oben: [8, 32, 12], unten: [8, 32, 46], max: 2 },
+        kelchglas: { oben: [6, 46, 12], unten: [6, 46, 47], max: 3 },
+        henkelglas: { oben: [9, 47, 22], unten: [9, 47, 68], max: 4 },
+        krug: { oben: [13, 55, 22], unten: [9, 59, 82], max: 6 },
+        babyflasche: { oben: [8, 32, 30], unten: [8, 32, 72], max: 4 },
+        baerbecher: { oben: [9, 47, 22], unten: [13, 43, 60], max: 3 }
     };
     function fuellung(o, art) {
         const B = BEHAELTER[art]; if (!o || !o.fuell || !B || !GETRAENK[o.fuell]) return "";
@@ -3175,6 +3189,19 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
     }
     ART.tasse = (st, farbe, o) => `<path d="M8 14 H40 L36 46 H12Z" fill="#fff7ea"/>${fuellung(o, "tasse")}<path d="M8 14 H40 L36 46 H12Z" fill="none" ${S3}/><path d="M39 20 q12 2 2 16" fill="none" ${S3}/><rect x="14" y="30" width="20" height="6" rx="2" fill="#ef8fb0" opacity=".55"/>`;
     ART.glas = (st, farbe, o) => `<path d="M6 6 H34 L31 52 H9Z" fill="#e6f4fb" fill-opacity=".6"/>${fuellung(o, "glas")}<path d="M6 6 H34 L31 52 H9Z" fill="none" ${S3}/>${GLANZ("M11 12 L13 44", 3)}`;
+    // Gefäße mit runder Form: Füllung wird auf die Form zugeschnitten
+    let gefN = 0;
+    const gefaess = (o, art, form, glas, davor) => { const id = "mhgf" + (gefN++), voll = fuellung(o, art), i = voll.indexOf('<path class="mh-dampf"'), j = voll.indexOf('stroke="#ef5a5a"');
+        const schnitt = i >= 0 ? i : j >= 0 ? voll.lastIndexOf("<path", j) : voll.length;   // Dampf und Strohhalm ragen oben heraus
+        return `<clipPath id="${id}"><path d="${form}"/></clipPath><path d="${form}" fill="${glas}" ${glas === "#e6f4fb" ? 'fill-opacity=".6"' : ""}/>${voll.slice(schnitt)}<g clip-path="url(#${id})">${voll.slice(0, schnitt)}</g><path d="${form}" fill="none" ${S3}/>${davor || ""}`; };
+    ART.becher = (st, f, o) => `<path d="M49 22 Q68 20 66 36 Q64 50 48 48" fill="none" stroke="${K}" stroke-width="9"/><path d="M49 22 Q68 20 66 36 Q64 50 48 48" fill="none" stroke="#7cc4b0" stroke-width="4"/>` + gefaess(o, "becher", "M7 10 H51 V50 Q51 60 41 60 H17 Q7 60 7 50Z", "#fff7ea", `<path d="M7 34 H51 V50 Q51 60 41 60 H17 Q7 60 7 50Z" fill="#7cc4b0" ${S3}/>${stern5(29, 47, 8, "#ffcf3f")}`);
+    ART.teeglas = (st, f, o) => `<ellipse cx="20" cy="51" rx="19" ry="4.500" fill="#fffaf0" ${S3}/>` + gefaess(o, "teeglas", "M7 6 H33 Q34 16 28 25 Q26 30 31 40 Q32 49 26 49 H14 Q8 49 9 40 Q14 30 12 25 Q6 16 7 6Z", "#e6f4fb", `<path d="M9 10 H31" stroke="#e8b33f" stroke-width="2.500"/>${GLANZ("M12 14 Q13 20 15 24", 2.5)}`);
+    ART.kelchglas = (st, f, o) => `<path d="M26 48 V74" stroke="${K}" stroke-width="8"/><path d="M26 48 V74" stroke="#d4effd" stroke-width="3.500"/><ellipse cx="26" cy="77" rx="17" ry="4.500" fill="#d4effd" ${S3}/>` + gefaess(o, "kelchglas", "M4 6 H48 Q50 48 26 50 Q2 48 4 6Z", "#e6f4fb", GLANZ("M11 14 Q11 32 18 40", 3));
+    ART.henkelglas = (st, f, o) => `<path d="M48 30 Q66 28 64 44 Q63 58 47 56" fill="none" stroke="${K}" stroke-width="8"/><path d="M48 30 Q66 28 64 44 Q63 58 47 56" fill="none" stroke="#d4effd" stroke-width="3.500"/><path d="M34 14 L40 -14" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M34 14 L40 -14" stroke="#ef8fb0" stroke-width="4" stroke-linecap="round"/>` + gefaess(o, "henkelglas", "M8 14 H48 Q51 18 51 24 V62 Q51 71 42 71 H14 Q5 71 5 62 V24 Q5 18 8 14Z", "#e6f4fb", `<rect x="6" y="6" width="44" height="11" rx="4" fill="#ffcf3f" ${S3}/>${GLANZ("M12 28 V58", 3.5)}`);
+    ART.krug = (st, f, o) => `<path d="M56 28 Q80 26 76 50 Q73 70 58 66" fill="none" stroke="${K}" stroke-width="10"/><path d="M56 28 Q80 26 76 50 Q73 70 58 66" fill="none" stroke="#d4effd" stroke-width="5"/>` + gefaess(o, "krug", "M4 8 L14 12 H58 Q54 24 58 34 Q66 50 60 78 Q59 86 50 86 H18 Q9 86 8 78 Q2 50 12 34 Q15 22 4 8Z", "#e6f4fb", GLANZ("M16 44 Q13 60 17 74", 4));
+    ART.babyflasche = (st, f, o) => `<path d="M20 2 Q26 2 25 10 Q32 14 32 20 H8 Q8 14 15 10 Q14 2 20 2Z" fill="#f7c8a0" ${S3}/>` + gefaess(o, "babyflasche", "M7 26 H33 V66 Q33 75 25 75 H15 Q7 75 7 66Z", "#e6f4fb", `<rect x="4" y="18" width="32" height="10" rx="4" fill="#ef8fb0" ${S3}/><path d="M22 40 H31 M25 50 H31 M22 60 H31" stroke="${K}" stroke-width="2" stroke-linecap="round" opacity=".6"/>`);
+    ART.baerbecher = (st, f, o) => `<circle cx="11" cy="14" r="9" fill="#c98b5a" ${S3}/><circle cx="45" cy="14" r="9" fill="#c98b5a" ${S3}/><circle cx="11" cy="14" r="4" fill="#f0c9a0"/><circle cx="45" cy="14" r="4" fill="#f0c9a0"/>` + gefaess(o, "baerbecher", "M6 14 H50 L45 58 Q44 63 39 63 H17 Q12 63 11 58Z", "#e8bd92", `<path d="M8 32 H48 L45 58 Q44 63 39 63 H17 Q12 63 11 58Z" fill="#c98b5a" ${S3}/><circle cx="19" cy="42" r="2.800" fill="${K}"/><circle cx="37" cy="42" r="2.800" fill="${K}"/><ellipse cx="28" cy="50" rx="8" ry="6" fill="#f0c9a0"/><path d="M25 47 h6 l-3 3Z M28 50 v2 M24 53 q4 3 8 0" fill="${K}" stroke="${K}" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>`);
+    ART.limospender = () => `<path d="M20 100 L14 126 M80 100 L86 126 M50 100 V126" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M20 100 L14 126 M80 100 L86 126 M50 100 V126" stroke="${HOLZ}" stroke-width="3.500" stroke-linecap="round"/><path d="M12 20 H88 V84 Q88 98 74 98 H26 Q12 98 12 84Z" fill="#e6f4fb" ${S}/><path d="M15 36 Q32 31 50 36 Q68 41 85 36 V84 Q85 95 74 95 H26 Q15 95 15 84Z" fill="#ffe27a"/>${[[32, 54, 11], [66, 50, 10], [48, 74, 10], [74, 76, 8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffcf3f" ${S3}/><circle cx="${x}" cy="${y}" r="${r - 3}" fill="#fff3b8"/><path d="M${x - r + 4} ${y} H${x + r - 4} M${x} ${y - r + 4} V${y + r - 4}" stroke="#ffcf3f" stroke-width="2"/>`).join("")}<rect x="8" y="8" width="84" height="15" rx="6" fill="#ffcf3f" ${S}/><circle cx="50" cy="6" r="6" fill="#ef8fb0" ${S3}/>${GLANZ("M22 32 V78", 4)}<rect x="42" y="84" width="16" height="9" rx="3" fill="#9aa6b2" ${S3}/><path d="M50 92 V100" stroke="${K}" stroke-width="8"/><path d="M50 92 V99" stroke="#c4ccd4" stroke-width="4"/><path d="M42 82 H58" stroke="#ef5a5a" stroke-width="5" stroke-linecap="round"/>`;
     ART.kaffee = () => `
 <rect x="6" y="4" width="54" height="16" rx="5" fill="#4a4d5a" ${S3}/><rect x="10" y="18" width="18" height="58" fill="#4a4d5a" ${S3}/>
 <rect x="6" y="74" width="54" height="10" rx="4" fill="#4a4d5a" ${S3}/><rect x="34" y="20" width="10" height="10" fill="#9aa6b2" ${S3}/><rect x="32" y="70" width="22" height="5" rx="2" fill="#83869a"/>
@@ -3193,9 +3220,17 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 <path d="M60 62 L70 66" stroke="${K}" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="68" r="3" fill="#fffaf0"/>`;
     ART.milchkanne = () => `<path d="M14 20 Q10 10 18 6 H42 Q50 10 46 20 L50 70 Q50 78 42 78 H18 Q10 78 10 70Z" fill="#f4f6fa" ${S}/><rect x="12" y="34" width="36" height="20" rx="3" fill="#4f8ef0" ${S3}/><path d="M20 44 h20" stroke="#fff" stroke-width="3"/><path d="M46 22 Q60 26 54 44 Q50 54 47 52" fill="none" stroke="${K}" stroke-width="4"/>`;
     const GERAET_KATALOG = [
-        { id: "glas", gruppe: "kueche", name: "Glas", art: "glas", kat: "deko", w: 40, h: 56, preis: 5, mass: 0.85 },
-        { id: "saftpresse", gruppe: "kueche", name: "Saftpresse", art: "saftpresse", kat: "deko", w: 72, h: 80, preis: 30, mass: 0.85 },
-        { id: "milchkanne", gruppe: "kueche", name: "Milchkanne", art: "milchkanne", kat: "deko", w: 62, h: 80, preis: 15, mass: 0.8 }
+        { id: "becher", neu: true, gruppe: "kueche", name: "Großer Becher", art: "becher", kat: "deko", w: 70, h: 62, preis: 15, oben: 10, mass: 1.2 },
+        { id: "teeglas", neu: true, gruppe: "kueche", name: "Teeglas", art: "teeglas", kat: "deko", w: 40, h: 56, preis: 10, oben: 6, mass: 1.25 },
+        { id: "kelchglas", neu: true, gruppe: "kueche", name: "Kelchglas", art: "kelchglas", kat: "deko", w: 52, h: 82, preis: 15, oben: 6, mass: 1.1 },
+        { id: "henkelglas", neu: true, gruppe: "kueche", name: "Glas mit Strohhalm", art: "henkelglas", kat: "deko", w: 66, h: 72, preis: 20, oben: 16, mass: 1.1 },
+        { id: "krug", neu: true, gruppe: "kueche", name: "Krug", art: "krug", kat: "deko", w: 80, h: 88, preis: 25, oben: 4, mass: 1.1 },
+        { id: "babyflasche", neu: true, gruppe: "kueche", name: "Babyflasche", art: "babyflasche", kat: "deko", w: 40, h: 76, preis: 15, mass: 1.0 },
+        { id: "baerbecher", neu: true, gruppe: "kueche", name: "Bärchen-Becher", art: "baerbecher", kat: "deko", w: 56, h: 64, preis: 20, oben: 8, mass: 1.15 },
+        { id: "limospender", neu: true, gruppe: "kueche", name: "Limonaden-Spender", art: "limospender", kat: "deko", w: 100, h: 130, preis: 45, mass: 1.15 },
+        { id: "glas", gruppe: "kueche", name: "Glas", art: "glas", kat: "deko", w: 40, h: 56, preis: 5, mass: 1.35 },
+        { id: "saftpresse", gruppe: "kueche", name: "Saftpresse", art: "saftpresse", kat: "deko", w: 72, h: 80, preis: 30, mass: 1.2 },
+        { id: "milchkanne", gruppe: "kueche", name: "Milchkanne", art: "milchkanne", kat: "deko", w: 62, h: 80, preis: 15, mass: 1.1 }
     ];
     // Spender: was kommt raus, wo (Anteil von Breite/Höhe), zur Seite gießen?
     const SPENDER = {
@@ -3209,9 +3244,11 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         mixer: { g: "smoothie", aus: [46 / 54, 14 / 96], klang: "plaetschern", seite: "rechts", kippen: true, hinweis: "Stell ein Glas rechts daneben! 🥤" },
         saftpresse: { g: "saft", aus: [70 / 72, 66 / 80], klang: "mixer", seite: "rechts", hinweis: "Stell ein Glas rechts daneben! 🍊" },
         milchkanne: { g: "milch", aus: [54 / 62, 44 / 80], klang: "plaetschern", seite: "rechts", kippen: true, hinweis: "Stell ein Glas rechts daneben! 🥛" },
+        limospender: { g: "limo", aus: [50 / 100, 100 / 130], klang: "plaetschern", immer: true, hinweis: "Stell ein Glas unter den Hahn! 🍋" },
+        caydanlik: { g: "tee", aus: [62 / 64, 46 / 84], klang: "plaetschern", seite: "rechts", kippen: true, hinweis: "Stell ein Teeglas rechts daneben! 🫖" },
         kuehlschrank_xxl: { g: "wasser", aus: [0.72, 0.42], klang: "glas" }
     };
-    const TRINK_SAGEN = { kaffee: ["Mmh, Kaffee! ☕", "Jetzt bin ich wach! ⚡"], tee: ["Schön warm! 🫖", "Lecker Tee!"], wasser: ["Ahh, erfrischend! 💧", "Durst gelöscht!"], kakao: ["Mmh, Kakao! 🍫"], smoothie: ["Sooo fruchtig! 🍓", "Lecker!"], saft: ["Frisch gepresst! 🍊"], milch: ["Milchbart! 🥛😄"] };
+    const TRINK_SAGEN = { kaffee: ["Mmh, Kaffee! ☕", "Jetzt bin ich wach! ⚡"], tee: ["Schön warm! 🫖", "Lecker Tee!"], wasser: ["Ahh, erfrischend! 💧", "Durst gelöscht!"], kakao: ["Mmh, Kakao! 🍫"], smoothie: ["Sooo fruchtig! 🍓", "Lecker!"], saft: ["Frisch gepresst! 🍊"], milch: ["Milchbart! 🥛😄"], limo: ["Prickelt! 🍋", "Süß und sauer!"] };
     function geraetCss() {
         if ($("mh-geraet-css")) return;
         const st = document.createElement("style"); st.id = "mh-geraet-css";
@@ -3300,7 +3337,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         const art = k.art || o.id, an = istAn(o);
         if (BEHAELTER[art]) {
             if (o.fuell) return trinken(o, el, k);
-            if (mehrfach("leer" + o.u, 1, 99999)) sprechblase(o, art === "glas" ? "Füll mich am Wasserhahn! 💧" : "Füll mich an der Kaffeemaschine! ☕");
+            if (mehrfach("leer" + o.u, 1, 99999)) sprechblase(o, !["tasse", "becher"].includes(art) ? "Füll mich am Hahn oder mit einer Kanne! 💧" : "Füll mich an der Kaffeemaschine! ☕");
             return false;
         }
         const sp = SPENDER[art];
@@ -3386,8 +3423,8 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
     ART.picknick = () => `<ellipse cx="115" cy="36" rx="112" ry="16" fill="#fffaf0" ${S}/>${[-80, -40, 0, 40, 80].map(d => `<path d="M${115 + d} 21 L${115 + d * 1.1} 51" stroke="#ef5a5a" stroke-width="9" opacity=".75"/>`).join("")}<path d="M10 36 H220" stroke="#ef5a5a" stroke-width="7" opacity=".6"/><path d="M146 14 H190 L186 38 H150Z" fill="#e8c89a" ${S3}/><path d="M152 14 Q168 -4 184 14" fill="none" ${S3}/><circle cx="70" cy="30" r="8" fill="#ef5a5a" ${S3}/><path d="M70 22 q2 -5 6 -5" stroke="#3fa36c" stroke-width="2.5" fill="none"/>`;
     const NEUE_SACHEN = [
         { id: "pfanne", gruppe: "kueche", name: "Pfanne mit Ei", art: "pfanne", kat: "deko", w: 96, h: 44, preis: 20, mass: 0.9 },
-        { id: "kakaotopf", gruppe: "kueche", name: "Kakao-Topf", art: "kakaotopf", kat: "deko", w: 84, h: 58, preis: 25, oben: 14, mass: 0.85 },
-        { id: "muesli", gruppe: "kueche", name: "Müslischale", art: "muesli", kat: "deko", w: 64, h: 40, preis: 8, mass: 0.8 },
+        { id: "kakaotopf", gruppe: "kueche", name: "Kakao-Topf", art: "kakaotopf", kat: "deko", w: 84, h: 58, preis: 25, oben: 14, mass: 1.1 },
+        { id: "muesli", gruppe: "kueche", name: "Müslischale", art: "muesli", kat: "deko", w: 64, h: 40, preis: 8, mass: 1.15 },
         { id: "zahnbuerste", aktion: true, dauer: 1300, fx: "blasen", fxPos: [0.5, 0.05], klang: "summen", gruppe: "bad", name: "Elektro-Zahnbürste", art: "zahnbuerste", kat: "deko", w: 30, h: 74, preis: 12, mass: 0.8 },
         { id: "waeschekorb", gruppe: "bad", name: "Wäschekorb", art: "waeschekorb", kat: "boden", w: 96, h: 84, preis: 25 },
         { id: "schaumbad", aktion: true, dauer: 1200, fx: "blasen", fxPos: [0.5, 0.1], klang: "blubb", gruppe: "bad", name: "Schaumbad", art: "schaumbad", kat: "deko", w: 36, h: 64, preis: 10, mass: 0.8 },
@@ -3470,7 +3507,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "esstisch", gruppe: "tische", name: "Esstisch", art: "esstisch", kat: "boden", w: 210, h: 118, preis: 60 },
         { id: "stuhl", gruppe: "kueche", name: "Stuhl", art: "stuhl", kat: "boden", w: 80, h: 146, preis: 25 },
         { id: "obst", gruppe: "kueche", name: "Obstschale", art: "obst", kat: "deko", w: 90, h: 54, preis: 20, mass: 0.7 },
-        { id: "kaffee", schalt: true, startAus: true, gruppe: "kueche", name: "Kaffeemaschine", art: "kaffee", kat: "deko", w: 66, h: 88, preis: 35, mass: 1.0 },
+        { id: "kaffee", schalt: true, startAus: true, gruppe: "kueche", name: "Kaffeemaschine", art: "kaffee", kat: "deko", w: 66, h: 88, preis: 35, mass: 1.5 },
         { id: "bett_blau", variante: true, gruppe: "betten", name: "Bett Blau", art: "bett", stoff: "blau", kat: "boden", w: 280, h: 152, preis: 150 },
         { id: "bett_rosa", gruppe: "betten", name: "Bett", art: "bett", stoff: "rosa", kat: "boden", w: 280, h: 152, preis: 150 },
         // Möbel
@@ -3493,10 +3530,10 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         // Küche
         { id: "unterschrank", gruppe: "kueche", name: "Küchenschrank", art: "unterschrank", stoff: "mint", kat: "boden", w: 140, h: 168, preis: 50 },
         { id: "kuecheninsel", gruppe: "kueche", name: "Kücheninsel", art: "kuecheninsel", stoff: "mint", kat: "boden", w: 220, h: 148, preis: 110 },
-        { id: "mikrowelle", schalt: true, gruppe: "kueche", name: "Mikrowelle", art: "mikrowelle", kat: "deko", w: 100, h: 64, preis: 35, mass: 1.0 },
-        { id: "toaster", schalt: true, startAus: true, gruppe: "kueche", name: "Toaster", art: "toaster", kat: "deko", w: 76, h: 58, preis: 25, mass: 0.95 },
+        { id: "mikrowelle", schalt: true, gruppe: "kueche", name: "Mikrowelle", art: "mikrowelle", kat: "deko", w: 100, h: 64, preis: 35, mass: 1.2 },
+        { id: "toaster", schalt: true, startAus: true, gruppe: "kueche", name: "Toaster", art: "toaster", kat: "deko", w: 76, h: 58, preis: 25, mass: 1.15 },
         { id: "kuchen", gruppe: "kueche", name: "Torte", art: "kuchen", kat: "deko", w: 80, h: 74, preis: 30, oben: 16, mass: 0.7 },
-        { id: "teekanne", gruppe: "kueche", name: "Teekanne", art: "teekanne", kat: "deko", w: 90, h: 62, preis: 20, mass: 0.7 },
+        { id: "teekanne", gruppe: "kueche", name: "Teekanne", art: "teekanne", kat: "deko", w: 90, h: 62, preis: 20, mass: 1.0 },
         { id: "kraeuter", gruppe: "kueche", name: "Kräuter", art: "kraeuter", kat: "deko", w: 100, h: 58, preis: 20, mass: 0.7 },
         { id: "pfannen", gruppe: "kueche", name: "Pfannen-Leiste", art: "pfannen", kat: "wand", w: 160, h: 104, preis: 40 },
         // Spielsachen
@@ -3549,7 +3586,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "barhocker", gruppe: "kueche", name: "Barhocker", art: "barhocker", stoff: "senf", kat: "boden", w: 80, h: 154, preis: 35 },
         { id: "cupcakes", gruppe: "kueche", name: "Cupcakes", art: "cupcakes", kat: "deko", w: 100, h: 58, preis: 20, oben: 10, mass: 0.6 },
         { id: "pizza", gruppe: "kueche", name: "Pizza", art: "pizza", kat: "deko", w: 100, h: 58, preis: 20, mass: 0.65 },
-        { id: "wasserkocher", schalt: true, startAus: true, gruppe: "kueche", name: "Wasserkocher", art: "wasserkocher", kat: "deko", w: 80, h: 74, preis: 25, oben: 26, mass: 0.9 },
+        { id: "wasserkocher", schalt: true, startAus: true, gruppe: "kueche", name: "Wasserkocher", art: "wasserkocher", kat: "deko", w: 80, h: 74, preis: 25, oben: 26, mass: 1.2 },
         // Neu: Spielsachen
         { id: "puppenhaus", gruppe: "spiel", name: "Puppenhaus", art: "puppenhaus", kat: "boden", w: 160, h: 172, preis: 90 },
         { id: "kaufladen", gruppe: "spiel", name: "Kaufladen", art: "kaufladen", kat: "boden", w: 184, h: 172, preis: 110 },
@@ -3724,7 +3761,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "schneemann", gruppe: "weihnachten", name: "Schneemann", art: "schneemann", kat: "boden", w: 100, h: 152, preis: 40, oben: 10 },
         { id: "schlitten", gruppe: "weihnachten", name: "Schlitten", art: "schlitten", kat: "boden", w: 184, h: 84, preis: 50, oben: 20 },
         { id: "kochtopf", schalt: true, gruppe: "kueche", name: "Kochtopf", art: "kochtopf", kat: "deko", w: 92, h: 56, preis: 15, oben: 28, mass: 0.8 },
-        { id: "tasse", gruppe: "kueche", name: "Tasse", art: "tasse", kat: "deko", w: 52, h: 48, preis: 5, oben: 12, mass: 0.85 },
+        { id: "tasse", gruppe: "kueche", name: "Tasse", art: "tasse", kat: "deko", w: 52, h: 48, preis: 5, oben: 12, mass: 1.35 },
         { id: "brot", gruppe: "kueche", name: "Brot", art: "brot", kat: "deko", w: 98, h: 46, preis: 10, mass: 0.7 },
         { id: "schmuckkasten", gruppe: "deko", name: "Schmuckkästchen", art: "schmuckkasten", kat: "deko", w: 76, h: 56, preis: 20, mass: 0.6 },
         { id: "spielautomat", aktion: true, dauer: 1850, fx: "muenzen", fxPos: [0.5, 0.78], fxVerz: 1800, klang: "muenzen", gruppe: "spass", name: "Spielautomat", art: "spielautomat", kat: "boden", w: 150, h: 274, preis: 120 },
@@ -3772,7 +3809,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "stehtisch", gruppe: "laden", name: "Stehtisch", art: "stehtisch", kat: "boden", w: 120, h: 160, preis: 30 },
         { id: "riesenprodukt", aktion: true, dauer: 1050, fx: "sterne", fxPos: [0.5, 0.2], fxVerz: 300, klang: "boing", gruppe: "laden", name: "Riesen-Deko", art: "riesenprodukt", kat: "boden", w: 160, h: 150, preis: 60 },
         { id: "donutmaschine", aktion: true, dauer: 1550, klang: "brutzeln", gruppe: "l_d", name: "Donut-Maschine", art: "donutmaschine", kat: "boden", w: 200, h: 198, preis: 90, mass: 1.4 },
-        { id: "kaffeemaschine", aktion: true, dauer: 1550, klang: "kaffee", gruppe: "l_d", name: "Kaffeemaschine", art: "kaffeemaschine", kat: "deko", w: 100, h: 126, preis: 40, oben: 34, mass: 0.75 },
+        { id: "kaffeemaschine", aktion: true, dauer: 1550, klang: "kaffee", gruppe: "l_d", name: "Kaffeemaschine", art: "kaffeemaschine", kat: "deko", w: 100, h: 126, preis: 40, oben: 34, mass: 1.1 },
         { id: "ruehrmaschine", aktion: true, dauer: 1300, fx: "watte", fxPos: [0.5, 0.55], fxVerz: 200, klang: "mixer", gruppe: "l_t", name: "Rührmaschine", art: "ruehrmaschine", kat: "deko", w: 120, h: 136, preis: 50, mass: 0.8 },
         { id: "etagere", aktion: true, dauer: 1100, fx: "sterne", fxPos: [0.5, 0.1], klang: "pling", gruppe: "l_t", name: "Cupcake-Etagere", art: "etagere", kat: "boden", w: 100, h: 152, preis: 40 },
         { id: "softeis", aktion: true, dauer: 1550, klang: "zisch", gruppe: "l_e", name: "Softeis-Maschine", art: "softeis", kat: "boden", w: 120, h: 200, preis: 80 },
@@ -3861,7 +3898,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "sternenprojektor", schalt: true, licht: true, startAus: true, gruppe: "licht", name: "Sternenhimmel-Lampe", art: "sternenprojektor", kat: "deko", w: 80, h: 72, preis: 40, oben: 120, mass: 0.75 },
         { id: "strassenteppich", gruppe: "spiel", name: "Straßen-Spielteppich", art: "strassenteppich", kat: "teppich", w: 260, h: 44, preis: 30 },
         { id: "waffeleisen", aktion: true, dauer: 1500, fx: "rauch", fxPos: [0.5, 0.2], klang: "brutzeln", gruppe: "kueche", name: "Waffeleisen", art: "waffeleisen", kat: "deko", w: 96, h: 58, preis: 35, mass: 0.75 },
-        { id: "mixer", aktion: true, dauer: 1300, fx: "obst", fxPos: [0.5, 0.1], klang: "mixer", gruppe: "kueche", name: "Mixer", art: "mixer", kat: "deko", w: 54, h: 96, preis: 30, mass: 0.75 },
+        { id: "mixer", aktion: true, dauer: 1300, fx: "obst", fxPos: [0.5, 0.1], klang: "mixer", gruppe: "kueche", name: "Mixer", art: "mixer", kat: "deko", w: 54, h: 96, preis: 30, mass: 1.1 },
         { id: "keksdose", gruppe: "kueche", name: "Keksdose", art: "keksdose", kat: "deko", w: 60, h: 70, preis: 15, mass: 0.7 },
         { id: "gewuerzregal", gruppe: "kueche", name: "Gewürzregal", art: "gewuerzregal", kat: "wand", w: 160, h: 66, preis: 25 },
         { id: "hamsterkaefig", aktion: true, dauer: 1800, klang: "rascheln", gruppe: "tiere", name: "Hamsterkäfig mit Laufrad", art: "hamsterkaefig", kat: "deko", w: 150, h: 106, preis: 60, mass: 0.85 },
@@ -3875,7 +3912,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "karaoke", gruppe: "musik", name: "Karaoke-Ecke", art: "karaoke", kat: "boden", w: 170, h: 212, preis: 110 },
         { id: "suessigkeitenautomat", aktion: true, dauer: 1500, fx: "bonbons", fxPos: [0.5, 0.85], fxVerz: 400, klang: "muenzen", gruppe: "spass", name: "Süßigkeiten-Automat", art: "suessigkeitenautomat", kat: "boden", w: 110, h: 198, preis: 90 },
         { id: "schneekugel", aktion: true, dauer: 1500, fx: "schnee", fxPos: [0.5, 0.2], klang: "glocke", gruppe: "winter", name: "Schneekugel", art: "schneekugel", kat: "deko", w: 70, h: 80, preis: 20, mass: 0.7 },
-        { id: "kakao", gruppe: "winter", name: "Heißer Kakao", art: "kakao", kat: "deko", w: 52, h: 56, preis: 10, oben: 10, mass: 0.6 },
+        { id: "kakao", gruppe: "winter", name: "Heißer Kakao", art: "kakao", kat: "deko", w: 52, h: 56, preis: 10, oben: 10, mass: 1.1 },
         { id: "iglu", gruppe: "winter", draussen: true, name: "Iglu", art: "iglu", kat: "boden", w: 220, h: 128, preis: 120 },
         { id: "schlittschuhe", gruppe: "winter", name: "Schlittschuhe", art: "schlittschuhe", kat: "wand", w: 100, h: 96, preis: 30 },
         { id: "football", gruppe: "sport", name: "American Football", art: "football", kat: "deko", w: 70, h: 44, preis: 15, mass: 0.7 },
@@ -3918,8 +3955,8 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         { id: "eckbank", gruppe: "kueche", name: "Eckbank mit Tisch", art: "eckbank", stoff: "rosa", kat: "boden", w: 270, h: 160, preis: 130 },
         { id: "brotkasten", gruppe: "kueche", name: "Brotkasten", art: "brotkasten", kat: "deko", w: 80, h: 62, preis: 15, mass: 0.75 },
         { id: "geschirrregal", gruppe: "kueche", name: "Geschirrregal", art: "geschirrregal", kat: "wand", w: 180, h: 130, preis: 40 },
-        { id: "caydanlik", aktion: true, dauer: 1500, fx: "rauch", fxPos: [0.35, 0.05], klang: "zisch", gruppe: "kueche", name: "Çaydanlık", art: "caydanlik", kat: "deko", w: 64, h: 84, preis: 25, mass: 0.75 },
-        { id: "teeglaeser", gruppe: "kueche", name: "Teegläser", art: "teeglaeser", kat: "deko", w: 92, h: 52, preis: 15, mass: 0.7 },
+        { id: "caydanlik", aktion: true, dauer: 1500, fx: "rauch", fxPos: [0.35, 0.05], klang: "zisch", gruppe: "kueche", name: "Çaydanlık", art: "caydanlik", kat: "deko", w: 64, h: 84, preis: 25, mass: 1.1 },
+        { id: "teeglaeser", gruppe: "kueche", name: "Teegläser", art: "teeglaeser", kat: "deko", w: 92, h: 52, preis: 15, mass: 1.0 },
         { id: "halbmondkette", schalt: true, licht: true, gruppe: "ramadan", name: "Halbmond-Lichterkette", art: "halbmondkette", kat: "wand", w: 220, h: 64, preis: 35 },
         { id: "fanus", schalt: true, licht: true, gruppe: "ramadan", name: "Ramadan-Laterne", art: "fanus", kat: "deko", w: 90, h: 134, preis: 40, mass: 0.8 },
         { id: "ramadankalender", gruppe: "ramadan", name: "Ramadan-Kalender", art: "ramadankalender", kat: "wand", w: 200, h: 150, preis: 40 },
@@ -4207,9 +4244,10 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 #view-haus .mh-raum.zu{background:#e8e2d8;color:#8a7f72}
 #view-haus .mh-rahmen{position:relative;width:100%;height:100%;overflow:hidden;background:#f3e2c7;isolation:isolate;z-index:0}
 @media (orientation:portrait){#view-haus .mh-rahmen{height:min(100%,135vw);border-top:5px solid var(--mh-k);border-bottom:5px solid var(--mh-k)}}
-#view-haus .mh-haus{position:relative;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#view-haus .mh-haus{position:relative;isolation:isolate;z-index:0;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:none;user-select:none;-webkit-user-select:none}
 #view-haus .mh-haus::-webkit-scrollbar{display:none}
 #view-haus .mh-pfeil{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:56px;border-radius:14px;border:3px solid var(--mh-k);background:rgba(255,250,240,.92);color:var(--mh-k);font-size:1.6rem;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--mh-k);transition:opacity .2s}
+#view-haus .mh-rahmen.zieht .mh-pfeil:not(.weg),#view-haus .mh-rahmen.zieht:not(.figur) .mh-korb{opacity:.3}
 #view-haus .mh-pfeil.weg{opacity:0;pointer-events:none}
 #view-haus .mh-tuer{position:absolute;top:0;bottom:0;width:clamp(56px,12%,150px);z-index:5;overflow:hidden;cursor:pointer;opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease;border:0 solid var(--mh-k);background:#e9d8bd}
 #view-haus .mh-tuer.l{left:0;border-right-width:5px;transform:translateX(-100%);box-shadow:inset -10px 0 14px rgba(0,0,0,.25)}
@@ -5360,7 +5398,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
                 const p = logisch(ev), f = zieh.o, lag = lookVon(f).liegt; delete f.auf;
                 const neu = neuZeichnen(f); if (neu) zieh.el = neu; if (lag) { zieh.dx = 0; zieh.dy = 90 * tiefe(f); }
             }
-            if (!zieh.bewegt) { zieh.bewegt = true; zieh.el.classList.add("zieht"); werkzeug(true); }
+            if (!zieh.bewegt) { zieh.bewegt = true; zieh.el.classList.add("zieht"); h.parentElement.classList.add("zieht"); h.parentElement.classList.toggle("figur", !!KAT[zieh.o.id].figur); werkzeug(true); }
             letzt = { x: ev.clientX, y: ev.clientY };
             bewege(ev.clientX, ev.clientY);
             if (KAT[zieh.o.id] && KAT[zieh.o.id].figur) { const zl = zielUnter(ev.clientX, ev.clientY); zielMarkieren(zl); const si = zl ? null : sitzUnter(zieh.o, logisch(ev)); helles(si && si.m); }
@@ -5374,7 +5412,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
                 pan = null; if (weiter) gehNachbar(weiter); return;
             }
             if (!zieh) return;
-            const { el, bewegt, o: gezogen } = zieh, lp = letzt; zieh = null; letzt = null;
+            const { el, bewegt, o: gezogen } = zieh, lp = letzt; zieh = null; letzt = null; h.parentElement.classList.remove("zieht", "figur");
             zielMarkieren(null); helles(null);
             if (bewegt && lp && gezogen && KAT[gezogen.id] && KAT[gezogen.id].figur) {
                 const zl = zielUnter(lp.x, lp.y);
@@ -6018,6 +6056,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
         o.c = FARBFOLGE[(i + 1) % FARBFOLGE.length];
         const alt = document.querySelector(`#view-haus .mh-obj[data-u="${o.u}"]`);
         if (alt) { const neu = objEl(o); neu.classList.add("gewaehlt", "platsch"); alt.replaceWith(neu); }
+        zimmer().dinge.forEach(x => { if (x.auf && x.auf.u === o.u) neuZeichnen(x); });
         sfx("tap"); speichern();
     }
     function spiegeln() {

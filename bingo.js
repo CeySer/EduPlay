@@ -731,7 +731,7 @@ ${Number(d.groesse) === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOL
 <div class="bg-lbl">Gewonnen bei · Tempo</div>
 ${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIELE)}</div>`}<div class="bg-grid3" style="margin-top:6px">${ch("tempo", TEMPI)}</div>
 <div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(d, "Bingo._lobbySet")}</div>
-<div class="bg-qr" style="margin-top:14px"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(joinLink(code))}">
+<div class="bg-qr" style="margin-top:14px"><img alt="QR-Code" src="${qrBildUrl(joinLink(code))}">
 <div><div class="bg-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="bg-code">${e(code)}</div></div></div>
 `;
     }

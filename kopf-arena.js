@@ -776,7 +776,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
 <div class="ka-sub" style="margin:6px 0">${e(MODI[d.modus].text)}</div>
 ${MODI[d.modus].zeit ? `<div class="ka-grid3">${[30, 60, 90].map(z => `<div class="ka-chip ${d.sek === z ? "an" : ""}" onclick="KopfArena._lobbySet('sek',${z})">${z} s</div>`).join("")}</div>` : ""}
 <div class="ka-grid2" style="margin-top:8px">${[[1, "1 Runde"], [3, "Best of 3"]].map(([z, t]) => `<div class="ka-chip ${d.runden === z ? "an" : ""}" onclick="KopfArena._lobbySet('runden',${z})">${t}</div>`).join("")}</div>
-<div class="ka-qr" style="margin-top:14px"><img alt="QR-Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(link)}">
+<div class="ka-qr" style="margin-top:14px"><img alt="QR-Code" src="${qrBildUrl(link)}">
 <div><div class="ka-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="ka-code">${e(code)}</div></div></div>
 `;
     }

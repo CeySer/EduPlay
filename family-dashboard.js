@@ -158,12 +158,28 @@ auth.createUserWithEmailAndPassword(e, p)
         // ============================================================
         //  FAMILY HUB & PROFILES
         // ============================================================
+        // Geburtstage werden nicht mehr gespeichert (Datenschutz). Alte Einträge
+        // werden beim Laden gelöscht; ohne Klasse bleibt nur das Alter als Zahl.
+        function entferneGeburtstage() {
+            Object.keys(ALL_PROFILES).forEach(key => {
+                const p = ALL_PROFILES[key];
+                if (!p || p.birthday === undefined) return;
+                const upd = { birthday: firebase.firestore.FieldValue.delete() };
+                const alter = ageFromBirthday(p.birthday);
+                if (!p.grade && alter !== null) { p.ageType = upd.ageType = "alter"; p.age = upd.age = String(alter); }
+                delete p.birthday;
+                db.collection("parents").doc(currentParentUser.uid).collection("profiles").doc(key).update(upd)
+                    .catch(e => console.warn("Geburtstag entfernen", e));
+            });
+        }
+
         async function loadFamilyProfiles() {
             if (typeof showGlobalLoading === "function") showGlobalLoading("Spieler werden geladen …");
             try {
                 const snapshot = await db.collection("parents").doc(currentParentUser.uid).collection("profiles").get();
                 ALL_PROFILES = {};
                 snapshot.forEach(doc => { ALL_PROFILES[doc.id] = doc.data(); });
+                entferneGeburtstage();
                 try {
                     const parentSnap = await db.collection("parents").doc(currentParentUser.uid).get();
                     const rec = parentSnap.exists && parentSnap.data() && parentSnap.data().recentQIds;
@@ -4603,23 +4619,12 @@ auth.createUserWithEmailAndPassword(e, p)
             });
         }
 
-        function updateAgePreview() {
-            const el = document.getElementById("edit-age-preview");
-            const val = document.getElementById("edit-player-birthday").value;
-            const age = ageFromBirthday(val);
-            if (!el) return;
-            el.innerText = (age === null) ?
-                "Das Alter rechnet die App selbst aus – du musst es nie wieder ändern." :
-                `Macht aktuell ${age} Jahre. Das aktualisiert sich von selbst.`;
-        }
-
         function openEditPlayer(key) {
             const p = ALL_PROFILES[key];
             if (!p) return;
             SFX.tap();
             editingPlayerKey = key;
             document.getElementById("edit-player-name").value = p.name || "";
-            document.getElementById("edit-player-birthday").value = p.birthday || "";
             setProfileRoleUi("edit", p.profileRole === "eltern" ? "eltern" : "kind");
             const sel = document.getElementById("edit-player-grade");
             sel.innerHTML = `<option value="">Noch keine / keine Angabe</option>`;
@@ -4630,7 +4635,6 @@ auth.createUserWithEmailAndPassword(e, p)
             renderColorPicker(p.discColor || colorForPlayer(key));
             const hint = document.getElementById("edit-player-hint");
             if (hint) hint.classList.add("hidden");
-            updateAgePreview();
             if (window.Figur) Figur.editBereich(key);
             switchView('edit-player');
         }
@@ -4640,7 +4644,6 @@ auth.createUserWithEmailAndPassword(e, p)
             const hint = document.getElementById("edit-player-hint");
             if (!key || !ALL_PROFILES[key]) return switchView('family-hub');
             const name = cleanInput(document.getElementById("edit-player-name").value, 24);
-            const birthday = document.getElementById("edit-player-birthday").value || "";
             const gradeRaw = document.getElementById("edit-player-grade").value;
             const grade = gradeRaw ? parseInt(gradeRaw) : null;
             if (!name) {
@@ -4650,21 +4653,14 @@ auth.createUserWithEmailAndPassword(e, p)
                 }
                 return;
             }
-            if (birthday && ageFromBirthday(birthday) === null) {
-                if (hint) {
-                    hint.innerText = "Der Geburtstag sieht nicht richtig aus.";
-                    hint.classList.remove("hidden");
-                }
-                return;
-            }
+            const altesProfil = ALL_PROFILES[key];
+            const altesAlter = altesProfil.ageType === "alter" && altesProfil.age ? String(altesProfil.age) : "-";
             const update = {
                 name: name,
-                birthday: birthday,
                 grade: grade,
                 profileRole: getProfileRoleUi("edit"),
                 ageType: grade ? "klasse" : "alter",
-                age: grade ? String(grade) : (ageFromBirthday(birthday) !== null ? String(ageFromBirthday(birthday)) :
-                    "-")
+                age: grade ? String(grade) : altesAlter
             };
             if (editingPlayerColor) update.discColor = editingPlayerColor;
             const neueFigur = window.Figur ? Figur.editErgebnis() : undefined;
@@ -4783,21 +4779,16 @@ auth.createUserWithEmailAndPassword(e, p)
 
         async function saveNewProfile() {
             const name = cleanInput(document.getElementById("new-profile-name").value, 24);
-            const birthday = document.getElementById("new-profile-birthday").value || "";
             const gradeRaw = document.getElementById("new-profile-grade").value;
             const grade = gradeRaw ? parseInt(gradeRaw) : null;
             const profileRole = getProfileRoleUi("new");
             if (!name) return showToast("Bitte Namen eingeben!", "error");
-            if (birthday && ageFromBirthday(birthday) === null) return showToast("Der Geburtstag sieht nicht richtig aus.",
-                "error");
             const newProf = {
                 name: name,
-                birthday: birthday,
                 grade: grade,
                 profileRole: profileRole,
                 ageType: grade ? "klasse" : "alter",
-                age: grade ? String(grade) : (ageFromBirthday(birthday) !== null ? String(ageFromBirthday(birthday)) :
-                    "-"),
+                age: grade ? String(grade) : "-",
                 coins: 0,
                 learnedWords: []
             };
@@ -4805,7 +4796,6 @@ auth.createUserWithEmailAndPassword(e, p)
                 const docRef = await db.collection("parents").doc(currentParentUser.uid).collection("profiles").add(newProf);
                 ALL_PROFILES[docRef.id] = newProf;
                 document.getElementById("new-profile-name").value = "";
-                document.getElementById("new-profile-birthday").value = "";
                 document.getElementById("new-profile-grade").value = "";
                 setProfileRoleUi("new", "kind");
                 showToast("Spieler angelegt!", "success");

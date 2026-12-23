@@ -426,7 +426,7 @@
                 if (data.status === "waiting") {
                     const tvCode = merk.code || window._activeTVCode || "";
                     const joinUrl = (window.location.origin || "") + (window.location.pathname || "/") + "?tv=" + encodeURIComponent(tvCode);
-                    const qrSrc = tvCode ? "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(joinUrl) : "";
+                    const qrSrc = tvCode ? qrBildUrl(joinUrl) : "";
                     setTVHostPlayHTML(`
                         <div class="tv-lobby-stage">
                             <h2 class="tv-lobby-title">TV-Lobby wiederhergestellt</h2>
@@ -893,7 +893,7 @@
 
                 const joinUrl = (window.location.origin || "") + (window.location.pathname || "/") + "?tv=" + encodeURIComponent(tvCode);
                 const qrSrc = tvCode
-                    ? "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(joinUrl)
+                    ? qrBildUrl(joinUrl)
                     : "";
 
                 setTVHostPlayHTML(`

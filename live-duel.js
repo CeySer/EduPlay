@@ -715,8 +715,7 @@
                 const qr = document.getElementById("live-duel-lobby-qr");
                 if (qr && data.code) {
                     const joinUrl = (window.location.origin || "") + (window.location.pathname || "/") + "?join=" + encodeURIComponent(data.code);
-                    const payload = encodeURIComponent(joinUrl);
-                    qr.innerHTML = '<img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + payload + '">';
+                    qr.innerHTML = '<img alt="QR" src="' + qrBildUrl(joinUrl) + '">';
                 } else if (qr) {
                     qr.innerHTML = "";
                 }

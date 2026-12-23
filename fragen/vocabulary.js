@@ -1533,7 +1533,7 @@ const VOCABULARY_DATABASE = {
         {"id": "e09_003", "de": "wählen (Stimme abgeben)", "foreign": "vote", "thema": "society", "art": "v", "satz": "In Germany you can vote in some local elections at sixteen."},
         {"id": "e09_004", "de": "wählen (in ein Amt)", "foreign": "elect", "thema": "society", "art": "v", "satz": "The town elected a new mayor last year."},
         {"id": "e09_005", "de": "Parlament", "foreign": "parliament", "thema": "society", "art": "n", "satz": "Parliament discussed the new law for several hours."},
-        {"id": "e09_006", "de": "Gesetz", "foreign": "law", "thema": "society", "art": "n", "satz": "There is a law against smoking in pubs and restaurants."},
+        {"id": "e09_006", "de": "Gesetz", "foreign": "law", "thema": "society", "art": "n", "satz": "There is a law against dropping litter in public parks."},
         {"id": "e09_007", "de": "Recht (Anspruch)", "foreign": "right", "thema": "society", "art": "n", "satz": "Education is a basic right for every child in the world."},
         {"id": "e09_008", "de": "Demokratie", "foreign": "democracy", "thema": "society", "art": "n", "satz": "In a democracy, people choose their leaders in free elections."},
         {"id": "e09_009", "de": "Gleichberechtigung", "foreign": "equality", "thema": "society", "art": "n", "satz": "The protesters were fighting for equality between men and women."},
@@ -1970,7 +1970,7 @@ const VOCABULARY_DATABASE = {
         {"id": "e10_216", "de": "Bildunterschrift", "foreign": "caption", "thema": "exam10", "art": "n", "satz": "Write a funny caption for the cartoon."},
         {"id": "e10_217", "de": "Balkendiagramm", "foreign": "bar chart", "thema": "exam10", "art": "n", "satz": "The bar chart shows how teenagers spend their money."},
         {"id": "e10_218", "de": "Kreisdiagramm", "foreign": "pie chart", "thema": "exam10", "art": "n", "satz": "According to the pie chart, most students walk to school."},
-        {"id": "e10_219", "de": "Prozentsatz", "foreign": "percentage", "thema": "exam10", "art": "n", "satz": "The percentage of smokers has fallen."},
+        {"id": "e10_219", "de": "Prozentsatz", "foreign": "percentage", "thema": "exam10", "art": "n", "satz": "The percentage of cyclists has risen."},
         {"id": "e10_220", "de": "zurückgehen (sinken)", "foreign": "decline", "thema": "exam10", "art": "v", "satz": "The number of readers has declined steadily."}
       ]
     }

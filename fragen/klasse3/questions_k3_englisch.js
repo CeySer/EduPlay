@@ -816,7 +816,7 @@ const K3_ENGLISCH_QUESTIONS = [
     grade: 3,
     subject: "englisch",
     question: "Was bedeutet das englische Wort 'water'?",
-    answers: ["Limonade", "Milch", "Wasser", "Wein"],
+    answers: ["Limonade", "Milch", "Wasser", "Saft"],
     correct: 2,
     difficulty: "leicht",
     points: 5,

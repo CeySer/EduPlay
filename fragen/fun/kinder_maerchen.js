@@ -5,17 +5,17 @@ const KINDER_MAERCHEN_QUESTIONS = [
     "category": "kinder_maerchen_disney",
     "area": "spass",
     "subject": "kinder",
-    "question": "Was bringt Rotkäppchen der kranken Großmutter im Wald?",
+    "question": "Was bringt Rotkäppchen der kranken Großmutter im Korb mit?",
     "answers": [
       "Obst und Milch",
       "Kekse und Saft",
       "Brot und Wasser",
-      "Kuchen und Wein"
+      "Einen Kuchen"
     ],
     "correct": 3,
     "difficulty": "leicht",
     "points": 10,
-    "explanation": "Rotkäppchen bringt Kuchen und Wein im Korb zur Großmutter."
+    "explanation": "Rotkäppchen bringt der Großmutter einen Kuchen im Korb."
   },
   {
     "id": "k_dis_002",

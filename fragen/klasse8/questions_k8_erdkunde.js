@@ -798,7 +798,7 @@ const questions_k8_erdkunde = [
     "subject": "erdkunde",
     "question": "Was versteht man unter einer 'Sonderkultur' in der Landwirtschaft?",
     "answers": [
-      "Der Anbau arbeits- und kapitalintensiver Pflanzen wie Wein, Obst oder Hopfen.",
+      "Der Anbau arbeits- und kapitalintensiver Pflanzen wie Obst, Spargel oder Blumen.",
       "Der gezielte Anbau von Wildkräutern zur Verfütterung an Milchrinder im Stall.",
       "Pflanzen, die nur unter künstlichem UV-Licht in Höhlen wachsen.",
       "Der Versuch, Getreide im ewigen Eis der Nordpolregion anzubauen."
@@ -806,7 +806,7 @@ const questions_k8_erdkunde = [
     "correct": 0,
     "difficulty": "mittel",
     "points": 15,
-    "explanation": "Sonderkulturen (z. B. Weinbau, Gemüse- und Obstbau, Spargel) erfordern spezialisiertes Wissen und hohe Investitionen pro Hektar."
+    "explanation": "Sonderkulturen (z. B. Gemüse- und Obstbau, Spargel) erfordern spezialisiertes Wissen und hohe Investitionen pro Hektar."
   },
   {
     "id": "k8_ek_047",

@@ -1444,7 +1444,7 @@ const K10_CHEMIE_QUESTIONS = [
     correct: 1,
     difficulty: "leicht",
     points: 5,
-    explanation: "Ethanol ist Trinkalkohol."
+    explanation: "Ethanol gehört zur Stoffgruppe der Alkohole."
   },
   {
     id: "q10_c_103",

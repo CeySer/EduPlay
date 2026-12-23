@@ -3151,10 +3151,10 @@
      "Kartoffeln",
      "Computer",
      "Fahrräder",
-     "Weinbau und Steinhäuser"
+     "Trauben und Steinhäuser"
     ],
     "correct": 3,
-    "explanation": "Römer bauten mit Stein und pflanzten Wein.",
+    "explanation": "Römer bauten mit Stein und pflanzten Trauben.",
     "grafik": "<svg viewBox='0 0 122 93' style='width:100%;max-width:122px;height:auto;display:block;margin:6px auto' xmlns='http://www.w3.org/2000/svg'><text x='61' y='73' text-anchor='middle' font-size='72'>🍇</text></svg>"
    }
   ]

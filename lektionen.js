@@ -7137,7 +7137,7 @@ const LEKTIONEN = [
                 "💪 Fähigkeit: I <b>can</b> swim. – She <b>can</b> play the piano. (kein cans!)",
                 "🚫 Verneinung: He <b>can't</b> come today. (can not = cannot = can't)",
                 "❗ Pflicht: You <b>must</b> do your homework.",
-                "⛔ Verbot: You <b>mustn't</b> smoke here. – mustn't heißt <b>nicht dürfen</b>, nicht 'nicht müssen'."
+                "⛔ Verbot: You <b>mustn't</b> run here. – mustn't heißt <b>nicht dürfen</b>, nicht 'nicht müssen'."
             ],
             merksatz: "Nach can und must steht immer die Grundform ohne to und ohne -s. Fragen bildet man ohne do: Can you help me? mustn't bedeutet Verbot – etwas nicht tun dürfen."
         },
@@ -13444,13 +13444,13 @@ const LEKTIONEN = [
             ],
             schwer: [
                 { id: "gerk8l2u_schwer_1", category: "kurs_ger_k8_l2", area: "schule", grade: 8, subject: "englisch", topic: "gerund", difficulty: "schwer", points: 10,
-                    question: "Was heißt stop smoking?",
-                    answers: ["Mit dem Rauchen aufhören", "Anhalten, um zu rauchen", "Rauchen zu wollen", "Beim Rauchen gesehen werden"], correct: 0,
-                    explanation: "stop + -ing beendet die Tätigkeit selbst: He stopped smoking last year." },
+                    question: "Was heißt stop talking?",
+                    answers: ["Mit dem Reden aufhören", "Anhalten, um zu reden", "Reden zu wollen", "Beim Reden gesehen werden"], correct: 0,
+                    explanation: "stop + -ing beendet die Tätigkeit selbst: He stopped talking." },
                 { id: "gerk8l2u_schwer_2", category: "kurs_ger_k8_l2", area: "schule", grade: 8, subject: "englisch", topic: "gerund", difficulty: "schwer", points: 10,
-                    question: "Was heißt stop to smoke?",
-                    answers: ["Anhalten, um zu rauchen", "Für immer damit aufhören", "Das Rauchen genießen", "Rauchen verboten haben"], correct: 0,
-                    explanation: "stop + to nennt den Zweck der Pause: He stopped to smoke – er hielt an, um zu rauchen." },
+                    question: "Was heißt stop to talk?",
+                    answers: ["Anhalten, um zu reden", "Für immer damit aufhören", "Das Reden genießen", "Reden verboten haben"], correct: 0,
+                    explanation: "stop + to nennt den Zweck der Pause: He stopped to talk – er hielt an, um zu reden." },
                 { id: "gerk8l2u_schwer_3", category: "kurs_ger_k8_l2", area: "schule", grade: 8, subject: "englisch", topic: "gerund", difficulty: "schwer", points: 10,
                     question: "I don’t mind ___ .",
                     answers: ["waiting", "to waiting", "wait to", "to wait to"], correct: 0,
@@ -16194,7 +16194,7 @@ const LEKTIONEN = [
                     answers: ["suchen", "hüten", "aufgeben", "wachsen"], correct: 0,
                     explanation: "search." },
                 { id: "pvk10l1_test_2", category: "kurs_pv_k10_l1", area: "schule", grade: 10, subject: "englisch", topic: "phrasal_verbs", difficulty: "mittel", points: 10,
-                    question: "He ___ smoking last year.",
+                    question: "He ___ eating sweets last year.",
                     answers: ["gave up", "looked after", "turned off", "grew up"], correct: 0,
                     explanation: "aufhören mit." },
                 { id: "pvk10l1_test_3", category: "kurs_pv_k10_l1", area: "schule", grade: 10, subject: "englisch", topic: "phrasal_verbs", difficulty: "mittel", points: 10,

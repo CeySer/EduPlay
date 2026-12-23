@@ -1421,7 +1421,7 @@ const K9_RELIGION_QUESTIONS = [
     "area": "schule",
     "grade": 9,
     "subject": "religion",
-    "question": "Welcher Denker bezeichnete Religion als 'Opium des Volkes' zur Vertröstung im Elend?",
+    "question": "Welcher Denker kritisierte Religion als bloße Vertröstung im gesellschaftlichen Elend?",
     "answers": [
       "Karl Marx Ökonom",
       "Ludwig Feuerbach Philosoph",

@@ -421,3 +421,25 @@ html.stil-buch body #tv-host-play .tvx-lp { background: var(--sb-karte); border:
 /* Handy: Antwort-Tasten und Ergebnis mit Kontur */
 html.stil-buch body #tv-player-play .grid > button[onclick^="submitTVAnswer"] { border: 3px solid var(--sb-kontur); box-shadow: var(--sb-kante) !important; color: #fff !important; text-shadow: 0 4px 0 rgba(0, 0, 0, .28); }
 html.stil-buch body #tv-player-play :is(.bg-emerald-500, .bg-rose-600, .bg-indigo-500, .bg-gray-700, .bg-gray-800).rounded-3xl { border: 3px solid var(--sb-kontur); box-shadow: var(--sb-kante); }
+
+
+#kd-tv-zeit { white-space: nowrap; }
+/* ---------- Kopfrechnen: Tasten, Eingabe, Duell-Rangliste ---------- */
+body:not(.dark-theme) .kd-ich:not(.kd-tv *) > span:nth-child(2) { color: #a1520b !important; }
+html:not(.stil-buch) body:not(.dark-theme) .kd-wert:not(.kd-tv *), html.stil-buch:not(.sb-nacht) body .kd-wert { color: #15803d !important; }
+html.stil-buch body .kd-spur { background: var(--sb-papier2) !important; box-shadow: inset 0 0 0 2px var(--sb-kontur); }
+html.stil-buch body .kr-bar { background: var(--sb-papier2); height: 12px; border: 2px solid var(--sb-kontur); }
+html.stil-buch body .kr-input { background: #fff; color: #3d2b29; border: 3px solid var(--sb-kontur); }
+html.stil-buch body .kr-input.ok { background: #c9f2d9; }
+html.stil-buch body .kr-input.falsch { background: #ffd3d3; }
+html.stil-buch body .kr-pad button { background: var(--sb-karte); color: var(--sb-text); border: 2.5px solid var(--sb-kontur); box-shadow: var(--sb-kante-klein); }
+html.stil-buch body .kr-pad button:active { transform: translateY(2px); box-shadow: none; }
+html.stil-buch body .kr-pad .kr-ok { background: var(--sb-gelb); color: #3d2b29 !important; }
+html.stil-buch body #kd-overlay { color: #fff; }
+html.stil-buch body .kd-tv { background: linear-gradient(180deg, #bfe6fb 0%, #e6f4f3 34%, var(--sb-papier) 72%) !important; color: var(--sb-text) !important; border: 3px solid var(--sb-kontur); border-radius: 20px; }
+html.stil-buch.sb-nacht body .kd-tv { background: linear-gradient(180deg, #2b3570 0%, #232c58 45%, var(--sb-papier) 100%) !important; }
+html.stil-buch:not(.sb-nacht) body .kd-tv .kd-gelb { color: #a1520b !important; }
+html.stil-buch body .kd-tv .kd-klein { color: var(--sb-text2) !important; }
+html.stil-buch body .kd-tv .kd-zeile { background-color: var(--sb-karte); border: 2.5px solid var(--sb-kontur); padding: .25em .5em !important; }
+html.stil-buch body .kd-tv .kd-aufg { background: #fff1c2 !important; color: #3d2b29 !important; }
+html.stil-buch body .kd-tv .tv-show-exit { background: var(--sb-karte); border: 2.5px solid var(--sb-kontur); color: var(--sb-text); }

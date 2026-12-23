@@ -787,7 +787,7 @@ const SPASS_ESSEN_QUESTIONS = [
     "category": "spass_essen",
     "area": "spass",
     "subject": "essen_trinken",
-    "question": "Welches alkoholfreie Erfrischungsgetränk erfand der Apotheker John Pemberton 1886 in Atlanta?",
+    "question": "Welches Erfrischungsgetränk erfand der Apotheker John Pemberton 1886 in Atlanta?",
     "answers": [
       "Pepsi Cola",
       "Fanta Orange",
@@ -1506,7 +1506,7 @@ const SPASS_ESSEN_QUESTIONS = [
       "Die Bräunung und Komplexbildung von Aminosäuren und Zucker",
       "Das langsame und stetige Schmelzen von Fett bei sehr niedriger Hitze",
       "Das Gerinnen von Eiklar in kochend heißem Wasser",
-      "Die Gärung von reinem Fruchtzucker zu Alkohol"
+      "Die langsame Gärung von reinem Fruchtzucker"
     ],
     "correct": 0,
     "difficulty": "schwer",
@@ -1535,7 +1535,7 @@ const SPASS_ESSEN_QUESTIONS = [
     "category": "spass_essen",
     "area": "spass",
     "subject": "essen_trinken",
-    "question": "Welches alkoholfreie Heißgetränk schützt laut Studien durch Flavonoide die Herz-Kreislauf-Gesundheit?",
+    "question": "Welches Heißgetränk schützt laut Studien durch Flavonoide die Herz-Kreislauf-Gesundheit?",
     "answers": [
       "Zuckerlimonade",
       "Energie-Drinks",
@@ -2004,7 +2004,7 @@ const SPASS_ESSEN_QUESTIONS = [
     "correct": 1,
     "difficulty": "leicht",
     "points": 10,
-    "explanation": "🎄 Diese klassischen Weihnachtsgewürze verleihen Gebäck und Glühwein ihren Charakter."
+    "explanation": "🎄 Diese klassischen Weihnachtsgewürze verleihen Gebäck und Tee ihren Charakter."
   },
   {
     "id": "q_es_119",

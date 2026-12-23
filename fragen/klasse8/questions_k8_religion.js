@@ -1604,7 +1604,7 @@ const questions_k8_religion = [
     "answers": [
       "Religion müsse durch den Bau noch größerer Kathedralen gefördert werden, wie es historisch belegt sein soll.",
       "Religion sei die einzige Rettung vor dem wirtschaftlichen Niedergang der Fabriken.",
-      "Religion sei 'Opium des Volkes', das Menschen mit Vertröstungen auf das Jenseits von Rebellien abhält.",
+      "Religion sei ein Trostmittel, das Menschen mit Vertröstungen auf das Jenseits von Rebellion abhält.",
       "Religion beruhe ausschließlich auf der Angst vor Naturkatastrophen, was in der Forschung diskutiert wird."
     ],
     "correct": 2,

@@ -1511,8 +1511,8 @@
                 {
                     id: "ltk4l3_s1", category: "kurs_lt_k4_l3", area: "schule", grade: 4,
                     subject: "deutsch", topic: "leseverstaendnis_k4", difficulty: "schwer", points: 10,
-                    question: "Was bedeutet 'jemandem reinen Wein einschenken'?", answers: ["die Wahrheit sagen", "Wein servieren", "Durst haben", "feiern"], correct: 0,
-                    explanation: "Man sagt ehrlich, wie es ist."
+                    question: "Was bedeutet 'kein Blatt vor den Mund nehmen'?", answers: ["offen die Meinung sagen", "nichts essen wollen", "ganz leise sprechen", "keinen Salat mögen"], correct: 0,
+                    explanation: "Man sagt ehrlich, was man denkt."
                 },
                 {
                     id: "ltk4l3_s2", category: "kurs_lt_k4_l3", area: "schule", grade: 4,

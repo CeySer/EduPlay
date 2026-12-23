@@ -634,7 +634,7 @@ const SPASS_MYTHEN_QUESTIONS = [
     "category": "spass_mythen",
     "area": "spass",
     "subject": "mythen",
-    "question": "Welcher griechische Gott ist mit Wein und Festen verbunden?",
+    "question": "Welcher griechische Gott ist mit Theater und Festen verbunden?",
     "answers": [
       "Ares",
       "Dionysos",
@@ -644,7 +644,7 @@ const SPASS_MYTHEN_QUESTIONS = [
     "correct": 1,
     "difficulty": "mittel",
     "points": 10,
-    "explanation": "Dionysos ist Gott des Weins."
+    "explanation": "Dionysos ist der Gott des Theaters und der Feste."
   },
   {
     "id": "myt_039",

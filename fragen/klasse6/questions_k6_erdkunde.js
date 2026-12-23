@@ -1114,7 +1114,7 @@ const K6_ERDKUNDE_QUESTIONS = [
       "Futterrüben und Vieh",
       "Getreide und Weizen",
       "Gras und Silage Heu",
-      "Wein, Obst, Gemüse"
+      "Obst, Gemüse, Blumen"
     ],
     "correct": 3,
     "difficulty": "mittel",

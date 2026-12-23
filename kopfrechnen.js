@@ -803,7 +803,7 @@
         if (sp.modus !== "blitz" && sp.nr >= sp.gesamt) return fertig();
         sp.aufgabe = neueAufgabe();
         if (!sp.aufgabe) return fertig();
-        sp.nr++; sp.eingabe = ""; sp.sperre = false; sp.t0 = Date.now(); sp.tippGezeigt = false;
+        sp.nr++; sp.eingabe = ""; sp.sperre = false; sp.probiert = false; sp.t0 = Date.now(); sp.tippGezeigt = false;
         const kt = document.getElementById("kr-task"); kt.innerText = frageText(sp.aufgabe.t);
         kt.style.fontSize = sp.aufgabe.t.length > 24 ? "26px" : (sp.aufgabe.t.length > 15 ? "32px" : "");
         const inp = document.getElementById("kr-input"); inp.className = "kr-input"; inp.innerHTML = "&nbsp;";
@@ -830,7 +830,14 @@
 
     function kopfTaste(k) {
         if (!sp || sp.sperre) return;
-        if (k === "del") { sp.eingabe = sp.eingabe.slice(0, -1); return zeigeEingabe(); }
+        if (k === "del") {
+            // Fertige falsche Zahl gelöscht: ab jetzt zählt nur noch OK (kein Durchprobieren)
+            const ziffern = function (t) { return String(t).replace(/\D/g, "").length; };
+            if (!sp.probiert && sp.eingabe && ziffern(sp.eingabe) >= ziffern(zahl(sp.aufgabe.l))) {
+                sp.probiert = true; document.getElementById("kr-feedback").innerText = "Mit OK bestätigen";
+            }
+            sp.eingabe = sp.eingabe.slice(0, -1); return zeigeEingabe();
+        }
         if (k === "skip") return pruefen(true);
         if (k === "ok") return pruefen(false);
         if (k === "-") { sp.eingabe = sp.eingabe.charAt(0) === "-" ? sp.eingabe.slice(1) : "-" + sp.eingabe; return zeigeEingabe(); }
@@ -839,7 +846,7 @@
         sp.eingabe += k;
         zeigeEingabe();
         // Richtig getippt? Dann sofort weiter (spart einen Tipp, verrät nichts)
-        if (Math.abs(wert(sp.eingabe) - sp.aufgabe.l) < 1e-9 && zahl(sp.aufgabe.l).replace("−", "-") === sp.eingabe) pruefen(false);
+        if (!sp.probiert && Math.abs(wert(sp.eingabe) - sp.aufgabe.l) < 1e-9 && zahl(sp.aufgabe.l).replace("−", "-") === sp.eingabe) pruefen(false);
     }
 
     function merkeReihe(r, ok) {
@@ -854,6 +861,25 @@
         d.fehler = d.fehler.slice(0, 30);
     }
 
+    // Rate-Erkennung wie im Duell: 3 schnelle Fehler unter den letzten 5 Antworten → Tasten kurz gesperrt
+    function rateCheck(ok) {
+        const v = sp.verlauf = sp.verlauf || [];
+        v.push(!ok && Date.now() - (sp.t0 || 0) < 5000);
+        if (v.length > 5) v.shift();
+        if (ok || v.filter(Boolean).length < 3) return false;
+        sp.verlauf = []; sp.raten = (sp.raten || 0) + 1;
+        try { if (typeof lernzeitRaten === "function") lernzeitRaten("view-kopfrechnen", 3); } catch (x) { }
+        const lauf = sp, bis = Date.now() + (sp.raten > 1 ? 6000 : 4000);
+        const zeigen = function () {
+            if (sp !== lauf || (sp.modus === "blitz" && Date.now() >= sp.ende)) return;
+            const rest = Math.ceil((bis - Date.now()) / 1000);
+            if (rest <= 0) return naechste();
+            document.getElementById("kr-feedback").innerText = "🎲 Nicht raten! Rechne in Ruhe – weiter in " + rest + (sp.raten > 1 ? "\nDiese Runde gibt es keine Coins mehr." : "");
+            setTimeout(zeigen, 250);
+        };
+        setTimeout(zeigen, 900);
+        return true;
+    }
     function pruefen(uebersprungen) {
         if (!sp || !sp.aufgabe || sp.sperre) return;
         if (!uebersprungen && sp.eingabe === "") return;
@@ -884,6 +910,7 @@
             if (a.fe) a.fe.n = 0;
         }
         merkeReihe(a.r, ok);
+        if (!uebersprungen && rateCheck(ok)) return;
         setTimeout(function () {
             if (!sp) return;
             if (sp.modus === "blitz" && Date.now() >= sp.ende) return;
@@ -906,7 +933,12 @@
         const key = s.stufe + (s.reihe ? ":" + s.reihe : "");
         const sek = Math.round((Date.now() - s.start) / 1000);
         let titel = "Geschafft!", emoji = "🎉", text = "", extra = [];
-        if (s.modus === "blitz") {
+        const geraten = (s.raten || 0) >= 2;
+        if (geraten) {
+            titel = "Runde zählt nicht"; emoji = "🎲";
+            text = s.richtig + " richtig · " + s.falsch + " falsch";
+            extra.push("Zu oft geraten: keine Coins, keine Sterne, kein Rekord. Rechne in Ruhe oder nimm eine leichtere Stufe – du kannst das!");
+        } else if (s.modus === "blitz") {
             const alt = d.rekorde[key] || 0;
             text = s.richtig + " richtig in " + BLITZ_SEK + " Sekunden" + (s.falsch ? " · " + s.falsch + " falsch" : "");
             if (s.richtig > alt) {
@@ -934,10 +966,10 @@
                 emoji = d.fehler.length ? "🔁" : "🧽";
             }
         }
-        const c = coinsGeben(s.richtig);
+        const c = geraten ? 0 : coinsGeben(s.richtig);
         if (c) extra.unshift("+" + c + " Coins");
-        else if (s.richtig && currentPlayer && currentPlayer.kopfTag && currentPlayer.kopfTag.coins >= COINS_PRO_TAG) extra.push("Coin-Tageslimit erreicht – Üben lohnt sich trotzdem!");
-        aufgabeAbhaken(s);
+        else if (!geraten && s.richtig && currentPlayer && currentPlayer.kopfTag && currentPlayer.kopfTag.coins >= COINS_PRO_TAG) extra.push("Coin-Tageslimit erreicht – Üben lohnt sich trotzdem!");
+        if (!geraten) aufgabeAbhaken(s);
         if (typeof SFX !== "undefined" && SFX.win) SFX.win();
         speichern();
         letzteRunde = { modus: s.modus, stufe: s.stufe, reihe: s.reihe, richtig: s.richtig };

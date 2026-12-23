@@ -1259,23 +1259,6 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
     "explanation": "Das römische Amphitheater besteht aus gewaltigen Travertin-Massen und wiegt rund 500.000 Tonnen."
   },
   {
-    "id": "sch_ugw_075",
-    "category": "schaetzen_ungewoehnlich_welt",
-    "area": "spass",
-    "subject": "schaetzen",
-    "question": "Wie viele Jahre alt ist der älteste flüssig erhaltene Traubenwein der Welt (Römerwein von Speyer)?",
-    "answers": [
-      "ca. 1.700 Jahre",
-      "ca. 1.400 Jahre",
-      "ca. 2.000 Jahre",
-      "ca. 1.100 Jahre"
-    ],
-    "correct": 0,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "Der in einer Römervilla gefundene Glasbehälter stammt aus dem 4. Jahrhundert n. Chr. und ist über 1.700 Jahre alt."
-  },
-  {
     "id": "sch_ugw_076",
     "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",

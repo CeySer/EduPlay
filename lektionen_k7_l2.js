@@ -596,12 +596,12 @@
                     "topic": "aktiv_passiv",
                     "difficulty": "schwer",
                     "points": 10,
-                    "question": "'Hier darf man nicht rauchen.' im Passiv:",
+                    "question": "'Hier darf man nicht parken.' im Passiv:",
                     "answers": [
-                        "Hier darf nicht geraucht werden.",
-                        "Hier wird nicht rauchen dürfen.",
-                        "Hier darf nicht geraucht worden.",
-                        "Hier ist nicht geraucht."
+                        "Hier darf nicht geparkt werden.",
+                        "Hier wird nicht parken dürfen.",
+                        "Hier darf nicht geparkt worden.",
+                        "Hier ist nicht geparkt."
                     ],
                     "correct": 0,
                     "explanation": "Modalverb dürfen + Partizip II + werden."

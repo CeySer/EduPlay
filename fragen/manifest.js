@@ -59,7 +59,7 @@ window.FRAGEN_VERZEICHNIS = [
   { datei: "fragen/fun/spass_sport_technik.json", name: "SPASS_TECHNIK_QUESTIONS", n: 65, kat: ["technik_gadgets"] },
   { datei: "fragen/fun/spass_sport_zitate.json", name: "SPASS_ZITATE_QUESTIONS", n: 106, kat: ["film_serien_zitate"] },
   { datei: "fragen/fun/spass_tiere.js", name: "SPASS_TIERE_QUESTIONS", n: 101, kat: ["spass_tiere"] },
-  { datei: "fragen/fun/spass_ungewoehnliches.js", name: "SPASS_UNGEWOEHNLICHES_QUESTIONS", n: 132, kat: ["schaetzen_ungewoehnlich_welt","spass_welt"] , nKat: {schaetzen_ungewoehnlich_welt: 100, spass_welt: 32} },
+  { datei: "fragen/fun/spass_ungewoehnliches.js", name: "SPASS_UNGEWOEHNLICHES_QUESTIONS", n: 131, kat: ["schaetzen_ungewoehnlich_welt","spass_welt"] , nKat: {schaetzen_ungewoehnlich_welt: 99, spass_welt: 32} },
   { datei: "fragen/fun/spass_wuerdest_du.js", name: "SPASS_WUERDEST_DU_QUESTIONS", n: 139, kat: ["spass_wuerdest_du"] },
   { datei: "fragen/fun/spass_weltraum.js", name: "SPASS_WELTRAUM_QUESTIONS", n: 62, kat: ["spass_weltraum"] },
   { datei: "fragen/fun/spass_mythen.js", name: "SPASS_MYTHEN_QUESTIONS", n: 60, kat: ["spass_mythen"] },

@@ -1514,7 +1514,7 @@ const K6_PHILOSOPHIE_RELIGION_QUESTIONS = [
     "question": "Welche Lebensmittel sind im Islam nach den Speisegeboten verboten?",
     "answers": [
       "Geflügel und rohe Eier",
-      "Schweinefleisch u. Alkohol",
+      "Schweinefleisch und Blut",
       "Fisch und frische Meeresfrüchte",
       "Rindfleisch und warme Milch"
     ],

@@ -24,6 +24,9 @@
     const ZIEL = 10;
     const ZIEL_MAX = 600;      // Sekunden
     const ZIEL_PUNKTE = [15, 12, 10, 8, 6];
+    // Rate-Erkennung: 3 schnelle Fehler unter den letzten 5 Antworten → Tasten kurz gesperrt,
+    // ab dem zweiten Mal zusätzlich ein Punkt weniger.
+    const RATE_MS = 5000, RATE_FENSTER = 5, RATE_FEHLER = 3, RATE_SPERRE = [4, 6, 8];
     let gewaehlterModus = "zeit";
     try { if (localStorage.getItem("eduplayKopfDuellModus") === "ziel") gewaehlterModus = "ziel"; } catch (x) { }
     function istZiel(data) { return !!(data && data.kModus === "ziel"); }
@@ -182,7 +185,7 @@
         const players = snap.data().players || {};
         Object.keys(players).forEach(function (k) {
             const p = players[k];
-            p.score = 0; p.kRichtig = 0; p.kFalsch = 0; p.kFertig = false; p.kSpaet = null; p.kAufgabe = ""; p.kZeit = null;
+            p.score = 0; p.kRichtig = 0; p.kFalsch = 0; p.kFertig = false; p.kSpaet = null; p.kAufgabe = ""; p.kZeit = null; p.kRaten = 0;
             p.pending = false; p.hasAnswered = false; p.coinsClaimed = false; p.lastRoundPoints = 0;
         });
         const kdUpd = (typeof sicherPlayersUpdate === "function") ? function (u) { return sicherPlayersUpdate(ref, u); } : function (u) { return ref.update(u); };
@@ -296,14 +299,14 @@
                 tvVorher[id] = { r: p.kRichtig || 0, f: p.kFalsch || 0, bis: bis, farbe: farbe };
                 if (Date.now() < bis) blitz = "background:" + farbe + ";";
                 const t = (!p.kFertig && data.status === "playing" && p.kAufgabe) ? e(String(p.kAufgabe)).replace(/-/g, "−") + (/\?/.test(String(p.kAufgabe)) ? "" : " = ?") : (p.kFertig ? "fertig ✓" : "");
-                aufgabeHtml = `<span style="flex:0 0 22%;text-align:center;font-size:.72em;font-weight:800;color:#c7d2fe;background:rgba(255,255,255,.06);border-radius:10px;padding:.25em .4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t || "&nbsp;"}</span>`;
+                aufgabeHtml = `<span class="kd-aufg" style="flex:0 0 22%;text-align:center;font-size:.72em;font-weight:800;color:#c7d2fe;background:rgba(255,255,255,.06);border-radius:10px;padding:.25em .4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t || "&nbsp;"}</span>`;
             }
-            return `<div style="${blitz}transition:background .35s;display:flex;align-items:center;gap:${gross ? 14 : 8}px;font-size:${fs};font-weight:800;border-radius:12px;${gross ? "padding:.15em .3em" : ""}">
+            return `<div class="kd-zeile${ich ? " kd-ich" : ""}" style="${blitz}transition:background .35s;display:flex;align-items:center;gap:${gross ? 14 : 8}px;font-size:${fs};font-weight:800;border-radius:12px;${gross ? "padding:.15em .3em" : ""}">
                 <span style="width:${gross ? 2.2 : 1.6}em;text-align:center">${wert(k) > 0 && rang < 3 ? medals[rang] : (rang + 1) + "."}</span>
-                <span style="flex:0 0 ${gross ? "28%" : "34%"};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${ich ? "color:#fcd34d" : ""}">${e(p.name)}${gross ? `<span style="display:block;font-size:.55em;opacity:.65;font-weight:700">${e(kurz(p.kopfStufe))}</span>` : ""}</span>
+                <span style="flex:0 0 ${gross ? "28%" : "34%"};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${ich ? "color:#fcd34d" : ""}">${e(p.name)}${p.kRaten ? ` <small style="font-size:.7em;opacity:.8">🎲${p.kRaten}</small>` : ""}${gross ? `<span style="display:block;font-size:.55em;opacity:.65;font-weight:700">${e(kurz(p.kopfStufe))}</span>` : ""}</span>
                 ${aufgabeHtml}
-                <span style="flex:1;height:${gross ? 26 : 10}px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><span style="display:block;height:100%;width:${w}%;background:linear-gradient(90deg,#10b981,#f59e0b);transition:width .4s"></span></span>
-                <span style="min-width:2.2em;text-align:right;color:#6ee7b7;white-space:nowrap">${ziel ? (p.kZeit && wert(k) >= ZIEL ? "✓ " + mmss(p.kZeit) : wert(k) + "/" + ZIEL) : (p.score || 0) + (p.kFertig ? " ✓" : "")}</span>
+                <span class="kd-spur" style="flex:1;height:${gross ? 26 : 10}px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden"><span style="display:block;height:100%;width:${w}%;background:linear-gradient(90deg,#10b981,#f59e0b);transition:width .4s"></span></span>
+                <span class="kd-wert" style="min-width:2.2em;text-align:right;color:#6ee7b7;white-space:nowrap">${ziel ? (p.kZeit && wert(k) >= ZIEL ? "✓ " + mmss(p.kZeit) : wert(k) + "/" + ZIEL) : (p.score || 0) + (p.kFertig ? " ✓" : "")}</span>
             </div>`;
         }).join("");
     }
@@ -321,6 +324,7 @@
         upd["players." + k + ".score"] = sp.richtig;
         upd["players." + k + ".kRichtig"] = sp.richtig;
         upd["players." + k + ".kFalsch"] = sp.falsch;
+        upd["players." + k + ".kRaten"] = sp.raten || 0;
         upd["players." + k + ".kAufgabe"] = (!final && sp.aufgabe) ? String(sp.aufgabe.t) : "";
         if (final) upd["players." + k + ".kFertig"] = true;
         if (final && sp.ziel && sp.zeit) upd["players." + k + ".kZeit"] = sp.zeit;
@@ -343,7 +347,7 @@
         if (!sp) return;
         let a, n = 0;
         do { a = gen(sp.stufe); n++; } while (n < 8 && sp.letzte && a.t === sp.letzte);
-        sp.letzte = a.t; sp.aufgabe = a; sp.eingabe = ""; sp.sperre = false;
+        sp.letzte = a.t; sp.aufgabe = a; sp.eingabe = ""; sp.sperre = false; sp.seit = Date.now(); sp.probiert = false;
         const t = el("kd-task"); if (t) { t.innerText = window.KOPF_FRAGE ? KOPF_FRAGE(a.t) : a.t + " ="; t.style.fontSize = a.t.length > 24 ? "26px" : (a.t.length > 15 ? "32px" : ""); }
         const inp = el("kd-input"); if (inp) { inp.className = "kr-input"; inp.innerHTML = "&nbsp;"; }
         const fb = el("kd-feedback"); if (fb) fb.innerText = "";
@@ -361,7 +365,15 @@
 
     function taste(k) {
         if (!laeuft() || sp.sperre || !sp.aufgabe) return;
-        if (k === "del") { sp.eingabe = sp.eingabe.slice(0, -1); return zeigeEingabe(); }
+        if (k === "del") {
+            // Fertige falsche Zahl wieder gelöscht: ab jetzt zählt nur noch mit OK (sonst könnte man alle Zahlen durchprobieren)
+            const ziffern = function (t) { return String(t).replace(/\D/g, "").length; };
+            if (!sp.probiert && sp.eingabe && ziffern(sp.eingabe) >= ziffern(zahl(sp.aufgabe.l))) {
+                sp.probiert = true;
+                const fb = el("kd-feedback"); if (fb) fb.innerText = "Mit OK bestätigen";
+            }
+            sp.eingabe = sp.eingabe.slice(0, -1); return zeigeEingabe();
+        }
         if (k === "skip") return pruefen(true);
         if (k === "ok") return pruefen(false);
         if (k === "-") { sp.eingabe = sp.eingabe.charAt(0) === "-" ? sp.eingabe.slice(1) : "-" + sp.eingabe; return zeigeEingabe(); }
@@ -369,7 +381,27 @@
         if (sp.eingabe.replace(/[-,]/g, "").length >= 7) return;
         sp.eingabe += k;
         zeigeEingabe();
-        if (Math.abs(wert(sp.eingabe) - sp.aufgabe.l) < 1e-9 && zahl(sp.aufgabe.l).replace("−", "-") === sp.eingabe) pruefen(false);
+        if (!sp.probiert && Math.abs(wert(sp.eingabe) - sp.aufgabe.l) < 1e-9 && zahl(sp.aufgabe.l).replace("−", "-") === sp.eingabe) pruefen(false);
+    }
+    // true = es wurde geraten, die Tasten sind jetzt gesperrt
+    function rateCheck(ok) {
+        const v = sp.verlauf = sp.verlauf || [];
+        v.push(!ok && Date.now() - (sp.seit || 0) < RATE_MS);
+        if (v.length > RATE_FENSTER) v.shift();
+        if (ok || v.filter(Boolean).length < RATE_FEHLER) return false;
+        sp.verlauf = []; sp.raten = (sp.raten || 0) + 1;
+        const minus = sp.raten >= 2 && sp.richtig > 0, sek = RATE_SPERRE[Math.min(sp.raten, RATE_SPERRE.length) - 1];
+        if (minus) sp.richtig--;
+        const id = sp.id, bis = Date.now() + sek * 1000;
+        const zeigen = function () {
+            if (!sp || sp.id !== id || !laeuft()) return;
+            const rest = Math.ceil((bis - Date.now()) / 1000);
+            if (rest <= 0) { overlay(""); naechste(); return; }
+            overlay(`<div style="font-size:44px">🎲</div><div style="font-size:22px;color:#fff">Nicht raten!</div><div style="font-size:14px;margin-top:6px;color:#fcd34d">${minus ? "1 Punkt weniger. " : ""}Rechne in Ruhe – weiter in ${rest}</div><div style="font-size:12px;margin-top:8px;color:#cbd5e1">Zu schwer? Nimm nächstes Mal eine leichtere Stufe.</div>`);
+            setTimeout(zeigen, 250);
+        };
+        setTimeout(zeigen, 700);   // erst kurz die richtige Lösung zeigen
+        return true;
     }
     function pruefen(skip) {
         if (!laeuft() || sp.sperre) return;
@@ -387,6 +419,7 @@
             if (fb) fb.innerText = window.KOPF_LOESUNG ? KOPF_LOESUNG(a.t, a.l) : a.t + " = " + zahl(a.l);
             sfx("wrong");
         }
+        const gesperrt = skip ? false : rateCheck(ok);
         const sc = el("kd-score"); if (sc) sc.innerText = sp.ziel ? "✓ " + sp.richtig + "/" + ZIEL : "✓ " + sp.richtig;
         if (sp.ziel && sp.richtig >= ZIEL) {
             sp.fertig = true;
@@ -399,6 +432,7 @@
             return;
         }
         zwischenstand();
+        if (gesperrt) return;
         setTimeout(function () { if (laeuft()) naechste(); }, ok ? 220 : (sp.ziel ? 2000 : 1000));
     }
 
@@ -506,15 +540,15 @@
             const dauerMs = dauerVon(data) * 1000;
             const soll = data.sprintTs ? data.sprintTs + VORLAUF + dauerMs : 0;
             hostSprint = { id: data.sprintId, ende: (soll && Math.abs(soll - Date.now()) < dauerMs + 60000) ? soll : Date.now() + VORLAUF + dauerMs, dauerMs: dauerMs, ziel: istZiel(data) };
-            setHtml(`<div style="min-height:100vh;padding:3vh 4vw;color:#fff;display:flex;flex-direction:column;gap:2.5vh">
+            setHtml(`<div class="kd-tv" style="min-height:100vh;padding:3vh 4vw;color:#fff;background:radial-gradient(ellipse at top,#1a1040 0%,#0b1020 55%,#070a14 100%);display:flex;flex-direction:column;gap:2.5vh">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
                   <div style="font-size:clamp(22px,3.6vw,46px);font-weight:900">🧮 Kopfrechen-Duell</div>
                   <div style="display:flex;align-items:center;gap:16px">
-                    <div id="kd-tv-zeit" style="font-size:clamp(34px,6vw,80px);font-weight:900;color:#fcd34d"></div>
+                    <div id="kd-tv-zeit" class="kd-gelb" style="font-size:clamp(34px,6vw,80px);font-weight:900;color:#fcd34d"></div>
                     <button onclick="appConfirmSwitch('TV-Spiel endet für alle.','Spiel verlassen?',null,function(){leaveTVGame(true);})" class="tv-show-exit" title="Spiel beenden">✕</button>
                   </div>
                 </div>
-                <div style="font-size:clamp(13px,1.7vw,20px);color:#a5b4fc;font-weight:700">${istZiel(data) ? "🎯 Ohne Zeitdruck: Jeder rechnet in seiner Stufe, bis er " + ZIEL + " richtig hat. Wer kommt zuerst ins Ziel?" : "Jeder rechnet auf seinem Handy – in seiner eigenen Stufe. Wer schafft die meisten?"}</div>
+                <div class="kd-klein" style="font-size:clamp(13px,1.7vw,20px);color:#a5b4fc;font-weight:700">${istZiel(data) ? "🎯 Ohne Zeitdruck: Jeder rechnet in seiner Stufe, bis er " + ZIEL + " richtig hat. Wer kommt zuerst ins Ziel?" : "Jeder rechnet auf seinem Handy – in seiner eigenen Stufe. Wer schafft die meisten?"}</div>
                 <div id="kd-tv-rows" style="display:flex;flex-direction:column;gap:2vh"></div>
             </div>`);
             if (hostTimer) { clearInterval(hostTimer); hostTimer = null; }

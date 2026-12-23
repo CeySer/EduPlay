@@ -125,13 +125,16 @@
                 update["players." + activePlayerKey + ".lastSeen"] = Date.now();
                 if (window.DEVICE_SESSION_ID) update["players." + activePlayerKey + ".sessionId"] = window.DEVICE_SESSION_ID;
                 if (isLiveDuelCreator) update.hostLastSeen = Date.now();
-                liveDuelRef.update(update).catch(() => { });
+                // Die Antwort des Servers zeigt, ob die Verbindung noch lebt (siehe Verbindungs-Wächter)
+                if (!ldBeatSeit) ldBeatSeit = Date.now();
+                liveDuelRef.update(update).then(ldKontakt, ldKontakt);
             };
             beat();
             liveDuelHeartbeat = setInterval(beat, 12000);
         }
 
         function stopHostHeartbeat() {
+            ldBeatSeit = 0; ldBanner(false);
             if (liveDuelHeartbeat) {
                 clearInterval(liveDuelHeartbeat);
                 liveDuelHeartbeat = null;
@@ -247,6 +250,51 @@
         });
         window.addEventListener("online", function () { liveDuelBeiRueckkehr(true); });
         window.addEventListener("pageshow", function (e) { if (e.persisted) liveDuelBeiRueckkehr(true); });
+
+        // ---------- Verbindungs-Wächter ----------
+        // Hängt die Verbindung mitten im Spiel, hat früher nur Aktualisieren geholfen.
+        // Jetzt: Antwortet der Server 8 s lang nicht, wird neu verbunden.
+        const LD_ZEITLIMIT = 8000;
+        let ldBeatSeit = 0, ldNeuSeit = 0, ldNeuVersuche = 0, ldLetzteDaten = null;
+        function ldKontakt() { ldBeatSeit = 0; ldNeuVersuche = 0; ldBanner(false); }
+        function ldBanner(an) {
+            let b = document.getElementById("ld-verbinde");
+            if (!an) { if (b) b.remove(); return; }
+            if (b) return;
+            b = document.createElement("div"); b.id = "ld-verbinde"; b.setAttribute("role", "status");
+            b.textContent = "🔄 Verbinde neu …";
+            b.style.cssText = "position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;background:#ffcf3f;color:#3d2b29;border:3px solid #3d2b29;border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #3d2b29";
+            document.body.appendChild(b);
+        }
+        function ldMitLimit(p, ms) {
+            let t;
+            return Promise.race([p, new Promise(function (_, nein) { t = setTimeout(function () { nein(new Error("Zeitlimit")); }, ms || LD_ZEITLIMIT); })])
+                .finally(function () { clearTimeout(t); });
+        }
+        async function ldNeuVerbinden() {
+            if (!liveDuelRef || Date.now() - ldNeuSeit < 6000) return;
+            ldNeuSeit = Date.now(); ldNeuVersuche++;
+            ldBanner(true);
+            try { await ldMitLimit(db.disableNetwork(), 2500); } catch (e) { }
+            try { await ldMitLimit(db.enableNetwork(), 2500); } catch (e) { }
+            if (!liveDuelRef) { ldBanner(false); return; }
+            liveDuelResolving = false; liveDuelRevealAdvancedKey = "";
+            subscribeLiveDuel();
+            ldBeatSeit = Date.now();
+            const u = {}; u["players." + activePlayerKey + ".lastSeen"] = Date.now();
+            if (isLiveDuelCreator) u.hostLastSeen = Date.now();
+            liveDuelRef.update(u).then(ldKontakt, ldKontakt);
+        }
+        setInterval(function () {
+            if (!liveDuelRef || !liveDuelHeartbeat || !ldBeatSeit || document.visibilityState !== "visible") return;
+            // Nach mehreren Versuchen seltener probieren (echtes Funkloch)
+            if (Date.now() - ldBeatSeit > LD_ZEITLIMIT * Math.min(4, 1 + ldNeuVersuche)) ldNeuVerbinden();
+        }, 2000);
+        // Aktueller Stand; hängt die Abfrage, reicht der zuletzt empfangene
+        async function ldStand() {
+            try { const s = await ldMitLimit(liveDuelRef.get(), 4000); return s.data(); }
+            catch (e) { ldNeuVerbinden(); return ldLetzteDaten; }
+        }
 
         function clearLiveDuelTimers() {
             if (liveDuelTimerInterval) {
@@ -474,7 +522,12 @@
                     switchView(currentPlayer ? 'menu' : 'family-hub');
                     return;
                 }
-                renderLiveDuelFromSnapshot(doc.data());
+                ldLetzteDaten = doc.data();
+                renderLiveDuelFromSnapshot(ldLetzteDaten);
+            }, (err) => {
+                // Früher blieb die Verbindung nach einem Fehler still tot
+                console.warn("Live-Duell-Verbindung", err);
+                if (ldNeuVersuche < 6) { ldBanner(true); setTimeout(ldNeuVerbinden, 2000 + ldNeuVersuche * 2000); }
             });
         }
 
@@ -1015,8 +1068,7 @@
         async function submitLiveDuelQuizAnswer(ansIndex) {
             if (Date.now() < liveDuelInputLockUntil) return;
             SFX.tap();
-            const snap = await liveDuelRef.get();
-            const data = snap.data();
+            const data = await ldStand();
             if (!data || data.status !== "playing") return;
             let players = data.players;
             if (!players[activePlayerKey] || players[activePlayerKey].hasAnswered) return;
@@ -1150,8 +1202,7 @@
             const undoBtn = document.getElementById("live-duel-undo-btn");
             if (undoBtn) undoBtn.disabled = true;
             SFX.tap();
-            const snap = await liveDuelRef.get();
-            const data = snap.data();
+            const data = await ldStand();
             if (!data || data.status !== "playing") return;
             let players = data.players;
             if (!players[activePlayerKey] || players[activePlayerKey].hasAnswered) return;
@@ -3265,6 +3316,10 @@
                 await liveDuelRef.update({ status: "finished", finishedAt: Date.now(), hostLastSeen: Date.now() });
                 return;
             }
+            // Kommt ein hängender Versuch verspätet doch noch durch, darf er keine Frage überspringen
+            const nurEinmal = function (d) {
+                return !!d && d.status === "reveal" && (d.currentIndex || 0) === (data.currentIndex || 0) && (d.currentRound || 0) === (data.currentRound || 0);
+            };
             let players = data.players;
             Object.keys(players).forEach(k => {
                 players[k].hasAnswered = false;
@@ -3286,10 +3341,10 @@
                     players,
                     answerDeadline: null,
                     hostLastSeen: Date.now()
-                });
+                }, nurEinmal);
             } else {
                 const rack = generateScrabbleRack(data.difficulty, !!data.requireLetter, data.wordMode);
-                await ldSicherUpdate({
+                const weiter = await ldSicherUpdate({
                     status: "playing",
                     currentRound: data.currentRound + 1,
                     currentLetters: rack.letters,
@@ -3297,7 +3352,8 @@
                     currentRequired: rack.required || "",
                     players,
                     answerDeadline: null
-                });
+                }, nurEinmal);
+                if (!weiter) return;
                 // Action-Mode für die neue Runde starten (wenn aktiv)
                 if (data.actionMode) {
                     startLiveDuelActionMode({
@@ -3468,3 +3524,28 @@
         // Die nötigen Ergänzungen (Action-Mode stoppen, Lobby vergessen) sind jetzt
         // in der einen verbleibenden Definition oben enthalten.
 
+        // Auswerten und Weiterschalten mit Zeitlimit: hängt der Server, neu verbinden und noch einmal
+        const _ldAuswerten = resolveLiveDuelRound;
+        resolveLiveDuelRound = async function (data, versuch) {
+            const typ = (ldLetzteDaten && ldLetzteDaten.type) || "";
+            try {
+                return await ldMitLimit(_ldAuswerten(data, versuch), typ === "scrabble" ? 25000 : LD_ZEITLIMIT);
+            } catch (e) {
+                console.warn("Auswertung hängt", e); ldNeuVerbinden();
+            } finally {
+                // Sperre immer lösen, sonst bleibt die Runde stehen, falls die Auswertung abgelehnt wurde
+                setTimeout(function () { liveDuelResolving = false; }, 1500);
+            }
+        };
+        const _ldWeiter = advanceLiveDuel;
+        let ldWeiterLaeuft = false;
+        advanceLiveDuel = async function () {
+            if (ldWeiterLaeuft) return;
+            ldWeiterLaeuft = true;
+            try {
+                await ldMitLimit(_ldWeiter());
+            } catch (e) {
+                console.warn("Weiterschalten hängt", e);
+                liveDuelRevealAdvancedKey = ""; ldNeuVerbinden();
+            } finally { ldWeiterLaeuft = false; }
+        };

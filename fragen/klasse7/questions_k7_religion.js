@@ -1040,17 +1040,17 @@ const K7_RELIGION_PHILOSOPHIE_QUESTIONS = [
     "area": "schule",
     "grade": 7,
     "subject": "religion_philosophie",
-    "question": "Welche Speise u. welches Getränk sind im Islam streng verboten (Haram)?",
+    "question": "Welche Speise ist im Islam streng verboten (Haram)?",
     "answers": [
-      "Schweinefleisch u. Alkohol",
-      "Fischfleisch u. kaltes Wasser",
-      "Rindfleisch u. Fruchtsaft",
-      "Geflügel u. schwarzer Tee"
+      "Schweinefleisch",
+      "Fischfleisch",
+      "Rindfleisch",
+      "Geflügel"
     ],
     "correct": 0,
     "difficulty": "mittel",
     "points": 10,
-    "explanation": "Der Verzehr von Schweinefleisch u. berauschenden Getränken (Alkohol) gilt als verboten (Haram)."
+    "explanation": "Der Verzehr von Schweinefleisch gilt als verboten (Haram)."
   },
   {
     "id": "k7_rel_059",

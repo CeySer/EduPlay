@@ -4149,7 +4149,7 @@
     "points": 10,
     "question": "Welcher Merksatz hilft bei N-O-S-W (im Uhrzeigersinn)?",
     "answers": [
-     "Nimm Oma Sonntag Wein",
+     "Nimm Oma Sonntag Wasser",
      "Nur Oben Sind Wolken",
      "Nase Ohr Stirn Wange",
      "Nie Ohne Seife Waschen"

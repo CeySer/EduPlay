@@ -1896,7 +1896,7 @@
   "title": "must – have to",
   "kurz": "Müssen in allen Zeiten",
   "erklaerung": {
-   "intro": "<b>must</b> gibt es nur im Präsens. Für andere Zeiten nimmst du <b>have to</b>: <i>I had to get up early yesterday. I will have to work.</i> Bei he/she/it: <b>has to</b>. Verneinung: <b>don't have to</b> = <b>nicht müssen</b>! Aber <b>mustn't</b> = <b>nicht dürfen</b>. <i>You don't have to come.</i> (musst nicht) – <i>You mustn't smoke.</i> (darfst nicht)",
+   "intro": "<b>must</b> gibt es nur im Präsens. Für andere Zeiten nimmst du <b>have to</b>: <i>I had to get up early yesterday. I will have to work.</i> Bei he/she/it: <b>has to</b>. Verneinung: <b>don't have to</b> = <b>nicht müssen</b>! Aber <b>mustn't</b> = <b>nicht dürfen</b>. <i>You don't have to come.</i> (musst nicht) – <i>You mustn't run.</i> (darfst nicht)",
    "merksatz": "must → have to (had to, will have to). don't have to = nicht müssen, mustn't = nicht dürfen.",
    "beispiele": [
     "I had to get up at six.",

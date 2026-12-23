@@ -535,7 +535,7 @@
         id: "gk_k4_l2", kurs: "geschichte_k4", order: 2, icon: "⚔️",
         title: "Die Römer", kurz: "Limes, Latein, Thermen",
         erklaerung: {
-            intro: "Vor etwa 2000 Jahren eroberten die <b>Römer</b> Teile des heutigen Deutschlands. Zum Schutz bauten sie den <b>Limes</b>, einen langen Grenzwall mit Wachtürmen. Römische Städte waren zum Beispiel <b>Köln</b>, <b>Trier</b> und <b>Mainz</b>. Die Römer brachten Straßen, Thermen (Bäder), Wasserleitungen (<b>Aquädukte</b>) und den Weinbau. Sie sprachen <b>Latein</b>.",
+            intro: "Vor etwa 2000 Jahren eroberten die <b>Römer</b> Teile des heutigen Deutschlands. Zum Schutz bauten sie den <b>Limes</b>, einen langen Grenzwall mit Wachtürmen. Römische Städte waren zum Beispiel <b>Köln</b>, <b>Trier</b> und <b>Mainz</b>. Die Römer brachten Straßen, Thermen (Bäder), Wasserleitungen (<b>Aquädukte</b>) und den Anbau von Trauben. Sie sprachen <b>Latein</b>.",
             beispiele: ["Colonia – Köln",
                 "Limes – Grenzwall",
                 "Therme – römisches Bad"],
@@ -610,8 +610,8 @@
                 {
                     id: "gkk4l2_s3", category: "kurs_gk_k4_l2", area: "schule", grade: 4,
                     subject: "sachunterricht", topic: "geschichte_kultur", difficulty: "schwer", points: 10,
-                    question: "Was brachten die Römer zu uns?", answers: ["den Weinbau", "Kartoffeln", "das Fernsehen", "das Fahrrad"], correct: 0,
-                    explanation: "Den Weinbau, Straßen und Steinhäuser."
+                    question: "Was brachten die Römer zu uns?", answers: ["den Anbau von Trauben", "Kartoffeln", "das Fernsehen", "das Fahrrad"], correct: 0,
+                    explanation: "Den Anbau von Trauben, Straßen und Steinhäuser."
                 },
                 {
                     id: "gkk4l2_s4", category: "kurs_gk_k4_l2", area: "schule", grade: 4,
@@ -876,7 +876,7 @@
                 {
                     id: "kek4l1_s4", category: "kurs_ke_k4_l1", area: "schule", grade: 4,
                     subject: "sachunterricht", topic: "koerper_entwicklung", difficulty: "schwer", points: 10,
-                    question: "Was ist gut für das Herz?", answers: ["regelmäßig Sport", "viel Rauchen", "wenig bewegen", "viel Fett"], correct: 0,
+                    question: "Was ist gut für das Herz?", answers: ["regelmäßig Sport", "viel Süßes", "wenig bewegen", "viel Fett"], correct: 0,
                     explanation: "Bewegung trainiert den Herzmuskel."
                 }
             ]
@@ -1033,8 +1033,8 @@
                 {
                     id: "kek4l2_t4", category: "kurs_ke_k4_l2", area: "schule", grade: 4,
                     subject: "sachunterricht", topic: "koerper_entwicklung", difficulty: "mittel", points: 10,
-                    question: "Was schützt die Lunge?", answers: ["nicht rauchen", "viel Rauch", "Staub einatmen", "Abgase"], correct: 0,
-                    explanation: "Nicht rauchen."
+                    question: "Was schützt die Lunge?", answers: ["frische Luft", "viel Rauch", "Staub einatmen", "Abgase"], correct: 0,
+                    explanation: "Saubere, frische Luft ist gut für die Lunge."
                 },
                 {
                     id: "kek4l2_t5", category: "kurs_ke_k4_l2", area: "schule", grade: 4,

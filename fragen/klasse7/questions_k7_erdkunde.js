@@ -1699,7 +1699,7 @@ const K7_ERDKUNDE_QUESTIONS = [
     "question": "Welche Agrarform prägt das Mittelmeergebiet (Mediterrane Landwirtschaft)?",
     "answers": [
       "Rentiere u. Gerste",
-      "Oliven, Wein, Zitrus",
+      "Oliven, Trauben, Zitrus",
       "Weizen u. Zuckerrüben",
       "Reis u. Baumwolle"
     ],
@@ -1724,7 +1724,7 @@ const K7_ERDKUNDE_QUESTIONS = [
     "correct": 1,
     "difficulty": "mittel",
     "points": 10,
-    "explanation": "Sonderkulturen (Obst, Gemuese, Wein, Hopfen) erfordern hohe Investitionen u. viel Pflege pro Fläche."
+    "explanation": "Sonderkulturen (Obst, Gemüse, Spargel, Blumen) erfordern hohe Investitionen u. viel Pflege pro Fläche."
   },
   {
     "id": "k7_ek_098",

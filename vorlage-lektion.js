@@ -40,7 +40,7 @@
                 { id: "phrask10l1u_leicht_1", category: "kurs_phras_k10_l1", area: "schule", grade: 10, subject: "englisch", topic: "phrasal_verbs", difficulty: "leicht", points: 10,
                     question: "Was heißt give up?",
                     answers: ["aufgeben", "aufstehen", "abgeben", "angeben"], correct: 0,
-                    explanation: "give up heißt aufgeben: He gave up smoking last year." }
+                    explanation: "give up heißt aufgeben: He gave up eating sweets last year." }
 
                 /* --- hier Frage 2 bis 4 nach demselben Muster, mit Komma getrennt --- */
             ],

@@ -1,7 +1,27 @@
         // ============================================================
         //  AUTH
         // ============================================================
+        // Konten legt nur ein Erziehungsberechtigter an (Datenschutzerklärung,
+        // Punkt 6). Beim Registrieren und bei der Google-Anmeldung (die auch neue
+        // Konten anlegt) muss das bestätigt sein. Das Gerät merkt sich den Haken.
+        const ELTERN_OK_KEY = "eduplayElternBestaetigt";
+        function elternBestaetigt() {
+            const box = document.getElementById("auth-eltern-ok");
+            if (box && box.checked) {
+                try { localStorage.setItem(ELTERN_OK_KEY, "1"); } catch (e) { /* */ }
+                return true;
+            }
+            showToast("Bitte zuerst bestätigen, dass du ein Elternteil bist.", "error");
+            if (box) box.focus();
+            return false;
+        }
+        (function elternHakenVorbelegen() {
+            const box = document.getElementById("auth-eltern-ok");
+            try { if (box && localStorage.getItem(ELTERN_OK_KEY) === "1") box.checked = true; } catch (e) { /* */ }
+        })();
+
         function registerParent() {
+            if (!elternBestaetigt()) return;
             const e = document.getElementById("auth-email").value;
             const p = document.getElementById("auth-password").value;
 auth.createUserWithEmailAndPassword(e, p)
@@ -24,6 +44,7 @@ auth.createUserWithEmailAndPassword(e, p)
         }
 
         function loginWithGoogle() {
+            if (!elternBestaetigt()) return;
             const provider = new firebase.auth.GoogleAuthProvider();
             auth.signInWithPopup(provider)
                 .catch(err => showToast(err.message, "error"));

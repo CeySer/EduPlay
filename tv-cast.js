@@ -153,7 +153,7 @@
         }
         async function tvTeamsUmschalten() {
             if (!tvGameRef) return;
-            const d = (await tvGameRef.get()).data() || {};
+            const d = (await tvStand()).data() || {};
             const an = !d.teams, pl = bereinigeTVPlayers(d.players || {});
             const upd = { teams: an };
             if (an) {
@@ -166,13 +166,13 @@
         }
         async function tvTeamWechsel(k) {
             if (!tvGameRef || !isTVHost) return;
-            const d = (await tvGameRef.get()).data() || {};
+            const d = (await tvStand()).data() || {};
             if (!d.teams || !d.players || !d.players[k]) return;
             await tvGameRef.update({ ["players." + k + ".team"]: d.players[k].team === "rot" ? "blau" : "rot" });
         }
         async function tvFairUmschalten() {
             if (!tvGameRef) return;
-            const d = (await tvGameRef.get()).data() || {};
+            const d = (await tvStand()).data() || {};
             await tvGameRef.update({ fair: !d.fair });
             try { SFX.tap(); } catch (e) { }
         }
@@ -293,6 +293,7 @@
         function bindTVHostSnapshot() {
             if (tvUnsubscribe) { try { tvUnsubscribe(); } catch (e) { } tvUnsubscribe = null; }
             if (!tvGameRef) return;
+            tvLauschen = bindTVHostSnapshot;
             tvUnsubscribe = tvGameRef.onSnapshot((doc) => {
                 if (!doc.exists) return;
                 const data = doc.data();
@@ -388,7 +389,7 @@
                         const ref0 = tvGameRef;
                         setTimeout(() => {
                             if (!ref0 || tvGameRef !== ref0 || !isTVHost) { isResolving = false; return; }
-                            ref0.get().then(d => {
+                            tvStand(ref0).then(d => {
                                 const f = d.exists ? d.data() : null;
                                 if (!f || f.status !== "playing" || f.showAnswer) { isResolving = false; return; }
                                 f.mode === "scrabble" ? revealTVScrabbleRound(f) : revealTVAnswer(f);
@@ -396,7 +397,7 @@
                         }, 800);
                     }
                 }
-            });
+            }, tvLauscherFehler);
         }
 
         async function versucheTVHostWiedereinstieg() {
@@ -648,7 +649,7 @@
             if (isResolving || !tvGameRef) return;
             isResolving = true;
             stopTVRoundTimer();
-            tvGameRef.get().then(doc => {
+            tvStand().then(doc => {
                 if (doc.exists) revealTVAnswer(doc.data());
                 else isResolving = false;
             }).catch(() => { isResolving = false; });
@@ -702,7 +703,7 @@
                     stoppeTVRundenTimer();
                     if (isResolving) return;
                     isResolving = true;
-                    tvGameRef.get().then(d => {
+                    tvStand().then(d => {
                         if (!d.exists) { isResolving = false; return; }
                         const frisch = d.data();
                         if (frisch.status !== "playing" || frisch.showAnswer) { isResolving = false; return; }
@@ -717,22 +718,91 @@
             }, 1000);
         }
 
+        // ---------- Verbindungs-Wächter fürs TV ----------
+        // Nutzt ldMitLimit/ldBanner aus live-duel.js. Hängt die Datenbank,
+        // wird neu verbunden und der Schritt wiederholt statt stehen zu bleiben.
+        let tvBeatSeit = 0, tvNeuSeit = 0, tvNeuVersuche = 0, tvBannerAn = false, tvLauschen = null, tvLauscherTot = false, tvLauscherZahl = 0;
+        function tvKontakt() {
+            tvBeatSeit = 0; tvNeuVersuche = 0;
+            if (tvBannerAn) { tvBannerAn = false; ldBanner(false); }
+        }
+        function tvBeat() {
+            const ref = tvGameRef, u = {};
+            if (isTVHost) u.hostLastSeen = Date.now();   // nie in players[] eintragen (Geister-Spieler)
+            else {
+                u["players." + activePlayerKey + ".lastSeen"] = Date.now();
+                if (window.DEVICE_SESSION_ID) u["players." + activePlayerKey + ".sessionId"] = window.DEVICE_SESSION_ID;
+            }
+            if (!tvBeatSeit) tvBeatSeit = Date.now();
+            const da = () => { if (tvGameRef === ref) tvKontakt(); };
+            ref.update(u).then(da, da);
+        }
+        async function tvNeuVerbinden() {
+            if (!tvGameRef || Date.now() - tvNeuSeit < 6000) return;
+            tvNeuSeit = Date.now(); tvNeuVersuche++;
+            tvBannerAn = true; ldBanner(true);
+            const ref = tvGameRef;
+            try { await ldMitLimit(db.disableNetwork(), 2500); } catch (e) { }
+            try { await ldMitLimit(db.enableNetwork(), 2500); } catch (e) { }
+            if (tvGameRef !== ref) return;
+            if (tvLauscherTot && tvLauschen) { tvLauscherTot = false; tvLauschen(); }
+            tvBeatSeit = Date.now();
+            if (isTVHost || (activePlayerKey && !window._tvNichtDrin)) tvBeat(); else tvKontakt();
+        }
+        function tvLauscherFehler(err) {
+            console.warn("TV-Verbindung", err);
+            tvLauscherTot = true;
+            if (++tvLauscherZahl <= 6) setTimeout(() => { if (tvLauscherTot) tvNeuVerbinden(); }, 7000);
+        }
+        const tvHaengt = (e) => (e && e.message === "Zeitlimit") || (typeof isNetworkError === "function" && isNetworkError(e));
+        // Aktueller Stand; wartet notfalls, bis die Verbindung wieder da ist
+        async function tvStand(ref) {
+            ref = ref || tvGameRef;
+            for (;;) {
+                if (!ref || tvGameRef !== ref) throw new Error("TV-Spiel verlassen");
+                try { return await ldMitLimit(ref.get(), 6000); }
+                catch (e) {
+                    if (!tvHaengt(e)) throw e;
+                    tvNeuVerbinden();
+                    await new Promise(r => setTimeout(r, 1500));
+                }
+            }
+        }
+        // Schreiben: Firestore holt es nach dem Neuverbinden selbst nach
+        function tvSchreib(p) {
+            return ldMitLimit(p, 8000).catch(e => { if (!tvHaengt(e)) throw e; tvNeuVerbinden(); });
+        }
+        async function tvTxn(fn, einmal) {
+            const ref = tvGameRef;
+            for (let v = 0; tvGameRef === ref; v++) {
+                try { return await ldMitLimit(db.runTransaction(fn), 8000); }
+                catch (e) {
+                    if (!tvHaengt(e) || v >= 5) throw e;
+                    tvNeuVerbinden();
+                    if (einmal) return;
+                    await new Promise(r => setTimeout(r, 1500));
+                }
+            }
+        }
+        setInterval(() => {
+            if (!tvGameRef) { if (tvBannerAn) tvKontakt(); return; }
+            if (!tvLebenszeichen || !tvBeatSeit || document.visibilityState !== "visible") return;
+            if (Date.now() - tvBeatSeit > 8000 * Math.min(4, 1 + tvNeuVersuche)) tvNeuVerbinden();
+        }, 2000);
+
         // Lebenszeichen des Spielerhandys. Der Fernseher erkennt daran, wer
         // gerade wirklich mitspielt, und wartet nicht auf weggelegte Geräte.
         let tvLebenszeichen = null;
 
         function starteTVLebenszeichen() {
             stoppeTVLebenszeichen();
+            tvLauscherZahl = 0; tvLauscherTot = false;
             const schlag = () => {
                 if (!tvGameRef) return;
                 // Host = Fernseher: nur hostLastSeen, NIE in players[] eintragen
                 // (sonst erscheint ein Geister-Spieler ohne Namen, der nicht antworten kann).
-                if (isTVHost) {
-                    tvGameRef.update({ hostLastSeen: Date.now() }).catch(() => { });
-                    return;
-                }
-                if (!activePlayerKey || window._tvNichtDrin) return;
-                sendeLebenszeichen(tvGameRef, activePlayerKey, null);
+                if (!isTVHost && (!activePlayerKey || window._tvNichtDrin)) return;
+                tvBeat();
             };
             schlag();
             tvLebenszeichen = setInterval(schlag, 12000);
@@ -740,18 +810,16 @@
 
         function stoppeTVLebenszeichen() {
             if (tvLebenszeichen) { clearInterval(tvLebenszeichen); tvLebenszeichen = null; }
+            tvKontakt();
         }
 
         // Handy entsperrt oder Anruf beendet: sofort zurückmelden.
         document.addEventListener("visibilitychange", function () {
             if (document.visibilityState !== "visible") return;
             if (!tvGameRef) return;
-            if (isTVHost) {
-                tvGameRef.update({ hostLastSeen: Date.now() }).catch(() => { });
-                return;
-            }
-            if (!activePlayerKey || window._tvNichtDrin) return;
-            sendeLebenszeichen(tvGameRef, activePlayerKey, null);
+            tvBeatSeit = 0;   // Wartezeit im Hintergrund zählt nicht als Hänger
+            if (!isTVHost && (!activePlayerKey || window._tvNichtDrin)) return;
+            tvBeat();
         });
 
         // Entfernt Geister-Einträge (z.B. Host ohne Namen) aus der players-Map.
@@ -1022,7 +1090,7 @@
         }
 
         function startTVGameLoop() {
-            tvGameRef.get().then(doc => {
+            return tvStand().then(doc => {
                 const data = doc.data();
                 if (data.mode === "scrabble") { startTVScrabbleRound(data); return; }
                 if (data.mode === "wortraten") { startTVWortratenRound(data); return; }
@@ -1362,12 +1430,12 @@
         async function nextTVQuestion() {
             stopTVAutoAdvance();
             stoppeTVRundenTimer();
-            const docSnap = await tvGameRef.get();
+            const docSnap = await tvStand();
             const data = docSnap.data();
             if (Array.isArray(data.questions) && data.questions.length) tvQuestions = data.questions;
             let nextIndex = (data.currentQuestionIndex || 0) + 1;
             if (nextIndex >= tvQuestions.length) {
-                await tvGameRef.update({ status: "finished" });
+                await tvSchreib(tvGameRef.update({ status: "finished" }));
                 showTVHostPodium(data.players);
             } else {
                 let playersData = data.players;
@@ -1376,7 +1444,7 @@
                     playersData[k].lastAnswer = null;
                 });
                 isResolving = false;
-                await tvGameRef.update(tvPunkteUpdate(
+                await tvSchreib(tvGameRef.update(tvPunkteUpdate(
                     playersData,
                     ["hasAnswered", "lastAnswer"],
                     {
@@ -1386,8 +1454,9 @@
                         correctAnswer: tvQuestions[nextIndex].correct,
                         answerCount: tvQuestions[nextIndex].answers.length
                     }
-                ));
-                showTVHostQuestion(nextIndex);
+                )));
+                // Der Lauscher hat die Frage evtl. schon gezeigt - nicht noch einmal von vorn
+                if (String(window._tvHostRenderKey || "").indexOf("q:" + nextIndex + ":") !== 0) showTVHostQuestion(nextIndex);
             }
         }
 
@@ -1532,7 +1601,7 @@
         async function restartTVGame() {
             if (!tvGameRef) return;
             try {
-                const snap = await tvGameRef.get();
+                const snap = await tvStand();
                 if (!snap.exists) {
                     // Lobby-Dokument ist weg (z.B. Verbindungsaussetzer). Statt in einer
                     // toten Siegerehrung hängen zu bleiben: sauber zurück zum
@@ -1581,7 +1650,7 @@
                         players: playersData
                     });
                     // Sofort starten
-                    const data = (await tvGameRef.get()).data();
+                    const data = (await tvStand()).data();
                     startTVScrabbleRound(data);
                     showToast("Wort-Duell gestartet! 🔤");
                     return;
@@ -1606,7 +1675,7 @@
                         usedWords: [],
                         players: playersData
                     });
-                    const data = (await tvGameRef.get()).data();
+                    const data = (await tvStand()).data();
                     startTVWortratenRound(data);
                     showToast("Wort-Rätsel gestartet! 🧩");
                     return;
@@ -1686,7 +1755,7 @@
                     return;
                 }
                 try {
-                    const snap = await tvGameRef.get();
+                    const snap = await tvStand();
                     const frisch = snap.exists ? snap.data() : null;
                     if (!frisch || frisch.status !== "playing" || frisch.showAnswer) {
                         stopTVActionMode();
@@ -1905,6 +1974,7 @@
         }
 
         let tvWrTurnTimerId = null;
+        let tvWrZug = 0;
         let tvWrAutoAdvanceId = null;
         let tvWrTimerKey = "";
         let tvWrLastFlashKey = "";
@@ -1915,6 +1985,7 @@
         }
 
         function startTVWrTurnTimer(data) {
+            tvWrZug = data.wrTurnDeadline || 0;
             const deadline = data.wrTurnDeadline || (Date.now() + 25000);
             const key = "t:" + (data.turnIndex || 0) + ":" + deadline + ":" + (data.currentRound || 0);
             // Gleicher Zug → Timer nicht neu starten (sonst nie Ablauf)
@@ -1976,7 +2047,7 @@
 
         async function advanceTVWortraten() {
             if (!tvGameRef || !isTVHost) return;
-            const snap = await tvGameRef.get();
+            const snap = await tvStand();
             if (!snap.exists) return;
             const data = snap.data();
             if (data.mode !== "wortraten" || !data.roundOver) return;
@@ -2031,12 +2102,14 @@
         // hier keinen automatischen Zug-Timer gibt.
         async function skipTVWortratenTurn() {
             if (!tvGameRef || !isTVHost) return;
+            const zug = tvWrZug;   // nur diesen einen Zug, auch wenn es hakt
             try {
-                await db.runTransaction(async (txn) => {
+                await tvTxn(async (txn) => {
                     const snap = await txn.get(tvGameRef);
                     if (!snap.exists) return;
                     const data = snap.data();
                     if (data.status !== "playing" || data.mode !== "wortraten" || data.roundOver) return;
+                    if (zug && data.wrTurnDeadline && data.wrTurnDeadline !== zug) return;
                     const order = tvWrActiveOrder(data);
                     if (!order.length) return;
                     const cur = tvWrDranIndex(data, order);
@@ -2077,7 +2150,7 @@
         async function revealTVWortratenWord() {
             if (!tvGameRef || !isTVHost) return;
             try {
-                await db.runTransaction(async (txn) => {
+                await tvTxn(async (txn) => {
                     const snap = await txn.get(tvGameRef);
                     if (!snap.exists) return;
                     const data = snap.data();
@@ -2127,7 +2200,7 @@
                 // jeder jederzeit - jeder Fehlversuch zaehlte aber auf das
                 // gemeinsame Fehlerkonto, also konnte ein Kind die Runde fuer alle
                 // beenden, ohne je an der Reihe gewesen zu sein.
-                const vorabSnap = await tvGameRef.get();
+                const vorabSnap = await tvStand();
                 const vorab = vorabSnap.exists ? vorabSnap.data() : null;
                 if (vorab && !vorab.roundOver) {
                     const ordn = tvWrActiveOrder(vorab);
@@ -2147,7 +2220,7 @@
                         ts: Date.now()
                     }
                 }).catch(function () {});
-                await db.runTransaction(async (txn) => {
+                await tvTxn(async (txn) => {
                     const snap = await txn.get(tvGameRef);
                     if (!snap.exists) return;
                     const data = snap.data();
@@ -2193,7 +2266,7 @@
                         if (roundOver) update.wrTurnDeadline = null;
                         txn.update(tvGameRef, update);
                     }
-                });
+                }, true);
             } catch (e) {
                 handleError("submitTVWrSolveWord", e, "Wort konnte nicht geprüft werden.");
             }
@@ -2203,7 +2276,7 @@
             if (!tvGameRef || !letter) return;
             if (typeof SFX !== "undefined" && SFX.tap) { try { SFX.tap(); } catch (e) { /* */ } }
             try {
-                await db.runTransaction(async (txn) => {
+                await tvTxn(async (txn) => {
                     const snap = await txn.get(tvGameRef);
                     if (!snap.exists) return;
                     const data = snap.data();
@@ -2357,7 +2430,7 @@
 
             stopTVActionMode(); // Timer stoppen, Runde ist vorbei!
 
-            tvGameRef.get().then(doc => revealTVScrabbleRound(doc.data()));
+            tvStand().then(doc => revealTVScrabbleRound(doc.data())).catch(() => { isResolving = false; });
         }
 
         async function revealTVScrabbleRound(data) {
@@ -2507,7 +2580,7 @@
             // Hintergrund weiter und feuert kurz nach diesem Klick nochmal -
             // das ueberspringt dann die naechste Runde komplett.
             stopTVAutoAdvance();
-            tvGameRef.get().then(doc => startTVScrabbleRound(doc.data()));
+            return tvStand().then(doc => startTVScrabbleRound(doc.data()));
         }
 
         // QR-/Link-Beitritt (?tv=CODE): Der Code wird beim Laden in
@@ -2587,7 +2660,7 @@
             }
 
             try {
-                const docSnap = await lobbyRef.get();
+                const docSnap = await ldMitLimit(lobbyRef.get(), 12000);
                 if (!docSnap.exists) return showToast("Aktuell ist keine Lobby offen!", "error");
                 const lobbyData = docSnap.data() || {};
                 const st = lobbyData.status;
@@ -2645,7 +2718,9 @@
 
                 setTVPlayerPlayHTML(`<div class="glass-card-glow p-12 text-center mt-12" style="border-color:rgba(16,185,129,0.15);"><div class="text-8xl mb-6 animate-bounce">🙌</div><h2 class="text-3xl font-black text-emerald-400 mb-4">Du bist drin!</h2><p class="text-lg text-white font-bold">Gleich geht's los. Schau auf den Fernseher!</p></div>`);
 
+                tvLauschen = () => {
                 if (tvUnsubscribe) { try { tvUnsubscribe(); } catch (e) { } tvUnsubscribe = null; }
+                if (!tvGameRef) return;
                 tvUnsubscribe = tvGameRef.onSnapshot((doc) => {
                     if (isTVHost) return;
                     if (!doc.exists) {
@@ -2933,7 +3008,9 @@
                         }
                         setTVPlayerPlayHTML(`<div class="glass-card-glow p-10 text-center mt-12" style="border-color:rgba(245,158,11,0.15);"><div class="text-7xl mb-4">🏆</div><h2 class="text-3xl font-black text-yellow-400 mb-3">Spiel beendet!</h2><p class="text-xl text-white font-bold bg-white/5 p-4 rounded-xl inline-block">+ ${myData.score || 0} Coins verdient!</p><div class="mt-8 p-4 bg-white/5 border border-indigo-800/30 rounded-2xl"><div class="text-4xl mb-2 animate-pulse">⏳</div><p class="text-indigo-300 font-black">Du bleibst dabei!</p><p class="text-xs text-gray-400 mt-1">Sobald am Fernseher eine neue Runde startet, geht es hier automatisch weiter.</p></div><button onclick="leaveTVGame()" class="mt-6 btn-secondary w-full text-center text-sm">Doch beenden & zurück ins Menü</button></div>`);
                     }
-                });
+                }, tvLauscherFehler);
+                };
+                tvLauschen();
             } catch (error) { handleError("joinTVGame", error, "Beitreten hat nicht geklappt."); }
         }
 
@@ -3041,7 +3118,7 @@
             setTVPlayerPlayHTML(`<div class="bg-gray-800 h-[68vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-6xl mb-6 animate-spin">⏳</div><h2 class="text-2xl font-black text-amber-400 mb-3">Prüfe Wort…</h2></div>`);
             let data = {};
             try {
-                const snap = await tvGameRef.get();
+                const snap = await tvStand();
                 data = snap.exists ? snap.data() : {};
             } catch (e) { data = {}; }
             if ((data.players || {})[activePlayerKey] && data.players[activePlayerKey].hasAnswered) return;
@@ -3077,11 +3154,11 @@
         async function submitTVAnswer(ansIndex) {
             tvPlayerRenderReset();
             setTVPlayerPlayHTML(`<div class="bg-gray-800 h-[68vh] rounded-3xl flex flex-col items-center justify-center p-8 text-center text-white shadow-inner"><div class="text-8xl mb-8 animate-spin">⏳</div><h2 class="text-3xl font-black text-indigo-400 mb-4">Eingeloggt!</h2><p class="text-lg font-bold text-gray-400">Schau auf den Fernseher...</p></div>`);
-            await tvGameRef.update({
+            await tvSchreib(tvGameRef.update({
                 [`players.${activePlayerKey}.hasAnswered`]: true,
                 [`players.${activePlayerKey}.lastAnswer`]: ansIndex,
                 [`players.${activePlayerKey}.answeredAt`]: Date.now()
-            });
+            }));
         }
 
         async function leaveTVGame(force) {
@@ -3159,3 +3236,22 @@
             } catch (e) { /* Lobby evtl. schon weg */ }
         }
 
+        // Jeder Schritt läuft nur einmal gleichzeitig: Wer beim Hänger mehrfach
+        // auf „Weiter“ tippt, überspringt sonst danach eine Frage.
+        function tvEinmal(name, fn) {
+            let laeuft = false;
+            return async function () {
+                if (laeuft) return;
+                laeuft = true;
+                try { return await fn.apply(this, arguments); }
+                catch (e) { if (tvGameRef) handleError(name, e, "Das hat nicht geklappt – bitte noch einmal tippen."); }
+                finally { laeuft = false; }
+            };
+        }
+        nextTVQuestion = tvEinmal("nextTVQuestion", nextTVQuestion);
+        nextTVScrabbleRound = tvEinmal("nextTVScrabbleRound", nextTVScrabbleRound);
+        startTVGameLoop = tvEinmal("startTVGameLoop", startTVGameLoop);
+        advanceTVWortraten = tvEinmal("advanceTVWortraten", advanceTVWortraten);
+        tvTeamsUmschalten = tvEinmal("tvTeamsUmschalten", tvTeamsUmschalten);
+        tvTeamWechsel = tvEinmal("tvTeamWechsel", tvTeamWechsel);
+        tvFairUmschalten = tvEinmal("tvFairUmschalten", tvFairUmschalten);

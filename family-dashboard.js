@@ -4038,13 +4038,38 @@ auth.createUserWithEmailAndPassword(e, p)
         window.gastAufgabeOeffnen = gastAufgabeOeffnen;
         window.kontoStattGast = kontoStattGast;
 
+        // Eltern-Sperre vor dem Teilen aus dem Kinderbereich: fragt jedes Mal
+        // die Eltern-PIN ab. true = freigegeben.
+        async function elternFreigabeTeilen() {
+            if (!currentParentUser || currentParentUser.isAnonymous) {
+                showToast("Teilen geht nur mit einem Familienkonto.", "info");
+                return false;
+            }
+            if (!adminPin) {
+                showToast("Zum Teilen erst in den Einstellungen eine Eltern-PIN festlegen.", "info");
+                return false;
+            }
+            const roh = await appPrompt("Zum Teilen bitte die Eltern-PIN eingeben.", {
+                titel: "Nur für Eltern", icon: "🔒",
+                passwort: true, maxLen: 12, platzhalter: "Eltern-PIN", okText: "Teilen"
+            });
+            if (roh === null || roh === undefined) return false;
+            if (cleanInput(roh, 12) !== adminPin) {
+                showToast("Die PIN stimmt nicht.", "error", "pin");
+                return false;
+            }
+            return true;
+        }
+        window.elternFreigabeTeilen = elternFreigabeTeilen;
+
         // Teilen aus der Lektion heraus (an Freunde) - nur ein Link, keine Daten.
-        function teileLektion() {
+        async function teileLektion() {
             if (typeof currentLektion === "undefined" || !currentLektion || !currentLektion.data) return;
             const d = currentLektion.data;
             const k = (typeof KURSE !== "undefined") ? KURSE.find(z => z.id === d.kurs) : null;
             const link = location.origin + location.pathname + "?aufgabe=L." + d.id;
             const text = `📚 Lern mit mir auf EduPlay Hub!\n${d.icon || "📘"} ${d.title}${k ? " (Klasse " + k.grade + ")" : ""}\n👉 ${link}`;
+            if (!(await elternFreigabeTeilen())) return;
             if (navigator.share) navigator.share({ text: text }).catch(() => { });
             else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
         }

@@ -1275,9 +1275,13 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
         if (O.rvTimer) { clearInterval(O.rvTimer); O.rvTimer = null; }
         O.rvSchritt = 999; O.letztesHtml = ""; if (O.data) renderLeiter(O.data);
     }
-    function teilen(code) {
+    async function teilen(code) {
         const link = joinLink(code), text = "Spiel mit bei Stadt-Land-Fluss! Code " + code;
-        if (navigator.share) navigator.share({ title: "EduPlay Hub", text, url: link }).catch(() => { });
+        if (navigator.share) {
+            // Handy-Teilen-Menü nur mit Eltern-PIN; Code und QR gehen ohne.
+            if (typeof window.elternFreigabeTeilen !== "function" || !(await window.elternFreigabeTeilen())) return;
+            navigator.share({ title: "EduPlay Hub", text, url: link }).catch(() => { });
+        }
         else { try { navigator.clipboard.writeText(link); toast("Link kopiert!"); } catch (x) { } }
     }
 

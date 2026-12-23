@@ -969,9 +969,10 @@
         if (navigator.share) navigator.share({ text: text }).catch(function () { });
         else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
     }
-    function kopfHerausfordern() {
+    async function kopfHerausfordern() {
         if (!letzteRunde) return;
         const r = letzteRunde;
+        if (typeof window.elternFreigabeTeilen !== "function" || !(await window.elternFreigabeTeilen())) return;
         teilen("⚡ Ich habe " + r.richtig + " Aufgaben in 60 Sekunden geschafft (" + stufenTitel(r.stufe, r.reihe) + ")!\nSchaffst du mehr? 👉 "
             + linkFuer("blitz", r.stufe, r.reihe, r.richtig));
     }

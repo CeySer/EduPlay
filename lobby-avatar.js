@@ -526,11 +526,8 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
                 merkeLobby(code);
                 subscribeLiveDuel();
                 showToast("Lobby erstellt! Code: " + code);
-                // Einladung teilen (kein Chat – Link/Code)
-                // Aus der Spiel-Kachel: QR/Code stehen im Warteraum – kein Teilen-Fenster
-                if (!codedLobbyAusKachel) setTimeout(function () {
-                    if (typeof inviteFriends === "function") inviteFriends();
-                }, 400);
+                // Kein automatisches Teilen-Fenster: QR/Code stehen im Warteraum,
+                // Teilen über den Knopf (mit Eltern-PIN).
             } catch (e) {
                 handleError("createCodedLobby", e, "Die Lobby konnte nicht erstellt werden.");
             } finally {

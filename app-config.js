@@ -2925,7 +2925,7 @@ const geladen = _questionCounts[key] || 0;
             return base + "?join=" + encodeURIComponent(code);
         }
 
-        function inviteFriends(mode) {
+        async function inviteFriends(mode) {
             const code = getActiveInviteCode();
             const isTV = mode === "tv" || (!!window._activeTVCode && !document.getElementById("live-duel-lobby-code-wrap"));
             const link = buildInviteLink(code, isTV || (window._activeTVCode && code === window._activeTVCode) ? "tv" : "join");
@@ -2936,6 +2936,8 @@ const geladen = _questionCounts[key] || 0;
                 : `Hey! Lern mit mir auf EduPlay Hub 🚀\n${link}`;
             const shareData = { title: "EduPlay Hub", text, url: link };
             if (navigator.share) {
+                // Handy-Teilen-Menü nur mit Eltern-PIN; Code und QR gehen ohne.
+                if (typeof window.elternFreigabeTeilen !== "function" || !(await window.elternFreigabeTeilen())) return;
                 navigator.share(shareData).catch(() => { });
             } else {
                 const payload = text;

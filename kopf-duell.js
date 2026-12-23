@@ -777,7 +777,6 @@
             if (typeof merkeLobby === "function") merkeLobby(res.code);
             subscribeLiveDuel();
             showToast("Lobby erstellt! Code: " + res.code);
-            setTimeout(function () { if (typeof inviteFriends === "function") inviteFriends(); }, 400);
         } catch (er) {
             handleError("kopfDuellCode", er, "Die Lobby konnte nicht erstellt werden.");
         } finally {

@@ -75,9 +75,9 @@ service cloud.firestore {
     //  Live-Duelle. Nur der eigene Eltern-Account.
     // --------------------------------------------------------
     match /parents/{uid} {
-      // Eigentümer: alles. Entwickler: nur lesen (Nachzählen der Anmeldungen).
-      allow read: if istEigentuemer(uid) || istEntwickler();
-      allow write: if istEigentuemer(uid);
+      // Nur der Eigentümer – auch der Entwickler liest hier nicht mit
+      // (so steht es in der Datenschutzerklärung, Punkt 10).
+      allow read, write: if istEigentuemer(uid);
 
       // ----------------------------------------------------
       //  TV-LOBBY

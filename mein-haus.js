@@ -3153,8 +3153,9 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
                 const preis = KAT[id].preis; if (coins() < preis) { toastZeigen(`Dir fehlen noch ${preis - coins()} 🪙 – lern noch ein bisschen!`); return; }
                 if (preis) zahle(preis); D.besitz.push(id); kleiderGeben(id); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE");
             }
-            merke();
-            const o = { u: uidN++, id, x: sichtMitte() + (Math.random() - 0.5) * 160, y: H - 110, f: 0, look: Object.assign({}, L, { sitz: false }) };
+            const da = figurFinden(id); if (da) figurWeg(da);
+            const { auf, ...alt } = da ? da.o : {};
+            const o = { ...alt, u: uidN++, id, x: sichtMitte() + (Math.random() - 0.5) * 160, y: H - 110, f: 0, look: Object.assign({}, L, { sitz: false }) };
             grenzen(o); zimmer().dinge.push(o); $("mh-modal").innerHTML = ""; speichern(); zeichneZimmer(); sfx("coin");
             const el = elVon(o); if (el) { el.classList.add("plopp"); el.dataset.emo = "lacht"; setTimeout(() => { el.dataset.emo = "froh"; }, 1500); }
             sprechblase(o, "Danke für die tolle Frisur! 💇");
@@ -4170,6 +4171,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         D = d;
         // Schon gekaufte Figuren: ihre Kleidung gehört dem Kind auch
         d.besitz.forEach(id => { if (/^fig_/.test(id)) kleiderGeben(id); });
+        doppelteWeg();
     }
     let speichernT = 0;
     function speichern() {
@@ -4273,6 +4275,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 #view-haus .mh-korbdlg{max-width:min(620px,96vw)}
 #view-haus .mh-korbdlg .mh-korbliste{max-height:none;overflow:visible}
 #view-haus .mh-korbliste button{position:relative}
+#view-haus .mh-wo{font-size:10px;font-weight:700;line-height:1.15;background:#e8f0ff;border-radius:999px;padding:2px 7px;max-width:100%}#view-haus .mh-wo.hier{background:#d9f2df}
 #view-haus .mh-alle{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 10px;font-weight:700;cursor:pointer}#view-haus .mh-alle input{width:22px;height:22px;accent-color:#ffb300}
 #view-haus .mh-figtitel{font-weight:800;margin:8px 0 0;text-align:left}
 #view-haus .mh-figpreis{position:absolute;top:4px;right:4px;background:#ffcf3f;border:2px solid var(--mh-k);border-radius:999px;padding:0 5px;font-size:10px}
@@ -5210,6 +5213,40 @@ ${koepfe}
         gehNachbar(r, neu.u);
         return true;
     }
+    // ---------- Jede Figur gibt es nur einmal im ganzen Haus ----------
+    function figurFinden(id) {
+        for (const [r, z] of Object.entries(D.zimmer)) { const o = z.dinge.find(x => x.id === id); if (o) return { r, o }; }
+        const o = (D.korb || []).find(x => x.id === id); return o ? { korb: true, o } : null;
+    }
+    function figurWeg(f) {
+        const l = f.korb ? D.korb : D.zimmer[f.r].dinge; l.splice(l.indexOf(f.o), 1);
+        verlauf = verlauf.filter(v => v.raum !== f.r && v.raum !== raum); undoKnopf();   // Rückgängig würde sie sonst verdoppeln
+    }
+    function hinscrollen(o) { const h = $("mh-haus"), b = $("mh-buehne"); if (h && b) h.scrollTo({ left: o.x / W * b.offsetWidth - h.clientWidth / 2, behavior: "smooth" }); }
+    // Figur aus einem anderen Raum oder dem Korb hierher holen – mit Kleidung und Ding in der Hand
+    function figurHolen(id) {
+        const f = figurFinden(id); if (!f) return false;
+        if (f.r === raum) { auswahl = f.o.u; markiere(); werkzeug(); hinscrollen(f.o); sprechblase(f.o, "Ich bin doch schon hier! 👋"); sfx("tap"); return true; }
+        figurWeg(f);
+        const { auf, ...rest } = f.o, n = Object.assign(rest, { u: uidN++, x: sichtMitte() + (Math.random() - 0.5) * 80, y: H - 60 });
+        grenzen(n); zimmer().dinge.push(n); auswahl = n.u;
+        const el = objEl(n); el.classList.add("plopp"); $("mh-buehne").appendChild(el);
+        markiere(); werkzeug(); korbZeichnen(); tuerKey = ""; speichern(); sfx("coin"); sprechblase(n, "Da bin ich! 👋");
+        return true;
+    }
+    // Alte Doppelte wegräumen (eine bleibt, am liebsten die angezogene)
+    function doppelteWeg() {
+        const alle = {};
+        for (const z of Object.values(D.zimmer)) for (const o of z.dinge) if (KAT[o.id] && KAT[o.id].figur) (alle[o.id] = alle[o.id] || []).push([z.dinge, o, true]);
+        for (const o of D.korb || []) if (KAT[o.id] && KAT[o.id].figur) (alle[o.id] = alle[o.id] || []).push([D.korb, o, false]);
+        for (const l of Object.values(alle)) {
+            if (l.length < 2) continue;
+            const bleibt = l.find(e => e[1].look && e[2]) || l.find(e => e[2]) || l[0];
+            for (const e of l) { if (e === bleibt) continue;
+                const [liste, o, imRaum] = e; liste.splice(liste.indexOf(o), 1);
+                if (o.hand && KAT[o.hand.id]) { if (imRaum) { const n = Object.assign({}, o.hand, { u: uidN++, x: o.x, y: Math.max(BODEN + 60, o.y) }); grenzen(n); liste.push(n); } else if (!bleibt[1].hand) bleibt[1].hand = o.hand; } }
+        }
+    }
     // 🚪 Figur (oder alle) in einen anderen Raum mitnehmen
     function raumFuerFigur() {
         const o = zimmer().dinge.find(x => x.u === auswahl); if (!o || !KAT[o.id].figur) return;
@@ -5236,7 +5273,7 @@ ${ziele.length ? `<div class="mh-zimmer">${ziele.map(r => `<button class="mh-zka
         const karte = (inner, attr, name, unten) => `<button ${attr}><svg viewBox="-16 -10 152 250" xmlns="http://www.w3.org/2000/svg">${inner}</svg><span>${name}</span>${unten || ""}</button>`;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-korbdlg"><h3>🧒 Figuren</h3>
 ${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><div class="mh-korbliste">${l.map((it, i) => karte(figurInner(lookVon(it), "froh"), `data-k="${i}" aria-label="Figur rausholen"`, "")).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle aus dem Korb holen</button>` : ""}` : ""}
-${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Erwachsene"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.set ? "set" : k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id); return karte(figurInner(k.ich ? ichLook() : k.figur, "froh"), `data-f="${k.id}" aria-label="Figur"`, k.set || k.ich ? k.name : "", hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen stellt die Figur ins Zimmer. Kaufst du eine Figur, gehört dir auch ihre Kleidung – alle Figuren und dein Avatar können sie anziehen.</p>
+${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Erwachsene"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.set ? "set" : k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id), f = figurFinden(k.id), fr = f && f.r && RAEUME.find(x => x.id === f.r); return karte(figurInner(f ? Object.assign(lookVon(f.o), { sitz: false, liegt: false }) : k.ich ? ichLook() : Object.assign({}, k.figur, k.fest ? {} : (D.figLook || {})[k.id]), "froh"), `data-f="${k.id}" aria-label="Figur"`, k.set || k.ich ? k.name : "", f ? `<small class="mh-wo${f.r === raum ? " hier" : ""}">${f.korb ? "🧺 Korb" : f.r === raum ? "✓ Hier" : fr ? fr.icon + " " + fr.name : ""}</small>` : hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen holt die Figur in dieses Zimmer. Jede gibt es nur einmal – unter dem Bild steht, wo sie gerade ist. Kaufst du eine Figur, gehört dir auch ihre Kleidung – alle Figuren und dein Avatar können sie anziehen.</p>
 <p class="mh-figtipp">So kommt eine Figur in ein anderes Zimmer: antippen und 🚪 wählen. Oder zieh sie an den Rand auf den Durchgang oder in den 🧺 Korb unten links.<br>Auf Sofa, Stuhl oder Bett gezogen setzt oder legt sie sich hin. Kleine Dinge nimmt sie in die Hand: einfach auf die Figur ziehen und dann antippen!</p>
 <button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
         const raus = (idx) => {
@@ -6045,7 +6082,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     function undoKnopf() { const b = $("mh-undo"); if (b) b.classList.toggle("leer", !verlauf.length); }
     function rueckgaengig() {
         const v = verlauf.pop(); undoKnopf(); if (!v) return;
-        D.zimmer[v.raum] = JSON.parse(v.z); auswahl = null;
+        D.zimmer[v.raum] = JSON.parse(v.z); auswahl = null; doppelteWeg();
         if (v.raum !== raum) { raum = v.raum; zeichneRaeume(); zeichneZimmer(); zeichnePanel(); mitte(); } else zeichneZimmer();
         speichern(); sfx("tap");
     }
@@ -6067,16 +6104,18 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     }
     function einpacken() {
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === auswahl); if (i < 0) return;
-        merke(); const weg = z.dinge.splice(i, 1)[0]; if (weg.hand) { legHin(weg, weg.hand); delete weg.hand; } z.dinge.forEach(x => { if (x.auf && x.auf.u === weg.u) { delete x.auf; x.y = Math.min(H - 6, weg.y + 14); } }); auswahl = null; sfx("tap");
+        merke(); const weg = z.dinge.splice(i, 1)[0]; if (KAT[weg.id].figur && weg.look) { D.figLook = D.figLook || {}; D.figLook[weg.id] = weg.look; } if (weg.hand) { legHin(weg, weg.hand); delete weg.hand; } z.dinge.forEach(x => { if (x.auf && x.auf.u === weg.u) { delete x.auf; x.y = Math.min(H - 6, weg.y + 14); } }); auswahl = null; sfx("tap");
         if (weg && weg.c && /^pr_/.test(weg.id) && !(LADENLISTE.find(l => l.produkt === produktTeile(weg.c)[0]) || {}).draussen) { if (inVitrine(weg.c)) meldung("😋 Die Vitrine war voll – das älteste Stück ist weg!"); else meldung("🏪 Zurück in der Vitrine vom Laden"); }
         speichern(); zeichneZimmer();
     }
     function hinstellen(id) {
         const k = KAT[id]; if (!k) return;
+        if (k.figur && figurHolen(id)) return;
         if (k.draussen && !(TAPETEN.find(t => t.id === zimmer().tapete) || {}).ohneLeiste) { sfx("tap"); meldung("🎆 " + k.name + " geht nur draußen – stell es im Garten auf!"); return; }
         merke();
         const y = k.kat === "decke" ? k.h : k.kat === "wand" ? 300 : k.kat === "teppich" ? H - 40 : k.kat === "deko" ? H - 120 : H - 70;
         const o = { u: uidN++, id, x: sichtMitte() + (Math.random() - 0.5) * 80, y, f: 0 };
+        if (k.figur && D.figLook && D.figLook[id]) o.look = Object.assign({}, D.figLook[id]);
         grenzen(o); zimmer().dinge.push(o); auswahl = o.u;
         const el = objEl(o); el.classList.add("plopp"); $("mh-buehne").appendChild(el);
         markiere(); werkzeug(); sfx("coin"); speichern();

@@ -1,4 +1,4 @@
-// Fun · spass_dinosaurier (60 Fragen)
+// Fun · spass_dinosaurier (90 Fragen)
 const SPASS_DINOSAURIER_QUESTIONS = [
   {
     "id": "din_001",
@@ -7,12 +7,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was bedeutet „Dinosaurier“ wörtlich ungefähr?",
     "answers": [
-      "Riesenreptil",
       "Schreckensechse",
-      "Urzeitdrache",
-      "Knochenwächter"
+      "Riesenreptil",
+      "Knochenwächter",
+      "Urzeitdrache"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Aus dem Griechischen: deinos + sauros."
@@ -24,13 +24,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "In welchem Erdzeitalter lebten die meisten bekannten Dinosaurier?",
     "answers": [
-      "Känozoikum",
-      "Mesozoikum",
-      "Paläozoikum",
-      "Holozän"
+      "Im Erdaltertum",
+      "Im Erdmittelalter",
+      "In der Eiszeit",
+      "In der Erdneuzeit"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Trias, Jura und Kreide gehören dazu."
   },
@@ -41,13 +41,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier hatte einen besonders langen Hals?",
     "answers": [
-      "T. rex",
       "Brachiosaurus",
+      "T. rex",
       "Velociraptor",
       "Stegosaurus"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Langhalsige Sauropoden wie Brachiosaurus."
   },
@@ -58,13 +58,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Wofür war der T. rex vor allem bekannt?",
     "answers": [
-      "Nur Pflanzenfresser",
-      "Als großer Fleischfresser",
-      "Als Flugsaurier",
-      "Als Meeresreptil"
+      "Als großes Meeresreptil",
+      "Als riesiger Fleischfresser",
+      "Als schneller Flugsaurier",
+      "Als riesiger Pflanzenfresser"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Tyrannosaurus rex war ein großer Theropode."
   },
@@ -75,13 +75,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welches Ereignis beendete die Dinosaurierzeit vor etwa 66 Mio. Jahren?",
     "answers": [
-      "Ein Meteoriteneinschlag",
-      "Eine sehr lange Eiszeit",
+      "Ein Absinken der Meere",
       "Eine weltweite Seuche",
-      "Ein Absinken der Meere"
+      "Ein Meteoriteneinschlag",
+      "Eine sehr lange Eiszeit"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Einschlag vor 66 Millionen Jahren hinterließ einen 180 Kilometer breiten Krater vor Mexiko."
   },
@@ -92,12 +92,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Waren Flugsaurier wie der Pteranodon echte Dinosaurier?",
     "answers": [
-      "Ja, es waren fliegende Dinosaurier",
-      "Nein, es waren frühe Vögel",
-      "Nein, sie waren eine eigene Gruppe von Flugreptilien",
-      "Nein, es waren Riesenfledermäuse"
+      "Nein, sie waren riesige Fledermäuse",
+      "Ja, sie waren fliegende Dinosaurier",
+      "Nein, sie waren die ersten Vögel",
+      "Nein, sie waren eigene Flugreptilien"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Flugsaurier waren enge Verwandte der Dinosaurier, gehörten aber nicht dazu."
@@ -109,13 +109,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier trug Knochenplatten auf dem Rücken?",
     "answers": [
-      "Triceratops",
+      "Diplodocus",
       "Stegosaurus",
-      "Ankylosaurus",
-      "Diplodocus"
+      "Triceratops",
+      "Ankylosaurus"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Stegosaurus hatte Rückenplatten."
   },
@@ -126,13 +126,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was frisst ein Herbivore?",
     "answers": [
-      "Pflanzen",
-      "Fleisch",
+      "Fische",
       "Insekten",
-      "Aas"
+      "Pflanzen",
+      "Fleisch"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Herbivor kommt vom lateinischen herba für Kraut. Der Brachiosaurus fraß täglich mehrere hundert Kilo Pflanzen."
   },
@@ -143,13 +143,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier hatte drei Hörner im Gesicht?",
     "answers": [
-      "Stegosaurus",
-      "Triceratops",
       "Spinosaurus",
-      "Allosaurus"
+      "Allosaurus",
+      "Stegosaurus",
+      "Triceratops"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Triceratops bedeutet „Dreihörngesicht“."
   },
@@ -160,13 +160,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was untersucht die Paläontologie vor allem?",
     "answers": [
-      "Sterne",
       "Fossilien",
-      "Wetter",
-      "Vulkane"
+      "Vulkane",
+      "Meteoriten",
+      "Mumien"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Fossilien und frühes Leben."
   },
@@ -177,10 +177,10 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher große Fleischfresser hatte ein Segel am Rücken?",
     "answers": [
-      "T. rex",
-      "Spinosaurus",
       "Velociraptor",
-      "Carnotaurus"
+      "Spinosaurus",
+      "Carnotaurus",
+      "T. rex"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -194,13 +194,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was ist ein Fossil typischerweise?",
     "answers": [
-      "Ein lebender Knochen",
-      "Versteinerte Reste",
-      "Ein Meteor",
-      "Ein Kristall"
+      "Ein seltener Edelstein",
+      "Ein besonders alter Baum",
+      "Ein versteinerter Rest",
+      "Ein Stück vom Meteor"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Erhaltene Reste früherer Lebewesen."
   },
@@ -211,12 +211,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Vogel gilt als bekannter früher Verwandter der Dinosaurier?",
     "answers": [
-      "Adler",
       "Archaeopteryx",
-      "Pinguin",
-      "Strauß"
+      "Quetzalcoatlus",
+      "Ichthyosaurus",
+      "Pteranodon"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Archaeopteryx zeigt Federn und Reptilmerkmale."
@@ -229,12 +229,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "question": "Was bedeutet „Theropode“ grob?",
     "answers": [
       "Schildträger",
-      "Raubfuß",
-      "Langhals",
-      "Panzerreptil"
+      "Langhalstier",
+      "Panzerreptil",
+      "Raubtierfuß"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Theropoden waren zweibeinige Fleischfresser."
   },
@@ -245,13 +245,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "In welchem Land wurden viele berühmte Funde in der „Bone Wars“-Zeit gemacht?",
     "answers": [
-      "Ägypten",
       "USA",
-      "Japan",
-      "Brasilien"
+      "Brasilien",
+      "Ägypten",
+      "Japan"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Im amerikanischen Westen des 19. Jh."
   },
@@ -262,12 +262,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Wie groß waren die Eier der riesigen Langhals-Dinosaurier ungefähr?",
     "answers": [
-      "So groß wie ein Auto",
-      "So groß wie ein Kühlschrank",
-      "Etwa so groß wie ein Fußball",
-      "So groß wie eine Badewanne"
+      "Etwa wie eine Badewanne",
+      "Etwa wie eine Walnuss",
+      "Etwa wie ein Kleinwagen",
+      "Etwa wie ein Fußball"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Größere Eier hätten eine zu dicke Schale gebraucht – die Babys wuchsen nach dem Schlüpfen dafür sehr schnell."
@@ -279,10 +279,10 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Ichthyosaurus?",
     "answers": [
-      "Ein Landsaurier",
+      "Ein Flugreptil",
       "Ein Meeresreptil",
-      "Ein Flugsaurier",
-      "Ein Säugetier"
+      "Ein Landraubtier",
+      "Ein Urzeitfisch"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -296,12 +296,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welches Material sind viele Knochenfossilien heute?",
     "answers": [
-      "Holz",
+      "Holzfasern",
+      "Kunstharz",
       "Mineralien",
-      "Kunststoff",
-      "Glasmasse"
+      "Kalter Lehm"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Organisches Material wurde mineralisiert."
@@ -313,13 +313,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier hatte ein keulenartiges Schwanzende?",
     "answers": [
-      "Stegosaurus",
       "Ankylosaurus",
-      "Diplodocus",
-      "Parasaurolophus"
+      "Stegosaurus",
+      "Parasaurolophus",
+      "Velociraptor"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Ankylosaurier hatten oft Schwanzkeulen."
   },
@@ -330,10 +330,10 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Plesiosaurus?",
     "answers": [
-      "Ein Vogel",
+      "Ein Urzeitwal",
       "Ein Meeresreptil",
-      "Ein Säugetier",
-      "Ein Insekt"
+      "Ein Riesenkrokodil",
+      "Ein Flugreptil"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -348,12 +348,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "question": "Welche Epoche lag vor dem Jura?",
     "answers": [
       "Kreide",
-      "Trias",
+      "Quartär",
       "Tertiär",
-      "Quartär"
+      "Trias"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Die Trias begann vor rund 250 Millionen Jahren. In ihr tauchten die ersten Dinosaurier überhaupt auf."
   },
@@ -364,13 +364,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was frisst ein Karnivore?",
     "answers": [
-      "Fleisch",
       "Pflanzen",
       "Algen",
+      "Fleisch",
       "Samen"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Karnivor kommt von caro, lateinisch für Fleisch. Der bekannteste ist der Tyrannosaurus rex."
   },
@@ -381,12 +381,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Sauropode war extrem lang?",
     "answers": [
-      "Velociraptor",
       "Diplodocus",
       "Triceratops",
-      "Stegosaurus"
+      "Stegosaurus",
+      "Velociraptor"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Diplodocus war sehr langgestreckt."
@@ -398,13 +398,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Warum ist Bernstein für Forscher oft so wertvoll?",
     "answers": [
-      "Wegen seines Metallglanzes",
-      "Weil er radioaktiv ist",
-      "Wegen eingeschlossener Insekten",
-      "Weil er magnetisch ist"
+      "Wegen seiner Magnetkraft",
+      "Wegen eingeschlossener Tiere",
+      "Wegen seiner Strahlung",
+      "Wegen seines Metallglanzes"
     ],
-    "correct": 2,
-    "difficulty": "mittel",
+    "correct": 1,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Bernstein ist versteinertes Baumharz – darin sind manchmal Insekten seit Millionen Jahren perfekt erhalten."
   },
@@ -416,11 +416,11 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "question": "Auf welchem Kontinent liegt die Wüste Gobi, in der viele Dinosaurier-Fossilien gefunden wurden?",
     "answers": [
       "Europa",
-      "Asien",
+      "Australien",
       "Antarktis",
-      "Australien"
+      "Asien"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die mongolische Gobi ist berühmt."
@@ -432,13 +432,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Mosasaurus?",
     "answers": [
-      "Ein Landsaurier",
+      "Ein Flugsaurier",
+      "Ein Urzeitvogel",
       "Ein Meeresreptil",
-      "Ein Vogel",
-      "Ein Säuger"
+      "Ein Landsaurier"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Große Meeresreptilien der Kreide."
   },
@@ -449,12 +449,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier hatte einen auffälligen Kopfkamm?",
     "answers": [
-      "T. rex",
+      "Pachycephalosaurus",
+      "Ankylosaurus",
       "Parasaurolophus",
-      "Stegosaurus",
-      "Ankylosaurus"
+      "Brachiosaurus"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Hadrosaurier mit Röhrenkamm."
@@ -466,13 +466,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was misst man mit der Radiometrie an Gesteinen oft?",
     "answers": [
-      "Farbe",
-      "Alter",
       "Geschmack",
+      "Alter",
+      "Farbe",
       "Härte"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Absolute Altersbestimmung."
   },
@@ -483,13 +483,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier ist für winzige Arme bekannt?",
     "answers": [
-      "Brachiosaurus",
-      "T. rex",
+      "Iguanodon",
+      "Triceratops",
       "Diplodocus",
-      "Triceratops"
+      "T. rex"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "T. rex hatte relativ kurze Arme."
   },
@@ -500,13 +500,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Dimetrodon?",
     "answers": [
-      "Ein Dinosaurier mit Segel",
-      "Ein früher Verwandter der Säugetiere",
-      "Ein früher Flugsaurier",
-      "Ein Urzeit-Krokodil"
+      "Ein Verwandter der Säugetiere",
+      "Ein früher kleiner Flugsaurier",
+      "Ein Krokodil aus der Urzeit",
+      "Ein Dinosaurier mit Rückensegel"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Das Tier mit dem Rückensegel lebte noch vor den Dinosauriern – und war mit uns Säugetieren näher verwandt als mit ihnen."
   },
@@ -517,12 +517,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welche Feder-Funde zeigen Verwandtschaft zu Vögeln?",
     "answers": [
-      "Gefiederte Theropoden",
-      "Versteinerte Fußspuren",
-      "Eierschalen aus Nestern",
-      "Abgebrochene Zähne"
+      "Gefiederte Krokodile",
+      "Gefiederte Fischsaurier",
+      "Gefiederte Schildkröten",
+      "Gefiederte Theropoden"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "In China wurden ganze Dinosaurier mit Federabdrücken gefunden. Vögel gelten heute als lebende Dinosaurier."
@@ -534,13 +534,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was ist ein Coprolith?",
     "answers": [
-      "Ein Zahn",
+      "Versteinertes Ei",
+      "Versteinerter Zahn",
       "Versteinerter Kot",
-      "Ein Ei",
-      "Ein Fußabdruck"
+      "Versteinertes Blatt"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Fossiler Kot gibt Hinweise zur Nahrung."
   },
@@ -551,13 +551,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Zeitraum folgte auf die Kreide?",
     "answers": [
-      "Jura",
       "Paläogen",
+      "Jura",
       "Trias",
       "Karbon"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Nach der Kreide begann das Känozoikum."
   },
@@ -568,10 +568,10 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Pteranodon?",
     "answers": [
-      "Ein Landsaurier",
-      "Ein Flugsaurier",
       "Ein Fischsaurier",
-      "Ein Säuger"
+      "Ein Flugsaurier",
+      "Ein Raubsaurier",
+      "Ein Landsaurier"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -585,13 +585,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Lebten Menschen und Dinosaurier zur gleichen Zeit?",
     "answers": [
-      "Ja, Steinzeitmenschen jagten sie",
+      "Nein, dazwischen liegt sehr viel Zeit",
+      "Ja, aber nur in Nordamerika",
       "Ja, für ein paar tausend Jahre",
-      "Nein, dazwischen liegen über 60 Millionen Jahre",
-      "Ja, aber nur in Amerika"
+      "Ja, Steinzeitmenschen jagten sie"
     ],
-    "correct": 2,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die ersten Menschen gab es erst vor wenigen Millionen Jahren – lange nach dem Aussterben der Dinosaurier."
   },
@@ -602,13 +602,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was bedeutet „extinkt“?",
     "answers": [
-      "Sehr groß",
+      "Ausgetrocknet",
       "Ausgestorben",
-      "Sehr schnell",
-      "Sehr alt"
+      "Ausgewachsen",
+      "Ausgewandert"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Nicht mehr lebend vorkommend."
   },
@@ -620,12 +620,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "question": "Welcher Fundort ist in Deutschland berühmt für Urvögel?",
     "answers": [
       "Harz",
-      "Solnhofen",
       "Schwarzwald",
+      "Solnhofen",
       "Eifel"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Im Solnhofener Plattenkalk in Bayern wurde der Archaeopteryx gefunden – das bekannteste Bindeglied zwischen Dinosaurier und Vogel."
   },
@@ -636,12 +636,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Allosaurus?",
     "answers": [
-      "Pflanzenfresser",
-      "Großer Raubsaurier",
-      "Flugsaurier",
-      "Meeresreptil"
+      "Ein Meeresreptil",
+      "Ein Pflanzenfresser",
+      "Ein Flugsaurier",
+      "Ein Raubsaurier"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Allosaurus lebte im Jura, wurde etwa neun Meter lang und jagte auf zwei Beinen."
@@ -653,12 +653,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welche Struktur schützt Ankylosaurier am Körper?",
     "answers": [
-      "Federn",
-      "Knochenpanzer",
-      "Weiche Schuppen",
-      "Fell"
+      "Ein Knochenpanzer",
+      "Ein Federkleid",
+      "Eine Fettschicht",
+      "Ein dickes Fell"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Knochenplatten lagen wie ein Pflaster auf dem Rücken. Manche Arten hatten zusätzlich eine Keule am Schwanzende."
@@ -670,13 +670,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was ist die „K/Pg-Grenze“?",
     "answers": [
-      "Ein Fluss",
-      "Kreide-Paläogen-Grenze",
-      "Ein Gebirge",
-      "Ein Mondkrater"
+      "Grenze zwischen zwei Urkontinenten",
+      "Grenze zwischen Kreide und Paläogen",
+      "Grenze zwischen Trias und Jura",
+      "Grenze zwischen Erdkruste und Mantel"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Markiert das Massenaussterben."
   },
@@ -687,13 +687,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Wie brachten Dinosaurier ihren Nachwuchs zur Welt?",
     "answers": [
-      "Sie legten Eier in Nestern",
-      "Sie brachten lebende Junge zur Welt",
+      "Sie trugen Junge im Beutel",
       "Sie legten Eier ins Wasser",
-      "Sie trugen die Jungen im Beutel"
+      "Sie säugten Junge in Höhlen",
+      "Sie legten Eier in Nester"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Gefundene Nester zeigen kreisförmig gelegte Eier. Manche Arten bewachten das Gelege wie heutige Vögel."
   },
@@ -704,13 +704,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Quetzalcoatlus?",
     "answers": [
-      "Ein Landsaurier",
-      "Ein großer Flugsaurier",
-      "Ein Fisch",
-      "Ein Säuger"
+      "Ein riesiger Fischsaurier",
+      "Ein riesiger Urzeitvogel",
+      "Ein riesiger Flugsaurier",
+      "Ein riesiger Landsaurier"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Einer der größten Flugsaurier."
   },
@@ -721,13 +721,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Zahn-Typ passt zu Fleischfressern eher?",
     "answers": [
+      "Breite Kauplatten",
       "Scharfe spitze Zähne",
       "Flache Mahlzähne",
-      "Breite Kauplatten",
-      "Gebogene Stoßzähne"
+      "Lange Schneidezähne"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 1,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Fleischfresser brauchen Zähne zum Zerreißen. Pflanzenfresser mahlen mit flachen Zähnen – der Unterschied ist am Fossil sofort erkennbar."
   },
@@ -738,12 +738,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Iguanodon?",
     "answers": [
-      "Nur Fleischfresser",
-      "Pflanzenfresser",
-      "Flugsaurier",
-      "Meeresreptil"
+      "Ein Meeresreptil",
+      "Ein Fleischfresser",
+      "Ein Pflanzenfresser",
+      "Ein Flugsaurier"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Früher bekannter Ornithopode."
@@ -756,12 +756,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "question": "Welche Methode datiert Schichten relativ zueinander?",
     "answers": [
       "Die Stratigraphie",
-      "Die Radiometrie",
+      "Die Magnetfeldmessung",
       "Die DNA-Analyse",
-      "Die Magnetfeldmessung"
+      "Die Radiometrie"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Untere Gesteinsschichten sind älter als obere. Das gibt die Reihenfolge – das genaue Alter liefert erst die Radiometrie."
   },
@@ -772,12 +772,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier hatte Sichelkrallen an den Füßen?",
     "answers": [
-      "Brachiosaurus",
-      "Velociraptor",
+      "Triceratops",
       "Stegosaurus",
-      "Triceratops"
+      "Brachiosaurus",
+      "Velociraptor"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Dromaeosaurier mit Sichelkralle."
@@ -789,13 +789,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was war der Meganeura?",
     "answers": [
-      "Ein kleiner Raubsaurier",
-      "Eine Riesenlibelle",
+      "Ein Riesenkrebs",
       "Ein Urzeit-Säugetier",
-      "Ein Riesenkrebs"
+      "Ein kleiner Raubsaurier",
+      "Eine Riesenlibelle"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Riesiges Insekt im Karbon."
   },
@@ -806,13 +806,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Kontinent war Teil von Gondwana?",
     "answers": [
-      "Südamerika",
       "Nordamerika",
-      "Grönland",
-      "Japan"
+      "Südamerika",
+      "Japan",
+      "Grönland"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 1,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Gondwana war der südliche Großkontinent aus Südamerika, Afrika, Indien, Australien und der Antarktis."
   },
@@ -823,12 +823,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was zeigt ein Fußabdruck-Fossil oft?",
     "answers": [
-      "Farbe des Fells",
-      "Bewegung und Größe",
-      "Stimme",
-      "Augenfarbe"
+      "Gang und Größe",
+      "Alter und Geschlecht",
+      "Farbe und Muster",
+      "Stimme und Gehör"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Spurenfossilien verraten Verhalten."
@@ -840,13 +840,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosauriername bedeutet „Dach-Echse“ ungefähr?",
     "answers": [
-      "Tyrannosaurus",
-      "Stegosaurus",
+      "Triceratops",
       "Velociraptor",
-      "Triceratops"
+      "Stegosaurus",
+      "Tyrannosaurus"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Stego- bezieht sich auf die Platten."
   },
@@ -857,12 +857,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Wie lang konnte ein Tyrannosaurus rex ungefähr werden?",
     "answers": [
-      "ca. 3 Meter",
       "ca. 30 Meter",
+      "ca. 12 Meter",
       "ca. 60 Meter",
-      "ca. 12 Meter"
+      "ca. 3 Meter"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Dazu wog er rund 8 Tonnen – mehr als ein großer Elefant."
@@ -874,13 +874,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier gehört zu den größten Landtieren aller Zeiten?",
     "answers": [
-      "Velociraptor",
       "Argentinosaurus",
+      "Velociraptor",
       "Stegosaurus",
       "Iguanodon"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der Langhals-Dinosaurier aus Südamerika war wohl über 30 Meter lang und so schwer wie mehr als zehn Elefanten."
   },
@@ -891,9 +891,9 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Triceratops hat am Kopf …",
     "answers": [
-      "einen knöchernen Helm",
-      "zwei lange Stoßzähne",
-      "Rückenplatten aus Knochen",
+      "einen Knochenhelm ohne Hörner",
+      "zwei Hörner und einen Höcker",
+      "ein Horn und zwei Stoßzähne",
       "drei Hörner und einen Kragen"
     ],
     "correct": 3,
@@ -908,12 +908,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Brachiosaurus fraß vor allem …",
     "answers": [
-      "Fleisch",
       "Fische",
       "Insekten",
-      "Pflanzen"
+      "Pflanzen",
+      "Fleisch"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Langhals-Pflanzenfresser."
@@ -925,13 +925,13 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Welcher Dinosaurier hatte einen dicken, gewölbten Knochenschädel wie einen Helm?",
     "answers": [
+      "Parasaurolophus",
       "Pachycephalosaurus",
-      "Diplodocus",
-      "Brachiosaurus",
-      "Velociraptor"
+      "Protoceratops",
+      "Pachyrhinosaurus"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 1,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Die Schädeldecke war bis zu 25 Zentimeter dick."
   },
@@ -942,12 +942,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Viele Forscher denken: Vögel stammen ab von …",
     "answers": [
-      "Flugsauriern",
-      "Urzeit-Eidechsen",
-      "frühen Säugetieren",
-      "Theropoden-Dinosauriern"
+      "Eidechsen der Urzeit",
+      "kleinen Flugsauriern",
+      "kleinen Raubdinosauriern",
+      "frühen Säugetieren"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Federn und Knochenmerkmale."
@@ -959,12 +959,12 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Wie nennt man Forscher, die Fossilien und Dinosaurier untersuchen?",
     "answers": [
-      "Archäologen",
       "Astronomen",
-      "Paläontologen",
-      "Meteorologen"
+      "Meteorologen",
+      "Archäologen",
+      "Paläontologen"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Archäologen erforschen dagegen die Spuren von Menschen – mit Dinosauriern haben sie nichts zu tun."
@@ -977,8 +977,8 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "question": "Welches heutige Tier ist ein Nachfahre der Dinosaurier?",
     "answers": [
       "Das Huhn",
-      "Die Eidechse",
       "Der Frosch",
+      "Die Eidechse",
       "Die Schlange"
     ],
     "correct": 0,
@@ -993,10 +993,10 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Was bedeutet der Name 'Tyrannosaurus rex'?",
     "answers": [
-      "Großer Zahnräuber",
-      "Schrecklicher Läufer",
-      "König der Tyrannen-Echsen",
-      "Donnernde Echse"
+      "Großer Räuber mit Zähnen",
+      "Donnernde Riesenechse",
+      "König der Tyrannenechsen",
+      "Schneller Jäger der Nacht"
     ],
     "correct": 2,
     "difficulty": "mittel",
@@ -1010,15 +1010,525 @@ const SPASS_DINOSAURIER_QUESTIONS = [
     "subject": "dinosaurier",
     "question": "Velociraptor war etwa so groß wie …",
     "answers": [
+      "eine Hausmaus",
+      "ein großes Pferd",
       "ein Elefant",
-      "ein Wal",
-      "ein Hochhaus",
       "ein großer Hund"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Filme machen ihn oft zu groß."
+  },
+  {
+    "id": "dinx_001",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Welcher Dinosaurier wird oft „König der Dinosaurier“ genannt?",
+    "answers": [
+      "T. rex",
+      "Triceratops",
+      "Stegosaurus",
+      "Brachiosaurus"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "„Rex“ ist das lateinische Wort für König."
+  },
+  {
+    "id": "dinx_002",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wo kann man echte Dinosaurierskelette anschauen?",
+    "answers": [
+      "Im Streichelzoo",
+      "Im Naturkundemuseum",
+      "Im Kunstmuseum",
+      "Im Planetarium"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "In Berlin steht zum Beispiel das riesige Skelett eines Giraffatitan."
+  },
+  {
+    "id": "dinx_003",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wie viele Beine benutzte ein T. rex zum Laufen?",
+    "answers": [
+      "Sechs",
+      "Zwei",
+      "Vier",
+      "Drei"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Seine kurzen Arme reichten nicht bis zum Boden."
+  },
+  {
+    "id": "dinx_004",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wo findet man Dinosaurierknochen meistens?",
+    "answers": [
+      "In alten Burgen",
+      "In hohlen Bäumen",
+      "Im Gletschereis",
+      "Im Gestein"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Schlamm und Sand deckten die Knochen zu und wurden über Millionen Jahre zu Stein."
+  },
+  {
+    "id": "dinx_005",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Womit legen Forscher zerbrechliche Fossilien vorsichtig frei?",
+    "answers": [
+      "Mit Hammer und Säge",
+      "Mit Rechen und Spaten",
+      "Mit Pinsel und Meißel",
+      "Mit Bagger und Schaufel"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Kurz vor dem Knochen wird nur noch ganz vorsichtig gearbeitet."
+  },
+  {
+    "id": "dinx_006",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wozu brauchte der Brachiosaurus seinen langen Hals?",
+    "answers": [
+      "Um an hohe Blätter zu kommen",
+      "Um andere Tiere zu schlagen",
+      "Um besser springen zu können",
+      "Um unter Wasser zu atmen"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Er konnte Blätter fressen, an die andere Pflanzenfresser nicht kamen."
+  },
+  {
+    "id": "dinx_007",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Welcher dieser Dinosaurier war ein Pflanzenfresser?",
+    "answers": [
+      "Triceratops",
+      "Spinosaurus",
+      "Allosaurus",
+      "Velociraptor"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Mit seinem Schnabel rupfte er zähe Pflanzen ab."
+  },
+  {
+    "id": "dinx_008",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Was sind Dinosaurier-Fährten?",
+    "answers": [
+      "Versteinerte Eierschalen",
+      "Versteinerte Zähne",
+      "Versteinerte Schwänze",
+      "Versteinerte Fußspuren"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Man findet sie auch in Deutschland, zum Beispiel in Münchehagen bei Hannover."
+  },
+  {
+    "id": "dinx_009",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Welche Farbe hatten die meisten Dinosaurier?",
+    "answers": [
+      "Sie waren alle grau",
+      "Das weiß man meist nicht",
+      "Sie waren alle braun",
+      "Sie waren alle grün"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Haut und Farbe versteinern nur sehr selten."
+  },
+  {
+    "id": "dinx_010",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Welche drei Abschnitte hat das Erdmittelalter?",
+    "answers": [
+      "Karbon, Perm, Trias",
+      "Jura, Kreide, Tertiär",
+      "Trias, Jura, Kreide",
+      "Devon, Karbon, Perm"
+    ],
+    "correct": 2,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Zusammen dauerten sie rund 186 Millionen Jahre."
+  },
+  {
+    "id": "dinx_011",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "In welchem Zeitabschnitt lebte der T. rex?",
+    "answers": [
+      "In der Kreidezeit",
+      "In der Jurazeit",
+      "In der Triaszeit",
+      "In der Eiszeit"
+    ],
+    "correct": 0,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Er lebte ganz am Ende, vor etwa 68 bis 66 Millionen Jahren."
+  },
+  {
+    "id": "dinx_012",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Was half großen Langhals-Dinosauriern, nicht zu schwer zu werden?",
+    "answers": [
+      "Muskeln ohne Fett",
+      "Knochen mit Luftkammern",
+      "Ein sehr dünner Panzer",
+      "Knochen aus Knorpel"
+    ],
+    "correct": 1,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Auch Vögel haben heute luftgefüllte Knochen."
+  },
+  {
+    "id": "dinx_013",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wo schlug vermutlich der Meteorit ein, der das Ende der Dinosaurier brachte?",
+    "answers": [
+      "In Sibirien",
+      "In Australien",
+      "In Mexiko",
+      "In Südafrika"
+    ],
+    "correct": 2,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Der Chicxulub-Krater auf der Halbinsel Yucatán ist etwa 180 km breit."
+  },
+  {
+    "id": "dinx_014",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Was konnte der Velociraptor nach heutigem Wissen am Körper haben?",
+    "answers": [
+      "Stacheln",
+      "Hornplatten",
+      "Dichtes Fell",
+      "Federn"
     ],
     "correct": 3,
     "difficulty": "mittel",
     "points": 10,
-    "explanation": "Filme machen ihn oft zu groß."
+    "explanation": "An einem Unterarmknochen fand man Ansatzstellen für Federn."
+  },
+  {
+    "id": "dinx_015",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wer lebte zeitlich am nächsten am T. rex?",
+    "answers": [
+      "Der Dilophosaurus",
+      "Der Plateosaurus",
+      "Der heutige Mensch",
+      "Der Stegosaurus"
+    ],
+    "correct": 2,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Zwischen Stegosaurus und T. rex liegen rund 80 Millionen Jahre, zwischen T. rex und uns 66."
+  },
+  {
+    "id": "dinx_016",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wozu nutzte der Triceratops seine Hörner wahrscheinlich?",
+    "answers": [
+      "Zum Fangen von Fischen",
+      "Zur Verteidigung",
+      "Zum Graben nach Wurzeln",
+      "Zum Fällen von Bäumen"
+    ],
+    "correct": 1,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "An seinen Knochen fand man auch Spuren von Kämpfen mit Artgenossen."
+  },
+  {
+    "id": "dinx_017",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Was schluckten manche Dinosaurier, um ihr Futter zu zermahlen?",
+    "answers": [
+      "Steine",
+      "Knochen",
+      "Muscheln",
+      "Sand"
+    ],
+    "correct": 0,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Solche Magensteine heißen Gastrolithen. Auch Hühner machen das heute noch."
+  },
+  {
+    "id": "dinx_018",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wie hieß der riesige Urkontinent, der zur Zeit der ersten Dinosaurier bestand?",
+    "answers": [
+      "Laurasia",
+      "Eurasien",
+      "Atlantis",
+      "Pangäa"
+    ],
+    "correct": 3,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Erst später zerbrach er in die Kontinente von heute."
+  },
+  {
+    "id": "dinx_019",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Welcher Dinosaurier wurde in Süddeutschland besonders oft gefunden?",
+    "answers": [
+      "Protoceratops",
+      "Plateosaurus",
+      "Triceratops",
+      "Giganotosaurus"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "In Trossingen in Baden-Württemberg fand man viele Skelette. Sein Spitzname: Schwäbischer Lindwurm."
+  },
+  {
+    "id": "dinx_020",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "In welche zwei Gruppen teilt man Dinosaurier nach ihrem Becken ein?",
+    "answers": [
+      "Froschbecken und Fischbecken",
+      "Raubbecken und Pflanzbecken",
+      "Echsenbecken und Vogelbecken",
+      "Langbecken und Kurzbecken"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Verrückt: Vögel stammen von den Echsenbecken-Dinosauriern ab."
+  },
+  {
+    "id": "dinx_021",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Was bedeutet der Name „Velociraptor“?",
+    "answers": [
+      "Kleiner Drache",
+      "Scharfe Kralle",
+      "Gefiederter Jäger",
+      "Schneller Räuber"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Der Name kommt aus dem Lateinischen: velox heißt schnell."
+  },
+  {
+    "id": "dinx_022",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Welcher Saurier war kein Dinosaurier?",
+    "answers": [
+      "Ichthyosaurus",
+      "Iguanodon",
+      "Allosaurus",
+      "Diplodocus"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Fischsaurier waren Meeresreptilien und nur entfernt verwandt."
+  },
+  {
+    "id": "dinx_023",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Welches Metall in einer dünnen Gesteinsschicht deutet auf den Meteoriteneinschlag hin?",
+    "answers": [
+      "Aluminium",
+      "Nickel",
+      "Iridium",
+      "Kupfer"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Iridium ist auf der Erde selten, in Meteoriten aber häufig."
+  },
+  {
+    "id": "dinx_024",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Was bedeutet „Triceratops“ wörtlich?",
+    "answers": [
+      "Dreihorngesicht",
+      "Dreifußläufer",
+      "Dreizackschwanz",
+      "Dreikrallentier"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Tri heißt drei, keras Horn und ops Gesicht."
+  },
+  {
+    "id": "dinx_025",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wer prägte 1842 das Wort „Dinosaurier“?",
+    "answers": [
+      "Gideon Mantell",
+      "Charles Darwin",
+      "Othniel Marsh",
+      "Richard Owen"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Der Brite Owen gründete später auch das Naturkundemuseum in London."
+  },
+  {
+    "id": "dinx_026",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Welcher Dinosaurier war vermutlich der längste Fleischfresser?",
+    "answers": [
+      "Deinonychus",
+      "Spinosaurus",
+      "Dilophosaurus",
+      "Carnotaurus"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er wurde wohl rund 14 Meter lang und jagte viel im und am Wasser."
+  },
+  {
+    "id": "dinx_027",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wie heißt das berühmteste, sehr vollständige T.-rex-Skelett in Chicago?",
+    "answers": [
+      "Ida",
+      "Lucy",
+      "Sue",
+      "Betty"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Es ist nach seiner Finderin Sue Hendrickson benannt."
+  },
+  {
+    "id": "dinx_028",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Was war der Compsognathus?",
+    "answers": [
+      "Ein hühnergroßer Raubsaurier",
+      "Ein gepanzerter Meeressaurier",
+      "Ein haushoher Pflanzenfresser",
+      "Ein gehörnter Flugsaurier"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Ein Fund stammt aus Bayern. Er wog nur wenige Kilogramm."
+  },
+  {
+    "id": "dinx_029",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wie nennt man die Panzerplatten in der Haut mancher Dinosaurier?",
+    "answers": [
+      "Osteologen",
+      "Otolithen",
+      "Ossikel",
+      "Osteoderme"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "So eine Hautverknöcherung haben auch Krokodile."
+  },
+  {
+    "id": "dinx_030",
+    "category": "spass_dinosaurier",
+    "area": "spass",
+    "subject": "dinosaurier",
+    "question": "Wie lange lebten Dinosaurier ungefähr auf der Erde?",
+    "answers": [
+      "Über 6 Millionen Jahre",
+      "Über 160 Millionen Jahre",
+      "Über 2 Milliarden Jahre",
+      "Über 900 Millionen Jahre"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Den heutigen Menschen gibt es erst seit rund 300.000 Jahren."
   }
 ];
 

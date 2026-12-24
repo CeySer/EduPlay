@@ -585,12 +585,12 @@ const SPASS_ESSEN_QUESTIONS = [
     "subject": "essen_trinken",
     "question": "Was ist ein Smoothie?",
     "answers": [
-      "Eine Limonade mit Kohlensäure",
-      "Ein dickflüssiges Getränk aus pürierten Früchten",
-      "Ein Eis am Stiel",
-      "Ein heißer Früchtetee"
+      "Eine Limonade mit viel Kohlensäure",
+      "Ein heißer Tee aus Früchten",
+      "Ein Getränk aus pürierten Früchten",
+      "Ein cremiges Eis am Stiel"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Weil die ganze Frucht püriert wird, stecken im Smoothie auch die Ballaststoffe."
@@ -874,10 +874,10 @@ const SPASS_ESSEN_QUESTIONS = [
     "subject": "essen_trinken",
     "question": "Wie wächst eine Ananas?",
     "answers": [
-      "Auf hohen Bäumen",
-      "Unter der Erde",
-      "An Kletterranken",
-      "Aus einer niedrigen Pflanze am Boden"
+      "An einem hohen Baum",
+      "An langen Kletterranken",
+      "Unter der Erde als Knolle",
+      "An einer niedrigen Pflanze"
     ],
     "correct": 3,
     "difficulty": "leicht",
@@ -1316,10 +1316,10 @@ const SPASS_ESSEN_QUESTIONS = [
     "subject": "essen_trinken",
     "question": "Von welchem Tier stammt die Milch für echten Mozzarella di Bufala?",
     "answers": [
-      "Kuh",
-      "Ziege",
+      "Bergziege",
+      "Milchschaf",
       "Wasserbüffel",
-      "Schaf"
+      "Schwarzbunte Kuh"
     ],
     "correct": 2,
     "difficulty": "leicht",
@@ -2064,12 +2064,12 @@ const SPASS_ESSEN_QUESTIONS = [
     "subject": "essen",
     "question": "Wie heißen die in der Pfanne gebratenen Fladen aus geriebenen Kartoffeln?",
     "answers": [
-      "Kartoffelsalat",
-      "Reibekuchen (Kartoffelpuffer)",
       "Pellkartoffeln",
-      "Kartoffelbrei"
+      "Kartoffelbrei",
+      "Kroketten",
+      "Reibekuchen"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Im Rheinland isst man Reibekuchen gern mit Apfelmus, anderswo mit Rübenkraut."
@@ -2098,12 +2098,12 @@ const SPASS_ESSEN_QUESTIONS = [
     "subject": "essen",
     "question": "Was ist Sushi hauptsächlich?",
     "answers": [
-      "Ein Suppengericht",
       "Reis mit Fisch oder Gemüse",
-      "Gebratene Nudeln",
-      "Frittierte Kartoffeln"
+      "Nudeln mit Fleisch und Soße",
+      "Kartoffeln mit Käse",
+      "Suppe mit Ei und Pilzen"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "'Sushi' bezieht sich eigentlich auf den gesäuerten Reis."
@@ -2166,12 +2166,12 @@ const SPASS_ESSEN_QUESTIONS = [
     "subject": "essen",
     "question": "Welche Farbe hat eine reife Aubergine meistens?",
     "answers": [
-      "Grün",
-      "Gelb",
-      "Rot",
-      "Dunkelviolett"
+      "Hellgrün",
+      "Dunkelviolett",
+      "Leuchtend rot",
+      "Zitronengelb"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Es gibt aber auch weiße Sorten – im Englischen heißt sie deshalb auch 'eggplant'."

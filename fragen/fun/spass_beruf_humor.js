@@ -7,10 +7,10 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "KFZ: Was sagt der Kunde, wenn der Motor klopft?",
     "answers": [
-      "'Der klopft eigentlich schon immer so'",
       "'Bestimmt nur ein loses Teil'",
-      "'Gucken Sie mal schnell? Dauert nur 5 Minuten'",
-      "'Da ist irgendwas kaputt gegangen'"
+      "'Da ist irgendwas kaputt gegangen'",
+      "'Dauert ja nur 5 Minuten, oder?'",
+      "'Der klopft eigentlich schon immer so'"
     ],
     "correct": 2,
     "difficulty": "mittel",
@@ -24,12 +24,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "KFZ: Was bleibt nach jeder Reparatur übrig?",
     "answers": [
-      "Eine übrig gebliebene Schraube, garantiert",
+      "Beides – und keiner weiß, wo es hingehört",
       "Ein Werkzeug, das plötzlich verschwunden ist",
       "Ein Rätsel für die nächste große Reparatur",
-      "Beides – und keiner weiß, wo es hingehört"
+      "Eine übrig gebliebene Schraube, garantiert"
     ],
-    "correct": 3,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🔩 Zwei Schrauben übrig? Das Auto ist jetzt leichter = schneller!"
@@ -41,12 +41,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Tischler: Was macht ein Tischler, wenn er Holz sägt?",
     "answers": [
-      "Dreimal falsch, einmal richtig",
       "Sägen, fluchen, neu sägen",
-      "Einmal messen, zweimal schneiden",
-      "Genau nach Plan"
+      "Genau nach Plan",
+      "Dreimal falsch, einmal richtig",
+      "Einmal messen, zweimal schneiden"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🪚 Tischler-Regel Nr. 1: Immer mehr Holz einplanen als man braucht!"
@@ -58,9 +58,9 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Friseur: Was sagt der Kunde NIE beim Friseur?",
     "answers": [
-      "'Ich habe noch viel Zeit'",
-      "'Machen Sie ruhig kürzer'",
       "'Nehmen Sie sich ruhig Zeit'",
+      "'Machen Sie ruhig kürzer'",
+      "'Ich habe noch viel Zeit'",
       "'Genau so wollte ich es!'"
     ],
     "correct": 3,
@@ -75,8 +75,8 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Elektroniker: Wann funktioniert ein Gerät wieder?",
     "answers": [
-      "Nach genauer Fehleranalyse",
       "Wenn keiner mehr hinschaut",
+      "Nach genauer Fehleranalyse",
       "Sobald man dagegen haut",
       "Wenn der Chef kommt"
     ],
@@ -92,12 +92,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "IT: Was ist die Lösung für 99 Prozent aller IT-Probleme?",
     "answers": [
-      "Einmal kräftig pusten",
       "Deutlich lauter mit dem Gerät schimpfen",
+      "'Haben Sie es aus- und wieder eingeschaltet?'",
       "Das Netzwerkkabel einmal umdrehen",
-      "'Haben Sie es aus- und wieder eingeschaltet?'"
+      "Einmal kräftig pusten"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🖥️ Der IT-Support-Klassiker – und er funktioniert WIRKLICH meistens!"
@@ -110,9 +110,9 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Büro: Was bedeutet 'Ich melde mich zeitnah'?",
     "answers": [
       "Irgendwann zwischen morgen und nie",
+      "Verlässlich innerhalb einer Stunde",
       "Sobald es keiner mehr braucht",
-      "Ganz sicher noch am selben Tag",
-      "Verlässlich innerhalb einer Stunde"
+      "Ganz sicher noch am selben Tag"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -126,12 +126,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Einzelhandel: Wann kommt der letzte Kunde?",
     "answers": [
-      "Genau eine Minute vor Ladenschluss",
       "Kurz vor der wohlverdienten Mittagspause",
+      "Am frühen, noch ganz ruhigen Nachmittag",
       "Ausgerechnet mitten in der Inventur",
-      "Am frühen, noch ganz ruhigen Nachmittag"
+      "Genau eine Minute vor Ladenschluss"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🛒 Und er braucht dann natürlich eine ausführliche Beratung."
@@ -143,12 +143,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Werkstatt: Was ist die meistgenutzte Maßeinheit?",
     "answers": [
-      "Eine Handbreit ungefähr",
-      "Millimeter",
       "Zentimeter",
-      "Pi mal Daumen"
+      "Millimeter",
+      "Pi mal Daumen",
+      "Eine Handbreit ungefähr"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "📏 Dicht gefolgt von 'passt schon' und 'ungefähr so'."
@@ -161,11 +161,11 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Pflege: Was ist die häufigste Antwort auf 'Wie geht es Ihnen?'",
     "answers": [
       "'Fragen Sie lieber nicht'",
-      "'Geht so'",
       "'Muss ja'",
+      "'Geht so'",
       "'Sehr gut, danke'"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🩺 Zwei Wörter, die alles sagen."
@@ -177,12 +177,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Handwerk: Was heißt 'Ich komme dann Dienstag'?",
     "answers": [
-      "Irgendeinen Dienstag in diesem Jahr",
-      "Erst wieder im nächsten Quartal",
       "Am kommenden Dienstag ganz pünktlich",
+      "Erst wieder im nächsten Quartal",
+      "Irgendeinen Dienstag in diesem Jahr",
       "Frühestens übernächsten Dienstag"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🔨 Die Handwerker-Woche hat bekanntlich sehr viele Dienstage."
@@ -195,8 +195,8 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Ausbildung: Was lernt man im ersten Lehrjahr am besten?",
     "answers": [
       "Wo die Kaffeemaschine steht",
-      "Alle Fachbegriffe",
       "Wie man den Chef meidet",
+      "Alle Fachbegriffe",
       "Alle Werkzeuge"
     ],
     "correct": 0,
@@ -211,12 +211,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum haben KFZ-Mechaniker immer einen 10er-Schlüssel in der Tasche?",
     "answers": [
-      "Weil er in jede Tasche passt",
-      "Weil sie ihn brauchen",
+      "Weil er verloren geht",
       "Weil er nie fehlen darf",
-      "Weil er verloren geht"
+      "Weil er in jede Tasche passt",
+      "Weil sie ihn brauchen"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der 10er-Schlüssel wird oft verloren – aber er ist der wichtigste in der KFZ-Werkstatt."
@@ -229,11 +229,11 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Was sagt ein Tischler, wenn sein Werkstück schief ist?",
     "answers": [
       "Ich hab's nicht gesehen",
-      "Das war Absicht",
       "Das ist modern",
-      "'Das gleicht sich noch aus'"
+      "'Das gleicht sich noch aus'",
+      "Das war Absicht"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "'Das ist modern' – Tischler-Kunst ist auch eine Kunst der Ausreden."
@@ -245,12 +245,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum haben Elektriker immer gute Laune?",
     "answers": [
-      "Weil sie keine Spannung haben",
+      "Weil sie die Leitungen kennen",
       "Weil bei ihnen alles im Fluss ist",
-      "Weil sie gegen den Strom schwimmen",
-      "Weil sie die Leitungen kennen"
+      "Weil sie keine Spannung haben",
+      "Weil sie gegen den Strom schwimmen"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Elektriker haben keine Spannung – das ist ein Strom-Wortwitz, aber ein Klassiker."
@@ -263,11 +263,11 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Was macht ein Büroangestellter, wenn die Kaffeemaschine kaputt ist?",
     "answers": [
       "Er geht nach Hause",
+      "Er ruft den Chef an",
       "Er trinkt Tee",
-      "Er macht sofort Feierabend",
-      "Er ruft den Chef an"
+      "Er macht sofort Feierabend"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Büroangestellte ohne Kaffee? Dann ist der Tag verloren – und der Chef muss herhalten."
@@ -279,12 +279,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum haben Frisöre so gute Laune?",
     "answers": [
-      "Weil sie mit Köpfen arbeiten",
-      "Weil sie den ganzen Tag schneiden",
-      "Weil sie die Haare auf den Punkt treffen",
-      "Weil sie immer den Ton treffen"
+      "Weil sie den ganzen Tag schneiden dürfen",
+      "Weil sie immer genau den Ton treffen",
+      "Weil sie immer mit klugen Köpfen arbeiten",
+      "Weil sie die Haare auf den Punkt treffen"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Frisöre können Haare abschneiden und nebenbei Geschichten hören – beste Laune."
@@ -296,12 +296,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Was sagt ein Informatiker, wenn sein Code nicht läuft?",
     "answers": [
-      "Das ist ein Bug",
+      "Das war ein Feature, kein Bug",
       "'Bei mir lief es doch'",
-      "Das ist eine Herausforderung",
-      "Das war ein Feature, kein Bug"
+      "Das ist ein Bug",
+      "Das ist eine Herausforderung"
     ],
-    "correct": 3,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "'Das war ein Feature' – der Klassiker der Programmierer, um einen Fehler schönzureden."
@@ -313,10 +313,10 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum sind Verkäufer immer so freundlich?",
     "answers": [
+      "Weil sie müssen",
       "Weil der Chef zusieht",
-      "Weil sie gute Laune haben",
       "Weil sie verkaufen wollen",
-      "Weil sie müssen"
+      "Weil sie gute Laune haben"
     ],
     "correct": 2,
     "difficulty": "mittel",
@@ -330,12 +330,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Was macht ein Pfleger, wenn eine Patientin einen Streich spielt?",
     "answers": [
-      "Er geht",
       "Er lacht mit",
-      "Er kontert mit einem Spruch",
-      "Er ruft den Arzt"
+      "Er geht",
+      "Er ruft den Arzt",
+      "Er kontert mit einem Spruch"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Pfleger haben Humor – sonst wäre der Job viel zu anstrengend."
@@ -347,12 +347,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum haben Konditoren immer Nasen voller Zucker?",
     "answers": [
-      "Weil sie naschen",
-      "Weil überall Puderzucker fliegt",
       "Weil sie lecken",
-      "Weil sie testen"
+      "Weil überall Puderzucker fliegt",
+      "Weil sie testen",
+      "Weil sie naschen"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Konditoren naschen oft – das ist der Job, der süßeste der Welt."
@@ -364,12 +364,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Was macht ein Schlosser, wenn der Schlüssel steckt?",
     "answers": [
-      "Er flucht",
       "Er ölt",
-      "Er ruft den Chef",
-      "Er holt die Zange"
+      "Er flucht",
+      "Er holt die Zange",
+      "Er ruft den Chef"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Schlosser fluchen oft – aber Öl hilft meistens."
@@ -382,9 +382,9 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Warum sind Maler immer fleckig?",
     "answers": [
       "Weil sie Farbe lieben",
+      "Weil die Wand zurückspritzt",
       "Weil sie unvorsichtig sind",
-      "Weil sie die Farbe testen",
-      "Weil die Wand zurückspritzt"
+      "Weil sie die Farbe testen"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -399,9 +399,9 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Was macht ein Architekt, wenn der Plan nicht aufgeht?",
     "answers": [
       "Er ruft den Bauleiter",
-      "Er zeichnet es einfach schöner",
+      "Er flucht",
       "Er ändert den Plan",
-      "Er flucht"
+      "Er zeichnet es einfach schöner"
     ],
     "correct": 2,
     "difficulty": "mittel",
@@ -415,12 +415,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum hat der Elektriker so viele Freunde?",
     "answers": [
+      "Weil er nie unter Strom steht",
       "Weil er immer Licht macht",
-      "Weil er gut Kontakte knüpfen kann",
       "Weil er viel redet",
-      "Weil er nie unter Strom steht"
+      "Weil er gut Kontakte knüpfen kann"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "😄 Kontakte knüpfen gehört bei ihm zum Beruf."
@@ -433,11 +433,11 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Warum haben Bauarbeiter immer gute Laune?",
     "answers": [
       "Weil sie keine Bürostühle haben",
-      "Weil sie viel bewegen",
       "Weil sie den ganzen Tag draußen sind",
-      "Weil sie nach Feierabend einfach abschalten"
+      "Weil sie nach Feierabend einfach abschalten",
+      "Weil sie viel bewegen"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Bauarbeiter sind draußen an der frischen Luft – das macht gute Laune."
@@ -449,12 +449,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Was macht ein Büroangestellter, wenn die Maus nicht funktioniert?",
     "answers": [
-      "Er ruft den Chef",
-      "Er flucht",
+      "Er nimmt die Tastatur",
       "Er drückt auf die Maus",
-      "Er nimmt die Tastatur"
+      "Er flucht",
+      "Er ruft den Chef"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Wenn die Maus nicht funktioniert, hilft manchmal nur Druck – oder ein Neustart."
@@ -466,12 +466,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum haben Ärzte immer so viel Geduld?",
     "answers": [
-      "Sie müssen geduldig sein",
-      "Sie haben viel gelernt",
       "Sie sind von Natur aus ruhig",
-      "Sie haben studiert"
+      "Sie haben studiert",
+      "Sie müssen geduldig sein",
+      "Sie haben viel gelernt"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Ärzte brauchen viel Geduld – denn Patienten sind manchmal sehr fordernd."
@@ -485,8 +485,8 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "answers": [
       "'Ich melde mich'",
       "'Bald'",
-      "'In einer Stunde'",
-      "'Heute noch'"
+      "'Heute noch'",
+      "'In einer Stunde'"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -501,8 +501,8 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "question": "Warum haben Masseure immer gute Laune?",
     "answers": [
       "Sie haben viele Kunden",
-      "Sie sind entspannt",
       "Sie können selbst entspannen",
+      "Sie sind entspannt",
       "Sie können Stress abbauen"
     ],
     "correct": 3,
@@ -517,10 +517,10 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Was macht ein Koch, wenn die Suppe versalzen ist?",
     "answers": [
-      "Er gibt Wasser hinzu",
+      "Er serviert es trotzdem",
       "Er flucht",
-      "Er macht eine neue Suppe",
-      "Er serviert es trotzdem"
+      "Er gibt Wasser hinzu",
+      "Er macht eine neue Suppe"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -534,12 +534,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum haben Gärtner immer grüne Daumen?",
     "answers": [
-      "Sie sind von Natur aus grün",
-      "Sie haben viel mit Pflanzen zu tun",
-      "Sie haben viel Arbeit",
-      "Sie haben grüne Handschuhe"
+      "Sie tragen nur grüne Handschuhe",
+      "Sie färben sich die Hände ein",
+      "Sie haben von Geburt an grüne Haut",
+      "Sie arbeiten viel mit Pflanzen"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Gärtner haben einen 'grünen Daumen' – weil sie Pflanzen lieben."
@@ -551,12 +551,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Was sagt ein Pilot, wenn die Landung hart ist?",
     "answers": [
+      "'Das war alles so geplant'",
+      "'Das tut mir wirklich leid'",
       "'Das war eine weiche Landung'",
-      "'Es war ein harter Flug'",
-      "'Das war geplant'",
-      "'Tut mir leid'"
+      "'Das war ein sehr harter Flug'"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Piloten nennen eine harte Landung oft eine 'weiche Landung' – das ist der Berufshumor."
@@ -568,12 +568,12 @@ const SPASS_BERUF_HUMOR_QUESTIONS = [
     "subject": "beruf_humor",
     "question": "Warum haben Polizisten immer gute Laune?",
     "answers": [
-      "Sie haben immer neue Geschichten",
       "Sie helfen Menschen",
+      "Sie haben immer neue Geschichten",
       "Sie haben keine Langeweile",
       "Sie sind diszipliniert"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Polizisten haben einen abwechslungsreichen Job – das hält die Laune oben."

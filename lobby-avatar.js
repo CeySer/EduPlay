@@ -485,7 +485,12 @@
                 if (categoryKeys.length === 0) return showToast("Bitte ein Thema wählen!", "error");
                 const category = categoryKeys[0];
                 const answerSeconds = parseInt((document.getElementById("coded-lobby-speed") || {}).value || "20");
-                const questions = buildMixedQuestions(categoryKeys, 10);
+                if (typeof ladeFragenFuer === "function") { try { await ladeFragenFuer(categoryKeys); } catch (e) { /* */ } }
+                // Fragen nach Alter: jeder bekommt Fragen seiner Stufe zum selben Thema
+                const nachAlter = !!(document.getElementById("coded-lobby-alters-modus") || {}).checked;
+                const questionsByLevel = nachAlter ? ldBaueStufenFragen(categoryKeys, 10) : null;
+                const questions = questionsByLevel ? questionsByLevel.mittel : buildMixedQuestions(categoryKeys, 10);
+                if (nachAlter && !questionsByLevel) showToast("Dieses Thema hat keine Stufen – alle bekommen dieselben Fragen.", "info");
                 if (questions.length < 1) return showToast("Zu wenige Fragen fuer dieses Thema!", "error");
                 if (questions.length < 3) showToast("Nur " + questions.length + " Fragen gefunden – Runde wird kuerzer.", "error");
                 lobbyData = {
@@ -494,6 +499,9 @@
                     isCoded: true,
                     status: "waiting",
                     questions: questions,
+                    questionsByLevel: questionsByLevel,
+                    altersModus: !!questionsByLevel,
+                    categoryKeys: categoryKeys,
                     currentIndex: 0,
                     answerSeconds: answerSeconds,
                     createdBy: activePlayerKey,
@@ -503,10 +511,10 @@
             }
             const hostDisplayName = (currentPlayer && currentPlayer.name && String(currentPlayer.name).trim()) || "Gastgeber";
             lobbyData.createdByName = hostDisplayName;
-            lobbyData.players[activePlayerKey] = {
+            lobbyData.players[activePlayerKey] = Object.assign(DX.profilDaten(), {
                 name: hostDisplayName, score: 0, hasAnswered: false,
                 lastAnswer: null, word: "", coinsClaimed: false
-            };
+            });
             if (typeof showGlobalLoading === "function") showGlobalLoading("Lobby wird erstellt …");
             try {
 const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lobbyData, {
@@ -554,11 +562,11 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
                 const joinName = (currentPlayer && currentPlayer.name && String(currentPlayer.name).trim()) || "Gastgeber";
                 if (!wasAlreadyIn) {
                     const joinUpdate = {
-                        [`players.${activePlayerKey}`]: {
+                        [`players.${activePlayerKey}`]: Object.assign(DX.profilDaten(), {
                             name: joinName, score: 0, hasAnswered: false,
                             lastAnswer: null, word: "", coinsClaimed: false, pending: midGame,
                             lastSeen: Date.now()
-                        }
+                        })
                     };
                     if (data.type === "wortraten" && !midGame) {
                         joinUpdate.order = firebase.firestore.FieldValue.arrayUnion(activePlayerKey);

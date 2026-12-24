@@ -7,7 +7,7 @@
     "question": "Welche Art von Fisch ist der kleine 'Nemo' im Pixar-Film 'Findet Nemo'?",
     "answers": [
       "Doktorfisch",
-      "Clownfisch (Anemonenfisch)",
+      "Clownfisch",
       "Kugelfisch",
       "Goldfisch"
     ],
@@ -23,12 +23,12 @@
     "subject": "wissen",
     "question": "In welcher fiktiven Unterwasserstadt wohnt SpongeBob Schwammkopf?",
     "answers": [
-      "Bikini Bottom",
       "Atlantis",
+      "Goo Lagoon",
       "Rock Bottom",
-      "Goo Lagoon"
+      "Bikini Bottom"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "SpongeBob lebt in einer Ananas in Bikini Bottom."
@@ -40,12 +40,12 @@
     "subject": "wissen",
     "question": "Wie heißen die drei Neffen von Donald Duck?",
     "answers": [
-      "Ricky, Dicky und Dacky",
-      "Fips, Taps und Tops",
       "Tick, Trick und Track",
-      "Hans, Franz und Fritz"
+      "Hans, Franz und Fritz",
+      "Ricky, Dicky und Dacky",
+      "Fips, Taps und Tops"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die drei sind Mitglieder bei den Fähnlein Fieselschweif und haben ein schlaues Handbuch."
@@ -57,10 +57,10 @@
     "subject": "wissen",
     "question": "Welcher Geist aus Studio Ghiblis 'Chihiros Reise ins Zauberland' trägt eine weiße Maske?",
     "answers": [
+      "Ponyo",
+      "Ohnegesicht",
       "Totoro",
-      "Ohnegesicht (No-Face)",
-      "Kiki",
-      "Howl"
+      "Calcifer"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -74,12 +74,12 @@
     "subject": "wissen",
     "question": "Was ist die Hauptaufgabe der Monster in 'Monster AG'?",
     "answers": [
-      "Kinder zum Lachen zu bringen",
-      "Schreie von Kindern zu sammeln für Energie",
-      "Müll zu sortieren",
-      "Häuser zu bauen"
+      "Verlorenes Spielzeug suchen",
+      "Türen für Häuser bauen",
+      "Schreie von Kindern sammeln",
+      "Die Stadt sauber halten"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ursprünglich nutzen die Monster Kinderschreie als Stromquelle, bevor sie Lachen als viel stärker entdecken."
@@ -91,12 +91,12 @@
     "subject": "wissen",
     "question": "Welche Farbe hat die Haut der Simpsons-Figuren in der Kultserie?",
     "answers": [
-      "Rosa",
       "Grün",
-      "Gelb",
-      "Blau"
+      "Blau",
+      "Rosa",
+      "Gelb"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Erfinder Matt Groening wählte Gelb, damit die Serie beim Zappen im TV sofort ins Auge fällt."
@@ -108,12 +108,12 @@
     "subject": "wissen",
     "question": "Wie heißt der Flaschengeist im Disney-Film 'Aladdin'?",
     "answers": [
+      "Abu",
       "Dschinni",
-      "Jafar",
       "Iago",
-      "Abu"
+      "Jafar"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Dschinni erfüllt dem Finder der Wunderlampe drei Wünsche."
@@ -125,12 +125,12 @@
     "subject": "wissen",
     "question": "Welches Tier träumt im Pixar-Film 'Ratatouille' davon, ein Sternekoch in Paris zu werden?",
     "answers": [
-      "Maus",
-      "Ratte (Rémy)",
+      "Meerschweinchen",
       "Waschbär",
-      "Meerschweinchen"
+      "Ratte (Rémy)",
+      "Maus"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ratte Rémy steuert den Küchenjungen Linguini verdeckt unter der Kochmütze."
@@ -142,12 +142,12 @@
     "subject": "wissen",
     "question": "Wie heißen die zwei ewigen Rivalen aus Kater und Maus in der Zeichentrickgeschichte?",
     "answers": [
-      "Tom und Jerry",
-      "Sylvester und Tweety",
+      "Bugs und Daffy",
       "Pinky und Brain",
-      "Bugs und Daffy"
+      "Sylvester und Tweety",
+      "Tom und Jerry"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Tom & Jerry jagten sich erstmals 1940 über die Bildschirme."
@@ -159,12 +159,12 @@
     "subject": "wissen",
     "question": "Welcher Holzjunge träumt im Disney-Klassiker davon, ein richtiger Junge aus Fleisch und Blut zu werden?",
     "answers": [
-      "Peter Pan",
       "Pinocchio",
+      "Peter Pan",
       "Bambi",
       "Mogli"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Wenn Pinocchio lügt, wächst seine hölzerne Nase."
@@ -210,12 +210,12 @@
     "subject": "wissen",
     "question": "Wie heißt der grüne Oger, der zusammen mit einem sprechenden Esel sein Sumpfreich verteidigt?",
     "answers": [
-      "Shrek",
-      "Fiona",
       "Farquaad",
-      "Der Gestiefelte Kater"
+      "Shrek",
+      "Der Gestiefelte Kater",
+      "Fiona"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "DreamWorks schuf mit Shrek 2001 einen riesigen Animationserfolg."
@@ -227,12 +227,12 @@
     "subject": "wissen",
     "question": "Wie heißt der kleine Müllaufräum-Roboter im gleichnamigen Pixar-Film auf der verlassenen Erde?",
     "answers": [
+      "BAYMAX",
       "EVE",
       "WALL-E",
-      "BAYMAX",
       "ROB-N"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "WALL-E verfehlt auf der verlassenen Erde seine Aufgabe nicht und verliebt sich in Suchroboter EVE."
@@ -244,12 +244,12 @@
     "subject": "wissen",
     "question": "In welcher Serie kämpfen vier Schildkröten mit Kampfsport-Kenntnissen aus der Kanalisation gegen Shredder?",
     "answers": [
-      "Teenage Mutant Ninja Turtles",
       "Transformers",
+      "Teenage Mutant Ninja Turtles",
       "Power Rangers",
       "Gargoyles"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Leonardo, Donatello, Raphael und Michelangelo wurden nach Renaissance-Künstlern benannt."
@@ -261,12 +261,12 @@
     "subject": "wissen",
     "question": "Welche böse Stiefmutter verfüttert einen vergifteten Apfel an Schneewittchen?",
     "answers": [
+      "Cruella de Vil",
       "Malefiz",
       "Ursula",
-      "Die böse Königin",
-      "Cruella de Vil"
+      "Die böse Königin"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die böse Königin fragt ihren Zauberspiegel: 'Spieglein, Spieglein an der Wand...'."
@@ -278,12 +278,12 @@
     "subject": "wissen",
     "question": "Wie heißt der große, tollpatschige Hund, der mit Micky Maus befreundet ist?",
     "answers": [
-      "Goofy",
       "Pluto",
-      "Kater Karlo",
-      "Rudi Ross"
+      "Rudi Ross",
+      "Goofy",
+      "Kater Karlo"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Goofy läuft auf zwei Beinen und spricht – anders als Mickys Haustier Pluto."
@@ -295,12 +295,12 @@
     "subject": "wissen",
     "question": "Wie steigen die Tausenden Luftballons am Haus von Carl Fredricksen im Film 'Oben' in die Luft?",
     "answers": [
-      "Er nutzt eine Kanone",
-      "Er bindet Helium-Ballons an das Dach",
-      "Durch einen riesigen Ventilator",
-      "Durch Magie"
+      "Mit Helium-Ballons",
+      "Mit einer Kanone",
+      "Mit einem Ventilator",
+      "Mit einer Rakete"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Witwer Carl erfüllt sich damit den Traum, zu den Paradiesfällen in Südamerika zu reisen."
@@ -312,12 +312,12 @@
     "subject": "wissen",
     "question": "Welche Hunderasse steht im Mittelpunkt des Disney-Klassikers '101 Dalmatiner'?",
     "answers": [
-      "Pudel",
       "Dalmatiner",
+      "Dogge",
       "Schäferhund",
-      "Dogge"
+      "Pudel"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Cruella de Vil versucht, die gepunkteten Welpen für einen Pelzmantel zu stehlen."
@@ -329,12 +329,12 @@
     "subject": "wissen",
     "question": "Welcher schlaue Hund löst zusammen mit Fred, Daphne, Velma und Shaggy unheimliche Rätsel?",
     "answers": [
-      "Scooby-Doo",
+      "Snoopy",
       "Pluto",
-      "Goofy",
-      "Snoopy"
+      "Rantanplan",
+      "Scooby-Doo"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Scooby-Doo und die 'Mystery Inc.' entlarven am Ende immer verkleidete Schurken."
@@ -346,12 +346,12 @@
     "subject": "wissen",
     "question": "In welchem Königreich spielt der Disney-Erfolg 'Rapunzel – Neu verföhnt'?",
     "answers": [
+      "Agrabah",
       "Arendelle",
       "Corona",
-      "Agrabah",
       "Atlantica"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Das Königreich heißt Corona, in dem die verschollene Prinzessin Rapunzel aufwächst."
@@ -364,11 +364,11 @@
     "question": "Welches Gefühl steuert im Animationsfilm 'Alles steht Kopf' (Inside Out) die Konsole im Kopf von Riley nicht?",
     "answers": [
       "Freude",
+      "Hunger",
       "Kummer",
-      "Wut",
-      "Hunger"
+      "Wut"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die 5 ursprünglichen Haupt-Emotionen sind Freude, Kummer, Wut, Angst und Ekel."
@@ -380,12 +380,12 @@
     "subject": "wissen",
     "question": "Wie heißen die beiden Brüder, die mit dem Streifenhörnchen Alvin singen?",
     "answers": [
+      "Max und Moritz",
       "Simon und Theodore",
-      "Chip und Chap",
       "Tick und Trick",
-      "Max und Moritz"
+      "Chip und Chap"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Alvin und die Chipmunks singen mit ihren hohen Stimmen schon seit 1958."
@@ -398,11 +398,11 @@
     "question": "Wie heißt der schwarze Panther im 'Dschungelbuch', der Mogli beschützt?",
     "answers": [
       "Balu",
-      "Baghira",
       "Shir Khan",
+      "Baghira",
       "Kaa"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Baghira findet den kleinen Mogli im Korb und bringt ihn bei den Wölfen unter."
@@ -432,11 +432,11 @@
     "question": "Wie lautet der Nachname der Familie aus dem Film 'Die Unglaublichen'?",
     "answers": [
       "Smith",
-      "Parr",
+      "Johnson",
       "Patterson",
-      "Johnson"
+      "Parr"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Mister Unglaublich heißt mit bürgerlichem Namen Bob Parr."
@@ -448,12 +448,12 @@
     "subject": "wissen",
     "question": "Welche Zeichentrickfigur knabbert an Karotten und fragt: 'Was gibt's Neues, Doc?'",
     "answers": [
-      "Daffy Duck",
       "Bugs Bunny",
+      "Daffy Duck",
       "Road Runner",
       "Tweety"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Bugs Bunny ist der schlaue Hase der Looney Tunes von Warner Bros."
@@ -465,9 +465,9 @@
     "subject": "wissen",
     "question": "In welchem Jahr erschien der erste abendfüllende Disney-Zeichentrickfilm 'Schneewittchen und die sieben Zwerge'?",
     "answers": [
-      "1928",
-      "1937",
       "1950",
+      "1937",
+      "1928",
       "1962"
     ],
     "correct": 1,
@@ -482,12 +482,12 @@
     "subject": "wissen",
     "question": "Welcher Bär trägt ein rotes T-Shirt und liebt Honig über alles?",
     "answers": [
-      "Winnie Puuh",
-      "Paddington",
       "Balu",
+      "Paddington",
+      "Winnie Puuh",
       "Brummbär"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Winnie Puuh wohnt im Hundertmorgenwald – erfunden hat ihn der Engländer A. A. Milne."
@@ -499,12 +499,12 @@
     "subject": "wissen",
     "question": "Wie heißt die chinesische Kriegerin, die sich als Mann verkleidet, um anstelle ihres Vaters in den Krieg zu ziehen?",
     "answers": [
-      "Mulan",
+      "Raya",
       "Pocahontas",
       "Moana",
-      "Raya"
+      "Mulan"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Mulan kämpft zusammen mit dem kleinen Drachen Mushu gegen die Hunnen."
@@ -516,12 +516,12 @@
     "subject": "wissen",
     "question": "Wie heißt der blaue vergessliche Fisch, der Marlin bei der Suche nach Nemo hilft?",
     "answers": [
-      "Dorie",
-      "Bella",
       "Nia",
-      "Lilo"
+      "Lilo",
+      "Dorie",
+      "Bella"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Dorie leidet unter Verlust des Kurzzeitgedächtnisses und erhielt später ihren eigenen Film 'Findet Dorie'."
@@ -533,10 +533,10 @@
     "subject": "wissen",
     "question": "Wie heißt das kleine rosa Schweinchen, das mit Winnie Puuh befreundet ist?",
     "answers": [
-      "I-Aah",
+      "Ruh",
       "Ferkel",
-      "Rabbit",
-      "Ruh"
+      "I-Aah",
+      "Rabbit"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -550,12 +550,12 @@
     "subject": "wissen",
     "question": "Wie heißt der böse Löwe mit der Narbe im Gesicht in 'Der König der Löwen'?",
     "answers": [
-      "Mufasa",
       "Scar",
-      "Kovu",
-      "Zazu"
+      "Mufasa",
+      "Zazu",
+      "Kovu"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Scar stürzt seinen Bruder Mufasa vom Felsen, um selbst König zu werden."
@@ -567,12 +567,12 @@
     "subject": "wissen",
     "question": "Wie heißt die Ente, in die Donald Duck verliebt ist?",
     "answers": [
-      "Daisy Duck",
       "Minnie Duck",
+      "Oma Duck",
       "Gundel Gaukeley",
-      "Oma Duck"
+      "Daisy Duck"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Daisy trägt eine Schleife und ist oft genervt von Donalds Wutanfällen."
@@ -585,9 +585,9 @@
     "question": "Was weckt Dornröschen aus ihrem Zauberschlaf?",
     "answers": [
       "Ein Zaubertrank",
-      "Der Kuss der wahren Liebe",
-      "Ein goldener Apfel",
-      "Ein Glockenschlag"
+      "Ein Kuss",
+      "Ein Glockenschlag",
+      "Ein goldener Apfel"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -601,10 +601,10 @@
     "subject": "wissen",
     "question": "Welche Farbe hat Thomas, die kleine Lokomotive?",
     "answers": [
-      "Rot",
       "Grün",
+      "Gelb",
       "Blau",
-      "Gelb"
+      "Rot"
     ],
     "correct": 2,
     "difficulty": "leicht",
@@ -619,8 +619,8 @@
     "question": "Welches Experiment mit der Nummer 626 landet als blaues außerirdisches 'Lilo & Stitch' auf Hawaii?",
     "answers": [
       "Stitch",
-      "Jumba",
       "Pleakley",
+      "Jumba",
       "Gantu"
     ],
     "correct": 0,
@@ -635,12 +635,12 @@
     "subject": "wissen",
     "question": "Welcher Film war 1995 der allererste vollständig computeranimierte Spielfilm der Geschichte?",
     "answers": [
-      "A Bug's Life (Das große Krabbeln)",
-      "Toy Story",
+      "Shrek",
       "Monster AG",
-      "Shrek"
+      "A Bug's Life (Das große Krabbeln)",
+      "Toy Story"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Toy Story von Pixar setzte 1995 einen Meilenstein in der Animationstechnik."

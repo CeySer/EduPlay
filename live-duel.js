@@ -296,6 +296,33 @@
             catch (e) { ldNeuVerbinden(); return ldLetzteDaten; }
         }
 
+        // Wann hat DIESES Handy die Frage gezeigt? Danach richten sich Uhr und
+        // „Zuerst!“-Bonus – die Uhren der Handys gehen nämlich verschieden.
+        let ldVor = { id: "", status: "" }, ldGezeigt = { key: "", t: 0, wall: 0, fair: false }, ldSendet = "";
+        const LD_COUNTDOWN = 2300;
+        function ldRundenKey(data) { return (liveDuelRef ? liveDuelRef.id : "") + "|" + data.type + "|" + (data.type === "quiz" ? data.currentIndex : data.currentRound); }
+        function ldMerkeGezeigt(data, vorStatus) {
+            const key = ldRundenKey(data);
+            if (ldGezeigt.key === key && (vorStatus === "playing" || !vorStatus)) return;
+            const start = data.type === "quiz" && data.currentIndex === 0 && (vorStatus === "waiting" || vorStatus === "finished");
+            const plus = start ? LD_COUNTDOWN : 0;
+            // fair = Runde von Anfang an gesehen (nicht erst nach Neuladen dazugekommen)
+            ldGezeigt = { key: key, t: performance.now() + plus, wall: Date.now() + plus, fair: !!vorStatus };
+            ldSendet = "";
+            if (start && window.DX) DX.countdown();
+        }
+        function ldAntwortMs(data) {
+            return ldGezeigt.fair && ldGezeigt.key === ldRundenKey(data) ? Math.max(0, Math.round(performance.now() - ldGezeigt.t)) : null;
+        }
+        // Schnellster mit richtiger Antwort; alte App-Versionen ohne answerMs: wie früher nach Uhrzeit
+        function ldErster(players, richtig) {
+            const k = Object.keys(players).filter(function (x) { return !players[x].pending && richtig(x); });
+            const mitMs = k.filter(function (x) { return typeof players[x].answerMs === "number"; });
+            const feld = mitMs.length ? "answerMs" : "answeredAt";
+            return (mitMs.length ? mitMs : k).filter(function (x) { return players[x][feld] != null; })
+                .sort(function (a, b) { return players[a][feld] - players[b][feld]; })[0] || null;
+        }
+
         function clearLiveDuelTimers() {
             if (liveDuelTimerInterval) {
                 clearInterval(liveDuelTimerInterval);
@@ -631,6 +658,11 @@
             if (_fr) _fr.classList.add("hidden");
 
             isLiveDuelCreator = (data.createdBy === activePlayerKey);
+            const ldId = liveDuelRef ? liveDuelRef.id : "", vorStatus = ldVor.id === ldId ? ldVor.status : "";
+            ldVor = { id: ldId, status: data.status };
+            if (data.status !== "finished") window._ldEndKey = "";
+            if (data.status === "playing" && (data.type === "quiz" || data.type === "scrabble") && !myData.pending) ldMerkeGezeigt(data, vorStatus);
+            DX.reaktionen(data);
             // Lebenszeichen läuft für alle, solange das Spiel läuft.
             maybeStartHostHeartbeat();
 
@@ -680,7 +712,9 @@
                         const isHost = (data.createdBy === key);
                         return `<span class="wr-chip ${da ? "" : "weg"}">${isHost ? "👑 " : ""}${esc(p.name)}${da ? "" : " ⚪"}</span>`;
                     }).join("");
-                    list.innerHTML = `<div class="wr-chips">${chips || '<span class="wr-sub">Noch niemand da – teile den Code</span>'}</div>`;
+                    list.innerHTML = data.type !== "kopf" && entries.length
+                        ? `<div class="wr-chips">${DX.warteraum(data, isLiveDuelCreator)}</div>${data.altersModus ? '<p class="wr-sub" style="margin-top:8px">🟢 leicht · 🟡 mittel · 🔴 schwer – Name antippen zum Ändern</p>' : ""}${entries.length > 1 ? DX.emojiLeiste() : ""}`
+                        : `<div class="wr-chips">${chips || '<span class="wr-sub">Noch niemand da – teile den Code</span>'}</div>`;
                     const dabei = document.getElementById("live-duel-dabei");
                     if (dabei) dabei.textContent = "Dabei (" + entries.length + ")";
                 }
@@ -789,8 +823,14 @@
                         }
                     }
                 } else {
-                    renderLiveDuelWaitingForOthers(data);
+                    const key = `fertig|${ldRundenKey(data)}|${myData.lastAnswer}`;
+                    if (key !== liveDuelRenderKey) {
+                        liveDuelRenderKey = key;
+                        if (isScrabble) renderLiveDuelWaitingForOthers(data);
+                        else renderLiveDuelQuizPlay(data, myData.lastAnswer);
+                    }
                 }
+                DX.leisteNeu(data);
 
                 // Wer gerade nicht da ist, blockiert die Runde nicht mehr.
                 // Seine bereits abgegebene Antwort zählt aber weiter.
@@ -810,14 +850,19 @@
                 if (waitEl) waitEl.innerText = `${ansCount} von ${totalCount} haben geantwortet...`;
 
                 if (data.answerDeadline) {
-                    if (!liveDuelTimerInterval) startLiveDuelCountdown(data.answerDeadline);
+                    if (!liveDuelTimerInterval) {
+                        // Mitspieler zählen mit der eigenen Uhr ab dem Moment, in dem sie die Frage sahen
+                        const eigene = !isLiveDuelCreator && data.type === "quiz" && ldGezeigt.fair && data.answerSeconds;
+                        startLiveDuelCountdown(eigene ? ldGezeigt.wall + data.answerSeconds * 1000 : data.answerDeadline);
+                    }
                 } else if (isLiveDuelCreator) {
                     // Ghost-Schutz: Ersteller setzt einmalig eine Rundendeadline.
                     // Vorher hart 30/60s, unabhängig von der gewählten Geschwindigkeit -
                     // dadurch griff answerSeconds (Dropdown bzw. Schwierigkeit beim
                     // Wort-Duell) nie, weil answerDeadline zu dem Zeitpunkt schon gesetzt war.
                     const _secs = data.answerSeconds || (data.type === "quiz" ? 20 : 30);
-                    liveDuelRef.update({ answerDeadline: Date.now() + _secs * 1000 });
+                    const _vorlauf = data.type === "quiz" && ldGezeigt.fair ? Math.max(0, ldGezeigt.wall - Date.now()) : 0;
+                    liveDuelRef.update({ answerDeadline: Date.now() + _vorlauf + _secs * 1000 });
                 } else {
                     clearLiveDuelTimers();
                     const cd = document.getElementById("live-duel-countdown");
@@ -858,11 +903,11 @@
 
                 const isQuiz = data.type === "quiz";
                 const isLastStep = isQuiz ? (data.currentIndex >= data.questions.length - 1) : (data.currentRound >= data.totalRounds);
-                if (!isLastStep) {
+                if (!isLastStep || isQuiz) {
                     const erkl = isQuiz && data.questions[data.currentIndex] ?
                         (data.questions[data.currentIndex].explanation || "") : "";
                     const dauer = isQuiz
-                        ? Math.round(Math.min(10, Math.max(5, 3 + erkl.length / 15)))
+                        ? Math.round(Math.min(13, Math.max(7, 5 + erkl.length / 15)))
                         : 14;
                     // Frist nur einmal pro Runde festlegen. Vorher startete jeder
                     // Snapshot (Lebenszeichen alle 12 s, Rückkehr aus dem Hintergrund)
@@ -944,6 +989,7 @@
                                 <div class="text-7xl mb-6 animate-spin">⏳</div>
                                 <h2 class="text-2xl font-black mb-2">Eingereicht!</h2>
                                 <p id="live-duel-answer-counter" class="text-gray-400 font-bold">${ansCount} von ${totalCount} haben geantwortet...</p>
+                                <div class="dx">${DX.leiste(data)}${DX.emojiLeiste()}</div>
                             </div>`;
         }
 
@@ -986,6 +1032,11 @@
                 const d = LD_STUFEN.indexOf(q.difficulty) >= 0 ? q.difficulty : "mittel";
                 nachStufe[d].push(q);
             });
+            // Lange nicht gespielte Fragen zuerst
+            const schonGespielt = new Set(typeof loadRecentQuestionIds === "function" ? loadRecentQuestionIds() : []);
+            LD_STUFEN.forEach(function (s) {
+                nachStufe[s].sort(function (a, b) { return schonGespielt.has(a.id || a.question) - schonGespielt.has(b.id || b.question); });
+            });
             const belegt = LD_STUFEN.filter(function (s) { return nachStufe[s].length > 0; });
             if (belegt.length < 2) return null;
             const reihenfolge = {
@@ -1011,6 +1062,7 @@
             const n = Math.min(out.leicht.length, out.mittel.length, out.schwer.length);
             if (n < 1) return null;
             LD_STUFEN.forEach(function (s) { out[s] = out[s].slice(0, n); });
+            if (typeof rememberQuestionIds === "function") rememberQuestionIds(out.leicht.concat(out.mittel, out.schwer));
             return out;
         }
 
@@ -1036,48 +1088,46 @@
             return !!(document.getElementById("live-duel-alters-modus") || {}).checked;
         }
 
-        function renderLiveDuelQuizPlay(data) {
-            const q = ldFrageFuer(data, activePlayerKey);
+        function renderLiveDuelQuizPlay(data, wahl) {
+            const q = ldFrageFuer(data, activePlayerKey), ziel = document.getElementById("live-duel-play-content");
             if (!q || !Array.isArray(q.answers)) {
-                document.getElementById("live-duel-play-content").innerHTML =
-                    `<div class="glass-card p-5 text-center text-sm text-gray-300">Fragen werden geladen …</div>`;
+                ziel.innerHTML = `<div class="glass-card p-5 text-center text-sm text-gray-300">Fragen werden geladen …</div>`;
                 return;
             }
-            let optsHtml = "";
-            q.answers.forEach((ans, i) => {
-                optsHtml +=
-                    `<button onclick="submitLiveDuelQuizAnswer(${i})" class="w-full p-4 bg-white/5 hover:bg-white/10 rounded-xl font-bold text-white border border-white/5 transition-colors">${ans}</button>`;
-            });
-            const away = Object.values(data.players || {}).filter(p => p && !p.pending && typeof istAnwesend === "function" && !istAnwesend(p));
-            const awayHtml = away.length ? `<p class="text-xs text-amber-300 font-bold">⏳ ${away.map(p => esc(p.name)).join(", ")} kurz weg – Runde wartet nicht.</p>` : "";
-            const ruleHtml = (data.currentIndex === 0) ? `<p class="text-[11px] text-gray-500">Regel: Schnell und richtig tippen – Erster bekommt Bonus.</p>` : "";
-            document.getElementById("live-duel-play-content").innerHTML = `
-                            <div class="glass-card p-5 text-center space-y-4 shadow-lg">
-                                <div class="text-xs text-gray-400 font-bold">Frage ${data.currentIndex + 1}/${data.questions.length}${data.altersModus ? ` · ${LD_STUFE_TEXT[ldSpielerStufe(data, activePlayerKey)]}` : ""}</div>
-                                ${ruleHtml}${awayHtml}
-                                ${(q.grafik && String(q.grafik).indexOf("<svg") === 0)
-                                    ? `<div class="mx-auto max-w-xs">${q.grafik}</div>`
-                                    : (typeof frageBildHTML === "function" ? frageBildHTML(q, 140) : "")}
-                                <h2 class="text-lg font-bold text-pink-400 leading-snug">${q.question}</h2>
-                                <div class="flex flex-col gap-2.5">${optsHtml}</div>
-                            </div>`;
-            liveDuelInputLockUntil = Date.now() + 450;
+            ziel.innerHTML = DX.frage(data, q, wahl == null ? null : wahl);
+            if (wahl == null) liveDuelInputLockUntil = Date.now() + 450;
         }
 
         async function submitLiveDuelQuizAnswer(ansIndex) {
-            if (Date.now() < liveDuelInputLockUntil) return;
+            if (Date.now() < liveDuelInputLockUntil || !liveDuelRef) return;
+            const stand = ldLetzteDaten, ich = stand && stand.players && stand.players[activePlayerKey];
+            if (!ich || stand.status !== "playing" || ich.hasAnswered) return;
+            const key = ldRundenKey(stand);
+            if (ldSendet === key) return;
+            const ms = ldAntwortMs(stand);
+            ldSendet = key;
             SFX.tap();
-            const data = await ldStand();
-            if (!data || data.status !== "playing") return;
-            let players = data.players;
-            if (!players[activePlayerKey] || players[activePlayerKey].hasAnswered) return;
-            const update = {
-                [`players.${activePlayerKey}.hasAnswered`]: true,
-                [`players.${activePlayerKey}.lastAnswer`]: ansIndex,
-                [`players.${activePlayerKey}.answeredAt`]: Date.now()
-            };
-            if (!data.answerDeadline) update.answerDeadline = Date.now() + (data.answerSeconds || 20) * 1000;
-            await liveDuelRef.update(update);
+            renderLiveDuelQuizPlay(stand, ansIndex); // sofort zeigen, nicht erst auf den Server warten
+            try {
+                const data = await ldStand();
+                if (!data || data.status !== "playing" || ldRundenKey(data) !== key) return;
+                if (!data.players[activePlayerKey] || data.players[activePlayerKey].hasAnswered) return;
+                const update = {
+                    [`players.${activePlayerKey}.hasAnswered`]: true,
+                    [`players.${activePlayerKey}.lastAnswer`]: ansIndex,
+                    [`players.${activePlayerKey}.answeredAt`]: Date.now(),
+                    [`players.${activePlayerKey}.answerMs`]: ms
+                };
+                if (!data.answerDeadline) update.answerDeadline = Date.now() + (data.answerSeconds || 20) * 1000;
+                await liveDuelRef.update(update);
+            } catch (e) {
+                console.warn("Antwort", e);
+                if (ldLetzteDaten && ldLetzteDaten.status === "playing" && ldRundenKey(ldLetzteDaten) === key) {
+                    ldSendet = "";
+                    renderLiveDuelQuizPlay(ldLetzteDaten);
+                    showToast("Antwort kam nicht an – bitte nochmal tippen.", "error", "antwort");
+                }
+            }
         }
 
 
@@ -1201,6 +1251,7 @@
             const undoBtn = document.getElementById("live-duel-undo-btn");
             if (undoBtn) undoBtn.disabled = true;
             SFX.tap();
+            const ms = ldLetzteDaten ? ldAntwortMs(ldLetzteDaten) : null;
             const data = await ldStand();
             if (!data || data.status !== "playing") return;
             let players = data.players;
@@ -1225,6 +1276,7 @@
                 [`players.${activePlayerKey}.hasAnswered`]: true,
                 [`players.${activePlayerKey}.word`]: word,
                 [`players.${activePlayerKey}.answeredAt`]: Date.now(),
+                [`players.${activePlayerKey}.answerMs`]: ms,
                 [`players.${activePlayerKey}.submittedLetters`]: lettersNow,
                 [`players.${activePlayerKey}.submittedRequired`]: requiredNow,
                 [`players.${activePlayerKey}.wordStatus`]: res.status,
@@ -1738,7 +1790,7 @@
                     Object.keys(frisch).forEach(function (k) {
                         if (upd.players[k]) {
                             neu[k] = Object.assign({}, upd.players[k]);
-                            ["lastSeen", "sessionId", "left", "name"].forEach(function (f) {
+                            ["lastSeen", "sessionId", "left", "name", "reaktion", "figur", "stufe"].forEach(function (f) {
                                 if (frisch[k][f] !== undefined) neu[k][f] = frisch[k][f];
                             });
                         } else {
@@ -1790,19 +1842,13 @@
                 const wrongNames = [];
                 const falschNachFrage = {};
 
-                let firstKey = null, firstAt = Infinity;
-                Object.keys(players).forEach(key => {
-                    if (players[key].pending) return;
-                    if (players[key].lastAnswer === korrektFuer(key) && players[key].answeredAt && players[key].answeredAt < firstAt) {
-                        firstAt = players[key].answeredAt;
-                        firstKey = key;
-                    }
-                });
+                const firstKey = ldErster(players, function (k) { return players[k].lastAnswer === korrektFuer(k); });
 
                 Object.keys(players).forEach(key => {
                     if (players[key].pending) return;
                     const isRight = players[key].lastAnswer === korrektFuer(key);
                     if (isRight) {
+                        players[key].richtig = (players[key].richtig || 0) + 1;
                         players[key].answerStreak = (players[key].answerStreak || 0) + 1;
                         const isFirst = (key === firstKey);
                         const b = (typeof calcAnswerBonus === "function")
@@ -1879,14 +1925,7 @@
                     console.log(`  → ${res.status}: +${res.points} Punkte`);
                 }
 
-                let firstKey = null, firstAt = Infinity;
-                Object.keys(players).forEach(key => {
-                    if (players[key].pending) return;
-                    if (players[key].wordStatus === "valid" && players[key].answeredAt && players[key].answeredAt < firstAt) {
-                        firstAt = players[key].answeredAt;
-                        firstKey = key;
-                    }
-                });
+                const firstKey = ldErster(players, function (k) { return players[k].wordStatus === "valid"; });
 
                 Object.keys(players).forEach(key => {
                     if (players[key].pending) return;
@@ -1946,6 +1985,22 @@
             const myData = data.players[activePlayerKey];
             const isQuiz = data.type === "quiz";
             const isLastStep = isQuiz ? (data.currentIndex >= data.questions.length - 1) : (data.currentRound >= data.totalRounds);
+
+            if (isQuiz) {
+                // Nur zeichnen, wenn sich etwas geändert hat – sonst ruckelt es bei jedem Lebenszeichen
+                const k = ldRundenKey(data) + "|" + isLiveDuelCreator + "|" + DX.aktive(data).map(p => p._k + (p.score || 0)).join(",");
+                const alt = document.getElementById("dx-aufl");
+                if (alt && alt.dataset.k === k) return;
+                window._ldLetzteFrage = ldFrageFuer(data, activePlayerKey);
+                const knopf = !isLiveDuelCreator ? "" : `<button type="button" onclick="advanceLiveDuel()" class="btn-primary w-full text-center text-lg" style="margin-top:12px">${isLastStep ? "Zur Siegerehrung 🏆" : "Weiter ➔"}</button>`;
+                const auto = `<p class="dx-info" style="font-size:.85rem">${isLastStep ? "Siegerehrung" : "Nächste Frage"} in <span id="live-duel-auto-countdown">…</span>${isLiveDuelCreator ? ` · <button type="button" onclick="toggleLiveDuelAutoAdvance()" style="text-decoration:underline;font:inherit;color:inherit;background:none;border:0">${liveDuelAutoAdvanceOn ? "Automatik aus" : "Automatik an"}</button>` : ""}</p>`;
+                const ziel = document.getElementById("live-duel-play-content");
+                ziel.innerHTML = `<div id="dx-aufl">${DX.aufloesung(data, ldFrageFuer, `<div class="dx">${knopf}${auto}</div>`)}</div>`;
+                document.getElementById("dx-aufl").dataset.k = k;
+                try { if (myData.lastRoundPoints > 0) SFX.correct(); else SFX.wrong(); } catch (e) { }
+                window.scrollTo(0, 0);
+                return;
+            }
 
             // Punkte-Animation einmal pro Reveal
             try {
@@ -2280,7 +2335,11 @@
         }
 
         function renderLiveDuelFinalResult(data) {
+            const endKey = (liveDuelRef ? liveDuelRef.id : "") + "|" + (data.finishedAt || "") + "|" + data.createdBy + "|" + Object.keys(data.players).sort().map(k => k + data.players[k].score).join(",");
+            if (window._ldEndKey === endKey && document.getElementById("dx-rev")) { DX.revancheStand(data); return; }
+            window._ldEndKey = endKey;
             const sorted = Object.values(data.players).sort((a, b) => b.score - a.score);
+            const nFragen = data.type === "quiz" && data.questions ? data.questions.length : 0;
             const medals = ["🥇", "🥈", "🥉"];
             const isCoop = data.mode === "coop";
             let html;
@@ -2294,7 +2353,7 @@
                             <div class="space-y-3 max-w-sm mx-auto">`;
                 sorted.forEach((p) => {
                     html += `<div class="flex items-center justify-between bg-white/5 border border-white/5 rounded-xl p-3">
-                                    <div class="flex items-center gap-3"><span class="text-2xl">🙂</span><span class="font-bold text-white">${esc(p.name)}</span></div>
+                                    <div class="flex items-center gap-3">${DX.kopf(p, 36)}<span class="font-bold text-white">${esc(p.name)}</span></div>
                                     <div class="font-black text-emerald-300">${p.score} Pkt.</div>
                                 </div>`;
                 });
@@ -2304,8 +2363,8 @@
                 const tieCount = sorted.filter(p => (p.score || 0) === topScore && topScore > 0).length;
                 const title = tieCount > 1 ? "Unentschieden!" : "Duell beendet!";
                 html = `<div class="glass-card-glow p-8 text-center space-y-4" style="border-color:rgba(245,158,11,0.15);">
-                            <div class="text-6xl">${tieCount > 1 ? "🤝" : "🏆"}</div>
-                            <h2 class="text-2xl font-black text-white mb-2">${title}</h2>
+                            <h2 class="text-2xl font-black text-white mb-2">${tieCount > 1 ? "🤝 " : "🏆 "}${title}</h2>
+                            ${DX.podest(sorted)}
                             <div class="space-y-3 max-w-sm mx-auto">`;
                 sorted.forEach((p) => {
                     // Rang = Anzahl Spieler mit mehr Punkten (Gleichstand teilt sich den Rang).
@@ -2314,13 +2373,14 @@
                     const medal = rank < 3 ? medals[rank] : `${rank + 1}.`;
                     const isWinner = rank === 0 && hasScore;
                     html += `<div class="flex items-center justify-between bg-white/5 border ${isWinner ? 'border-yellow-400' : 'border-white/5'} rounded-xl p-3">
-                                    <div class="flex items-center gap-3"><span class="text-2xl">${medal}</span><span class="font-bold text-white">${esc(p.name)}${data.type === "kopf" && window.KopfDuell ? `<span class="block text-[10px] text-gray-400 font-bold">${esc(KopfDuell.kurz(p.kopfStufe))} · ${p.kFalsch || 0} falsch</span>` : ""}</span></div>
+                                    <div class="flex items-center gap-3"><span class="text-2xl">${medal}</span>${DX.kopf(p, 34)}<span class="font-bold text-white text-left">${esc(p.name)}${nFragen ? `<span class="block text-xs text-gray-400">${p.richtig || 0}/${nFragen} richtig</span>` : ""}${data.type === "kopf" && window.KopfDuell ? `<span class="block text-[10px] text-gray-400 font-bold">${esc(KopfDuell.kurz(p.kopfStufe))} · ${p.kFalsch || 0} falsch</span>` : ""}</span></div>
                                     <div class="font-black text-yellow-400">${p.score} Pkt.</div>
                                 </div>`;
                 });
                 html += `</div>`;
             }
 
+            html += DX.revancheHTML();
             const review = Array.isArray(data.review) ? data.review : [];
             if (review.length > 0) {
                 html += `<div class="mt-6 text-left space-y-2">
@@ -2348,7 +2408,7 @@
             if (isLiveDuelCreator) {
                 html += `
                                 <div class="glass-card p-4 mt-6 space-y-3 text-left" style="border-color:rgba(99,102,241,0.15);">
-                                    <p class="text-sm font-black text-indigo-300 text-center">🔄 Gleich weiterspielen</p>
+                                    <p class="text-sm font-black text-indigo-300 text-center">${data.type === "quiz" && data.subject !== "vokabel" ? "🎯 Oder ein anderes Thema" : "⚙️ Oder mit anderen Einstellungen"}</p>
                                     <p class="text-[11px] text-gray-400 text-center -mt-2">Alle bleiben dabei: ${names}</p>
                                     ${data.type === "kopf" ? `
                                         <p class="text-xs text-gray-300 text-center">🧮 Noch ein Sprint – jeder bleibt in seiner Stufe.</p>
@@ -2424,13 +2484,14 @@
                                     <div id="switch-type-options"></div>
                                 </div>`;
             } else {
-                html += `<p class="text-xs text-gray-400 font-bold mt-6">Bleib dran – ${sorted.length > 1 ? "die nächste Runde" : "eine neue Runde"} kann gleich starten.</p>`;
+                html += "";
             }
 
             html += `
                             <button onclick="leaveLiveDuel()" class="btn-secondary w-full text-center mt-3 text-sm">⬅ Zurück</button>
                         </div>`;
             document.getElementById("live-duel-result-content").innerHTML = html;
+            DX.revancheStand(data);
 
             if (isLiveDuelCreator && data.type === "quiz" && document.getElementById("again-area")) {
                 setAgainTopic(liveDuelTopicMode || "spass");
@@ -2573,6 +2634,11 @@
                 players[k].lastRoundPoints = 0;
                 players[k].wordStatus = null;
                 players[k].pending = false;
+                players[k].richtig = 0;
+                players[k].revanche = false;
+                players[k].answerMs = null;
+                players[k].lastRoundDetail = "";
+                players[k].answerStreak = 0;
                 players[k].answerStreak = 0;
                 players[k].submittedLetters = [];
                 players[k].scoredThisRound = false;
@@ -2630,12 +2696,13 @@
                     if (typeof ladeFragenFuer === "function") {
                         try { await ladeFragenFuer(category); } catch (e) { /* */ }
                     }
-                    const questions = prepareQuestions(
-                        questionsForKey(category).sort(() => Math.random() - 0.5).slice(0, 10)
-                    );
+                    // Fragen nach Alter bleibt an, außer es wurde beim Quiz bewusst abgeschaltet
+                    const ohneStufen = data.type === "quiz" && data.subject !== "vokabel" && !data.altersModus;
+                    const byLevel = ohneStufen ? null : ldBaueStufenFragen([category], 10);
+                    const questions = byLevel ? byLevel.mittel : buildMixedQuestions([category], 10);
                     if (questions.length < 3) return showToast("Zu wenige Fragen für dieses Thema!", "error");
                     update = {
-                        altersModus: false, questionsByLevel: null,
+                        altersModus: !!byLevel, questionsByLevel: byLevel, categoryKeys: [category],
                         type: "quiz", subject: null, category, status: "playing", questions, currentIndex: 0,
                         answerDeadline: null, correctAnswer: null, players, review: []
                     };
@@ -3387,6 +3454,10 @@
                 players[k].wordStatus = null;
                 players[k].pending = false;
                 players[k].answerStreak = 0;
+                players[k].richtig = 0;
+                players[k].revanche = false;
+                players[k].answerMs = null;
+                players[k].lastRoundDetail = "";
             });
 
             try {
@@ -3495,6 +3566,7 @@
                     await ldSicherUpdate({
                         status: "playing",
                         category,
+                        categoryKeys: [category],
                         altersModus: !!questionsByLevel,
                         questionsByLevel: questionsByLevel,
                         questions,
@@ -3536,6 +3608,47 @@
                 setTimeout(function () { liveDuelResolving = false; }, 1500);
             }
         };
+        // Revanche: jeder darf drücken. Der Eröffner startet sofort; ist er weg,
+        // übernimmt der, der gedrückt hat. Sonst sieht der Eröffner, wer will.
+        let ldNeuLaeuft = false;
+        async function ldRevanche() {
+            const d = ldLetzteDaten;
+            if (!liveDuelRef || !d || d.status !== "finished" || ldNeuLaeuft) return;
+            SFX.tap();
+            const chef = d.players[d.createdBy];
+            try {
+                if (d.createdBy === activePlayerKey) return await ldNeueRunde(d);
+                await liveDuelRef.update({ [`players.${activePlayerKey}.revanche`]: true });
+                if (!chef || !istAnwesend(chef)) {
+                    await liveDuelRef.update({ createdBy: activePlayerKey, hostLastSeen: Date.now() });
+                    isLiveDuelCreator = true;
+                    await ldNeueRunde(d);
+                }
+            } catch (e) { handleError("ldRevanche", e, "Die Revanche konnte nicht gestartet werden."); }
+        }
+        window.ldRevanche = ldRevanche;
+        async function ldNeueRunde(d) {
+            if (ldNeuLaeuft) return;
+            ldNeuLaeuft = true;
+            try {
+                const keys = Array.isArray(d.categoryKeys) ? d.categoryKeys : [];
+                if (d.type !== "quiz" || d.subject === "vokabel" || !keys.length) return await restartLiveDuel();
+                if (typeof ladeFragenFuer === "function") { try { await ladeFragenFuer(keys); } catch (e) { /* */ } }
+                const n = (d.questions || []).length || 10;
+                const byLevel = d.altersModus ? ldBaueStufenFragen(keys, n) : null;
+                const questions = byLevel ? byLevel.mittel : buildMixedQuestions(keys, n);
+                if (questions.length < 3) return showToast("Zu wenige Fragen für dieses Thema!", "error");
+                const players = {};
+                Object.keys(d.players).forEach(k => {
+                    players[k] = Object.assign({}, d.players[k], { score: 0, hasAnswered: false, lastAnswer: null, answerMs: null, coinsClaimed: false,
+                        lastRoundPoints: 0, lastRoundDetail: "", pending: false, answerStreak: 0, richtig: 0, revanche: false });
+                });
+                await ldSicherUpdate({ status: "playing", questions, questionsByLevel: byLevel, altersModus: !!byLevel, currentIndex: 0,
+                    answerDeadline: null, correctAnswer: null, players, review: [], hostLastSeen: Date.now() }, x => x && x.status === "finished");
+                liveDuelResolving = false; liveDuelRenderKey = ""; liveDuelResolvedRoundKey = "";
+            } finally { ldNeuLaeuft = false; }
+        }
+
         const _ldWeiter = advanceLiveDuel;
         let ldWeiterLaeuft = false;
         advanceLiveDuel = async function () {

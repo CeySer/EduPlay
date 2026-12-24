@@ -450,6 +450,15 @@
             { key: "spass_mythen", label: "🐉 Mythen & Sagen" },
             { key: "spass_superhelden", label: "🦸 Superhelden" },
             { key: "spass_weltraum", label: "🚀 Weltraum" },
+            { key: "spass_verkehr", label: "🚦 Verkehr & Fahrrad" },
+            { key: "spass_haustiere", label: "🐶 Haustiere" },
+            { key: "spass_auto", label: "🚗 Auto-Wissen" },
+            { key: "spass_deutschland", label: "🏰 Deutschland entdecken" },
+            { key: "spass_internet", label: "🔒 Sicher im Internet" },
+            { key: "spass_wahr_falsch", label: "✅ Wahr oder falsch?" },
+            { key: "spass_umwelt", label: "🌱 Umwelt & Klima" },
+            { key: "spass_berufe", label: "👷 Berufe" },
+            { key: "spass_tuerkei", label: "🧿 Türkei entdecken" },
             { key: "spass_flaggen", label: "🚩 Flaggen raten" },
             { key: "spass_visuell", label: "👁️ Visuelle Rätsel" },
             { key: "musik_hits", label: "🎵 Musik-Hits" },
@@ -2937,7 +2946,7 @@ const geladen = _questionCounts[key] || 0;
             return base + "?join=" + encodeURIComponent(code);
         }
 
-        async function inviteFriends(mode) {
+        function inviteFriends(mode) {
             const code = getActiveInviteCode();
             const isTV = mode === "tv" || (!!window._activeTVCode && !document.getElementById("live-duel-lobby-code-wrap"));
             const link = buildInviteLink(code, isTV || (window._activeTVCode && code === window._activeTVCode) ? "tv" : "join");
@@ -2946,21 +2955,9 @@ const geladen = _questionCounts[key] || 0;
                     ? `Komm zu EduPlay TV! Code: ${code}\n${link}`
                     : `Komm zu EduPlay! Code: ${code}\nMit Freunden spielen → Code eingeben\n${link}`)
                 : `Hey! Lern mit mir auf EduPlay Hub 🚀\n${link}`;
-            const shareData = { title: "EduPlay Hub", text, url: link };
-            if (navigator.share) {
-                // Handy-Teilen-Menü nur mit Eltern-PIN; Code und QR gehen ohne.
-                if (typeof window.elternFreigabeTeilen !== "function" || !(await window.elternFreigabeTeilen())) return;
-                navigator.share(shareData).catch(() => { });
-            } else {
-                const payload = text;
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(payload).then(() => {
-                        showToast(code ? "Code " + code + " kopiert!" : "Link kopiert!", "success");
-                    }).catch(() => { appAlert(payload, { titel: "Zum Kopieren", icon: "🔗" }); });
-                } else {
-                    appAlert(payload, { titel: "Zum Kopieren", icon: "🔗" });
-                }
-            }
+            const tv = isTV || (window._activeTVCode && code === String(window._activeTVCode).toUpperCase());
+            // QR und Link ohne PIN, andere Apps mit Eltern-PIN (teilen.js)
+            teilenFenster({ titel: !code ? "EduPlay Hub weiterempfehlen" : tv ? "Einladung zur TV-Runde" : "Einladung zum Spiel", link, text, code });
         }
 
         function shareLobbyCode() {

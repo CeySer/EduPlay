@@ -6,10 +6,10 @@
     "subject": "wissen",
     "question": "Welches Betriebssystem treibt weltweit die meisten Smartphones an?",
     "answers": [
-      "iOS",
-      "Android",
       "Windows Phone",
-      "Symbian"
+      "Android",
+      "Symbian",
+      "iOS"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -25,8 +25,8 @@
     "answers": [
       "Random Access Memory",
       "Read And Modify",
-      "Rapid Application Module",
-      "Run Access Main"
+      "Run Access Main",
+      "Rapid Application Module"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -41,11 +41,11 @@
     "question": "Welche drahtlose Funktechnik wurde nach einem dänischen Wikingerkönig benannt?",
     "answers": [
       "Wi-Fi",
+      "Zigbee",
       "Bluetooth",
-      "NFC",
-      "Zigbee"
+      "NFC"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Bluetooth ist nach Harald Blauzahn (Harald Bluetooth) benannt, der skandinavische Stämme vereinte."
@@ -57,12 +57,12 @@
     "subject": "wissen",
     "question": "Was bedeutet das 'S' im Sicherheitsprotokoll 'HTTPS' bei Webseiten-Adressen?",
     "answers": [
+      "System",
       "Speed",
       "Secure",
-      "System",
       "Server"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "HTTPS steht für 'Hypertext Transfer Protocol Secure' und verschlüsselt die Datenübertragung."
@@ -74,12 +74,12 @@
     "subject": "wissen",
     "question": "Welche Komponente wird oft als das 'Gehirn' eines Computers bezeichnet?",
     "answers": [
+      "Mainboard",
       "Grafikkarte",
-      "Prozessor (CPU)",
       "Netzteil",
-      "Mainboard"
+      "Prozessor"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die CPU (Central Processing Unit) führt alle Berechnungen und Befehle aus."
@@ -93,8 +93,8 @@
     "answers": [
       "Sie arbeitet ohne bewegliche Teile",
       "Sie ist günstiger pro Gigabyte",
-      "Sie hält mehr Schreibzyklen aus",
-      "Sie braucht im Betrieb keinen Strom"
+      "Sie braucht im Betrieb keinen Strom",
+      "Sie hält mehr Schreibzyklen aus"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -108,12 +108,12 @@
     "subject": "wissen",
     "question": "Wofür steht die Abkürzung 'KI'?",
     "answers": [
+      "Kabel-Internet",
       "Künstliche Intelligenz",
       "Kombinierte Information",
-      "Komplexe Informatik",
-      "Kabel-Internet"
+      "Komplexe Informatik"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "KI bezeichnet Systeme, die menschenähnliche kognitive Fähigkeiten zur Problemlösung nutzen."
@@ -125,12 +125,12 @@
     "subject": "wissen",
     "question": "Was versteht man unter der Abkürzung 'NFC' bei modernen Smartphones?",
     "answers": [
+      "New Fast Connection System",
+      "Network Frequency Channel",
       "Near Field Communication",
-      "New Fast Connection",
-      "Network Frequency Code",
       "National Fiber Cable"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "NFC ermöglicht drahtlosen Datenaustausch auf kurze Distanz (z. B. für kontaktloses Bezahlen)."
@@ -142,12 +142,12 @@
     "subject": "wissen",
     "question": "Welcher Hersteller baut die Grafikkarten der 'GeForce'-Reihe?",
     "answers": [
-      "AMD",
-      "Intel",
+      "Qualcomm",
       "NVIDIA",
-      "Qualcomm"
+      "AMD",
+      "Intel"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "NVIDIA fertigt die beliebten GeForce RTX- und GTX-Grafikkarten."
@@ -159,12 +159,12 @@
     "subject": "wissen",
     "question": "Was zeichnet ein OLED-Display im Vergleich zu einem herkömmlichen LCD-Display aus?",
     "answers": [
-      "Jedes Pixel leuchtet für sich selbst",
-      "Es hat eine stärkere Hintergrundbeleuchtung",
       "Es nutzt drei Farbfilter pro Pixel",
-      "Es arbeitet mit Flüssigkristallen"
+      "Es arbeitet mit Flüssigkristallen",
+      "Es hat eine stärkere Hintergrundbeleuchtung",
+      "Jedes Pixel leuchtet für sich selbst"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Weil sich schwarze Pixel bei OLED ganz abschalten, entsteht echtes Schwarz statt dunkles Grau."
@@ -176,12 +176,12 @@
     "subject": "wissen",
     "question": "Wie heißt das freie, quelloffene Betriebssystem, das von Linus Torvalds 1991 entwickelt wurde?",
     "answers": [
-      "Windows",
-      "macOS",
       "Linux",
-      "MS-DOS"
+      "MS-DOS",
+      "Windows",
+      "macOS"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Linux bildet heute die Basis für Android, Server-Infrastrukturen und Supercomputer."
@@ -193,12 +193,12 @@
     "subject": "wissen",
     "question": "Was tut ein 'Router' im Heimnetzwerk?",
     "answers": [
-      "Er leitet Datenpakete ins Internet weiter",
       "Er speichert die Passwörter aller Geräte",
-      "Er verstärkt das Handysignal im Haus",
-      "Er prüft eingehende Dateien auf Viren"
+      "Er leitet Datenpakete ins Internet weiter",
+      "Er prüft eingehende Dateien auf Viren",
+      "Er verstärkt das Handysignal im Haus"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Router entscheidet für jedes Datenpaket, welchen Weg es zwischen Heimnetz und Internet nimmt."
@@ -210,12 +210,12 @@
     "subject": "wissen",
     "question": "Welcher Anschluss-Standard wurde in der EU für neue Smartphones und Kleingeräte ab Ende 2024 verpflichtend?",
     "answers": [
-      "Lightning",
-      "Micro-USB",
       "USB-C",
-      "Mini-USB"
+      "Mini-USB",
+      "Micro-USB",
+      "Lightning"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "USB-C wurde als einheitlicher Lade- und Datenstandard in der EU beschlossen."
@@ -228,11 +228,11 @@
     "question": "Aus wie vielen Bits besteht exakt 1 Byte?",
     "answers": [
       "4 Bits",
+      "32 Bits",
       "8 Bits",
-      "16 Bits",
-      "32 Bits"
+      "16 Bits"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "8 Bits bilden zusammen die Dateneinheit 1 Byte."
@@ -244,12 +244,12 @@
     "subject": "wissen",
     "question": "Welche Akku-Technologie kommt heute in fast allen Smartphones und Elektroautos zum Einsatz?",
     "answers": [
-      "Blei-Säure-Akku",
       "Nickel-Cadmium-Akku",
-      "Lithium-Ionen-Akku",
-      "Zink-Kohle-Akku"
+      "Blei-Säure-Akku",
+      "Zink-Kohle-Akku",
+      "Lithium-Ionen-Akku"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Lithium-Ionen-Akkus bieten hohe Energiedichte bei geringem Gewicht und ohne Memory-Effekt."
@@ -261,12 +261,12 @@
     "subject": "wissen",
     "question": "Wer gilt als deutscher Erfinder des ersten funktionsfähigen digitalen Rechners (Z3) im Jahr 1941?",
     "answers": [
+      "Joseph Weizenbaum",
       "Konrad Zuse",
-      "Heinz Nixdorf",
       "Gottfried Wilhelm Leibniz",
-      "Joseph Weizenbaum"
+      "Heinz Nixdorf"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Konrad Zuse baute mit der Z3 den ersten frei programmierbaren, vollautomatischen Computer der Welt."
@@ -278,12 +278,12 @@
     "subject": "wissen",
     "question": "Welche Tastatur-Anordnung ist im deutschsprachigen Raum der Standard?",
     "answers": [
-      "QWERTY",
       "QWERTZ",
       "AZERTY",
+      "QWERTY",
       "DVORAK"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "QWERTZ ist nach den ersten sechs Buchstaben der obersten Tastenreihe benannt."
@@ -296,11 +296,11 @@
     "question": "Wie nennt man eine Drohne mit vier Rotoren?",
     "answers": [
       "Tricopter",
-      "Quadcopter",
+      "Octocopter",
       "Hexacopter",
-      "Octocopter"
+      "Quadcopter"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Quad = vier; Quadcopter nutzen vier Propeller für stabiles Schweben und Fliegen."
@@ -312,12 +312,12 @@
     "subject": "wissen",
     "question": "Was versteht man unter 'VR' bei Headsets wie der Meta Quest oder PlayStation VR?",
     "answers": [
-      "Virtual Reality",
-      "Visual Resolution",
+      "Variable Refresh",
       "Vector Rendering",
-      "Variable Refresh"
+      "Virtual Reality",
+      "Visual Resolution"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Bei Virtual Reality ersetzt die geschlossene Brille das Sichtfeld komplett durch eine berechnete 3D-Welt."
@@ -329,12 +329,12 @@
     "subject": "wissen",
     "question": "Was misst der sogenannte 'Ping' (Latenz) bei einer Internetverbindung?",
     "answers": [
-      "Die Antwortzeit der Verbindung",
       "Die maximale Downloadrate",
+      "Die Antwortzeit der Verbindung",
       "Die Stärke des WLAN-Signals",
       "Den Datenverbrauch pro Monat"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Ping misst in Millisekunden, wie lange ein Datenpaket zum Server und zurück braucht – beim Spielen wichtiger als die Bandbreite."
@@ -346,12 +346,12 @@
     "subject": "wissen",
     "question": "Wie heißt der plattformübergreifende Smart-Home-Standard, den Apple, Google, Amazon und andere gemeinsam entwickelten?",
     "answers": [
-      "Matter",
       "Zigbee",
       "Z-Wave",
-      "HomeKit"
+      "HomeKit",
+      "Matter"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Matter sorgt dafür, dass Smart-Home-Geräte herstellerübergreifend nahtlos zusammenarbeiten."
@@ -364,9 +364,9 @@
     "question": "Was bedeutet die Funktion 'ANC' bei modernen Kopfhörern?",
     "answers": [
       "Active Noise Cancelling",
-      "Auto Network Connection",
       "Advanced Natural Clarity",
-      "Audio Night Control"
+      "Audio Night Control",
+      "Auto Network Connection"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -380,12 +380,12 @@
     "subject": "wissen",
     "question": "Welches Material nutzen die meisten handelsüblichen Hobby-3D-Drucker (FDM) als Filamente?",
     "answers": [
-      "Kunststoff aus PLA",
       "Flüssiges UV-Harz",
-      "Feines Metallpulver",
-      "Weiche Keramikmasse"
+      "Weiche Keramikmasse",
+      "Kunststoff aus PLA",
+      "Feines Metallpulver"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der FDM-Drucker schmilzt den PLA-Faden und legt ihn Schicht für Schicht ab. Harz und Metallpulver brauchen andere Druckverfahren."
@@ -397,12 +397,12 @@
     "subject": "wissen",
     "question": "Von welchem Unternehmen wurde der bekannte KI-Chatbot 'ChatGPT' entwickelt?",
     "answers": [
-      "Google",
       "Microsoft",
       "OpenAI",
+      "Google",
       "Meta"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "OpenAI veröffentlichte ChatGPT Ende 2022 und startete damit einen weltweiten KI-Boom."
@@ -414,12 +414,12 @@
     "subject": "wissen",
     "question": "Wie nennt man die Hauptplatine eines Computers, auf der CPU, RAM und Grafikkarten verbaut werden?",
     "answers": [
-      "Mainboard",
       "Grafikkarte",
       "Netzteil",
+      "Mainboard",
       "Gehäuselüfter"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Auf dem Mainboard sitzen die Sockel und Steckplätze, über die alle Bauteile miteinander verbunden sind."
@@ -431,12 +431,12 @@
     "subject": "wissen",
     "question": "Wofür steht die Mobilfunkgeneration-Bezeichnung '5G'?",
     "answers": [
-      "5. Generation des Mobilfunks",
+      "Fünffache WLAN-Geschwindigkeit",
       "Netz mit 5 Gigahertz Frequenz",
       "Datenvolumen von 5 Gigabyte",
-      "Fünffache WLAN-Geschwindigkeit"
+      "5. Generation des Mobilfunks"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "5G folgt auf 4G (LTE) und bietet höhere Bandbreiten sowie minimale Latenzzeiten."
@@ -450,8 +450,8 @@
     "answers": [
       "1.000 MB",
       "100 MB",
-      "500 MB",
-      "10.000 MB"
+      "10.000 MB",
+      "500 MB"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -465,12 +465,12 @@
     "subject": "wissen",
     "question": "Wie nennt man intelligente Armbanduhren, die Puls messen, Benachrichtigungen anzeigen und Apps ausführen?",
     "answers": [
-      "Smartwatch",
-      "Fitnessband",
       "Pedometer",
+      "Fitnessband",
+      "Smartwatch",
       "Digitaluhr"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Smartwatches wie die Apple Watch oder Samsung Galaxy Watch verbinden Smartphone-Funktionen mit Zeitanzeige."
@@ -482,12 +482,12 @@
     "subject": "wissen",
     "question": "Was versteht man unter 'Open Source' bei Software?",
     "answers": [
-      "Der Quellcode ist frei einsehbar",
       "Die Software kostet einmalig Geld",
+      "Der Quellcode ist frei einsehbar",
       "Die Software läuft nur offline",
       "Die Software gehört einer Firma"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Jeder darf den Code lesen, prüfen und verändern. Linux, Firefox und VLC sind bekannte Beispiele."
@@ -499,12 +499,12 @@
     "subject": "wissen",
     "question": "Was bedeutet die Abkürzung '2FA' beim Anmelden in Benutzerkonten?",
     "answers": [
-      "Two-Factor Authentication",
+      "Twin Firewall Access",
       "Two-Frequency Antenna Access",
       "Total File Access",
-      "Twin Firewall Access"
+      "Two-Factor Authentication"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Neben dem Passwort braucht es einen zweiten Nachweis, etwa einen Code aus einer App – ein gestohlenes Passwort allein reicht dann nicht."
@@ -516,12 +516,12 @@
     "subject": "wissen",
     "question": "Welches Kabel dient heutzutage primär zur Bild- und Tonübertragung von Konsolen/PCs an Bildschirme?",
     "answers": [
-      "VGA",
       "HDMI",
       "Scart",
+      "VGA",
       "S-Video"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "HDMI überträgt hochauflösende digitale Video- und Audiosignale über ein einziges Kabel."
@@ -551,8 +551,8 @@
     "question": "Was ist ein 'Phishing'-Versuch im Internet?",
     "answers": [
       "Das Abgreifen von Daten per Fake-Nachricht",
-      "Das Sperren von Dateien gegen Lösegeld",
       "Das heimliche Schürfen fremder Kryptowährung",
+      "Das Sperren von Dateien gegen Lösegeld",
       "Das Überlasten einer Webseite mit Anfragen"
     ],
     "correct": 0,
@@ -567,12 +567,12 @@
     "subject": "wissen",
     "question": "Was schützt die Elektronik im Computer vor Überhitzung?",
     "answers": [
-      "Kühlkörper und Lüfter",
       "Ein Gehäuse ohne Lüftung",
-      "Ein stärkeres Netzteil",
-      "Mehr Arbeitsspeicher"
+      "Mehr Arbeitsspeicher",
+      "Kühlkörper und Lüfter",
+      "Ein stärkeres Netzteil"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Wärmeleitpaste gibt die Hitze an den Kühlkörper ab, der Lüfter trägt sie aus dem Gehäuse. Ohne das drosselt der Prozessor sich selbst."
@@ -584,12 +584,12 @@
     "subject": "wissen",
     "question": "Was misst die Bildwiederholfrequenz eines Displays in Hertz (z. B. 90 Hz oder 120 Hz)?",
     "answers": [
-      "Wie oft das Bild neu aufgebaut wird",
+      "Wie groß die Bilddiagonale ist",
       "Wie viele Farben darstellbar sind",
       "Wie hell das Display leuchten kann",
-      "Wie groß die Bilddiagonale ist"
+      "Wie oft das Bild neu aufgebaut wird"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "120 Hz heißt 120 neue Bilder pro Sekunde. Bewegungen wirken dadurch flüssiger als bei den üblichen 60 Hz."
@@ -601,12 +601,12 @@
     "subject": "wissen",
     "question": "Welches Nokia-Handy aus dem Jahr 2000 wurde durch das Spiel 'Snake' und seine Robustheit zur Legende?",
     "answers": [
-      "Nokia 3310",
       "Nokia N95",
-      "Nokia 8210",
-      "Nokia Communicator"
+      "Nokia 3310",
+      "Nokia Communicator",
+      "Nokia 8210"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das Nokia 3310 gilt als Kult-Handy schlechthin und genießt bis heute Unzerstörbarkeits-Status im Netz."
@@ -618,12 +618,12 @@
     "subject": "wissen",
     "question": "Wofür steht die Einheit 'Megapixel' bei Kamera-Sensoren?",
     "answers": [
+      "100 Pixel pro Zentimeter",
       "100.000 Pixel",
       "1 Million Pixel",
-      "10 Millionen Pixel",
-      "100 Pixel pro Zentimeter"
+      "10 Millionen Pixel"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "1 Megapixel entspricht exakt 1.000.000 Bildpunkten."
@@ -635,12 +635,12 @@
     "subject": "wissen",
     "question": "Wie heißt der berühmte Test von 1950, der prüfen soll, ob eine Maschine ein dem Menschen gleichwertiges Denkvermögen zeigt?",
     "answers": [
-      "Turing-Test",
+      "Binary-Test",
       "Voight-Kampff-Test",
       "Captcha-Test",
-      "Binary-Test"
+      "Turing-Test"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Alan Turing entwickelte den Test zur Frage, ob Maschinen denken können."
@@ -653,9 +653,9 @@
     "question": "Was bewirkt ein 'VPN' (Virtual Private Network) auf dem PC oder Smartphone?",
     "answers": [
       "Es verschlüsselt die Verbindung",
-      "Es verdoppelt die Internet-Datenrate",
       "Es entfernt Viren vom Gerät",
-      "Es spart Akku beim Surfen"
+      "Es spart Akku beim Surfen",
+      "Es verdoppelt die Internet-Datenrate"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -669,12 +669,12 @@
     "subject": "wissen",
     "question": "Wofür ist ein Backup da?",
     "answers": [
+      "Um Programme automatisch zu aktualisieren",
       "Um Daten nach einem Verlust zurückzuholen",
       "Um den Rechner schneller zu machen",
-      "Um Speicherplatz auf dem Gerät zu sparen",
-      "Um Programme automatisch zu aktualisieren"
+      "Um Speicherplatz auf dem Gerät zu sparen"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ein Backup ist eine zweite Kopie an einem anderen Ort. Erst dadurch übersteht man Diebstahl, Defekt oder Verschlüsselungstrojaner."
@@ -686,12 +686,12 @@
     "subject": "wissen",
     "question": "Wozu dient eine IP-Adresse?",
     "answers": [
-      "Sie ist die Anschrift eines Geräts im Netz",
-      "Sie ist das Passwort des WLANs",
       "Sie gibt die Internetgeschwindigkeit an",
+      "Sie ist das Passwort des WLANs",
+      "Sie ist die Anschrift eines Geräts im Netz",
       "Sie speichert besuchte Webseiten"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ohne Adresse wüsste kein Server, wohin er die angeforderten Daten schicken soll – wie ein Brief ohne Empfänger."
@@ -703,12 +703,12 @@
     "subject": "wissen",
     "question": "Was macht ein Cookie im Browser?",
     "answers": [
-      "Er speichert kleine Notizen einer Webseite",
       "Er blockiert Werbung automatisch",
       "Er beschleunigt den Seitenaufbau spürbar",
-      "Er verschlüsselt eingegebene Passwörter"
+      "Er verschlüsselt eingegebene Passwörter",
+      "Er speichert kleine Notizen einer Webseite"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Deshalb bleibt man nach dem Schließen des Tabs eingeloggt und der Warenkorb ist noch gefüllt."
@@ -721,9 +721,9 @@
     "question": "Was ist ein Algorithmus?",
     "answers": [
       "Eine feste Schrittfolge zur Lösung",
-      "Ein Bauteil im Inneren des Rechners",
+      "Ein Speicherplatz auf der Festplatte",
       "Ein Kabel zwischen zwei Geräten",
-      "Ein Speicherplatz auf der Festplatte"
+      "Ein Bauteil im Inneren des Rechners"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -737,12 +737,12 @@
     "subject": "wissen",
     "question": "Was passiert beim Packen einer ZIP-Datei?",
     "answers": [
+      "Die Dateien werden auf Viren untersucht",
       "Mehrere Dateien werden verkleinert gebündelt",
       "Die Dateien werden dauerhaft gelöscht",
-      "Die Dateien werden in die Cloud hochgeladen",
-      "Die Dateien werden auf Viren untersucht"
+      "Die Dateien werden in die Cloud hochgeladen"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das Format sucht Wiederholungen im Inhalt und ersetzt sie durch kürzere Verweise. Bei Texten spart das oft die Hälfte."
@@ -754,12 +754,12 @@
     "subject": "wissen",
     "question": "Worin unterscheidet sich Streaming vom Download?",
     "answers": [
-      "Die Daten laufen während des Abspielens",
       "Die Daten sind besser verschlüsselt",
+      "Die Daten bleiben dauerhaft gespeichert",
       "Die Daten kommen ohne Internet aus",
-      "Die Daten bleiben dauerhaft gespeichert"
+      "Die Daten laufen während des Abspielens"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Beim Streaming lädt immer nur das nächste Stück in einen Puffer. Bricht die Verbindung ab, stockt das Video."
@@ -771,12 +771,12 @@
     "subject": "wissen",
     "question": "Wozu dient ein Passwort-Manager?",
     "answers": [
-      "Er merkt sich für jedes Konto ein eigenes",
       "Er ändert alle Passwörter jede Woche",
-      "Er meldet gehackte Konten an die Polizei",
-      "Er ersetzt die Zwei-Faktor-Anmeldung"
+      "Er ersetzt die Zwei-Faktor-Anmeldung",
+      "Er merkt sich für jedes Konto ein eigenes",
+      "Er meldet gehackte Konten an die Polizei"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Man merkt sich nur noch ein Hauptpasswort. Dadurch kann jedes Konto ein langes, einmaliges Passwort bekommen."
@@ -789,8 +789,8 @@
     "question": "Was ist ein Pixel?",
     "answers": [
       "Der kleinste Bildpunkt eines Displays",
-      "Die Maßeinheit für Bildschirmgröße",
       "Die Helligkeit einer Lichtquelle",
+      "Die Maßeinheit für Bildschirmgröße",
       "Der Abstand zwischen zwei Zeilen"
     ],
     "correct": 0,
@@ -807,8 +807,8 @@
     "answers": [
       "Er zeigt rund 4000 Bildpunkte in der Breite",
       "Er kostet mindestens 4000 Euro",
-      "Er wiederholt das Bild 4000-mal je Sekunde",
-      "Er stellt 4000 verschiedene Farben dar"
+      "Er stellt 4000 verschiedene Farben dar",
+      "Er wiederholt das Bild 4000-mal je Sekunde"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -822,12 +822,12 @@
     "subject": "wissen",
     "question": "Was ist Firmware?",
     "answers": [
-      "Die feste Software im Inneren eines Geräts",
+      "Eine besonders stabile Internetverbindung",
       "Ein Programm zur Bildbearbeitung",
-      "Der Name für gekaufte Vollversionen",
-      "Eine besonders stabile Internetverbindung"
+      "Die feste Software im Inneren eines Geräts",
+      "Der Name für gekaufte Vollversionen"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Router, Drucker und Waschmaschinen haben Firmware. Updates dafür schließen oft Sicherheitslücken."
@@ -839,12 +839,12 @@
     "subject": "wissen",
     "question": "Wodurch lädt ein Handy kabellos auf einer Ladeschale?",
     "answers": [
-      "Durch ein magnetisches Wechselfeld",
-      "Durch Funkwellen wie beim WLAN",
+      "Durch Wärme aus der Ladeschale",
       "Durch Licht auf der Geräterückseite",
-      "Durch Wärme aus der Ladeschale"
+      "Durch Funkwellen wie beim WLAN",
+      "Durch ein magnetisches Wechselfeld"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Zwei Spulen liegen übereinander: Die Schale erzeugt ein Magnetfeld, im Handy entsteht daraus wieder Strom."
@@ -856,12 +856,12 @@
     "subject": "wissen",
     "question": "Was verbirgt sich hinter dem Begriff 'Cloud'?",
     "answers": [
-      "Fremde Rechner, auf denen Daten liegen",
       "Ein besonders schnelles WLAN",
+      "Fremde Rechner, auf denen Daten liegen",
       "Der Speicher direkt im eigenen Gerät",
       "Ein Programm zum Wetterabruf"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Wolke ist ein Rechenzentrum. Fällt dort der Strom aus oder das Internet zu Hause, kommt man nicht an die Daten."
@@ -874,9 +874,9 @@
     "question": "Warum lohnt sich ein Sicherheitsupdate?",
     "answers": [
       "Es schließt bekannt gewordene Lücken",
-      "Es macht das Gerät spürbar schneller",
+      "Es verlängert die Akkulaufzeit",
       "Es löscht alte Dateien automatisch",
-      "Es verlängert die Akkulaufzeit"
+      "Es macht das Gerät spürbar schneller"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -890,12 +890,12 @@
     "subject": "wissen",
     "question": "Was ist ein Server?",
     "answers": [
-      "Ein Rechner, der anderen Daten liefert",
-      "Ein besonders großer Bildschirm",
       "Ein Kabel für besonders schnelle Netzwerke",
+      "Ein besonders großer Bildschirm",
+      "Ein Rechner, der anderen Daten liefert",
       "Ein Programm zum Dateien öffnen"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Beim Aufruf einer Webseite fragt der Browser einen Server – der schickt die Seite zurück."
@@ -907,12 +907,12 @@
     "subject": "wissen",
     "question": "Worin unterscheiden sich Tintenstrahl- und Laserdrucker?",
     "answers": [
-      "Der eine spritzt Tinte, der andere Pulver",
-      "Der eine druckt farbig, der andere nie",
       "Der eine braucht Strom, der andere nicht",
-      "Der eine druckt nur auf Fotopapier"
+      "Der eine druckt nur auf Fotopapier",
+      "Der eine druckt farbig, der andere nie",
+      "Der eine spritzt Tinte, der andere Pulver"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Laserdrucker brennt Tonerpulver mit Hitze aufs Papier. Deshalb ist der Ausdruck sofort wischfest."
@@ -924,12 +924,12 @@
     "subject": "wissen",
     "question": "Wann ist PNG das bessere Bildformat als JPG?",
     "answers": [
+      "Wenn viele Farbverläufe vorkommen",
       "Wenn ein Bereich durchsichtig bleiben soll",
       "Wenn das Bild möglichst klein sein soll",
-      "Wenn viele Farbverläufe vorkommen",
       "Wenn es ein Foto vom Handy ist"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "PNG kann Transparenz und verliert beim Speichern keine Details – dafür werden die Dateien deutlich größer."
@@ -941,12 +941,12 @@
     "subject": "wissen",
     "question": "Was bedeutet die Abkürzung IoT?",
     "answers": [
-      "Internet of Things",
-      "Input over Terminal",
       "Internal Online Test",
-      "Instant Object Transfer"
+      "Instant Object Transfer",
+      "Internet of Things",
+      "Input over Terminal"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Gemeint sind Alltagsgeräte mit Netzanschluss: Thermostat, Türklingel, Lichtschalter."
@@ -958,12 +958,12 @@
     "subject": "wissen",
     "question": "Wozu dient ein Emulator?",
     "answers": [
-      "Er ahmt ein anderes System nach",
-      "Er beschleunigt vorhandene Programme",
+      "Er übersetzt Texte in andere Sprachen",
       "Er sichert Dateien auf zwei Platten",
-      "Er übersetzt Texte in andere Sprachen"
+      "Er beschleunigt vorhandene Programme",
+      "Er ahmt ein anderes System nach"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "So läuft alte Konsolensoftware auf einem heutigen PC – das Programm merkt nicht, dass die Hardware fehlt."
@@ -976,8 +976,8 @@
     "question": "Was heißt Roaming beim Handy?",
     "answers": [
       "Die Nutzung eines fremden Mobilfunknetzes",
-      "Das Telefonieren über WLAN zu Hause",
       "Der Wechsel zu einem anderen Mobilfunkanbieter",
+      "Das Telefonieren über WLAN zu Hause",
       "Das Aufladen einer Prepaidkarte"
     ],
     "correct": 0,
@@ -992,12 +992,12 @@
     "subject": "wissen",
     "question": "Was macht eine Firewall?",
     "answers": [
+      "Sie sichert Daten auf einen Server",
       "Sie filtert den Netzwerkverkehr nach Regeln",
-      "Sie löscht gefundene Viren vom Gerät",
       "Sie verschlüsselt die Festplatte komplett",
-      "Sie sichert Daten auf einen Server"
+      "Sie löscht gefundene Viren vom Gerät"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Sie entscheidet, welche Verbindungen erlaubt sind – anders als ein Virenscanner, der Dateien untersucht."
@@ -1010,9 +1010,9 @@
     "question": "Welche Programmiersprache wird oft zum Einstieg empfohlen?",
     "answers": [
       "Python",
-      "Assembler",
       "Fortran",
-      "Cobol"
+      "Cobol",
+      "Assembler"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1026,12 +1026,12 @@
     "subject": "wissen",
     "question": "Was gibt die Angabe 250 Mbit/s bei einem Anschluss an?",
     "answers": [
+      "Die Reichweite des WLAN-Signals",
       "Die höchste erreichbare Datenrate",
-      "Den Preis pro übertragenem Gigabyte",
       "Die Zahl gleichzeitig nutzbarer Geräte",
-      "Die Reichweite des WLAN-Signals"
+      "Den Preis pro übertragenem Gigabyte"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Achtung beim Umrechnen: 250 Megabit sind rund 31 Megabyte pro Sekunde – acht Bit ergeben ein Byte."
@@ -1043,12 +1043,12 @@
     "subject": "wissen",
     "question": "Was ist ein Raspberry Pi?",
     "answers": [
-      "Ein Einplatinencomputer für Bastler",
       "Ein Programm zum Video schneiden",
-      "Ein Anschluss für externe Monitore",
-      "Ein Speicherformat für Fotos"
+      "Ein Speicherformat für Fotos",
+      "Ein Einplatinencomputer für Bastler",
+      "Ein Anschluss für externe Monitore"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Rechner ist etwa so groß wie eine Scheckkarte und wird gern für Smart Home, Retro-Spiele und Schulprojekte genutzt."
@@ -1060,12 +1060,12 @@
     "subject": "wissen",
     "question": "Wie funktioniert der Touchscreen eines Smartphones?",
     "answers": [
-      "Er misst Änderungen im elektrischen Feld",
-      "Er erkennt den Druck der Fingerkuppe",
       "Er nimmt die Körperwärme der Haut wahr",
-      "Er fotografiert den Finger von innen"
+      "Er erkennt den Druck der Fingerkuppe",
+      "Er fotografiert den Finger von innen",
+      "Er misst Änderungen im elektrischen Feld"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Deshalb reagiert das Display nicht auf normale Handschuhe – die leiten den Strom nicht weiter."
@@ -1077,12 +1077,12 @@
     "subject": "wissen",
     "question": "Warum sollte man Antworten einer KI nachprüfen?",
     "answers": [
-      "Sie kann Falsches überzeugend formulieren",
-      "Sie antwortet immer sehr langsam",
       "Sie darf keine Quellen verwenden",
-      "Sie versteht nur englischsprachige Fragen"
+      "Sie versteht nur englischsprachige Fragen",
+      "Sie kann Falsches überzeugend formulieren",
+      "Sie antwortet immer sehr langsam"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Sprachmodelle sagen das wahrscheinlichste nächste Wort voraus. Klingt eine falsche Angabe plausibel, wird sie trotzdem ausgegeben."

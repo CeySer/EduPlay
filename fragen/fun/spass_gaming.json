@@ -6,12 +6,12 @@
     "subject": "wissen",
     "question": "Wie heißt die tragbare Nintendo-Konsole von 1989, die mit 'Tetris' ausgeliefert wurde?",
     "answers": [
-      "Game Boy",
+      "Super Nintendo",
       "Wii",
-      "Nintendo 64",
-      "Super Nintendo"
+      "Game Boy",
+      "Nintendo 64"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Game Boy hatte einen grünlichen Schwarz-Weiß-Bildschirm und lief mit vier AA-Batterien."
@@ -23,12 +23,12 @@
     "subject": "wissen",
     "question": "Welches ist das meistverkaufte Videospiel aller Zeiten?",
     "answers": [
-      "Tetris",
-      "Wii Sports",
       "Minecraft",
-      "Super Mario Bros."
+      "Tetris",
+      "Super Mario Bros.",
+      "Wii Sports"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Minecraft hat sich mit weit über 300 Millionen verkauften Exemplaren an die Spitze gesetzt."
@@ -40,10 +40,10 @@
     "subject": "wissen",
     "question": "Wie heißt der Protagonist in der Anime- und Manga-Serie 'One Piece'?",
     "answers": [
-      "Roronoa Zoro",
+      "Trafalgar Law",
       "Monkey D. Ruffy",
-      "Portgas D. Ace",
-      "Trafalgar Law"
+      "Roronoa Zoro",
+      "Portgas D. Ace"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -57,12 +57,12 @@
     "subject": "wissen",
     "question": "In welchem Spiel baut man Ressourcen ab, um Schutzhütten vor 'Creepern' zu bauen?",
     "answers": [
+      "Fortnite",
       "Terraria",
-      "Minecraft",
       "Roblox",
-      "Fortnite"
+      "Minecraft"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Creeper sind die ikonischen grünen, explodierenden Gegner aus Minecraft."
@@ -74,12 +74,12 @@
     "subject": "wissen",
     "question": "Was ist das Ziel des Pokémontrainers Ash Ketchum aus Alabastia?",
     "answers": [
-      "Alle Arenen zu zerstören",
       "Pokémon-Meister zu werden",
-      "Ein Team Rocket Rüpel zu werden",
-      "Eine Bäckerei zu eröffnen"
+      "Alle Arenen zu zerstören",
+      "Eine Bäckerei zu eröffnen",
+      "Ein Team Rocket Rüpel zu werden"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ash reist mit Pikachu durch verschiedene Regionen, um der beste Pokémon-Trainer zu werden."
@@ -92,11 +92,11 @@
     "question": "Welches Pokémon ist die Weiterentwicklung von Pikachu?",
     "answers": [
       "Pichu",
-      "Raichu",
       "Elekid",
+      "Raichu",
       "Voltoball"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Pikachu entwickelt sich mit einem Donnerstein zu Raichu. Pichu ist dagegen seine Vorstufe."
@@ -108,12 +108,12 @@
     "subject": "wissen",
     "question": "Welcher Beruf wird dem nintendo-Maskottchen 'Mario' zugeschrieben?",
     "answers": [
-      "Schreiner",
-      "Klempner",
+      "Bäcker",
       "Elektriker",
-      "Bäcker"
+      "Schreiner",
+      "Klempner"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Mario ist weltbekannt als Klempner im Pilz-Königreich."
@@ -125,12 +125,12 @@
     "subject": "wissen",
     "question": "Wie viele Pokémon gab es in der allerersten Spielgeneration (Rot und Blau)?",
     "answers": [
-      "151",
-      "100",
       "251",
-      "386"
+      "151",
+      "386",
+      "100"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die erste Generation von 1996 hatte 151 Pokémon – die Nummer 151 ist Mew."
@@ -142,12 +142,12 @@
     "subject": "wissen",
     "question": "In welchem Nintendo-Spiel färben Tintenfisch-Kinder mit bunter Tinte möglichst viel Fläche ein?",
     "answers": [
-      "Splatoon",
       "Fortnite",
-      "Paint Party",
-      "Fall Guys"
+      "Splatoon",
+      "Fall Guys",
+      "Paint Party"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Bei Splatoon (2015) gewinnt das Team, das am Ende mehr Boden mit seiner Farbe bedeckt hat."
@@ -160,11 +160,11 @@
     "question": "Welches Objekt muss man in 'Pac-Man' vermeiden zu berühren?",
     "answers": [
       "Kirschen",
-      "Geister",
       "Punkte",
+      "Geister",
       "Wände"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die vier Geister Blinky, Pinky, Inky und Clyde jagen Pac-Man durch das Labyrinth."
@@ -177,9 +177,9 @@
     "question": "Wie heißt die Heimatwelt von Link und Prinzessin Zelda?",
     "answers": [
       "Hyrule",
-      "Kanto",
+      "Midgard",
       "Azeroth",
-      "Midgard"
+      "Kanto"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -193,12 +193,12 @@
     "subject": "wissen",
     "question": "In welchem E-Sport-Titel treten zwei Teams aus je 5 Champions an, um den gegnerischen 'Nexus' zu zerstören?",
     "answers": [
-      "League of Legends",
-      "Mario Kart 8",
+      "Clash of Clans",
+      "Counter-Strike 2",
       "Rocket League",
-      "Fortnite"
+      "League of Legends"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "League of Legends (LoL) ist eines der erfolgreichsten MOBA-Spiele der Welt."
@@ -210,12 +210,12 @@
     "subject": "wissen",
     "question": "Welcher rote Ameisenigel ist Sonics Freund und Rivale?",
     "answers": [
-      "Sonic",
-      "Tails",
       "Knuckles",
-      "Shadow"
+      "Shadow",
+      "Tails",
+      "Sonic"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Knuckles bewacht den Master Emerald. Sonic selbst ist blau, sein Freund Tails ein Fuchs."
@@ -227,12 +227,12 @@
     "subject": "wissen",
     "question": "Welches superschnelle blaue Maskottchen gehört zur Firma Sega?",
     "answers": [
-      "Sonic the Hedgehog",
-      "Mega Man",
+      "Spyro",
       "Crash Bandicoot",
-      "Spyro"
+      "Sonic the Hedgehog",
+      "Mega Man"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Sonic the Hedgehog ist seit 1991 das superschnelle blaue Aushängeschild von Sega."
@@ -244,12 +244,12 @@
     "subject": "wissen",
     "question": "In welchem Spiel stolpern knuddelige Bohnen-Figuren durch Hindernis-Parcours?",
     "answers": [
-      "Among Us",
       "Rocket League",
-      "Splatoon",
-      "Fall Guys"
+      "Fall Guys",
+      "Among Us",
+      "Splatoon"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Fall Guys (2020) erinnert an eine bunte Spielshow – wer zu oft herunterfällt, scheidet aus."
@@ -261,8 +261,8 @@
     "subject": "wissen",
     "question": "Wie heißt Marios gieriger Gegenspieler in gelb-lila Kleidung?",
     "answers": [
-      "Waluigi",
       "Luigi",
+      "Waluigi",
       "Toad",
       "Wario"
     ],
@@ -278,12 +278,12 @@
     "subject": "wissen",
     "question": "Wie heißt die virtuelle Währung im Spiel Fortnite?",
     "answers": [
-      "V-Bucks",
-      "Minecoins",
       "Riot Points",
-      "Robux"
+      "V-Bucks",
+      "Robux",
+      "Minecoins"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Mit V-Bucks können Spieler im Fortnite-Shop Skins und den Battle Pass erwerben."
@@ -296,11 +296,11 @@
     "question": "In welchem Spiel baut man eine verlassene Farm im Örtchen Pelican Town wieder auf?",
     "answers": [
       "Animal Crossing",
-      "Stardew Valley",
       "Minecraft",
-      "Harvest Moon"
+      "Harvest Moon",
+      "Stardew Valley"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Stardew Valley hat ein einziger Entwickler, Eric Barone, über Jahre allein programmiert (2016)."
@@ -312,12 +312,12 @@
     "subject": "wissen",
     "question": "Welcher Spielzeughersteller bringt Videospiele heraus, in denen besiegte Figuren in Klötzchen zerfallen?",
     "answers": [
-      "LEGO",
-      "Playmobil",
       "Schleich",
-      "Ravensburger"
+      "Ravensburger",
+      "LEGO",
+      "Playmobil"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "In den LEGO-Spielen zu Star Wars, Harry Potter oder Marvel sammelt man Noppen statt Münzen."
@@ -329,12 +329,12 @@
     "subject": "wissen",
     "question": "Welches Teil legst du bei 'Tetris' am liebsten an, um vier Zeilen auf einmal zu löschen?",
     "answers": [
+      "Das lange I-Stück (Line)",
       "Das T-Stück",
       "Das quadratische O-Stück",
-      "Das lange I-Stück (Line)",
       "Das Z-Stück"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Nur mit dem geraden Vierer-Längsstück (I-Block) schafft man ein 'Tetris' (4 Zeilen gleichzeitig)."
@@ -346,12 +346,12 @@
     "subject": "wissen",
     "question": "Wie heißt die Prinzessin, die Mario ständig vor Bowser retten muss?",
     "answers": [
-      "Prinzessin Zelda",
-      "Prinzessin Peach",
+      "Prinzessin Rosalina",
       "Prinzessin Daisy",
-      "Prinzessin Rosalina"
+      "Prinzessin Peach",
+      "Prinzessin Zelda"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Prinzessin Peach herrscht über das Pilz-Königreich."
@@ -364,9 +364,9 @@
     "question": "Von welcher Firma stammt die rosa Knutschkugel Kirby?",
     "answers": [
       "Nintendo",
-      "Bandai Namco",
+      "Sega",
       "Capcom",
-      "Sega"
+      "Bandai Namco"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -380,12 +380,12 @@
     "subject": "wissen",
     "question": "In welchem Rennspiel nutzt man Schildkrötenpanzer und Bananenschalen?",
     "answers": [
-      "Need for Speed",
-      "Mario Kart",
       "Gran Turismo",
-      "Forza Horizon"
+      "Forza Horizon",
+      "Need for Speed",
+      "Mario Kart"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Mario Kart ist der bekannteste Fun-Racer der Videospielgeschichte."
@@ -397,12 +397,12 @@
     "subject": "wissen",
     "question": "Welches Schwert führt Kenshin Himura in 'Rurouni Kenshin'?",
     "answers": [
-      "Ein umgedrehtes Katana",
       "Eine lange Doppelklinge",
+      "Ein umgedrehtes Katana",
       "Ein schweres Großschwert",
       "Ein einfaches Holzschwert"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Beim Sakabatou liegt die Schneide auf der Rückseite. Kenshin will damit niemanden mehr töten."
@@ -415,11 +415,11 @@
     "question": "Auf welcher Plattform bauen Spieler eigene Spiele und bezahlen mit 'Robux'?",
     "answers": [
       "Minecraft",
-      "Fortnite",
       "Steam",
-      "Roblox"
+      "Roblox",
+      "Fortnite"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Robux ist die Währung von Roblox. Viele Spiele dort wurden von Jugendlichen selbst gebaut."
@@ -431,12 +431,12 @@
     "subject": "wissen",
     "question": "In welchem Tanz- und Rhythmusspiel nutzt man eine Tanzmatte oder Bewegungssensoren?",
     "answers": [
+      "Beat Saber",
       "Just Dance",
       "Guitar Hero",
-      "Beat Saber",
       "Rock Band"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Just Dance von Ubisoft lässt Spieler Choreo-Bewegungen nachtanzen."
@@ -448,12 +448,12 @@
     "subject": "wissen",
     "question": "Wer ist der Endboss im ersten 'Super Mario Bros.' auf dem NES?",
     "answers": [
-      "Wario",
       "Bowser",
       "Donkey Kong",
-      "Waluigi"
+      "Waluigi",
+      "Wario"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Bowser (König Koopa) spuckt Feuer am Ende jeder Welt."
@@ -466,11 +466,11 @@
     "question": "Welcher Gegenstand lässt Mario in 'Super Mario Bros.' groß werden?",
     "answers": [
       "Feuerblume",
-      "Superpilz",
+      "Münze",
       "Stern",
-      "Münze"
+      "Superpilz"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der rote Superpilz lässt Mario wachsen. Mit der Feuerblume kann er dagegen Feuerbälle werfen."
@@ -482,12 +482,12 @@
     "subject": "wissen",
     "question": "Welche ist die meistverkaufte PlayStation aller Zeiten?",
     "answers": [
-      "PlayStation 4",
       "PlayStation 2",
       "PlayStation 1",
-      "PlayStation 5"
+      "PlayStation 5",
+      "PlayStation 4"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Von der PS2 wurden über 160 Millionen Stück verkauft – erst die Nintendo Switch kam an diesen Rekord heran."
@@ -499,12 +499,12 @@
     "subject": "wissen",
     "question": "Wie heißt der Grüne Dinosaurier, der Mario oft als Reittier dient?",
     "answers": [
-      "Yoshi",
       "Toad",
-      "Koopa",
-      "Rex"
+      "Yoshi",
+      "Rex",
+      "Koopa"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Yoshi feierte seinen ersten Auftritt in 'Super Mario World' auf dem SNES."
@@ -516,12 +516,12 @@
     "subject": "wissen",
     "question": "Was sammelt Sonic, um sich vor Treffern zu schützen?",
     "answers": [
-      "Münzen",
+      "Gelbe Sterne",
+      "Rote Diamanten",
       "Goldene Ringe",
-      "Sterne",
-      "Diamanten"
+      "Blaue Münzen"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Wird Sonic getroffen, verliert er seine Ringe. Hat er gerade keine, ist ein Leben weg."
@@ -533,12 +533,12 @@
     "subject": "wissen",
     "question": "Welches Indie-Game handelt von einem unterirdischen Abenteuer, bei dem man Monster nicht töten muss?",
     "answers": [
-      "Celeste",
-      "Undertale",
       "Hollow Knight",
-      "Hades"
+      "Hades",
+      "Celeste",
+      "Undertale"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Undertale von Toby Fox erlaubt es, das Spiel komplett pazifistisch durchzuspielen."
@@ -551,11 +551,11 @@
     "question": "Wie heißt Sonics Fuchs-Freund mit zwei Schwänzen?",
     "answers": [
       "Knuckles",
-      "Amy",
       "Tails",
-      "Shadow"
+      "Shadow",
+      "Amy"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Tails dreht seine zwei Schwänze wie einen Propeller und kann damit fliegen."
@@ -567,12 +567,12 @@
     "subject": "wissen",
     "question": "Welche Farbe hat der Geist 'Blinky' in Pac-Man?",
     "answers": [
-      "Pink",
-      "Rot",
       "Blau",
-      "Orange"
+      "Pink",
+      "Orange",
+      "Rot"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Blinky ist der rote, besonders aggressive Geist."
@@ -585,11 +585,11 @@
     "question": "Welches Sandbox-Game wurde von Markus 'Notch' Persson erfunden?",
     "answers": [
       "Roblox",
-      "Minecraft",
       "Cube World",
+      "Minecraft",
       "Terraria"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Notch programmierte die erste Version von Minecraft im Jahr 2009."
@@ -601,12 +601,12 @@
     "subject": "wissen",
     "question": "Was für ein Tier ist Crash Bandicoot?",
     "answers": [
-      "Ein Fuchs",
+      "Ein Beuteldachs",
       "Ein Wombat",
       "Ein Waschbär",
-      "Ein Bandikut (Nasenbeutler)"
+      "Ein Fuchs"
     ],
-    "correct": 3,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Bandikuts sind kleine Beuteltiere aus Australien. Crash greift an, indem er sich wie ein Kreisel dreht."
@@ -618,10 +618,10 @@
     "subject": "wissen",
     "question": "In welchem Kartenspiel von Blizzard treten Helden aus dem Warcraft-Universum an?",
     "answers": [
-      "Gwent",
+      "Legends of Runeterra",
       "Hearthstone",
       "Magic: The Gathering",
-      "Legends of Runeterra"
+      "Gwent"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -636,11 +636,11 @@
     "question": "Wie heißt die Hauptfigur in 'Final Fantasy VII' mit dem Riesenschwert?",
     "answers": [
       "Squall Leonhart",
-      "Cloud Strife",
+      "Noctis",
       "Tidus",
-      "Noctis"
+      "Cloud Strife"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Cloud Strife führt das mächtige 'Pannenschwert' (Buster Sword)."
@@ -653,11 +653,11 @@
     "question": "Welches Wort rufen die Zwerge im Koop-Shooter 'Deep Rock Galactic' ständig?",
     "answers": [
       "For the Horde!",
+      "Hammer Time!",
       "Rock and Stone!",
-      "To the Moon!",
-      "Hammer Time!"
+      "To the Moon!"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "'Rock and Stone!' ist der ikonische Gruß der Weltraum-Zwerge."
@@ -669,12 +669,12 @@
     "subject": "wissen",
     "question": "Aus welchem Land stammt das Entwicklerstudio CD Projekt Red (The Witcher, Cyberpunk 2077)?",
     "answers": [
-      "Deutschland",
-      "Schweden",
       "Polen",
-      "Tschechien"
+      "Tschechien",
+      "Schweden",
+      "Deutschland"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "CD Projekt Red hat seinen Hauptsitz in Warschau (Polen)."
@@ -686,9 +686,9 @@
     "subject": "wissen",
     "question": "In welchem Spiel muss man als 'Crewmate' Schwindler ('Impostor') entlarven?",
     "answers": [
-      "Fall Guys",
-      "Among Us",
       "Roblox",
+      "Among Us",
+      "Fall Guys",
       "Pummel Party"
     ],
     "correct": 1,
@@ -703,12 +703,12 @@
     "subject": "wissen",
     "question": "Wie heißt der bekannte Klempner-Bruder von Mario in den grünen Latzhosen?",
     "answers": [
-      "Wario",
-      "Luigi",
       "Yoshi",
-      "Toad"
+      "Wario",
+      "Toad",
+      "Luigi"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Luigi ist Marios etwas ängstlicher, aber treuer Bruder."
@@ -720,12 +720,12 @@
     "subject": "wissen",
     "question": "Welches Spiel wird traditionell mit der 'Portal Gun' gelöst?",
     "answers": [
-      "Half-Life",
-      "Portal",
+      "Prey",
       "Team Fortress 2",
-      "Prey"
+      "Portal",
+      "Half-Life"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "In Portal platziert man blaue und orange Portale zum Lösen von Physik-Rätseln."
@@ -737,12 +737,12 @@
     "subject": "wissen",
     "question": "Welche Konsole führte das 'Motion Control' (Bewegungssteuerung) im Jahr 2006 im Massenmarkt ein?",
     "answers": [
-      "PlayStation Move",
-      "Xbox Kinect",
       "Nintendo Wii",
-      "Sega Dreamcast"
+      "Sega Dreamcast",
+      "Xbox Kinect",
+      "PlayStation Move"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Nintendo Wii feierte riesige Erfolge mit der bewegungsempfindlichen 'Wii-Fernbedienung'."
@@ -754,12 +754,12 @@
     "subject": "wissen",
     "question": "Welche Farbe hat der kleine Drache Spyro?",
     "answers": [
-      "Grün",
-      "Rot",
+      "Lila",
       "Blau",
-      "Lila"
+      "Grün",
+      "Rot"
     ],
-    "correct": 3,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Spyro erschien 1998 auf der ersten PlayStation und befreit seine versteinerten Drachen-Freunde."
@@ -771,12 +771,12 @@
     "subject": "wissen",
     "question": "Was ist die Höchststufe (Level) in der Ur-Version von Pac-Man vor dem Glitch-Screen?",
     "answers": [
-      "Level 99",
-      "Level 100",
+      "Level 500",
       "Level 256",
-      "Level 500"
+      "Level 99",
+      "Level 100"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Durch einen 8-Bit-Überlauf wird Level 256 unspielbar dargestellt ('Kill Screen')."
@@ -788,12 +788,12 @@
     "subject": "wissen",
     "question": "In welchem Spiel kämpfen Mario, Pikachu, Link und Kirby gegeneinander?",
     "answers": [
+      "Pokémon Stadium",
       "Mario Party",
-      "Super Smash Bros.",
       "Mario Kart",
-      "Pokémon Stadium"
+      "Super Smash Bros."
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Ziel ist es, die anderen aus der Arena zu schubsen – je höher ihr Prozentwert, desto weiter fliegen sie."
@@ -806,11 +806,11 @@
     "question": "In welchem Spiel würfelt man auf einem Spielbrett und kämpft in Minispielen um Sterne?",
     "answers": [
       "Mario Kart",
+      "Wii Sports",
       "Mario Party",
-      "Super Smash Bros.",
-      "Wii Sports"
+      "Super Smash Bros."
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Wer am Ende die meisten Sterne hat, gewinnt. Glück ist dabei genauso wichtig wie Können."
@@ -822,12 +822,12 @@
     "subject": "wissen",
     "question": "Welches Spiel lag der Nintendo Wii ab 2006 außerhalb Japans bei?",
     "answers": [
-      "Mario Kart Wii",
-      "Wii Sports",
       "Wii Fit",
-      "Just Dance"
+      "Just Dance",
+      "Mario Kart Wii",
+      "Wii Sports"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Tennis, Bowling, Golf, Baseball und Boxen – Wii Sports gehört zu den meistverkauften Spielen aller Zeiten."
@@ -857,11 +857,11 @@
     "question": "In welchem Online-Spiel baut man mit Ressourcen Wände und Treppen im Kampf auf?",
     "answers": [
       "Minecraft",
-      "Rocket League",
       "Fortnite",
+      "Rocket League",
       "Fall Guys"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das schnelle Bau-System unterscheidet Fortnite von anderen Battle-Royale-Spielen."
@@ -874,9 +874,9 @@
     "question": "Welches Spiel wird oft als der geistige Nachfolger von 'Theme Hospital' bezeichnet?",
     "answers": [
       "Two Point Hospital",
+      "SimCity",
       "Planet Coaster",
-      "Cities: Skylines",
-      "SimCity"
+      "Cities: Skylines"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -892,8 +892,8 @@
     "answers": [
       "Donkey Kong",
       "King Kong",
-      "Diddy Kong",
-      "Bowser"
+      "Bowser",
+      "Diddy Kong"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -907,12 +907,12 @@
     "subject": "wissen",
     "question": "Wie heißt der kleine Affe mit roter Kappe, der Donkey Kong begleitet?",
     "answers": [
+      "Dixie Kong",
       "Funky Kong",
       "Cranky Kong",
-      "Diddy Kong",
-      "Dixie Kong"
+      "Diddy Kong"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Diddy Kong ist flink und klein. In 'Donkey Kong Country' (1994) kann man zwischen beiden wechseln."
@@ -924,12 +924,12 @@
     "subject": "wissen",
     "question": "Welches legendäre MMORPG erschien Ende 2004 und eroberte Abermillionen Spieler?",
     "answers": [
+      "Metin2",
       "World of Warcraft",
-      "Guild Wars 2",
-      "Runescape",
-      "Metin2"
+      "The Elder Scrolls Online",
+      "Guild Wars 2"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "World of Warcraft (WoW) setzte Maßstäbe im Genre der Online-Rollenspiele."
@@ -941,12 +941,12 @@
     "subject": "wissen",
     "question": "Aus welchem Land stammt der Erfinder des Spiels 'Tetris' (Alexei Paschitnow)?",
     "answers": [
-      "Aus der Sowjetunion",
       "Aus den USA",
       "Aus Japan",
+      "Aus der Sowjetunion",
       "Aus Deutschland"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Alexei Paschitnow entwickelte Tetris 1984 in Moskau. Geld sah er davon jahrelang keines."
@@ -958,12 +958,12 @@
     "subject": "wissen",
     "question": "Wie heißt die künstliche Intelligenz in Portal, die den Spieler testet und belügt?",
     "answers": [
+      "Cortana",
       "SHODAN",
-      "GLaDOS",
       "HAL 9000",
-      "Cortana"
+      "GLaDOS"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "GLaDOS serviert Spielern zynische Kommentare und das Versprechen 'The Cake is a Lie'."
@@ -976,11 +976,11 @@
     "question": "In welchem Spiel ärgert man als freche Gans die Bewohner eines Dorfes?",
     "answers": [
       "Goat Simulator",
-      "Animal Crossing",
+      "Untitled Goose Game",
       "Stardew Valley",
-      "Untitled Goose Game"
+      "Animal Crossing"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Das Spiel (2019) besteht aus Streichen: Schlüssel klauen, den Gärtner erschrecken, Glocken läuten."
@@ -992,12 +992,12 @@
     "subject": "wissen",
     "question": "Wie heißt die treue Begleiter-Fee von Link in 'The Legend of Zelda: Ocarina of Time'?",
     "answers": [
-      "Tatl",
       "Navi",
+      "Fi",
       "Midna",
-      "Fi"
+      "Tatl"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Navi ist berühmt für ihr ständig wiederkehrendes 'Hey! Listen!'."
@@ -1009,12 +1009,12 @@
     "subject": "wissen",
     "question": "Wie heißt die Hündin, die in 'Animal Crossing' im Rathaus hilft?",
     "answers": [
-      "Melinda",
-      "Tom Nook",
+      "K.K. Slider",
       "Mr. Resetti",
-      "K.K. Slider"
+      "Melinda",
+      "Tom Nook"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Melinda heißt im Englischen Isabelle und ist die freundliche Assistentin im Rathaus."
@@ -1026,10 +1026,10 @@
     "subject": "wissen",
     "question": "In welchem Spiel pflanzt man Sonnenblumen und Erbsenkanonen, um den Garten zu verteidigen?",
     "answers": [
-      "Minecraft",
-      "Pflanzen gegen Zombies",
       "Stardew Valley",
-      "Farmville"
+      "Pflanzen gegen Zombies",
+      "Animal Crossing",
+      "Clash of Clans"
     ],
     "correct": 1,
     "difficulty": "schwer",
@@ -1043,12 +1043,12 @@
     "subject": "wissen",
     "question": "Welcher Drache ist der finale Endboss in Minecrafts 'End'-Dimension?",
     "answers": [
-      "Enderdrache",
-      "Frostdrache",
       "Netherdrache",
-      "Skelettdrache"
+      "Skelettdrache",
+      "Frostdrache",
+      "Enderdrache"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Enderdrache (Ender Dragon) bewacht das Ende der Minecraft-Reise."
@@ -1061,9 +1061,9 @@
     "question": "Aus welchem Spiel stammt der Spruch 'It's dangerous to go alone! Take this.'?",
     "answers": [
       "The Legend of Zelda",
-      "Final Fantasy I",
-      "Castlevania",
-      "Metroid"
+      "Donkey Kong Country",
+      "Final Fantasy VII",
+      "Secret of Mana"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -1077,10 +1077,10 @@
     "subject": "wissen",
     "question": "In welchem VR-Spiel zerschneidet man im Takt der Musik Blöcke mit Leuchtschwertern?",
     "answers": [
-      "Just Dance",
+      "Rock Band",
       "Guitar Hero",
       "Beat Saber",
-      "Rock Band"
+      "Just Dance"
     ],
     "correct": 2,
     "difficulty": "leicht",
@@ -1095,11 +1095,11 @@
     "question": "In welchem Spiel baut man eine Insel auf und lebt mit tierischen Nachbarn (z. B. Tom Nook)?",
     "answers": [
       "Stardew Valley",
-      "Animal Crossing",
+      "The Sims",
       "Harvest Moon",
-      "The Sims"
+      "Animal Crossing"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Animal Crossing: New Horizons wurde 2020 zum Riesen-Hit auf der Nintendo Switch."
@@ -1111,12 +1111,12 @@
     "subject": "wissen",
     "question": "Welches Auto-Fußball-Spiel kombiniert Raketenautos mit einem riesigen Ball?",
     "answers": [
-      "TrackMania",
       "Rocket League",
       "Need for Speed",
+      "TrackMania",
       "Burnout"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Rocket League bietet rasante Physik-Matches mit auto-gesteuerten Bällen."
@@ -1128,12 +1128,12 @@
     "subject": "wissen",
     "question": "Wie heißt die Konsole, die 2025 als Nachfolger der Nintendo Switch erschien?",
     "answers": [
-      "Nintendo Switch 2",
       "Nintendo Switch Pro",
       "Nintendo Wii U",
+      "Nintendo Switch 2",
       "Nintendo Ultra"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Switch 2 kam im Juni 2025 auf den Markt und hat Controller, die man wie eine Maus nutzen kann."
@@ -1145,12 +1145,12 @@
     "subject": "wissen",
     "question": "Welche Fraktion kämpft in 'World of Warcraft' gegen die Horde?",
     "answers": [
-      "Die Allianz",
       "Das Syndikat",
+      "Die Allianz",
       "Die Geißel",
       "Die Brennende Legion"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die beiden Hauptfraktionen in WoW sind Allianz und Horde."
@@ -1162,10 +1162,10 @@
     "subject": "wissen",
     "question": "Wie heißt der legendäre Schöpfer von Super Mario, Zelda und Donkey Kong?",
     "answers": [
-      "Satoru Iwata",
-      "Shigeru Miyamoto",
       "Hironobu Sakaguchi",
-      "Eiji Aonuma"
+      "Shigeru Miyamoto",
+      "Eiji Aonuma",
+      "Satoru Iwata"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -1197,9 +1197,9 @@
     "question": "Womit fängt Luigi in 'Luigi's Mansion' die Geister ein?",
     "answers": [
       "Mit einem Staubsauger",
-      "Mit einem Netz",
-      "Mit einem Eimer",
-      "Mit einer Angel"
+      "Mit einer Angel",
+      "Mit einem Wassereimer",
+      "Mit einem Schmetterlingsnetz"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1213,12 +1213,12 @@
     "subject": "wissen",
     "question": "In welchem Puzzlespiel bekämpft man Viren mit bunten Pillen-Kapseln?",
     "answers": [
-      "Dr. Mario",
+      "Columns",
       "Tetris",
       "Puyo Puyo",
-      "Columns"
+      "Dr. Mario"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Bei Dr. Mario (1990) verschwinden Viren, wenn vier gleiche Farben in einer Reihe liegen."
@@ -1230,12 +1230,12 @@
     "subject": "wissen",
     "question": "Was ist ein 'Speedrun'?",
     "answers": [
-      "Ein Rennspiel mit Autos",
-      "Ein Spiel so schnell wie möglich durchspielen",
-      "Ein Lauf-Minispiel",
-      "Eine besonders schnelle Konsole"
+      "Rennspiel mit besonders vielen Autos",
+      "Konsole mit besonders schnellem Chip",
+      "Kurzes Minispiel zwischen zwei Leveln",
+      "Spiel so schnell wie möglich schaffen"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Speedrunner nutzen Tricks und Abkürzungen. Die Weltrekorde werden auf Video festgehalten."
@@ -1264,10 +1264,10 @@
     "subject": "wissen",
     "question": "Was bedeutet 'Koop' bei Videospielen?",
     "answers": [
-      "Ein besonders schweres Level",
-      "Gemeinsam statt gegeneinander spielen",
-      "Ein Spiel kaufen",
-      "Ein geheimes Level finden"
+      "Man spielt ohne Ton",
+      "Man spielt gemeinsam",
+      "Man spielt rückwärts",
+      "Man spielt gegeneinander"
     ],
     "correct": 1,
     "difficulty": "schwer",
@@ -1281,12 +1281,12 @@
     "subject": "wissen",
     "question": "Welches Spiel hat Mario als Held?",
     "answers": [
+      "Pokémon",
+      "Sonic the Hedgehog",
       "Super Mario",
-      "Zelda",
-      "Pokemon",
-      "Sonic"
+      "Zelda"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Mario trat 1981 zuerst in Donkey Kong auf – damals noch als Zimmermann namens Jumpman."
@@ -1298,12 +1298,12 @@
     "subject": "wissen",
     "question": "Welches Spiel hat Pikachu?",
     "answers": [
-      "Pokémon",
       "Mario",
+      "Sonic",
       "Zelda",
-      "Sonic"
+      "Pokémon"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Reihe startete 1996 auf dem Game Boy. Pikachu wurde erst durch die Zeichentrickserie zum Maskottchen."
@@ -1315,12 +1315,12 @@
     "subject": "wissen",
     "question": "Welches Spiel hat den Triforce?",
     "answers": [
+      "Kirby",
       "Zelda",
-      "Mario",
       "Metroid",
-      "Kirby"
+      "Mario"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das Triforce besteht aus drei goldenen Dreiecken: Kraft, Weisheit und Mut."
@@ -1332,12 +1332,12 @@
     "subject": "wissen",
     "question": "Welches Unternehmen macht die PlayStation?",
     "answers": [
-      "Sony",
+      "Sega",
       "Microsoft",
-      "Nintendo",
-      "Sega"
+      "Sony",
+      "Nintendo"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die erste PlayStation kam 1994 heraus. Ursprünglich sollte das Gerät ein CD-Laufwerk für Nintendo werden."
@@ -1350,9 +1350,9 @@
     "question": "Welches Unternehmen macht die Xbox?",
     "answers": [
       "Microsoft",
+      "Sega",
       "Sony",
-      "Nintendo",
-      "Sega"
+      "Nintendo"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1367,9 +1367,9 @@
     "question": "Welches Unternehmen macht die Switch?",
     "answers": [
       "Nintendo",
+      "Sega",
       "Sony",
-      "Microsoft",
-      "Sega"
+      "Microsoft"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1383,12 +1383,12 @@
     "subject": "wissen",
     "question": "Wie heißen die freundlichen Pilzwesen, die Mario im Pilzkönigreich helfen?",
     "answers": [
-      "Toads",
-      "Gumbas",
+      "Buu Huus",
       "Koopas",
-      "Buu Huus"
+      "Toads",
+      "Gumbas"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Gumbas sehen zwar auch wie Pilze aus, sind aber Marios Gegner."
@@ -1400,12 +1400,12 @@
     "subject": "wissen",
     "question": "Welches Spiel ist bekannt für Battle Royale und Bau?",
     "answers": [
-      "Fortnite",
-      "Minecraft",
       "Among Us",
-      "Fall Guys"
+      "Minecraft",
+      "Fall Guys",
+      "Fortnite"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Seit 2017. Neben dem Schießen kann man Wände und Rampen bauen – das unterscheidet es von anderen Battle Royales."
@@ -1417,9 +1417,9 @@
     "subject": "wissen",
     "question": "Wie heißt die Prinzessin, die in 'The Legend of Zelda' gerettet werden muss?",
     "answers": [
-      "Peach",
-      "Zelda",
       "Daisy",
+      "Zelda",
+      "Peach",
       "Rosalina"
     ],
     "correct": 1,
@@ -1434,12 +1434,12 @@
     "subject": "wissen",
     "question": "Welches Spiel hat Sonic the Hedgehog?",
     "answers": [
+      "Pokemon",
       "Sonic",
       "Mario",
-      "Zelda",
-      "Pokemon"
+      "Zelda"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der blaue Igel war ab 1991 Segas Antwort auf Mario. Sein Markenzeichen ist die Geschwindigkeit."
@@ -1451,12 +1451,12 @@
     "subject": "wissen",
     "question": "Welches Genre ist FPS?",
     "answers": [
-      "Ego-Shooter",
       "Strategie",
       "Puzzle",
+      "Ego-Shooter",
       "Sport"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "First Person Shooter heißt: Man sieht durch die Augen der Figur. Bekannt wurde das Genre 1993 mit Doom."
@@ -1468,12 +1468,12 @@
     "subject": "wissen",
     "question": "In welchem Spiel kochen bis zu vier Spieler gemeinsam in chaotischen Küchen?",
     "answers": [
+      "Overcooked",
       "Cooking Mama",
       "Diner Dash",
-      "Overcooked",
       "Stardew Valley"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Bei Overcooked (2016) wackeln Küchen auf Schiffen oder Eisschollen – ohne Absprache brennt alles an."
@@ -1485,12 +1485,12 @@
     "subject": "wissen",
     "question": "In welchem Spielhallen-Klassiker von 1980 frisst eine gelbe Scheibe Punkte und flieht vor Geistern?",
     "answers": [
-      "Pac-Man",
-      "Tetris",
       "Space Invaders",
-      "Pong"
+      "Pong",
+      "Tetris",
+      "Pac-Man"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Form der Figur entstand angeblich beim Anblick einer Pizza, aus der ein Stück fehlte."
@@ -1502,12 +1502,12 @@
     "subject": "wissen",
     "question": "Welches Spiel stapelt Blöcke (Klassiker)?",
     "answers": [
-      "Tetris",
       "Pac-Man",
+      "Breakout",
       "Pong",
-      "Breakout"
+      "Tetris"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "1984 in der Sowjetunion von Alexei Paschitnow entwickelt. Die sieben Steinformen heißen Tetrominos."
@@ -1519,12 +1519,12 @@
     "subject": "wissen",
     "question": "Welches Spiel hat Link als Helden?",
     "answers": [
+      "Kirby",
       "Zelda",
       "Mario",
-      "Metroid",
-      "Kirby"
+      "Metroid"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Held heißt Link, nicht Zelda – Zelda ist die Prinzessin. Das ist der häufigste Irrtum zur Reihe."
@@ -1537,9 +1537,9 @@
     "question": "Welches Spiel ist ein Fußball-Simulator von EA?",
     "answers": [
       "FIFA/EA FC",
+      "NBA2K",
       "PES",
-      "Rocket League",
-      "NBA2K"
+      "Rocket League"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1553,12 +1553,12 @@
     "subject": "wissen",
     "question": "In welchem Spiel schleichen sich grüne Creeper an und explodieren?",
     "answers": [
-      "Minecraft",
-      "Terraria",
       "Roblox",
+      "Terraria",
+      "Minecraft",
       "Fortnite"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Creeper entstand aus einem Programmierfehler: Beim Schwein waren Höhe und Länge vertauscht."
@@ -1570,12 +1570,12 @@
     "subject": "wissen",
     "question": "Welches Handheld von Nintendo war vor der Switch populär?",
     "answers": [
-      "3DS/DS",
-      "PSP",
       "Game Gear",
+      "PSP",
+      "3DS/DS",
       "Lynx"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Nintendo DS von 2004 hatte zwei Bildschirme, der 3DS ab 2011 zeigte 3D sogar ohne Brille."
@@ -1588,9 +1588,9 @@
     "question": "Welches Switch-Spiel wird mit einem Plastikring und einem Beingurt gesteuert?",
     "answers": [
       "Ring Fit Adventure",
-      "Wii Fit Plus",
-      "Just Dance",
-      "Zumba Fitness"
+      "Nintendo Switch Sports",
+      "Fitness Boxing 2",
+      "Wii Fit Plus"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1604,10 +1604,10 @@
     "subject": "wissen",
     "question": "Welches Studio entwickelt die Hauptreihe der Pokémon-Spiele?",
     "answers": [
-      "Capcom",
+      "Konami",
       "Game Freak",
-      "Sega",
-      "Konami"
+      "Capcom",
+      "Square Enix"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -1621,12 +1621,12 @@
     "subject": "wissen",
     "question": "In welchem Handyspiel schleudert man Vögel mit einer Steinschleuder auf grüne Schweine?",
     "answers": [
+      "Candy Crush",
       "Flappy Bird",
-      "Angry Birds",
       "Cut the Rope",
-      "Candy Crush"
+      "Angry Birds"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das Spiel aus Finnland erschien 2009 und wurde eines der erfolgreichsten Handyspiele überhaupt."
@@ -1638,12 +1638,12 @@
     "subject": "wissen",
     "question": "Aus wie vielen Quadraten besteht jeder Stein bei 'Tetris'?",
     "answers": [
-      "3",
       "4",
-      "5",
-      "6"
+      "6",
+      "3",
+      "5"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die sieben Formen heißen Tetrominos – 'tetra' ist griechisch für vier."
@@ -1655,9 +1655,9 @@
     "subject": "wissen",
     "question": "Mit welchem Handyspiel gingen 2016 Millionen Menschen nach draußen, um Pokémon zu fangen?",
     "answers": [
+      "Angry Birds",
       "Pokémon Rot",
       "Minecraft Earth",
-      "Angry Birds",
       "Pokémon GO"
     ],
     "correct": 3,
@@ -1672,12 +1672,12 @@
     "subject": "wissen",
     "question": "Welches Spiel hat den Charakter Pikmin?",
     "answers": [
-      "Pikmin",
       "Mario",
-      "Zelda",
-      "Animal Crossing"
+      "Animal Crossing",
+      "Pikmin",
+      "Zelda"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die kleinen Pflanzenwesen tragen Gegenstände und kämpfen im Schwarm. Die Reihe stammt von Shigeru Miyamoto."

@@ -1,4 +1,4 @@
-// Fun · spass_superhelden (56 Fragen)
+// Fun · spass_superhelden (86 Fragen)
 const SPASS_SUPERHELDEN_QUESTIONS = [
   {
     "id": "sup_001",
@@ -7,13 +7,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held trägt ein S auf der Brust?",
     "answers": [
-      "Batman",
       "Superman",
-      "Spider-Man",
-      "Iron Man"
+      "Batman",
+      "Iron Man",
+      "Spider-Man"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Superman ist mit dem S-Symbol bekannt."
   },
@@ -24,13 +24,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Durch welchen Biss erhielt Peter Parker Kräfte?",
     "answers": [
-      "Schlangen",
-      "Spinne",
       "Skorpion",
-      "Wespe"
+      "Fledermaus",
+      "Spinne",
+      "Schlange"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Ein radioaktiver Spinnenbiss."
   },
@@ -41,13 +41,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held hat ein magisches Hammer-ähnliches Objekt?",
     "answers": [
-      "Hulk",
+      "Vision",
       "Thor",
-      "Hawkeye",
-      "Falcon"
+      "Star-Lord",
+      "Loki"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Mjölnir kann nur heben, wer als würdig gilt. In den Filmen schafft das außer Thor auch Captain America."
   },
@@ -60,11 +60,11 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "answers": [
       "Blau",
       "Schwarz",
-      "Rot",
-      "Gelb"
+      "Gelb",
+      "Rot"
     ],
-    "correct": 2,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Zum roten Umhang trägt Superman einen blauen Anzug mit dem rot-gelben S auf der Brust."
   },
@@ -75,13 +75,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held ist auch Bruce Wayne?",
     "answers": [
-      "Superman",
       "Batman",
       "Green Lantern",
-      "Cyborg"
+      "Cyborg",
+      "Superman"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Milliardär aus Gotham City hat keine Superkräfte – er arbeitet mit Technik, Training und Geld."
   },
@@ -109,13 +109,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welche Heldin der Fantastic Four kann sich unsichtbar machen?",
     "answers": [
-      "Mr. Fantastic",
-      "Invisible Woman",
+      "Thing",
       "Human Torch",
-      "Thing"
+      "Invisible Woman",
+      "Mr. Fantastic"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Susan Storm ist Invisible Woman – dehnen kann sich dagegen ihr Mann Reed Richards alias Mr. Fantastic."
   },
@@ -126,12 +126,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Bösewicht ist Supermans klassischer Gegner?",
     "answers": [
-      "Joker",
       "Lex Luthor",
       "Green Goblin",
-      "Thanos"
+      "Thanos",
+      "Joker"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Lex Luthor ist ein Hauptgegner."
@@ -143,12 +143,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held nutzt ein Schild als Waffe?",
     "answers": [
-      "Iron Man",
-      "Captain America",
-      "Thor",
-      "Hawkeye"
+      "Doctor Strange",
+      "Winter Soldier",
+      "Black Panther",
+      "Captain America"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Das Schild besteht aus Vibranium und nimmt Aufprallenergie auf, statt sie weiterzugeben."
@@ -160,13 +160,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welches Team versammelt Mutanten bei Marvel?",
     "answers": [
-      "Avengers",
-      "X-Men",
+      "Defenders",
       "Guardians",
-      "Defenders"
+      "X-Men",
+      "Avengers"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Mutanten haben ihre Kräfte von Geburt an. Gegründet wurde das Team von Professor Charles Xavier."
   },
@@ -177,13 +177,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held wird grün und riesig, wenn er wütend wird?",
     "answers": [
-      "Thor",
+      "Vision",
       "Hulk",
-      "Loki",
-      "Vision"
+      "Thor",
+      "Drax"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Bruce Banner wird zum Hulk."
   },
@@ -194,13 +194,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held ist auch Tony Stark?",
     "answers": [
-      "Thor",
-      "Iron Man",
       "Hawkeye",
+      "Iron Man",
+      "Thor",
       "Falcon"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Stark baut den ersten Anzug in einer Höhle, um sich zu befreien – daraus wird später die Iron-Man-Rüstung."
   },
@@ -212,12 +212,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "question": "Welcher Clown-Bösewicht treibt in Gotham City sein Unwesen?",
     "answers": [
       "Penguin",
+      "Two-Face",
       "Joker",
-      "Riddler",
-      "Two-Face"
+      "Riddler"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Joker ist Batmans Erzfeind."
   },
@@ -228,13 +228,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held ist besonders schnell?",
     "answers": [
+      "Batman",
       "Aquaman",
-      "Flash",
       "Cyborg",
-      "Batman"
+      "Flash"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Speedster läuft schneller als der Schall und kann dabei durch feste Wände hindurchschwingen."
   },
@@ -245,12 +245,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welches Schmuckstück gibt Green Lantern seine Kraft?",
     "answers": [
-      "Ein Amulett",
       "Ein Ring",
       "Ein Gürtel",
-      "Ein Helm"
+      "Ein Helm",
+      "Ein Amulett"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Ring formt alles, was der Träger sich vorstellt – solange dessen Willenskraft stark genug ist."
@@ -262,9 +262,9 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held ist König von Atlantis?",
     "answers": [
-      "Flash",
-      "Aquaman",
       "Cyborg",
+      "Aquaman",
+      "Flash",
       "Martian Manhunter"
     ],
     "correct": 1,
@@ -279,13 +279,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Titan sammelte Infinity-Steine?",
     "answers": [
-      "Loki",
       "Thanos",
+      "Red Skull",
       "Ultron",
-      "Red Skull"
+      "Loki"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Thanos und die Infinity Stones."
   },
@@ -296,13 +296,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held klettert an Wänden und schwingt an Fäden?",
     "answers": [
-      "Daredevil",
-      "Spider-Man",
       "Nightcrawler",
-      "Beast"
+      "Daredevil",
+      "Beast",
+      "Spider-Man"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Peter Parker wird von einer radioaktiv veränderten Spinne gebissen und bekommt dadurch seinen Spinnensinn."
   },
@@ -313,13 +313,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Wie heißt die große Heldengruppe von DC?",
     "answers": [
-      "Die Avengers",
-      "Justice League",
       "Die X-Men",
-      "Guardians"
+      "Guardians",
+      "Justice League",
+      "Die Avengers"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Justice League of America."
   },
@@ -330,13 +330,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Wie heißt Batmans junger Partner?",
     "answers": [
-      "Alfred",
-      "Bane",
       "Robin",
+      "Bane",
+      "Alfred",
       "Kid Flash"
     ],
-    "correct": 2,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der erste Robin, Dick Grayson, war vorher Artist in einem Zirkus."
   },
@@ -348,11 +348,11 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "question": "Welcher Held fliegt mit mechanischen Flügeln?",
     "answers": [
       "Hawkeye",
+      "War Machine",
       "Falcon",
-      "Ant-Man",
-      "War Machine"
+      "Ant-Man"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Sam Wilson übernimmt in den Comics später sogar das Schild von Captain America."
@@ -364,9 +364,9 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Mutant steuert Magnetfelder?",
     "answers": [
-      "Wolverine",
-      "Magneto",
       "Cyclops",
+      "Magneto",
+      "Wolverine",
       "Storm"
     ],
     "correct": 1,
@@ -381,12 +381,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held schrumpft und spricht mit Ameisen?",
     "answers": [
+      "Giant-Man",
       "Wasp",
-      "Ant-Man",
       "Yellowjacket",
-      "Giant-Man"
+      "Ant-Man"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Anzug verkleinert den Träger, ohne seine Kraft zu verringern – deshalb schlägt Ant-Man härter, als er aussieht."
@@ -398,12 +398,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held ist eine Amazone von Themyscira?",
     "answers": [
-      "Batgirl",
+      "Black Widow",
+      "Scarlet Witch",
       "Wonder Woman",
-      "Supergirl",
-      "Hawkgirl"
+      "Catwoman"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Diana wächst auf der Insel Themyscira unter Amazonen auf und kommt erst als Erwachsene in die Menschenwelt."
@@ -415,12 +415,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Bösewicht ist Spideys grüner Feind?",
     "answers": [
-      "Venom",
-      "Green Goblin",
+      "Sandman",
       "Doctor Octopus",
-      "Sandman"
+      "Venom",
+      "Green Goblin"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Norman Osborn / Green Goblin."
@@ -438,7 +438,7 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
       "Psylocke"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Ororo Munroe steuert Wind, Regen und Blitze. In Afrika wurde sie als Kind für eine Göttin gehalten."
   },
@@ -449,13 +449,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held trägt eine Rüstung aus Hightech?",
     "answers": [
-      "Thor",
       "Iron Man",
+      "Thor",
       "Hulk",
       "Hawkeye"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Rüstung wird über Jahre weiterentwickelt – vom groben Metallanzug bis zur Nanotechnik."
   },
@@ -466,13 +466,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held ist auch Clark Kent?",
     "answers": [
-      "Batman",
-      "Superman",
       "Flash",
-      "Green Arrow"
+      "Green Arrow",
+      "Batman",
+      "Superman"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Clark Kent arbeitet als Reporter beim Daily Planet – die Brille ist seine ganze Tarnung."
   },
@@ -483,12 +483,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welches Wesen ist Groot?",
     "answers": [
+      "Ein Skrull",
       "Ein Roboter",
       "Ein Baumwesen",
-      "Ein Kree",
-      "Ein Skrull"
+      "Ein Kree"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Groot ist ein Flora-Koloss."
@@ -500,12 +500,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held schießt besonders präzise mit Pfeilen?",
     "answers": [
-      "Falcon",
       "Hawkeye",
+      "Falcon",
       "Winter Soldier",
       "Nick Fury"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Clint Barton hat keine Superkräfte, trifft aber mit Spezialpfeilen praktisch jedes Ziel."
@@ -517,13 +517,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held hat Adamantium-Krallen?",
     "answers": [
-      "Sabretooth",
-      "Wolverine",
       "Beast",
-      "Cable"
+      "Wolverine",
+      "Cable",
+      "Sabretooth"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Adamantium ist ein unzerstörbares Metall. Logan heilt außerdem jede Wunde in kurzer Zeit."
   },
@@ -534,10 +534,10 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welches Team fliegt durchs All bei Marvel?",
     "answers": [
-      "Die X-Men",
+      "Die Teen Titans",
       "Guardians of the Galaxy",
-      "Avengers (Erde)",
-      "Die Defenders"
+      "Die Justice League",
+      "Die Fantastic Four"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -551,12 +551,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welche besondere Fähigkeit hat Elastigirl aus 'Die Unglaublichen'?",
     "answers": [
-      "Sie kann sich unsichtbar machen",
-      "Sie kann sich extrem dehnen",
       "Sie ist superschnell",
-      "Sie kann Eis erzeugen"
+      "Sie kann Eis erzeugen",
+      "Sie kann sich dehnen",
+      "Sie wird unsichtbar"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Helen Parr ist die Mutter der Superheldenfamilie – unsichtbar machen kann sich ihre Tochter Violetta."
@@ -569,12 +569,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "question": "Welcher Held fährt ein schwarzes Batmobil?",
     "answers": [
       "Superman",
-      "Batman",
+      "Aquaman",
       "Flash",
-      "Aquaman"
+      "Batman"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Das Batmobil wurde in fast jedem Film neu entworfen – vom eleganten Sportwagen bis zum Panzerfahrzeug."
   },
@@ -585,13 +585,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Mutant schießt Energiestrahlen aus den Augen?",
     "answers": [
-      "Wolverine",
       "Cyclops",
+      "Wolverine",
       "Nightcrawler",
       "Colossus"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Scott Summers kann die Strahlen nicht abschalten und trägt deshalb ständig eine Rubinquarz-Brille."
   },
@@ -602,12 +602,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held ist auch Diana Prince?",
     "answers": [
-      "Batgirl",
       "Wonder Woman",
       "Supergirl",
-      "Zatanna"
+      "Zatanna",
+      "Batgirl"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Diana Prince ist Wonder Woman."
@@ -620,12 +620,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "question": "Welcher Roboter-Bösewicht führt eine Armee von Drohnen an?",
     "answers": [
       "Loki",
-      "Ultron",
+      "Mysterio",
       "Red Skull",
-      "Mysterio"
+      "Ultron"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Ultron ist eine KI-Bedrohung."
   },
@@ -636,12 +636,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held der Guardians of the Galaxy ist ein Waschbär mit großer Klappe?",
     "answers": [
+      "Drax",
       "Groot",
       "Rocket",
-      "Drax",
       "Star-Lord"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Rocket ist ein genialer Bastler und Groots bester Freund."
@@ -653,12 +653,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Wie heißt Thors Bruder, der ständig Unheil stiftet?",
     "answers": [
-      "Odin",
-      "Heimdall",
+      "Hela",
       "Loki",
-      "Hulk"
+      "Odin",
+      "Ymir"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Loki ist eigentlich Thors Adoptivbruder und der Gott des Schabernacks."
@@ -670,13 +670,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welche Heldin der X-Men beherrscht Telepathie und Telekinese?",
     "answers": [
-      "Storm",
-      "Jean Grey",
       "Rogue",
-      "Iceman"
+      "Iceman",
+      "Jean Grey",
+      "Storm"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Jean Grey ist mächtige Telepathin."
   },
@@ -687,13 +687,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Held ist auch Peter Parker?",
     "answers": [
-      "Iron Man",
       "Spider-Man",
-      "Doctor Strange",
-      "Ant-Man"
+      "Iron Man",
+      "Ant-Man",
+      "Doctor Strange"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Peter Parker ist Spider-Man."
   },
@@ -705,12 +705,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "question": "Welcher Magier trägt den Titel 'Sorcerer Supreme'?",
     "answers": [
       "Loki",
-      "Doctor Strange",
+      "Wong",
       "Scarlet Witch",
-      "Wong"
+      "Doctor Strange"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Stephen Strange war Chirurg, bis seine Hände zerstört wurden. Danach lernte er Magie in Tibet."
   },
@@ -727,7 +727,7 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
       "Ein Auge"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der weiße Stern auf blauem Grund stammt aus der Flagge der USA – die Figur entstand 1941."
   },
@@ -738,12 +738,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Wie ruft die Polizei von Gotham City Batman zu Hilfe?",
     "answers": [
+      "Mit dem Fledermaus-Scheinwerfer",
+      "Mit einem Feuerwerk am Hafen",
       "Mit einer Sirene auf dem Rathaus",
-      "Mit einem Scheinwerfer mit Fledermaus-Symbol",
-      "Mit einem Feuerwerk über der Stadt",
-      "Mit einer Brieftaube zur Bathöhle"
+      "Mit einem geheimen Funkspruch"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Das Bat-Signal wird nachts auf die Wolken über Gotham gestrahlt."
@@ -755,13 +755,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Welcher Spider-Man-Gegner ist ein außerirdischer Symbiont?",
     "answers": [
-      "Green Goblin",
-      "Venom",
       "Vulture",
-      "Rhino"
+      "Rhino",
+      "Venom",
+      "Green Goblin"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der Symbiont verstärkt seinen Träger, übernimmt aber allmählich die Kontrolle. Er verträgt weder Feuer noch laute Töne."
   },
@@ -774,11 +774,11 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "answers": [
       "Die X-Men",
       "Fantastic Four",
-      "Die Avengers",
-      "Die Inhumans"
+      "Die Inhumans",
+      "Die Avengers"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Reed Richards, Sue und Johnny Storm sowie Ben Grimm bekamen ihre Kräfte 1961 durch kosmische Strahlung."
   },
@@ -789,13 +789,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Bei wem wächst Peter Parker alias Spider-Man auf?",
     "answers": [
-      "Bei Tante May",
       "Bei Tante Polly",
       "Bei Tante Martha",
-      "Bei Tante Sally"
+      "Bei Tante Sally",
+      "Bei Tante May"
     ],
-    "correct": 0,
-    "difficulty": "leicht",
+    "correct": 3,
+    "difficulty": "mittel",
     "points": 10,
     "explanation": "Peter lebt mit Tante May in New York, seine Eltern starben früh."
   },
@@ -806,13 +806,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Batman kämpft vor allem in …",
     "answers": [
-      "Metropolis",
+      "Gotham",
       "Asgard",
       "Wakanda",
-      "Gotham"
+      "Metropolis"
     ],
-    "correct": 3,
-    "difficulty": "leicht",
+    "correct": 0,
+    "difficulty": "mittel",
     "points": 10,
     "explanation": "Gotham City ist eine erfundene Großstadt an der US-Ostküste, düster gezeichnet und voller Verbrechen."
   },
@@ -823,12 +823,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Superman kommt vom Planeten …",
     "answers": [
-      "Mars",
       "Asgard",
-      "Tatooine",
-      "Krypton"
+      "Krypton",
+      "Xandar",
+      "Tatooine"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Krypton wurde zerstört, seine Eltern schickten ihn als Baby zur Erde. Kryptonit macht ihn wehrlos."
@@ -840,8 +840,8 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Womit bringt Wonder Woman Gegner dazu, die Wahrheit zu sagen?",
     "answers": [
-      "Mit einem Zauberstab",
       "Mit einem Amulett",
+      "Mit einem Zauberstab",
       "Mit einem goldenen Lasso",
       "Mit einem Spiegel"
     ],
@@ -857,13 +857,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Wie heißt die künstliche Intelligenz, die Tony Stark in den ersten Filmen hilft?",
     "answers": [
-      "J.A.R.V.I.S.",
-      "Ultron",
-      "R2-D2",
-      "K.I.T.T."
+      "E.D.I.T.H.",
+      "S.H.I.E.L.D.",
+      "H.E.R.B.I.E.",
+      "J.A.R.V.I.S."
     ],
-    "correct": 0,
-    "difficulty": "leicht",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "J.A.R.V.I.S. steuert Starks Haus und Rüstungen – später wird daraus der Held Vision."
   },
@@ -874,12 +874,12 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Die Avengers sind …",
     "answers": [
-      "ein Team von Superhelden",
-      "ein Team von Wissenschaftlern",
-      "eine Gruppe von Detektiven",
-      "ein Orchester aus New York"
+      "ein Team von Detektiven",
+      "ein Team von Schurken",
+      "ein Team von Astronauten",
+      "ein Team von Superhelden"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Zu den Avengers gehören unter anderem Iron Man, Captain America, Thor, Hulk und Black Widow."
@@ -893,10 +893,10 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "answers": [
       "Gotham",
       "Asgard",
-      "Krypton",
-      "Wakanda"
+      "Wakanda",
+      "Krypton"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Wakanda gilt nach außen als armes Land, besitzt in Wahrheit aber das seltene Metall Vibranium."
@@ -908,13 +908,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Wie lange lag Captain America in den Filmen im Eis, bevor man ihn wiederfand?",
     "answers": [
-      "ca. 7 Jahre",
       "ca. 20 Jahre",
       "ca. 70 Jahre",
-      "ca. 200 Jahre"
+      "ca. 200 Jahre",
+      "ca. 7 Jahre"
     ],
-    "correct": 2,
-    "difficulty": "leicht",
+    "correct": 1,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Steve Rogers stürzte im Zweiten Weltkrieg ins Polarmeer und wachte erst im 21. Jahrhundert wieder auf."
   },
@@ -925,13 +925,13 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "subject": "superhelden",
     "question": "Aus welchem Metall besteht das Schild von Captain America?",
     "answers": [
-      "Adamantium",
       "Vibranium",
       "Gold",
+      "Adamantium",
       "Kryptonit"
     ],
-    "correct": 1,
-    "difficulty": "leicht",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Vibranium kommt aus Wakanda und schluckt Stöße fast vollständig."
   },
@@ -943,14 +943,524 @@ const SPASS_SUPERHELDEN_QUESTIONS = [
     "question": "Ein Alter Ego ist …",
     "answers": [
       "die zweite Identität",
-      "der ständige Gegenspieler",
       "das Kostüm der Figur",
-      "die Heimatstadt des Helden"
+      "die Heimatstadt des Helden",
+      "der ständige Gegenspieler"
     ],
     "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Clark Kent und Superman sind derselbe Mensch. Das Alter Ego schützt Familie und Freunde des Helden."
+  },
+  {
+    "id": "supx_001",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Was trägt fast jeder Superheld, damit ihn niemand erkennt?",
+    "answers": [
+      "Eine Krone",
+      "Eine Maske",
+      "Einen Koffer",
+      "Einen Schal"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "So bleibt sein richtiger Name geheim."
+  },
+  {
+    "id": "supx_002",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welches Tier ist auf Batmans Brust zu sehen?",
+    "answers": [
+      "Spinne",
+      "Adler",
+      "Schwarzer Panther",
+      "Fledermaus"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "„Bat“ ist das englische Wort für Fledermaus."
+  },
+  {
+    "id": "supx_003",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welche Farbe hat der Hulk?",
+    "answers": [
+      "Blau",
+      "Gelb",
+      "Grün",
+      "Rot"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Je wütender er wird, desto stärker ist er."
+  },
+  {
+    "id": "supx_004",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welche zwei Farben hat Spider-Mans bekanntester Anzug?",
+    "answers": [
+      "Grün und Gelb",
+      "Rot und Blau",
+      "Schwarz und Gold",
+      "Weiß und Orange"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Dazu kommt ein Muster aus Spinnennetzen."
+  },
+  {
+    "id": "supx_005",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Was kann Superman besonders gut?",
+    "answers": [
+      "Schrumpfen",
+      "Unsichtbar werden",
+      "Zaubern",
+      "Fliegen"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Außerdem ist er sehr stark und hat Röntgenblick."
+  },
+  {
+    "id": "supx_006",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "In welcher Familie haben alle Superkräfte und tragen rote Anzüge?",
+    "answers": [
+      "Die Croods",
+      "Die Familie Feuerstein",
+      "Die Unglaublichen",
+      "Die Simpsons"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Der Vater heißt Bob Parr, auch bekannt als Mr. Incredible."
+  },
+  {
+    "id": "supx_007",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wer ist der beste Freund und Butler von Batman?",
+    "answers": [
+      "Alfred",
+      "Arthur",
+      "Robert",
+      "James"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Er kümmert sich um Bruce Wayne, seit dieser ein Kind war."
+  },
+  {
+    "id": "supx_008",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wie heißt die Zeitung, bei der Clark Kent arbeitet?",
+    "answers": [
+      "Daily Bugle",
+      "Daily Planet",
+      "Gotham Gazette",
+      "Morning Star"
+    ],
+    "correct": 1,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Beim Daily Bugle verkauft Peter Parker seine Fotos."
+  },
+  {
+    "id": "supx_009",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Womit kann man Superman schwächen?",
+    "answers": [
+      "Vibranium",
+      "Adamantium",
+      "Kryptonit",
+      "Uru"
+    ],
+    "correct": 2,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Das grüne Gestein stammt von seinem Heimatplaneten."
+  },
+  {
+    "id": "supx_010",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welcher Superheld ist im Alltag Arzt und wurde dann Magier?",
+    "answers": [
+      "Doctor Strange",
+      "Iron Man",
+      "Green Lantern",
+      "Black Panther"
+    ],
+    "correct": 0,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Stephen Strange war Chirurg, bis er bei einem Unfall seine Hände verletzte."
+  },
+  {
+    "id": "supx_011",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wie heißt Batmans Versteck unter seinem Haus?",
+    "answers": [
+      "Batschule",
+      "Batburg",
+      "Batturm",
+      "Bathöhle"
+    ],
+    "correct": 3,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Dort stehen das Batmobil und der große Computer."
+  },
+  {
+    "id": "supx_012",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welche Superheldin ist die Cousine von Superman?",
+    "answers": [
+      "Batgirl",
+      "Supergirl",
+      "Captain Marvel",
+      "Catwoman"
+    ],
+    "correct": 1,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Ihr Name auf der Erde ist Kara Danvers."
+  },
+  {
+    "id": "supx_013",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wie heißt die Schule der X-Men?",
+    "answers": [
+      "Wayne-Schule",
+      "Starks Schule",
+      "Hogwarts",
+      "Xaviers Schule"
+    ],
+    "correct": 3,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Professor Charles Xavier leitet sie."
+  },
+  {
+    "id": "supx_014",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welcher Held heißt eigentlich Barry Allen?",
+    "answers": [
+      "Cyborg",
+      "Aquaman",
+      "Flash",
+      "Robin"
+    ],
+    "correct": 2,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Ein Blitz und Chemikalien machten ihn superschnell."
+  },
+  {
+    "id": "supx_015",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wie heißt die Heldin, die als Spionin Natasha Romanoff arbeitet?",
+    "answers": [
+      "Black Widow",
+      "Gamora",
+      "Scarlet Witch",
+      "Wasp"
+    ],
+    "correct": 0,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Übersetzt heißt der Name Schwarze Witwe, eine giftige Spinne."
+  },
+  {
+    "id": "supx_016",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Was braucht man, um Thors Hammer hochzuheben?",
+    "answers": [
+      "Man muss ein Riese sein",
+      "Man muss würdig sein",
+      "Man muss zaubern können",
+      "Man muss sehr schnell sein"
+    ],
+    "correct": 1,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "In „Avengers: Endgame“ schafft es auch Captain America."
+  },
+  {
+    "id": "supx_017",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "In welchem Jahr erschien Superman zum ersten Mal in einem Comic?",
+    "answers": [
+      "1962",
+      "1905",
+      "1938",
+      "1984"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er kam in „Action Comics“ Nr. 1 vor. Ein Heft davon ist heute Millionen wert."
+  },
+  {
+    "id": "supx_018",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wer erfand zusammen mit Steve Ditko den Spider-Man?",
+    "answers": [
+      "Stan Lee",
+      "Jerry Siegel",
+      "Bob Kane",
+      "Walt Disney"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Stan Lee hatte in vielen Marvel-Filmen kleine Auftritte."
+  },
+  {
+    "id": "supx_019",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wer erfand Batman zusammen mit Bill Finger?",
+    "answers": [
+      "Stan Lee",
+      "Jack Kirby",
+      "Joe Shuster",
+      "Bob Kane"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Batman erschien 1939 zum ersten Mal."
+  },
+  {
+    "id": "supx_020",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wie heißt der Hammer von Thor?",
+    "answers": [
+      "Mjölnir",
+      "Sturmbrecher",
+      "Gungnir",
+      "Excalibur"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Sturmbrecher ist die Axt, die er später trägt."
+  },
+  {
+    "id": "supx_021",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Aus welchem Metall sind Wolverines Krallen überzogen?",
+    "answers": [
+      "Kryptonit",
+      "Vibranium",
+      "Titan",
+      "Adamantium"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Seine Knochen heilen zudem besonders schnell."
+  },
+  {
+    "id": "supx_022",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welcher Schurke heißt mit richtigem Namen Oswald Cobblepot?",
+    "answers": [
+      "Joker",
+      "Bane",
+      "Pinguin",
+      "Riddler"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er benutzt gern Regenschirme als Waffe."
+  },
+  {
+    "id": "supx_023",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welcher Infinity-Stein ist grün?",
+    "answers": [
+      "Der Raumstein",
+      "Der Zeitstein",
+      "Der Machtstein",
+      "Der Seelenstein"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Doctor Strange trug ihn im Auge von Agamotto."
+  },
+  {
+    "id": "supx_024",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wie heißt der echte Name von Black Panther?",
+    "answers": [
+      "Okoye",
+      "T'Challa",
+      "M'Baku",
+      "N'Jadaka"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Gespielt wurde er im Film von Chadwick Boseman."
+  },
+  {
+    "id": "supx_025",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welche Stadt beschützt Superman hauptsächlich?",
+    "answers": [
+      "Metropolis",
+      "Central City",
+      "Gotham City",
+      "Star City"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Central City ist die Heimat von Flash, Star City die von Green Arrow."
+  },
+  {
+    "id": "supx_026",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wer ist der Vater von Gamora und Nebula in den Marvel-Filmen?",
+    "answers": [
+      "Ego",
+      "Ronan",
+      "Odin",
+      "Thanos"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er hat beide nur adoptiert und gegeneinander kämpfen lassen."
+  },
+  {
+    "id": "supx_027",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welcher Held ist blind und kämpft als Anwalt für Gerechtigkeit?",
+    "answers": [
+      "Punisher",
+      "Deadpool",
+      "Daredevil",
+      "Moon Knight"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Matt Murdocks andere Sinne sind dafür extrem scharf."
+  },
+  {
+    "id": "supx_028",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Wie heißt die Heimatinsel von Wonder Woman?",
+    "answers": [
+      "Avalon",
+      "Atlantis",
+      "Themyscira",
+      "Genosha"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Dort leben die Amazonen."
+  },
+  {
+    "id": "supx_029",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Welcher Schurke verkörpert in „Black Panther“ den Gegenspieler?",
+    "answers": [
+      "Mysterio",
+      "Zemo",
+      "Hela",
+      "Killmonger"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er will selbst König von Wakanda werden."
+  },
+  {
+    "id": "supx_030",
+    "category": "spass_superhelden",
+    "area": "spass",
+    "subject": "superhelden",
+    "question": "Was ist Star-Lords richtiger Name?",
+    "answers": [
+      "Peter Quill",
+      "Sam Wilson",
+      "Scott Lang",
+      "Clint Barton"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Scott Lang ist Ant-Man, Sam Wilson Falcon und Clint Barton Hawkeye."
   }
 ];
 

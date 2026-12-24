@@ -1401,10 +1401,10 @@ const KINDER_WISSEN_QUESTIONS = [
     "subject": "kinder",
     "question": "Womit säubert man eine kleine Wunde, damit sich keine Keime ausbreiten?",
     "answers": [
-      "Mit Kernseife",
+      "Mit weißer Zahnpasta",
       "Mit Desinfektionsmittel",
-      "Mit Salz",
-      "Mit Zahnpasta"
+      "Mit Kernseife und Salz",
+      "Mit frischem Zitronensaft"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -1673,12 +1673,12 @@ const KINDER_WISSEN_QUESTIONS = [
     "subject": "kinder",
     "question": "Was schnallt man im Auto immer zu Beginn der Fahrt fest?",
     "answers": [
-      "Die Schuhe",
-      "Die Jacke",
-      "Den Sicherheitsgurt",
-      "Den Fahrradhelm"
+      "Den Fahrradhelm",
+      "Die Regenjacke",
+      "Die Schnürsenkel",
+      "Den Sicherheitsgurt"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Anschnallgurt schützt Insassen bei Unfällen."

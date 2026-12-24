@@ -228,12 +228,12 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "subject": "sport_film",
     "question": "Welche drei Filme teilen sich den Rekord von jeweils 11 gewonnenen Oscars?",
     "answers": [
-      "Titanic, Avatar & Star Wars",
-      "Ben Hur, Titanic & Der Herr der Ringe: Die Rückkehr des Königs",
+      "Ben Hur, Titanic & Der Herr der Ringe 3",
+      "Oppenheimer, Forrest Gump & Barbie",
       "Ben Hur, Casablanca & Der Zauberer von Oz",
-      "Oppenheimer, Forrest Gump & Barbie"
+      "Titanic, Avatar & Krieg der Sterne"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🏆 Alle drei Filme gewannen jeweils 11 Academy Awards – der Allzeit-Rekord."
@@ -738,12 +738,12 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "subject": "sport_film",
     "question": "Welcher sprechende Elefant ruft in deutschen Hörspielen 'Törööö'?",
     "answers": [
+      "Der kleine blaue Elefant",
       "Dumbo",
       "Benjamin Blümchen",
-      "Babar",
       "Elmar"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Benjamin Blümchen lebt im Neustädter Zoo. Die Hörspiele gibt es seit 1977."
@@ -1129,12 +1129,12 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "subject": "sport_film",
     "question": "Welcher Marvel-Superheld besitzt einen Schild aus dem Metall Vibranium?",
     "answers": [
-      "Iron Man",
       "Hawkeye",
-      "Captain America",
-      "Thor"
+      "Black Widow",
+      "Doctor Strange",
+      "Captain America"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🛡️ Steve Rogers führt den nahezu unzerstörbaren Vibranium-Schild."
@@ -1469,12 +1469,12 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "subject": "sport_film",
     "question": "Wie heißt der Schauplatz und die Schule von Wednesday Addams in der Netflix-Serie 'Wednesday'?",
     "answers": [
-      "Hogwarts",
-      "Brakebills",
+      "Xavier-Institut",
       "Nevermore Academy",
-      "Riverdale"
+      "Hogwarts",
+      "Brakebills University"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🖤 In der Nevermore Academy lernen Außenseiter mit besonderen Fähigkeiten."
@@ -1809,12 +1809,12 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "subject": "sport_film",
     "question": "Wie heißt der treue Gefährte von Han Solo in Star Wars, der der Spezies Wookiee angehört?",
     "answers": [
-      "Yoda",
-      "Ewok",
       "Chewbacca",
-      "Lando"
+      "Boba Fett",
+      "Yoda",
+      "Obi-Wan Kenobi"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Groooaaar! 🐻 Chewbacca ist der Kopilot des Rasenden Falken."
@@ -2285,12 +2285,12 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "subject": "sport_film",
     "question": "Welche Sportart war 2024 in Paris zum ersten Mal olympisch?",
     "answers": [
-      "Breaking (Breakdance)",
-      "Skateboarding",
+      "Sportklettern",
       "Surfen",
-      "Klettern"
+      "Skateboarding",
+      "Breaking"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Skateboarding, Surfen und Klettern waren schon 2021 in Tokio dabei."

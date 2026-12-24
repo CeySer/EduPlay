@@ -1275,14 +1275,10 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
         if (O.rvTimer) { clearInterval(O.rvTimer); O.rvTimer = null; }
         O.rvSchritt = 999; O.letztesHtml = ""; if (O.data) renderLeiter(O.data);
     }
-    async function teilen(code) {
-        const link = joinLink(code), text = "Spiel mit bei Stadt-Land-Fluss! Code " + code;
-        if (navigator.share) {
-            // Handy-Teilen-Menü nur mit Eltern-PIN; Code und QR gehen ohne.
-            if (typeof window.elternFreigabeTeilen !== "function" || !(await window.elternFreigabeTeilen())) return;
-            navigator.share({ title: "EduPlay Hub", text, url: link }).catch(() => { });
-        }
-        else { try { navigator.clipboard.writeText(link); toast("Link kopiert!"); } catch (x) { } }
+    function teilen(code) {
+        const link = joinLink(code);
+        // QR und Link ohne PIN, andere Apps mit Eltern-PIN (teilen.js)
+        window.teilenFenster({ titel: "Einladung zu Stadt-Land-Fluss", link, code, text: "Spiel mit bei Stadt-Land-Fluss! Code " + code + "\n" + link });
     }
 
     // ---------- offene Familien-Runden (Banner) + Code-Eingabe ----------

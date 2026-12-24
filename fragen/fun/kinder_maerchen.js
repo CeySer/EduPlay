@@ -1162,12 +1162,12 @@ const KINDER_MAERCHEN_QUESTIONS = [
     "subject": "kinder",
     "question": "Aus welchem Material baut das klügste der drei kleinen Schweinchen sein Haus?",
     "answers": [
-      "Aus Stroh",
-      "Aus Holz",
-      "Aus Pappe",
-      "Aus Ziegelsteinen"
+      "Aus trockenem Stroh",
+      "Aus dicker Pappe",
+      "Aus Ziegelsteinen",
+      "Aus Holzbrettern"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Das Steinhaus kann der Wolf nicht umpusten – die anderen beiden Schweinchen finden darin Schutz."
@@ -1366,12 +1366,12 @@ const KINDER_MAERCHEN_QUESTIONS = [
     "subject": "kinder",
     "question": "Was wünscht sich der Kater vom Müllerssohn im Märchen 'Der gestiefelte Kater'?",
     "answers": [
-      "Einen Hut",
       "Ein Paar Stiefel",
-      "Einen Fisch",
-      "Eine Krone"
+      "Einen neuen Hut",
+      "Eine goldene Krone",
+      "Einen dicken Fisch"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Mit Stiefeln und einem Sack macht der schlaue Kater seinen Herrn schließlich zum reichen Grafen."
@@ -1383,9 +1383,9 @@ const KINDER_MAERCHEN_QUESTIONS = [
     "subject": "kinder",
     "question": "Welche Farbe hat Elsas Kleid, wenn sie in 'Die Eiskönigin' ihr Eisschloss baut?",
     "answers": [
-      "Rot",
-      "Grün",
-      "Lila",
+      "Dunkelrot",
+      "Zitronengelb",
+      "Grasgrün",
       "Hellblau"
     ],
     "correct": 3,

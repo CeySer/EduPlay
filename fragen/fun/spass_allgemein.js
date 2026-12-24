@@ -1,4 +1,4 @@
-// Fun · spass_allgemein (234 Fragen)
+// Fun · spass_allgemein (284 Fragen)
 const SPASS_ALLGEMEIN_QUESTIONS = [
   {
     "id": "allg_001",
@@ -30,7 +30,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Lila"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Kombination der Grundfarben Blau und Gelb ergibt Grün."
   },
@@ -47,7 +47,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Der Löwe"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Gepard erreicht Geschwindigkeiten von über 100 km/h."
   },
@@ -64,7 +64,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "6 Beine"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Spinnentiere besitzen acht Beine, während Insekten sechs haben."
   },
@@ -81,7 +81,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Frankreich"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Eiffelturm steht in der französischen Hauptstadt Paris."
   },
@@ -92,13 +92,13 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "subject": "allgemein",
     "question": "Welches ist das größte und schwerste lebende Tier der Erde?",
     "answers": [
-      "Der mächtige Blauwal",
-      "Das Breitmaulnashorn",
-      "Die große Netzgiraffe",
-      "Afrikanischer Elefant"
+      "Der Elefant",
+      "Der Walhai",
+      "Der Blauwal",
+      "Das Nashorn"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Blauwal kann eine Länge von bis zu 30 Metern erreichen."
   },
@@ -115,7 +115,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "11 Farben"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Klassisch werden Rot, Orange, Gelb, Grün, Blau, Indigo und Violett gezählt."
   },
@@ -166,7 +166,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "11 Spieler"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Eine Mannschaft besteht aus 10 Feldspielern und einem Torwart."
   },
@@ -234,7 +234,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Quecksilber"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Quecksilber ist das einzige Metall, das bei Raumtemperatur flüssig ist."
   },
@@ -285,7 +285,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Kohlenstoff"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Wasserstoff macht etwa 75 % der gesamten sichtbaren Materie aus."
   },
@@ -387,7 +387,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Etwa 206"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Säuglinge haben ca. 300 Knochen, von denen viele später zusammenwachsen."
   },
@@ -398,12 +398,12 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "subject": "allgemein",
     "question": "Welche dieser Zahlen ist eine Primzahl?",
     "answers": [
-      "Zahl 21",
-      "Zahl 27",
-      "Zahl 25",
-      "Zahl 23"
+      "23",
+      "21",
+      "27",
+      "25"
     ],
-    "correct": 3,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "23 lässt sich nur durch 1 und sich selbst teilen."
@@ -489,7 +489,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Das Herz"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Das Herz pumpt kontinuierlich Blut durch das Gefäßsystem."
   },
@@ -540,7 +540,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Der Mars"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Eisenoxidstaub verleiht der Marsoberfläche ihre rote Farbe."
   },
@@ -608,7 +608,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Köln"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Das Brandenburger Tor ist ein bekanntes Wahrzeichen von Berlin."
   },
@@ -625,7 +625,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Argon"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Stickstoff macht etwa 78 % der Erdatmosphäre aus."
   },
@@ -659,7 +659,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Das Kaspische Meer"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Deutschland grenzt im Nordwesten an die Nordsee."
   },
@@ -761,7 +761,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "9 Planeten"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Seit 2006 gilt Pluto als Zwergplanet, somit verbleiben 8 Planeten."
   },
@@ -846,7 +846,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Kalziumkarbonat"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Vogeleierschalen bestehen zu rund 95 Prozent aus Kalziumkarbonat."
   },
@@ -914,7 +914,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Gelb"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Lackmus verfärbt sich in Gegenwart von Säuren intensiv rot."
   },
@@ -1050,7 +1050,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Neptun"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Saturn ist berühmt für sein ausgeprägtes Ringsystem aus Eis und Gestein."
   },
@@ -1135,7 +1135,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Drei Planeten"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Die vier inneren Planeten (Merkur, Venus, Erde, Mars) sind Gesteinsplaneten."
   },
@@ -1186,7 +1186,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Der Waldkauz"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Fledermäuse senden Ultraschallwellen aus, um Hindernisse zu orten."
   },
@@ -1198,12 +1198,12 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "question": "Wer entdeckte im Jahr 1928 das erste wirksame Antibiotikum Penicillin?",
     "answers": [
       "Robert Koch",
-      "Paul Ehrlich",
       "Alexander Fleming",
+      "Wilhelm Conrad Röntgen",
       "Louis Pasteur"
     ],
-    "correct": 2,
-    "difficulty": "mittel",
+    "correct": 1,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Fleming entdeckte die bakterientötende Wirkung des Schimmelpilzes."
   },
@@ -1220,7 +1220,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Blau"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Chlorophyll sorgt für die grüne Ausfärbung von Pflanzenblättern."
   },
@@ -1254,7 +1254,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Der Huronsee"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der Obere See ist flächenmäßig der größte Süßwassersee der Erde."
   },
@@ -1339,7 +1339,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Fermentation"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Als Transpiration wird die Verdunstung von Wasser über Blätter bezeichnet."
   },
@@ -1407,7 +1407,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Kalifornien"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der Großteil des Yellowstone-Nationalparks liegt im US-Bundesstaat Wyoming."
   },
@@ -1424,7 +1424,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Wasserdampf"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Wasserdampf leistet den größten Beitrag zum natürlichen Treibhauseffekt."
   },
@@ -1475,7 +1475,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Hamburg"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Berlin ist seit der Wiedervereinigung 1990 die deutsche Bundeshauptstadt."
   },
@@ -1560,7 +1560,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Aristoteles"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Aristoteles unterrichtete den jungen Alexander ab 343 v. Chr."
   },
@@ -1730,7 +1730,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Aluminium"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Silber leitet elektrischen Strom noch besser als Kupfer."
   },
@@ -1759,11 +1759,11 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "question": "Welches Meeresgetier besitzt drei Herzen und blaues Blut?",
     "answers": [
       "Der Seestern",
-      "Der Nordsee-Hummer",
-      "Der Hammerhai",
-      "Der Kraken-Oktopus"
+      "Der Oktopus",
+      "Der Hummer",
+      "Der Hammerhai"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Oktopusse besitzen drei Herzen und ein kupferbasiertes blaues Blut."
@@ -1809,12 +1809,12 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "subject": "allgemein",
     "question": "Welcher Vogel ist für seine Fähigkeit bekannt, fremde Geräusche nachzuahmen?",
     "answers": [
+      "Der Falke",
       "Der Zaunkönig",
-      "Der Wanderfalke",
-      "Der Beo-Vogel",
-      "Der Kolibri"
+      "Der Kolibri",
+      "Der Beo"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Beo gehört zu den Staren und kann Stimmen perfekt imitieren."
@@ -1849,7 +1849,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Sublimation"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Sublimation bezeichnet den direkten Übergang von fest zu gasförmig."
   },
@@ -1866,7 +1866,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Die Bauchspeicheldrüse"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Insulin wird in den Langerhans-Inseln der Bauchspeicheldrüse gebildet."
   },
@@ -1877,10 +1877,10 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "subject": "allgemein",
     "question": "Wie heißt der tiefste Süßwassersee der Erde mit rund 1.642 Metern Tiefe?",
     "answers": [
-      "Der Kaspische See",
-      "Der Viktoriasee",
-      "Der Baikal See",
-      "Der Tanganjikasee"
+      "Das Kaspische Meer",
+      "Der Tanganjikasee",
+      "Der Baikalsee",
+      "Der Viktoriasee"
     ],
     "correct": 2,
     "difficulty": "mittel",
@@ -1900,7 +1900,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Drei Planeten"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Alle vier Gasriesen (Jupiter, Saturn, Uranus, Neptun) besitzen Ringe."
   },
@@ -1917,7 +1917,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Brasilien"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "China und Russland haben jeweils 14 Nachbarländer auf dem Festland."
   },
@@ -1951,7 +1951,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Ohm"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der elektrische Widerstand wird in Ohm (Ω) gemessen."
   },
@@ -2002,7 +2002,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Lithium"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Wasserstoff ist das einfachste und leichteste Element."
   },
@@ -2070,7 +2070,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Das MNS-System"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Das AB0-System ist das wichtigste Blutgruppensystem beim Menschen."
   },
@@ -2155,7 +2155,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Sokrates"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Das archimedische Prinzip beschreibt den statischen Auftrieb."
   },
@@ -2172,7 +2172,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "In der Netzhaut"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Zapfen und Stäbchen sind die Lichtrezeptoren der Netzhaut."
   },
@@ -2217,12 +2217,12 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "subject": "allgemein",
     "question": "Welches Meer grenzt östlich direkt an die Halbinsel Italien?",
     "answers": [
-      "Das Tyrrhenische Meer",
-      "Das Ligurische Meer",
-      "Die Adriatische See",
-      "Das Ionische Meer"
+      "Die Adria",
+      "Die Nordsee",
+      "Die Ostsee",
+      "Die Ägäis"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Adria liegt zwischen Italien und der Balkanhalbinsel."
@@ -2240,7 +2240,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Alfred Nobel"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Alfred Nobel erfand das Dynamit und stiftete den Nobelpreis."
   },
@@ -2291,7 +2291,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Gotthold E. Lessing"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Heinrich von Kleist verfasste das Drama im Jahr 1806."
   },
@@ -2317,17 +2317,17 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "category": "spass_allgemein",
     "area": "spass",
     "subject": "allgemein",
-    "question": "Wie heißt das kleinste Säugetier der Welt nach Körpergewicht?",
+    "question": "Welche Fledermaus gilt als die kleinste der Welt?",
     "answers": [
-      "Amerikanische Zwergmaus",
-      "Kitti-Schweinsnase",
-      "Feldspitzmaus",
-      "Gartenspitzmaus"
+      "Mopsfledermaus",
+      "Mückenfledermaus",
+      "Hummelfledermaus",
+      "Zwergfledermaus"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
-    "explanation": "Die Kitti-Schweinsnasenfledermaus wiegt nur etwa 2 Gramm."
+    "explanation": "Sie lebt in Thailand und Myanmar, wiegt nur etwa 2 Gramm und ist so groß wie eine Hummel."
   },
   {
     "id": "allg_143",
@@ -2342,7 +2342,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Wien"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der Internationale Gerichtshof hat seinen Sitz im Friedenspalast in Den Haag."
   },
@@ -2393,7 +2393,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Die Leber"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Die Leber speichert Kohlenhydrate in Form von Glykogen."
   },
@@ -2444,7 +2444,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Trypsin"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Die Speichel-Amylase (Ptialin) beginnt bereits im Mund mit dem Stärkeabbau."
   },
@@ -2461,7 +2461,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Proxima Centauri"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Proxima Centauri ist mit etwa 4,24 Lichtjahren der sonnennächste Stern."
   },
@@ -2512,7 +2512,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Kroatien"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Insel Sizilien sieht aus, als würde der Stiefel gegen einen Ball treten."
   },
@@ -2529,7 +2529,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "6"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Bienenwaben bestehen aus lauter Sechsecken – so passen sie lückenlos aneinander."
   },
@@ -2580,7 +2580,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Dezember"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Wintersonnenwende ist am 21. oder 22. Dezember – danach werden die Tage wieder länger."
   },
@@ -2597,7 +2597,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "4"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Ein Würfel hat 8 Ecken, 12 Kanten und 6 Flächen."
   },
@@ -2614,7 +2614,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Die Luftfeuchtigkeit"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Den Luftdruck misst man mit einem Barometer."
   },
@@ -2631,7 +2631,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Ein Hirsch"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Bundesadler ist schwarz, mit roten Krallen, Schnabel und Zunge, auf goldenem Grund."
   },
@@ -2648,7 +2648,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Gold, Rot, Schwarz"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Farben gehen auf die Freiheitsbewegung im 19. Jahrhundert zurück."
   },
@@ -2716,7 +2716,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Brocken"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Zugspitze ist 2.962 Meter hoch und liegt an der Grenze zu Österreich."
   },
@@ -2801,7 +2801,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Köln"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "In Berlin leben rund 3,7 Millionen Menschen, in Hamburg als Nummer zwei knapp 2 Millionen."
   },
@@ -2835,7 +2835,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "100"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Ein Zentimeter hat wiederum 10 Millimeter."
   },
@@ -2852,7 +2852,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "52"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "52 Wochen sind 364 Tage – es bleiben also ein oder zwei Tage übrig."
   },
@@ -2880,13 +2880,13 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "subject": "allgemein",
     "question": "Welche Farbe hat das Blut der meisten Insekten?",
     "answers": [
-      "Rot",
-      "Blau",
       "Gelblich oder grünlich",
-      "Schwarz"
+      "Rot wie bei uns",
+      "Dunkelblau",
+      "Tiefschwarz"
     ],
-    "correct": 2,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Insektenblut heißt Hämolymphe. Es transportiert keinen Sauerstoff und braucht deshalb kein rotes Hämoglobin."
   },
@@ -2920,7 +2920,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Winter"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Zum Frühlingsanfang sind Tag und Nacht ungefähr gleich lang."
   },
@@ -3005,7 +3005,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Etwa fünf Jahre"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der Kosmonaut Waleri Poljakow blieb 1994/95 437 Tage am Stück auf der Raumstation Mir."
   },
@@ -3016,13 +3016,13 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "subject": "allgemein",
     "question": "Welches Verkehrszeichen hat die Form eines Achtecks?",
     "answers": [
-      "Vorfahrt achten",
-      "Einbahnstraße",
-      "Parkverbot",
-      "Das Stoppschild"
+      "Die Einbahnstraße",
+      "Das Stoppschild",
+      "Das Vorfahrtsschild",
+      "Das Parkverbot"
     ],
-    "correct": 3,
-    "difficulty": "mittel",
+    "correct": 1,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Durch die besondere Form erkennt man es sogar von hinten oder wenn es zugeschneit ist."
   },
@@ -3039,7 +3039,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Blau"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "So können auch Menschen mit Rot-Grün-Schwäche an der Position erkennen, was die Ampel anzeigt."
   },
@@ -3124,7 +3124,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Nach Westen"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die magnetische Nadel richtet sich nach dem Magnetfeld der Erde aus."
   },
@@ -3141,7 +3141,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Eine Woche"
     ],
     "correct": 0,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Durch diese Drehung entstehen Tag und Nacht."
   },
@@ -3158,7 +3158,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Aus reiner Langeweile und überschüssiger Energie"
     ],
     "correct": 1,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Beim Dehnen regt die Katze nach dem Schlafen den Blutkreislauf an und macht die Muskeln wieder einsatzbereit."
   },
@@ -3260,7 +3260,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Es verliert dabei nur ein wenig Gas"
     ],
     "correct": 1,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Wasser besitzt eine Dichteanomalie und dehnt sich beim Gefrieren aus, weshalb Eis oben schwimmt."
   },
@@ -3362,7 +3362,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Fingernagel"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der Zahnschmelz besteht fast vollständig aus Mineralien und ist extrem widerstandsfähig."
   },
@@ -3481,7 +3481,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "0 negativ"
     ],
     "correct": 3,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "0 negativ besitzt weder A-, B- noch Rhesus-Antigene und kann fast jedem gespendet werden."
   },
@@ -3753,7 +3753,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Nikola Tesla"
     ],
     "correct": 1,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Isaac Newton erkannte die Schwerkraft, als er beobachtete, wie Äpfel vom Baum fielen."
   },
@@ -3906,7 +3906,7 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
       "Masse"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Pascal ist die SI-Einheit für mechanischen Druck."
   },
@@ -3917,12 +3917,12 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "subject": "wissen",
     "question": "Welcher Fisch ist der größte bekannte Fisch der Welt?",
     "answers": [
+      "Mantarochen",
       "Weißer Hai",
-      "Walhai",
-      "Manta-Rochen",
-      "Riesen-Hecht"
+      "Riesenhai",
+      "Walhai"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Walhai ist ein friedlicher Planktonfresser und wird bis zu 12 Meter lang."
@@ -3977,6 +3977,856 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Schwänzeltanz verrät Artgenossen Richtung und Entfernung der Nahrungsquelle."
+  },
+  {
+    "id": "allx_001",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie viele Tage hat eine Woche?",
+    "answers": [
+      "5",
+      "6",
+      "10",
+      "7"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Montag bis Sonntag."
+  },
+  {
+    "id": "allx_002",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Farbe hat Gras?",
+    "answers": [
+      "Blau",
+      "Rot",
+      "Grün",
+      "Lila"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Der Farbstoff in den Blättern heißt Chlorophyll."
+  },
+  {
+    "id": "allx_003",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welches Tier gibt uns Milch?",
+    "answers": [
+      "Der Hund",
+      "Die Kuh",
+      "Das Huhn",
+      "Das Schwein"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Eine Kuh gibt am Tag oft mehr als 20 Liter."
+  },
+  {
+    "id": "allx_004",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie viele Finger hat eine Hand?",
+    "answers": [
+      "5",
+      "4",
+      "10",
+      "6"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Daumen, Zeigefinger, Mittelfinger, Ringfinger und kleiner Finger."
+  },
+  {
+    "id": "allx_005",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Jahreszeit kommt nach dem Sommer?",
+    "answers": [
+      "Frühling",
+      "Winter",
+      "Fasching",
+      "Herbst"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Dann werden die Blätter bunt."
+  },
+  {
+    "id": "allx_006",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie viele Räder hat ein normales Auto?",
+    "answers": [
+      "6",
+      "2",
+      "4",
+      "3"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Dazu kommt manchmal ein Ersatzrad im Kofferraum."
+  },
+  {
+    "id": "allx_007",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Womit hört man?",
+    "answers": [
+      "Mit der Zunge",
+      "Mit den Ohren",
+      "Mit den Augen",
+      "Mit der Nase"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Im Ohr sitzt auch unser Gleichgewichtssinn."
+  },
+  {
+    "id": "allx_008",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welcher Tag kommt nach Mittwoch?",
+    "answers": [
+      "Donnerstag",
+      "Freitag",
+      "Samstag",
+      "Dienstag"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Mittwoch ist die Mitte der Woche."
+  },
+  {
+    "id": "allx_009",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Was macht eine Biene?",
+    "answers": [
+      "Honig",
+      "Marmelade",
+      "Milch",
+      "Käse"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Sie sammelt dafür Nektar aus Blüten."
+  },
+  {
+    "id": "allx_010",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wo wohnen Fische?",
+    "answers": [
+      "Im Nest",
+      "Im Stall",
+      "In der Höhle",
+      "Im Wasser"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Sie atmen dort mit ihren Kiemen."
+  },
+  {
+    "id": "allx_011",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Farbe hat eine reife Banane?",
+    "answers": [
+      "Rot",
+      "Gelb",
+      "Blau",
+      "Weiß"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Unreif ist sie noch grün."
+  },
+  {
+    "id": "allx_012",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie viele Monate hat ein Jahr?",
+    "answers": [
+      "7",
+      "10",
+      "12",
+      "52"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "52 ist die Zahl der Wochen."
+  },
+  {
+    "id": "allx_013",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Was fällt im Winter manchmal vom Himmel und ist weiß?",
+    "answers": [
+      "Sand",
+      "Laub",
+      "Hagelzucker",
+      "Schnee"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Jede Schneeflocke hat sechs Ecken."
+  },
+  {
+    "id": "allx_014",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welches Tier bellt?",
+    "answers": [
+      "Die Ente",
+      "Die Katze",
+      "Der Hund",
+      "Das Pferd"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Hunde wollen damit oft warnen oder spielen."
+  },
+  {
+    "id": "allx_015",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Womit schneidet man Papier?",
+    "answers": [
+      "Mit dem Lineal",
+      "Mit der Schere",
+      "Mit dem Löffel",
+      "Mit dem Pinsel"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Für Linkshänder gibt es eigene Scheren."
+  },
+  {
+    "id": "allx_016",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie heißt das Junge von einem Pferd?",
+    "answers": [
+      "Fohlen",
+      "Lamm",
+      "Kalb",
+      "Welpe"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Das Kalb gehört zur Kuh, das Lamm zum Schaf und der Welpe zum Hund."
+  },
+  {
+    "id": "allx_017",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Form hat ein Rad?",
+    "answers": [
+      "Eckig",
+      "Rund",
+      "Oval",
+      "Spitz"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Das Rad wurde vor über 5.000 Jahren erfunden."
+  },
+  {
+    "id": "allx_018",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Womit löscht die Feuerwehr meistens ein Feuer?",
+    "answers": [
+      "Mit Benzin",
+      "Mit Farbe",
+      "Mit Wasser",
+      "Mit Milch"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Bei brennendem Öl nimmt sie Löschschaum. Wasser wäre da gefährlich."
+  },
+  {
+    "id": "allx_019",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Nummer ruft man, wenn es brennt?",
+    "answers": [
+      "115",
+      "110",
+      "118",
+      "112"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "110 ist die Polizei. 112 gilt in ganz Europa."
+  },
+  {
+    "id": "allx_020",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie viele Beine hat ein Insekt?",
+    "answers": [
+      "6",
+      "8",
+      "10",
+      "4"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Spinnen haben acht Beine und sind keine Insekten."
+  },
+  {
+    "id": "allx_021",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welches ist das größte Tier an Land?",
+    "answers": [
+      "Nilpferd",
+      "Nashorn",
+      "Elefant",
+      "Giraffe"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Ein großer Elefantenbulle wiegt über 6 Tonnen."
+  },
+  {
+    "id": "allx_022",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Was braucht eine Pflanze zum Wachsen?",
+    "answers": [
+      "Salz und Sand",
+      "Licht und Wasser",
+      "Milch und Zucker",
+      "Wind und Schnee"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Dazu kommen Luft und Nährstoffe aus der Erde."
+  },
+  {
+    "id": "allx_023",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wo geht die Sonne auf?",
+    "answers": [
+      "Im Norden",
+      "Im Süden",
+      "Im Westen",
+      "Im Osten"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Merksatz: Im Osten geht die Sonne auf, im Süden nimmt sie ihren Lauf …"
+  },
+  {
+    "id": "allx_024",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welcher Philosoph sagte „Ich weiß, dass ich nichts weiß“?",
+    "answers": [
+      "Sokrates",
+      "Epikur",
+      "Platon",
+      "Seneca"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Aufgeschrieben hat es sein Schüler Platon."
+  },
+  {
+    "id": "allx_025",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wer malte die „Sternennacht“?",
+    "answers": [
+      "Caspar David Friedrich",
+      "Vincent van Gogh",
+      "Paul Cézanne",
+      "Edvard Munch"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er malte sie 1889. Zu Lebzeiten verkaufte er kaum Bilder."
+  },
+  {
+    "id": "allx_026",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "In welchem Jahr sank die Titanic?",
+    "answers": [
+      "1912",
+      "1898",
+      "1905",
+      "1923"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Sie stieß auf ihrer ersten Fahrt mit einem Eisberg zusammen."
+  },
+  {
+    "id": "allx_027",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welches chemische Symbol hat Natrium?",
+    "answers": [
+      "Nt",
+      "Ni",
+      "N",
+      "Na"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "N ist Stickstoff und Ni ist Nickel."
+  },
+  {
+    "id": "allx_028",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wer schrieb „Die Verwandlung“?",
+    "answers": [
+      "Thomas Mann",
+      "Hermann Hesse",
+      "Franz Kafka",
+      "Bertolt Brecht"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Gregor Samsa wacht darin als Ungeziefer auf."
+  },
+  {
+    "id": "allx_029",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie heißt der kleinste Knochen im menschlichen Körper?",
+    "answers": [
+      "Steigbügel",
+      "Amboss",
+      "Kniescheibe",
+      "Hammer"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er sitzt im Mittelohr und ist nur etwa 3 Millimeter lang."
+  },
+  {
+    "id": "allx_030",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Stadt hieß früher Konstantinopel?",
+    "answers": [
+      "Athen",
+      "Istanbul",
+      "Sofia",
+      "Ankara"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Noch früher hieß sie Byzanz."
+  },
+  {
+    "id": "allx_031",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "In welchem Jahr wurde die Bundesrepublik Deutschland gegründet?",
+    "answers": [
+      "1955",
+      "1945",
+      "1961",
+      "1949"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Am 23. Mai wurde das Grundgesetz verkündet."
+  },
+  {
+    "id": "allx_032",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wer war der erste Bundeskanzler?",
+    "answers": [
+      "Theodor Heuss",
+      "Ludwig Erhard",
+      "Konrad Adenauer",
+      "Willy Brandt"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Theodor Heuss war der erste Bundespräsident."
+  },
+  {
+    "id": "allx_033",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Einheit hat die elektrische Ladung?",
+    "answers": [
+      "Farad",
+      "Weber",
+      "Coulomb",
+      "Tesla"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Farad misst die Kapazität, Tesla die Stärke eines Magnetfelds."
+  },
+  {
+    "id": "allx_034",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welcher Wissenschaftler ordnete die Elemente zum Periodensystem?",
+    "answers": [
+      "Rutherford",
+      "Bohr",
+      "Lavoisier",
+      "Mendelejew"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er ließ 1869 Lücken für noch unbekannte Elemente frei."
+  },
+  {
+    "id": "allx_035",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Amtssprache der EU nutzt das kyrillische Alphabet?",
+    "answers": [
+      "Bulgarisch",
+      "Kroatisch",
+      "Rumänisch",
+      "Griechisch"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Griechisch hat ein ganz eigenes Alphabet."
+  },
+  {
+    "id": "allx_036",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wer entdeckte die Radioaktivität von Radium und Polonium?",
+    "answers": [
+      "Lise Meitner",
+      "Marie Curie",
+      "Otto Hahn",
+      "Max Planck"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Sie bekam als erster Mensch zwei Nobelpreise."
+  },
+  {
+    "id": "allx_037",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welches Land schaffte als erstes landesweit das Frauenwahlrecht?",
+    "answers": [
+      "Neuseeland",
+      "Großbritannien",
+      "Schweiz",
+      "Finnland"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Das war 1893. In der Schweiz kam es erst 1971."
+  },
+  {
+    "id": "allx_038",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie viele Herzen hat ein Oktopus?",
+    "answers": [
+      "Zwei",
+      "Eins",
+      "Drei",
+      "Acht"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Zwei versorgen die Kiemen, eins den restlichen Körper."
+  },
+  {
+    "id": "allx_039",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welche Schicht der Atmosphäre liegt uns am nächsten?",
+    "answers": [
+      "Thermosphäre",
+      "Troposphäre",
+      "Stratosphäre",
+      "Mesosphäre"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "In ihr spielt sich fast das ganze Wetter ab."
+  },
+  {
+    "id": "allx_040",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie heißt das Gegenteil von „Optimist“?",
+    "answers": [
+      "Egoist",
+      "Realist",
+      "Idealist",
+      "Pessimist"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Für ihn ist das Glas halb leer."
+  },
+  {
+    "id": "allx_041",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welcher Fluss fließt durch London?",
+    "answers": [
+      "Moldau",
+      "Themse",
+      "Tiber",
+      "Seine"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Seine: Paris, Tiber: Rom, Moldau: Prag."
+  },
+  {
+    "id": "allx_042",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welcher Komponist schrieb die „Vier Jahreszeiten“?",
+    "answers": [
+      "Vivaldi",
+      "Bach",
+      "Haydn",
+      "Händel"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Es sind vier Konzerte für Geige und Orchester."
+  },
+  {
+    "id": "allx_043",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Was ist die Wurzel aus 144?",
+    "answers": [
+      "14",
+      "18",
+      "16",
+      "12"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "12 mal 12 ergibt 144."
+  },
+  {
+    "id": "allx_044",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welches Gas atmen wir aus, von dem wir weniger einatmen?",
+    "answers": [
+      "Sauerstoff",
+      "Stickstoff",
+      "Kohlendioxid",
+      "Wasserstoff"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Unser Körper erzeugt es beim Verbrennen von Nahrung."
+  },
+  {
+    "id": "allx_045",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Welcher Tiefpunkt der Temperatur liegt bei minus 273,15 °C?",
+    "answers": [
+      "Absoluter Nullpunkt",
+      "Schmelzpunkt von Eis",
+      "Gefrierpunkt von Luft",
+      "Siedepunkt von Helium"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Das sind 0 Kelvin. Kälter geht es nicht."
+  },
+  {
+    "id": "allx_046",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wer schrieb „Der kleine Prinz“?",
+    "answers": [
+      "Hans Christian Andersen",
+      "Joanne K. Rowling",
+      "Michael Ende",
+      "Antoine de Saint-Exupéry"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er war selbst Pilot und stürzte einmal in der Wüste ab."
+  },
+  {
+    "id": "allx_047",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie nennt man die Lehre von den Vögeln?",
+    "answers": [
+      "Entomologie",
+      "Ichthyologie",
+      "Ornithologie",
+      "Herpetologie"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Die anderen befassen sich mit Insekten, Fischen und Reptilien."
+  },
+  {
+    "id": "allx_048",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "In welcher Stadt wurde Wolfgang Amadeus Mozart geboren?",
+    "answers": [
+      "Innsbruck",
+      "Salzburg",
+      "Linz",
+      "Wien"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er kam dort 1756 zur Welt. Gestorben ist er in Wien."
+  },
+  {
+    "id": "allx_049",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wer unternahm 1888 die erste längere Fahrt mit einem Auto?",
+    "answers": [
+      "Carl Benz",
+      "Rudolf Diesel",
+      "Bertha Benz",
+      "Gottlieb Daimler"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Sie fuhr mit ihren Söhnen von Mannheim nach Pforzheim, ohne ihren Mann zu fragen."
+  },
+  {
+    "id": "allx_050",
+    "category": "spass_allgemein",
+    "area": "spass",
+    "subject": "allgemein",
+    "question": "Wie heißt die Angst vor engen Räumen?",
+    "answers": [
+      "Akrophobie",
+      "Xenophobie",
+      "Arachnophobie",
+      "Klaustrophobie"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Arachnophobie ist die Angst vor Spinnen, Akrophobie die vor Höhe."
   }
 ];
 

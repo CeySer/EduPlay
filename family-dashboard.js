@@ -4075,7 +4075,7 @@ auth.createUserWithEmailAndPassword(e, p)
         window.gastAufgabeOeffnen = gastAufgabeOeffnen;
         window.kontoStattGast = kontoStattGast;
 
-        // Eltern-Sperre vor dem Teilen aus dem Kinderbereich: fragt jedes Mal
+        // Eltern-Sperre, bevor teilen.js eine andere App öffnet: fragt jedes Mal
         // die Eltern-PIN ab. true = freigegeben.
         async function elternFreigabeTeilen() {
             if (!currentParentUser || currentParentUser.isAnonymous) {
@@ -4100,15 +4100,14 @@ auth.createUserWithEmailAndPassword(e, p)
         window.elternFreigabeTeilen = elternFreigabeTeilen;
 
         // Teilen aus der Lektion heraus (an Freunde) - nur ein Link, keine Daten.
-        async function teileLektion() {
+        function teileLektion() {
             if (typeof currentLektion === "undefined" || !currentLektion || !currentLektion.data) return;
             const d = currentLektion.data;
             const k = (typeof KURSE !== "undefined") ? KURSE.find(z => z.id === d.kurs) : null;
             const link = location.origin + location.pathname + "?aufgabe=L." + d.id;
             const text = `📚 Lern mit mir auf EduPlay Hub!\n${d.icon || "📘"} ${d.title}${k ? " (Klasse " + k.grade + ")" : ""}\n👉 ${link}`;
-            if (!(await elternFreigabeTeilen())) return;
-            if (navigator.share) navigator.share({ text: text }).catch(() => { });
-            else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+            // QR und Link ohne PIN, andere Apps mit Eltern-PIN (teilen.js)
+            teilenFenster({ titel: (d.icon || "📘") + " " + d.title, link: link, text: text });
         }
         window.teileLektion = teileLektion;
 

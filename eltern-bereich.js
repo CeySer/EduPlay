@@ -25,7 +25,7 @@
     };
     window.__EB = EB;
 
-    const ELTERN_FELDER = ['pendingTest', 'pendingLessons', 'pendingLesson', 'pendingKurse', 'pendingKurs', 'studyGoal', 'aufgaben', 'suggestedKurs', 'pendingKopfrechnen', 'pendingSchriftlich', 'pendingRaetsel', 'coinGeschenke'];
+    const ELTERN_FELDER = ['pendingTest', 'pendingLessons', 'pendingLesson', 'pendingKurse', 'pendingKurs', 'studyGoal', 'aufgaben', 'suggestedKurs', 'pendingKopfrechnen', 'pendingSchriftlich', 'pendingRaetsel', 'coinGeschenke', 'teilenFrei'];
     const BEREICH = { any: 'Alles', vokabeln: 'Vokabeln', wissen: 'Wissen', lesen: 'Lesen', suchsel: 'Suchsel', sonst: 'Sonstiges' };
     const BEREICH_ICON = { any: '🧩', vokabeln: '📚', wissen: '🧠', lesen: '📖', suchsel: '🔎', sonst: '✨' };
     const VIEW_BEREICH = { quiz: 'wissen', vokabeln: 'vokabeln', lesen: 'lesen', 'suchsel-play': 'suchsel' };
@@ -635,6 +635,11 @@
 #eb-root .eb-btn{border:0;border-radius:14px;padding:13px 14px;font-weight:900;color:#fff;background:#6366f1;width:100%;font-size:15px;cursor:pointer}
 #eb-root .eb-btn.eb-sek{background:rgba(255,255,255,.08)}#eb-root .eb-btn.eb-amb{background:#f59e0b;color:#1b1300}
 #eb-root .eb-mini{border:0;border-radius:10px;padding:7px 10px;font-weight:800;font-size:12px;color:#fff;background:rgba(255,255,255,.1);cursor:pointer;white-space:nowrap}
+#eb-root .eb-schalter{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.14);margin-top:10px;padding:12px 0 2px;color:inherit;font:inherit;font-weight:800;font-size:15px;text-align:left;cursor:pointer}
+#eb-root .eb-schalter span{flex:1;min-width:0}#eb-root .eb-schalter small{display:block;font-weight:600;font-size:13px;color:#b8bfe6}
+#eb-root .eb-schalter i{width:52px;height:30px;border-radius:99px;background:#565e8a;position:relative;flex-shrink:0;transition:background .15s}
+#eb-root .eb-schalter i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+#eb-root .eb-schalter[aria-checked="true"] i{background:#22a35a}#eb-root .eb-schalter[aria-checked="true"] i::after{transform:translateX(22px)}
 #eb-root .eb-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(15,16,36,.97);border-top:1px solid rgba(255,255,255,.1);padding-bottom:env(safe-area-inset-bottom)}
 #eb-root .eb-nav>div{max-width:560px;margin:0 auto;display:flex}
 #eb-root .eb-nav button{flex:1;background:none;border:0;color:#9aa0c3;padding:9px 0 10px;font-size:11px;font-weight:800;cursor:pointer}
@@ -971,7 +976,12 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
 
     function renderEinstellungen() {
         const zeile = (icon, txt, aktion, sub) => `<div class="eb-card eb-klick" onclick="${aktion}"><div class="eb-row"><span class="eb-sp">${icon} ${txt}${sub ? `<div class="eb-sub">${sub}</div>` : ''}</span>›</div></div>`;
+        const d = daten(), ks = kinder();
+        const teilen = !ks.length ? '' : `<div class="eb-card"><b>📤 Teilen über WhatsApp &amp; andere Apps</b>
+            <div class="eb-sub">QR-Code und „Link kopieren“ gehen immer ohne PIN. Hier erlaubst du auch andere Apps ohne PIN.</div>` +
+            ks.map(k => { const an = d[k].teilenFrei === true; return `<button type="button" class="eb-schalter" role="switch" aria-checked="${an}" onclick="ebTeilenFrei('${js(k)}')"><span>${h(d[k].name)}<small>${an ? 'darf ohne PIN teilen' : 'braucht die Eltern-PIN'}</small></span><i></i></button>`; }).join('') + `</div>`;
         return `<div style="margin-top:6px"><h1>Optionen</h1></div>
+            ${teilen}
             ${zeile('👨‍👩‍👧', 'Profile &amp; Klassen', "switchView('family-hub')", 'Kinder anlegen, Klasse ändern')}
             ${zeile('🔒', 'Eltern-PIN, Lautstärke &amp; mehr', "switchView('einstellungen')", '')}
             ${zeile('📚', 'Inhalte', "ebInhalte()", 'Fragen · Vokabeln · Wörter durchsuchen')}
@@ -1526,6 +1536,17 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         [p, ALL_PROFILES[k]].forEach(x => { if (x) x.coinGeschenke = liste; });
         if (typeof activePlayerKey !== 'undefined' && activePlayerKey === k && currentPlayer) { currentPlayer.coinGeschenke = liste; pruefeBelohnungen(true); }
         profilRef(k).update({ coinGeschenke: liste }).then(() => toast('🎁 ' + n.toLocaleString('de-DE') + ' Coins für ' + (p.name || 'das Kind') + ' – kommen beim nächsten Öffnen an.')).catch(e => typeof handleError === 'function' && handleError('ebGeschenk', e, 'Geschenk konnte nicht gespeichert werden.'));
+    };
+    // Kind darf aus dem Teilen-Fenster (teilen.js) andere Apps ohne PIN öffnen
+    window.ebTeilenFrei = function (k) {
+        const p = daten()[k]; if (!p || !currentParentUser) return;
+        const an = p.teilenFrei !== true, setze = (wert) => {
+            [EB.live && EB.live[k], ALL_PROFILES[k]].forEach(x => { if (x) x.teilenFrei = wert; });
+            if (typeof activePlayerKey !== 'undefined' && activePlayerKey === k && currentPlayer) currentPlayer.teilenFrei = wert;
+            render();
+        };
+        setze(an);
+        profilRef(k).update({ teilenFrei: an }).catch(e => { setze(!an); if (typeof handleError === 'function') handleError('ebTeilen', e, 'Konnte nicht gespeichert werden.'); });
     };
     window.ebTab = function (t) { EB.tab = t; EB._behalteScroll = false; render(); window.scrollTo(0, 0); };
     window.ebKind = function (k) { EB.kind = k; EB.tab = 'kind'; EB._behalteScroll = false; render(); window.scrollTo(0, 0); };

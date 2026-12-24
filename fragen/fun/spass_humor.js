@@ -211,12 +211,12 @@ const SPASS_HUMOR_QUESTIONS = [
     "subject": "humor",
     "question": "Was macht ein Schüler, wenn er die Hausaufgaben vergessen hat?",
     "answers": [
-      "'Die Datei ist beschädigt'",
-      "'Mein Hund hat es gefressen'",
-      "'Ich war gestern krank'",
-      "'Ich hatte es dabei, aber es ist weg'"
+      "'Die Datei ist leider beschädigt'",
+      "'Ich war gestern leider krank'",
+      "'Die hatte ich doch gerade noch'",
+      "'Mein Hund hat sie gefressen'"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Ausrede mit dem Hund ist uralt – aber funktioniert heute kaum noch."
@@ -347,12 +347,12 @@ const SPASS_HUMOR_QUESTIONS = [
     "subject": "humor",
     "question": "Warum haben Schüler Angst vor dem Montag?",
     "answers": [
-      "Weil es der Tag des Lehrers ist",
-      "Weil sie dann die Hausaufgaben abgeben müssen",
+      "Weil die Hausaufgaben fällig sind",
+      "Weil es der Tag der Lehrer ist",
       "Weil das Wochenende vorbei ist",
-      "Weil dann die Schule wieder anfängt"
+      "Weil die Schule wieder anfängt"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Am Montag müssen Hausaufgaben abgegeben werden – der Schrecken des Wochenendes."
@@ -398,12 +398,12 @@ const SPASS_HUMOR_QUESTIONS = [
     "subject": "humor",
     "question": "Was ist der Unterschied zwischen einem Lehrer und Drillingen?",
     "answers": [
+      "Beide sind morgens leider ziemlich laut",
+      "Drillinge machen mehr Lärm als ein Lehrer",
       "Drillinge sind drei, ein Lehrer ist einer",
-      "Drillinge machen mehr Lärm",
-      "Beide sind ziemlich laut",
-      "Lehrer können schimpfen"
+      "Lehrer können besser schimpfen als sie"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Drillinge sind drei Kinder – ein Lehrer ist nur eine Person."
@@ -449,12 +449,12 @@ const SPASS_HUMOR_QUESTIONS = [
     "subject": "humor",
     "question": "Was sagt ein Schüler, wenn der Lehrer sagt: 'Ihr habt die Hausaufgaben vergessen?'",
     "answers": [
-      "'Wir hatten keine Zeit'",
-      "'Das war ein Versehen'",
-      "'Nein, wir haben es gestern nicht verstanden'",
-      "'Wir dachten, das ist freiwillig'"
+      "'Nein, das war nur ein Versehen'",
+      "'Nein, wir hatten gestern keine Zeit'",
+      "'Nein, wir dachten, das ist freiwillig'",
+      "'Nein, wir haben es nicht verstanden'"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "'Nicht verstanden' ist die beliebteste Ausrede – sie funktioniert auch mal."

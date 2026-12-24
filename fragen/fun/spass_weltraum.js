@@ -1,4 +1,4 @@
-// Fun · spass_weltraum (57 Fragen)
+// Fun · spass_weltraum (90 Fragen)
 const SPASS_WELTRAUM_QUESTIONS = [
   {
     "id": "wel_002",
@@ -7,13 +7,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wie heißt unsere Heimatgalaxie?",
     "answers": [
-      "Andromeda",
-      "Milchstraße",
       "Dreiecksnebel",
+      "Milchstraße",
+      "Andromeda",
       "Magellanwolke"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Milchstraße enthält unser Sonnensystem."
   },
@@ -24,13 +24,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Planet ist für seine Ringe berühmt?",
     "answers": [
-      "Jupiter",
-      "Saturn",
       "Uranus",
-      "Neptun"
+      "Neptun",
+      "Jupiter",
+      "Saturn"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Saturn hat die auffälligsten Ringsysteme."
   },
@@ -41,12 +41,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was ist eine Supernova?",
     "answers": [
-      "Kalter Komet",
-      "Sternexplosion",
-      "Dunkler Mond",
-      "Kleiner Asteroid"
+      "Eine Sternexplosion",
+      "Ein Sonnenfleck",
+      "Eine Mondfinsternis",
+      "Ein Kometeneinschlag"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Eine Supernova ist die Explosion eines massereichen Sterns."
@@ -58,13 +58,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wie viele Planeten hat unser Sonnensystem offiziell?",
     "answers": [
+      "Zehn",
       "Sieben",
-      "Acht",
       "Neun",
-      "Zehn"
+      "Acht"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Seit der Umstufung von Pluto sind es acht Planeten."
   },
@@ -76,12 +76,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "question": "Welcher Himmelskörper ist hauptsächlich für Ebbe und Flut verantwortlich?",
     "answers": [
       "Mars",
-      "Mond",
       "Jupiter",
+      "Mond",
       "Venus"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Mondanziehung prägt die Gezeiten."
   },
@@ -92,13 +92,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welches Teleskop startete 1990 ins All?",
     "answers": [
-      "James Webb",
-      "Hubble",
       "Spitzer",
+      "Hubble",
+      "James Webb",
       "Kepler"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Das Hubble-Weltraumteleskop startete 1990."
   },
@@ -110,11 +110,11 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "question": "Was beschreibt ein Lichtjahr?",
     "answers": [
       "Eine Zeitdauer",
-      "Eine Entfernung",
+      "Eine Sternmasse",
       "Eine Temperatur",
-      "Eine Sternmasse"
+      "Eine Entfernung"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Ein Lichtjahr ist die Strecke des Lichts in einem Jahr."
@@ -126,13 +126,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Planet rotiert stark „auf der Seite“?",
     "answers": [
-      "Mars",
+      "Saturn",
+      "Venus",
       "Uranus",
-      "Neptun",
-      "Venus"
+      "Merkur"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Uranus hat eine extrem geneigte Achse."
   },
@@ -143,13 +143,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was ist die ISS?",
     "answers": [
-      "Ein Mars-Rover",
       "Eine Raumstation",
+      "Ein Observatorium",
       "Eine Mondbasis",
-      "Ein Observatorium"
+      "Ein Mars-Rover"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Internationale Raumstation umkreist die Erde."
   },
@@ -166,7 +166,7 @@ const SPASS_WELTRAUM_QUESTIONS = [
       "Wega"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die Sonne ist unser Zentralstern."
   },
@@ -177,13 +177,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was kann aus dem Kollaps eines sehr massereichen Sterns entstehen?",
     "answers": [
+      "Gasplanet",
+      "Brauner Zwerg",
       "Weißer Zwerg",
-      "Schwarzes Loch",
-      "Roter Riese",
-      "Brauner Zwerg"
+      "Schwarzes Loch"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Extrem massereiche Sterne können zu Schwarzen Löchern werden."
   },
@@ -194,13 +194,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Planet hat den größten Durchmesser?",
     "answers": [
-      "Saturn",
       "Jupiter",
-      "Neptun",
-      "Erde"
+      "Saturn",
+      "Erde",
+      "Neptun"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Jupiter ist der größte Planet des Systems."
   },
@@ -211,13 +211,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wie heißt der scheinbare Jahresweg der Sonne?",
     "answers": [
-      "Ekliptik",
       "Horizont",
       "Meridian",
+      "Ekliptik",
       "Zenitlinie"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Die Ekliptik ist die scheinbare Sonnenbahn."
   },
@@ -228,13 +228,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welches Element dominiert in der Sonne?",
     "answers": [
-      "Sauerstoff",
+      "Kohlenstoff",
       "Wasserstoff",
-      "Stickstoff",
+      "Sauerstoff",
       "Helium"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Die Sonne besteht vor allem aus Wasserstoff."
   },
@@ -245,12 +245,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Woraus besteht ein typischer Kometkern grob?",
     "answers": [
+      "Glühendes Gas",
       "Eis und Staub",
-      "Ausschließlich Metall",
-      "Nur gefrorenes Gas",
-      "Massives Gestein"
+      "Eisen und Nickel",
+      "Flüssiges Gestein"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Nähert sich ein Komet der Sonne, verdampft das Eis – daraus entsteht der lange Schweif."
@@ -262,12 +262,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wie heißt der Mond der Erde auch?",
     "answers": [
-      "Titan",
+      "Phobos",
       "Europa",
-      "Luna",
-      "Ganymed"
+      "Titan",
+      "Luna"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Luna ist der lateinische Name unseres Mondes."
@@ -279,13 +279,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was misst die Einheit Parsec?",
     "answers": [
-      "Zeit",
       "Entfernung",
+      "Rotation",
       "Helligkeit",
-      "Rotation"
+      "Zeit"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Parsec ist ein Entfernungsmaß."
   },
@@ -296,12 +296,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was wird bei totaler Sonnenfinsternis oft sichtbar?",
     "answers": [
+      "Mondkrater",
       "Polarlicht",
       "Korona",
-      "Meteorstrom",
-      "Mondring"
+      "Milchstraße"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Sonnenkorona tritt dann hervor."
@@ -314,11 +314,11 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "question": "Welcher Planet gilt als heller Abendstern?",
     "answers": [
       "Mars",
-      "Venus",
       "Merkur",
-      "Jupiter"
+      "Jupiter",
+      "Venus"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Venus strahlt hell am Abend- oder Morgenhimmel."
@@ -330,13 +330,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wo liegt der Kuipergürtel ungefähr?",
     "answers": [
+      "Im Sonnenkern",
       "Nah bei Merkur",
       "Jenseits von Neptun",
-      "Im Sonnenkern",
       "Auf der Mondbahn"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Der Kuipergürtel liegt hinter Neptun."
   },
@@ -347,10 +347,10 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welches Land brachte 1969 Menschen auf den Mond?",
     "answers": [
-      "Sowjetunion",
+      "Frankreich",
       "USA",
-      "China",
-      "Frankreich"
+      "Sowjetunion",
+      "China"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -364,12 +364,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was ist ein Asteroid vor allem?",
     "answers": [
-      "Kleiner Gasplanet",
-      "Felsiger Kleinkörper",
-      "Glühender Gasball",
-      "Leuchtender Nebel"
+      "Ein Felsbrocken im All",
+      "Ein kleiner Gasplanet",
+      "Ein leuchtender Nebel",
+      "Ein glühender Gasball"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Asteroiden sind felsige Kleinkörper."
@@ -381,12 +381,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Stern steht nahe dem Nordhimmelspol?",
     "answers": [
-      "Sirius",
-      "Polarstern",
       "Beteigeuze",
-      "Wega"
+      "Wega",
+      "Polarstern",
+      "Sirius"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Polarstern markiert ungefähr Norden."
@@ -399,11 +399,11 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "question": "Welche Energiequelle treibt die Sonne an?",
     "answers": [
       "Kernspaltung",
-      "Kernfusion",
+      "Magnetismus",
       "Verbrennung",
-      "Elektrizität"
+      "Kernfusion"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Wasserstoff fusioniert zu Helium."
@@ -415,13 +415,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Planet hat einen längeren Tag als sein Jahr?",
     "answers": [
-      "Mars",
       "Venus",
-      "Saturn",
-      "Jupiter"
+      "Mars",
+      "Jupiter",
+      "Saturn"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Venus rotiert extrem langsam."
   },
@@ -432,9 +432,9 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was ist die Andromeda zu uns?",
     "answers": [
-      "Ein Zwergstern",
+      "Ein Nachbarplanet",
       "Eine Nachbargalaxie",
-      "Ein Jupitermond",
+      "Ein Zwergstern",
       "Ein Kometenschwarm"
     ],
     "correct": 1,
@@ -449,13 +449,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welches Gerät sammeln Astronomen Licht mit?",
     "answers": [
-      "Barometer",
-      "Teleskop",
-      "Seismograf",
-      "Hygrometer"
+      "Mit einem Barometer",
+      "Mit einem Teleskop",
+      "Mit einem Seismografen",
+      "Mit einem Mikroskop"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Je größer der Spiegel, desto mehr Licht sammelt das Teleskop – und desto lichtschwächere Objekte werden sichtbar."
   },
@@ -466,13 +466,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was ist eine Sternschnuppe in Wirklichkeit?",
     "answers": [
+      "Ein Satellit, der abgestürzt ist",
       "Ein Stern, der vom Himmel fällt",
-      "Ein Planet, der kurz vorbeizieht",
-      "Ein verglühendes Staub- oder Gesteinsteilchen",
-      "Ein Blitz aus einem Weltraum-Gewitter"
+      "Ein verglühendes Staubteilchen",
+      "Ein Planet, der kurz vorbeizieht"
     ],
     "correct": 2,
-    "difficulty": "mittel",
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Die winzigen Teilchen verglühen in rund 100 Kilometern Höhe in der Lufthülle."
   },
@@ -483,12 +483,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Planet zählt zu den Eisriesen?",
     "answers": [
-      "Mars",
-      "Neptun",
+      "Venus",
       "Merkur",
-      "Venus"
+      "Mars",
+      "Neptun"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Neptun und Uranus heißen Eisriesen, weil sie neben Gas viel Wasser, Methan und Ammoniak enthalten."
@@ -500,13 +500,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was bedeutet AU in der Astronomie oft?",
     "answers": [
-      "Astronomische Uhr",
       "Astronomische Einheit",
-      "Absolute Umlaufbahn",
-      "Alpha-Unit"
+      "Allgemeine Umdrehung",
+      "Astronomische Umlaufzeit",
+      "Absolute Umlaufbahn"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "1 AU ist der mittlere Abstand Erde–Sonne."
   },
@@ -517,13 +517,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was markiert den astronomischen Frühlingsbeginn?",
     "answers": [
-      "Sonnenwende",
       "Tagundnachtgleiche",
-      "Mondfinsternis",
-      "Meteorstrom"
+      "Sonnenfinsternis",
+      "Perseidenstrom",
+      "Wintersonnenwende"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Das Frühlings-Äquinoktium: Tag und Nacht sind dann überall etwa gleich lang."
   },
@@ -534,12 +534,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Rover erkundete den Mars?",
     "answers": [
-      "Apollo",
-      "Curiosity",
+      "Cassini",
       "Voyager",
-      "Hubble"
+      "Curiosity",
+      "Philae"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Curiosity ist ein NASA-Marsrover."
@@ -551,13 +551,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was ist die Oortsche Wolke ungefähr?",
     "answers": [
-      "Ein Marsring",
-      "Ein Kometengebiet",
-      "Ein Sonnenfleck",
-      "Ein Mondmeer"
+      "Ein Sturm auf der Sonne",
+      "Ein Krater auf dem Mond",
+      "Ein Ring um den Mars",
+      "Ein Gebiet mit Kometen"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Weit außen vermutetes Kometenreservoir."
   },
@@ -568,10 +568,10 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wo tobt der Große Rote Fleck?",
     "answers": [
-      "Saturn",
+      "Uranus",
       "Jupiter",
       "Neptun",
-      "Uranus"
+      "Saturn"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -585,10 +585,10 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was ist ein Exoplanet?",
     "answers": [
-      "Ein Erdmond",
-      "Planet um anderen Stern",
-      "Ein Gürtelasteroid",
-      "Ein Kometenkern"
+      "Mond mit eigener Lufthülle",
+      "Planet bei einem anderen Stern",
+      "Planet ohne eigene Schwerkraft",
+      "Asteroid mit eigenem Mond"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -602,13 +602,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welche Farbe haben sehr heiße Sterne eher?",
     "answers": [
-      "Rot",
-      "Blau-weiß",
       "Tiefgrün",
-      "Braun"
+      "Rot",
+      "Braun",
+      "Blau-weiß"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 3,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Heißere Sterne wirken bläulich-weiß."
   },
@@ -619,12 +619,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was schützt die Erde vor vielen Sonnenpartikeln?",
     "answers": [
-      "Ozeane",
-      "Magnetfeld",
-      "Wüsten",
-      "Regenwälder"
+      "Das Magnetfeld",
+      "Die Schneeberge",
+      "Die Regenwälder",
+      "Die Gezeiten"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Das Magnetfeld lenkt Teilchen ab."
@@ -637,12 +637,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "question": "Welches Teleskop ist stark im Infrarot?",
     "answers": [
       "Chandra",
+      "Hipparcos",
       "James Webb",
-      "Kepler",
-      "Hipparcos"
+      "Kepler"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "James Webb beobachtet im Infraroten."
   },
@@ -654,9 +654,9 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "question": "Welchen Typ hat die Milchstraße?",
     "answers": [
       "Eine Spiralgalaxie",
-      "Eine elliptische Galaxie",
       "Eine irreguläre Galaxie",
-      "Eine kleine Zwerggalaxie"
+      "Eine kleine Zwerggalaxie",
+      "Eine elliptische Galaxie"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -670,12 +670,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Himmelskörper hat fast keine Atmosphäre?",
     "answers": [
-      "Venus",
-      "Erdmond",
-      "Titan",
-      "Erde"
+      "Die Venus",
+      "Die Erde",
+      "Der Saturnmond Titan",
+      "Der Erdmond"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Erdmond ist fast atmosphärenlos."
@@ -687,13 +687,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Womit hängt die Hubble-Konstante zusammen?",
     "answers": [
-      "Mondmasse",
-      "Universumsausdehnung",
-      "Sonnentemperatur",
-      "Erdrotation"
+      "Mit der Masse des Mondes",
+      "Mit der Ausdehnung des Alls",
+      "Mit der Drehung der Erde",
+      "Mit der Hitze der Sonne"
     ],
     "correct": 1,
-    "difficulty": "mittel",
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Mit der Expansion des Universums."
   },
@@ -704,12 +704,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Planet ist ein Gasriese?",
     "answers": [
-      "Mars",
-      "Saturn",
       "Merkur",
-      "Venus"
+      "Venus",
+      "Saturn",
+      "Mars"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Saturn gehört zu den Gasriesen."
@@ -721,13 +721,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was ist ein Pulsar?",
     "answers": [
-      "Roter Riese",
-      "Neutronenstern",
-      "Kalter Komet",
-      "Dunkler Asteroid"
+      "Auseinanderbrechender Komet",
+      "Langsam sterbender Mond",
+      "Drehender Neutronenstern",
+      "Besonders heller Planet"
     ],
-    "correct": 1,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Pulsare sind rotierende Neutronensterne."
   },
@@ -738,12 +738,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wie heißt die Bahn der Erde um die Sonne?",
     "answers": [
-      "Galaxis",
-      "Umlaufbahn",
-      "Meridian",
-      "Horizont"
+      "Rotationsachse",
+      "Erdachse",
+      "Milchstraße",
+      "Umlaufbahn"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Erde folgt einer elliptischen Umlaufbahn."
@@ -755,12 +755,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was entsteht durch Sonnenwind und Magnetfeld?",
     "answers": [
-      "Erdbeben",
       "Polarlicht",
-      "Tsunami",
-      "Vulkanausbruch"
+      "Gewitterblitz",
+      "Regenbogen",
+      "Abendrot"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Polarlichter entstehen so."
@@ -772,10 +772,10 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welcher Körper war früher als 9. Planet geführt?",
     "answers": [
-      "Eris",
+      "Haumea",
       "Pluto",
       "Ceres",
-      "Haumea"
+      "Eris"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -789,13 +789,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Was beschreibt die absolute Helligkeit?",
     "answers": [
-      "Die tatsächliche Leuchtkraft",
       "Die Entfernung zur Erde",
       "Die Größe der Oberfläche",
+      "Die tatsächliche Leuchtkraft",
       "Das Alter eines Sterns"
     ],
-    "correct": 0,
-    "difficulty": "mittel",
+    "correct": 2,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Die absolute Helligkeit rechnet alle Sterne auf dieselbe Entfernung um – erst so lassen sie sich vergleichen."
   },
@@ -806,12 +806,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welches Land startete den Satelliten Sputnik 1?",
     "answers": [
-      "USA",
-      "Sowjetunion",
-      "China",
-      "Japan"
+      "Großbritannien",
+      "Vereinigte Staaten",
+      "Frankreich",
+      "Sowjetunion"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Sputnik 1 startete am 4. Oktober 1957 und war eine Metallkugel mit vier Antennen, die ein Piepsen funkte."
@@ -825,11 +825,11 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "answers": [
       "Merkur",
       "Venus",
-      "Mars",
-      "Jupiter"
+      "Jupiter",
+      "Mars"
     ],
     "correct": 1,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 10,
     "explanation": "Ihre dichte Wolkenhülle hält die Hitze fest – über 460 °C, heißer als auf dem sonnennäheren Merkur."
   },
@@ -840,13 +840,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wie viele Menschen liefen zwischen 1969 und 1972 auf dem Mond?",
     "answers": [
-      "2",
       "12",
+      "2",
       "24",
       "100"
     ],
-    "correct": 1,
-    "difficulty": "leicht",
+    "correct": 0,
+    "difficulty": "mittel",
     "points": 10,
     "explanation": "Mit sechs Apollo-Landungen kamen je zwei Astronauten auf die Mondoberfläche."
   },
@@ -857,15 +857,15 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Welche Raumsonde hat als erstes von Menschen gebautes Objekt unser Sonnensystem in Richtung Sternenraum verlassen?",
     "answers": [
-      "Apollo 11",
-      "Sputnik 1",
-      "Hubble",
-      "Voyager 1"
+      "New Horizons",
+      "Pioneer 10",
+      "Voyager 1",
+      "Cassini"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
-    "explanation": "Voyager 1 startete 1977 und funkt bis heute aus über 20 Milliarden Kilometern Entfernung."
+    "explanation": "Voyager 1 startete 1977 und verließ 2012 die Einflusszone der Sonne."
   },
   {
     "id": "wel_056",
@@ -874,12 +874,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Warum schwebt man auf der ISS?",
     "answers": [
-      "Weil die Station ständig um die Erde herumfällt",
+      "Weil starke Magnete einen anheben",
+      "Weil man mit ihr um die Erde fällt",
       "Weil es im All keine Schwerkraft gibt",
-      "Weil die ISS aus Holz ist",
-      "Weil es dort immer Nacht ist"
+      "Weil die Luft an Bord sehr dünn ist"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Schwerkraft ist dort fast so stark wie auf der Erde – aber Station und Astronauten fallen gemeinsam um die Erde herum."
@@ -891,13 +891,13 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Wie heißt der größte Vulkan im Sonnensystem, der auf dem Mars steht?",
     "answers": [
-      "Vesuv",
-      "Mauna Kea",
       "Olympus Mons",
-      "Ätna"
+      "Mauna Kea",
+      "Arsia Mons",
+      "Pavonis Mons"
     ],
-    "correct": 2,
-    "difficulty": "mittel",
+    "correct": 0,
+    "difficulty": "schwer",
     "points": 10,
     "explanation": "Er ist über 20 Kilometer hoch – mehr als doppelt so hoch wie der Mount Everest."
   },
@@ -908,9 +908,9 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Der erste Mensch im All war …",
     "answers": [
-      "Neil Armstrong",
       "Buzz Aldrin",
       "John Glenn",
+      "Neil Armstrong",
       "Juri Gagarin"
     ],
     "correct": 3,
@@ -925,12 +925,12 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Schwarze Löcher …",
     "answers": [
-      "sind nur Löcher in der Erde",
-      "leuchten bunt wie Neon",
-      "sind kleine Monde",
-      "haben sehr starke Schwerkraft"
+      "sind leere Stellen ohne Masse",
+      "haben sehr starke Schwerkraft",
+      "leuchten heller als jeder Stern",
+      "sind erkaltete dunkle Monde"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Selbst Licht kommt nicht heraus."
@@ -942,9 +942,9 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Mars erscheint oft …",
     "answers": [
-      "blau",
-      "grün",
-      "gelb wie die Sonne",
+      "grünlich",
+      "bläulich",
+      "violett",
       "rötlich"
     ],
     "correct": 3,
@@ -959,15 +959,576 @@ const SPASS_WELTRAUM_QUESTIONS = [
     "subject": "weltraum",
     "question": "Eine Sonnenfinsternis entsteht, wenn …",
     "answers": [
-      "Mars die Sonne deckt",
-      "die ISS die Sonne deckt",
-      "ein Komet die Sonne deckt",
-      "der Mond vor der Sonne steht"
+      "die Venus vor der Sonne steht",
+      "die Erde vor der Sonne steht",
+      "der Mond vor der Sonne steht",
+      "der Mars vor der Sonne steht"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Mondschatten auf der Erde."
+  },
+  {
+    "id": "welx_001",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Auf welchem Planeten leben wir?",
+    "answers": [
+      "Erde",
+      "Mars",
+      "Saturn",
+      "Venus"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Die Erde ist der dritte Planet von der Sonne aus."
+  },
+  {
+    "id": "welx_002",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Was trägt ein Astronaut draußen im Weltall?",
+    "answers": [
+      "Einen Regenmantel",
+      "Einen Schneeanzug",
+      "Einen Taucheranzug",
+      "Einen Raumanzug"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Der Anzug gibt ihm Luft und schützt vor Hitze und Kälte."
+  },
+  {
+    "id": "welx_003",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welche Form hat die Erde ungefähr?",
+    "answers": [
+      "Eine Kugel",
+      "Einen Ring",
+      "Einen Würfel",
+      "Eine Scheibe"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Ganz genau genommen ist sie an den Polen etwas abgeflacht."
+  },
+  {
+    "id": "welx_004",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Womit fliegen Menschen ins Weltall?",
+    "answers": [
+      "Mit einem Segelflugzeug",
+      "Mit einer Rakete",
+      "Mit einem Heißluftballon",
+      "Mit einem Hubschrauber"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Nur Raketen sind schnell genug, um in die Umlaufbahn zu kommen."
+  },
+  {
+    "id": "welx_005",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie sieht der Mond bei Vollmond aus?",
+    "answers": [
+      "Eckig wie ein Würfel",
+      "Schmal wie eine Sichel",
+      "Rund wie ein Ball",
+      "Halb wie ein Teller"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Bei Vollmond wird die ganze Seite angestrahlt, die wir sehen."
+  },
+  {
+    "id": "welx_006",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Was sieht man auf dem Mond mit einem Fernglas besonders gut?",
+    "answers": [
+      "Flüsse",
+      "Krater",
+      "Wälder",
+      "Wolken"
+    ],
+    "correct": 1,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Sie entstanden durch Einschläge von Gesteinsbrocken."
+  },
+  {
+    "id": "welx_007",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welcher Planet ist der Sonne am nächsten?",
+    "answers": [
+      "Erde",
+      "Mars",
+      "Merkur",
+      "Neptun"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Ein Jahr dauert dort nur 88 Erdentage."
+  },
+  {
+    "id": "welx_008",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Warum ist es nachts dunkel?",
+    "answers": [
+      "Die Sonne geht nachts aus",
+      "Wolken halten das Licht ab",
+      "Der Mond verdeckt die Sonne",
+      "Unsere Erdseite ist abgewandt"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Die Erde dreht sich, deshalb wechseln Tag und Nacht."
+  },
+  {
+    "id": "welx_009",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie nennt man eine Gruppe von Sternen, die ein Bild ergibt?",
+    "answers": [
+      "Sternbild",
+      "Sternwarte",
+      "Sternzeit",
+      "Sternstaub"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Der Große Wagen ist besonders leicht zu finden."
+  },
+  {
+    "id": "welx_010",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Was ist die Sonne?",
+    "answers": [
+      "Ein Planet",
+      "Ein Komet",
+      "Ein Stern",
+      "Ein Mond"
+    ],
+    "correct": 2,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Sie ist unser nächster Stern und besteht aus heißem Gas."
+  },
+  {
+    "id": "welx_011",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Was hat ein Komet am Himmel oft?",
+    "answers": [
+      "Einen Mond",
+      "Einen Ring",
+      "Einen Krater",
+      "Einen Schweif"
+    ],
+    "correct": 3,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Die Sonne lässt sein Eis verdampfen, so entsteht der leuchtende Schweif."
+  },
+  {
+    "id": "welx_012",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie heißt der Fahrzeug-Roboter, der auf einem anderen Planeten herumfährt?",
+    "answers": [
+      "Rover",
+      "Satellit",
+      "Drohne",
+      "Shuttle"
+    ],
+    "correct": 0,
+    "difficulty": "leicht",
+    "points": 10,
+    "explanation": "Auf dem Mars fährt zum Beispiel der Rover Perseverance."
+  },
+  {
+    "id": "welx_013",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wer betrat als erster Mensch den Mond?",
+    "answers": [
+      "Michael Collins",
+      "Neil Armstrong",
+      "Juri Gagarin",
+      "Alexander Gerst"
+    ],
+    "correct": 1,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Das war am 21. Juli 1969 nach unserer Zeit."
+  },
+  {
+    "id": "welx_014",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie lange braucht der Mond ungefähr für eine Runde um die Erde?",
+    "answers": [
+      "Rund eine Woche",
+      "Rund ein Jahr",
+      "Rund einen Tag",
+      "Rund einen Monat"
     ],
     "correct": 3,
     "difficulty": "mittel",
     "points": 10,
-    "explanation": "Mondschatten auf der Erde."
+    "explanation": "Es sind etwas mehr als 27 Tage. Das Wort Monat kommt von Mond."
+  },
+  {
+    "id": "welx_015",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welcher deutsche Astronaut war 2018 Kommandant der ISS?",
+    "answers": [
+      "Alexander Gerst",
+      "Sigmund Jähn",
+      "Matthias Maurer",
+      "Ulf Merbold"
+    ],
+    "correct": 0,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Er war der erste Deutsche in diesem Amt."
+  },
+  {
+    "id": "welx_016",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Zwischen welchen Planeten liegt der Asteroidengürtel?",
+    "answers": [
+      "Erde und Mars",
+      "Mars und Jupiter",
+      "Venus und Erde",
+      "Saturn und Uranus"
+    ],
+    "correct": 1,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Dort kreisen Hunderttausende Gesteinsbrocken."
+  },
+  {
+    "id": "welx_017",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Warum sieht man vom Mond immer dieselbe Seite?",
+    "answers": [
+      "Er ist nur halb beleuchtet",
+      "Er dreht sich überhaupt nicht",
+      "Er dreht sich passend mit",
+      "Er steht am Himmel still"
+    ],
+    "correct": 2,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Eine Drehung dauert genauso lange wie eine Runde um die Erde."
+  },
+  {
+    "id": "welx_018",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welcher Planet ist fast so groß wie die Erde?",
+    "answers": [
+      "Venus",
+      "Merkur",
+      "Mars",
+      "Uranus"
+    ],
+    "correct": 0,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Man nennt sie auch die Schwester der Erde. Dort ist es aber über 460 Grad heiß."
+  },
+  {
+    "id": "welx_019",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie schwer wärst du auf dem Mond?",
+    "answers": [
+      "Etwa sechsmal so schwer",
+      "Etwa die Hälfte so schwer",
+      "Etwa ein Sechstel so schwer",
+      "Genauso schwer wie hier"
+    ],
+    "correct": 2,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Die Anziehungskraft des Mondes ist viel kleiner."
+  },
+  {
+    "id": "welx_020",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wer war die erste Frau im Weltall?",
+    "answers": [
+      "Sally Ride",
+      "Samantha Cristoforetti",
+      "Peggy Whitson",
+      "Walentina Tereschkowa"
+    ],
+    "correct": 3,
+    "difficulty": "mittel",
+    "points": 10,
+    "explanation": "Sie umkreiste 1963 die Erde 48-mal."
+  },
+  {
+    "id": "welx_021",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welcher Mond des Saturn hat eine dichte Atmosphäre?",
+    "answers": [
+      "Europa",
+      "Titan",
+      "Triton",
+      "Io"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "2005 landete dort die Sonde Huygens."
+  },
+  {
+    "id": "welx_022",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welcher Jupitermond hat die meisten aktiven Vulkane?",
+    "answers": [
+      "Io",
+      "Ganymed",
+      "Kallisto",
+      "Europa"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Jupiters Schwerkraft knetet den Mond ständig durch."
+  },
+  {
+    "id": "welx_023",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie heißt der größte Mond im Sonnensystem?",
+    "answers": [
+      "Titan",
+      "Ganymed",
+      "Triton",
+      "Kallisto"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er ist sogar etwas größer als der Planet Merkur."
+  },
+  {
+    "id": "welx_024",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Was bleibt von einem Stern wie der Sonne am Ende übrig?",
+    "answers": [
+      "Ein Neutronenstern",
+      "Ein Schwarzes Loch",
+      "Ein Roter Überriese",
+      "Ein Weißer Zwerg"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Bis dahin dauert es noch mehrere Milliarden Jahre."
+  },
+  {
+    "id": "welx_025",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie alt ist das Universum ungefähr?",
+    "answers": [
+      "4,6 Milliarden Jahre",
+      "138 Millionen Jahre",
+      "13,8 Milliarden Jahre",
+      "46 Milliarden Jahre"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "4,6 Milliarden Jahre ist unser Sonnensystem alt."
+  },
+  {
+    "id": "welx_026",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Auf welchem Himmelskörper landete 2014 die Sonde Philae?",
+    "answers": [
+      "Auf einem Saturnmond",
+      "Auf dem Zwergplaneten Pluto",
+      "Auf einem Kometen",
+      "Auf einem Asteroiden"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Die Raumsonde Rosetta brachte sie zum Kometen Tschurjumow-Gerassimenko."
+  },
+  {
+    "id": "welx_027",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie nennt man die Grenze um ein Schwarzes Loch, hinter der nichts mehr entkommt?",
+    "answers": [
+      "Magnetosphäre",
+      "Photosphäre",
+      "Lagrange-Punkt",
+      "Ereignishorizont"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Nicht einmal Licht kommt von dort zurück."
+  },
+  {
+    "id": "welx_028",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welche Raumsonde flog 2015 an Pluto vorbei?",
+    "answers": [
+      "New Horizons",
+      "Cassini-Huygens",
+      "Juno",
+      "Galileo"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Sie zeigte eine riesige herzförmige Ebene aus Eis."
+  },
+  {
+    "id": "welx_029",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welcher Planet hat die geringste Dichte und würde theoretisch schwimmen?",
+    "answers": [
+      "Uranus",
+      "Saturn",
+      "Merkur",
+      "Jupiter"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er besteht vor allem aus Wasserstoff und Helium."
+  },
+  {
+    "id": "welx_030",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie heißt der Zwergplanet im Asteroidengürtel?",
+    "answers": [
+      "Haumea",
+      "Ceres",
+      "Makemake",
+      "Eris"
+    ],
+    "correct": 1,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Er wurde schon 1801 entdeckt."
+  },
+  {
+    "id": "welx_031",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie hieß die Hündin, die 1957 als erstes Tier die Erde umkreiste?",
+    "answers": [
+      "Laika",
+      "Mushka",
+      "Strelka",
+      "Belka"
+    ],
+    "correct": 0,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Sie flog mit dem sowjetischen Satelliten Sputnik 2."
+  },
+  {
+    "id": "welx_032",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Wie viele Astronauten blieben bei Apollo 11 im Kommandomodul zurück?",
+    "answers": [
+      "Keiner",
+      "Drei",
+      "Einer",
+      "Zwei"
+    ],
+    "correct": 2,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Michael Collins umkreiste den Mond, während die anderen beiden landeten."
+  },
+  {
+    "id": "welx_033",
+    "category": "spass_weltraum",
+    "area": "spass",
+    "subject": "weltraum",
+    "question": "Welche Gase bilden den Hauptteil der Venus-Atmosphäre?",
+    "answers": [
+      "Vor allem Sauerstoff",
+      "Vor allem Helium",
+      "Vor allem Wasserstoff",
+      "Vor allem Kohlendioxid"
+    ],
+    "correct": 3,
+    "difficulty": "schwer",
+    "points": 10,
+    "explanation": "Das führt zu einem extremen Treibhauseffekt."
   }
 ];
 

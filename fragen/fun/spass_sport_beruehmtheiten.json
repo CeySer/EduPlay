@@ -6,12 +6,12 @@
     "subject": "wissen",
     "question": "Welcher Popstar wird weltweit als 'King of Pop' bezeichnet?",
     "answers": [
-      "Elvis Presley",
       "Michael Jackson",
-      "Prince",
-      "Freddie Mercury"
+      "Freddie Mercury",
+      "Elvis Presley",
+      "Prince"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Michael Jackson erlangte mit Alben wie 'Thriller' und seinem Moonwalk Legendenstatus."
@@ -23,9 +23,9 @@
     "subject": "wissen",
     "question": "Welcher Physiker entwickelte die berühmte Relativitätstheorie?",
     "answers": [
-      "Isaac Newton",
-      "Albert Einstein",
       "Nikola Tesla",
+      "Albert Einstein",
+      "Isaac Newton",
       "Stephen Hawking"
     ],
     "correct": 1,
@@ -40,12 +40,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler spielte die Hauptrolle des Jack Sparrow in 'Fluch der Karibik'?",
     "answers": [
+      "Orlando Bloom",
       "Brad Pitt",
       "Johnny Depp",
-      "Orlando Bloom",
       "Tom Cruise"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Johnny Depp prägte die Kultfigur des schusseligen Piratenkapitäns."
@@ -57,12 +57,12 @@
     "subject": "wissen",
     "question": "Wer war der erste Mensch, der 1969 den Mond betrat?",
     "answers": [
-      "Buzz Aldrin",
-      "Yuri Gagarin",
       "Neil Armstrong",
-      "Michael Collins"
+      "Buzz Aldrin",
+      "Michael Collins",
+      "Yuri Gagarin"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Neil Armstrong sprach dabei die berühmten Worte: 'Ein kleiner Schritt für einen Menschen...'"
@@ -74,12 +74,12 @@
     "subject": "wissen",
     "question": "Wer war der legendäre Frontmann der britischen Rockband 'Queen'?",
     "answers": [
-      "Mick Jagger",
-      "Freddie Mercury",
       "David Bowie",
-      "Paul McCartney"
+      "Paul McCartney",
+      "Mick Jagger",
+      "Freddie Mercury"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Freddie Mercury begeistert bis heute durch seine Stimmgewalt und Bühnenpräsenz."
@@ -91,12 +91,12 @@
     "subject": "wissen",
     "question": "Welche Martial-Arts-Legende wurde durch Filme wie 'Todesgrüße aus Shanghai' berühmt?",
     "answers": [
-      "Jackie Chan",
-      "Bruce Lee",
+      "Donnie Yen",
       "Jet Li",
-      "Donnie Yen"
+      "Bruce Lee",
+      "Jackie Chan"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Bruce Lee gilt als die größte Kampfsport-Ikone des 20. Jahrhunderts."
@@ -108,12 +108,12 @@
     "subject": "wissen",
     "question": "Welche Autorin erschuf das magische Universum von 'Harry Potter'?",
     "answers": [
+      "Cornelia Funke",
       "J.K. Rowling",
-      "Agatha Christie",
       "Virginia Woolf",
-      "Cornelia Funke"
+      "Agatha Christie"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "J.K. Rowling schrieb die 7-teilige Buchreihe um den Zauberschüler Harry Potter."
@@ -125,12 +125,12 @@
     "subject": "wissen",
     "question": "Wer war der Mitbegründer von Apple und stellte 2007 das erste iPhone vor?",
     "answers": [
-      "Bill Gates",
       "Steve Jobs",
+      "Bill Gates",
       "Mark Zuckerberg",
       "Jeff Bezos"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Steve Jobs prägte das Design und die Ausrichtung moderner Smartphones maßgeblich."
@@ -142,12 +142,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler spricht im englischen Original den Esel in 'Shrek'?",
     "answers": [
-      "Eddie Murphy",
       "Will Smith",
+      "Robin Williams",
       "Jim Carrey",
-      "Robin Williams"
+      "Eddie Murphy"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Eddie Murphy improvisierte viele Sprüche des Esels selbst – die Figur wurde dadurch zum Publikumsliebling."
@@ -159,12 +159,12 @@
     "subject": "wissen",
     "question": "Wer war der berühmte Bürgerrechtler, der die Rede 'I Have a Dream' hielt?",
     "answers": [
-      "Malcolm X",
-      "Martin Luther King Jr.",
       "Nelson Mandela",
-      "Barack Obama"
+      "Malcolm Little",
+      "Barack Hussein Obama",
+      "Martin Luther King"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Martin Luther King Jr. kämpfte gewaltfrei gegen Rassentrennung in den USA."
@@ -176,8 +176,8 @@
     "subject": "wissen",
     "question": "Aus welcher englischen Stadt stammte die Kult-Band 'The Beatles'?",
     "answers": [
-      "London",
       "Manchester",
+      "London",
       "Liverpool",
       "Birmingham"
     ],
@@ -193,10 +193,10 @@
     "subject": "wissen",
     "question": "Welche französische Nationalheldin führte die Truppen im Hundertjährigen Krieg an?",
     "answers": [
-      "Marie Antoinette",
-      "Jeanne d'Arc (Johanna von Orleans)",
       "Coco Chanel",
-      "Edith Piaf"
+      "Jeanne d'Arc",
+      "Edith Piaf",
+      "Marie Antoinette"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -210,12 +210,12 @@
     "subject": "wissen",
     "question": "Welche Wissenschaftlerin entdeckte die Radioaktivität von Radium und Polonium?",
     "answers": [
-      "Rosalind Franklin",
       "Marie Curie",
       "Lise Meitner",
+      "Rosalind Franklin",
       "Ada Lovelace"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Marie Curie erhielt als bisher einzige Frau zwei Nobelpreise in unterschiedlichen Disziplinen."
@@ -227,12 +227,12 @@
     "subject": "wissen",
     "question": "Welcher Komponist war trotz fortschreitender Taubheit einer der größten Musiker der Klassik?",
     "answers": [
-      "Mozart",
-      "Ludwig van Beethoven",
-      "Bach",
-      "Vivaldi"
+      "Johann Sebastian Bach",
+      "Antonio Vivaldi",
+      "Wolfgang Amadeus Mozart",
+      "Ludwig van Beethoven"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Beethoven komponierte seine spätere 9. Sinfonie im Zustand fast vollständiger Gehörlosigkeit."
@@ -244,12 +244,12 @@
     "subject": "wissen",
     "question": "Wer war der erste Präsident der Vereinigten Staaten von Amerika?",
     "answers": [
-      "Abraham Lincoln",
       "George Washington",
+      "Benjamin Franklin",
       "Thomas Jefferson",
-      "Benjamin Franklin"
+      "Abraham Lincoln"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "George Washington amtierte von 1789 bis 1797 als erster US-Präsident."
@@ -263,8 +263,8 @@
     "answers": [
       "Charles Dickens",
       "William Shakespeare",
-      "Oscar Wilde",
-      "Lord Byron"
+      "Robert Louis Stevenson",
+      "Oscar Wilde"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -278,12 +278,12 @@
     "subject": "wissen",
     "question": "Welcher niederländische Maler malte die 'Sternennacht' und die 'Sonnenblumen'?",
     "answers": [
-      "Rembrandt",
-      "Hieronymus Bosch",
       "Piet Mondrian",
-      "Vincent van Gogh"
+      "Rembrandt",
+      "Vincent van Gogh",
+      "Hieronymus Bosch"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Van Gogh malte in nur zehn Jahren rund 900 Bilder – zu Lebzeiten verkaufte er kaum eines."
@@ -295,12 +295,12 @@
     "subject": "wissen",
     "question": "Welcher Friedensnobelpreisträger verbrachte 27 Jahre im Gefängnis und wurde später Präsident Südafrikas?",
     "answers": [
-      "Kofi Annan",
       "Nelson Mandela",
-      "Desmond Tutu",
-      "Mahatma Gandhi"
+      "Mahatma Gandhi",
+      "Kofi Annan",
+      "Desmond Tutu"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Nelson Mandela kämpfte erfolgreich gegen das Apartheid-System in Südafrika."
@@ -312,12 +312,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler spielte die Hauptrolle in 'Forrest Gump' und 'Cast Away'?",
     "answers": [
-      "Tom Hanks",
-      "Robin Williams",
       "Jim Carrey",
-      "Harrison Ford"
+      "Harrison Ford",
+      "Robin Williams",
+      "Tom Hanks"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Tom Hanks gewann für Forrest Gump seinen zweiten Hauptdarsteller-Oscar."
@@ -329,12 +329,12 @@
     "subject": "wissen",
     "question": "Welcher Naturforscher begründete die Evolutionstheorie durch natürliche Selektion?",
     "answers": [
-      "Charles Darwin",
-      "Gregor Mendel",
       "Carl von Linné",
-      "Alexander von Humboldt"
+      "Alexander von Humboldt",
+      "Charles Darwin",
+      "Gregor Mendel"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Darwin veröffentlichte 1859 sein Epoche machendes Werk 'Über die Entstehung der Arten'."
@@ -346,12 +346,12 @@
     "subject": "wissen",
     "question": "Welche Sängerin hat Hits wie 'Rolling in the Deep' und 'Hello' gesungen?",
     "answers": [
-      "Adele",
       "Beyoncé",
+      "Adele",
       "Rihanna",
       "Taylor Swift"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die britische Sängerin Adele ist für ihre gewaltige Soul-Stimme bekannt."
@@ -363,12 +363,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler verkörperte Iron Man / Tony Stark im Marvel Cinematic Universe?",
     "answers": [
-      "Chris Evans",
       "Robert Downey Jr.",
-      "Chris Hemsworth",
-      "Mark Ruffalo"
+      "Chris Evans",
+      "Mark Ruffalo",
+      "Chris Hemsworth"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Robert Downey Jr. startete 2008 mit Iron Man das MCU."
@@ -381,11 +381,11 @@
     "question": "Wer war der indische Freiheitskämpfer, der für gewaltlosen Widerstand gegen das Britische Empire eintrat?",
     "answers": [
       "Jawaharlal Nehru",
-      "Mahatma Gandhi",
       "Subhas Chandra Bose",
+      "Mahatma Gandhi",
       "Indira Gandhi"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Mahatma Gandhi führte Indien mit dem Konzept des gewaltlosen Widerstands (Satyagraha) in die Unabhängigkeit."
@@ -397,10 +397,10 @@
     "subject": "wissen",
     "question": "Welcher deutsche Dichter verfasste das Drama 'Faust'?",
     "answers": [
-      "Friedrich Schiller",
-      "Johann Wolfgang von Goethe",
       "Heinrich Heine",
-      "Gotthold Ephraim Lessing"
+      "Johann Wolfgang von Goethe",
+      "Gotthold Ephraim Lessing",
+      "Friedrich Schiller"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -414,12 +414,12 @@
     "subject": "wissen",
     "question": "Welcher spanische Maler begründete zusammen mit Georges Braque den Kubismus?",
     "answers": [
-      "Salvador Dalí",
-      "Pablo Picasso",
+      "Francisco de Goya",
       "Joan Miró",
-      "Francisco de Goya"
+      "Salvador Dalí",
+      "Pablo Picasso"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Picasso schuf mit Werken wie 'Les Demoiselles d'Avignon' neue Wege der bildenden Kunst."
@@ -431,12 +431,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler spielte Han Solo in 'Star Wars' und Indiana Jones?",
     "answers": [
-      "Harrison Ford",
-      "Mark Hamill",
+      "Kurt Russell",
       "Mel Gibson",
-      "Kurt Russell"
+      "Harrison Ford",
+      "Mark Hamill"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Harrison Ford wurde durch beide Kultrollen zu einem der größten Stars Hollywoods."
@@ -449,9 +449,9 @@
     "question": "Welche Country-Ikone schrieb den Welthit 'I Will Always Love You' (bekannt durch Whitney Houston)?",
     "answers": [
       "Dolly Parton",
-      "Shania Twain",
+      "Loretta Lynn",
       "Carrie Underwood",
-      "Loretta Lynn"
+      "Shania Twain"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -465,12 +465,12 @@
     "subject": "wissen",
     "question": "Wer war die erste weibliche Bundeskanzlerin der Bundesrepublik Deutschland?",
     "answers": [
+      "Hannelore Kohl",
       "Annegret Kramp-Karrenbauer",
-      "Angela Merkel",
       "Ursula von der Leyen",
-      "Hannelore Kohl"
+      "Angela Merkel"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Angela Merkel amtierte von 2005 bis 2021 als Bundeskanzlerin."
@@ -482,12 +482,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler spielt seit 2016 Spider-Man im Marvel-Kinouniversum?",
     "answers": [
-      "Andrew Garfield",
-      "Tobey Maguire",
       "Timothée Chalamet",
-      "Tom Holland"
+      "Tom Holland",
+      "Andrew Garfield",
+      "Tobey Maguire"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Tom Holland trat 2016 in 'The First Avenger: Civil War' zum ersten Mal als Spider-Man auf."
@@ -499,12 +499,12 @@
     "subject": "wissen",
     "question": "Welcher französische Feldherr krönte sich 1804 selbst zum Kaiser der Franzosen?",
     "answers": [
-      "Ludwig XIV.",
-      "Napoleon Bonaparte",
+      "Maximilien Robespierre",
       "Karl der Große",
-      "Robespierre"
+      "Napoleon Bonaparte",
+      "Ludwig XIV."
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Napoleon beherrschte zu Beginn des 19. Jahrhunderts große Teile des europäischen Kontinents."
@@ -517,9 +517,9 @@
     "question": "Welcher Astronom stellte das heliozentrische Weltbild (Sonne im Mittelpunkt) auf?",
     "answers": [
       "Nikolaus Kopernikus",
-      "Johannes Kepler",
+      "Claudius Ptolemäus",
       "Galileo Galilei",
-      "Claudius Ptolemäus"
+      "Johannes Kepler"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -533,12 +533,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler gewann 2016 endlich seinen ersten Hauptdarsteller-Oscar für 'The Revenant'?",
     "answers": [
-      "Brad Pitt",
-      "Leonardo DiCaprio",
       "Johnny Depp",
-      "Christian Bale"
+      "Brad Pitt",
+      "Christian Bale",
+      "Leonardo DiCaprio"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Nach vielen Nominierungen erhielt DiCaprio den begehrten Goldjungen für die Rolle des Hugh Glass."
@@ -550,10 +550,10 @@
     "subject": "wissen",
     "question": "Welcher Künstler malte die berühmte Decke der Sixtinischen Kapelle in Rom?",
     "answers": [
-      "Raffael",
+      "Botticelli",
       "Michelangelo",
-      "Donatello",
-      "Botticelli"
+      "Raffael",
+      "Donatello"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -568,11 +568,11 @@
     "question": "Wer gründete das Weltunternehmen Microsoft zusammen mit Paul Allen?",
     "answers": [
       "Steve Jobs",
-      "Bill Gates",
       "Jeff Bezos",
+      "Bill Gates",
       "Elon Musk"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Bill Gates machte Microsoft mit Windows zum weltweit führenden Softwarekonzern."
@@ -584,12 +584,12 @@
     "subject": "wissen",
     "question": "Welche Detektivfigur erschuf der britische Schriftsteller Sir Arthur Conan Doyle?",
     "answers": [
-      "Hercule Poirot",
       "Sherlock Holmes",
       "Miss Marple",
-      "Philip Marlowe"
+      "Philip Marlowe",
+      "Hercule Poirot"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Sherlock Holmes löst mit seinem Partner Dr. Watson Fälle in der 221B Baker Street."
@@ -601,12 +601,12 @@
     "subject": "wissen",
     "question": "Welche schwedische Popgruppe gewann 1974 den ESC mit dem Song 'Waterloo'?",
     "answers": [
+      "A-Teens",
       "Roxette",
-      "ABBA",
       "Ace of Base",
-      "A-Teens"
+      "ABBA"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "ABBA wurde nach dem Sieg in Brighton zu einer der erfolgreichsten Bands der Musikgeschichte."
@@ -618,12 +618,12 @@
     "subject": "wissen",
     "question": "Wer war die langjährige Königin von Großbritannien, die 2022 im Alter von 96 Jahren verstarb?",
     "answers": [
-      "Queen Victoria",
-      "Queen Elizabeth I.",
+      "Queen Mary",
       "Queen Elizabeth II.",
-      "Queen Mary"
+      "Queen Victoria",
+      "Queen Elizabeth I."
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Queen Elizabeth II. saß 70 Jahre lang auf dem britischen Thron."
@@ -636,11 +636,11 @@
     "question": "Welcher Star spielte den Wrestler 'The Rock' vor seiner Hollywood-Karriere?",
     "answers": [
       "John Cena",
-      "Dwayne Johnson",
       "Dave Bautista",
-      "Jason Statham"
+      "Jason Statham",
+      "Dwayne Johnson"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Dwayne Johnson war einer der populärsten WWE-Profi-Wrestler."
@@ -652,12 +652,12 @@
     "subject": "wissen",
     "question": "Welcher Physiker litt an ALS und verfasste das Buch 'Eine kurze Geschichte der Zeit'?",
     "answers": [
-      "Stephen Hawking",
-      "Richard Feynman",
       "Carl Sagan",
+      "Richard Feynman",
+      "Stephen Hawking",
       "Niels Bohr"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Stephen Hawking forschte trotz schwerer Lähmung maßgeblich an Schwarzen Löchern."
@@ -686,10 +686,10 @@
     "subject": "wissen",
     "question": "Wer gründete den Online-Versandhändler Amazon in einer Garage?",
     "answers": [
-      "Elon Musk",
+      "Jack Ma",
       "Jeff Bezos",
-      "Mark Zuckerberg",
-      "Jack Ma"
+      "Elon Musk",
+      "Mark Zuckerberg"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -703,12 +703,12 @@
     "subject": "wissen",
     "question": "Welcher Regisseur drehte 'E.T.', 'Jurassic Park' und 'Der weiße Hai'?",
     "answers": [
-      "George Lucas",
-      "James Cameron",
       "Steven Spielberg",
-      "Tim Burton"
+      "Tim Burton",
+      "George Lucas",
+      "James Cameron"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Steven Spielberg ist einer der erfolgreichsten Regisseure der Filmgeschichte und gewann drei Oscars."
@@ -720,12 +720,12 @@
     "subject": "wissen",
     "question": "Welcher römische Diktator wurde an den Iden des März (44 v. Chr.) im Senat ermordet?",
     "answers": [
+      "Marcus Licinius Crassus",
       "Gaius Julius Cäsar",
-      "Kaiser Nero",
-      "Caligula",
-      "Sulla"
+      "Kaiser Augustus",
+      "Kaiser Nero"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Julius Cäsar wurde von Verschwörern um Brutus und Cassius erstochen."
@@ -737,12 +737,12 @@
     "subject": "wissen",
     "question": "Welcher surrealistische spanische Maler ist für schmelzende Uhren ('Die Beständigkeit der Erinnerung') bekannt?",
     "answers": [
-      "Salvador Dalí",
-      "Pablo Picasso",
+      "Rene Magritte",
       "Joan Miró",
-      "Rene Magritte"
+      "Pablo Picasso",
+      "Salvador Dalí"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Salvador Dalí mit seinem auffälligen Zwirbelbart war der Hauptvertreter des Surrealismus."
@@ -754,12 +754,12 @@
     "subject": "wissen",
     "question": "Wer war der legendäre Gitarrist, der die US-Nationalhymne in Woodstock 1969 verzerrt spielte?",
     "answers": [
-      "Jimi Hendrix",
       "Eric Clapton",
-      "Jimmy Page",
-      "Keith Richards"
+      "Keith Richards",
+      "Jimi Hendrix",
+      "Jimmy Page"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Jimi Hendrix revolutionierte das Spiel auf der E-Gitarre."
@@ -771,12 +771,12 @@
     "subject": "wissen",
     "question": "Welche britische Schauspielerin spielte die Rolle der Hermine Granger in den Harry-Potter-Filmen?",
     "answers": [
-      "Emma Watson",
       "Keira Knightley",
       "Emma Stone",
-      "Saoirse Ronan"
+      "Saoirse Ronan",
+      "Emma Watson"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Emma Watson verkörperte die schlaue Hexe Hermine über acht Filme hinweg."
@@ -788,12 +788,12 @@
     "subject": "wissen",
     "question": "Welcher Autor erfand die Mittelerde-Saga 'Der Herr der Ringe'?",
     "answers": [
+      "George R.R. Martin",
       "C.S. Lewis",
       "J.R.R. Tolkien",
-      "George R.R. Martin",
       "Christopher Paolini"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "J.R.R. Tolkien erschuf die komplexe Mythologie und Sprachen von Mittelerde."
@@ -805,12 +805,12 @@
     "subject": "wissen",
     "question": "Welche Königin von Ägypten ging eine Allianz mit Julius Cäsar und Marc Anton ein?",
     "answers": [
-      "Nofretete",
       "Kleopatra VII.",
       "Hatschepsut",
-      "Nefertari"
+      "Nefertari",
+      "Nofretete"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Kleopatra war die letzte Königin des ägyptischen Ptolemäerreiches."
@@ -822,12 +822,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler spielt den jungen Willy Wonka im Film 'Wonka' (2023)?",
     "answers": [
-      "Johnny Depp",
-      "Tom Holland",
+      "Leonardo DiCaprio",
       "Timothée Chalamet",
-      "Gene Wilder"
+      "Gene Wilder",
+      "Johnny Depp"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Vor ihm spielten Gene Wilder (1971) und Johnny Depp (2005) den Schokoladenfabrikanten."
@@ -840,11 +840,11 @@
     "question": "Welche Popstar-Sängerin hat die treue Fanbase namens 'Swifties'?",
     "answers": [
       "Ariana Grande",
-      "Taylor Swift",
       "Katy Perry",
+      "Taylor Swift",
       "Billie Eilish"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Taylor Swift bricht weltweit Konzert- und Chart-Rekorde."
@@ -856,12 +856,12 @@
     "subject": "wissen",
     "question": "Welche deutsche Schauspielerin spielte 2004 in 'Troja' die schöne Helena?",
     "answers": [
-      "Diane Kruger",
       "Karoline Herfurth",
+      "Iris Berben",
       "Veronica Ferres",
-      "Iris Berben"
+      "Diane Kruger"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Diane Kruger stammt aus Algermissen bei Hildesheim und drehte 'Troja' an der Seite von Brad Pitt."
@@ -873,10 +873,10 @@
     "subject": "wissen",
     "question": "Wer ist der Kopf hinter Unternehmen wie Tesla und SpaceX?",
     "answers": [
-      "Mark Zuckerberg",
+      "Larry Page",
       "Elon Musk",
       "Tim Cook",
-      "Larry Page"
+      "Mark Zuckerberg"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -890,12 +890,12 @@
     "subject": "wissen",
     "question": "Wer reformierte ab 1517 die Kirche durch den Anschlag von 95 Thesen in Wittenberg?",
     "answers": [
-      "Johannes Calvin",
       "Martin Luther",
       "Huldrych Zwingli",
-      "Thomas Müntzer"
+      "Thomas Müntzer",
+      "Johannes Calvin"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Martin Luther leitete damit die christliche Reformation ein."
@@ -908,8 +908,8 @@
     "question": "Wie heißt der weltbekannte südkoreanische Rapper des Hits 'Gangnam Style'?",
     "answers": [
       "PSY",
-      "BTS",
       "G-Dragon",
+      "BTS",
       "Rain"
     ],
     "correct": 0,
@@ -925,11 +925,11 @@
     "question": "Welcher Regisseur schuf das Science-Fiction-Epos 'Inception' und 'Interstellar'?",
     "answers": [
       "Denis Villeneuve",
-      "Christopher Nolan",
+      "James Cameron",
       "Ridley Scott",
-      "James Cameron"
+      "Christopher Nolan"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Christopher Nolan ist bekannt für visuell beeindruckende Blockbuster."
@@ -941,12 +941,12 @@
     "subject": "wissen",
     "question": "Welche Schwergewichts-Boxlegende wurde mit dem Zitat 'Float like a butterfly, sting like a bee' berühmt?",
     "answers": [
-      "Mike Tyson",
-      "Muhammad Ali",
       "Joe Frazier",
-      "George Foreman"
+      "George Foreman",
+      "Muhammad Ali",
+      "Mike Tyson"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Muhammad Ali (geb. Cassius Clay) gilt als einer der bedeutendsten Sportler des 20. Jahrhunderts."
@@ -958,12 +958,12 @@
     "subject": "wissen",
     "question": "Welche Autorin schrieb die Bücher über 'Die Tribute von Panem'?",
     "answers": [
+      "J.K. Rowling",
       "Suzanne Collins",
       "Veronica Roth",
-      "Stephenie Meyer",
-      "J.K. Rowling"
+      "Stephenie Meyer"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der erste Band erschien 2008. Die Heldin Katniss Everdeen stammt aus Distrikt 12."
@@ -975,12 +975,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler verkörpert den Zauberer Gandalf in 'Der Herr der Ringe'?",
     "answers": [
-      "Sir Ian McKellen",
+      "Richard Harris",
       "Sir Christopher Lee",
-      "Sir Patrick Stewart",
-      "Richard Harris"
+      "Sir Ian McKellen",
+      "Sir Patrick Stewart"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ian McKellen spielte Gandalf den Grauen bzw. den Weißen."
@@ -1009,12 +1009,12 @@
     "subject": "wissen",
     "question": "Wer gilt als Erfinder der elektrischen Gitarre 'Fender Stratocaster'?",
     "answers": [
-      "Leo Fender",
       "Les Paul",
+      "Leo Fender",
       "Gibson",
       "Paul Reed Smith"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Leo Fender entwarf die Stratocaster im Jahr 1954."
@@ -1026,12 +1026,12 @@
     "subject": "wissen",
     "question": "Welcher Star spielte den Archäologen Indiana Jones im ersten Teil 'Jäger des verlorenen Schatzes'?",
     "answers": [
-      "Harrison Ford",
-      "Sean Connery",
+      "Mel Gibson",
       "Tom Selleck",
-      "Mel Gibson"
+      "Sean Connery",
+      "Harrison Ford"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Harrison Ford übernahm die ikonische Rolle mit Peitsche und Schlapphut."
@@ -1044,9 +1044,9 @@
     "question": "Welcher Streetart-Künstler hält seine Identität bis heute geheim und ist für Schablonen-Graffiti bekannt?",
     "answers": [
       "Banksy",
-      "Basquiat",
       "Keith Haring",
-      "Invader"
+      "Invader",
+      "Basquiat"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1060,12 +1060,12 @@
     "subject": "wissen",
     "question": "Welcher Erfinder erfand die Glühbirne zur Marktreife und gründete General Electric?",
     "answers": [
-      "Thomas Alva Edison",
       "Nikola Tesla",
-      "Alexander Graham Bell",
-      "Samuel Morse"
+      "Samuel Morse",
+      "Thomas Alva Edison",
+      "Alexander Graham Bell"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Edison erfand die praxistaugliche Kohlefaden-Glühlampe."
@@ -1077,12 +1077,12 @@
     "subject": "wissen",
     "question": "Welche Hollywood-Legende spielte in 'Spiderman' den grünen Goblin (Norman Osborn)?",
     "answers": [
-      "Willem Dafoe",
       "Michael Keaton",
+      "Willem Dafoe",
       "Alfred Molina",
       "Christopher Walken"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Willem Dafoe ist berühmt für seine ausdrucksstarke Mimik."
@@ -1094,12 +1094,12 @@
     "subject": "wissen",
     "question": "Wer war die erste Frau im Weltall (1963)?",
     "answers": [
-      "Valentina Tereschkowa",
-      "Sally Ride",
       "Svetlana Savitskaya",
-      "Mae Jemison"
+      "Mae Jemison",
+      "Sally Ride",
+      "Valentina Tereschkowa"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Die sowjetische Kosmonautin umkreiste die Erde 48 Mal an Bord von Wostok 6."
@@ -1111,12 +1111,12 @@
     "subject": "wissen",
     "question": "Welcher Schauspieler wurde als 'Wolverine' in den X-Men-Filmen bekannt?",
     "answers": [
-      "Hugh Jackman",
       "Ryan Reynolds",
-      "Chris Pratt",
-      "Liev Schreiber"
+      "Hugh Jackman",
+      "Liev Schreiber",
+      "Chris Pratt"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der australische Star Hugh Jackman verkörperte Wolverine über zwei Jahrzehnte."
@@ -1130,8 +1130,8 @@
     "answers": [
       "Abraham Lincoln",
       "Ulysses S. Grant",
-      "Andrew Jackson",
-      "Theodore Roosevelt"
+      "Theodore Roosevelt",
+      "Andrew Jackson"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -1145,12 +1145,12 @@
     "subject": "wissen",
     "question": "Welcher Regisseur drehte das Film-Epos 'Titanic' und 'Avatar'?",
     "answers": [
-      "James Cameron",
       "Peter Jackson",
       "George Lucas",
-      "Ridley Scott"
+      "Ridley Scott",
+      "James Cameron"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Cameron drehte mit 'Avatar' den erfolgreichsten Kinofilm aller Zeiten – auch 'Titanic' spielte über zwei Milliarden Dollar ein."
@@ -1162,12 +1162,12 @@
     "subject": "wissen",
     "question": "Welcher griechische Gelehrte rief legendär 'Heureka!' in der Badewanne?",
     "answers": [
-      "Archimedes",
+      "Sokrates",
       "Pythagoras",
-      "Aristoteles",
-      "Sokrates"
+      "Archimedes",
+      "Aristoteles"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Archimedes entdeckte dabei das Prinzip des physikalischen Auftriebs."

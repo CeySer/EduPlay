@@ -259,12 +259,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Welches Album gilt als meistverkauftes Album aller Zeiten?",
         "answers": [
-            "Abbey Road (Beatles)",
-            "Thriller (Michael Jackson)",
+            "Abbey Road (The Beatles)",
             "Back in Black (AC/DC)",
-            "21 (Adele)"
+            "Thriller (Michael Jackson)",
+            "The Wall (Pink Floyd)"
         ],
-        "correct": 1,
+        "correct": 2,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🧟 'Thriller' erschien 1982 und hält unangefochten den Weltrekord.",
@@ -637,12 +637,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Wer hatte mit der 'Eras Tour' die erfolgreichste Konzerttour der Geschichte?",
         "answers": [
+            "Lady Gaga",
             "Taylor Swift",
-            "Beyoncé",
-            "Madonna",
-            "Adele"
+            "Beyoncé Knowles",
+            "Madonna"
         ],
-        "correct": 0,
+        "correct": 1,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🎤 Taylor Swifts Eras Tour (2023–2024) spielte über zwei Milliarden US-Dollar ein – so viel wie keine Tour vor ihr.",
@@ -655,12 +655,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Welcher Geigenbauer aus Italien baute die berühmtesten Geigen der Welt?",
         "answers": [
-            "Guarneri",
-            "Amati",
-            "Antonio Stradivari",
-            "Steinway"
+            "Niccolò Paganini",
+            "Giuseppe Verdi",
+            "Bartolomeo Cristofori",
+            "Antonio Stradivari"
         ],
-        "correct": 2,
+        "correct": 3,
         "difficulty": "schwer",
         "points": 15,
         "explanation": "🎻 Eine original Stradivari-Geige bringt heute bei Auktionen zweistellige Millionenbeträge ein.",
@@ -691,12 +691,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Welches berühmte Stück schrieb Antonio Vivaldi?",
         "answers": [
-            "Die vier Jahreszeiten",
-            "Die Zauberflöte",
             "Der Nussknacker",
-            "Schwanensee"
+            "Die vier Jahreszeiten",
+            "Die kleine Nachtmusik",
+            "Die Zauberflöte"
         ],
-        "correct": 0,
+        "correct": 1,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🎻 'Die vier Jahreszeiten' besteht aus vier Violin-Konzerten (Frühling, Sommer, Herbst, Winter).",
@@ -727,12 +727,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Wer komponierte die Oper 'Die Zauberflöte'?",
         "answers": [
-            "Gioachino Rossini",
             "Wolfgang Amadeus Mozart",
-            "Giuseppe Verdi",
-            "Giacomo Puccini"
+            "Ludwig van Beethoven",
+            "Johann Sebastian Bach",
+            "Georg Friedrich Händel"
         ],
-        "correct": 1,
+        "correct": 0,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🎭 'Die Zauberflöte' wurde 1791 in Wien uraufgeführt (mit Papageno und der Königin der Nacht).",
@@ -907,9 +907,9 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Wer schrieb die 'Mondscheinsonate' und wurde im Alter taub?",
         "answers": [
-            "Franz Liszt",
-            "Frédéric Chopin",
             "Robert Schumann",
+            "Wolfgang Amadeus Mozart",
+            "Johann Sebastian Bach",
             "Ludwig van Beethoven"
         ],
         "correct": 3,
@@ -1123,12 +1123,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Welche Band sang 'Sweet Child O' Mine'?",
         "answers": [
+            "Led Zeppelin",
             "Aerosmith",
             "Guns N' Roses",
-            "Bon Jovi",
             "Metallica"
         ],
-        "correct": 1,
+        "correct": 2,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🎸 Axl Rose und Gitarrist Slash prägten Guns N' Roses.",
@@ -1213,12 +1213,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Was ist ein Akkord?",
         "answers": [
-            "Ein sehr langer einzelner Ton",
-            "Mehrere Töne, die gleichzeitig klingen",
             "Ein schnelles Trommelsolo",
-            "Eine Pause im Lied"
+            "Eine Pause im Lied",
+            "Ein sehr langer einzelner Ton",
+            "Mehrere Töne gleichzeitig"
         ],
-        "correct": 1,
+        "correct": 3,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🎸 Bei einem Akkord klingen mindestens drei Töne zusammen – auf der Gitarre greift man dafür mehrere Saiten.",
@@ -1627,12 +1627,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Was bedeutet 'Sampling' in der Musik?",
         "answers": [
-            "Ein Stück eines alten Songs im neuen verwenden",
             "Alle Gitarrensaiten neu stimmen",
+            "Teile alter Songs neu verwenden",
             "Mikrofone vor dem Konzert testen",
             "Den Gesang live abmischen"
         ],
-        "correct": 0,
+        "correct": 1,
         "difficulty": "schwer",
         "points": 15,
         "explanation": "🎛️ Beim Sampling wird ein kurzer Ausschnitt einer Aufnahme in einen neuen Song eingebaut – typisch für Hip-Hop.",
@@ -1753,12 +1753,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Welche kleinen Klapper-Instrumente halten Flamenco-Tänzerinnen in den Händen?",
         "answers": [
+            "Kastagnetten",
+            "Tamburine",
             "Maracas",
-            "Bongos",
-            "Triangel",
-            "Kastagnetten"
+            "Triangel"
         ],
-        "correct": 3,
+        "correct": 0,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "💃 Kastagnetten bestehen aus zwei Holzschalen, die zusammengeschlagen werden.",
@@ -2311,12 +2311,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Was macht man beim Karaoke?",
         "answers": [
-            "Nur Instrumente spielen",
-            "Ohne Musik tanzen",
-            "Ganz leise Musik hören",
-            "Zur Musik singen und den Text ablesen"
+            "Zu Musik Bilder malen",
+            "Lieder rückwärts abspielen",
+            "Zur Musik selbst singen",
+            "Instrumente reparieren"
         ],
-        "correct": 3,
+        "correct": 2,
         "difficulty": "leicht",
         "points": 10,
         "explanation": "🎤 Karaoke kommt aus Japan – der Text läuft auf dem Bildschirm mit.",
@@ -2474,9 +2474,9 @@ const SPASS_MUSIK_QUESTIONS = [
         "question": "Was ist ein Chor?",
         "answers": [
             "Ein großes Instrument",
-            "Eine Gruppe, die zusammen singt",
-            "Ein schneller Tanz",
-            "Ein leises Lied"
+            "Eine Gruppe, die singt",
+            "Eine Gruppe, die tanzt",
+            "Ein sehr leises Lied"
         ],
         "correct": 1,
         "difficulty": "leicht",
@@ -2761,12 +2761,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Wie hieß der Sänger der Band Queen?",
         "answers": [
-            "Brian May",
-            "Freddie Mercury",
+            "Paul McCartney",
             "Mick Jagger",
+            "Freddie Mercury",
             "Elton John"
         ],
-        "correct": 1,
+        "correct": 2,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "👑 Freddie Mercury war für seine riesige Stimmkraft und Bühnenshow berühmt.",
@@ -2779,12 +2779,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Was ist ein 'Cover' in der Musik?",
         "answers": [
-            "Ein Lied, das ein anderer neu aufnimmt",
-            "Eine Hülle für die Gitarre",
             "Ein Song ganz ohne Text",
-            "Der erste Song eines Albums"
+            "Der erste Song eines Albums",
+            "Eine Hülle für die Gitarre",
+            "Ein neu aufgenommenes altes Lied"
         ],
-        "correct": 0,
+        "correct": 3,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🔁 Bei einem Cover singt jemand ein Lied neu, das zuerst ein anderer veröffentlicht hat.",
@@ -2797,12 +2797,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Was ist ein 'Ohrwurm'?",
         "answers": [
-            "Ein Tier, das im Ohr wohnt",
-            "Ein sehr leises Lied",
-            "Ein Lied, das einem nicht aus dem Kopf geht",
-            "Ein Kopfhörer für Kinder"
+            "Lied, das im Kopf bleibt",
+            "Kopfhörer für Kinder",
+            "Lied ohne Melodie",
+            "Tier, das im Ohr wohnt"
         ],
-        "correct": 2,
+        "correct": 0,
         "difficulty": "leicht",
         "points": 10,
         "explanation": "🐛 Ein Ohrwurm ist kein Tier – sondern eine Melodie, die man immer wieder im Kopf hört.",
@@ -2869,12 +2869,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Wie heißt die schwarze Scheibe, von der man vor der CD Musik hörte?",
         "answers": [
-            "Diskette",
             "Blu-ray",
-            "Minidisc",
-            "Schallplatte"
+            "Videokassette",
+            "Schallplatte",
+            "Diskette"
         ],
-        "correct": 3,
+        "correct": 2,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "💿 Schallplatten aus Vinyl sind heute wieder beliebt – mit typischem Knistern.",
@@ -2887,12 +2887,12 @@ const SPASS_MUSIK_QUESTIONS = [
         "subject": "musik",
         "question": "Was war ein 'Walkman'?",
         "answers": [
-            "Ein Schrittzähler",
-            "Ein Tanzschritt",
-            "Ein tragbarer Kassettenspieler",
-            "Ein Funkgerät"
+            "Tragbarer Kassettenspieler",
+            "Bekannter Tanzschritt",
+            "Funkgerät für Kinder",
+            "Zähler für gelaufene Schritte"
         ],
-        "correct": 2,
+        "correct": 0,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "📼 Mit dem Walkman konnte man ab 1979 Musik unterwegs hören – frag mal deine Eltern!",
@@ -3034,7 +3034,7 @@ const SPASS_MUSIK_QUESTIONS = [
             "Xavier Naidoo",
             "Herbert Grönemeyer",
             "Peter Maffay",
-            "Udo Lindenberg"
+            "Marius Müller-Westernhagen"
         ],
         "correct": 1,
         "difficulty": "schwer",

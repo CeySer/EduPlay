@@ -43,12 +43,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Wer ließ sich 1876 das Telefon patentieren?",
         "answers": [
-            "Thomas Edison",
             "Alexander Graham Bell",
-            "Philipp Reis",
-            "Guglielmo Marconi"
+            "Guglielmo Marconi",
+            "Samuel Finley Morse",
+            "Thomas Alva Edison"
         ],
-        "correct": 1,
+        "correct": 0,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "📞 Bell erhielt 1876 das US-Patent für das Telefon, obwohl auch Philipp Reis und Antonio Meucci wichtige Vorarbeiten leisteten.",
@@ -79,12 +79,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Wer entdeckte 1895 Strahlen, mit denen man in den Körper schauen kann?",
         "answers": [
+            "Heinrich Hertz",
             "Wilhelm Conrad Röntgen",
-            "Max Planck",
-            "Albert Einstein",
-            "Heinrich Hertz"
+            "Hermann von Helmholtz",
+            "Albert Einstein"
         ],
-        "correct": 0,
+        "correct": 1,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🩻 Röntgen erhielt für die Entdeckung der X-Strahlen 1901 den allerersten Nobelpreis für Physik.",
@@ -169,12 +169,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Wer entdeckte 1928 durch Zufall das Penicillin gegen Bakterien?",
         "answers": [
+            "Christiaan Barnard",
             "Robert Koch",
             "Alexander Fleming",
-            "Louis Pasteur",
-            "Marie Curie"
+            "Louis Pasteur"
         ],
-        "correct": 1,
+        "correct": 2,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🧫 Schimmelpilze der Gattung Penicillium hatten Flemings Staphylokokken-Kulturen abgetötet.",
@@ -241,12 +241,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Nach wem ist 'Bluetooth' benannt?",
         "answers": [
-            "Nach einem Zahnarzt",
             "Nach einem blauen Fisch",
-            "Nach dem Wikingerkönig Harald Blauzahn",
-            "Nach dem Erfinder Bill Bluetooth"
+            "Nach einem Zahnarzt",
+            "Nach einem Erfinder",
+            "Nach einem Wikingerkönig"
         ],
-        "correct": 2,
+        "correct": 3,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🦷 Harald Blauzahn vereinte Dänemark und Norwegen – so wie Bluetooth Geräte verbindet.",
@@ -277,10 +277,10 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Was erfand Karl Drais 1817 – den Vorläufer des Fahrrads?",
         "answers": [
-            "Das Dreirad",
+            "Das Einrad",
             "Die Laufmaschine",
-            "Den Roller",
-            "Das Einrad"
+            "Das Dreirad mit Kette",
+            "Den Tretroller"
         ],
         "correct": 1,
         "difficulty": "mittel",
@@ -349,12 +349,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Wer erfand den Blitzableiter?",
         "answers": [
-            "Thomas Edison",
+            "Benjamin Franklin",
             "Nikola Tesla",
             "Isaac Newton",
-            "Benjamin Franklin"
+            "Thomas Alva Edison"
         ],
-        "correct": 3,
+        "correct": 0,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "⚡ Benjamin Franklin wies mit seinem Drachenexperiment nach, dass Blitze elektrische Entladungen sind.",
@@ -403,12 +403,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Was erfand Graf Ferdinand von Zeppelin?",
         "answers": [
-            "Ein lenkbares Luftschiff",
             "Einen Hubschrauber",
             "Ein Düsenflugzeug",
-            "Einen Heißluftballon"
+            "Einen Heißluftballon",
+            "Ein lenkbares Luftschiff"
         ],
-        "correct": 0,
+        "correct": 3,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🎈 Zeppelin baute ab 1899 riesige Luftschiffe mit Aluminiumgerüst und Gaszellen.",
@@ -601,12 +601,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Wofür steht die Abkürzung 'GPS'?",
         "answers": [
-            "General Power Supply",
-            "Global Positioning System",
             "Global Phone Service",
-            "Great Path Search"
+            "General Power Supply System",
+            "Global Positioning System",
+            "Great Path Search Signal"
         ],
-        "correct": 1,
+        "correct": 2,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🛰️ GPS berechnet durch Signallaufzeiten von Satelliten weltweit exakte Standortpositionen.",
@@ -889,12 +889,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Welcher Franzose erfand das Tauchgerät, mit dem man unter Wasser atmet?",
         "answers": [
-            "Jules Verne",
-            "Jacques-Yves Cousteau",
             "Auguste Piccard",
-            "Louis Pasteur"
+            "Joseph-Michel Montgolfier",
+            "Louis Pasteur",
+            "Jacques-Yves Cousteau"
         ],
-        "correct": 1,
+        "correct": 3,
         "difficulty": "schwer",
         "points": 15,
         "explanation": "🥽 Das Aqua-Lung ermöglichte Tauchern freies Atmen unter Wasser ohne Schlauchverbindung.",
@@ -1069,12 +1069,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Was erfand Walter Hunt 1849 aus einem einzigen gebogenen Draht?",
         "answers": [
+            "Den Reißverschluss",
+            "Die Haarklammer",
             "Die Sicherheitsnadel",
-            "Die Büroklammer",
-            "Den Kleiderbügel",
-            "Die Haarnadel"
+            "Den Kleiderbügel"
         ],
-        "correct": 0,
+        "correct": 2,
         "difficulty": "schwer",
         "points": 15,
         "explanation": "🧷 Hunt verkaufte das Patent für 400 Dollar, um eine Schuld zu begleichen.",
@@ -1231,12 +1231,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Wofür ist der Chemiker Justus von Liebig in der Küche bekannt?",
         "answers": [
-            "Für den Kühlschrank",
-            "Für den Fleischextrakt, Vorläufer des Brühwürfels",
-            "Für das Backpulver",
-            "Für den Schnellkochtopf"
+            "Für den Fleischextrakt",
+            "Für den Schnellkochtopf",
+            "Für das Tiefkühlgemüse",
+            "Für die Trockenmilch"
         ],
-        "correct": 1,
+        "correct": 0,
         "difficulty": "schwer",
         "points": 15,
         "explanation": "🍲 Liebigs Fleischextrakt wurde ab 1865 in großen Mengen hergestellt – heute nutzt man Brühwürfel.",
@@ -1357,10 +1357,10 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "erfindungen",
         "question": "Was ließ sich die Firma LEGO 1958 patentieren?",
         "answers": [
-            "Den Zauberwürfel",
+            "Den drehbaren Zauberwürfel",
             "Den Baustein mit Noppen",
-            "Die Modelleisenbahn",
-            "Die Barbiepuppe"
+            "Die Puppe mit Gelenken",
+            "Die Modelleisenbahn"
         ],
         "correct": 1,
         "difficulty": "leicht",
@@ -1538,9 +1538,9 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "question": "Was kann ein Akku, was eine normale Batterie nicht kann?",
         "answers": [
             "Man kann ihn wieder aufladen",
-            "Er ist immer größer",
-            "Er leuchtet",
-            "Er hält ewig"
+            "Er hält für immer",
+            "Man kann ihn beliebig biegen",
+            "Er funktioniert ohne Strom"
         ],
         "correct": 0,
         "difficulty": "leicht",
@@ -1699,12 +1699,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Was benutzten die Menschen vor der Glühbirne für Licht?",
         "answers": [
-            "Taschenlampen",
-            "Kerzen und Öllampen",
-            "Handys",
-            "Leuchtstäbe"
+            "Spiegel und Lupen",
+            "Leuchtstäbe aus Glas",
+            "Taschenlampen mit Kurbel",
+            "Kerzen und Öllampen"
         ],
-        "correct": 1,
+        "correct": 3,
         "difficulty": "leicht",
         "points": 10,
         "explanation": "🕯️ Lange Zeit war Licht teuer – viele gingen einfach mit der Sonne schlafen.",
@@ -1735,12 +1735,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Wofür hat man den Kühlschrank erfunden?",
         "answers": [
-            "Damit Getränke warm werden",
-            "Damit Brot schneller backt",
+            "Damit Essen schneller gar wird",
             "Damit Essen länger frisch bleibt",
-            "Damit Pflanzen wachsen"
+            "Damit Essen süßer schmeckt",
+            "Damit Essen weniger wiegt"
         ],
-        "correct": 2,
+        "correct": 1,
         "difficulty": "leicht",
         "points": 10,
         "explanation": "🧊 Vorher kühlte man mit Eisblöcken aus Seen oder in kalten Kellern.",
@@ -1753,10 +1753,10 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Was ist ein Patent?",
         "answers": [
-            "Ein Preis für die beste Erfindung",
-            "Ein Werkzeug für Erfinder",
-            "Ein Schutz, damit niemand die Erfindung kopiert",
-            "Ein Buch über Erfindungen"
+            "Werkzeug für Erfinder",
+            "Buch über Erfindungen",
+            "Schutz vor dem Nachmachen",
+            "Preis für die beste Idee"
         ],
         "correct": 2,
         "difficulty": "leicht",
@@ -1807,12 +1807,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Welche Erfindung von 1885 ist der Vorläufer des Motorrads?",
         "answers": [
-            "Das Hochrad",
-            "Der Reitwagen von Gottlieb Daimler",
-            "Die Vespa",
-            "Der Tretroller"
+            "Das Hochrad von Starley",
+            "Der Dampfwagen von Cugnot",
+            "Die Laufmaschine von Drais",
+            "Der Reitwagen von Daimler"
         ],
-        "correct": 1,
+        "correct": 3,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🏍️ Daimlers Reitwagen hatte Holzräder und fuhr etwa 12 km/h.",
@@ -1915,10 +1915,10 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Woraus waren die ersten Zahnbürsten?",
         "answers": [
-            "Aus Plastik",
-            "Aus Gummi",
+            "Aus Gummi und Kunststoff",
+            "Aus Glas und Watte",
             "Aus Tierborsten und Knochen",
-            "Aus Metall"
+            "Aus Draht und Metall"
         ],
         "correct": 2,
         "difficulty": "mittel",
@@ -1969,12 +1969,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Was zeigt ein Kompass an?",
         "answers": [
-            "Die Himmelsrichtung Norden",
-            "Die Uhrzeit",
-            "Die Temperatur",
-            "Die Geschwindigkeit"
+            "Die Geschwindigkeit",
+            "Die Himmelsrichtung",
+            "Die Entfernung",
+            "Die Temperatur"
         ],
-        "correct": 0,
+        "correct": 1,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🧭 Die Nadel richtet sich nach dem Magnetfeld der Erde aus – erfunden wurde der Kompass in China.",
@@ -2059,12 +2059,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Was ist ein Prototyp?",
         "answers": [
-            "Ein besonders teures Auto",
-            "Das erste Testmodell einer Erfindung",
-            "Ein Preis für Erfinder",
-            "Eine Bauanleitung"
+            "Das erste Testmodell",
+            "Die fertige Bauanleitung",
+            "Der Preis für Erfinder",
+            "Das teuerste Modell"
         ],
-        "correct": 1,
+        "correct": 0,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🛠️ Am Prototyp testet man, ob die Idee funktioniert – danach wird verbessert.",
@@ -2149,12 +2149,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Welche Erfindung kann ohne Fahrer fahren und wird gerade getestet?",
         "answers": [
-            "Die Dampflok",
-            "Das Hoverboard",
-            "Der Roller",
-            "Das selbstfahrende Auto"
+            "Der tragbare Computer",
+            "Das selbstfahrende Auto",
+            "Die elektrische Lokomotive",
+            "Das fliegende Fahrrad"
         ],
-        "correct": 3,
+        "correct": 1,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🤖 Selbstfahrende Autos nutzen Kameras, Radar und Computer, um die Straße zu erkennen.",
@@ -2221,12 +2221,12 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "subject": "wissen",
         "question": "Welches Material erfanden Chemiker, aus dem heute viele Spielzeuge sind?",
         "answers": [
-            "Stahl",
-            "Keramik",
+            "Kunststoff",
             "Bronze",
-            "Kunststoff (Plastik)"
+            "Keramik",
+            "Edelstahl"
         ],
-        "correct": 3,
+        "correct": 0,
         "difficulty": "mittel",
         "points": 10,
         "explanation": "🧪 Kunststoff ist leicht und billig – aber schwer abbaubar. Deshalb ist Recycling so wichtig.",

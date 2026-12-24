@@ -160,12 +160,12 @@ const SPASS_TIERE_QUESTIONS = [
     "subject": "tiere",
     "question": "Welcher Vogel gilt als der größte lebende Vogel der Welt?",
     "answers": [
-      "Kaiserpinguin",
-      "Trompeterschwan",
-      "Afrikanischer Strauß",
-      "Andenkondor"
+      "Der Andenkondor",
+      "Der Strauß",
+      "Der Emu",
+      "Der Kaiserpinguin"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🦅 Der Strauß wird bis zu 2,80 Meter hoch und wiegt bis zu 150 kg, kann aber nicht fliegen."
@@ -840,12 +840,12 @@ const SPASS_TIERE_QUESTIONS = [
     "subject": "tiere",
     "question": "Welches ist das schwerste Landsäugetier der Erde?",
     "answers": [
-      "Breitmaulnashorn",
       "Nilpferd",
-      "Afrikanischer Elefant",
-      "Großer Grizzlybär"
+      "Elefant",
+      "Grizzlybär",
+      "Breitmaulnashorn"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🐘 Ein Afrikanischer Elefantenbulle kann bis zu 6 Tonnen wiegen."
@@ -1025,17 +1025,17 @@ const SPASS_TIERE_QUESTIONS = [
     "category": "spass_tiere",
     "area": "spass",
     "subject": "tiere",
-    "question": "Welches Säugetier hat den längsten Schwanz im Verhältnis zum Körper?",
+    "question": "Welches Tier stützt sich beim Sitzen und langsamen Gehen auf seinen Schwanz?",
     "answers": [
-      "Afrikanischer Gepard",
-      "Känguru / Langschwanzmaki",
-      "Brüllaffe",
-      "Zahmes Frettchen"
+      "Nashorn",
+      "Erdferkel",
+      "Känguru",
+      "Alpaka"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
-    "explanation": "🦘 Kängurus nutzen ihren kräftigen Schwanz als Balancierhilfe und drittes Bein."
+    "explanation": "🦘 Der kräftige Schwanz dient Kängurus als Stütze und beim Springen zum Ausgleich."
   },
   {
     "id": "q_ti_063",
@@ -1129,12 +1129,12 @@ const SPASS_TIERE_QUESTIONS = [
     "subject": "tiere",
     "question": "Wie lautet die wissenschaftliche Bezeichnung für Wechselwarme Tiere (Reptilien, Amphibien)?",
     "answers": [
+      "Ektotherm",
+      "Homoiotherm",
       "Endotherm",
-      "Homeotherm",
-      "Isotherm",
-      "Ektotherm / Poikilotherm"
+      "Isotherm"
     ],
-    "correct": 3,
+    "correct": 0,
     "difficulty": "schwer",
     "points": 10,
     "explanation": "🦎 Ektotherme Tiere passen ihre Körpertemperatur der Umgebung an."
@@ -1182,10 +1182,10 @@ const SPASS_TIERE_QUESTIONS = [
     "answers": [
       "Eurasischer Luchs",
       "Pardelluchs",
-      "Europäische Wildkatze",
-      "Schneeleopard"
+      "Schneeleopard",
+      "Wildkatze"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🐱 Die Europäische Wildkatze sieht einer Hauskatze ähnlich, ist aber kräftiger und scheuer."
@@ -1316,12 +1316,12 @@ const SPASS_TIERE_QUESTIONS = [
     "subject": "tiere",
     "question": "Was ist an den Nagezähnen von Nagetieren besonders?",
     "answers": [
-      "Sie wachsen ein Leben lang nach",
       "Sie fallen jedes Jahr aus",
       "Sie bestehen aus Horn",
+      "Sie wachsen ein Leben lang",
       "Sie sind innen hohl"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Durch das Nagen nutzen sie sich ständig ab. Deshalb brauchen Hamster und Kaninchen immer etwas Hartes zum Knabbern."
@@ -1606,14 +1606,14 @@ const SPASS_TIERE_QUESTIONS = [
     "question": "Welches Tier ist das kleinste Säugetier der Welt (gemessen am Gewicht von ca. 2 Gramm)?",
     "answers": [
       "Eurasische Zwergmaus",
-      "Europäischer Siebenschläfer",
-      "Europäischer Maulwurf",
-      "Etrusker-Spitzmaus / Hummelfledermaus"
+      "Etruskerspitzmaus",
+      "Gartenspitzmaus",
+      "Sibirischer Zwerghamster"
     ],
-    "correct": 3,
+    "correct": 1,
     "difficulty": "schwer",
     "points": 10,
-    "explanation": "🐭 Die Etruskerspitzmaus wiegt unter 2 Gramm und hat einen Herzschlag von 1.500 Schlägen/Min."
+    "explanation": "🐭 Die Etruskerspitzmaus wiegt unter 2 Gramm. Ihr Herz schlägt bis zu 1.500-mal pro Minute."
   },
   {
     "id": "q_ti_097",
@@ -2234,12 +2234,12 @@ const SPASS_TIERE_QUESTIONS = [
     "subject": "tiere",
     "question": "Welcher Vogel kann die menschliche Sprache besonders gut nachahmen?",
     "answers": [
-      "Amsel",
-      "Graupapagei",
-      "Taube",
-      "Spatz"
+      "Haussperling",
+      "Buntspecht",
+      "Ringeltaube",
+      "Graupapagei"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Graupapageien können Hunderte Wörter lernen. Der berühmte Papagei 'Alex' kannte sogar Farben und Formen."
@@ -2251,12 +2251,12 @@ const SPASS_TIERE_QUESTIONS = [
     "subject": "tiere",
     "question": "Wie nennt man einen weiblichen Hirsch?",
     "answers": [
-      "Bache",
-      "Fähe",
       "Hirschkuh",
-      "Stute"
+      "Füchsin",
+      "Rehgeiß",
+      "Wildschweinbache"
     ],
-    "correct": 2,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Eine Bache ist ein weibliches Wildschwein, eine Fähe ein weiblicher Fuchs und eine Stute ein weibliches Pferd."

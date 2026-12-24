@@ -7,11 +7,11 @@
     "question": "Wie lange dauert ein reguläres Fußballspiel ohne Verlängerung?",
     "answers": [
       "80 Minuten",
-      "90 Minuten",
       "100 Minuten",
-      "120 Minuten"
+      "120 Minuten",
+      "90 Minuten"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ein Spiel besteht aus zwei Halbzeiten à 45 Minuten zzgl. Nachspielzeit."
@@ -23,12 +23,12 @@
     "subject": "wissen",
     "question": "Aus wie vielen Metern Entfernung wird im Fußball ein Strafstoß (Elfmeter) ausgeführt?",
     "answers": [
-      "9 Meter",
-      "11 Meter",
       "13 Meter",
-      "15 Meter"
+      "15 Meter",
+      "11 Meter",
+      "9 Meter"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Elfmeterpunkt befindet sich exakt 11 Meter mittig vor dem Tor."
@@ -40,12 +40,12 @@
     "subject": "wissen",
     "question": "Welche Nation hat bisher die meisten Fußball-Weltmeisterschaften der Herren gewonnen?",
     "answers": [
-      "Deutschland",
-      "Italien",
+      "Argentinien",
       "Brasilien",
-      "Argentinien"
+      "Italien",
+      "Deutschland"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Brasilien ist mit 5 WM-Titeln (1958, 1962, 1970, 1994, 2002) Rekordweltmeister."
@@ -58,9 +58,9 @@
     "question": "Was zeigt der Schiedsrichter im Fußball bei einer 'Gelb-Roten Karte' an?",
     "answers": [
       "Feldverweis für den Rest des Spiels",
+      "Eine erzwungene Auswechselung",
       "Zehn Minuten Pause auf der Bank",
-      "Eine Verwarnung für den Trainer",
-      "Eine erzwungene Auswechselung"
+      "Eine Verwarnung für den Trainer"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -74,12 +74,12 @@
     "subject": "wissen",
     "question": "Welcher Sprinter hält den Weltrekord über 100 Meter mit 9,58 Sekunden?",
     "answers": [
-      "Tyson Gay",
       "Usain Bolt",
       "Yohan Blake",
-      "Carl Lewis"
+      "Carl Lewis",
+      "Tyson Gay"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Usain Bolt stellte diesen fabelhaften Weltrekord 2009 in Berlin auf."
@@ -91,12 +91,12 @@
     "subject": "wissen",
     "question": "In welchem Land wurde Deutschland 2014 Fußball-Weltmeister?",
     "answers": [
-      "Südafrika",
-      "Brasilien",
       "Russland",
-      "Katar"
+      "Südafrika",
+      "Katar",
+      "Brasilien"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Deutschland schlug Argentinien im Finale von Rio de Janeiro (Brasilien) mit 1:0."
@@ -108,12 +108,12 @@
     "subject": "wissen",
     "question": "Wann befindet sich ein Spieler im Fußball im 'Strafbaren Abseits'?",
     "answers": [
-      "Näher am Tor als der vorletzte Gegner",
       "Hinter der Mittellinie der Gegner",
       "Beim Einwurf in der gegnerischen Hälfte",
+      "Näher am Tor als der vorletzte Gegner",
       "Beim Eckball im Fünfmeterraum"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Entscheidend ist der Moment der Ballabgabe – und der Spieler muss aktiv eingreifen. Bei Einwurf, Eckball und Abstoß gibt es kein Abseits."
@@ -125,12 +125,12 @@
     "subject": "wissen",
     "question": "Wie viele Punkte bringt ein erfolgreicher Wurf im Basketball außerhalb der Drei-Punkte-Linie?",
     "answers": [
-      "1 Punkt",
-      "2 Punkte",
+      "4 Punkte",
       "3 Punkte",
-      "4 Punkte"
+      "1 Punkt",
+      "2 Punkte"
     ],
-    "correct": 2,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Treffer hinter der Fernwurfdistanz zählen als Dreier (3 Punkte)."
@@ -142,8 +142,8 @@
     "subject": "wissen",
     "question": "Auf welchem Belag wird das berühmte Tennisturnier in Wimbledon gespielt?",
     "answers": [
-      "Sand",
       "Hartplatz",
+      "Sand",
       "Rasen",
       "Teppich"
     ],
@@ -159,9 +159,9 @@
     "subject": "wissen",
     "question": "Wie viele Spieler einer Mannschaft stehen beim Anpfiff auf dem Fußballfeld?",
     "answers": [
-      "10 Spieler",
-      "11 Spieler",
       "12 Spieler",
+      "11 Spieler",
+      "10 Spieler",
       "9 Spieler"
     ],
     "correct": 1,
@@ -177,9 +177,9 @@
     "question": "Welches Kürzel trägt der Videoschiedsrichter im modernen Profifußball?",
     "answers": [
       "VAR",
+      "TOR",
       "VSR",
-      "REF",
-      "TOR"
+      "REF"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -193,12 +193,12 @@
     "subject": "wissen",
     "question": "Welche Flagge wird in der Formel 1 geschwenkt, um das Ende des Rennens anzuzeigen?",
     "answers": [
-      "Die schwarz-weiß karierte",
-      "Die leuchtend gelbe Flagge",
       "Die tiefrote Flagge",
-      "Die dunkelblaue Flagge"
+      "Die leuchtend gelbe Flagge",
+      "Die dunkelblaue Flagge",
+      "Die schwarz-weiß karierte"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Zielflagge weht ab dem Führenden für jeden Wagen einmal. Rot bedeutet Abbruch, Gelb Gefahr, Blau: schnelleres Auto kommt."
@@ -210,12 +210,12 @@
     "subject": "wissen",
     "question": "Welche deutsche Legende wurde sowohl als Spieler (1974) als auch als Trainer (1990) Weltmeister?",
     "answers": [
-      "Lothar Matthäus",
       "Franz Beckenbauer",
-      "Jupp Heynckes",
-      "Gerd Müller"
+      "Lothar Matthäus",
+      "Gerd Müller",
+      "Jupp Heynckes"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der 'Kaiser' Franz Beckenbauer prägte den deutschen Fußball über Jahrzehnte."
@@ -227,12 +227,12 @@
     "subject": "wissen",
     "question": "Darf ein Eckball direkt ohne Berührung eines anderen Spielers ins Tor verwandelt werden?",
     "answers": [
-      "Ja, das Tor zählt sofort",
-      "Nein, es gibt Abstoß",
       "Nein, der Eckball wird wiederholt",
-      "Nur nach Berührung des Torwarts"
+      "Ja, das Tor zählt sofort",
+      "Nur nach Berührung des Torwarts",
+      "Nein, es gibt Abstoß"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Eckball ist ein direkter Freistoß aufs Tor. Aus einem Einwurf dagegen kann kein direktes Tor fallen."
@@ -244,12 +244,12 @@
     "subject": "wissen",
     "question": "Wie heißt das Endspiel der American-Football-Liga NFL?",
     "answers": [
-      "Super Bowl",
       "World Series",
-      "Stanley Cup",
-      "NBA Finals"
+      "NBA Finals",
+      "Super Bowl",
+      "Stanley Cup"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Super Bowl gehört zu den meistgesehenen Einzel-Sportevents der Welt."
@@ -261,12 +261,12 @@
     "subject": "wissen",
     "question": "Welcher Verein wird auch als 'Die Fohlen' bezeichnet?",
     "answers": [
-      "Borussia Mönchengladbach",
       "Eintracht Braunschweig",
       "Eintracht Frankfurt",
-      "1. FC Kaiserslautern"
+      "1. FC Kaiserslautern",
+      "Borussia Mönchengladbach"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "In den 1970ern spielte Gladbach mit einer auffallend jungen Mannschaft – daher 'Fohlenelf'."
@@ -278,12 +278,12 @@
     "subject": "wissen",
     "question": "Wie lang dauert eine reguläre Runde in einem Profi-Boxkampf der Herren?",
     "answers": [
-      "2 Minuten",
       "3 Minuten",
+      "2 Minuten",
       "5 Minuten",
       "10 Minuten"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Im Profiboxen dauert eine Runde bei den Herren exakt 3 Minuten."
@@ -295,12 +295,12 @@
     "subject": "wissen",
     "question": "Was passiert, wenn ein Einwurf direkt im gegnerischen Tor landet, ohne dass jemand den Ball berührt?",
     "answers": [
-      "Abstoß für die gegnerische Mannschaft",
       "Das Tor zählt ganz normal",
-      "Der Einwurf wird wiederholt",
-      "Eckball für die eigene Mannschaft"
+      "Eckball für die eigene Mannschaft",
+      "Abstoß für den Gegner",
+      "Der Einwurf wird wiederholt"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Aus einem Einwurf kann kein direktes Tor fallen. Landet er im eigenen Tor, gibt es sogar Eckball für den Gegner."
@@ -312,10 +312,10 @@
     "subject": "wissen",
     "question": "Wie viele farbige Ringe hat das offizielle Symbol der Olympischen Spiele?",
     "answers": [
-      "4 Ringe",
-      "5 Ringe",
       "6 Ringe",
-      "7 Ringe"
+      "5 Ringe",
+      "7 Ringe",
+      "4 Ringe"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -329,12 +329,12 @@
     "subject": "wissen",
     "question": "Welcher argentinische Fußballer wird wegen des 'Hand Gottes'-Tors bei der WM 1986 verehrt?",
     "answers": [
-      "Lionel Messi",
-      "Diego Maradona",
+      "Gabriel Batistuta",
       "Mario Kempes",
-      "Gabriel Batistuta"
+      "Lionel Messi",
+      "Diego Maradona"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Diego Maradona erzielte gegen England ein Tor mit der Hand und nannte es später die 'Hand Gottes'."
@@ -347,11 +347,11 @@
     "question": "Welche Auszeichnung erhält der weltbeste Fußballer des Jahres von France Football?",
     "answers": [
       "Golden Boy",
-      "Ballon d'Or",
+      "European Boot",
       "FIFA Ring",
-      "European Boot"
+      "Ballon d'Or"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Ballon d'Or ('Goldener Ball') ist der prestigeträchtigste Einzelpreis im Fußball."
@@ -363,12 +363,12 @@
     "subject": "wissen",
     "question": "Was entscheidet der Schiedsrichter, wenn ein Abwehrspieler den Ball vorsätzlich mit der Hand auf der eigenen Torlinie blockt?",
     "answers": [
-      "Rote Karte und Strafstoß",
       "Gelbe Karte und Freistoß",
-      "Nur Strafstoß ohne Karte",
-      "Wiederholung des Spielzugs"
+      "Wiederholung des Spielzugs",
+      "Rote Karte und Strafstoß",
+      "Nur Strafstoß ohne Karte"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Wer ein klares Tor durch Handspiel verhindert, sieht Rot. Nur der Torwart darf im eigenen Strafraum zugreifen."
@@ -380,10 +380,10 @@
     "subject": "wissen",
     "question": "Welcher deutsche Verein trägt seine Heimspiele im Signal Iduna Park (Westfalenstadion) aus?",
     "answers": [
-      "FC Schalke 04",
+      "Borussia Mönchengladbach",
       "Borussia Dortmund",
       "VfL Bochum",
-      "1. FC Köln"
+      "FC Schalke 04"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -397,12 +397,12 @@
     "subject": "wissen",
     "question": "Welcher deutsche Rennfahrer gewann 7 Formel-1-Weltmeistertitel?",
     "answers": [
-      "Sebastian Vettel",
       "Michael Schumacher",
       "Nico Rosberg",
-      "Ralf Schumacher"
+      "Ralf Schumacher",
+      "Sebastian Vettel"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Michael Schumacher ist zusammen mit Lewis Hamilton Rekord-Weltmeister."
@@ -414,12 +414,12 @@
     "subject": "wissen",
     "question": "In welcher Stadt steht das berühmte Camp-Nou-Stadion?",
     "answers": [
+      "Sevilla",
       "Madrid",
       "Barcelona",
-      "Sevilla",
       "Valencia"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das Camp Nou ist die Spielstätte des FC Barcelona."
@@ -431,10 +431,10 @@
     "subject": "wissen",
     "question": "Darf ein Torwart den Ball aufnehmen, wenn ihm ein Mitspieler gezielt mit dem Fuß zurückspielt?",
     "answers": [
-      "Nein, es gibt indirekten Freistoß",
-      "Ja, überall im eigenen Strafraum",
-      "Ja, aber nur einmal pro Halbzeit",
-      "Nur wenn der Ball langsam rollt"
+      "Nein, es gibt Freistoß",
+      "Ja, einmal pro Halbzeit",
+      "Ja, im eigenen Strafraum",
+      "Ja, wenn der Ball langsam rollt"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -448,12 +448,12 @@
     "subject": "wissen",
     "question": "Wie nennt man im Tennis einen Aufschlag, den der Gegner nicht berühren kann und der direkt zum Punkt führt?",
     "answers": [
+      "Slice",
       "Smash",
-      "Ass",
       "Lob",
-      "Slice"
+      "Ass"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ein Ass ist ein unerreichbarer, regelkonformer Aufschlag."
@@ -467,8 +467,8 @@
     "answers": [
       "Belgien",
       "Niederlande",
-      "Österreich",
-      "Dänemark"
+      "Dänemark",
+      "Österreich"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -483,11 +483,11 @@
     "question": "Wie viele Auswechslungen sind in den meisten Profi-Fußball-Ligen pro Spiel regulär erlaubt?",
     "answers": [
       "3 Spieler",
+      "Beliebig viele",
       "5 Spieler",
-      "6 Spieler",
-      "Beliebig viele"
+      "6 Spieler"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Seit der Corona-Pandemie wurden 5 Auswechslungen in drei Wechselfenstern fest etabliert."
@@ -499,12 +499,12 @@
     "subject": "wissen",
     "question": "Aus welchen zwei Disziplinen setzt sich die 'Nordische Kombination' zusammen?",
     "answers": [
-      "Skispringen und Langlauf",
-      "Biathlon und Abfahrt",
+      "Eisschnelllauf und Rodeln",
       "Slalom und Riesenslalom",
-      "Eisschnelllauf und Rodeln"
+      "Biathlon und Abfahrt",
+      "Skispringen und Langlauf"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Athleten treten im Skispringen auf der Schanze und anschließend im Langlauf an."
@@ -516,9 +516,9 @@
     "subject": "wissen",
     "question": "Welcher Spieler erzielte das berühmte Siegtor für Deutschland im WM-Finale 2014?",
     "answers": [
-      "Thomas Müller",
-      "Mario Götze",
       "Bastian Schweinsteiger",
+      "Mario Götze",
+      "Thomas Müller",
       "Toni Kroos"
     ],
     "correct": 1,
@@ -533,12 +533,12 @@
     "subject": "wissen",
     "question": "Was zeigt der Schiedsrichter an, wenn er beide Arme waagerecht nach vorne streckt und weiterlaufen lässt?",
     "answers": [
-      "Abseits",
       "Vorteil",
       "Foulspiel",
-      "Ausball"
+      "Ausball",
+      "Abseits"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das Vorteils-Signal zeigt an, dass ein Foul vorlag, die gefoulte Mannschaft aber am Ball bleibt."
@@ -550,12 +550,12 @@
     "subject": "wissen",
     "question": "Welche deutsche Basketball-Legende führte die Dallas Mavericks 2011 zur NBA-Meisterschaft?",
     "answers": [
-      "Dennis Schröder",
       "Dirk Nowitzki",
       "Daniel Theis",
-      "Franz Wagner"
+      "Franz Wagner",
+      "Dennis Schröder"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Dirk Nowitzki verbrachte seine gesamte 21-jährige NBA-Karriere bei den Dallas Mavericks."
@@ -567,12 +567,12 @@
     "subject": "wissen",
     "question": "Welches Land gewann die Fußball-Europameisterschaft 2004 völlig überraschend?",
     "answers": [
-      "Portugal",
-      "Griechenland",
       "Tschechien",
-      "Dänemark"
+      "Portugal",
+      "Dänemark",
+      "Griechenland"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Griechenland unter Trainer Otto Rehhagel schlug Gastgeber Portugal im Finale."
@@ -584,10 +584,10 @@
     "subject": "wissen",
     "question": "Was ist die höchste Punktzahl, die man im Darts mit drei Pfeilen werfen kann?",
     "answers": [
-      "150 Punkte",
+      "160 Punkte",
       "180 Punkte",
-      "200 Punkte",
-      "160 Punkte"
+      "150 Punkte",
+      "200 Punkte"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -602,11 +602,11 @@
     "question": "Wie nennt man das berühmte Derbyspiel zwischen Real Madrid und dem FC Barcelona?",
     "answers": [
       "Der Klassiker",
-      "El Clásico",
       "Superclásico",
+      "El Clásico",
       "Derby della Madonnina"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "El Clásico gehört zu den weltweit meistgesehenen Vereinsduellen."
@@ -618,12 +618,12 @@
     "subject": "wissen",
     "question": "Darf ein Spieler den Ball beim Abstoß direkt aus dem eigenen Strafraum herausspielen?",
     "answers": [
+      "Nur der Torwart darf abstoßen",
       "Ja, der Ball ist sofort im Spiel",
       "Nein, er muss den Strafraum verlassen",
-      "Nur wenn der Gegner zustimmt",
-      "Nur der Torwart darf abstoßen"
+      "Nur wenn der Gegner zustimmt"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Seit 2019 ist der Ball beim Abstoß sofort im Spiel. Mitspieler dürfen ihn deshalb im Strafraum annehmen."
@@ -635,12 +635,12 @@
     "subject": "wissen",
     "question": "Welche Farbe hat das Trikot des Gesamtführenden bei der Tour de France?",
     "answers": [
+      "Rot",
       "Rosa",
       "Gelb",
-      "Grün",
-      "Rot"
+      "Grün"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das 'Maillot Jaune' (Gelbes Trikot) trägt der Führende der Gesamtwertung."
@@ -653,11 +653,11 @@
     "question": "In welchem Stadion spielt die deutsche Fußballnationalmannschaft meist ihre Berliner Heimspiele?",
     "answers": [
       "An der Alten Försterei",
-      "Olympiastadion Berlin",
+      "Südstadion",
       "Parkstadion",
-      "Südstadion"
+      "Olympiastadion Berlin"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das Olympiastadion Berlin ist auch Austragungsort des DFB-Pokalfinales."
@@ -669,12 +669,12 @@
     "subject": "wissen",
     "question": "Wie viele Punkte bringt ein erzielter Touchdown im American Football ohne Zusatzversuch?",
     "answers": [
-      "3 Punkte",
       "6 Punkte",
       "7 Punkte",
+      "3 Punkte",
       "2 Punkte"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ein Touchdown bringt 6 Punkte, danach folgt der Extra-Punkt (PAT) oder die 2-Point-Conversion."
@@ -686,9 +686,9 @@
     "subject": "wissen",
     "question": "Welcher Klub gewann 2020 das 'Sextuple' (6 Titel in einem Jahr) unter Hansi Flick?",
     "answers": [
-      "Real Madrid",
-      "FC Bayern München",
       "FC Barcelona",
+      "FC Bayern München",
+      "Real Madrid",
       "Manchester City"
     ],
     "correct": 1,
@@ -704,11 +704,11 @@
     "question": "Wo muss sich der gegnerische Spieler bei der Ausführung eines Freistoßes mindestens befinden?",
     "answers": [
       "5,50 Meter entfernt",
-      "9,15 Meter entfernt",
       "11 Meter entfernt",
-      "Außerhalb des Strafraums"
+      "Außerhalb des Strafraums",
+      "9,15 Meter entfernt"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Mauer muss mindestens 9,15 Meter (10 Yards) vom Ball entfernt stehen."
@@ -721,11 +721,11 @@
     "question": "Wie heißt die Spielscheibe im Eishockey?",
     "answers": [
       "Ball",
+      "Kugel",
       "Puck",
-      "Snitch",
-      "Kugel"
+      "Snitch"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Puck besteht aus Hartgummi und wird über das Eis geschlagen."
@@ -737,12 +737,12 @@
     "subject": "wissen",
     "question": "Wer schoss im WM-Finale 1954 zwei Tore beim 'Wunder von Bern' für Deutschland?",
     "answers": [
-      "Fritz Walter",
       "Helmut Rahn",
       "Max Morlock",
+      "Fritz Walter",
       "Hans Schäfer"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Helmut Rahn ('Aus dem Hintergrund müsste Rahn schießen...') erzielte das 3:2-Siegtor."
@@ -754,10 +754,10 @@
     "subject": "wissen",
     "question": "Welches Formel-1-Team fährt traditionell in Rot und heißt 'Scuderia'?",
     "answers": [
-      "Mercedes",
+      "McLaren",
       "Ferrari",
-      "Red Bull",
-      "McLaren"
+      "Mercedes",
+      "Red Bull"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -772,11 +772,11 @@
     "question": "Wie nennt man beim Golf das Einlochen mit einem Schlag unter dem Par-Wert des Lochs?",
     "answers": [
       "Bogey",
+      "Albatros",
       "Birdie",
-      "Eagle",
-      "Albatros"
+      "Eagle"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "1 Schlag unter Par ist ein Birdie, 2 Schläge unter Par ein Eagle."
@@ -805,12 +805,12 @@
     "subject": "wissen",
     "question": "Was passiert, wenn ein Auswechselspieler ohne Erlaubnis den Platz betritt und aktiv ins Spiel eingreift?",
     "answers": [
-      "Gelbe Karte und Freistoß für den Gegner",
-      "Nur eine Ermahnung des Trainers",
       "Schiedsrichterball an gleicher Stelle",
-      "Sofortiger Abbruch der Partie"
+      "Sofortiger Abbruch der Partie",
+      "Nur eine Ermahnung des Trainers",
+      "Gelbe Karte und Freistoß für den Gegner"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Der Freistoß wird dort ausgeführt, wo eingegriffen wurde – im Strafraum also als Elfmeter."
@@ -822,12 +822,12 @@
     "subject": "wissen",
     "question": "Wer hält den Rekord für die meisten Tore in einer einzelnen Bundesliga-Saison (41 Tore)?",
     "answers": [
+      "Harry Kane",
+      "Pierre-Emerick Aubameyang",
       "Gerd Müller",
-      "Robert Lewandowski",
-      "Erling Haaland",
-      "Harry Kane"
+      "Robert Lewandowski"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Lewandowski übertraf in der Saison 2020/21 den Uralt-Rekord von Gerd Müller (40 Tore)."
@@ -839,12 +839,12 @@
     "subject": "wissen",
     "question": "Welcher US-Schwimmer gewann unglaubliche 23 olympische Goldmedaillen?",
     "answers": [
+      "Mark Spitz",
       "Michael Phelps",
       "Ian Thorpe",
-      "Ryan Lochte",
-      "Mark Spitz"
+      "Ryan Lochte"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Michael Phelps ist der erfolgreichste Olympionike aller Zeiten."
@@ -857,11 +857,11 @@
     "question": "Aus welchem Land stammt der Star-Trainer Pep Guardiola?",
     "answers": [
       "Italien",
-      "Spanien",
       "Portugal",
+      "Spanien",
       "Argentinien"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Pep Guardiola stammt aus Katalonien (Spanien) und prägte den FC Barcelona."
@@ -873,10 +873,10 @@
     "subject": "wissen",
     "question": "Gilt ein Tor, wenn der Ball die Torlinie nur mit halbem Durchmesser überquert hat?",
     "answers": [
-      "Nein, er muss vollständig drüber sein",
-      "Ja, die Hälfte genügt bereits",
-      "Das entscheidet der Schiedsrichter",
-      "Nur wenn der Torwart ihn berührt"
+      "Nein, er muss ganz drüber sein",
+      "Nur wenn der Torwart ihn berührt",
+      "Ja, sobald er die Linie berührt",
+      "Ja, die Hälfte genügt bereits"
     ],
     "correct": 0,
     "difficulty": "leicht",
@@ -890,12 +890,12 @@
     "subject": "wissen",
     "question": "Wie viele Schritte darf ein Spieler im Handball mit dem Ball in den Händen machen, ohne zu prellen?",
     "answers": [
+      "1 Schritt",
       "2 Schritte",
       "3 Schritte",
-      "5 Schritte",
-      "1 Schritt"
+      "5 Schritte"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Im Handball sind maximal 3 Schritte ohne Dribbling gestattet."
@@ -907,12 +907,12 @@
     "subject": "wissen",
     "question": "Welche Farben hat das Heimtrikot von Juventus Turin?",
     "answers": [
-      "Schwarz-weiß gestreift",
       "Rot-blau gestreift",
-      "Himmelblau mit Weiß",
-      "Gelb mit Schwarz"
+      "Schwarz-weiß gestreift",
+      "Gelb mit Schwarz",
+      "Himmelblau mit Weiß"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Streifen kamen 1903 aus England: Ein Spieler besorgte Trikots von Notts County."
@@ -925,9 +925,9 @@
     "question": "Was passiert im Biathlon, wenn ein Athlet beim Schießen eine Scheibe verfehlt (im Einzelwettkampf)?",
     "answers": [
       "Eine Strafminute auf die Laufzeit",
-      "Eine Strafrunde von 150 Metern",
+      "Gar keine Auswirkung",
       "Sofortige Disqualifikation",
-      "Gar keine Auswirkung"
+      "Eine Strafrunde von 150 Metern"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -941,12 +941,12 @@
     "subject": "wissen",
     "question": "Welcher Verein spielt im Stadion 'Anfield'?",
     "answers": [
+      "FC Chelsea",
       "FC Everton",
       "FC Arsenal",
-      "FC Liverpool",
-      "FC Chelsea"
+      "FC Liverpool"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Vor jedem Heimspiel singen die Fans an der Anfield Road 'You'll Never Walk Alone'."
@@ -958,12 +958,12 @@
     "subject": "wissen",
     "question": "Wer darf den Anstoß zu Beginn einer Halbzeit ausführen?",
     "answers": [
-      "Jeder Spieler der anstoßenden Elf",
-      "Nur der Spielführer der Mannschaft",
       "Nur ein Stürmer der Mannschaft",
+      "Nur der Spielführer der Mannschaft",
+      "Jeder Spieler der anstoßenden Elf",
       "Der Schiedsrichter wirft den Ball"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Seit 2016 darf der Ball beim Anstoß auch nach hinten gespielt werden – vorher musste er nach vorn."
@@ -975,12 +975,12 @@
     "subject": "wissen",
     "question": "Wie viele Ballberührungen pro Spielzug sind einem Team im Volleyball maximal erlaubt?",
     "answers": [
-      "2 Berührungen",
       "3 Berührungen",
-      "4 Berührungen",
-      "Unbegrenzt"
+      "Unbegrenzt",
+      "2 Berührungen",
+      "4 Berührungen"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Ball muss spätestens mit der 3. Berührung über das Netz gespielt werden (Block zählt meist separat)."
@@ -994,8 +994,8 @@
     "answers": [
       "Ronaldinho",
       "Neymar Jr.",
-      "Kaka",
-      "Vinicius Jr."
+      "Vinicius Jr.",
+      "Kaka"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -1009,12 +1009,12 @@
     "subject": "wissen",
     "question": "In welchem kleinen Land findet das berühmteste Stadtrennen der Formel 1 statt?",
     "answers": [
-      "Monaco",
-      "Liechtenstein",
       "Andorra",
-      "San Marino"
+      "San Marino",
+      "Liechtenstein",
+      "Monaco"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Große Preis von Monaco führt eng durch die Straßen von Monte Carlo."
@@ -1026,12 +1026,12 @@
     "subject": "wissen",
     "question": "Zu welchem Klub wechselte Cristiano Ronaldo 2018 von Real Madrid?",
     "answers": [
+      "Sporting Lissabon",
       "Manchester United",
-      "Juventus Turin",
       "Al-Nassr",
-      "Sporting Lissabon"
+      "Juventus Turin"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ronaldo wechselte für knapp 100 Millionen Euro zur 'Alten Dame' nach Turin."
@@ -1043,12 +1043,12 @@
     "subject": "wissen",
     "question": "Darf ein Feldspieler beim Einwurf einspringen oder muss er Bodenkontakt halten?",
     "answers": [
-      "Beide Füße müssen den Boden berühren",
+      "Dazu gibt es keine feste Regel",
       "Ein Fuß muss den Boden berühren",
-      "Der Spieler darf frei hochspringen",
-      "Dazu gibt es keine feste Regel"
+      "Beide Füße müssen den Boden berühren",
+      "Der Spieler darf frei hochspringen"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Dazu muss der Werfer den Ball mit beiden Händen über den Kopf führen – sonst gibt es Einwurf für den Gegner."
@@ -1062,8 +1062,8 @@
     "answers": [
       "40,000 km",
       "42,195 km",
-      "45,000 km",
-      "50,000 km"
+      "50,000 km",
+      "45,000 km"
     ],
     "correct": 1,
     "difficulty": "leicht",
@@ -1077,12 +1077,12 @@
     "subject": "wissen",
     "question": "Welcher deutsche Trainer gewann mit Chelsea 2021 die UEFA Champions League?",
     "answers": [
-      "Jürgen Klopp",
       "Thomas Tuchel",
-      "Julian Nagelsmann",
-      "Ralf Rangnick"
+      "Ralf Rangnick",
+      "Jürgen Klopp",
+      "Julian Nagelsmann"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Thomas Tuchel schlug mit Chelsea im Finale Manchester City mit 1:0."
@@ -1094,12 +1094,12 @@
     "subject": "wissen",
     "question": "Wie heißt das Gegenstück zur Tour de France in Italien?",
     "answers": [
-      "Vuelta a España",
       "Giro d'Italia",
       "Paris-Roubaix",
+      "Vuelta a España",
       "Mailand-Sanremo"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Der Giro d'Italia ist das zweitwichtigste Etappenrennen der Welt."
@@ -1111,12 +1111,12 @@
     "subject": "wissen",
     "question": "Welche Nation gewann die erste Fußball-Weltmeisterschaft der Geschichte im Jahr 1930?",
     "answers": [
+      "Italien",
       "Argentinien",
       "Uruguay",
-      "Brasilien",
-      "Italien"
+      "Brasilien"
     ],
-    "correct": 1,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Gastgeber Uruguay schlug Argentinien im Finale von Montevideo mit 4:2."
@@ -1128,12 +1128,12 @@
     "subject": "wissen",
     "question": "Was passiert, wenn der Ball vom Schiedsrichter abgelenkt wird und dadurch ein Tor fällt?",
     "answers": [
-      "Schiedsrichterball für das letzte Team",
-      "Das Tor zählt ganz normal",
       "Indirekter Freistoß für den Gegner",
-      "Wiederholung des ganzen Spielzugs"
+      "Schiedsrichterball für das letzte Team",
+      "Wiederholung des ganzen Spielzugs",
+      "Das Tor zählt ganz normal"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Früher galt der Schiedsrichter als 'Luft'. Seit 2019 wird bei Ballbesitzwechsel oder Tor neu angespielt."
@@ -1145,12 +1145,12 @@
     "subject": "wissen",
     "question": "Welcher Schweizer Tennisprofi gewann 20 Grand-Slam-Titel und beendete 2022 seine Karriere?",
     "answers": [
+      "Stan Wawrinka",
       "Rafael Nadal",
-      "Roger Federer",
       "Novak Djokovic",
-      "Stan Wawrinka"
+      "Roger Federer"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Roger Federer galt über Jahre als elegantester Spieler der Welt."
@@ -1162,12 +1162,12 @@
     "subject": "wissen",
     "question": "Wie heißt der Spitzname der englischen Fußballnationalmannschaft?",
     "answers": [
+      "The Blues",
       "Three Lions",
       "The Reds",
-      "The Blues",
       "Bulldogs"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Das Wappen des englischen Verbandes zieren drei Löwen ('Three Lions')."
@@ -1180,8 +1180,8 @@
     "question": "Wie viele Punkte benötigt man im Tischtennis mindestens, um einen Satz zu gewinnen?",
     "answers": [
       "Elf Punkte",
-      "Einundzwanzig",
       "Fünfzehn",
+      "Einundzwanzig",
       "Zehn Punkte"
     ],
     "correct": 0,
@@ -1196,12 +1196,12 @@
     "subject": "wissen",
     "question": "Welcher Bundesliga-Klub wird 'Die Werkself' genannt?",
     "answers": [
+      "FC Bayern München",
       "VfL Wolfsburg",
-      "Bayer 04 Leverkusen",
-      "Carl Zeiss Jena",
-      "RB Leipzig"
+      "Eintracht Frankfurt",
+      "Bayer 04 Leverkusen"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Bayer 04 wurde 1904 als Turn- und Spielverein der Farbenfabriken vorm. Friedr. Bayer & Co. gegründet."
@@ -1213,12 +1213,12 @@
     "subject": "wissen",
     "question": "Muss ein Auswechselspieler das Spielfeld an der Mittellinie verlassen?",
     "answers": [
-      "Nein, an der nächstgelegenen Linie",
+      "Ja, außer bei Nachspielzeit",
       "Ja, immer an der Mittellinie",
-      "Nur bei einer Verletzung sofort",
-      "Ja, außer bei Nachspielzeit"
+      "Nein, an der nächstgelegenen Linie",
+      "Nur bei einer Verletzung sofort"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Regel von 2019 soll Zeitspiel verhindern: Der Weg zur Bank darf das Spiel nicht künstlich verzögern."
@@ -1231,11 +1231,11 @@
     "question": "In welchem Team verbrachte Michael Jordan den Großteil seiner Karriere und gewann 6 Ringe?",
     "answers": [
       "Los Angeles Lakers",
-      "Chicago Bulls",
+      "Miami Heat",
       "Boston Celtics",
-      "Miami Heat"
+      "Chicago Bulls"
     ],
-    "correct": 1,
+    "correct": 3,
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Michael 'Air' Jordan führte die Chicago Bulls in den 90ern zu zwei 3-Peat-Meisterschaften."
@@ -1247,10 +1247,10 @@
     "subject": "wissen",
     "question": "Welches Stadion heißt 'La Bombonera' (Die Pralinenschachtel)?",
     "answers": [
-      "Stadion von River Plate",
-      "Stadion von Boca Juniors",
       "Stadion von Santos",
-      "Stadion von Flamengo"
+      "Stadion von Boca Juniors",
+      "Stadion von Flamengo",
+      "Stadion von River Plate"
     ],
     "correct": 1,
     "difficulty": "schwer",
@@ -1265,9 +1265,9 @@
     "question": "Darf ein Spieler Trikotwerbung mit politischen Botschaften tragen?",
     "answers": [
       "Nein, solche Botschaften sind verboten",
-      "Ja, solange sie friedlich bleiben",
       "Nur während der zweiten Halbzeit",
-      "Das entscheidet der Mannschaftskapitän"
+      "Das entscheidet der Mannschaftskapitän",
+      "Ja, solange sie friedlich bleiben"
     ],
     "correct": 0,
     "difficulty": "leicht",

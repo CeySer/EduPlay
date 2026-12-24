@@ -8,12 +8,12 @@ const SPASS_HAUPTSTAEDTE_EUROPA_QUESTIONS = [
     "question": "Welche Stadt ist die Regierungs- und Hauptstadt von Polen?",
     "answers": [
       "Bromberg",
-      "Kattowitz",
       "Warschau",
-      "Stettin"
+      "Stettin",
+      "Kattowitz"
     ],
-    "correct": 2,
-    "difficulty": "mittel",
+    "correct": 1,
+    "difficulty": "leicht",
     "points": 10,
     "explanation": "Warschau ist seit 1596 die Hauptstadt Polens."
   },
@@ -24,12 +24,12 @@ const SPASS_HAUPTSTAEDTE_EUROPA_QUESTIONS = [
     "subject": "hauptstaedte_europa",
     "question": "Welche Metropole gilt als Hauptstadt der Republik Irland?",
     "answers": [
-      "Belfast",
       "Dublin",
-      "Cork",
-      "Galway"
+      "Belfast",
+      "Galway",
+      "Cork"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Dublin liegt an der Ostküste Irlands."
@@ -41,12 +41,12 @@ const SPASS_HAUPTSTAEDTE_EUROPA_QUESTIONS = [
     "subject": "hauptstaedte_europa",
     "question": "Wie heißt die Hauptstadt des skandinavischen Landes Norwegen?",
     "answers": [
-      "Oslo",
       "Trondheim",
+      "Stavanger",
       "Bergen",
-      "Stavanger"
+      "Oslo"
     ],
-    "correct": 0,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Oslo liegt im Süden Norwegens am Oslofjord."
@@ -58,12 +58,12 @@ const SPASS_HAUPTSTAEDTE_EUROPA_QUESTIONS = [
     "subject": "hauptstaedte_europa",
     "question": "Was ist die Hauptstadt von Island?",
     "answers": [
-      "Reykjavík",
       "Akureyri",
-      "Húsavík",
-      "Selfoss"
+      "Reykjavík",
+      "Selfoss",
+      "Húsavík"
     ],
-    "correct": 0,
+    "correct": 1,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Reykjavík ist die nördlichste Hauptstadt der Welt. Geheizt wird dort fast nur mit Erdwärme."

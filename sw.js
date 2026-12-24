@@ -12,7 +12,7 @@
 //  würde ihn nur stören.
 // ============================================================
 
-const CACHE = 'eduplay-v250';
+const CACHE = 'eduplay-v254';
 
 // Alles, was die App zum Starten braucht. Die Fragen-Dateien landen
 // beim ersten Laden automatisch im Cache (siehe unten), damit diese
@@ -35,6 +35,8 @@ const GRUNDGERUEST = [
         './confetti.js',
         './vendor/qrcode-generator-1.4.4.js',
         './qr-bild.js',
+        './teilen.js',
+        './duell-extras.js',
         './app-config.js',
     './app-ui.js',
     './figur.js',

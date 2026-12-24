@@ -1826,15 +1826,15 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
     "subject": "nice_to_know",
     "question": "Wie viele Bienen braucht man für ein Glas Honig (500 g)?",
     "answers": [
-      "ca. 100.000",
-      "ca. 300",
-      "ca. 10.000",
+      "ca. 100",
+      "ca. 1 Million",
+      "ca. 10",
       "ca. 1.000"
     ],
     "correct": 3,
     "difficulty": "mittel",
     "points": 10,
-    "explanation": "Ein Bienenvolk (ca. 50.000 Bienen) produziert etwa 20 kg Honig im Jahr – für 500 g sind etwa 1.000 Bienenbesuche nötig."
+    "explanation": "Eine Biene sammelt in ihrem ganzen Leben nur etwa ein halbes Gramm Honig zusammen."
   },
   {
     "id": "q0968",
@@ -1860,10 +1860,10 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
     "subject": "nice_to_know",
     "question": "Warum haben Seekühe manchmal Algen auf der Haut?",
     "answers": [
-      "Weil sie langsam sind und Algen wachsen",
+      "Weil sie sich langsam bewegen",
+      "Weil sie auf Algen schlafen",
       "Weil sie sich damit tarnen",
-      "Weil sie auf Algen schwimmen",
-      "Weil sie sich nicht putzen"
+      "Weil sie sich nie putzen"
     ],
     "correct": 0,
     "difficulty": "mittel",
@@ -1877,12 +1877,12 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
     "subject": "nice_to_know",
     "question": "Nice to know: Wie entsteht ein Regenbogen?",
     "answers": [
-      "Sonnenlicht wird in Regentropfen gebrochen",
-      "Bunter Wasserdampf steigt auf",
-      "Staub färbt die Luft",
-      "Eiskristalle leuchten"
+      "Feiner Staub färbt die Luft",
+      "Eiskristalle leuchten von selbst",
+      "Regentropfen brechen Sonnenlicht",
+      "Bunter Wasserdampf steigt auf"
     ],
-    "correct": 0,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Jeder Tropfen zerlegt weißes Licht in seine Farben – wie ein winziges Prisma."
@@ -2030,12 +2030,12 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
     "subject": "nice_to_know",
     "question": "Nice to know: Warum schmeckt Essen bei Schnupfen nach weniger?",
     "answers": [
-      "Weil die Zunge anschwillt",
-      "Weil der Geruchssinn den Geschmack stark mitbestimmt",
-      "Weil das Essen kälter wird",
-      "Weil man weniger Speichel hat"
+      "Weil wir auch mit der Nase schmecken",
+      "Weil die Zunge dabei stark anschwillt",
+      "Weil man dann viel weniger Speichel hat",
+      "Weil das Essen schneller kalt wird"
     ],
-    "correct": 1,
+    "correct": 0,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Zunge erkennt nur süß, sauer, salzig, bitter und umami – den Rest erledigt die Nase."
@@ -2047,10 +2047,10 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
     "subject": "nice_to_know",
     "question": "Nice to know: Warum ist Meerwasser salzig?",
     "answers": [
-      "Fische scheiden Salz aus",
-      "Flüsse spülen Salze aus Gestein ins Meer",
-      "Menschen haben Salz hineingekippt",
-      "Algen stellen Salz her"
+      "Fische scheiden Salze aus",
+      "Flüsse spülen Salze ins Meer",
+      "Schiffe verlieren viel Salz",
+      "Algen stellen Salze her"
     ],
     "correct": 1,
     "difficulty": "mittel",
@@ -2064,12 +2064,12 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
     "subject": "nice_to_know",
     "question": "Nice to know: Wie viel Speichel bildet ein Mensch ungefähr pro Tag?",
     "answers": [
-      "ca. 0,1 Liter",
-      "ca. 5 Liter",
-      "ca. 1 bis 1,5 Liter",
-      "ca. 10 Liter"
+      "Etwa 5 Liter",
+      "Etwa 0,1 Liter",
+      "Etwa 10 Liter",
+      "Etwa 1 Liter"
     ],
-    "correct": 2,
+    "correct": 3,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Speichel hilft beim Kauen, Schlucken und schützt die Zähne."
@@ -2200,12 +2200,12 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
     "subject": "nice_to_know",
     "question": "Nice to know: Warum landen Katzen meist auf den Füßen?",
     "answers": [
-      "Ihr Schwanz bremst sie",
-      "Sie sind leichter als Luft",
-      "Ihre Krallen halten sie fest",
-      "Sie drehen sich im Fall blitzschnell mit einem Reflex"
+      "Sie halten sich mit den Krallen fest",
+      "Sie sind besonders leicht gebaut",
+      "Sie drehen sich im Fall blitzschnell",
+      "Sie bremsen mit ihrem Schwanz ab"
     ],
-    "correct": 3,
+    "correct": 2,
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Schon junge Kätzchen beherrschen diesen 'Stellreflex'."

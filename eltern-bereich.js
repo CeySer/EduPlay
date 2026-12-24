@@ -653,11 +653,10 @@
 #eb-modal .eb-sheet{background:#17183a;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;color:#eef0ff}
 #eb-modal .eb-opt{display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}
 #eb-modal .eb-opt.eb-on{border-color:#6366f1;background:rgba(99,102,241,.16)}#eb-modal .eb-opt b.eb-i{font-size:24px}
-#eb-modal .eb-gruppe{display:block;cursor:default}#eb-modal .eb-gkopf{display:flex;gap:12px;align-items:center}
-#eb-modal .eb-faecher{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-#eb-modal .eb-faecher button{border:2px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:800;font-size:14px;padding:10px 4px;cursor:pointer}
-#eb-modal .eb-faecher button i{display:block;font-style:normal;font-size:22px;line-height:1.3}
-#eb-modal .eb-faecher button.eb-on{background:#ffcf3f;border-color:#ffcf3f;color:#3d2b29}
+#eb-modal .eb-rliste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:6px}
+#eb-modal .eb-rliste button{display:flex;align-items:center;gap:7px;text-align:left;border:2px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:700;font-size:13px;line-height:1.25;padding:9px 8px;cursor:pointer;min-width:0}
+#eb-modal .eb-rliste button span{min-width:0;overflow-wrap:break-word}#eb-modal .eb-rliste button i{font-style:normal;font-size:17px;flex-shrink:0}
+#eb-modal .eb-rliste button.eb-on{border-color:#ffcf3f;background:#3a2f78}
 #eb-modal .eb-steps{display:flex;gap:6px;margin:8px 0 12px}#eb-modal .eb-steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.12)}#eb-modal .eb-steps i.eb-on{background:#f59e0b}
 #eb-modal .eb-seg{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 6px}#eb-modal .eb-seg button{border:1px solid rgba(255,255,255,.12);background:transparent;color:#9aa0c3;border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;cursor:pointer}
 #eb-modal .eb-seg button.eb-on{background:#fff;color:#111}
@@ -981,6 +980,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
 
     // ---------- Assistent „Neue Aufgabe“ ----------
     const WIZ_TYPEN = [
+        ['raetsel', '🧩', 'Rätsel', 'Mathe, Deutsch oder Englisch (Kl. 1–10)'],
         ['zeit', '⏱', 'Lernzeit', 'z. B. 20 Min. Vokabeln heute'],
         ['test', '📝', 'Test', 'Themen wählen, Zeitlimit'],
         ['lern', '🎓', 'Kurse', 'ganzer Kurs oder einzelne Lektionen daraus'],
@@ -988,8 +988,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
         ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
-    // Rätsel stehen als eine Karte ganz oben: [Auswahl, Fach, Symbol, Name]
-    const WIZ_RAETSEL = [['raetsel', 'mathe', '🔢', 'Mathe'], ['draetsel', 'de', '📖', 'Deutsch'], ['vraetsel', 'en', '🇬🇧', 'Englisch']];
+    const RR_FACH = [['mathe', '🔢 Mathe'], ['de', '📖 Deutsch'], ['en', '🇬🇧 Englisch']];
     const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel';
     const SR_ART = { plus: '➕ Plus', minus: '➖ Minus', mal: '✖️ Mal', geteilt: '➗ Geteilt' };
     const SR_STUFE = { 3: 'Klasse 3', 4: 'Klasse 4', 5: 'Klasse 5+' };
@@ -997,7 +996,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         css();
         if (typ === 'lektion' || typ === 'kurs') typ = 'lern';
         const ks = kinder();
-        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: ['luecke'], rrK: null, srK: null, srRunden: 1, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
+        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: [], rrK: null, srK: null, srRunden: 1, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
         if (typ && kind) EB.wiz.schritt = 3;
         let m = document.getElementById('eb-modal');
         if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
@@ -1141,10 +1140,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         const multi = istMulti(w.typ);
         let body = '';
         if (w.schritt === 1) {
-            const istR = w.typ === 'raetsel', rf = w.rrFach || 'mathe';
-            body = `<div class="eb-opt eb-gruppe ${istR ? 'eb-on' : ''}"><div class="eb-gkopf"><b class="eb-i">🧩</b><div><b>Rätsel</b><div class="eb-sub" style="margin:0">Fach antippen (Klasse 1–10)</div></div></div><div class="eb-faecher">` +
-                WIZ_RAETSEL.map(t => `<button type="button" class="${istR && rf === t[1] ? 'eb-on' : ''}" aria-pressed="${istR && rf === t[1]}" onclick="ebWiz('typ','${t[0]}')"><i>${t[2]}</i>${t[3]}</button>`).join('') + `</div></div>` +
-                WIZ_TYPEN.map(t => `<div class="eb-opt ${w.typ === t[0] ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
+            body = WIZ_TYPEN.map(t => `<div class="eb-opt ${w.typ === t[0] ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
         } else if (w.schritt === 2) {
             body = `<div class="eb-sub" style="margin-top:0">${multi ? 'Mehrere möglich.' : 'Ein Kind – Themen und Lektionen richten sich nach der Klasse.'}</div>` +
                 ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')">${ava(k, d[k])}<div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');
@@ -1152,15 +1148,16 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' || w.typ === 'lern' ? '' : coinsWahl();
             if (w.typ === 'lern') body += lernAuswahlHtml(w, d[w.kinder[0]]);
             if (w.typ === 'raetsel') {
-                const EN = w.rrFach === 'en', DE = w.rrFach === 'de', KMAX = 10, KMIN = 1;
+                const KMAX = 10, KMIN = 1;
                 if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(KMIN, Math.min(KMAX, kl || 2)); }
                 const RT = (window.RAETSEL_TYPEN || []).filter(t => (t.fach || 'mathe') === (w.rrFach || 'mathe') && (!t.klassen || t.klassen.indexOf(+w.rrK) !== -1));
                 w.rrTyp = (w.rrTyp || []).filter(id => RT.some(t => t.id === id));
-                if (!w.rrTyp.length && RT.length) w.rrTyp = [RT[0].id];
-                body += `<div class="eb-sub" style="margin-top:0">${EN ? '🇬🇧 Englisch-Rätsel · ' : DE ? '📖 Deutsch-Rätsel · ' : '🧩 Mathe-Rätsel · '}Klasse</div><div class="eb-seg" style="flex-wrap:wrap">` + Array.from({ length: KMAX - KMIN + 1 }, (_, i) => i + KMIN)
+                body += `<div class="eb-sub" style="margin-top:0">Klasse</div><div class="eb-seg">` + Array.from({ length: KMAX - KMIN + 1 }, (_, i) => i + KMIN)
                     .map(x => `<button class="${String(w.rrK) === String(x) ? 'eb-on' : ''}" onclick="ebWiz('rrKlasse',${x})">Kl. ${x}</button>`).join('') + `</div>
-                    <div class="eb-sub">Welche Rätsel? (mehrere = gemischt)</div><div class="eb-seg" style="flex-wrap:wrap">` + RT
-                    .map(t => `<button data-was="rrTyp" data-wert="${t.id}" class="${(w.rrTyp || []).indexOf(t.id) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('rrTyp','${t.id}')">${t.icon} ${t.name}</button>`).join('') + `</div>
+                    <div class="eb-sub">Fach</div><div class="eb-seg">` + RR_FACH
+                    .map(f => `<button class="${(w.rrFach || 'mathe') === f[0] ? 'eb-on' : ''}" onclick="ebWiz('rrFach','${f[0]}')">${f[1]}</button>`).join('') + `</div>
+                    <div class="eb-sub">Welche Rätsel? Mehrere antippen = gemischt · <b>${w.rrTyp.length || 'noch nichts'} ausgewählt</b></div><div class="eb-rliste">` + RT
+                    .map(t => { const an = w.rrTyp.indexOf(t.id) !== -1; return `<button type="button" class="${an ? 'eb-on' : ''}" aria-pressed="${an}" onclick="ebWiz('rrTyp','${t.id}')"><i>${an ? '☑' : '☐'}</i><span>${t.icon} ${t.name}</span></button>`; }).join('') + `</div>
                     <div class="eb-sub">Runden</div><div class="eb-seg">` + [1, 2, 3]
                     .map(x => `<button data-was="srRunden" data-wert="${x}" class="${w.srRunden === x ? 'eb-on' : ''}" onclick="ebWiz('srRunden',${x})">${x}×</button>`).join('') + `</div>
                     <div class="eb-sub">Bis wann?</div>` + faelligWahl() + `<div class="eb-sub">Bei Erledigung: Sterne und +5 Min. Bildschirmzeit.</div>`;
@@ -1232,7 +1229,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         if (!w) return;
         const n = document.getElementById('eb-wiz-notiz');
         if (n) w.notiz = n.value;
-        if (was === 'typ') { if (wert === 'vraetsel' || wert === 'raetsel' || wert === 'draetsel') { const nf = wert === 'vraetsel' ? 'en' : wert === 'draetsel' ? 'de' : 'mathe'; if (w.rrFach !== nf) { w.rrK = null; w.rrTyp = []; } w.rrFach = nf; wert = 'raetsel'; } w.typ = wert; if (!(istMulti(w.typ)) && w.kinder.length > 1) w.kinder = [w.kinder[0]]; }
+        if (was === 'typ') { w.typ = wert; if (!(istMulti(w.typ)) && w.kinder.length > 1) w.kinder = [w.kinder[0]]; }
         else if (was === 'kind') {
             const multi = istMulti(w.typ);
             if (!multi) w.kinder = [wert];
@@ -1263,13 +1260,11 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             return;
         }
         else if (was === 'rrKlasse') { w.rrK = wert; }
+        else if (was === 'rrFach') { if ((w.rrFach || 'mathe') !== wert) w.rrTyp = []; w.rrFach = wert; }
         else if (was === 'rrTyp') {
-            const l = Array.isArray(w.rrTyp) ? w.rrTyp.slice() : [w.rrTyp || 'luecke'];
-            const i = l.indexOf(wert);
-            if (i === -1) l.push(wert); else if (l.length > 1) l.splice(i, 1);
+            const l = (w.rrTyp || []).slice(), i = l.indexOf(wert);
+            if (i === -1) l.push(wert); else l.splice(i, 1);
             w.rrTyp = l;
-            document.querySelectorAll('#eb-modal [data-was="rrTyp"]').forEach(b => b.classList.toggle('eb-on', l.indexOf(b.getAttribute('data-wert')) !== -1));
-            return;
         }
         else if (was === 'srArt') {
             const l = Array.isArray(w.srArt) ? w.srArt.slice() : [w.srArt || 'plus'];
@@ -1322,9 +1317,10 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
                 ok++;
             });
         } else if (w.typ === 'raetsel') {
+            if (!w.rrTyp.length) { toast('Bitte mindestens ein Rätsel antippen.', 'error'); return; }
             w.kinder.forEach(k => {
                 if (!d[k] || !currentParentUser || typeof window.raetselZuweisen !== 'function') return;
-                const typ = (Array.isArray(w.rrTyp) && w.rrTyp.length ? w.rrTyp : ['luecke']).join('+');
+                const typ = w.rrTyp.join('+');
                 if (window.raetselZuweisen(k, typ, +w.rrK || 2, +w.srRunden || 1, w.faellig || '')) ok++;
             });
         } else if (w.typ === 'schriftlich') {

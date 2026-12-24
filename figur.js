@@ -11,12 +11,13 @@
     const FG_HAAR = { schwarz: ["Schwarz", "#2b2220"], braun: ["Braun", "#6b4226"], blond: ["Blond", "#f2c75c"], rot: ["Rot", "#c8572a"], grau: ["Grau", "#c4bfb8"], rosa: ["Rosa", "#f39ac0"], blau: ["Blau", "#5ab0f0"], lila: ["Lila", "#a77be0"], gruen: ["Grün", "#6cc46a"] };
     const FG_STOFF = { rot: ["Rot", "#ef5a5a"], rosa: ["Rosa", "#f59ac4"], orange: ["Orange", "#f7a04a"], gelb: ["Gelb", "#ffd34d"], gruen: ["Grün", "#5cc07a"], tuerkis: ["Türkis", "#3cc4c0"], blau: ["Blau", "#4f8ef0"], lila: ["Lila", "#9b6fe0"], weiss: ["Weiß", "#f4f1ec"], schwarz: ["Schwarz", "#3a3646"], jeans: ["Jeans", "#4b6fa8"] };
     const FG_AUGEN = { braun: ["Braun", "#5a3622"], blau: ["Blau", "#3a78c9"], gruen: ["Grün", "#3f8f4f"], grau: ["Grau", "#5d6876"] };
-    const FG_FRISUR = { kurz: "Kurz", stoppel: "Ganz kurz", lang: "Lang", pferd: "Pferde\u00ADschwanz", zoepfe: "Zöpfe", dutt: "Dutt", locken: "Locken", afro: "Afro", pony: "Bob mit Pony", scheitel: "Scheitel", igel: "Stachelig", glatze: "Halbglatze" };
-    const FG_OBEN = { tshirt: "T-Shirt", streifen: "Ringelshirt", hoodie: "Hoodie", kleid: "Kleid", latz: "Latzhose", hemd: "Hemd", polo: "Polo-Shirt", trikot: "Trikot", jacke: "Winter­jacke", raumanzug: "Raumanzug", ballkleid: "Ballkleid", held: "Helden\u00ADanzug", pirat: "Piraten\u00ADweste", koch: "Kochjacke", einhorn: "Kuschel\u00ADanzug", tutu: "Tutu", karate: "Karate\u00ADanzug" };
-    const FG_GANZ = ["kleid", "latz", "ballkleid", "raumanzug", "held", "einhorn", "tutu", "karate"];   // kein eigenes Unterteil
+    const FG_FRISUR = { kurz: "Kurz", stoppel: "Ganz kurz", lang: "Lang", pferd: "Pferde\u00ADschwanz", zoepfe: "Zöpfe", dutt: "Dutt", locken: "Locken", afro: "Afro", pony: "Bob mit Pony", scheitel: "Scheitel", igel: "Stachelig", glatze: "Halbglatze", tuch: "Kopftuch", tuchsport: "Sport-Tuch", tuchfest: "Fest\u00ADtuch" };
+    const istTuch = (f) => f === "tuch" || f === "tuchsport" || f === "tuchfest";   // ersetzt die Haare, Farbe in tuchF
+    const FG_OBEN = { tshirt: "T-Shirt", streifen: "Ringelshirt", hoodie: "Hoodie", kleid: "Kleid", latz: "Latzhose", hemd: "Hemd", polo: "Polo-Shirt", trikot: "Trikot", jacke: "Winter­jacke", raumanzug: "Raumanzug", ballkleid: "Ballkleid", held: "Helden\u00ADanzug", pirat: "Piraten\u00ADweste", koch: "Kochjacke", einhorn: "Kuschel\u00ADanzug", tutu: "Tutu", karate: "Karate\u00ADanzug", tunika: "Tunika", sportlang: "Sport\u00ADshirt lang", abaya: "Fest\u00ADkleid lang", thobe: "Langes Gewand" };
+    const FG_GANZ = ["abaya", "thobe", "kleid", "latz", "ballkleid", "raumanzug", "held", "einhorn", "tutu", "karate"];   // kein eigenes Unterteil
     const FG_UNTEN = { hose: "Hose", shorts: "Shorts", rock: "Rock", leggings: "Leggings" };
     const FG_BART = { keine: "Ohne", dreitage: "Dreitagebart", schnurr: "Schnurrbart", kinn: "Kinnbart", voll: "Vollbart" };
-    const FG_EXTRA = { keine: "Ohne", brille: "Brille", schleife: "Schleife", cap: "Cap", haarreif: "Haarreif", blume: "Blume", ohrringe: "Ohrringe", krone: "Krone", stirnband: "Stirnband", muetze: "Mütze", helm: "Helm", tiara: "Tiara", maske: "Helden\u00ADmaske", piratenhut: "Piraten\u00ADhut", kochmuetze: "Kochmütze", kapuze: "Einhorn", sonnenbrille: "Sonnen\u00ADbrille", kopfhoerer: "Kopfhörer", hasenohren: "Hasen\u00ADohren" };
+    const FG_EXTRA = { keine: "Ohne", brille: "Brille", schleife: "Schleife", cap: "Cap", haarreif: "Haarreif", blume: "Blume", ohrringe: "Ohrringe", krone: "Krone", stirnband: "Stirnband", muetze: "Mütze", helm: "Helm", tiara: "Tiara", maske: "Helden\u00ADmaske", piratenhut: "Piraten\u00ADhut", kochmuetze: "Kochmütze", kapuze: "Einhorn", sonnenbrille: "Sonnen\u00ADbrille", kopfhoerer: "Kopfhörer", hasenohren: "Hasen\u00ADohren", takke: "Takke" };
     const FG_SCHUH = { sneaker: "Sneaker", stutzen: "Fußball", stiefel: "Stiefel", glitzer: "Glitzer", ballett: "Ballett", barfuss: "Barfuß" };
     const FG_OL = `stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
     const fgF = (tab, id, def) => (tab[id] || tab[def])[1];
@@ -44,9 +45,9 @@
         L = L || {}; Z = Z || {}; emo = emo || "froh";
         const h = fgF(FG_HAUT, L.haut, "hell"), H = fgF(FG_HAAR, L.haar, "braun"), H2 = fgF(FG_HAAR, L.haar2, "rosa"), au = fgF(FG_AUGEN, L.augen, "braun"), faerb = L.faerb || "ganz";
         const ob = fgF(FG_STOFF, L.obenF, "blau"), un = fgF(FG_STOFF, L.untenF, "jeans"), sch = fgF(FG_STOFF, L.schuhe, "rot");
-        const fr = L.frisur || "kurz", oben = L.oben || "tshirt", ex = L.extra || "keine", bart = L.bart || "keine";
+        const fr = L.frisur || "kurz", oben = L.oben || "tshirt", ex = istTuch(L.frisur) && L.extra === "ohrringe" ? "keine" : L.extra || "keine", bart = L.bart || "keine";
         const schuhT = L.schuh || "sneaker", schal = ob === "#ef5a5a" ? "#ffd34d" : "#ef5a5a";
-        const unten = ["kleid", "ballkleid", "tutu"].includes(oben) ? "kleid" : FG_GANZ.includes(oben) ? "latz" : (L.unten || "hose");
+        const unten = ["kleid", "ballkleid", "tutu", "abaya", "thobe"].includes(oben) ? "kleid" : FG_GANZ.includes(oben) ? "latz" : (L.unten || "hose");
         const m = L.typ === "m" || (!L.typ && bart !== "keine"), sitz = !!L.sitz && !L.liegt, erw = !!L.erw;
         const dunkelHaar = fqHex(H).reduce((a, b) => a + b, 0) < 200;
         // Haarfarbe: ganz, Ombré oder Regenbogen
@@ -122,6 +123,12 @@
             kb = fqF("M35 170 H85 V188 Q73 192 61 186 H59 Q47 192 35 188Z", ob) + fqF("M40 123 Q60 117 80 123 Q87 150 87 178 Q60 185 33 178 Q33 150 40 123Z", ob, { in: `<path d="M33 168 H87" stroke="#4f8ef0" stroke-width="7"/>` })
                 + `<rect x="45" y="138" width="30" height="21" rx="5" fill="#c9ced8" ${FQ_O(2.2)}/><circle cx="52" cy="145" r="2.800" fill="#ef5a5a" ${FQ_O(1.2)}/><circle cx="60" cy="145" r="2.800" fill="#ffd34d" ${FQ_O(1.2)}/><circle cx="68" cy="145" r="2.800" fill="#5cc07a" ${FQ_O(1.2)}/><path d="M50 153 H70" stroke="#4f8ef0" stroke-width="3" stroke-linecap="round"/>`
                 + fqG("M42 119 Q60 112 78 119 L79 128 Q60 135 41 128Z", "#c9ced8", 2.4);
+        } else if (oben === "abaya" || oben === "thobe") {
+            const D = sitz ? "M43 123 Q60 117 77 123 L82 150 Q99 164 103 190 Q60 204 17 190 Q21 164 38 150Z" : "M43 123 Q60 117 77 123 Q84 152 95 216 Q60 228 25 216 Q36 152 43 123Z", u = sitz ? 190 : 216, gold = "#ffd34d";
+            if (oben === "abaya") kb = fqF(D, ob, { in: `<path d="M50 150 L${sitz ? 40 : 42} ${u + 8} M70 150 L${sitz ? 80 : 78} ${u + 8}" stroke="${fqDk(ob, 0.35)}" stroke-width="2.200" opacity=".5"/><path d="M60 120 V${u + 10}" stroke="${gold}" stroke-width="9"/><path d="M60 122 V${u + 10}" stroke="${ob}" stroke-width="3" stroke-dasharray="4 5"/><path d="M12 ${u - 5} Q60 ${u + 8} 108 ${u - 5}" stroke="${gold}" stroke-width="4.500" fill="none"/><path d="M12 ${u - 12} Q60 ${u + 1} 108 ${u - 12}" stroke="${gold}" stroke-width="1.800" fill="none"/>` })
+                + [[46, 172], [74, 172], [42, 192], [78, 192]].filter(p => p[1] < u - 14).map(([x, y]) => `<path d="M${x} ${y - 5} l1.500 3.500 3.500 1.500 -3.500 1.500 -1.500 3.500 -1.500 -3.500 -3.500 -1.500 3.500 -1.500Z" fill="${gold}"/>`).join("");
+            else kb = fqF(D, ob, { in: `<path d="M48 156 L${sitz ? 38 : 41} ${u + 8} M72 156 L${sitz ? 82 : 79} ${u + 8}" stroke="${fqDk(ob, 0.3)}" stroke-width="2.200" opacity=".45"/><path d="M60 160 V${u + 8}" stroke="${fqDk(ob, 0.3)}" stroke-width="1.800" opacity=".35"/>` })
+                + fqG("M55 124 H65 V158 L60 163 L55 158Z", fqDk(ob, 0.07), 2) + [134, 143, 152].map(y => `<circle cx="60" cy="${y}" r="1.900" fill="${gold}" ${FQ_O(1)}/>`).join("") + fqG("M47 119 Q60 114 73 119 L72 127 Q60 132 48 127Z", ob, 2.4) + `<path d="M69 142 h9 v8 q-4.500 3 -9 0Z" fill="none" ${FQ_O(1.500)} opacity=".6"/>`;
         } else if (oben === "latz") {
             const hemdF = "#fff6e6";
             kb = fqF(RUMPF, hemdF, { in: `<path d="M34 134 H86 M34 146 H86" stroke="${fqHl(ob, 0.45)}" stroke-width="5"/>` })
@@ -135,7 +142,9 @@
             const streif = oben === "streifen" ? `<path d="M30 134 Q60 140 90 134 M30 148 Q60 154 90 148 M30 162 Q60 168 90 162" stroke="#fff" stroke-width="6.5" fill="none" opacity=".9"/>` : "";
             const rock = unten === "rock" ? fqF(sitz ? "M38 166 Q60 172 82 166 Q97 172 99 182 Q60 194 21 182 Q23 172 38 166Z" : "M38 168 Q60 174 82 168 L95 198 Q60 210 25 198Z", un, { in: `<path d="M48 172 L42 204 M60 174 V206 M72 172 L78 204" stroke="${fqDk(un, 0.3)}" stroke-width="2.2" opacity=".5"/>` }) : "";
             kb += rock + fqF(unten === "rock" ? "M42 123 Q60 117 78 123 Q82 146 83 171 Q60 178 37 171 Q38 146 42 123Z" : RUMPF, ob, { in: streif + falte });
-            if (oben === "hoodie") kb += fqG("M45 160 H75 L79 174 Q60 178 41 174Z", fqHl(ob, 0.14), 2.2) + fqG("M43 124 Q60 146 77 124 Q70 116 60 118 Q50 116 43 124Z", fqDk(ob, 0.18), 2.4) + `<path d="M53 132 V146 M67 132 V144" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="53" cy="148" r="2" fill="#fff"/><circle cx="67" cy="146" r="2" fill="#fff"/>`;
+            if (oben === "tunika") kb += fqF(sitz ? "M42 123 Q60 117 78 123 Q84 150 92 184 Q60 194 28 184 Q36 150 42 123Z" : "M42 123 Q60 117 78 123 Q84 152 92 197 Q60 206 28 197 Q36 152 42 123Z", ob, { in: `<path d="M44 160 L38 206 M76 160 L82 206" stroke="${fqDk(ob, 0.3)}" stroke-width="2" opacity=".45"/>` + [[46, 150], [74, 150], [60, 164], [44, 174], [76, 174], [60, 184]].map(([x, y]) => [0, 90, 180, 270].map(a => `<circle cx="${x + 3 * Math.cos(a * Math.PI / 180)}" cy="${y + 3 * Math.sin(a * Math.PI / 180)}" r="2.400" fill="#fff" opacity=".9"/>`).join("") + `<circle cx="${x}" cy="${y}" r="1.700" fill="#ffd34d"/>`).join("") + `<path d="M20 ${sitz ? 180 : 193} Q60 ${sitz ? 191 : 203} 100 ${sitz ? 180 : 193}" stroke="#fff" stroke-width="3.400" fill="none" opacity=".9"/>` });
+            else if (oben === "sportlang") kb += fqF(sitz ? "M42 123 Q60 117 78 123 Q84 150 88 183 Q60 191 32 183 Q36 150 42 123Z" : "M42 123 Q60 117 78 123 Q84 150 88 190 Q60 198 32 190 Q36 150 42 123Z", ob, { in: `<path d="M40 120 Q34 156 34 200 M80 120 Q86 156 86 200" stroke="#fff" stroke-width="5" fill="none"/>` }) + `<path d="M62 142 L50 160 H58 L55 174 L70 155 H62Z" fill="#fff" ${FQ_O(1.800)}/>`;
+            else if (oben === "hoodie") kb += fqG("M45 160 H75 L79 174 Q60 178 41 174Z", fqHl(ob, 0.14), 2.2) + fqG("M43 124 Q60 146 77 124 Q70 116 60 118 Q50 116 43 124Z", fqDk(ob, 0.18), 2.4) + `<path d="M53 132 V146 M67 132 V144" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="53" cy="148" r="2" fill="#fff"/><circle cx="67" cy="146" r="2" fill="#fff"/>`;
             else if (oben === "hemd") kb += `<path d="M60 132 V180" ${FQ_O(1.8)} opacity=".6"/>${[142, 154, 166].map(y => `<circle cx="60" cy="${y}" r="2.1" fill="#fffaf0" ${FQ_O(1)}/>`).join("")}<path d="M66 142 H77 V153 Q71.500 156 66 153Z" fill="${fqHl(ob, 0.2)}" ${FQ_O(1.6)}/>` + fqG("M46 121 L60 132 L50 141Z", "#fffaf0", 2.2) + fqG("M74 121 L60 132 L70 141Z", "#fffaf0", 2.2);
             else if (oben === "polo") kb += `<path d="M60 131 V148" ${FQ_O(4.500)} opacity=".25"/><circle cx="60" cy="139" r="1.7" fill="#fff"/><circle cx="60" cy="146" r="1.7" fill="#fff"/>` + fqG("M46 121 L60 131 L51 139Z", fqHl(ob, 0.3), 2.2) + fqG("M74 121 L60 131 L69 139Z", fqHl(ob, 0.3), 2.2);
             else if (oben === "trikot") kb += `<path d="M39 128 Q36 150 37 178 M81 128 Q84 150 83 178" stroke="#fff" stroke-width="4" fill="none" opacity=".9"/><text x="60" y="166" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="25" fill="#fff" stroke="${K}" stroke-width="3" paint-order="stroke" stroke-linejoin="round">10</text>` + fqG("M47 121 L60 137 L73 121 L68 118 L60 128 L52 118Z", "#ffffff", 2);
@@ -151,7 +160,7 @@
         const hals = fqG("M53 110 H67 V125 Q60 130 53 125Z", fqDk(h, 0.1), 2.4);
 
         // ---------- Arme ----------
-        const lange = ["hoodie", "jacke", "raumanzug", "held", "pirat", "koch", "einhorn", "karate"].includes(oben), langF = oben === "pirat" ? "#fffaf0" : ob, handF = oben === "jacke" || oben === "held" ? schal : oben === "raumanzug" ? "#f7a04a" : oben === "ballkleid" ? "#fffaf0" : h, haut2 = oben === "ballkleid" ? "#fffaf0" : h, armF = oben === "latz" ? "#fff6e6" : oben === "pirat" ? "#fffaf0" : ob;
+        const lange = ["tunika", "sportlang", "abaya", "thobe", "hoodie", "jacke", "raumanzug", "held", "pirat", "koch", "einhorn", "karate"].includes(oben), langF = oben === "pirat" ? "#fffaf0" : ob, handF = oben === "jacke" || oben === "held" ? schal : oben === "raumanzug" ? "#f7a04a" : oben === "ballkleid" ? "#fffaf0" : h, haut2 = oben === "ballkleid" ? "#fffaf0" : h, armF = oben === "latz" ? "#fff6e6" : oben === "pirat" ? "#fffaf0" : ob;
         const armelStreif = (d) => oben === "streifen" ? d : "";
         const hand = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s} 1)">${fqF("M-6 -5 Q-7 6 0 8 Q8 8 7 -1 Q6 -7 0 -7 Q-5 -7 -6 -5Z", handF, { w: 2.5 })}${fqG("M-5 -4 Q-11 -3 -10 2 Q-8 5 -4 1Z", handF, 2.2)}</g>`;
         const aermel = (a) => { const X = v => 60 + a * v;
@@ -173,7 +182,7 @@
         // ---------- Kopf ----------
         const KD = "M60 28 C92 28 109 48 109 76 C109 103 88 119 60 119 C32 119 11 103 11 76 C11 48 28 28 60 28Z";
         const ohr = (a) => `<g transform="translate(${60 + a * 49} 82) scale(${a} 1)">${fqG("M-4 -9 Q9 -12 9 0 Q8 11 -4 9Z", h, 2.6)}<path d="M0 -3 Q5 -3 3 4" stroke="${fqDk(h, 0.35)}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`;
-        let ko = ohr(-1) + ohr(1) + fqF(KD, h, { x: -3, y: -4, t: 0.12 });
+        let ko = (istTuch(fr) ? "" : ohr(-1) + ohr(1)) + fqF(KD, h, { x: -3, y: -4, t: 0.12 });
         if (!m) ko += `<ellipse cx="28" cy="97" rx="9" ry="5.500" fill="#ff7f97" opacity=".42"/><ellipse cx="92" cy="97" rx="9" ry="5.500" fill="#ff7f97" opacity=".42"/><path d="M24 96 l3 -3 M29 97 l3 -3 M88 97 l3 -3 M93 97 l3 -3" stroke="#fff" stroke-width="1.6" opacity=".6" stroke-linecap="round"/>`;
         if (L.sommer || (m && !erw && L.haar === "rot")) ko += [[29, 93], [34, 97], [26, 99], [91, 93], [86, 97], [94, 99]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.500" fill="${fqDk(h, 0.35)}" opacity=".75"/>`).join("");
         if (erw && L.haar === "grau") ko += `<path d="M27 88 q-4 2 -5 5 M93 88 q4 2 5 5" stroke="${fqDk(h, 0.35)}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
@@ -262,6 +271,26 @@
             hv = `<path d="M12 78 Q6 26 60 22 Q114 26 108 78 Q104 66 100 60 Q94 64 90 54 Q82 60 76 50 Q68 58 60 49 Q52 58 44 50 Q38 60 30 54 Q26 64 20 60 Q16 66 12 78Z" fill="${hf}"/><path d="M12 78 Q16 66 20 60 Q26 64 30 54 Q38 60 44 50 Q52 58 60 49 Q68 58 76 50 Q82 60 90 54 Q94 64 100 60 Q104 66 108 78" fill="none" ${FQ_O()}/>` + [[30, 28], [50, 16], [72, 18], [90, 32], [40, 38], [62, 34], [80, 40], [16, 44], [104, 48]].map(([x, y]) => `<path d="M${x - 5} ${y + 2} q3 -6 8 -2" stroke="${fqHl(H, 0.22)}" stroke-width="2.200" fill="none" stroke-linecap="round" opacity=".8"/>`).join("") + (faerb === "straehnen" ? `<path d="M40 22 q-8 10 -10 24 M78 20 q8 12 10 24" stroke="${H2}" stroke-width="6" fill="none" stroke-linecap="round"/>` : "");
         }
 
+        // ---------- Kopftuch (statt Haaren, eigene Farbe tuchF) ----------
+        if (istTuch(fr)) {
+            const tu = fgF(FG_STOFF, L.tuchF, "rosa"), fest = fr === "tuchfest", sport = fr === "tuchsport", hellT = fqHex(tu).every(v => v > 200);
+            const fal = (d, w) => `<path d="${d}" stroke="${fqDk(tu, hellT ? 0.22 : 0.32)}" stroke-width="${w || 2.200}" fill="none" stroke-linecap="round" opacity=".6"/>`;
+            const LOCH = sport ? "M60 42 C36 42 21 58 21 83 C21 104 38 117 60 117 C82 117 99 104 99 83 C99 58 84 42 60 42Z" : "M60 43 C37 43 20 58 20 84 C20 106 40 118 60 118 C80 118 100 106 100 84 C100 58 83 43 60 43Z";
+            const AUSSEN = sport ? "M60 19 C98 19 114 46 111 82 C109 108 90 124 60 125 C30 124 11 108 9 82 C6 46 22 19 60 19Z" : "M60 14 C102 14 119 46 115 84 C113 112 92 130 60 131 C28 130 7 112 5 84 C1 46 18 14 60 14Z";
+            const punkte = fest ? [[60, 25], [40, 29], [80, 29], [24, 42], [96, 42], [13, 60], [107, 60], [11, 82], [109, 82], [14, 102], [106, 102]].map(([x, y]) => `<path d="M${x} ${y - 3.400} l1 2.400 2.400 1 -2.400 1 -1 2.400 -1 -2.400 -2.400 -1 2.400 -1Z" fill="#ffd34d"/>`).join("") : "";
+            hh = "";
+            if (sport) {
+                lh = fqF("M32 106 Q60 128 88 106 L92 131 Q60 145 28 131Z", tu) + `<path d="M30 126 Q60 139 90 126" stroke="#fff" stroke-width="2.600" fill="none" opacity=".85"/>`;
+                hv = `<path fill-rule="evenodd" d="${AUSSEN} ${LOCH}" fill="${tu}" ${FQ_O()}/><path d="M104 56 Q108 72 104 94" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M16 56 Q12 72 16 94" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>` + `<path d="${LOCH}" fill="none" stroke="${fqDk(tu, 0.25)}" stroke-width="2" transform="translate(60 80) scale(1.060) translate(-60 -80)" opacity=".55"/>` + `<path d="M30 38 Q42 26 60 25" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".45"/>` + `<path d="M56 30.500 L62 30.500 L60 34 L66 34 L56 41 L58 36 L53 36Z" fill="#fff"/>`;
+            } else {
+                lh = fqF("M22 104 Q60 130 98 104 Q110 122 104 142 Q82 162 54 158 Q24 152 16 138 Q12 118 22 104Z", tu, { in: fal("M28 122 Q58 150 100 130") + fal("M24 134 Q54 158 92 148") + fal("M40 124 Q64 140 98 118") + (fest ? `<path d="M15 137 Q26 151 54 155 Q82 158 104 139" stroke="#ffd34d" stroke-width="3.400" fill="none"/>` : "") })
+                    + fqF("M80 126 Q98 120 103 132 Q106 156 100 180 Q90 186 80 180 Q84 154 80 126Z", tu, { in: fal("M91 130 Q95 156 90 184") + (fest ? `<path d="M80 176 Q90 182 101 176" stroke="#ffd34d" stroke-width="3.400" fill="none"/>` : "") });
+                hv = `<path fill-rule="evenodd" d="${AUSSEN} ${LOCH}" fill="${tu}" ${FQ_O()}/>` + `<path d="${LOCH}" fill="none" stroke="${fest ? "#ffd34d" : fqHl(tu, 0.45)}" stroke-width="4" transform="translate(60 81) scale(1.045) translate(-60 -81)"/><path d="${LOCH}" fill="none" ${FQ_O(2.400)}/>`
+                    + fal("M20 46 Q34 26 62 23") + fal("M12 66 Q12 98 32 116") + fal("M108 66 Q109 98 88 117") + fal("M76 23 Q98 30 106 50") + punkte + `<path d="M26 36 Q38 24 54 21" stroke="#fff" stroke-width="4.500" fill="none" stroke-linecap="round" opacity=".5"/>`
+                    + (fest ? `<g transform="translate(83 125)"><circle r="6" fill="#ffd34d" ${FQ_O(2)}/><circle r="2.400" fill="#7cd3f5"/></g>` : `<circle cx="83" cy="125" r="3.400" fill="#fffaf0" ${FQ_O(1.800)}/>`);
+            }
+        }
+
         // ---------- Extras ----------
         const EX = {
             brille: `<g fill="#ffffff30" ${FQ_O(3)}><circle cx="40" cy="83" r="15"/><circle cx="80" cy="83" r="15"/></g><path d="M55 82 Q60 78 65 82 M25 81 L14 78 M95 81 L106 78" fill="none" ${FQ_O(3)}/><path d="M32 76 l5 -4 M72 76 l5 -4" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".9"/>`,
@@ -281,6 +310,7 @@
             sonnenbrille: `<path d="M22 72 H56 Q57 97 40 97 Q22 97 22 72Z M64 72 H98 Q98 97 80 97 Q63 97 64 72Z" fill="#2b2733" ${FQ_O(2.8)}/><path d="M54 74 H66 M22 74 L12 77 M98 74 L108 77" ${FQ_O(3.4)}/><path d="M29 78 l8 0 M71 78 l8 0 M28 84 l4 0 M70 84 l4 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,
             kopfhoerer: `<path d="M8 78 Q4 16 60 14 Q116 16 112 78" fill="none" stroke="${K}" stroke-width="12" stroke-linecap="round"/><path d="M8 78 Q4 16 60 14 Q116 16 112 78" fill="none" stroke="${ob}" stroke-width="6.600" stroke-linecap="round"/>${[-1, 1].map(a => `<rect x="${60 + a * 52 - 9}" y="66" width="18" height="32" rx="8" fill="${ob}" ${FQ_O(2.6)}/><rect x="${60 + a * 47 - 4}" y="70" width="8" height="24" rx="4" fill="#3a3646"/>`).join("")}`,
             hasenohren: [-1, 1].map(a => `<g transform="translate(${60 + a * 22} 26) rotate(${a * 12})">${fqF("M-10 4 Q-15 -40 0 -46 Q15 -40 10 4Z", "#fffaf0")}<path d="M-4.500 0 Q-7 -30 0 -36 Q7 -30 4.500 0Z" fill="#f7a8c0"/></g>`).join("") + `<path d="M13 58 Q22 24 60 23 Q98 24 107 58" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M13 58 Q22 24 60 23 Q98 24 107 58" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>`,
+            takke: fqF("M17 47 Q17 13 60 12 Q103 13 103 47 Q60 32 17 47Z", "#fffaf0", { in: `<path d="M14 34 Q60 16 106 34" stroke="${ob === "#f4f1ec" ? "#3cc4c0" : ob}" stroke-width="4" fill="none" stroke-dasharray="5 4"/><path d="M34 16 Q30 26 30 40 M60 12 V36 M86 16 Q90 26 90 40" stroke="#cfc4ae" stroke-width="1.800" fill="none"/>` }) + `<path d="M19 43 Q60 28 101 43" stroke="${ob === "#f4f1ec" ? "#3cc4c0" : ob}" stroke-width="2.600" fill="none"/>`,
             krone: fqF("M30 32 L28 4 L43 17 L60 -2 L77 17 L92 4 L90 32 Q60 24 30 32Z", "#ffd34d") + `<circle cx="28" cy="4" r="3.500" fill="#ffd34d" ${FQ_O(2)}/><circle cx="60" cy="-3" r="3.500" fill="#ffd34d" ${FQ_O(2)}/><circle cx="92" cy="4" r="3.500" fill="#ffd34d" ${FQ_O(2)}/><circle cx="60" cy="19" r="4" fill="#ef5a7a" ${FQ_O(1.8)}/><circle cx="42" cy="23" r="3" fill="#5ab0f0" ${FQ_O(1.6)}/><circle cx="78" cy="23" r="3" fill="#5ab0f0" ${FQ_O(1.6)}/>`
         };
         let extra = EX[ex] || "";
@@ -313,15 +343,15 @@
 
     // Typ der Figur: Mädchen/Frau ("w") oder Junge/Mann ("m") – je eigene Sachen
     const FG_ERLAUBT = {
-        m: { oben: ["tshirt", "streifen", "hoodie", "hemd", "polo", "latz", "trikot", "jacke", "raumanzug", "held", "pirat", "koch", "einhorn", "karate"], unten: ["hose", "shorts"], frisur: ["kurz", "stoppel", "scheitel", "igel", "afro"], extra: ["keine", "brille", "cap", "krone", "stirnband", "muetze", "helm", "maske", "piratenhut", "kochmuetze", "kapuze", "sonnenbrille", "kopfhoerer", "hasenohren"], schuh: ["sneaker", "stutzen", "stiefel", "barfuss"], bart: null },
-        w: { oben: ["tshirt", "streifen", "hoodie", "kleid", "latz", "trikot", "jacke", "raumanzug", "ballkleid", "held", "pirat", "koch", "einhorn", "karate", "tutu"], unten: ["hose", "shorts", "rock", "leggings"], frisur: ["kurz", "lang", "pferd", "zoepfe", "dutt", "locken", "afro", "pony"], extra: ["keine", "brille", "cap", "schleife", "haarreif", "blume", "ohrringe", "krone", "stirnband", "muetze", "helm", "tiara", "maske", "piratenhut", "kochmuetze", "kapuze", "sonnenbrille", "kopfhoerer", "hasenohren"], schuh: ["sneaker", "stutzen", "stiefel", "glitzer", "ballett", "barfuss"], bart: ["keine"] }
+        m: { oben: ["thobe", "tshirt", "streifen", "hoodie", "hemd", "polo", "latz", "trikot", "jacke", "raumanzug", "held", "pirat", "koch", "einhorn", "karate"], unten: ["hose", "shorts"], frisur: ["kurz", "stoppel", "scheitel", "igel", "afro"], extra: ["keine", "brille", "cap", "krone", "stirnband", "muetze", "helm", "maske", "piratenhut", "kochmuetze", "kapuze", "sonnenbrille", "kopfhoerer", "hasenohren", "takke"], schuh: ["sneaker", "stutzen", "stiefel", "barfuss"], bart: null },
+        w: { oben: ["tshirt", "streifen", "hoodie", "kleid", "latz", "trikot", "jacke", "raumanzug", "ballkleid", "held", "pirat", "koch", "einhorn", "karate", "tutu", "tunika", "sportlang", "abaya"], unten: ["hose", "shorts", "rock", "leggings"], frisur: ["kurz", "lang", "pferd", "zoepfe", "dutt", "locken", "afro", "pony", "tuch", "tuchsport", "tuchfest"], extra: ["keine", "brille", "cap", "schleife", "haarreif", "blume", "ohrringe", "krone", "stirnband", "muetze", "helm", "tiara", "maske", "piratenhut", "kochmuetze", "kapuze", "sonnenbrille", "kopfhoerer", "hasenohren"], schuh: ["sneaker", "stutzen", "stiefel", "glitzer", "ballett", "barfuss"], bart: ["keine"] }
     };
     const FG_STANDARD = { m: { schuh: "sneaker", oben: "tshirt", unten: "hose", frisur: "kurz", extra: "keine", bart: "keine" }, w: { schuh: "sneaker", oben: "tshirt", unten: "hose", frisur: "lang", extra: "keine", bart: "keine" } };
     function typVon(L) {
         L = L || {};
         if (L.typ === "m" || L.typ === "w") return L.typ;
         if (L.bart && L.bart !== "keine") return "m";
-        return (["stoppel", "scheitel", "igel", "glatze", "kurz"].includes(L.frisur) && !["kleid", "ballkleid", "tutu"].includes(L.oben) && !["rock", "leggings"].includes(L.unten) && !["schleife", "haarreif", "blume", "ohrringe", "tiara"].includes(L.extra)) ? "m" : "w";
+        return (["stoppel", "scheitel", "igel", "glatze", "kurz"].includes(L.frisur) && !["kleid", "ballkleid", "tutu", "abaya", "tunika"].includes(L.oben) && !["rock", "leggings"].includes(L.unten) && !["schleife", "haarreif", "blume", "ohrringe", "tiara"].includes(L.extra)) ? "m" : "w";
     }
     // Passt alles zum Typ? Sonst ersetzen (z. B. Kleid → T-Shirt beim Mann)
     function passend(L) {
@@ -346,17 +376,21 @@
         { id: "einhorn", icon: "🦄", name: "Einhorn", preis: 220, figur: { typ: "w", haut: "hell", haar: "rot", frisur: "kurz", augen: "gruen" }, kleid: { oben: "einhorn", obenF: "rosa", schuh: "sneaker", schuhe: "weiss", extra: "kapuze" } },
         { id: "ballett", icon: "🩰", name: "Ballett", preis: 190, typ: "w", figur: { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "zoepfe", augen: "braun" }, kleid: { oben: "tutu", obenF: "rosa", schuh: "ballett", schuhe: "rosa", extra: "blume" } },
         { id: "koch", icon: "🧑‍🍳", name: "Koch", preis: 150, figur: { typ: "w", haut: "mittel", haar: "blond", frisur: "zoepfe", augen: "blau" }, kleid: { oben: "koch", obenF: "weiss", unten: "hose", untenF: "schwarz", schuh: "sneaker", schuhe: "rot", extra: "kochmuetze" } },
-        { id: "karate", icon: "🥋", name: "Karate", preis: 150, figur: { typ: "m", haut: "hell", haar: "schwarz", frisur: "kurz", augen: "braun" }, kleid: { oben: "karate", obenF: "weiss", schuh: "barfuss", schuhe: "rot", extra: "stirnband" } }
+        { id: "karate", icon: "🥋", name: "Karate", preis: 150, figur: { typ: "m", haut: "hell", haar: "schwarz", frisur: "kurz", augen: "braun" }, kleid: { oben: "karate", obenF: "weiss", schuh: "barfuss", schuhe: "rot", extra: "stirnband" } },
+        { id: "kopftuch", icon: "🧕", name: "Tunika mit Tuch", preis: 100, typ: "w", figur: { typ: "w", haut: "mittel", haar: "braun", augen: "braun" }, kleid: { frisur: "tuch", tuchF: "rosa", oben: "tunika", obenF: "lila", unten: "hose", untenF: "jeans", schuh: "sneaker", schuhe: "weiss", extra: "keine" } },
+        { id: "sporttuch", icon: "🏃‍♀️", name: "Sport mit Tuch", preis: 100, typ: "w", figur: { typ: "w", haut: "oliv", haar: "schwarz", augen: "gruen" }, kleid: { frisur: "tuchsport", tuchF: "schwarz", oben: "sportlang", obenF: "tuerkis", unten: "hose", untenF: "schwarz", schuh: "sneaker", schuhe: "rosa", extra: "keine" } },
+        { id: "bayram_w", icon: "🌙", name: "Bayram", preis: 200, typ: "w", figur: { typ: "w", haut: "braun", haar: "schwarz", augen: "braun" }, kleid: { frisur: "tuchfest", tuchF: "weiss", oben: "abaya", obenF: "tuerkis", schuh: "glitzer", schuhe: "gelb", extra: "keine" } },
+        { id: "bayram_m", icon: "🌙", name: "Bayram", preis: 130, typ: "m", figur: { typ: "m", haut: "mittel", haar: "schwarz", frisur: "kurz", augen: "braun" }, kleid: { oben: "thobe", obenF: "weiss", schuh: "sneaker", schuhe: "schwarz", extra: "takke" } }
     ];
-    const GRATIS = ["oben:tshirt", "oben:kleid", "oben:hoodie", "unten:hose", "frisur:kurz", "frisur:stoppel", "frisur:zoepfe", "frisur:lang", "extra:keine", "extra:schleife", "bart:keine", "schuh:sneaker", "haar:schwarz", "haar:braun", "haar:blond", "haar:rot", "stoff:rot", "stoff:rosa", "stoff:blau", "stoff:gruen", "stoff:weiss", "stoff:jeans", "stoff:schwarz"];
-    const PREISE = { "oben:trikot": 40, "oben:latz": 40, "oben:jacke": 60, "oben:raumanzug": 60, "oben:ballkleid": 150, "oben:held": 70, "oben:pirat": 50, "oben:koch": 40, "oben:einhorn": 80, "oben:tutu": 60, "oben:karate": 40, "extra:maske": 20, "extra:piratenhut": 40, "extra:kapuze": 60, "extra:kopfhoerer": 50, "schuh:barfuss": 10, "extra:helm": 30, "extra:krone": 40, "extra:tiara": 60, "extra:brille": 20, "extra:stirnband": 20, "extra:blume": 20, "extra:haarreif": 20, "extra:ohrringe": 20, "schuh:stiefel": 30, "schuh:stutzen": 30, "schuh:glitzer": 60 };
+    const GRATIS = ["frisur:tuch", "frisur:tuchsport", "oben:tshirt", "oben:kleid", "oben:hoodie", "unten:hose", "frisur:kurz", "frisur:stoppel", "frisur:zoepfe", "frisur:lang", "extra:keine", "extra:schleife", "bart:keine", "schuh:sneaker", "haar:schwarz", "haar:braun", "haar:blond", "haar:rot", "stoff:rot", "stoff:rosa", "stoff:blau", "stoff:gruen", "stoff:weiss", "stoff:jeans", "stoff:schwarz"];
+    const PREISE = { "frisur:tuchfest": 40, "oben:tunika": 50, "oben:sportlang": 40, "oben:abaya": 90, "oben:thobe": 60, "extra:takke": 30, "oben:trikot": 40, "oben:latz": 40, "oben:jacke": 60, "oben:raumanzug": 60, "oben:ballkleid": 150, "oben:held": 70, "oben:pirat": 50, "oben:koch": 40, "oben:einhorn": 80, "oben:tutu": 60, "oben:karate": 40, "extra:maske": 20, "extra:piratenhut": 40, "extra:kapuze": 60, "extra:kopfhoerer": 50, "schuh:barfuss": 10, "extra:helm": 30, "extra:krone": 40, "extra:tiara": 60, "extra:brille": 20, "extra:stirnband": 20, "extra:blume": 20, "extra:haarreif": 20, "extra:ohrringe": 20, "schuh:stiefel": 30, "schuh:stutzen": 30, "schuh:glitzer": 60 };
     const PREIS_ART = { frisur: 30, oben: 30, unten: 30, extra: 30, schuh: 30, bart: 20, haar: 20, stoff: 15 };
-    const teilId = (key, v) => key === "obenF" || key === "untenF" || key === "schuhe" ? "stoff:" + v : key + ":" + v;
+    const teilId = (key, v) => key === "obenF" || key === "untenF" || key === "schuhe" || key === "tuchF" ? "stoff:" + v : key + ":" + v;
     const teilPreis = (id) => GRATIS.includes(id) || !PREIS_ART[id.split(":")[0]] ? 0 : (PREISE[id] || PREIS_ART[id.split(":")[0]]);
     // Alle kostenpflichtigen Teile, die ein Aussehen wirklich zeigt
     function teile(L) {
         const ganzT = FG_GANZ.includes(L.oben);
-        return [...new Set(["frisur", "haar", "oben", "obenF", "unten", "untenF", "schuh", "schuhe", "extra", "bart"].filter(k => L[k] && !(ganzT && k.startsWith("unten"))).map(k => teilId(k, L[k])))].filter(id => teilPreis(id) > 0);
+        return [...new Set(["frisur", "haar", "tuchF", "oben", "obenF", "unten", "untenF", "schuh", "schuhe", "extra", "bart"].filter(k => L[k] && !(ganzT && k.startsWith("unten")) && !(k === (istTuch(L.frisur) ? "haar" : "tuchF"))).map(k => teilId(k, L[k])))].filter(id => teilPreis(id) > 0);
     }
     const aktiv = () => (typeof currentPlayer !== "undefined" && currentPlayer) || null;
     function schrank(p) { if (!p) return []; if (!Array.isArray(p.kleider)) p.kleider = p.figur ? teile(p.figur) : []; return p.kleider; }
@@ -375,7 +409,7 @@
         // nur = Prüfung „gehört mir“: Zufall würfelt dann nur eigene Sachen
         const darf = (key, l) => (Array.isArray(l) ? l : Object.keys(l)).filter(v => !nur || nur(teilId(key, v))), E = {}, ST = darf("obenF", FG_STOFF);
         for (const k of ["oben", "unten", "frisur", "extra", "schuh"]) E[k] = darf(k, E0[k]);
-        const L = { typ: t, haut: rnd(FG_HAUT), haar: rnd(["schwarz", "braun", "blond", "rot", "braun", "schwarz"]), frisur: rnd(E.frisur), augen: rnd(FG_AUGEN), obenF: rnd(ST), untenF: rnd(ST), schuhe: rnd(ST), schuh: rnd(E.schuh) };
+        const L = { typ: t, haut: rnd(FG_HAUT), haar: rnd(["schwarz", "braun", "blond", "rot", "braun", "schwarz"]), frisur: rnd(E.frisur.filter(f => !istTuch(f))), augen: rnd(FG_AUGEN), obenF: rnd(ST), untenF: rnd(ST), schuhe: rnd(ST), schuh: rnd(E.schuh) };
         L.oben = rnd(E.oben); L.unten = rnd(E.unten); L.extra = Math.random() < 0.5 ? "keine" : rnd(E.extra);
         if (t === "m") L.bart = Math.random() < 0.7 ? "keine" : rnd(darf("bart", FG_BART));
         return L;
@@ -443,7 +477,7 @@
     }
     const TABS = [
         ["set", "🎁", "Sets", null, "set"],
-        ["haut", "🙂", "Haut", FG_HAUT, "farbe"], ["frisur", "💇", "Frisur", FG_FRISUR, "bild"], ["haar", "🎨", "Haare", FG_HAAR, "farbe"], ["augen", "👀", "Augen", FG_AUGEN, "farbe"],
+        ["haut", "🙂", "Haut", FG_HAUT, "farbe"], ["frisur", "💇", "Frisur & Tuch", FG_FRISUR, "bild"], ["tuchF", "🖌️", "Tuchfarbe", FG_STOFF, "farbe"], ["haar", "🎨", "Haare", FG_HAAR, "farbe"], ["augen", "👀", "Augen", FG_AUGEN, "farbe"],
         ["oben", "👕", "Oberteil", FG_OBEN, "bild"], ["obenF", "🖌️", "Farbe", FG_STOFF, "farbe"], ["unten", "👖", "Unten", FG_UNTEN, "bild"], ["untenF", "🖌️", "Farbe unten", FG_STOFF, "farbe"],
         ["schuh", "👟", "Schuhe", FG_SCHUH, "bild"], ["schuhe", "🖌️", "Schuhfarbe", FG_STOFF, "farbe"], ["extra", "✨", "Extra", FG_EXTRA, "bild"], ["bart", "🧔", "Bart", FG_BART, "bild"]
     ];
@@ -463,10 +497,10 @@
             const T = TABS.find(t => t[0] === tab) || TABS[0];
             const ohneUnten = FG_GANZ.includes(L.oben);
             const typ = typVon(L), E = FG_ERLAUBT[typ];
-            const tabs = TABS.filter(t => !(ohneUnten && t[0].startsWith("unten")) && !(typ === "w" && t[0] === "bart"));
+            const tabs = TABS.filter(t => !(ohneUnten && t[0].startsWith("unten")) && !(typ === "w" && t[0] === "bart") && t[0] !== (istTuch(L.frisur) ? "haar" : "tuchF")).map(t => t[0] === "frisur" && typ === "m" ? [t[0], t[1], "Frisur"] : t);
             const marke = (n) => n ? `<i class="fg-preis">${kauf ? "🪙 " + n : "🔒"}</i>` : "";
             const opts = T[4] === "set" ? SETS.filter(s => !s.typ || s.typ === typ).map(s => { const A = passend(Object.assign({}, L, s.kleid)), n = summe(teile(Object.assign({ typ }, s.kleid)).filter(id => !ok(id))), an = Object.keys(s.kleid).every(k => L[k] === s.kleid[k]); return `<button class="fg-opt fg-set${an ? " an" : ""}" data-set="${s.id}">${marke(n)}<span class="fg-mini">${ganz(A)}</span>${s.icon} ${esc(s.name)}</button>`; }).join("") : Object.entries(T[3]).filter(([id]) => !E[T[0]] || E[T[0]].includes(id)).map(([id, v]) => {
-                const name = Array.isArray(v) ? v[0] : v, an = String(L[T[0]] || (T[0] === "schuh" ? "sneaker" : "")) === id, tid = teilId(T[0], id), preis = ok(tid) ? 0 : teilPreis(tid);
+                const name = Array.isArray(v) ? v[0] : v, an = String(L[T[0]] || (T[0] === "schuh" ? "sneaker" : T[0] === "tuchF" ? "rosa" : "")) === id, tid = teilId(T[0], id), preis = ok(tid) ? 0 : teilPreis(tid);
                 let bild;
                 if (T[4] === "farbe") bild = `<span class="fg-farbe" style="background:${v[1]}"></span>`;
                 else { const P = Object.assign({}, L, { [T[0]]: id }); bild = `<span class="fg-mini">${T[0] === "schuh" ? ganz(P).replace(/viewBox="[^"]*"/, 'viewBox="26 178 68 64"') : T[0] === "frisur" || T[0] === "extra" || T[0] === "bart" ? kopf(P) : ganz(P)}</span>`; }
@@ -479,13 +513,13 @@
 <div class="fg-rechts"><div class="fg-zeile"><div class="fg-typ"><button data-typ="w" class="${typVon(L) === "w" ? "an" : ""}">👧 Mädchen</button><button data-typ="m" class="${typVon(L) === "m" ? "an" : ""}">👦 Junge</button></div>${opt.start ? `<button data-start="1" class="fg-sonder">↩️ Anfang</button>` : ""}${opt.alsAvatar ? `<button data-avatar="1" class="fg-sonder">💾 Als Avatar</button>` : ""}</div><div class="fg-tabs">${tabs.map(t => `<button class="fg-tab${t[0] === tab ? " an" : ""}" data-t="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join("")}</div><div class="fg-opts">${opts}</div></div></div>
 <div class="fg-fuss">${opt.ohne ? `<button class="fg-nein" data-ohne="1">Ohne Avatar</button>` : `<button class="fg-nein" data-zu="1">Abbrechen</button>`}<button class="fg-ja${fehlt > 0 && kosten ? " fehlt" : ""}" data-ok="1">${jaText}</button></div></div>`;
             m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; tap(); zeichne(); });
-            m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const sc = m.querySelector(".fg-opts").scrollTop; if (!kauf && !ok(teilId(T[0], b.dataset.v))) { sag("🔒 Das kauft sich das Kind mit seinen Coins im eigenen Profil."); return; } L[T[0]] = b.dataset.v; L.typ = typVon(L); tap(); zeichne(); m.querySelector(".fg-opts").scrollTop = sc; });
+            m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const sc = m.querySelector(".fg-opts").scrollTop; if (!kauf && !ok(teilId(T[0], b.dataset.v))) { sag("🔒 Das kauft sich das Kind mit seinen Coins im eigenen Profil."); return; } L[T[0]] = b.dataset.v; if (istTuch(L.frisur) && !L.tuchF) L.tuchF = "rosa"; L.typ = typVon(L); tap(); zeichne(); m.querySelector(".fg-opts").scrollTop = sc; });
             m.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const s = SETS.find(x => x.id === b.dataset.set), sc = m.querySelector(".fg-opts").scrollTop; if (!kauf && teile(s.kleid).some(id => !ok(id))) { sag("🔒 Das kauft sich das Kind mit seinen Coins im eigenen Profil."); return; } Object.assign(L, s.kleid); passend(L); tap(); zeichne(); m.querySelector(".fg-opts").scrollTop = sc; });
             m.querySelectorAll("[data-zu]").forEach(b => b.onclick = zu);
-            m.querySelectorAll("[data-typ]").forEach(b => b.onclick = () => { L.typ = b.dataset.typ; passend(L); if (tab === "bart" && L.typ === "w") tab = "frisur"; tap(); zeichne(); });
+            m.querySelectorAll("[data-typ]").forEach(b => b.onclick = () => { L.typ = b.dataset.typ; passend(L); if ((tab === "bart" && L.typ === "w") || tab === "tuchF") tab = "frisur"; tap(); zeichne(); });
             const st = m.querySelector("[data-start]"); if (st) st.onclick = () => { Object.keys(L).forEach(k => delete L[k]); Object.assign(L, opt.start); passend(L); tap(); zeichne(); };
             const av = m.querySelector("[data-avatar]"); if (av) av.onclick = () => { const f = Object.assign({}, L); delete f.sitz; delete f.liegt; if (teile(f).some(id => !mein(id))) { sag("Kauf die neuen Sachen zuerst – dann kann dein Avatar sie auch tragen. 🪙"); return; } opt.alsAvatar(f); };
-            const z = m.querySelector("[data-zufall]"); if (z) z.onclick = () => { const t = typVon(L); Object.keys(L).forEach(k => delete L[k]); Object.assign(L, zufall(t, mein)); tap(); zeichne(); };
+            const z = m.querySelector("[data-zufall]"); if (z) z.onclick = () => { const t = typVon(L), tuch = istTuch(L.frisur) ? { frisur: L.frisur } : null; Object.keys(L).forEach(k => delete L[k]); Object.assign(L, zufall(t, mein)); if (tuch) { Object.assign(L, tuch); L.tuchF = L.obenF; L.obenF = rnd(["weiss", "blau", "rosa", "gruen"]); } tap(); zeichne(); };
             const oh = m.querySelector("[data-ohne]"); if (oh) oh.onclick = () => { m.remove(); if (opt.onSave) opt.onSave(null); };
             m.querySelector("[data-ok]").onclick = () => {
                 const o2 = offen(), k2 = summe(o2);

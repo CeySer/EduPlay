@@ -134,8 +134,8 @@
             }
             document.getElementById("duel-result-content").innerHTML = `
     <div class="glass-card-glow p-8 text-center space-y-4" style="border-color:rgba(244,63,94,0.2);">
-        <div class="text-6xl">⚔️</div>
         <h2 class="text-2xl font-black text-white">${resultTitle}</h2>
+        ${window.DX && DX.siegerPodest ? DX.siegerPodest([{ k: keyA, name: nameA, p: scoreA }, { k: keyB, name: nameB, p: scoreB }].sort((a, b) => b.p - a.p)) : ""}
         <div class="flex justify-around items-center mt-4">
             <div><div class="text-3xl font-black text-indigo-400">${scoreA}</div><div class="text-xs font-bold text-gray-400 mt-1">${esc(nameA)}</div></div>
             <div class="text-gray-600 font-black">VS</div>
@@ -1068,9 +1068,9 @@
 
             const medals = ["🥇", "🥈", "🥉"];
             let html = `<div class="glass-card-glow p-8 text-center space-y-4" style="border-color:rgba(245,158,11,0.2);">
-                            <div class="text-6xl">🔤</div>
-                            <h2 class="text-2xl font-black text-white mb-2">Wort-Duell beendet!</h2>
+                            <h2 class="text-2xl font-black text-white mb-2">🏆 Wort-Duell beendet!</h2>
                             <div class="text-sm font-bold text-amber-300">${modeLabel} · ${esc(difficulty)}</div>
+                            ${window.DX && DX.siegerPodest ? DX.siegerPodest(sorted.map(k => ({ k, name: ALL_PROFILES[k].name, p: scrabbleState.scores[k] }))) : ""}
                             <div class="space-y-3 max-w-sm mx-auto">`;
             sorted.forEach((key, i) => {
                 const medal = i < 3 ? medals[i] : `${i + 1}.`;

@@ -633,9 +633,9 @@ function wrFinishGame() {
 
     const medals = ["🥇", "🥈", "🥉"];
     let html = `<div class="glass-card-glow p-8 text-center space-y-4" style="border-color:rgba(14,165,233,0.2);">
-        <div class="text-6xl">${wrFigureEmoji(s.theme)}</div>
-        <h2 class="text-2xl font-black text-white mb-2">Wort-Rätsel beendet!</h2>
+        <h2 class="text-2xl font-black text-white mb-2">🏆 Wort-Rätsel beendet!</h2>
         <div class="text-sm font-bold text-sky-300">${modeLabel} · ${esc(df)}</div>
+        ${window.DX && DX.siegerPodest ? DX.siegerPodest(sorted.map(k => ({ k, name: ALL_PROFILES[k].name, p: s.scores[k] }))) : ""}
         <div class="space-y-3 max-w-sm mx-auto">`;
     sorted.forEach((key, i) => {
         const medal = i < 3 ? medals[i] : `${i + 1}.`;

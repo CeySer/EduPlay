@@ -203,7 +203,7 @@ ${spielKarte(tempo)}`);
     function stufeNehmen(id, still) { setzeStufe(id); if (!still) toast("Stufe: " + stufeName(id)); if (O.ref && O.rolle === "spieler") { const u = {}; u["players." + ich() + ".stufe"] = id; O.ref.update(u).catch(() => { }); } }
     function alt(w) {
         if (w === "live") { if (typeof openLiveDuelSetup === "function") openLiveDuelSetup("kopf"); }
-        else { if (typeof switchView === "function") switchView("tv-quiz-setup"); setTimeout(() => { if (typeof setTVHostMode === "function") setTVHostMode("kopf"); }, 200); }
+        else { if (typeof switchView === "function") switchView("tv-quiz-host"); setTimeout(() => { if (typeof setTVHostMode === "function") setTVHostMode("kopf"); }, 200); }
     }
 
     // ============================================================
@@ -350,7 +350,8 @@ ${oben || ""}
     function siegerText(liste) { return liste[0] ? (liste[0].k === EDDI ? "Eddi gewinnt! Beim nächsten Mal schaffst du es!" : liste[0].name + " gewinnt!") : ""; }
     function siegerHtml(liste, knoepfe) {
         const med = ["🥇", "🥈", "🥉"];
-        return `<div class="ka-karte" style="text-align:center"><div style="font-size:3rem">🏆</div><div class="ka-h">${e(liste[0] ? liste[0].name + " gewinnt!" : "")}</div>
+        return `<div class="ka-karte" style="text-align:center"><div class="ka-h">🏆 ${e(liste[0] ? liste[0].name + " gewinnt!" : "")}</div>
+${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "leiter" }) : ""}
 <div style="margin:14px 0">${liste.map((x, i) => `<div class="ka-zeile"><span>${med[i] || (i + 1) + "."} ${e(x.name)}</span><span>${x.p} P.</span></div>`).join("")}</div>${knoepfe || ""}</div>`;
     }
     function jubel() { sfx("win"); try { if (typeof confetti === "function") confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch (x) { } }
@@ -596,7 +597,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         if (!mitTV && (typeof currentPlayer === "undefined" || !currentPlayer || !ich())) return toast("Bitte zuerst oben deinen Spieler auswählen!", "error");
         const name = (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Spielleitung";
         const spieler = {};
-        if (!mitTV) spieler[ich()] = { name: currentPlayer.name, stufe: holeStufe(), punkte: 0, lastSeen: Date.now(), r: null, spaet: null };
+        if (!mitTV) spieler[ich()] = { name: currentPlayer.name, figur: (window.DX ? DX.profilDaten().figur : null) || null, stufe: holeStufe(), punkte: 0, lastSeen: Date.now(), r: null, spaet: null };
         const bau = (code) => ({ code, type: "kopfarena", status: "lobby", hostUid: authUid(), createdBy: mitTV ? LEITER : ich(), createdByName: name, mitLeitung: !!mitTV, modus: cfg.modus, sek: cfg.sek, runden: cfg.runden, runde: 0, createdAt: Date.now(), hostLastSeen: Date.now(), players: spieler });
         try {
             let ref, code;
@@ -621,7 +622,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
             if (Object.keys(d.players || {}).length >= 12 && !(d.players || {})[ich()]) return toast("Die Runde ist voll (12 Spieler).", "error");
             const u = {};
             if (d.players && d.players[ich()]) u["players." + ich() + ".lastSeen"] = Date.now();
-            else u["players." + ich()] = { name: currentPlayer.name, stufe: holeStufe(), punkte: 0, lastSeen: Date.now(), r: null, spaet: d.status === "spiel" ? d.rundeId || "x" : null };
+            else u["players." + ich()] = { name: currentPlayer.name, figur: (window.DX ? DX.profilDaten().figur : null) || null, stufe: holeStufe(), punkte: 0, lastSeen: Date.now(), r: null, spaet: d.status === "spiel" ? d.rundeId || "x" : null };
             await ref.update(u);
             toast("Du bist dabei! 🎉");
             verbinde(ref, "spieler");
@@ -799,7 +800,7 @@ ${MODI[d.modus].zeit ? `<div class="ka-grid3">${[30, 60, 90].map(z => `<div clas
 
     function zeigeO(h) { if (O.html === h) return; O.html = h; zeige(h); }
     function rangliste(d, ohneRunde) {
-        return Object.keys(d.players).map(k => ({ k, name: d.players[k].name, p: (d.players[k].punkte || 0) - (ohneRunde && d.ergebnis ? (d.ergebnis.pk[k] || 0) : 0) })).sort((a, b) => b.p - a.p);
+        return Object.keys(d.players).map(k => ({ k, name: d.players[k].name, figur: d.players[k].figur, p: (d.players[k].punkte || 0) - (ohneRunde && d.ergebnis ? (d.ergebnis.pk[k] || 0) : 0) })).sort((a, b) => b.p - a.p);
     }
     function render() {
         const d = O.data; if (!d) return;

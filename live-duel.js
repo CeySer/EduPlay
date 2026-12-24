@@ -2944,16 +2944,20 @@
             if (!box) return;
             const d = (snap && snap.exists) ? (snap.data() || {}) : {};
             const alreadyIn = d.players && d.players[activePlayerKey];
-            if (d.status !== "waiting" || isTVHost || alreadyIn) { box.innerHTML = ""; return; }
+            // Laufendes Spiel oder nach dem Neuladen: auch dann noch reinkommen,
+            // solange sich der Fernseher meldet
+            const lebt = Date.now() - (d.hostLastSeen || 0) < 90000;
+            const offen = d.status === "waiting" && !alreadyIn, spaeter = (d.status === "waiting" || d.status === "playing") && lebt;
+            if (isTVHost || tvGameRef || !(offen || spaeter)) { box.innerHTML = ""; return; }
             const typeName = d.mode === "scrabble" ? "TV-Wort-Duell" : d.mode === "wortraten" ? "TV-Wort-Rätsel" : "TV-Quiz";
-            if (typeof showDuelNotification === "function") {
+            if (offen && typeof showDuelNotification === "function") {
                 showDuelNotification("📺 " + typeName, "TV-Lobby ist offen – beitreten?", "tv:" + (d.createdAt || "open"), "#spielen");
             }
             const count = d.players ? Object.keys(d.players).length : 0;
             box.innerHTML =
                 `<button onclick="switchView('tv-quiz-player');joinTVGame()" class="w-full p-5 glass-card border-2 border-indigo-400/50 animate-pulse text-white font-black rounded-2xl shadow-lg flex items-center justify-between gap-3 text-base transition-all" style="min-height:4.5rem;">
                                 <span class="flex items-center gap-3 text-left"><span class="text-3xl">📺</span><span><span class="block">${typeName}</span><span class="block text-xs font-bold text-gray-400">am Fernseher</span></span></span>
-                                <span class="text-xs text-indigo-200 shrink-0 text-right font-bold">🔥 offen – beitreten<br>(${count} dabei)</span>
+                                <span class="text-xs text-indigo-200 shrink-0 text-right font-bold">${alreadyIn ? "🔄 weiterspielen" : d.status === "playing" ? "läuft – mitspielen" : "🔥 offen – beitreten"}<br>(${count} dabei)</span>
                             </button>`;
         }
 

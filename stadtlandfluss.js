@@ -811,7 +811,8 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
     }
     function siegerHtml(liste, knoepfe, titel) {
         const med = ["🥇", "🥈", "🥉"];
-        return `<div class="slf-karte" style="text-align:center"><div style="font-size:3rem">🏆</div><div class="slf-h">${e(titel || (liste[0].name + " gewinnt!"))}</div>
+        return `<div class="slf-karte" style="text-align:center"><div class="slf-h">🏆 ${e(titel || (liste[0].name + " gewinnt!"))}</div>
+${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "leiter" }) : ""}
 <div style="margin:14px 0">${liste.map((x, i) => `<div class="slf-zeile"><span>${med[i] || (i + 1) + "."} ${x.team && TEAMS[x.team] ? TEAMS[x.team].icon + " " : ""}${e(x.name)}</span><span>${x.p} P.</span></div>`).join("")}</div>${knoepfe || ""}</div>`;
     }
 
@@ -844,7 +845,7 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
         if (!mitTV && (typeof currentPlayer === "undefined" || !currentPlayer || !ich())) return toast("Bitte zuerst oben deinen Spieler auswählen!", "error");
         const name = (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Spielleitung";
         const spieler = {};
-        if (!mitTV) spieler[ich()] = { name: currentPlayer.name, hilfe: hilfeVon(ich()), punkte: 0, lastSeen: Date.now(), antworten: {}, fertig: false, stimmen: {} };
+        if (!mitTV) spieler[ich()] = { name: currentPlayer.name, figur: (window.DX ? DX.profilDaten().figur : null) || null, hilfe: hilfeVon(ich()), punkte: 0, lastSeen: Date.now(), antworten: {}, fertig: false, stimmen: {} };
         const bau = (code) => ({
             code, type: "slf", status: "lobby", hostUid: authUid(), createdBy: mitTV ? LEITER : ich(), createdByName: name, mitLeitung: !!mitTV,
             stufe: cfg.stufe, kats: katsGeordnet(), sek: cfg.sek, runden: cfg.runden, runde: 0, benutzt: [], stoppAn: cfg.stopp !== false,
@@ -874,7 +875,7 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
             if (Object.keys(d.players || {}).length >= 12 && !(d.players || {})[ich()]) return toast("Die Runde ist voll (12 Spieler).", "error");
             const u = {};
             if (d.players && d.players[ich()]) u["players." + ich() + ".lastSeen"] = Date.now();
-            else u["players." + ich()] = { name: currentPlayer.name, hilfe: hilfeVon(ich()), punkte: 0, lastSeen: Date.now(), antworten: {}, fertig: false, stimmen: {} };
+            else u["players." + ich()] = { name: currentPlayer.name, figur: (window.DX ? DX.profilDaten().figur : null) || null, hilfe: hilfeVon(ich()), punkte: 0, lastSeen: Date.now(), antworten: {}, fertig: false, stimmen: {} };
             await ref.update(u);
             toast("Du bist dabei! 🎉");
             verbinde(ref, "spieler");
@@ -1083,7 +1084,7 @@ ${opt.bonus && opt.bonusName ? `<div class="slf-sub" style="margin-top:6px;font-
         const u = {}; u["players." + ich() + ".stimmen." + id] = v;
         O.ref.update(u).catch(() => { });
     }
-    function rangliste(d, abzug) { return Object.keys(d.players).map(k => ({ k, name: d.players[k].name, team: d.players[k].team || null, p: (d.players[k].punkte || 0) - ((abzug || {})[k] || 0) })).sort((a, b) => b.p - a.p); }
+    function rangliste(d, abzug) { return Object.keys(d.players).map(k => ({ k, name: d.players[k].name, figur: d.players[k].figur, team: d.players[k].team || null, p: (d.players[k].punkte || 0) - ((abzug || {})[k] || 0) })).sort((a, b) => b.p - a.p); }
     function endTitel(d, liste) { const t = teamStand(d); if (t) { const s = teamSieger(t); return s ? TEAMS[s].name + " gewinnt!" : "Unentschieden!"; } return liste[0] ? liste[0].name + " gewinnt!" : ""; }
     function team(k) {
         const d = O.data; if (!d || d.status !== "lobby" || !d.players[k]) return;

@@ -1251,9 +1251,10 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                         inputmode="text" autocapitalize="characters" enterkeyhint="go"
                         class="input-modern text-3xl font-black text-center uppercase py-4"
                         style="letter-spacing:0.35em;">
-                    <p class="text-[10px] text-center text-gray-500">Nach 4 Zeichen startet Beitritt automatisch</p>
+                    <p class="text-[10px] text-center text-gray-500">Nach 4 Zeichen startet Beitritt automatisch. Geht auch mit dem Code vom Fernseher.</p>
                     <button onclick="joinCodedLobby()" class="btn-primary w-full text-center py-3.5"
                         style="background:var(--gradient-green);box-shadow:0 4px 24px rgba(16,185,129,0.35);">Beitreten</button>
+                    <button type="button" id="coded-tv-letzte" onclick="tvLetztesWieder()" class="btn-secondary hidden w-full text-sm py-3">🔄 Zurück ins letzte TV-Spiel</button>
                 </div>
                 <div class="flex items-center gap-3 px-1">
                     <div class="flex-1 h-px bg-white/10"></div>
@@ -1657,7 +1658,7 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                     <span class="text-4xl shrink-0">⚔️</span>
                     <span>
                         <span class="block text-lg font-black">Gegeneinander</span>
-                        <span class="block text-xs font-bold text-rose-100/80">Duelle, TV-Quiz, mit Freunden</span>
+                        <span class="block text-xs font-bold text-rose-100/80">Duelle, Fernseher, mit Freunden</span>
                     </span>
                 </button>
 
@@ -1709,9 +1710,9 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                     <span>Glücksrad<small>Nicht einig? Das Rad entscheidet.</small></span>
                 </button>
 
-                <button onclick="switchView('tv-quiz-setup')" data-needs-questions id="menu-tv-quiz-btn"
+                <button onclick="switchView('tv-quiz-host')" data-needs-questions id="menu-tv-quiz-btn"
                     class="btn-primary w-full flex items-center justify-center gap-2 text-center">
-                    <span class="text-xl">📺</span> TV-Quiz · alle am Fernseher
+                    <span class="text-xl">📺</span> Am Fernseher spielen
                 </button>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -2584,31 +2585,6 @@ VIEW: QUIZ SETUP
             VIEW: TV-QUIZ SETUP
             ========================================================== -->
 
-    <div id="view-tv-quiz-setup" class="view hidden space-y-4">
-        <button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('menu')">Zurück</button>
-        <div class="glass-card p-6 space-y-6 text-center">
-            <h2 class="text-3xl font-black text-yellow-400">📺 TV-Quiz</h2>
-            <p class="text-gray-300 text-sm">Ein Gerät = Fernseher-Anzeige (Host), die anderen antworten am Handy.
-                Am Host: „Fernseher-Ansicht“, dann Bildschirm auf den TV übertragen (Smart View / Spiegeln).</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                <button onclick="switchView('tv-quiz-host')"
-                    class="p-6 rounded-2xl shadow-lg flex flex-col items-center justify-center gap-3 transition hover:scale-[1.02]"
-                    style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">
-                    <span class="text-5xl">🖥️</span>
-                    <span class="font-black text-white text-lg">Ich bin der Fernseher</span>
-                    <span class="text-xs text-indigo-200">Anzeigen & streamen · Spiel steuern</span>
-                </button>
-                <button onclick="switchView('tv-quiz-player')"
-                    class="p-6 rounded-2xl shadow-lg flex flex-col items-center justify-center gap-3 transition hover:scale-[1.02]"
-                    style="background:linear-gradient(135deg,#10b981,#34d399);">
-                    <span class="text-5xl">📱</span>
-                    <span class="font-black text-white text-lg">Ich spiele mit!</span>
-                    <span class="text-xs text-emerald-200">Am Handy antworten</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- ==========================================================
             VIEW: TV-QUIZ HOST
             ========================================================== -->
@@ -2616,9 +2592,10 @@ VIEW: QUIZ SETUP
         <div id="tv-mirror-bar" class="hidden" aria-hidden="true"></div>
         <div id="tv-host-setup" class="space-y-4">
             <button class="btn-secondary text-sm py-2.5 px-4"
-                onclick="leaveTVGame(); switchView('tv-quiz-setup')">Zurück</button>
+                onclick="leaveTVGame(); switchView('spielen')">Zurück</button>
             <div class="glass-card p-6 text-center">
-                <h2 class="text-2xl font-black text-white mb-4">Spiel erstellen</h2>
+                <h2 class="text-2xl font-black text-white mb-2">📺 Am Fernseher spielen</h2>
+                <p class="text-gray-400 text-sm mb-4">Dieses Gerät zeigt das Spiel. Übertrage den Bildschirm auf den Fernseher (Smart View / Spiegeln), die anderen spielen am Handy mit.</p>
                 <div class="dash-sub-nav mb-6">
                     <button id="tvmode-quiz" class="active" onclick="setTVHostMode('quiz')">🧠 Quiz</button>
                     <button id="tvmode-scrabble" onclick="setTVHostMode('scrabble')">🔤 Wort-Duell</button>
@@ -2869,14 +2846,14 @@ VIEW: QUIZ SETUP
     <script src="videos.js?v=34"></script>
     <script src="vocab.js?v=9.2"></script>
     <script src="suchsel.js?v=1.3"></script>
-    <script src="duel-scrabble.js?v=9.6"></script>
-    <script src="wortraten.js?v=9.8"></script>
-    <script src="tv-cast.js?v=19"></script>
-    <script src="duell-extras.js?v=1"></script>
-    <script src="live-duel.js?v=10.27"></script>
+    <script src="duel-scrabble.js?v=9.7"></script>
+    <script src="wortraten.js?v=9.9"></script>
+    <script src="tv-cast.js?v=22"></script>
+    <script src="duell-extras.js?v=2"></script>
+    <script src="live-duel.js?v=10.28"></script>
     <script src="slf-woerter.js?v=2"></script>
     <script src="slf-tipps.js?v=1"></script>
-    <script src="stadtlandfluss.js?v=23"></script>
+    <script src="stadtlandfluss.js?v=24"></script>
     <script src="app-misc.js?v=8.9"></script>
     <script src="kopfrechnen.js?v=11"></script>
     <script src="schriftlich.js?v=9"></script>
@@ -2885,16 +2862,16 @@ VIEW: QUIZ SETUP
     <script src="lernraum.js?v=10"></script>
     <script src="lektion-raetsel.js?v=2"></script>
     <script src="mein-haus.js?v=45"></script>
-    <script src="kopf-duell.js?v=7"></script>
-    <script src="kopf-arena.js?v=8"></script>
-    <script src="bingo.js?v=15"></script>
+    <script src="kopf-duell.js?v=8"></script>
+    <script src="kopf-arena.js?v=10"></script>
+    <script src="bingo.js?v=16"></script>
     <script src="menue-chips.js?v=3"></script>
     <script src="quiz-stufen.js?v=2"></script>
     <script src="karteikasten.js?v=4"></script>
     <script src="klassenarbeit.js?v=2"></script>
-    <script src="lobby-avatar.js?v=11.4"></script>
+    <script src="lobby-avatar.js?v=11.5"></script>
     <script src="duell-runden.js?v=1"></script>
-    <script src="gluecksrad.js?v=1"></script>
+    <script src="gluecksrad.js?v=2"></script>
     <script src="eltern-bereich.js?v=25"></script>
     <script src="startseite.js?v=3"></script>
     <script src="konto-loeschen.js?v=8.8"></script>

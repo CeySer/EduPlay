@@ -67,6 +67,10 @@
 .dx-platz .fig{height:118px;aspect-ratio:152/250;animation:dxHuepf 1.2s ease-in-out infinite}.dx-platz.p1 .fig{height:142px;animation-delay:.2s}
 .dx-platz .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900;font-size:.95rem;color:var(--text-primary)}
 .dx-stufe{width:100%;box-sizing:border-box;border:3px solid #3d2b29;border-bottom:0;border-radius:14px 14px 0 0;color:#3d2b29;font-weight:900;text-align:center;padding-top:4px;font-size:1.3rem;line-height:1.15}
+.dx-podest.gross{max-width:min(720px,100%);gap:14px}.dx-podest.gross .dx-platz{max-width:210px}
+.dx-podest.gross .fig{height:clamp(110px,28vh,250px)}.dx-podest.gross .p1 .fig{height:clamp(132px,34vh,300px)}
+.dx-podest.gross .nm{font-size:clamp(1rem,1.7vw,1.6rem)}.dx-podest.gross .dx-stufe{font-size:clamp(1.3rem,2vw,2rem)}
+.dx-platz .eddi{height:100%;display:flex;align-items:flex-end;justify-content:center}.dx-platz .eddi svg{width:100%;height:auto;max-height:100%}
 .dx-stufe small{display:block;font-size:.8rem;font-weight:800}
 .dx-platz.p1 .dx-stufe{height:84px;background:#ffd43b}.dx-platz.p2 .dx-stufe{height:62px;background:#e5e7eb}.dx-platz.p3 .dx-stufe{height:48px;background:#f4b183}
 .dx-revanche{width:100%;box-sizing:border-box;margin-top:14px;min-height:58px;border:3px solid #3d2b29;border-radius:18px;background:#22a35a;color:#fff;font:inherit;font-weight:900;font-size:1.15rem;box-shadow:0 4px 0 #3d2b29;cursor:pointer}
@@ -201,10 +205,21 @@ ${q.explanation ? `<div class="dx-erkl">💡 ${q.explanation}</div>` : ""}${type
     }
 
     // ---------- Endstand ----------
-    function podest(liste) {
+    // liste: [{name, score, figur, text?}] absteigend; gross = Fernseher
+    function podest(liste, gross) {
         css(); const top = liste.slice(0, 3), r = (p) => 1 + liste.filter((x) => (x.score || 0) > (p.score || 0)).length;
         const reihe = top.length === 3 ? [top[1], top[0], top[2]] : top.length === 2 ? [top[1], top[0]] : top;
-        return `<div class="dx dx-podest">${reihe.map((p) => { const n = r(p); return `<div class="dx-platz p${n}"><div class="fig">${ganz(p)}</div><div class="nm">${h(p.name)}</div><div class="dx-stufe">${["🥇", "🥈", "🥉"][n - 1]}<small>${p.score || 0} Pkt.</small></div></div>`; }).join("")}</div>`;
+        return `<div class="dx dx-podest${gross ? " gross" : ""}">${reihe.map((p) => { const n = r(p); return `<div class="dx-platz p${n}"><div class="fig">${p.eddi ? eddiBild() : ganz(p)}</div><div class="nm">${h(p.name)}</div><div class="dx-stufe">${["🥇", "🥈", "🥉"][n - 1]}<small>${p.text != null ? h(p.text) : (p.score || 0) + " Pkt."}</small></div></div>`; }).join("")}</div>`;
+    }
+    function eddiBild() { try { if (window.Eddi && Eddi.svg) return `<div class="eddi">${Eddi.svg(true)}</div>`; } catch (e) { } return '<div class="eddi" style="font-size:64px;line-height:1.2">🦉</div>'; }
+    // Siegerehrung für alle Spiele. liste: [{k?, name, p, figur?, text?}] in Reihenfolge der Plätze.
+    // Figur: aus der Runde, sonst aus dem Profil auf diesem Gerät. nachPlatz = Platz zählt, nicht p.
+    function siegerPodest(liste, opt) {
+        opt = opt || {}; const profile = typeof ALL_PROFILES !== "undefined" ? ALL_PROFILES : {}, me = typeof currentPlayer !== "undefined" ? currentPlayer : null;
+        return podest(liste.map((x, i) => {
+            const eddi = /^Eddi\b.*🤖/.test(x.name || ""), pr = !eddi && (profile[x.k] || (me && (x.k === ich() || x.k === "ich" || (!x.k && x.name === me.name)) ? me : null));
+            return { name: eddi ? "Eddi" : x.name, eddi, score: opt.nachPlatz ? liste.length - i : x.p || 0, text: x.text != null ? x.text : opt.nachPlatz ? "" : null, figur: x.figur || (pr && pr.figur) || null };
+        }), opt.gross);
     }
     function revancheHTML() {
         return `<div class="dx"><button type="button" class="dx-revanche" id="dx-rev" onclick="ldRevanche()">🔁 Revanche!</button><p class="dx-info" id="dx-rev-info"></p>${emojiLeiste()}</div>`;
@@ -218,5 +233,5 @@ ${q.explanation ? `<div class="dx-erkl">💡 ${q.explanation}</div>` : ""}${type
         i.textContent = andere.length ? `${andere.join(", ")} ${andere.length === 1 ? "will" : "wollen"} Revanche!` : me.revanche ? `Warte auf ${data.createdBy === ich() ? "die anderen" : chef || "die anderen"} …` : data.type === "quiz" ? "Gleiches Thema, neue Fragen" : "Nochmal, gleiche Einstellungen";
     }
 
-    window.DX = { css, kopf, profilDaten, warteraum, stufeWechsel, leiste, leisteNeu, emojiLeiste, reagiere, reaktionen, frage, countdown, aufloesung, podest, revancheHTML, revancheStand, aktive };
+    window.DX = { css, kopf, profilDaten, warteraum, stufeWechsel, leiste, leisteNeu, emojiLeiste, reagiere, reaktionen, frage, countdown, aufloesung, podest, siegerPodest, revancheHTML, revancheStand, aktive };
 })();

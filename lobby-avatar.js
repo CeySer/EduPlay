@@ -365,6 +365,7 @@
             setCodedLobbyType(codedLobbyAusKachel ? type : 'quiz');
             codedLobbyAnsicht(type);
             switchView("coded-lobby-setup");
+            if (typeof tvLetztesPruefen === "function") tvLetztesPruefen();
             if (type === "join" && inp) setTimeout(() => { try { inp.focus(); } catch (e) { } }, 150);
         }
 
@@ -553,6 +554,8 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
             if (typeof showGlobalLoading === "function") showGlobalLoading("Lobby wird gesucht …");
             try {
                 const snap = await ref.get();
+                // Kein Handy-Spiel mit diesem Code: vielleicht ist es der Code vom Fernseher
+                if ((!snap.exists || (snap.data() || {}).status === "finished") && typeof tvCodeBeitreten === "function" && await tvCodeBeitreten(code)) return;
                 if (!snap.exists) return showToast("Diese Lobby gibt es nicht (mehr).", "error");
                 const data = snap.data();
                 if (data.status === "finished") return showToast("Diese Lobby ist schon beendet.", "error");
@@ -619,7 +622,7 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
         // (Familien-Hub, Menü, Eltern-Dashboard, Lernraum) gehört
         // zum Familienkonto und ist für ihn gesperrt.
         const GUEST_ALLOWED_VIEWS = [
-            'auth', 'guest-join',
+            'auth', 'guest-join', 'tv-quiz-player',
             'live-duel-lobby', 'live-duel-play', 'live-duel-result',
             'feedback',
             // Geteilte Lektion ohne Konto ausprobieren (siehe versucheAufgabenLink)

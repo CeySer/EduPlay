@@ -96,7 +96,7 @@
 .tv-show-rank-row .tvx-kopf{margin-right:2px}
 .tv-show-scorestrip .tvx-teams{margin:0;gap:4px;font-size:13px}.tv-show-scorestrip .tvx-teams span{padding:2px 9px;border-width:2px;box-shadow:0 2px 0 #3d2b29}
 .tvx-blase{transform:translateY(-100%)}
-@media (max-height:520px){.tvx-fig{height:15vh}.tvx-blase{display:none}.tvx-p1 .tvx-stufe{height:12vh}.tvx-p2 .tvx-stufe{height:8.5vh}.tvx-p3 .tvx-stufe{height:6vh}.tvx-stufe b{font-size:20px}.tvx-stufe small{font-size:10px}.tvx-pname{font-size:11px;margin:0}.tvx-teamsieg{font-size:14px;padding:3px 12px;margin:0 auto .2rem}.tvx-podest{margin:.1rem auto .3rem}.tvx-blase{font-size:10px;padding:1px 6px}}
+@media (max-height:520px){.tvx-fig{width:min(100%,9.1vh)}.tvx-blase{display:none}.tvx-p1 .tvx-stufe{height:12vh}.tvx-p2 .tvx-stufe{height:8.5vh}.tvx-p3 .tvx-stufe{height:6vh}.tvx-stufe b{font-size:20px}.tvx-stufe small{font-size:10px}.tvx-pname{font-size:11px;margin:0}.tvx-teamsieg{font-size:14px;padding:3px 12px;margin:0 auto .2rem}.tvx-podest{margin:.1rem auto .3rem}.tvx-blase{font-size:10px;padding:1px 6px}}
 .tvx-float{position:fixed;bottom:4vh;z-index:9999;pointer-events:none;display:flex;flex-direction:column;align-items:center;animation:tvxFloat 2.8s ease-out forwards}
 .tvx-float b{font-size:min(12vh,64px);line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
 .tvx-float small{margin-top:2px;padding:1px 8px;border-radius:999px;background:#fffaf0;color:#3d2b29;border:2px solid #3d2b29;font-weight:800;font-size:13px}
@@ -106,9 +106,9 @@
 .tvx-reakt button:active{transform:translateY(2px);box-shadow:0 1px 0 #3d2b29}
 .tvx-hinweis{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;padding:8px 12px;border-radius:16px;font-weight:800;font-size:15px;border:2.5px solid #3d2b29;background:#ffcf3f;color:#3d2b29}
 .tvx-hinweis.mit{background:#e0e7ff}
-.tvx-podest{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1vw,12px);margin:.3rem auto .6rem;padding-left:clamp(36px,6vw,90px);max-width:100%}
+.tvx-podest{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1vw,12px);margin:.3rem auto .6rem;padding-left:clamp(46px,7.4vw,112px);max-width:100%}
 .tvx-platz{display:flex;flex-direction:column;align-items:center;width:clamp(56px,8.5vw,130px);min-width:0}
-.tvx-fig{height:24vh;aspect-ratio:132/250;max-width:100%;animation:tvxHuepf 1.2s ease-in-out infinite}
+.tvx-fig{width:min(100%,14.6vh);aspect-ratio:152/250;animation:tvxHuepf 1.2s ease-in-out infinite}
 .tvx-p1 .tvx-fig{animation-delay:.2s}
 @keyframes tvxHuepf{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
 .tvx-pname{font-weight:900;font-size:clamp(12px,1.8vw,18px);color:#fff;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0}
@@ -119,7 +119,7 @@
 .tvx-p2 .tvx-stufe{height:clamp(44px,10vh,95px);background:#e5e7eb}
 .tvx-p3 .tvx-stufe{height:clamp(32px,7vh,70px);background:#f4b183}
 .tvx-eddi{position:absolute;left:0;bottom:0;width:clamp(36px,6vw,90px);animation:tvxHuepf 1s ease-in-out infinite}
-.tvx-blase{position:absolute;left:0;top:-4px;white-space:nowrap;background:#fffaf0;color:#3d2b29;border:2.5px solid #3d2b29;border-radius:14px;padding:2px 10px;font-weight:800;font-size:clamp(11px,1.5vw,16px)}
+.tvx-blase{position:absolute;left:0;top:-6px;max-width:clamp(44px,7vw,106px);box-sizing:border-box;text-align:center;line-height:1.15;background:#fffaf0;color:#3d2b29;border:2.5px solid #3d2b29;border-radius:14px;padding:4px 6px;font-weight:800;font-size:clamp(9px,1.12vw,16px)}
 .tvx-teamsieg{margin:.2rem auto .4rem;padding:6px 16px;border-radius:999px;border:3px solid #3d2b29;color:#fff;font-weight:900;font-size:clamp(15px,2.4vw,26px);box-shadow:0 3px 0 #3d2b29;display:inline-block}
 `;
             document.head.appendChild(st);
@@ -217,6 +217,10 @@
                 if (q) out.push(Object.assign({}, q, { fuer: k, fuerName: pl[k].name, fuerKlasse: pl[k].klasse || 0 }));
             });
             return out;
+        }
+        function tvHandyPodest(data) {
+            if (!window.DX) return "";
+            return DX.podest(Object.values(bereinigeTVPlayers(data.players || {})).sort((a, b) => (b.score || 0) - (a.score || 0)));
         }
         // Emoji-Reaktionen: Handy schickt, Fernseher lässt sie aufsteigen
         function tvReaktHTML() {
@@ -1002,8 +1006,7 @@
             tvExtrasCss();
             const opts = document.getElementById("tv-lobby-opts");
             if (opts) {
-                opts.innerHTML = `<button type="button" class="tvx-opt ${data.teams ? "an" : ""}" onclick="tvTeamsUmschalten()">👥 Teams ${data.teams ? "an" : "aus"}<small>Rot gegen Blau</small></button>`
-                    + (data.mode === "quiz" ? `<button type="button" class="tvx-opt ${data.fair ? "an" : ""}" onclick="tvFairUmschalten()">⚖️ Jeder nach Klasse ${data.fair ? "an" : "aus"}<small>reihum eigene Fragen</small></button>` : "");
+                opts.innerHTML = `<button type="button" class="tvx-opt ${data.teams ? "an" : ""}" onclick="tvTeamsUmschalten()">👥 Teams ${data.teams ? "an" : "aus"}<small>Rot gegen Blau</small></button>`;   // „Jeder nach Klasse“ ist raus: am Fernseher bekommen alle dieselben Fragen
             }
             const cleaned = bereinigeTVPlayers(players || {});
             const keys = Object.keys(cleaned);
@@ -1355,7 +1358,7 @@
                         <div class="tv-show-meta">
                             <span class="tv-show-qnum">Auflösung</span>
                             ${tvJoinChipHTML()}
-                            <button onclick="appConfirmSwitch('TV-Spiel endet für alle.','Spiel verlassen?','tv-quiz-setup',function(){leaveTVGame(true);})" class="tv-show-exit">✕</button>
+                            <button onclick="appConfirmSwitch('TV-Spiel endet für alle.','Spiel verlassen?','spielen',function(){leaveTVGame(true);})" class="tv-show-exit">✕</button>
                         </div>
                         ${(tvCurrentQ.grafik && String(tvCurrentQ.grafik).indexOf("<svg") === 0)
                             ? `<div class="tv-show-grafik mx-auto mb-2" style="max-width:min(280px,40vw)">${tvCurrentQ.grafik}</div>`
@@ -1472,7 +1475,7 @@
             stopTVActionMode();
             const sorted = Object.values(playersData || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
             tvExtrasCss();
-            const podPlatz = (p, n) => p ? `<div class="tvx-platz tvx-p${n}"><div class="tvx-fig">${tvGanz(p, n === 1 ? "lacht" : "froh")}</div><div class="tvx-pname">${esc(p.name)} · ${p.score || 0}</div><div class="tvx-stufe"><b>${n}</b></div></div>` : "";
+            const podPlatz = (p, n) => p ? `<div class="tvx-platz tvx-p${n}"><div class="tvx-fig">${tvGanz(p, n === 1 ? "lacht" : "froh")}</div><div class="tvx-pname">${esc(p.name)}</div><div class="tvx-stufe"><b>${n}</b></div></div>` : "";
             const mitTeams = sorted.some(p => TV_TEAMS[p.team]);
             let teamSieg = "";
             if (mitTeams) {
@@ -1482,7 +1485,7 @@
                     : `<div class="tvx-teamsieg" style="background:${t.rot > t.blau ? TV_TEAMS.rot.farbe : TV_TEAMS.blau.farbe}">🏆 ${t.rot > t.blau ? "Team Rot" : "Team Blau"} gewinnt! · ${t.rot} : ${t.blau}</div>`;
             }
             const podest = sorted.length ? `${teamSieg}<div class="tvx-podest">
-                <div class="tvx-eddi">${tvEddiSvg(true)}<span class="tvx-blase">Super gespielt!</span></div>
+                <div class="tvx-eddi">${tvEddiSvg(true)}<span class="tvx-blase">Super<br>gespielt!</span></div>
                 ${podPlatz(sorted[1], 2)}${podPlatz(sorted[0], 1)}${podPlatz(sorted[2], 3)}
             </div>` : "";
             const medals = ["🥇", "🥈", "🥉"];
@@ -2601,6 +2604,37 @@
 
         // --- TV-QUIZ PLAYER (Handy) ---
 
+        // „Mit Code beitreten“ kennt auch die Codes vom Fernseher.
+        // Liefert true, wenn der Code zu einem TV-Spiel gehört.
+        async function tvCodeBeitreten(code) {
+            let gibt = false;
+            try { gibt = (await db.collection("tv_codes").doc(code).get()).exists; } catch (e) { return false; }
+            if (!gibt) return false;
+            if (tvGameRef && !isTVHost) await leaveTVGame(true);
+            switchView("tv-quiz-player");
+            await joinTVGame(code);
+            if (!tvGameRef) switchView(typeof isAnonGuest !== "undefined" && isAnonGuest ? "guest-join" : "coded-lobby-setup");
+            return true;
+        }
+        // Knopf „Zurück ins letzte TV-Spiel“, nur wenn es das Spiel noch gibt
+        async function tvLetztesPruefen() {
+            const b = document.getElementById("coded-tv-letzte"); if (!b) return;
+            b.classList.add("hidden");
+            let c = ""; try { c = (localStorage.getItem("eduplay_last_tv_code") || "").trim().toUpperCase(); } catch (_) { }
+            if (c.length !== 4 || !currentParentUser) return;
+            try {
+                const s = await db.collection("tv_codes").doc(c).get();
+                if (!s.exists) { localStorage.removeItem("eduplay_last_tv_code"); return; }
+                const g = await db.collection("parents").doc(s.data().parentId).collection("tv_game").doc("lobby").get();
+                const st = g.exists ? (g.data() || {}).status : "";
+                b.classList.toggle("hidden", st !== "waiting" && st !== "playing");
+            } catch (_) { }
+        }
+        async function tvLetztesWieder() {
+            let c = ""; try { c = (localStorage.getItem("eduplay_last_tv_code") || "").trim().toUpperCase(); } catch (_) { }
+            if (!(await tvCodeBeitreten(c))) { showToast("Dieses TV-Spiel gibt es nicht mehr.", "error"); tvLetztesPruefen(); }
+        }
+
         function joinTVGameLast() {
             let code = "";
             try { code = (localStorage.getItem("eduplay_last_tv_code") || "").trim().toUpperCase(); } catch (_) {}
@@ -2943,7 +2977,7 @@
                                 else { currentPlayer.coins += (myData.score || 0); savePlayerProgress(); }
                                 tvGameRef.update({ [`players.${activePlayerKey}.coinsClaimed`]: true }).catch(() => { });
                             }
-                            setTVPlayerPlayHTML(`<div class="glass-card-glow p-10 text-center mt-12" style="border-color:rgba(245,158,11,0.15);"><div class="text-7xl mb-4">🏆</div><h2 class="text-3xl font-black text-yellow-400 mb-3">Spiel beendet!</h2><p class="text-xl text-white font-bold bg-white/5 p-4 rounded-xl inline-block">+ ${myData.score || 0} Coins verdient!</p><div class="mt-8 p-4 bg-white/5 border border-indigo-800/30 rounded-2xl"><div class="text-4xl mb-2 animate-pulse">⏳</div><p class="text-indigo-300 font-black">Du bleibst dabei!</p><p class="text-xs text-gray-400 mt-1">Sobald am Fernseher eine neue Runde startet, geht es hier automatisch weiter.</p></div><button onclick="leaveTVGame()" class="mt-6 btn-secondary w-full text-center text-sm">Doch beenden & zurück ins Menü</button></div>`);
+                            setTVPlayerPlayHTML(`<div class="glass-card-glow p-10 text-center mt-12" style="border-color:rgba(245,158,11,0.15);"><h2 class="text-3xl font-black text-yellow-400 mb-3">🏆 Spiel beendet!</h2>${tvHandyPodest(data)}<p class="text-xl text-white font-bold bg-white/5 p-4 rounded-xl inline-block">+ ${myData.score || 0} Coins verdient!</p><div class="mt-8 p-4 bg-white/5 border border-indigo-800/30 rounded-2xl"><div class="text-4xl mb-2 animate-pulse">⏳</div><p class="text-indigo-300 font-black">Du bleibst dabei!</p><p class="text-xs text-gray-400 mt-1">Sobald am Fernseher eine neue Runde startet, geht es hier automatisch weiter.</p></div><button onclick="leaveTVGame()" class="mt-6 btn-secondary w-full text-center text-sm">Doch beenden & zurück ins Menü</button></div>`);
                         }
                         return;
                     }
@@ -3006,7 +3040,7 @@
                             else { currentPlayer.coins += (myData.score || 0); savePlayerProgress(); }
                             tvGameRef.update({ [`players.${activePlayerKey}.coinsClaimed`]: true }).catch(() => { });
                         }
-                        setTVPlayerPlayHTML(`<div class="glass-card-glow p-10 text-center mt-12" style="border-color:rgba(245,158,11,0.15);"><div class="text-7xl mb-4">🏆</div><h2 class="text-3xl font-black text-yellow-400 mb-3">Spiel beendet!</h2><p class="text-xl text-white font-bold bg-white/5 p-4 rounded-xl inline-block">+ ${myData.score || 0} Coins verdient!</p><div class="mt-8 p-4 bg-white/5 border border-indigo-800/30 rounded-2xl"><div class="text-4xl mb-2 animate-pulse">⏳</div><p class="text-indigo-300 font-black">Du bleibst dabei!</p><p class="text-xs text-gray-400 mt-1">Sobald am Fernseher eine neue Runde startet, geht es hier automatisch weiter.</p></div><button onclick="leaveTVGame()" class="mt-6 btn-secondary w-full text-center text-sm">Doch beenden & zurück ins Menü</button></div>`);
+                        setTVPlayerPlayHTML(`<div class="glass-card-glow p-10 text-center mt-12" style="border-color:rgba(245,158,11,0.15);"><h2 class="text-3xl font-black text-yellow-400 mb-3">🏆 Spiel beendet!</h2>${tvHandyPodest(data)}<p class="text-xl text-white font-bold bg-white/5 p-4 rounded-xl inline-block">+ ${myData.score || 0} Coins verdient!</p><div class="mt-8 p-4 bg-white/5 border border-indigo-800/30 rounded-2xl"><div class="text-4xl mb-2 animate-pulse">⏳</div><p class="text-indigo-300 font-black">Du bleibst dabei!</p><p class="text-xs text-gray-400 mt-1">Sobald am Fernseher eine neue Runde startet, geht es hier automatisch weiter.</p></div><button onclick="leaveTVGame()" class="mt-6 btn-secondary w-full text-center text-sm">Doch beenden & zurück ins Menü</button></div>`);
                     }
                 }, tvLauscherFehler);
                 };

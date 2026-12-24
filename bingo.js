@@ -440,7 +440,8 @@ ${spielKarte()}`);
     }
     function siegerHtml(liste, knoepfe) {
         const med = ["🥇", "🥈", "🥉"];
-        return `<div class="bg-karte" style="text-align:center"><div style="font-size:3rem">🏆</div><div class="bg-h">${e(liste[0] ? liste[0].name + " gewinnt!" : "Kein Bingo")}</div>
+        return `<div class="bg-karte" style="text-align:center"><div class="bg-h">${liste[0] && liste[0].bingo ? "🏆 " + e(liste[0].name) + " gewinnt!" : "Niemand hat gewonnen"}</div>
+${window.DX && DX.siegerPodest && liste[0] && liste[0].bingo ? DX.siegerPodest(liste.map(x => Object.assign({}, x, { text: "" })), { nachPlatz: true, gross: O.rolle === "leiter" }) : ""}
 <div style="margin:14px 0">${liste.map((x, i) => `<div class="bg-zeile"><span>${x.bingo ? (med[i] || (i + 1) + ".") : "·"} ${e(x.name)}</span><span>${x.bingo ? (x.preis || "BINGO! 🎉") : x.info || ""}</span></div>`).join("")}</div>${knoepfe || ""}</div>`;
     }
 
@@ -629,7 +630,7 @@ ${M.sp.map(k => `<div class="bg-karte" style="padding:10px"><div class="bg-multi
         if (!mitTV && (typeof currentPlayer === "undefined" || !currentPlayer || !ich())) return toast("Bitte zuerst oben deinen Spieler auswählen!", "error");
         const name = (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.name) || "Spielleitung";
         const spieler = {};
-        if (!mitTV) spieler[ich()] = { name: currentPlayer.name, stufe: holeStufe(), lastSeen: Date.now(), bingo: null, markiert: 0, reihen: 0, aufgabe: "" };
+        if (!mitTV) spieler[ich()] = { name: currentPlayer.name, figur: (window.DX ? DX.profilDaten().figur : null) || null, stufe: holeStufe(), lastSeen: Date.now(), bingo: null, markiert: 0, reihen: 0, aufgabe: "" };
         const bau = (code) => ({ code, type: "bingo", status: "lobby", hostUid: authUid(), createdBy: mitTV ? LEITER : ich(), createdByName: name, mitLeitung: !!mitTV, art: cfg.art, groesse: cfg.groesse, ziel: cfg.ziel, tempo: cfg.tempo, stufen: !!cfg.stufen, einGewinn: !!cfg.einGewinn, aufpassen: !!cfg.aufpassen, verlauf: cfg.verlauf !== false, createdAt: Date.now(), hostLastSeen: Date.now(), players: spieler });
         try {
             let ref, code;
@@ -654,7 +655,7 @@ ${M.sp.map(k => `<div class="bg-karte" style="padding:10px"><div class="bg-multi
             if (Object.keys(d.players || {}).length >= 12 && !(d.players || {})[ich()]) return toast("Die Runde ist voll (12 Spieler).", "error");
             const u = {};
             if (d.players && d.players[ich()]) u["players." + ich() + ".lastSeen"] = Date.now();
-            else u["players." + ich()] = { name: currentPlayer.name, stufe: holeStufe(), lastSeen: Date.now(), bingo: null, markiert: 0, reihen: 0, aufgabe: "" };
+            else u["players." + ich()] = { name: currentPlayer.name, figur: (window.DX ? DX.profilDaten().figur : null) || null, stufe: holeStufe(), lastSeen: Date.now(), bingo: null, markiert: 0, reihen: 0, aufgabe: "" };
             await ref.update(u);
             toast("Du bist dabei! 🎉");
             verbinde(ref, "spieler");
@@ -778,7 +779,7 @@ ${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIE
     function zeigeO(h) { if (O.html === h) return; O.html = h; zeige(h); }
     function rangliste(d) {
         const best = {}; (d.gewinne || []).forEach(g => g.ks.forEach(k => { if (best[k] === undefined || g.idx > best[k].idx) best[k] = { idx: g.idx, ts: g.ts }; }));
-        return Object.keys(d.players).map(k => { const p = d.players[k]; return { k, name: p.name, bingo: best[k] ? 1 : 0, bi: best[k] ? best[k].idx : -1, bts: best[k] ? best[k].ts : 0, preis: best[k] ? preisName(d, best[k].idx) : "", info: (p.reihen ? "🔥 " + p.reihen + " Reihe" + (p.reihen > 1 ? "n" : "") + " · " : "") + (p.markiert || 0) + " Felder", markiert: p.markiert || 0, reihen: p.reihen || 0 }; })
+        return Object.keys(d.players).map(k => { const p = d.players[k]; return { k, name: p.name, figur: p.figur, bingo: best[k] ? 1 : 0, bi: best[k] ? best[k].idx : -1, bts: best[k] ? best[k].ts : 0, preis: best[k] ? preisName(d, best[k].idx) : "", info: (p.reihen ? "🔥 " + p.reihen + " Reihe" + (p.reihen > 1 ? "n" : "") + " · " : "") + (p.markiert || 0) + " Felder", markiert: p.markiert || 0, reihen: p.reihen || 0 }; })
             .sort((a, b) => (b.bi - a.bi) || (a.bts - b.bts) || (b.reihen - a.reihen) || (b.markiert - a.markiert));
     }
     function render() {

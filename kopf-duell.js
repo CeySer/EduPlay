@@ -609,7 +609,7 @@
             const key = "f:" + data.sprintId + ":" + (myData.score || 0);
             if (tvWarteKey === key) return;
             tvWarteKey = key;
-            setHtml(`<div class="glass-card-glow p-8 text-center mt-8 space-y-3"><div class="text-6xl">🏆</div><h2 class="text-2xl font-black text-yellow-400">Sprint beendet!</h2><p class="text-lg font-bold">${myData.kRichtig || 0} richtig · ${myData.kFalsch || 0} falsch</p><p class="text-xl text-white font-bold bg-white/5 p-3 rounded-xl inline-block">+ ${myData.score || 0} XP</p><p class="text-xs text-gray-400">Schau auf den Fernseher! Eine neue Runde startet hier automatisch.</p><button onclick="leaveTVGame()" class="btn-secondary w-full text-center text-sm">Zurück ins Menü</button></div>`);
+            setHtml(`<div class="glass-card-glow p-8 text-center mt-8 space-y-3"><h2 class="text-2xl font-black text-yellow-400">🏆 Sprint beendet!</h2>${window.DX ? DX.podest(Object.values(data.players || {}).filter(p => p && p.name).sort((a, b) => (b.score || 0) - (a.score || 0))) : ""}<p class="text-lg font-bold">${myData.kRichtig || 0} richtig · ${myData.kFalsch || 0} falsch</p><p class="text-xl text-white font-bold bg-white/5 p-3 rounded-xl inline-block">+ ${myData.score || 0} XP</p><p class="text-xs text-gray-400">Schau auf den Fernseher! Eine neue Runde startet hier automatisch.</p><button onclick="leaveTVGame()" class="btn-secondary w-full text-center text-sm">Zurück ins Menü</button></div>`);
         }
     }
 

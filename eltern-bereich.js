@@ -663,6 +663,11 @@
 #eb-modal .eb-ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#0b1020;flex-shrink:0}
 #eb-modal .eb-alt{margin-top:10px}
 #eb-modal .eb-alt .hidden{display:none}
+#eb-modal .input-modern{background-color:#fff;color:#2b2030;border:2px solid #7a6658}
+#eb-modal .input-modern option{background:#fff;color:#2b2030}
+.dark-theme #eb-modal .input-modern,.dark-theme #eb-modal .input-modern option{background-color:#172040;color:#fdf3df;border-color:#4a5590;color-scheme:dark}
+body:not(.dark-theme) #eb-modal .eb-alt{background:#fffaf0;color:#3d2b29;border-radius:16px;padding:12px}
+body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
 `;
         document.head.appendChild(s);
     }

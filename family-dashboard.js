@@ -4130,6 +4130,13 @@ auth.createUserWithEmailAndPassword(e, p)
             return " · bis " + datum;
         }
 
+        // „✅⬜⬜ 1 von 3 Runden fertig“ – damit Kinder sehen, wie weit sie sind
+        function rundenText(t) {
+            const n = t.runden || 1, e = Math.min(t.erledigt || 0, n);
+            return n > 1 ? " · " + "✅".repeat(e) + "⬜".repeat(n - e) + " " + e + " von " + n + " Runden fertig" : "";
+        }
+        const raetselFach = (t) => /^🇬🇧/.test(t.title || "") ? "Englisch-Rätsel" : /^📖/.test(t.title || "") ? "Deutsch-Rätsel" : "Mathe-Rätsel";
+
         function renderAufgabenKarte() {
             const kursCard = document.getElementById("pending-kurs-card");
             if (kursCard) { kursCard.classList.add("hidden"); kursCard.innerHTML = ""; }
@@ -4153,7 +4160,7 @@ auth.createUserWithEmailAndPassword(e, p)
                 card.innerHTML =
                     `<div class="glass-card-glow p-5 text-white" style="${stil}">
                         <div class="font-black text-lg mb-1">🧮 Kopfrechnen wartet auf dich!</div>
-                        <div class="text-xs opacity-80 mb-3">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1}${faelligText(t)}</div>
+                        <div class="text-xs opacity-80 mb-3">${esc(t.title)}${rundenText(t)}${faelligText(t)}</div>
                         <button onclick="kopfStartAufgabe('${esc(t.id)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#f97316,#eab308);">Los geht's</button>
                     </div>`;
                 card.classList.remove("hidden");
@@ -4164,7 +4171,7 @@ auth.createUserWithEmailAndPassword(e, p)
                 card.innerHTML =
                     `<div class="glass-card-glow p-5 text-white" style="${stil}">
                         <div class="font-black text-lg mb-1">✏️ Schriftlich rechnen wartet auf dich!</div>
-                        <div class="text-xs opacity-80 mb-3">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1}${faelligText(t)}</div>
+                        <div class="text-xs opacity-80 mb-3">${esc(t.title)}${rundenText(t)}${faelligText(t)}</div>
                         <button onclick="srStartAufgabe('${esc(t.id)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#3b82f6,#8b5cf6);">Los geht's</button>
                     </div>`;
                 card.classList.remove("hidden");
@@ -4174,9 +4181,9 @@ auth.createUserWithEmailAndPassword(e, p)
                 const t = rr[0];
                 card.innerHTML =
                     `<div class="glass-card-glow p-5 text-white" style="${stil}">
-                        <div class="font-black text-lg mb-1">🧩 Mathe-Rätsel warten auf dich!</div>
-                        <div class="text-xs opacity-80 mb-3">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1}${faelligText(t)}</div>
-                        <button onclick="rrStartAufgabe('${esc(t.id)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#f97316,#ec4899);">Los geht's</button>
+                        <div class="font-black text-lg mb-1">🧩 ${raetselFach(t)} warten auf dich!</div>
+                        <div class="text-xs opacity-80 mb-3">${esc(t.title)}${rundenText(t)}${faelligText(t)}</div>
+                        <button onclick="rrStartAufgabe('${esc(t.id)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#f97316,#ec4899);">${t.erledigt ? "Runde " + (t.erledigt + 1) + " starten" : "Los geht's"}</button>
                     </div>`;
                 card.classList.remove("hidden");
                 return;
@@ -4213,11 +4220,11 @@ auth.createUserWithEmailAndPassword(e, p)
                     "startAssignedLesson('" + esc(t.lektionId) + "')")))
                 .concat(kur.map(t => zeile("🎓", t.title || t.kursId, "Kurs" + faelligText(t),
                     "startAssignedKurs('" + esc(t.kursId) + "')")))
-                .concat(kr.map(t => zeile("🧮", t.title, "Kopfrechnen · " + (t.erledigt || 0) + "/" + (t.runden || 1) + faelligText(t),
+                .concat(kr.map(t => zeile("🧮", t.title, "Kopfrechnen" + rundenText(t) + faelligText(t),
                     "kopfStartAufgabe('" + esc(t.id) + "')")))
-                .concat(sr.map(t => zeile("✏️", t.title, "Schriftlich rechnen · " + (t.erledigt || 0) + "/" + (t.runden || 1) + faelligText(t),
+                .concat(sr.map(t => zeile("✏️", t.title, "Schriftlich rechnen" + rundenText(t) + faelligText(t),
                     "srStartAufgabe('" + esc(t.id) + "')")))
-                .concat(rr.map(t => zeile("🧩", t.title, "Mathe-Rätsel · " + (t.erledigt || 0) + "/" + (t.runden || 1) + faelligText(t),
+                .concat(rr.map(t => zeile("🧩", t.title, raetselFach(t) + rundenText(t) + faelligText(t),
                     "rrStartAufgabe('" + esc(t.id) + "')")))
                 .join("");
 

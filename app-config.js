@@ -549,6 +549,18 @@ const geladen = _questionCounts[key] || 0;
         //     sSel.innerHTML = subs.map(s => `<option value="${s.key}">${s.label} · ${questionCount(s.key)}</option>`).join("");
         // }
         const TOPIC_LABELS = {
+            "dreisatz_k6": "⚖️ Dreisatz",
+            "prozent_k6": "💯 Prozent-Einstieg",
+            "gleichungen_k6": "🟰 Gleichungen (Waage)",
+            "wahrscheinlichkeit_k6": "🎲 Wahrscheinlichkeit",
+            "massstab_k5": "🗺️ Maßstab",
+            "rationale_zahlen_k7": "🌡️ Rechnen mit Minuszahlen",
+            "gleichungen_k8": "🟰 Gleichungen (x auf beiden Seiten)",
+            "zinseszins_k9": "💰 Zinseszins",
+            "fremdwoerter_k7": "🌍 Fremdwörter",
+            "getrennt_k7": "✂️ Getrennt oder zusammen",
+            "textarten_k7": "📜 Ballade & Inhaltsangabe",
+            "redewendungen_k5": "🍅 Redewendungen & Wortschatz",
             // Klasse 1
             "nachbarzahlen": "🔢 Zählen & Nachbarzahlen",
             "verliebte_zahlen": "❤️ Verliebte Zahlen (bis 10)",

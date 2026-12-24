@@ -2480,6 +2480,7 @@
     });
     for (let i = 5; i <= 10; i++) DK[i] = "Klasse " + i;
     const CSS5 = `
+#view-raetsel .rr-roem{font-family:Georgia,serif;font-size:1.5rem;letter-spacing:2px}
 #view-raetsel .rr-sek mark{background:#ffe28a;color:var(--k);border-radius:6px;padding:1px 5px;font-weight:900;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #view-raetsel .rr-sek .rr-dl{letter-spacing:1px;color:#c2410c;font-weight:900}
 #view-raetsel .rr-karte.rr-sek .rr-wahl button{height:auto;min-height:44px;padding:6px 11px;line-height:1.25;font-size:1rem;max-width:100%;white-space:normal}
@@ -2489,6 +2490,824 @@
 #view-raetsel .rr-karte.rr-sek .rr-worte button.an::after{content:",";color:#c2410c;font-weight:900}
 #view-raetsel .rr-karte.rr-sek .rr-worte button.falsch{border:2px solid #e04f5f;background:#ffd6d6}
 `;
+    // ================= Rätsel passend zu den Lektionen (24.12.2026) =================
+    function sDreisatzUm(k) {
+        return macheSek("dreisatz_um", (i) => {
+            const L = [["👷", "Maler", "Maler", "Tage", (a, t, c) => `<b>${a} Maler</b> brauchen <b>${t} Tage</b>. Wie lange brauchen <b>${c}</b>?`], ["🚰", "Pumpen", "Pumpe", "Stunden", (a, t, c) => `<b>${a} Pumpen</b> leeren das Becken in <b>${t} Stunden</b>. Wie lange brauchen <b>${c}</b>?`], ["🐴", "Pferde", "Pferd", "Tage", (a, t, c) => `Das Futter reicht für <b>${a} Pferde ${t} Tage</b>. Wie lange für <b>${c}</b>?`], ["🍬", "Kinder", "Kind", "Bonbons", (a, t, c) => `<b>${a} Kinder</b> bekommen je <b>${t} Bonbons</b>. Wie viele bekommt jedes bei <b>${c} Kindern</b>?`]];
+            const d = pick(L), a = r(2, 8), t = r(2, 15), n = a * t, tl = []; for (let j = 2; j <= 12; j++) if (n % j === 0 && j !== a) tl.push(j); if (!tl.length) return null; const c = pick(tl);
+            const zeilen = []; if (i === 0) zeilen.push(["Es wird", WS(c > a ? "weniger" : "mehr", ["mehr", "weniger"])]);
+            return { kopf: `${d[0]} ${d[4](a, t, c)}`, zeilen: zeilen.concat([[`<b>1</b> ${d[2]}:`, `<small>· ${a}</small>`, Z(n), d[3]], [`<b>${c}</b> ${d[1]}:`, `<small>: ${c}</small>`, Z(n / c), d[3]]]), tip: `Umgekehrt: erst mal ${a}, dann geteilt durch ${c}.`, weg: `${t} · ${a} = ${n}, dann ${n} : ${c} = <b>${dz(n / c)} ${d[3]}</b>. Probe: ${a} · ${t} = ${c} · ${n / c} ✔️` };
+        }, 3);
+    }
+    function sDreisatzZus(k) {
+        return macheSek("dreisatz_zus", (i) => {
+            const [e, wer, ein, ta, tag, was] = pick([["🎨", "Maler", "Maler", "Tagen", "Tag", "m²"], ["🥖", "Bäcker", "Bäcker", "Stunden", "Stunde", "Brote"], ["🖨️", "Drucker", "Drucker", "Minuten", "Minute", "Seiten"], ["🍓", "Pflücker", "Pflücker", "Stunden", "Stunde", "kg"]]);
+            const a = r(2, 5), b = r(2, 5), p = r(2, 15), c = r(2, 6), d = r(2, 6), n = a * b * p, tn = ta === "Tagen" ? "Tage" : ta; if (a === c || b === d) return null;
+            const auf1 = [`1 ${ein}, 1 ${tag}:`, Z(p), was];
+            if (i === 1) return { kopf: `${e} <b>${a} ${wer}</b> schaffen in <b>${b} ${ta}</b> <b>${n} ${was}</b>. In wie vielen ${ta} schaffen <b>${c}</b> dann <b>${c * d * p} ${was}</b>?`, zeilen: [auf1, [`${c} ${wer}, 1 ${tag}:`, Z(c * p), was], ["Dauer:", Z(d), tn]], tip: `Erst alles auf 1: ${n} : ${a} : ${b}.`, weg: `${n} : ${a} : ${b} = ${p}, mal ${c} = ${c * p}. ${c * d * p} : ${c * p} = <b>${d} ${tn}</b>` };
+            return { kopf: `${e} <b>${a} ${wer}</b> schaffen in <b>${b} ${ta}</b> <b>${n} ${was}</b>. Wie viel schaffen <b>${c}</b> in <b>${d} ${ta}</b>?`, zeilen: [auf1, [`${c} ${wer}, ${d} ${tn}:`, Z(p * c * d), was]], tip: `Beides auf 1: ${n} : ${a} : ${b}. Dann mal ${c} und mal ${d}.`, weg: `${n} : ${a} : ${b} = ${p} → ${p} · ${c} · ${d} = <b>${dz(p * c * d)} ${was}</b>` };
+        }, 2);
+    }
+    function sKoordinaten(k) {
+        const vier = k >= 6;
+        return macheSek("koordinaten", (i) => {
+            const lo = vier ? -5 : 0, hi = vier ? 5 : 9, x = r(lo, hi), y = r(lo, hi); if (vier && !x && !y) return null;
+            const s = vier ? 16 : 17, X = v => vier ? 100 + v * s : 24 + v * s, Y = v => vier ? 100 - v * s : 176 - v * s; let t = "";
+            for (let v = vier ? -6 : 0; v <= (vier ? 6 : 9); v++) t += `<path d="M${X(v)} 6 V${vier ? 194 : 176} M${vier ? 6 : 24} ${Y(v)} H194" stroke="#5b8def" stroke-width=".8" opacity=".45"/>` + (v && (!vier || v % 2 === 0) ? txt(X(v), Y(0) + 13, dz(v), { g: 9 }) + txt(X(0) - 5, Y(v) + 3, dz(v), { g: 9, a: "end" }) : "");
+            t += `<path d="M${vier ? 4 : 24} ${Y(0)} H196 M${X(0)} ${vier ? 196 : 176} V4" stroke="${TINTE}" stroke-width="2.2"/>${txt(192, Y(0) - 5, "x", { g: 12 })}${txt(X(0) + 8, 13, "y", { g: 12 })}<circle cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="#e04f5f" stroke="${TINTE}" stroke-width="2"/>`;
+            return { kopf: `Wo liegt der rote Punkt <b>${"ABC"[i]}</b>?`, sig: x + "|" + y, bild: `<svg class="rr-svg graph" viewBox="0 0 200 200">${t}</svg>`, zeilen: [[`${"ABC"[i]} (`, Z(x, vier), "|", Z(y, vier), ")"]], tip: "Erst nach rechts oder links (x), dann nach oben oder unten (y).", weg: `${Math.abs(x)} nach ${x < 0 ? "links" : "rechts"}, ${Math.abs(y)} nach ${y < 0 ? "unten" : "oben"}: <b>(${dz(x)} | ${dz(y)})</b>` };
+        }, 2);
+    }
+    const roemisch = (n) => { let s = ""; [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(([w, z]) => { while (n >= w) { s += z; n -= w; } }); return s; };
+    const ROEM = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+    function sRoemisch(k) {
+        return macheSek("roemisch", (i) => {
+            const n = i === 0 ? r(4, 39) : i === 1 ? r(40, 199) : i === 2 ? r(1000, 2030) : r(11, 120), s = roemisch(n);
+            const teile = s.match(/CM|CD|XC|XL|IX|IV|[IVXLCDM]/g).map(x => x.length === 2 ? ROEM[x[1]] - ROEM[x[0]] : ROEM[x]);
+            if (i < 3) return { kopf: "Welche Zahl ist das?", zeilen: [[`<span class="rr-roem">${s}</span>`, "=", Z(n)]], tip: "I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1.000. Steht eine kleinere Zahl davor, wird sie abgezogen.", weg: `${teile.join(" + ")} = <b>${dz(n)}</b>` };
+            const f = [n + 1, n - 1, n + 10, n > 14 ? n - 10 : n + 5].map(roemisch); return { kopf: `Wie schreibt man <b>${n}</b> römisch?`, zeilen: [[WS(s, mische([s].concat(mische(f).slice(0, 2))))]], tip: "Fang mit der größten Zahl an: Hunderter, Zehner, Einer.", weg: `${teile.join(" + ")} → <b>${s}</b>` };
+        }, 4);
+    }
+    function sKombi(k) {
+        return macheSek("kombinatorik", (i) => {
+            const a = r(2, 6), b = r(2, 5), c = r(2, 4);
+            if (i === 0) { const [e, x, y, w] = pick([["👕", "T-Shirts", "Hosen", "Outfits"], ["🍦", "Eissorten", "Soßen", "Eisbecher"], ["🥪", "Brotsorten", "Beläge", "belegte Brote"]]); return { kopf: `${e} Du hast <b>${a} ${x}</b> und <b>${b} ${y}</b>. Wie viele verschiedene ${w} gibt es?`, zeilen: [["Es gibt", Z(a * b)]], tip: `Zu jedem der ${a} passen ${b}.`, weg: `${a} · ${b} = <b>${a * b}</b>` }; }
+            if (i === 1) { const n = r(3, k <= 5 ? 4 : 5), l = Array.from({ length: n }, (_, j) => n - j); return { kopf: `🧒 <b>${n} Kinder</b> stellen sich in einer Reihe auf. Wie viele Reihenfolgen gibt es?`, zeilen: [["Es gibt", Z(l.reduce((p, q) => p * q, 1))]], tip: `Für den ersten Platz gibt es ${n} Kinder, für den zweiten noch ${n - 1} …`, weg: `${l.join(" · ")} = <b>${l.reduce((p, q) => p * q, 1)}</b>` }; }
+            return Math.random() < .5 ? { kopf: `🍽️ Menü: <b>${a} Vorspeisen</b>, <b>${b} Hauptgerichte</b>, <b>${c} Nachtische</b>. Wie viele Menüs gibt es?`, zeilen: [["Es gibt", Z(a * b * c)]], tip: "Alle Möglichkeiten miteinander malnehmen.", weg: `${a} · ${b} · ${c} = <b>${a * b * c}</b>` } : { kopf: `🔢 Wie viele zweistellige Zahlen kannst du aus den Ziffern <b>1 bis ${a + 1}</b> bilden, wenn keine Ziffer doppelt vorkommt?`, zeilen: [["Es gibt", Z((a + 1) * a)]], tip: `Vorne ${a + 1} Möglichkeiten, hinten eine weniger.`, weg: `${a + 1} · ${a} = <b>${(a + 1) * a}</b>` };
+        }, 3);
+    }
+    function sDiagramm(k) {
+        const T = [["🐾 Haustiere der Klasse", ["Hund", "Katze", "Fisch", "Hase"], "Kinder"], ["⚽ Lieblingssport", ["Fußball", "Tanzen", "Turnen", "Judo"], "Kinder"], ["📚 Gelesene Bücher", ["Mia", "Ali", "Ben", "Lea"], "Bücher"]];
+        return macheSek("diagramm", () => {
+            const t = pick(T), st = k <= 5 ? 1 : 2, w = mische([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4).map(v => v * st), hi = Math.max(...w), lo = Math.min(...w), s = w.reduce((a, b) => a + b, 0), F = ["#e66a6a", "#5b8def", "#ffcf3f", "#58b487"]; let b = "";
+            for (let v = 0; v <= 10; v += 2) b += `<path d="M30 ${128 - v * 11} H290" stroke="${TINTE}" stroke-width="1" opacity=".25"/>` + txt(24, 132 - v * 11, v * st, { g: 10, a: "end" });
+            w.forEach((v, j) => { const h = v / st * 11; b += `<rect x="${44 + j * 62}" y="${128 - h}" width="40" height="${h}" rx="4" fill="${F[j]}" stroke="${TINTE}" stroke-width="2"/>` + txt(64 + j * 62, 144, t[1][j], { g: 11 }); });
+            return { kopf: `<b>${t[0]}</b>`, sig: w.join(), bild: svg(300, 150, b + `<path d="M30 14 V128 H292" fill="none" stroke="${TINTE}" stroke-width="2.5"/>`), zeilen: [["Am meisten:", WS(t[1][w.indexOf(hi)], t[1])], [`${t[1][0]}:`, Z(w[0]), t[2]], ["Zusammen:", Z(s), t[2]], ["Größter minus kleinster:", Z(hi - lo)]], tip: "Geh vom oberen Rand des Balkens waagerecht nach links zur Zahl.", weg: `${w.join(" + ")} = <b>${s}</b>, ${hi} − ${lo} = <b>${hi - lo}</b>` };
+        }, 1);
+    }
+    function sLgs(k) {
+        return macheSek("lgs", (i) => {
+            const vz = k >= 9 && i === 1, x = r(vz ? -6 : 1, 9), y = r(1, 9), a = r(2, 5), b = r(1, 4); if (!x || x === y) return null; const t = (p, q) => gl(p, 0, "x") + (q < 0 ? " − " : " + ") + (Math.abs(q) === 1 ? "" : Math.abs(q)) + "y";
+            if (i === 0) return { kopf: `<b>x + y = ${dz(x + y)}</b><br><b>x − y = ${dz(x - y)}</b>`, zeilen: [["x =", Z(x, true)], ["y =", Z(y, true)]], tip: "Beide Gleichungen addieren: Dann fällt y weg.", weg: `Addieren: 2x = ${dz(2 * x)} → x = <b>${dz(x)}</b>, y = ${dz(x + y)} − ${kl(x)} = <b>${dz(y)}</b>` };
+            if (i === 1) return { kopf: `<b>y = ${gl(a, y - a * x, "x")}</b><br><b>${t(1, b)} = ${dz(x + b * y)}</b>`, zeilen: [["x =", Z(x, true)], ["y =", Z(y, true)]], tip: "Setze die erste Gleichung für y in die zweite ein.", weg: `Einsetzen ergibt x = <b>${dz(x)}</b>, dann y = ${dz(a)} · ${kl(x)} ${y - a * x < 0 ? "−" : "+"} ${Math.abs(y - a * x)} = <b>${dz(y)}</b>` };
+            const p = r(2, 6), q = r(2, 5), e = r(2, 9), h = r(1, 6); if (p === q) return null; return { kopf: `🎡 <b>${p} Erwachsene und ${q} Kinder</b> zahlen <b>${euro(p * (e + h) + q * e)}</b>. Ein Erwachsener zahlt <b>${euro(h)}</b> mehr als ein Kind.`, zeilen: [["Kind:", Z(e), "€"], ["Erwachsener:", Z(e + h), "€"]], tip: `Tu so, als wären es ${p + q} Kinder: Erst ${p} · ${h} € abziehen.`, weg: `${p * (e + h) + q * e} − ${p * h} = ${(p + q) * e}, geteilt durch ${p + q} = <b>${euro(e)}</b>, Erwachsener <b>${euro(e + h)}</b>` };
+        }, 3);
+    }
+    function sStrahlensatz() {
+        return macheSek("strahlensatz", (i) => {
+            const a = r(2, 6), b = r(2, 8), f = pick([2, 3, 4, 1.5, 2.5]); if (a * f % .5 || b * f % .5) return null;
+            if (i === 0) return { kopf: `Die roten Linien sind parallel. Wie lang ist <b>x</b>?`, sig: a + "|" + b + f, bild: svg(230, 130, `<path d="M14 116 L218 116 M14 116 L190 14" stroke="${TINTE}" stroke-width="2.5"/><path d="M94 116 V70 M188 116 V15" stroke="#e04f5f" stroke-width="3"/>${txt(54, 128, a + " cm", { g: 11 })}${txt(140, 128, dz(a * f) + " cm ab Z", { g: 11 })}${txt(98, 97, b + " cm", { g: 11, a: "start" })}${txt(193, 70, "x", { a: "start", f: "#c0392b" })}${txt(8, 112, "Z", { g: 12 })}`), zeilen: [["Streckfaktor:", Z(f)], ["x =", Z(b * f), "cm"]], tip: `Von Z aus: ${dz(a * f)} : ${a}. Damit ${b} malnehmen.`, weg: `${dz(a * f)} : ${a} = ${dz(f)}, ${b} · ${dz(f)} = <b>${dz(b * f)} cm</b>` };
+            if (i === 1) { const s = r(1, 2), h = pick([5, 8, 10, 12, 15]); return { kopf: `🌳 Ein Stab von <b>${s} m</b> wirft einen Schatten von <b>${s * 2} m</b>. Der Schatten vom Baum ist <b>${h * 2} m</b> lang.`, zeilen: [["Der Baum ist", Z(h), "m hoch"]], tip: "Der Schatten ist bei beiden gleich viel mal so lang wie die Höhe.", weg: `Höhe = Schatten : 2 → ${h * 2} : 2 = <b>${h} m</b>` }; }
+            const m = r(3, 9), n = r(3, 9); if (m === n) return null; return { kopf: `Ein Bild ist <b>${m} cm</b> breit und <b>${n} cm</b> hoch. Es wird auf <b>${dz(m * f)} cm</b> Breite vergrößert.`, sig: "b" + m + n + f, zeilen: [["Neue Höhe:", Z(n * f), "cm"]], tip: `Faktor: ${dz(m * f)} : ${m}.`, weg: `Faktor ${dz(f)} → ${n} · ${dz(f)} = <b>${dz(n * f)} cm</b>` };
+        }, 3);
+    }
+    function sWachstum() {
+        return macheSek("wachstum", (i) => {
+            if (i === 0) { const a = 100 * r(1, 9), n = r(2, 5); return { kopf: `🦠 <b>${a} Bakterien</b> verdoppeln sich jede Stunde. Wie viele sind es nach <b>${n} Stunden</b>?`, zeilen: [["Faktor:", Z(2)], [`Nach ${n} Stunden:`, Z(a * Math.pow(2, n))]], tip: `${n}-mal hintereinander verdoppeln: ${a} · 2 · 2 …`, weg: `${a} · 2<sup>${n}</sup> = ${a} · ${Math.pow(2, n)} = <b>${dz(a * Math.pow(2, n))}</b>` }; }
+            if (i === 1) { const a = pick([160, 320, 640, 80, 400]), n = r(2, 4); return { kopf: `☢️ <b>${a} g</b> eines Stoffs zerfallen. Jeden Tag bleibt die <b>Hälfte</b>. Wie viel ist nach <b>${n} Tagen</b> da?`, zeilen: [["Faktor:", Z(.5)], ["Übrig:", Z(a / Math.pow(2, n)), "g"]], tip: `${n}-mal halbieren.`, weg: `${a} · 0,5<sup>${n}</sup> = <b>${dz(a / Math.pow(2, n))} g</b>` }; }
+            const p = pick([10, 20, 50, 5]), a = 1000 * r(1, 8), f = 1 + p / 100; return { kopf: `📈 Eine Stadt hat <b>${dz(a)}</b> Einwohner und wächst jedes Jahr um <b>${p} %</b>.`, zeilen: [["Faktor:", Z(f)], ["Nach 2 Jahren:", Z(a * f * f)]], tip: `Zweimal mit ${dz(f)} malnehmen.`, weg: `${dz(a)} · ${dz(f)}² = <b>${dz(a * f * f)}</b>` };
+        }, 3);
+    }
+    function sKoerper2() {
+        const kugelB = (q) => svg(150, 110, `<circle cx="60" cy="55" r="46" fill="#cfe3ff" stroke="${TINTE}" stroke-width="2.5"/><ellipse cx="60" cy="55" rx="46" ry="13" fill="none" stroke="${TINTE}" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M60 55 H106" stroke="#e04f5f" stroke-width="2.5"/>${txt(83, 50, "r = " + q, { g: 11, f: "#c0392b" })}`, "klein");
+        const pyr = (a, h) => svg(190, 120, `<path d="M20 100 L110 100 L150 74 L62 74Z" fill="#e6f0ff" stroke="${TINTE}" stroke-width="2" stroke-dasharray="4 3"/>${poly([[20, 100], [110, 100], [85, 12]])}${poly([[110, 100], [150, 74], [85, 12]], "#a9c8f5")}<path d="M85 12 V87" stroke="#e04f5f" stroke-width="2" stroke-dasharray="4 3"/>${txt(65, 115, a + " cm", { g: 12 })}${txt(80, 62, "h = " + h, { g: 11, f: "#c0392b", a: "end" })}`, "klein");
+        return macheSek("koerper2", (i) => {
+            if (i === 0) { const a = r(2, 10), h = 3 * r(1, 5); return { kopf: "Quadratische Pyramide (in cm)", sig: a + "|" + h, bild: pyr(a, h), zeilen: [["Grundfläche:", Z(a * a), "cm²"], ["Volumen:", Z(a * a * h / 3), "cm³"]], tip: "Grundfläche mal Höhe, dann durch 3.", weg: `${a * a} · ${h} : 3 = <b>${dz(a * a * h / 3)} cm³</b>` }; }
+            const q = pick([3, 6, 9, 30]), o = Math.random() < .5; return { kopf: "Kugel (in cm, π ≈ 3,14)", sig: "k" + q + o, bild: kugelB(q), zeilen: [o ? ["Oberfläche:", Z(4 * 3.14 * q * q), "cm²"] : ["Volumen:", Z(4 / 3 * 3.14 * q * q * q), "cm³"]], tip: o ? "O = 4 · π · r²" : "V = 4 · π · r³ : 3", weg: o ? `4 · 3,14 · ${q * q} = <b>${dz(4 * 3.14 * q * q)} cm²</b>` : `4 · 3,14 · ${dz(q * q * q)} : 3 = <b>${dz(4 / 3 * 3.14 * q * q * q)} cm³</b>` };
+        }, 2);
+    }
+    // ---------- Deutsch passend zu den Lektionen ----------
+    const DE_REDEZ = deZeilen(`
+5:Mia sagt, dass sie kommt.|Mia sagt: „Ich komme.“|Mia sagt „Ich komme.“;Mia sagt: Ich komme.|Begleitsatz vorne: Doppelpunkt, dann Redezeichen.
+5:Tom fragt nach der Uhrzeit.|Tom fragt: „Wie spät ist es?“|Tom fragt: „Wie spät ist es.“;Tom fragt „Wie spät ist es“?|Das Fragezeichen steht in den Redezeichen.
+5:Oma ruft zum Essen.|Oma ruft: „Essen ist fertig!“|Oma ruft: „Essen ist fertig“!;Oma ruft „Essen ist fertig!“|Das Ausrufezeichen steht in den Redezeichen.
+5:Der Begleitsatz steht hinten: Ich komme …|„Ich komme“, sagt Ali.|„Ich komme.“, sagt Ali.;„Ich komme“ sagt Ali.|Hinten: Komma nach den Redezeichen, kein Punkt davor.
+5:Der Begleitsatz steht hinten: Wo bist du …|„Wo bist du?“, fragt Lea.|„Wo bist du“, fragt Lea?;„Wo bist du?“ fragt Lea.|Das Fragezeichen bleibt, danach kommt trotzdem ein Komma.
+5:Der Begleitsatz steht hinten: Hilfe …|„Hilfe!“, schreit Ben.|„Hilfe“!, schreit Ben.;„Hilfe!“ schreit Ben.|Das Ausrufezeichen bleibt, danach ein Komma.
+5:Der Begleitsatz steht in der Mitte.|„Ich glaube“, sagt Papa, „es regnet.“|„Ich glaube“ sagt Papa „es regnet.“;„Ich glaube, sagt Papa, es regnet.“|In der Mitte: vorne und hinten ein Komma.
+5:Welcher Satz ist richtig?|Lena antwortet: „Nein, danke.“|Lena antwortet, „Nein, danke.“;Lena antwortet: „nein, danke.“|Doppelpunkt, dann groß weiter.
+5:Welcher Satz ist richtig?|„Das war toll“, meint Ali.|„Das war toll“, Meint Ali.;„Das war toll, meint Ali.“|Der Begleitsatz geht klein weiter.
+5:Welcher Satz ist richtig?|Er flüstert: „Sei leise!“|Er flüstert: „sei leise!“;Er flüstert. „Sei leise!“|Doppelpunkt, dann groß in den Redezeichen.`);
+    const mRedeZ = deFrei("de_rede", DE_REDEZ, 4, "Begleitsatz vorne: Doppelpunkt. Begleitsatz hinten: Komma nach den Redezeichen.", (a, w) => `${fett(a)}<br>${esc(w)}`);
+    const DE_STEIG = deZeilen(`
+6:gut|besser|am besten|guter|am gutesten
+6:viel|mehr|am meisten|vieler|am vielsten
+6:gern|lieber|am liebsten|gerner|am gernsten
+6:hoch|höher|am höchsten|hocher|am hochsten
+6:nah|näher|am nächsten|naher|am nahsten
+6:groß|größer|am größten|großer|am größesten
+6:warm|wärmer|am wärmsten|warmer|am warmsten
+6:alt|älter|am ältesten|alter|am altesten
+6:kurz|kürzer|am kürzesten|kurzer|am kurzesten
+6:klug|klüger|am klügsten|kluger|am klugsten
+6:stark|stärker|am stärksten|starker|am starksten
+6:teuer|teurer|am teuersten|teuerer|am teuresten
+6:dunkel|dunkler|am dunkelsten|dunkeler|am dunkelesten
+6:jung|jünger|am jüngsten|junger|am jungsten`);
+    function mSteig(k) { return deRaetsel("de_steigern2", DE_STEIG, k, 4, ([w, a, b, f, g]) => ({ kopf: `<b>${w}</b>`, zeilen: [[WS(a, mische([a, f]))], [WS(b, mische([b, g]))]], tip: "Oft wird a, o, u zu ä, ö, ü. Einige sind ganz unregelmäßig.", weg: `${w} – <b>${a}</b> – <b>${b}</b>` })); }
+    const DE_ATTR = deZeilen(`
+8:der [alte] Baum|Adjektivattribut
+8:das Auto [meines Vaters]|Genitivattribut
+8:der Mann [mit dem Hut]|Präpositionalattribut
+8:Herr Kaya, [unser Lehrer], lacht.|Apposition
+8:der Hund, [der bellt], …|Relativsatz
+8:ein [spannendes] Buch|Adjektivattribut
+8:die Tür [des Hauses]|Genitivattribut
+8:die Katze [auf dem Dach]|Präpositionalattribut
+8:Berlin, [die Hauptstadt], ist groß.|Apposition
+8:die Frau, [die dort steht], …|Relativsatz
+8:der [kaputte] Stuhl|Adjektivattribut
+8:die Farbe [der Blume]|Genitivattribut
+8:das Haus [am See]|Präpositionalattribut
+8:Mozart, [ein Komponist], lebte in Wien.|Apposition
+8:das Buch, [das ich lese], …|Relativsatz`);
+    const ATTR_W = { Adjektivattribut: "Ein Adjektiv vor dem Nomen: Was für ein?", Genitivattribut: "Wessen? Ein Nomen im Genitiv.", Präpositionalattribut: "Beginnt mit einer Präposition (mit, auf, am).", Apposition: "Eingeschobenes Nomen zwischen Kommas im gleichen Fall.", Relativsatz: "Nebensatz mit der, die, das." };
+    const mAttr = deFest("de_attribut", DE_ATTR, Object.keys(ATTR_W), 4, "Schau aufs erste Wort im gelben Teil: Adjektiv? Präposition? der/die/das mit Verb am Ende?", (a) => `${fett(a)}: ${ATTR_W[a]}`);
+    const DE_REIMS = [["Haus", "Maus", "aus", "Strauß"], ["Nacht", "Macht", "lacht", "sacht"], ["Wind", "Kind", "sind", "geschwind"], ["Baum", "Traum", "Raum", "Schaum"], ["Licht", "Gesicht", "nicht", "Gedicht"], ["Meer", "leer", "schwer", "her"], ["Stein", "allein", "klein", "Wein"], ["Tag", "mag", "lag", "Vertrag"]];
+    function mReimS(k) {
+        return macheSek("de_reimschema", (i) => { const [a, b] = mische(DE_REIMS).map(x => mische(x)), s = ["aabb", "abab", "abba"][(i + r(0, 2)) % 3], n = { a: 0, b: 0 }, w = [...s].map(c => (c === "a" ? a : b)[n[c]++]), N = { aabb: "Paarreim", abab: "Kreuzreim", abba: "umarmender Reim" };
+            return { kopf: `Die vier Verse enden auf:<br><b>${w.join("<br>")}</b>`, sig: w.join(), zeilen: [[WS(N[s], Object.values(N))]], tip: "Schreib a neben das erste Reimwort. Reimt sich das nächste? Dann wieder a, sonst b.", weg: `${[...s].join(" – ")} → <b>${N[s]}</b>` }; }, 3);
+    }
+    const DE_PERSP = deZeilen(`
+9:Ich öffnete die Tür und erschrak.|Ich-Erzähler|Die Figur erzählt selbst: „ich“.
+9:Mir klopfte das Herz bis zum Hals.|Ich-Erzähler|„Mir“ zeigt: Die Figur erzählt selbst.
+9:Sie ahnte nicht, dass ihr Bruder schon alles wusste.|Auktorialer Erzähler|Er weiß mehr als die Figuren.
+9:Lieber Leser, bald wird Tim seinen Fehler bereuen.|Auktorialer Erzähler|Er kennt die Zukunft und spricht den Leser an.
+9:Anna starrte auf den Brief. Was sollte sie nur tun?|Personaler Erzähler|Man sieht alles durch Annas Augen, aber in der Sie-Form.
+9:Er spürte, dass etwas nicht stimmte. Woher kam das Geräusch?|Personaler Erzähler|Nur die Gedanken einer Figur, in der Er-Form.
+9:Die Tür geht auf. Ein Mann tritt ein. Er setzt sich.|Neutraler Erzähler|Wie eine Kamera: keine Gedanken, keine Wertung.
+9:Zwei Kinder stehen an der Haltestelle. Der Bus kommt.|Neutraler Erzähler|Wie eine Kamera: nur was man sehen kann.
+9:Damals wusste ich noch nicht, wie das enden würde.|Ich-Erzähler|Die Figur erzählt selbst: „ich“.
+9:Während Lea schlief, plante Tom am anderen Ende der Stadt seine Flucht.|Auktorialer Erzähler|Er weiß, was an zwei Orten gleichzeitig passiert.
+9:Ben biss sich auf die Lippe. Hoffentlich hatte sie nichts gemerkt.|Personaler Erzähler|Wir kennen nur Bens Gedanken, in der Er-Form.
+9:Der Kellner bringt Wasser. Die Frau zahlt. Sie geht.|Neutraler Erzähler|Wie eine Kamera: keine Gedanken.`);
+    const mPersp = deFest("de_perspektive", DE_PERSP, ["Ich-Erzähler", "Personaler Erzähler", "Auktorialer Erzähler", "Neutraler Erzähler"], 4, "Ich? Nur eine Figur von innen? Alles wissend? Oder wie eine Kamera?", (a, w) => `${fett(a)}: ${esc(w)}`);
+
+    Object.assign(MACHER3, { dreisatz_um: sDreisatzUm, dreisatz_zus: sDreisatzZus, koordinaten: sKoordinaten, roemisch: sRoemisch, kombinatorik: sKombi, diagramm: sDiagramm, lgs: sLgs, strahlensatz: sStrahlensatz, wachstum: sWachstum, koerper2: sKoerper2, de_rede: mRedeZ, de_steigern2: mSteig, de_attribut: mAttr, de_reimschema: mReimS, de_perspektive: mPersp });
+    Object.assign(TYPEN, {
+        dreisatz_um: sekTyp("Umgekehrter Dreisatz", "🔁", "#2a9d8f", "Mehr Helfer, weniger Zeit"), dreisatz_zus: sekTyp("Doppelter Dreisatz", "🧗", "#8f7cf0", "Zwei Sachen ändern sich"), koordinaten: sekTyp("Koordinaten", "📍", "#e04f5f", "Wo liegt der Punkt?"), roemisch: sekTyp("Römische Zahlen", "🏛️", "#c0563b", "XIV, MMXXVI …"), kombinatorik: sekTyp("Wie viele Möglichkeiten?", "👕", "#c2569b", "Outfits, Menüs, Reihenfolgen"), diagramm: sekTyp("Diagramme lesen", "📊", "#58b487", "Was zeigt der Balken?", 2),
+        lgs: sekTyp("Gleichungssysteme", "🧮", "#5b8def", "x und y gleichzeitig finden"), strahlensatz: sekTyp("Strahlensatz", "📐", "#e08a3c", "Vergrößern und Schatten"), wachstum: sekTyp("Wachstum & Zerfall", "🦠", "#58b487", "Verdoppeln, halbieren, Faktor"), koerper2: sekTyp("Kugel & Pyramide", "🔮", "#8f7cf0", "Volumen und Oberfläche"),
+        de_rede: deTyp("Wörtliche Rede", "💬", "#5b8def", "Wohin mit den Zeichen?"), de_steigern2: deTyp("Steigern für Profis", "🏆", "#d9a400", "gut – besser – am besten"), de_attribut: deTyp("Attribute", "🏷️", "#e08a3c", "Wie beschreibt man ein Nomen?"), de_reimschema: deTyp("Reimschema", "🎵", "#c2569b", "Paar-, Kreuz-, umarmender Reim"), de_perspektive: deTyp("Wer erzählt?", "🎥", "#8f7cf0", "Ich, personal, auktorial")
+    });
+    Object.assign(START3, { dreisatz_um: "Achtung, umgekehrt: Mehr Helfer brauchen weniger Zeit!", dreisatz_zus: "Rechne beides auf 1 herunter, dann wieder hoch.", koordinaten: "Erst x (rechts/links), dann y (hoch/runter).", roemisch: "Lies von links nach rechts.", kombinatorik: "Zu jeder Möglichkeit passen alle anderen: malnehmen!", diagramm: "Lies die Werte am Balken ab.", lgs: "Finde x und y, die in beide Gleichungen passen.", strahlensatz: "Wie oft passt das Kleine ins Große?", wachstum: "Jeder Schritt heißt: mit dem Faktor malnehmen.", koerper2: "Welche Formel passt?", de_rede: "Welcher Satz hat alle Zeichen richtig?", de_steigern2: "Wähle die richtigen Steigerungen.", de_attribut: "Welche Art Attribut ist gelb?", de_reimschema: "Welche Verse reimen sich?", de_perspektive: "Aus welcher Sicht wird erzählt?" });
+    Object.assign(MERK, {
+        dreisatz_um: "Umgekehrter Dreisatz: <b>erst mal, dann geteilt</b>. 4 Maler, 6 Tage → 1 Maler: 24 Tage → 3 Maler: 8 Tage.", dreisatz_zus: "Zwei Größen ändern sich? Rechne auf <b>1 Person und 1 Tag</b>. Dann mal Personen, mal Tage.", koordinaten: "Punkt (x | y): Zuerst <b>x</b> auf der waagerechten Achse, dann <b>y</b> nach oben oder unten.", roemisch: "I = 1 · V = 5 · X = 10 · L = 50 · C = 100 · D = 500 · M = 1.000<br>Kleinere Zahl davor: abziehen (IV = 4). Dahinter: dazuzählen (VI = 6).", kombinatorik: "Möglichkeiten nimmst du <b>mal</b>: 3 T-Shirts und 2 Hosen = 6 Outfits. Reihenfolgen bei 4 Kindern: 4 · 3 · 2 · 1 = 24.", diagramm: "Vom oberen Rand des Balkens waagerecht zur Achse gehen und ablesen.",
+        lgs: "<b>Einsetzen:</b> y aus einer Gleichung in die andere setzen. <b>Addieren:</b> Gleichungen so zusammenzählen, dass eine Unbekannte wegfällt.", strahlensatz: "Streckfaktor = lange Strecke : kurze Strecke (beide ab Z). Mit diesem Faktor wird alles größer.", wachstum: "Neuer Wert = Anfang · Faktor hoch Anzahl der Schritte. +20 % heißt Faktor 1,2. Halbieren heißt Faktor 0,5.", koerper2: "Pyramide: V = Grundfläche · h : 3 · Kugel: V = 4 · π · r³ : 3, O = 4 · π · r²",
+        de_rede: "Vorne: Sie sagt<b>:</b> „Komm.“ · Hinten: „Komm“<b>,</b> sagt sie. · ? und ! bleiben immer in den Redezeichen.", de_steigern2: "Unregelmäßig: gut – besser – am besten · viel – mehr – am meisten · gern – lieber – am liebsten", de_attribut: "Ein Attribut beschreibt ein Nomen genauer. Frage: <b>Was für ein …?</b>", de_reimschema: "aabb = Paarreim · abab = Kreuzreim · abba = umarmender Reim", de_perspektive: "<b>Ich:</b> Figur erzählt selbst · <b>Personal:</b> Er/Sie-Form, Gedanken einer Figur · <b>Auktorial:</b> weiß alles · <b>Neutral:</b> wie eine Kamera"
+    });
+    ["dreisatz_um", "dreisatz_zus", "koordinaten", "roemisch", "kombinatorik", "diagramm", "lgs", "strahlensatz", "wachstum", "koerper2", "de_rede", "de_steigern2", "de_attribut", "de_reimschema", "de_perspektive"].forEach(t => { TIPP3[t] = (f) => f.karte.tip; });
+    const dazu = (KT, k, ...t) => KT[k].push(...t.filter(x => !KT[k].includes(x)));
+    KLASSEN_TYPEN[4].push("diagramm", "masstab");
+    dazu(KLASSEN_TYPEN, 5, "koordinaten", "roemisch", "kombinatorik", "diagramm"); dazu(KLASSEN_TYPEN, 6, "koordinaten", "kombinatorik", "diagramm");
+    KLASSEN_TYPEN[7].splice(2, 0, "dreisatz_um", "dreisatz_zus"); dazu(KLASSEN_TYPEN, 7, "zinsen", "kombinatorik");
+    KLASSEN_TYPEN[8].splice(4, 0, "dreisatz_um", "dreisatz_zus"); dazu(KLASSEN_TYPEN, 8, "lgs", "pythagoras");
+    KLASSEN_TYPEN[9].splice(4, 0, "dreisatz_um", "dreisatz_zus"); dazu(KLASSEN_TYPEN, 9, "lgs", "strahlensatz", "wachstum");
+    KLASSEN_TYPEN[10].splice(4, 0, "dreisatz_um", "dreisatz_zus"); dazu(KLASSEN_TYPEN, 10, "lgs", "strahlensatz", "wachstum", "koerper2", "statistik");
+    dazu(DE_KLASSEN, 5, "de_rede", "de_reimschema"); dazu(DE_KLASSEN, 6, "de_steigern2", "de_rede", "de_reimschema"); dazu(DE_KLASSEN, 7, "de_reimschema"); dazu(DE_KLASSEN, 8, "de_attribut"); dazu(DE_KLASSEN, 9, "de_relativ", "de_perspektive"); dazu(DE_KLASSEN, 10, "de_perspektive", "de_reimschema");
+    // ================= Englisch-Grammatik (Dez 2026) =================
+    // Zeilen: "Klasse:Satz mit ___|richtig|falsch;falsch|Erklärung" – ohne ___ ist es eine Frage
+    const EN_BANK = {};
+    EN_BANK.en_dialog = `
+1:Du triffst einen Freund.|Hello!|Goodbye!;Sorry!|Hello = Hallo
+1:Wie heißt „ja“?|yes|no;hi|yes = ja, no = nein
+1:Wie heißt „nein“?|no|yes;bye|no = nein, yes = ja
+1:Wie heißt „bitte“?|please|sorry;hello|please = bitte
+1:Du bist fröhlich.|I'm happy.|I'm sad.;I'm tired.|happy = fröhlich
+1:Du bist müde.|I'm tired.|I'm happy.;I'm angry.|tired = müde
+1:Du bist traurig.|I'm sad.|I'm fine.;I'm happy.|sad = traurig
+2:Die Lehrerin sagt: Steh auf!|Stand up!|Sit down!;Listen!|stand up = aufstehen
+2:Die Lehrerin sagt: Setz dich!|Sit down!|Stand up!;Open your books!|sit down = hinsetzen
+2:Die Lehrerin sagt: Sei leise!|Be quiet, please!|Open your books!;Stand up!|quiet = leise
+3:Was sagt man an Halloween?|Trick or treat!|Merry Christmas!;Happy Easter!|Trick or treat = Süßes oder Saures
+3:Was sagt man an Weihnachten?|Merry Christmas!|Happy Easter!;Trick or treat!|Christmas = Weihnachten
+3:Was sagt man an Ostern?|Happy Easter!|Merry Christmas!;Happy birthday!|Easter = Ostern
+3:When is your birthday?|It's in May.|It's a cake.;I'm nine.|When = wann
+3:Was versteckt der Easter bunny?|Easter eggs|pumpkins;candles|egg = Ei
+4:What's your timetable for today?|Maths, art and PE.|Milk and bread.;Left and right.|timetable = Stundenplan
+4:What do you do after school?|I do my homework.|I'm from Poland.;I do school.|homework = Hausaufgaben
+4:Where is the bank?|It's next to the shop.|It's half past ten.;It's my bank.|next to = neben
+4:Do you speak Turkish?|Yes, a little.|Yes, I'm nine.;No, I'm not.|a little = ein bisschen
+2:Du triffst morgens deine Lehrerin.|Good morning!|Good night!;Goodbye!|morning = Morgen
+2:Du gehst ins Bett.|Good night!|Good morning!;Hello!|night = Nacht
+1:Du gehst nach Hause.|Goodbye!|Hello!;Good morning!|Goodbye oder kurz: Bye!
+1:Jemand schenkt dir etwas.|Thank you!|Sorry!;Goodbye!|Thank you = Danke
+1:Du hast jemanden angerempelt.|Sorry!|Thank you!;Hello!|Sorry = Entschuldigung
+1:How are you?|I'm fine, thanks.|I'm seven.;I'm Ben.|How are you? = Wie geht es dir?
+2:What's your name?|My name is Mia.|I'm eight.;I'm fine.|name = Name
+2:How old are you?|I'm eight.|I'm fine.;I'm Tom.|How old = Wie alt
+2:Dein Freund hat Geburtstag.|Happy birthday!|Good night!;Sorry!|birthday = Geburtstag
+2:Du möchtest ein Eis haben.|An ice cream, please.|Goodbye, please.;I'm an ice cream.|please = bitte
+3:Where do you live?|I live in Berlin.|I'm nine.;I like Berlin.|live = wohnen
+3:Do you like pizza?|Yes, I do.|Yes, I am.;Yes, pizza is.|Frage mit Do, Antwort mit do
+3:What's your favourite colour?|It's blue.|It's a dog.;I'm blue.|favourite colour = Lieblingsfarbe
+3:Can you swim?|Yes, I can.|Yes, I am.;Yes, I do.|Frage mit Can, Antwort mit can
+3:Have you got a pet?|Yes, I've got a cat.|Yes, I'm a cat.;Yes, I can.|pet = Haustier
+4:Where are you from?|I'm from Germany.|I'm in Year 4.;I go to Germany.|from = aus
+4:What time is it?|It's half past three.|It's Monday.;It's sunny.|What time = Wie spät
+4:How can I get to the station?|Go straight on, then turn left.|It's half past two.;Yes, I like the station.|So fragt man nach dem Weg.
+4:When do you get up?|At seven o'clock.|In my bed.;With my sister.|When = Wann
+4:What's the matter?|I've got a headache.|I've got a brother.;It's Tuesday.|So fragt man, was jemandem fehlt.
+4:What's your favourite subject?|It's maths.|It's a pencil.;It's nine o'clock.|subject = Schulfach
+5:Can I help you?|Yes, I'm looking for a T-shirt.|Yes, you can help the T-shirt.;No, I'm a T-shirt.|Das sagt man im Laden.
+5:How much is it?|It's four pounds.|It's four o'clock.;There are four.|How much = Wie viel kostet
+5:Here you are.|Thank you.|Yes, I am.;Here I am.|Here you are = Bitte schön
+5:Du verstehst etwas nicht.|Can you say that again, please?|Can you go away, please?;Do you say again?|again = noch einmal
+5:Du kommst zu spät zum Unterricht.|Sorry I'm late.|Sorry I'm later.;I'm sorry you late.|late = zu spät
+5:Du musst zur Toilette.|Can I go to the toilet, please?|I can go the toilet?;Do I go toilet, please?|Can I …, please? = Darf ich bitte …?
+5:Would you like some tea?|Yes, please.|Yes, I like.;Yes, I am.|Höflich annehmen: Yes, please.
+5:Excuse me, which bus goes to the Tower?|Take bus number 15.|The bus is red.;I went by bus.|which = welcher
+5:Die Lehrerin sagt: Buch auf!|Open your books, please.|Close your books, please.;Read your doors, please.|open = öffnen
+5:Die Lehrerin sagt: Hört zu!|Listen, please.|Look, please.;Speak, please.|listen = zuhören`;
+    EN_BANK.en_present = `
+5:My sister ___ tennis every Monday.|plays|play;playing|he, she, it: Das s muss mit!
+5:We ___ in a small house.|live|lives;living|Bei we kommt kein s.
+5:Tom ___ TV in the evening.|watches|watchs;watch|Nach ch kommt -es.
+5:The baby ___ a lot.|cries|crys;cry|y nach Mitlaut wird zu -ies.
+5:My dad ___ to work by bus.|goes|gos;go|go wird zu goes.
+5:She ___ her homework after lunch.|does|dos;do|do wird zu does.
+5:My friends ___ pizza.|like|likes;liking|My friends = they, also kein s.
+5:He ___ at eight o'clock.|gets up|get up;getting up|Das s kommt ans Verb: gets up
+5:___ you like football?|Do|Does;Are|Bei you fragst du mit Do.
+5:___ she speak German?|Does|Do;Is|Bei he, she, it fragst du mit Does.
+5:Does he ___ in London?|live|lives;living|Nach does steht das Verb ohne s.
+5:I ___ like milk.|don't|doesn't;am not|I, you, we, they: don't
+5:My brother ___ like fish.|doesn't|don't;isn't|he, she, it: doesn't
+5:She doesn't ___ meat.|eat|eats;eating|Nach doesn't steht das Verb ohne s.
+5:Where ___ your parents work?|do|does;are|your parents = they, also do
+5:When ___ the shop open?|does|do;is|the shop = it, also does
+5:Emma ___ to school every day.|walks|walk;is walk|every day zeigt: Simple Present
+5:Ben ___ his room on Saturdays.|tidies|tidys;tidy|y nach Mitlaut wird zu -ies.
+5:My mum ___ French at school.|teaches|teachs;teach|Nach ch kommt -es.
+5:The dog ___ with a ball.|plays|plaies;play|y nach Selbstlaut bleibt: plays`;
+    EN_BANK.en_prog = `
+5:Look! Tom ___ a tree.|is climbing|climbs;climb|Look! Es passiert gerade.
+5:I ___ my homework now.|am doing|do;does|now: Es passiert gerade.
+5:She ___ to school every day.|walks|is walking;walk|every day: Das ist immer so.
+5:They usually ___ lunch at one.|have|are having;has|usually: Gewohnheit
+5:Listen! Somebody ___.|is singing|sings;sing|Listen! Es passiert gerade.
+5:We ___ TV at the moment.|are watching|watch;watches|at the moment: gerade jetzt
+5:He often ___ football.|plays|is playing;play|often: Gewohnheit
+5:It ___ right now.|is raining|rains;rain|right now: genau jetzt
+5:Be quiet! The baby ___.|is sleeping|sleeps;sleep|Es passiert gerade.
+5:I ___ up at seven every morning.|get|am getting;gets|every morning: jeden Morgen
+5:What ___ you doing?|are|do;is|Frage im Present Progressive: are you … -ing
+5:My parents ___ dinner now.|are cooking|cook;is cooking|My parents = they, also are
+6:___ she reading a book?|Is|Does;Are|Frage mit is, weil reading folgt.
+6:They ___ playing outside.|aren't|don't;isn't|Verneinung: are + not + -ing
+6:I ___ what you mean.|know|am knowing;knows|know steht fast nie mit -ing.
+6:He ___ a new bike now.|wants|is wanting;want|want steht fast nie mit -ing.
+6:She ___ chocolate.|loves|is loving;love|love: Gefühl, keine -ing-Form
+6:I'm not ___ to you!|listening|listen;listens|am not + -ing
+6:Why ___ he laughing?|is|does;are|laughing braucht is.
+6:___ you understand the question?|Do|Are;Is|understand: ohne -ing, also mit Do`;
+    EN_BANK.en_be = `
+5:I ___ eleven years old.|am|is;are|I am
+5:My friends ___ nice.|are|is;am|My friends = they, also are
+5:She ___ my teacher.|is|are;am|he, she, it: is
+5:We ___ from Turkey.|are|is;am|we are
+5:Tom ___ got a dog.|has|have;is|he, she, it: has got
+5:I ___ got two brothers.|have|has;am|I have got
+5:___ you hungry?|Are|Is;Have|Frage mit to be: Are you …?
+5:They ___ got a car.|haven't|hasn't;aren't|they haven't got
+5:My sister ___ got a phone.|hasn't|haven't;isn't|he, she, it: hasn't got
+5:It ___ cold today.|isn't|aren't;hasn't|it isn't
+5:You ___ late.|aren't|isn't;am not|you aren't
+5:___ your dad got a bike?|Has|Have;Is|your dad = he, also Has
+5:Kurzform von „I am“|I'm|Im;I'am|Der Strich steht für das fehlende a.
+5:Kurzform von „they are“|they're|their;there|their = ihr, there = dort
+5:Kurzform von „it is“|it's|its;its'|its ohne Strich = sein/ihr
+5:Kurzform von „we have“|we've|we're;w'have|we're = we are
+6:There ___ a cat in the garden.|is|are;has|Eins: there is
+6:There ___ three books on the desk.|are|is;have|Mehrere: there are
+6:___ there any milk?|Is|Are;Has|milk kann man nicht zählen: is
+6:There ___ any chairs.|aren't|isn't;haven't|Mehrere: there aren't
+6:How many pupils ___ there?|are|is;have|Mehrere: are there`;
+    EN_BANK.en_menge = `
+5:I've got ___ apple.|an|a;any|Vor einem Selbstlaut-Klang: an
+5:She's got ___ dog.|a|an;any|Vor einem Mitlaut: a
+5:He is waiting for ___ hour.|an|a;any|Das h in hour hört man nicht: an
+5:This is ___ uniform.|a|an;any|uniform klingt vorne wie „ju“: a
+5:There are ___ eggs in the fridge.|some|any;an|Aussagesatz: some
+5:We haven't got ___ bread.|any|some;a|Verneinung: any
+5:Have you got ___ pets?|any|a;an|Normale Frage: any
+5:Would you like ___ tea?|some|an;many|Etwas anbieten: some
+5:Can I have ___ water, please?|some|a;many|Um etwas bitten: some
+5:I'd like a ___ of milk.|bottle|loaf;slice|bottle = Flasche
+5:Can I have a ___ of bread?|slice|glass;bottle|slice = Scheibe
+5:She's got ___ umbrella.|an|a;any|Vor einem Selbstlaut-Klang: an
+6:How ___ money have you got?|much|many;any|money kann man nicht zählen: much
+6:How ___ friends have you got?|many|much;any|friends kann man zählen: many
+6:There isn't ___ milk left.|much|many;a|milk kann man nicht zählen: much
+6:She has got ___ of books.|a lot|much;many|a lot of = viele
+6:There aren't ___ people here.|many|much;a|people kann man zählen: many
+6:___ is at the door. Can you open it?|Somebody|Anybody;Nothing|somebody = jemand
+6:I can't see ___.|anything|nothing;nobody|Schon verneint: anything
+6:Is there ___ in the room?|anybody|anywhere;much|Normale Frage: anybody
+6:There's ___ in the box. It's empty.|nothing|something;anything|empty = leer, also nothing
+6:We can't find him ___.|anywhere|nowhere;somewhere|Schon verneint: anywhere`;
+    EN_BANK.en_frage = `
+5:___ is your name?|What|Who;Where|What = was, hier: wie
+5:___ do you live? – In Kiel.|Where|When;Who|Where = wo
+5:___ is your birthday? – In May.|When|Where;Who|When = wann
+5:___ is that girl? – She's my sister.|Who|Where;When|Who = wer
+5:___ are you sad? – Because I'm ill.|Why|What;Where|Why = warum
+5:___ do you get to school? – By bus.|How|Who;Why|How = wie
+5:___ old are you?|How|What;Who|How old = wie alt
+5:___ book is this? – It's Ben's.|Whose|Who's;When|Whose = wessen
+5:___ many cats have you got?|How|What;Which|How many = wie viele
+5:___ is the bag? – Ten pounds.|How much|How many;How old|Preis: How much
+5:___ colour do you like, red or blue?|Which|Who;Where|Which = welche (zur Auswahl)
+5:___ time is it?|What|When;How|What time = wie spät
+5:___ do you go swimming? – Twice a week.|How often|How old;How much|How often = wie oft
+5:___ can sing? – Mia can.|Who|Whose;Where|Who = wer
+5:___ are my shoes? – Under the bed.|Where|Who;When|Where = wo
+5:___ do you have for lunch? – Pasta.|What|Where;Who|What = was`;
+    EN_BANK.en_plural = `
+5:one box – two ___|boxes|boxs;box|Nach x kommt -es.
+5:one baby – two ___|babies|babys;babyes|y nach Mitlaut wird zu -ies.
+5:one boy – two ___|boys|boies;boyes|y nach Selbstlaut bleibt.
+5:one child – two ___|children|childs;childrens|Ausnahme: auswendig lernen
+5:one man – two ___|men|mans;mens|Ausnahme: man – men
+5:one woman – two ___|women|womans;womens|Ausnahme: woman – women
+5:one foot – two ___|feet|foots;feets|Ausnahme: foot – feet
+5:one tooth – two ___|teeth|tooths;teeths|Ausnahme: tooth – teeth
+5:one mouse – two ___|mice|mouses;mices|Ausnahme: mouse – mice
+5:one knife – two ___|knives|knifes;knive|-fe wird zu -ves.
+5:one bus – two ___|buses|buss;busies|Nach s kommt -es.
+5:one watch – two ___|watches|watchs;watchies|Nach ch kommt -es.
+5:one sheep – two ___|sheep|sheeps;sheepes|sheep bleibt gleich.
+5:one city – two ___|cities|citys;cityes|y nach Mitlaut wird zu -ies.
+5:one potato – two ___|potatoes|potatos;potatoies|potato bekommt -es.
+5:one leaf – two ___|leaves|leafs;leafes|-f wird zu -ves.
+5:one fish – two ___|fish|fishies;fishs|fish bleibt meistens gleich.
+5:one day – two ___|days|daies;dayes|y nach Selbstlaut bleibt.`;
+    EN_BANK.en_pronomen = `
+5:This is ___ bike. (ich)|my|me;I|my = mein
+5:Can you help ___? (ich)|me|my;I|help me = hilf mir
+5:___ are friends. (wir)|We|Us;Our|we = wir
+5:Look at ___! (er)|him|he;his|Nach at: him
+5:That's ___ house. (sie, viele)|their|they;them|their = ihr
+5:I like ___. (sie, eine)|her|she;hers|her = sie / ihr
+5:This is ___ dog.|Tom's|Toms;Toms'|Besitz bei einer Person: 's
+5:These are my ___ bikes. (zwei Brüder)|brothers'|brother's;brothers|Mehrere: Strich nach dem s
+5:The dog wags ___ tail.|its|it's;it|its = sein, it's = it is
+5:___ apple here is sweet.|This|These;Those|Eins und nah: this
+5:___ shoes here are new.|These|This;That|Mehrere und nah: these
+5:Can you see ___ bird over there?|that|those;these|Eins und weit weg: that
+5:___ stars up there are beautiful.|Those|This;That|Mehrere und weit weg: those
+6:This bag is ___. (ich)|mine|my;me|Ohne Nomen dahinter: mine
+6:Is this pen ___? (du)|yours|your;you|Ohne Nomen dahinter: yours
+6:That car is ___. (wir)|ours|our;us|Ohne Nomen dahinter: ours
+6:It isn't my book. It's ___. (sie, eine)|hers|her;she|Ohne Nomen dahinter: hers
+6:I hurt ___.|myself|me;mine|Ich mich selbst: myself
+6:She made it ___.|herself|her;himself|Sie selbst: herself
+6:We enjoyed ___ at the party.|ourselves|us;ourself|enjoy yourself = Spaß haben
+6:Tom and Mia help ___. (Tom hilft Mia, Mia hilft Tom)|each other|themselves;them|each other = einander`;
+    EN_BANK.en_stellung = `
+5:Welcher Satz ist richtig? (always)|She always gets up early.|She gets always up early.;Always she gets up early.|Vor dem Verb: always gets
+5:Welcher Satz ist richtig? (never)|He is never late.|He never is late.;Never he is late.|Nach is, am, are: is never
+5:Welcher Satz ist richtig? (often)|We often play chess.|We play often chess.;Often we chess play.|Vor dem Verb: often play
+5:Welcher Satz ist richtig? (usually)|They are usually nice.|They usually are nice.;Usually are they nice.|Nach are: are usually
+5:Welcher Satz ist richtig? (sometimes)|I sometimes help my mum.|I help sometimes my mum.;I my mum sometimes help.|Vor dem Verb
+5:Welcher Satz ist richtig? (never)|Ben never eats fish.|Ben eats never fish.;Never Ben eats fish.|Vor dem Verb: never eats
+5:Welcher Satz ist richtig?|I play football in the park.|I play in the park football.;I in the park play football.|Erst das Objekt, dann der Ort
+5:Welcher Satz ist richtig?|We go to school every day.|We go every day to school.;We every day go to school.|Ort vor Zeit
+5:Welcher Satz ist richtig?|She reads a book in bed.|She reads in bed a book.;She a book reads in bed.|Erst das Objekt, dann der Ort
+5:Welcher Satz ist richtig?|Tom met his friends at the cinema yesterday.|Tom met yesterday at the cinema his friends.;Tom met at the cinema his friends yesterday.|Objekt – Ort – Zeit
+6:Welcher Satz ist richtig?|Yesterday I saw a film.|Yesterday saw I a film.;Yesterday I a film saw.|Auch nach Yesterday: erst I, dann saw
+6:Welcher Satz ist richtig?|After school we play games.|After school play we games.;After school we games play.|Subjekt vor Verb
+6:Welcher Satz ist richtig?|I like tea very much.|I like very much tea.;I very much tea like.|like und tea bleiben zusammen.
+6:Welcher Satz ist richtig?|On Sunday my grandma visits us.|On Sunday visits my grandma us.;On Sunday visits us my grandma.|Subjekt – Verb – Objekt
+6:Welcher Satz ist richtig?|He can speak English well.|He can well speak English.;He can English well speak.|Objekt direkt nach dem Verb`;
+    EN_BANK.en_ing = `
+5:swim → ___|swimming|swiming;swimmeing|Kurzer Vokal: m verdoppeln
+5:make → ___|making|makeing;makking|Das stumme e fällt weg.
+5:play → ___|playing|plaing;playeing|Einfach -ing anhängen
+5:run → ___|running|runing;runeing|Kurzer Vokal: n verdoppeln
+5:I like ___ comics.|reading|read;reads|like + -ing
+5:She hates ___ up early.|getting|geting;get|hate + -ing, t verdoppeln
+5:We often ___ swimming.|go|play;do|go + -ing: go swimming
+5:They ___ football.|play|go;do|Ballspiele: play
+5:He wants to ___ judo.|do|play;go|Kampfsport: do
+5:My sister ___ the piano.|plays|does;goes|Instrumente: play the …
+5:Let's ___ skating!|go|do;play|go + -ing: go skating
+6:lie → ___|lying|lieing;liing|ie wird zu y: lying
+6:sit → ___|sitting|siting;sitteing|Kurzer Vokal: t verdoppeln
+6:write → ___|writing|writting;writeing|Das stumme e fällt weg.
+6:open → ___|opening|openning;opeening|Betonung vorn: nicht verdoppeln
+6:begin → ___|beginning|begining;beginneing|Betonung hinten: n verdoppeln
+6:___ in the sea is fun.|Swimming|Swim;Swam|Als Subjekt: -ing
+6:Thank you for ___ me.|helping|help;to help|Nach for: -ing
+6:study → ___|studying|studing;studiing|y bleibt vor -ing.
+6:travel → ___ (britisch)|travelling|traveleing;travling|Britisches Englisch: doppeltes l`;
+    EN_BANK.en_past = `
+5:Yesterday I ___ football.|played|play;plaied|yesterday: Vergangenheit mit -ed
+5:We ___ to London last year.|went|goed;go|go – went
+5:She ___ a big cake.|made|maked;make|make – made
+5:He ___ at the bus stop.|stopped|stoped;stop|Kurzer Vokal: p verdoppeln
+5:The baby ___ all night.|cried|cryed;cry|y nach Mitlaut wird zu -ied.
+5:They ___ a film last night.|saw|seed;sees|see – saw
+5:I ___ pizza yesterday.|ate|eated;eat|eat – ate
+5:Tom ___ his friend last week.|met|meeted;meet|meet – met
+5:She ___ a letter two days ago.|wrote|writed;writes|write – wrote
+5:We ___ a new car last month.|bought|buyed;buy|buy – bought
+5:I ___ tired yesterday.|was|were;am|I was
+5:They ___ at home last night.|were|was;are|they were
+6:___ you see the film?|Did|Do;Were|Frage im Simple Past: Did
+6:Did she ___ to the party?|come|came;comes|Nach did steht die Grundform.
+6:I ___ go to school yesterday.|didn't|don't;wasn't|Verneinung: didn't
+6:He didn't ___ his keys.|find|found;finds|Nach didn't steht die Grundform.
+6:Where ___ you born?|were|did;was|born sein: Where were you born?
+6:What ___ you do yesterday?|did|do;were|yesterday: did
+6:We ___ at school on Sunday.|weren't|didn't;wasn't|to be braucht kein did.
+6:She ___ home at six.|came|comed;come|come – came`;
+    EN_BANK.en_steigern = `
+6:Tom is ___ than Ben.|taller|more tall;tallest|Kurzes Wort + than: -er
+6:This is the ___ day of the year.|hottest|hotest;most hot|the …: -est, t verdoppeln
+6:Maths is ___ than art.|more difficult|difficulter;most difficult|Langes Wort: more
+6:My bike is ___ than yours.|better|gooder;more good|good – better – best
+6:It's the ___ film ever!|worst|baddest;worse|bad – worse – worst
+6:She is as ___ as her sister.|clever|cleverer;cleverest|as … as: ohne Endung
+6:He is ___ than me.|funnier|funnyer;more funny|y wird zu i: funnier
+6:This is the ___ hotel in town.|most expensive|expensivest;more expensive|Langes Wort: the most
+6:My bag is heavier ___ yours.|than|as;then|Vergleich: than
+6:I'm not as tall ___ you.|as|than;like|as … as
+6:Your room is ___ than mine.|bigger|biger;more big|Kurzer Vokal: g verdoppeln
+6:This is the ___ road in the city.|busiest|busyest;most busy|y wird zu i: busiest
+6:A car is ___ than a bike.|faster|fastest;more fast|Kurzes Wort + than: -er
+6:She is the ___ girl in our class.|nicest|nicer;most nice|the …: -est
+6:Today is ___ than yesterday.|worse|badder;worst|bad – worse – worst
+6:This book is ___ than the film.|more interesting|interestinger;most interesting|Langes Wort: more`;
+    EN_BANK.en_adverb = `
+6:She sings ___.|beautifully|beautiful;beauty|Wie singt sie? Adverb mit -ly
+6:He is a ___ driver.|careful|carefully;care|Wie ist der Fahrer? Adjektiv
+6:He drives ___.|carefully|careful;care|Wie fährt er? Adverb
+6:They play football very ___.|well|good;goodly|good wird zu well.
+6:She can run ___.|fast|fastly;fastness|fast bleibt gleich.
+6:He works ___.|hard|hardly;harden|hard bleibt gleich. hardly = kaum
+6:The test was ___.|easy|easily;ease|Wie war der Test? Nach was: Adjektiv
+6:I did the test ___.|easily|easy;easyly|Wie? Adverb, y wird zu i.
+6:The soup tastes ___.|good|well;goodly|Nach taste, smell, look, feel: Adjektiv
+6:You look ___ today.|happy|happily;happyly|look = aussehen: Adjektiv
+6:Please speak ___.|quietly|quiet;quietness|Wie sprechen? Adverb
+6:The ___ boy opened the door.|quiet|quietly;quietness|Wie ist der Junge? Adjektiv
+6:He shouted ___.|angrily|angry;angryly|y wird zu i: angrily
+6:That smells ___!|terrible|terribly;terror|Nach smell: Adjektiv
+6:She speaks English ___.|fluently|fluent;fluence|Wie spricht sie? Adverb
+6:It's a ___ question.|simple|simply;simplely|Vor dem Nomen: Adjektiv`;
+    EN_BANK.en_perfekt = `
+6:I have ___ my key.|lost|lose;losed|have + 3. Form: lost
+6:She ___ finished her homework.|has|have;is|he, she, it: has
+6:Have you ever ___ sushi?|eaten|ate;eat|3. Form: eat – ate – eaten
+6:We have ___ been to Paris.|never|ever;yet|never = noch nie
+6:I haven't done it ___.|yet|already;just|yet = noch (nicht), am Ende
+6:He has ___ eaten. He isn't hungry.|already|yet;ever|already = schon
+6:They have just ___ home.|come|came;comed|3. Form: come – came – come
+6:Look! Somebody has ___ the window.|broken|broke;breaked|3. Form: broken
+6:___ you seen my phone?|Have|Did;Has|seen = 3. Form, also Have
+6:My dad ___ been to Spain.|hasn't|haven't;didn't|he, she, it: hasn't
+6:I have ___ him a letter.|written|wrote;writed|3. Form: written
+7:I ___ Tom yesterday.|saw|have seen;seen|yesterday: Simple Past
+7:We have lived here ___ 2019.|since|for;ago|Zeitpunkt: since
+7:We have lived here ___ five years.|for|since;ago|Zeitraum: for
+7:She ___ to Rome in 2022.|went|has gone;has been|Fester Zeitpunkt: Simple Past
+7:I ___ this film twice so far.|have seen|saw;see|so far = bis jetzt: Present Perfect
+7:He left two hours ___.|ago|since;for|ago = vor
+7:When ___ you buy it?|did|have;were|When fragt nach dem Zeitpunkt: did
+7:I have known her ___ a long time.|for|since;ago|Zeitraum: for
+7:I have been ill ___ Monday.|since|for;ago|Zeitpunkt: since
+10:I ___ for you for an hour!|have been waiting|am waiting;waited been|Es dauert bis jetzt an.
+10:She has been ___ since noon.|working|worked;work|has been + -ing
+10:It ___ raining since this morning.|has been|is;was|since: Es dauert bis jetzt an.
+10:I ___ three letters today.|have written|have been writing;have wrote|Ergebnis zählt (drei Stück): Simple
+10:I ___ her for years.|have known|have been knowing;am knowing|know steht nicht mit -ing.
+10:How long ___ you been learning English?|have|do;are|have you been + -ing
+10:You're dirty! What have you been ___?|doing|done;do|Die Tätigkeit zählt: -ing
+10:They ___ the house. It's blue now.|have painted|have been painted;are painting|Das Ergebnis zählt: Simple`;
+    EN_BANK.en_pastprog = `
+6:I ___ TV at eight o'clock last night.|was watching|were watching;watched was|I was + -ing
+6:They ___ playing outside.|were|was;did|they were
+6:___ you sleeping at ten?|Were|Was;Did|Frage: Were you + -ing
+6:While I was reading, the phone ___.|rang|was ringing;rings|Kurze Handlung: Simple Past
+6:When he came home, we ___ dinner.|were having|had been;have|Das lief schon: Past Progressive
+6:She ___ listening to me.|wasn't|weren't;didn't|she wasn't + -ing
+6:I was walking home when it ___ to rain.|started|was starting;starts|Kurze Handlung: Simple Past
+6:What ___ you doing at six?|were|did;was|were you doing
+6:Tom ___ his bike when he fell.|was riding|rode was;rides|Das lief gerade: was + -ing
+6:The sun ___ shining all day.|was|were;did|the sun = it, also was
+6:___ I was cooking, she was reading.|While|Yesterday;Than|while = während
+6:We saw an accident while we ___ for the bus.|were waiting|waiting;are waiting|Das lief gerade: were + -ing
+6:The children were playing ___ the teacher came in.|when|than;ago|when = als
+6:He ___ off the tree and broke his arm.|fell|was falling;falls|Zwei Dinge nacheinander: Simple Past
+6:Two dogs ___ barking.|were|was;did|two dogs = they, also were`;
+    EN_BANK.en_modal = `
+5:I ___ swim. I learned it last year.|can|must;mustn't|can = können
+5:You ___ run in the classroom. It's forbidden.|mustn't|can;must|mustn't = nicht dürfen
+5:You ___ do your homework!|must|mustn't;musts|must = müssen
+5:She ___ speak three languages.|can|cans;can to|can bekommt nie ein s.
+5:He can ___ very fast.|run|runs;to run|Nach can steht die Grundform.
+5:___ I open the window, please?|Can|Must;Mustn't|Can I …? = Darf ich …?
+5:Fish ___ swim, but they can't fly.|can|can't;mustn't|can = können
+5:You ___ touch that! It's hot!|mustn't|must;can|mustn't = nicht dürfen
+5:Babies ___ drive cars.|can't|must;can|can't = nicht können
+5:We ___ be quiet in the library.|must|can't;mustn't|must = müssen
+6:You ___ come. It's your choice.|don't have to|mustn't;can't|don't have to = nicht müssen
+6:She ___ get up early on Mondays.|has to|have to;must to|he, she, it: has to
+6:We ___ wait for an hour yesterday.|had to|must;have to|must hat keine Vergangenheit: had to
+6:I will be ___ help you tomorrow.|able to|can;allowed|be able to = können
+6:Are we ___ use our phones here?|allowed to|able;can|be allowed to = dürfen
+6:___ I go now, please?|May|Am;Have|May I …? = Darf ich …?
+6:___ you have to work today?|Do|Are;Must|have to bildet die Frage mit do.
+10:The lights are off. They ___ be out.|must|can't;must to|Ziemlich sicher ja: must
+10:He ___ be in Berlin. I've just seen him here.|can't|must;mustn't|Unmöglich: can't
+10:Take an umbrella. It ___ rain.|might|can't;must to|Vielleicht: might
+10:You worked all day. You ___ be tired!|must|can't;might not|Ziemlich sicher ja: must
+10:The street is wet. It must ___.|have rained|rained;has rained|must have + 3. Form
+10:She can't ___ the bus. Here she is, on the bus!|have missed|missed;has missed|can't have + 3. Form
+10:I'm not sure. He ___ be ill.|might|must;can't|not sure = vielleicht: might`;
+    EN_BANK.en_relativ = `
+6:The girl ___ lives next door is nice.|who|which;where|Person: who
+6:The book ___ is on the table is mine.|which|who;where|Sache: which
+6:That's the boy ___ won the race.|who|which;whose|Person: who
+6:This is the house ___ I was born.|where|who;which|Ort: where
+6:I like films ___ are funny.|that|who;where|Sache: that oder which
+6:A doctor is somebody ___ helps ill people.|who|which;whose|Person: who
+6:The dog ___ bit me was big.|which|who's;where|Tier: which oder that
+6:The man ___ bike was stolen called the police.|whose|who;which|whose = dessen
+6:A kettle is a thing ___ boils water.|which|who;whose|Sache: which
+6:Where is the pen ___ I gave you?|that|who;where|Sache: that oder which
+6:The woman ___ sold me this was friendly.|who|which;whose|Person: who
+6:I've got a friend ___ mum is a pilot.|whose|who;which|whose = dessen/deren
+9:My brother, ___ lives in Rome, is a cook.|who|that;which|Zwischen Kommas nie that
+9:Paris, ___ is in France, is beautiful.|which|that;who|Zwischen Kommas nie that
+9:He passed the test, ___ surprised everyone.|which|that;what|Bezieht sich auf den ganzen Satz: which
+9:In welchem Satz kann man „who“ weglassen?|The man who I met was old.|The man who met me was old.;The man who is old met me.|Nur wenn schon ein Subjekt folgt: I met
+9:In welchem Satz kann man „that“ weglassen?|The bag that I bought is red.|The bag that is red is mine.;The bag that fell is mine.|Nur wenn schon ein Subjekt folgt: I bought
+9:Mrs Hill, ___ son is in my class, is a doctor.|whose|who;that|whose = deren`;
+    EN_BANK.en_tags = `
+6:You are tired, ___?|aren't you|are you;don't you|Satz positiv, Anhängsel negativ
+6:She isn't here, ___?|is she|isn't she;does she|Satz negativ, Anhängsel positiv
+6:You like tea, ___?|don't you|aren't you;do you|Kein Hilfsverb: do
+6:He plays the guitar, ___?|doesn't he|isn't he;don't he|he, she, it: doesn't
+6:They can swim, ___?|can't they|can they;don't they|can wird zu can't.
+6:We won't be late, ___?|will we|won't we;do we|won't wird zu will.
+6:You saw the film, ___?|didn't you|don't you;did you|Simple Past: didn't
+6:It was cold, ___?|wasn't it|was it;didn't it|was wird zu wasn't.
+6:You haven't got a pen, ___?|have you|haven't you;do you|haven't wird zu have.
+6:Tom has finished, ___?|hasn't he|has he;isn't he|has wird zu hasn't.
+6:They don't eat meat, ___?|do they|don't they;are they|don't wird zu do.
+6:Your mum is a nurse, ___?|isn't she|isn't he;is she|Your mum = she
+6:She didn't call, ___?|did she|didn't she;does she|didn't wird zu did.
+6:You should go now, ___?|shouldn't you|should you;don't you|should wird zu shouldn't.
+6:The boys were loud, ___?|weren't they|were they;wasn't they|The boys = they`;
+    EN_BANK.en_prep = `
+5:The cat is ___ the table. (unter)|under|on;next to|under = unter
+5:The book is ___ the desk. (auf)|on|in;under|on = auf
+5:The pens are ___ the box. (in)|in|on;at|in = in
+5:The ball is ___ the door. (hinter)|behind|between;in front of|behind = hinter
+5:I sit ___ Mia. (neben)|next to|under;behind|next to = neben
+5:The bank is ___ the shop and the school. (zwischen)|between|behind;on|between = zwischen
+5:The car is ___ the house. (vor)|in front of|behind;before|in front of = örtlich vor
+5:My birthday is ___ May.|in|on;at|Monat: in
+5:School starts ___ eight o'clock.|at|on;in|Uhrzeit: at
+5:We play football ___ Mondays.|on|in;at|Tag: on
+7:I was born ___ 2012.|in|on;at|Jahr: in
+7:The party is ___ 3rd June.|on|in;at|Datum: on
+7:We are ___ home.|at|in;on|at home = zu Hause
+7:She goes ___ school by bus.|to|at;in|Wohin? to
+7:Walk ___ the bridge to the other side. (über)|across|under;between|across = hinüber
+7:The train goes ___ a tunnel.|through|across;over|through = hindurch
+7:He ran ___ the stairs to the first floor. (hinauf)|up|down;off|up = hinauf
+7:What do you do ___ the weekend?|at|in;to|Britisch: at the weekend
+7:We never go out ___ night.|at|on;in|at night = nachts
+7:Finish it ___ Friday. (spätestens)|by|until;since|by = bis spätestens
+7:We stayed ___ midnight. (bis)|until|by;since|until = die ganze Zeit bis
+7:He got ___ the bus and sat down. (einsteigen)|on|in;at|Bus und Zug: get on
+7:She jumped ___ the water. (hinein)|into|onto;in front|into = hinein`;
+    EN_BANK.en_zukunft = `
+7:Look at the clouds! It ___.|is going to rain|will rain going;rains|Man sieht es kommen: going to
+7:I think Germany ___ win.|will|is;going to|I think … = Vermutung: will
+7:The phone is ringing. ___ get it!|I'll|I'm;I going to|Spontan entschieden: will
+7:We ___ visit Grandma next week. We've planned it.|are going to|will to;going to|Plan: be going to
+7:The train ___ at 9:15 tomorrow.|leaves|is going to left;left|Fahrplan: Simple Present
+7:I ___ Tom at six tonight. We agreed on it.|am meeting|meeting;will meeting|Verabredung: Present Progressive
+7:It ___ be sunny tomorrow, I hope.|will|is;going|Vorhersage: will
+7:She ___ come. She's ill.|won't|willn't;don't|will not = won't
+7:___ you help me, please?|Will|Are;Do you|Bitte: Will you …?
+7:He ___ going to buy a car.|is|will;does|be going to: is
+7:Are you ___ to watch the film?|going|go;will|Are you going to …?
+7:I'm cold. – ___ close the window.|I'll|I'm;I going|Spontan entschieden: will
+7:People ___ live on Mars one day, maybe.|will|are;going to|Vermutung: will
+7:They ___ get married in June. They've booked everything.|are going to|will to;going to|Plan: be going to
+7:The film ___ at 8 pm. It's on the poster.|starts|start;starting|Programm: Simple Present`;
+    EN_BANK.en_if = `
+6:If it rains, we ___ at home.|will stay|stayed;would stay|if + Present, dann will
+6:If you ___ hard, you will pass the test.|work|will work;worked|Im if-Teil nie will
+6:If she ___ late, we will start without her.|is|will be;was|Im if-Teil nie will
+6:I ___ you if I have time.|will help|helped;would help|if + Present, dann will
+6:If you don't hurry, you ___ the bus.|will miss|missed;would miss|if + Present, dann will
+6:We'll go swimming if the sun ___.|shines|will shine;shone|Im if-Teil: Simple Present
+6:If he ___ me, I'll be happy.|calls|will call;call|he, she, it: das s nicht vergessen
+6:What will you do if you ___ the game?|win|will win;won|Im if-Teil nie will
+6:If you eat too much, you ___ ill.|will feel|felt;would feel|if + Present, dann will
+6:I'll be sad if you ___ come.|don't|won't;didn't|Im if-Teil: Simple Present
+8:If I ___ rich, I would travel a lot.|were|am;would be|Nur gedacht: if + Past
+8:If I had a car, I ___ you.|would drive|will drive;drove|if + Past, dann would
+8:If she ___ the answer, she would tell us.|knew|knows;would know|if + Past, dann would
+8:What ___ you do if you saw a ghost?|would|will;did|if + Past, dann would
+8:If I were you, I ___ to a doctor.|would go|will go;went|Ratschlag: If I were you, I would
+8:We would play outside if it ___ so cold.|weren't|isn't;wouldn't be|Im if-Teil nie would
+8:If he ___ more, he would be fitter.|trained|trains;would train|Im if-Teil: Simple Past
+9:If I had known, I ___ you.|would have helped|would help have;will have helped|Typ III: would have + 3. Form
+9:If you ___ earlier, you wouldn't have missed it.|had left|would have left;have left|Typ III: if + had + 3. Form
+9:She would have come if you ___ her.|had asked|would have asked;have asked|Typ III: if + had + 3. Form
+9:If it hadn't rained, we ___ out.|would have gone|would have went;will have gone|3. Form von go: gone
+9:If I had seen him, I would ___ hello.|have said|had said;has said|would have + 3. Form
+9:If they had trained more, they ___ the match.|would have won|had won;will win|Typ III: would have + 3. Form
+9:If we ___ a map, we wouldn't have got lost.|had had|would have had;have had|had + 3. Form von have: had had`;
+    EN_BANK.en_passiv = `
+8:English ___ all over the world.|is spoken|is spoke;speaks|is + 3. Form: spoken
+8:The house ___ in 1950.|was built|is built;was build|1950: was + 3. Form
+8:These cars ___ in Germany.|are made|is made;are make|Mehrere: are + 3. Form
+8:The window ___ by Tom yesterday.|was broken|was broke;is broken|yesterday: was + 3. Form
+8:The letters ___ last week.|were sent|was sent;were send|Mehrere: were + 3. Form
+8:The book was written ___ a teacher.|by|from;of|von = by
+8:The Tower ___ by many tourists every year.|is visited|visits;was visit|is + 3. Form
+8:My bike ___ last night!|was stolen|was stole;stole|was + 3. Form: stolen
+8:Where ___ this photo taken?|was|did;has|was + 3. Form: taken
+8:Breakfast ___ at seven every day.|is served|serves;is serve|is + 3. Form
+8:The bridge has ___ closed.|been|be;was|has been + 3. Form
+8:The new school will ___ next year.|be opened|been opened;opened|will be + 3. Form
+8:Passiv von: They clean the room every day.|The room is cleaned every day.|The room was cleaned every day.;The room cleans every day.|Present bleibt Present.
+8:Passiv von: Ben found the key.|The key was found by Ben.|The key is found by Ben.;The key was find by Ben.|Past bleibt Past.
+8:Passiv von: Bees make honey.|Honey is made by bees.|Honey was made by bees.;Honey makes by bees.|is + 3. Form: made`;
+    EN_BANK.en_rede = `
+8:“I am tired.” → She said she ___ tired.|was|am;were|am wird zu was.
+8:“I like pizza.” → He said he ___ pizza.|liked|like;has liked|Present wird zu Past.
+8:“We will come.” → They said they ___ come.|would|did;had|will wird zu would.
+8:“I can swim.” → Mia said she ___ swim.|could|cans;had|can wird zu could.
+8:“I lost my key.” → Tom said he ___ his key.|had lost|have lost;lose|Past wird zu Past Perfect.
+8:“I have finished.” → She said she ___.|had finished|have finished;finish|have wird zu had.
+8:“I'm working.” → He said he ___.|was working|am working;were working|am working wird zu was working.
+8:“I'll call you tomorrow.” → He said he would call me ___.|the next day|tomorrow;yesterday|tomorrow wird zu the next day.
+8:“I love my dog.” → Ben said he loved ___ dog.|his|my;her|my wird zu his.
+8:“I saw him yesterday.” → She said she had seen him ___.|the day before|tomorrow;the next day|yesterday wird zu the day before.
+8:“Do you like tea?” → He asked me ___ I liked tea.|if|that;do|Ja/Nein-Frage: if
+8:“Where do you live?” → She asked me where I ___.|lived|did live;do live|Kein do in der indirekten Frage
+8:“Are you hungry?” → He asked if I ___ hungry.|was|am;were I|are wird zu was.
+8:“Open the door!” → She told me ___ the door.|to open|open;opening|Aufforderung: told … to
+8:“Don't run!” → He told us ___.|not to run|don't run;to not running|Verneint: told … not to
+8:He ___ me that he was ill.|told|said;spoke|told + Person, said ohne Person`;
+    EN_BANK.en_gerund = `
+8:I enjoy ___ music.|listening to|to listen to;listen to|enjoy + -ing
+8:She wants ___ a doctor.|to be|being;be|want + to
+8:He is good at ___.|cooking|cook;to cook|Nach Präposition: -ing
+8:We decided ___ at home.|to stay|staying;stay|decide + to
+8:Would you mind ___ the door?|closing|to close;close|mind + -ing
+8:I hope ___ you soon.|to see|seeing;see|hope + to
+8:He finished ___ the book.|reading|to read;read|finish + -ing
+8:They promised ___ us.|to help|helping;help|promise + to
+8:___ cigarettes is bad for you.|Smoking|Smoke;Smoked|Als Subjekt: -ing
+8:I'm looking forward to ___ you.|seeing|see;saw|look forward to + -ing
+8:She avoided ___ to him.|talking|to talk;talk|avoid + -ing
+8:I'd like ___ a coffee.|to have|having;have|would like + to
+8:He suggested ___ to the cinema.|going|to go;go|suggest + -ing
+8:They agreed ___ later.|to come|coming;come|agree + to
+8:She left without ___ goodbye.|saying|to say;say|Nach Präposition: -ing
+8:He learned ___ a car.|to drive|driving;drive|learn + to
+8:Do you fancy ___ out tonight?|going|to go;go|fancy + -ing`;
+    EN_BANK.en_vorver = `
+8:When I arrived, the train ___.|had left|has left;leaves|Vorher passiert: had + 3. Form
+8:She was sad because she ___ her phone.|had lost|has lost;loses|Vorher passiert: had + 3. Form
+8:After he ___ dinner, he went out.|had eaten|has eaten;had ate|3. Form: eaten
+8:I ___ never flown before that day.|had|have;was|Vor that day: had
+8:They ___ finished when we came.|hadn't|haven't;weren't|had not + 3. Form
+8:___ you seen the film before you read the book?|Had|Have;Were|Frage: Had you …
+8:He had ___ his homework before he went out.|done|did;do|3. Form: done
+8:By the time we got there, the shop ___.|had closed|has closed;closes|Vorher passiert: had + 3. Form
+8:First he had a shower, then he ___ to bed.|went|had gone;goes|Nacheinander: Simple Past
+8:The garden was wet because it ___.|had rained|has rained;rains|Vorher passiert: had + 3. Form
+8:I recognised him because I had ___ him before.|met|meet;meeted|3. Form: met
+8:After she had read the letter, she ___.|cried|had cried;cries|Danach passiert: Simple Past
+8:He couldn't pay because he ___ his money at home.|had left|has left;leaves|Vorher passiert: had + 3. Form
+8:We had just ___ to bed when the phone rang.|gone|went;go|3. Form: gone
+8:Was passierte zuerst? The film had started when I arrived.|Der Film fing an.|Ich kam an.;Beides gleichzeitig.|had + 3. Form ist das Frühere.`;
+    EN_BANK.en_wunsch = `
+9:I wish I ___ taller.|were|am;had been|Wunsch für jetzt: Past
+9:I wish I ___ more time now.|had|have;had had|Wunsch für jetzt: Past
+9:If only it ___ warmer today!|were|is;had been|If only = wenn doch nur
+9:I wish I ___ harder last year.|had studied|studied;study|Früher: had + 3. Form
+9:She wishes she ___ speak French.|could|can;had|can wird zu could.
+9:He wishes he ___ the car last week.|hadn't sold|doesn't sell;didn't sell|Früher: hadn't + 3. Form
+9:I wish you ___ stop shouting!|would|will;had|Jemand soll etwas ändern: would
+9:If only I ___ my phone at home this morning!|hadn't left|don't leave;haven't left|Früher: hadn't + 3. Form
+9:I wish we ___ in a bigger house now.|lived|live;had lived|Wunsch für jetzt: Past
+9:Tom wishes he ___ to the party last night.|had gone|went;goes|Früher: had + 3. Form
+9:I wish it ___ raining. Look outside!|weren't|isn't;hadn't been|Wunsch für jetzt: Past
+9:Was heißt: I wish I knew the answer.|Ich weiß sie nicht.|Ich weiß sie.;Ich wusste sie früher.|wish + Past: In Wahrheit ist es anders.
+9:Was heißt: I wish I had called her.|Ich habe nicht angerufen.|Ich habe angerufen.;Ich rufe gleich an.|wish + had: Es war anders.
+9:I wish I ___ so tired right now.|weren't|am not;hadn't been|Wunsch für jetzt: Past
+9:They wish they ___ earlier yesterday.|had left|left;leave|Früher: had + 3. Form`;
+    EN_BANK.en_partizip = `
+9:___ home, I met an old friend.|Walking|Walked;Walk|Ich ging selbst: -ing (While I was walking)
+9:___ in 1890, the bridge is still used.|Built|Building;Build|Sie wurde gebaut: 3. Form
+9:The girl ___ over there is my cousin.|standing|stood;stands|who is standing = standing
+9:The car ___ last night was new.|stolen|stealing;stole|which was stolen = stolen
+9:___ tired, she went to bed early.|Feeling|Felt;Feels|Because she felt … = Feeling
+9:The book ___ by King is great.|written|writing;wrote|which was written = written
+9:The man ___ the red hat is a clown.|wearing|worn;wears|who is wearing = wearing
+9:Not ___ what to say, he left.|knowing|known;know|Because he didn't know = Not knowing
+9:The language ___ here is Dutch.|spoken|speaking;spoke|which is spoken = spoken
+9:___ from above, the city looks tiny.|Seen|Seeing;Saw|Sie wird gesehen: 3. Form
+9:Having ___ his work, he went home.|finished|finishing;finish|Having + 3. Form = nachdem
+9:People ___ near the airport hear planes.|living|lived;lives|who live = living
+9:The boy ___ by a dog cried.|bitten|biting;bit|who was bitten = bitten
+9:She sat in the garden ___ a book.|reading|read;reads|Gleichzeitig: -ing
+9:The pictures ___ on the wall are mine.|hanging|hang;hangs|which are hanging = hanging`;
+    EN_BANK.en_phrasal = `
+8:Please ___ the light. It's dark. (anmachen)|turn on|turn off;turn down|turn on = anmachen
+8:Can you ___ the music? It's too loud. (leiser)|turn down|turn up;turn on|turn down = leiser machen
+8:I ___ at seven every day. (aufstehen)|get up|get on;get off|get up = aufstehen
+8:I'm ___ my keys. (suchen)|looking for|looking after;looking up|look for = suchen
+8:She ___ her little brother. (aufpassen)|looks after|looks for;looks up|look after = aufpassen auf
+8:___ your jacket. It's cold. (anziehen)|Put on|Take off;Put away|put on = anziehen
+8:___ your shoes, please. (ausziehen)|Take off|Put on;Take out|take off = ausziehen
+8:You can ___ the word in a dictionary. (nachschlagen)|look up|look for;look after|look up = nachschlagen
+10:Never ___! (aufgeben)|give up|give back;give away|give up = aufgeben
+10:He wants to ___ smoking. (aufhören)|give up|give away;put off|give up + -ing = aufhören
+10:They ___ the match because of the rain. (absagen)|called off|called back;called for|call off = absagen
+10:I can't ___ this noise! (aushalten)|put up with|put on;put away|put up with = aushalten
+10:We've ___ of milk. (ausgegangen)|run out|run away;run into|run out of = nichts mehr haben
+10:How do you ___ your neighbours? (auskommen)|get on with|get up;get over|get on with = sich verstehen
+10:Welcher Satz ist richtig?|Turn it off, please.|Turn off it, please.;Turn off, it please.|Ein Pronomen kommt immer in die Mitte.
+10:Welcher Satz ist richtig?|I'm looking for it.|I'm looking it for.;I'm for it looking.|look for kann man nicht trennen.
+10:Welcher Satz ist richtig?|Can you pick me up?|Can you pick up me?;Can you up pick me?|Ein Pronomen kommt immer in die Mitte.
+10:Don't ___ your homework until Sunday. (aufschieben)|put off|put on;put up|put off = aufschieben`;
+    EN_BANK.en_formell = `
+9:Anrede, wenn du den Namen nicht kennst|Dear Sir or Madam,|Hi there,;Hello Mr or Mrs,|Name unbekannt: Dear Sir or Madam
+9:Schluss nach „Dear Sir or Madam“|Yours faithfully|Yours sincerely;Love|Ohne Namen: faithfully
+9:Schluss nach „Dear Mr Brown“|Yours sincerely|Yours faithfully;See you|Mit Namen: sincerely
+9:So beginnt eine Anfrage:|I am writing to ask about …|I wanna know …;Tell me about …|Höflich und ohne Umgangssprache
+9:So beginnt eine Beschwerde:|I am writing to complain about …|Your shop is bad …;I'm really angry …|complain = sich beschweren
+9:So beginnt eine Bewerbung:|I would like to apply for …|I want this job …;Give me the job …|apply for = sich bewerben um
+9:Was passt in einen formellen Brief?|I would be grateful if you could …|Can you quickly …;You must …|Sehr höfliche Bitte
+9:Welche Form gehört in den formellen Brief?|I do not agree.|I don't agree.;I dunno.|Keine Kurzformen
+9:So endet ein formeller Brief:|I look forward to hearing from you.|Write back soon!;Bye for now!|Fester Schlusssatz
+9:Mediation heißt:|Das Wichtigste sinngemäß übertragen|Wort für Wort übersetzen;Eine eigene Geschichte schreiben|Kein Wort-für-Wort-Übersetzen
+9:Mediation: Du kennst ein Wort nicht. Was tun?|Es mit anderen Worten umschreiben|Das deutsche Wort hinschreiben;Einfach abbrechen|z. B. a thing you use for …
+9:Mediation für deine Oma: Was lässt du weg?|Unwichtige Einzelheiten|Datum und Ort;Den Preis, nach dem sie fragt|Nur was die Person braucht
+10:Comment: So nennst du deine Meinung.|In my opinion, …|Once upon a time, …;Dear Sir, …|In my opinion = meiner Meinung nach
+10:Comment: So zählst du Gründe auf.|Firstly, … Secondly, …|One time, … Two time, …;First of May, …|Firstly = erstens
+10:Comment: So nennst du die Gegenseite.|On the other hand, …|In conclusion, …;For example, …|andererseits
+10:Comment: So beginnt der Schluss.|To sum up, …|To begin with, …;For instance, …|zusammenfassend
+10:Comment: So nennst du ein Beispiel.|For instance, …|However, …;To conclude, …|zum Beispiel
+10:Comment: Was heißt „Moreover, …“?|außerdem|trotzdem;zum Schluss|Damit fügst du einen Grund hinzu.
+10:Comment: Was heißt „However, …“?|jedoch|deshalb;außerdem|Damit kommt ein Gegenargument.`;
+
+    // Etwa zwei Drittel der Karten kommen aus dem neuesten Stoff der Klasse, der Rest ist Wiederholung
+    function enZiehe(typ, k, n) {
+        const p = EN_BANK[typ].filter(x => x.ab <= k), top = Math.max(...p.map(x => x.ab)), neu = p.filter(x => x.ab === top), alt = p.filter(x => x.ab < top);
+        const a = deZiehe(typ + top, neu, k, alt.length ? Math.ceil(n * 0.6) : n); return mische(a.concat(alt.length ? deZiehe(typ + "_w", alt, k, n - a.length) : []));
+    }
+    // [Name, Symbol, Farbe, Untertitel, Klassen, Start-Satz, Tipp, So geht's]
+    const EN_GR = {
+        en_dialog: ["Was sagst du?", "💬", "#e08a3c", "Good morning! How are you?", "1 2 3 4 5", "Was passt?", "Lies genau und such das Schlüsselwort.", (k) => k <= 2 ? "Hello = Hallo · Goodbye = Tschüss · please = bitte · thank you = danke · sorry = Entschuldigung" : "<b>Where</b> → Ort · <b>When</b> → Zeit · <b>How old</b> → Alter · <b>How are you?</b> → I'm fine, thanks."],
+        en_present: ["Simple Present", "☀️", "#d9a400", "he plays, do you, doesn't", "5 6", "Denk an das s bei he, she, it!", "he, she, it? Dann mit s. Bei Fragen und Verneinung: do oder does.", "<b>he, she, it:</b> play<b>s</b> · <b>Frage:</b> Do you …? Does he …? · <b>Verneinung:</b> don't, doesn't<br>Nach do und does steht das Verb ohne s."],
+        en_prog: ["Jetzt oder immer?", "🏃", "#58b487", "is playing oder plays?", "5 6 7", "Passiert es gerade oder immer wieder?", "now, look, at the moment = gerade jetzt. every day, often = immer wieder.", "<b>Gerade jetzt:</b> am/is/are + -ing (now, Look!) · <b>Immer wieder:</b> Simple Present (every day, often)<br>know, want, like, love stehen meist ohne -ing."],
+        en_be: ["be & have got", "🙋", "#5b8def", "am, is, are, has got", "5 6", "am, is oder are? have oder has?", "Wer ist gemeint: I, you, he/she/it oder mehrere?", "I <b>am</b> · you/we/they <b>are</b> · he/she/it <b>is</b><br>I/you/we/they <b>have got</b> · he/she/it <b>has got</b> · there <b>is</b> (eins), there <b>are</b> (mehrere)"],
+        en_menge: ["a, an, some, any", "🥛", "#2a9d8f", "much, many, a bottle of", "5 6", "Wie viel oder wie viele?", "Aussage: some. Verneinung und Frage: any. Zählbar: many. Nicht zählbar: much.", "<b>a</b> dog, <b>an</b> apple · <b>some</b>: Aussage, Bitte, Angebot · <b>any</b>: Verneinung, Frage<br><b>many</b> books (zählbar) · <b>much</b> milk (nicht zählbar)"],
+        en_frage: ["Fragewörter", "❓", "#8f7cf0", "Who, What, Where, When", "5 6", "Welches Fragewort passt?", "Schau auf die Antwort: Person, Ort, Zeit oder Grund?", "Who = wer · What = was · Where = wo · When = wann · Why = warum · How = wie · Whose = wessen · Which = welche<br>Achtung: Who = wer, Where = wo!"],
+        en_plural: ["Mehrzahl", "👯", "#c2569b", "boxes, babies, children", "5 6", "Wie heißt die Mehrzahl?", "Endet es auf s, x, ch, sh: -es. Mitlaut + y: -ies.", "Meist <b>-s</b> · nach s, x, ch, sh <b>-es</b> · Mitlaut + y → <b>-ies</b> · f/fe → <b>-ves</b><br>Ausnahmen: men, women, children, feet, teeth, mice, sheep"],
+        en_pronomen: ["I, me, my, mine", "👉", "#e66a6a", "Pronomen und this/that", "5 6 7", "Welches kleine Wort passt?", "Steht ein Nomen dahinter? Dann my, your, his, her … Nah: this/these, weit weg: that/those.", "I – me – my – mine · he – him – his – his · she – her – her – hers · we – us – our – ours · they – them – their – theirs<br>nah: this, these · weit weg: that, those"],
+        en_stellung: ["Satzstellung", "🧱", "#5b8def", "always, often – wohin damit?", "5 6 7", "Welche Reihenfolge stimmt?", "Subjekt – Verb – Objekt – Ort – Zeit. always, often, never vor das Verb, aber nach am/is/are.", "<b>S – V – O – Ort – Zeit:</b> I play football in the park on Sundays.<br>I <b>always</b> play … · He is <b>never</b> late."],
+        en_ing: ["Alles mit -ing", "🎣", "#2a9d8f", "swimming, making, go skating", "5 6", "Was passt zum -ing?", "Stummes e weg (make → making). Kurzer Vokal: verdoppeln (run → running).", "make → mak<b>ing</b> · run → ru<b>nn</b>ing · lie → l<b>y</b>ing<br><b>play</b> football, the piano · <b>go</b> swimming · <b>do</b> judo · like/love/hate + -ing"],
+        en_past: ["Simple Past", "🕰️", "#c0563b", "went, saw, didn't go", "5 6 7", "Was ist gestern passiert?", "Regelmäßig: -ed. Unregelmäßig: 2. Form. Nach did und didn't: Grundform.", "<b>Regelmäßig:</b> play<b>ed</b> · <b>Unregelmäßig:</b> go – went · <b>Frage:</b> Did you go? · <b>Verneinung:</b> I didn't go<br>to be: was, were (ohne did)"],
+        en_steigern: ["Vergleichen", "📈", "#d9a400", "bigger, the best, as … as", "6 7 8", "Welche Form passt?", "Kurzes Wort: -er/-est. Langes Wort: more/most. than = als.", "tall – tall<b>er</b> – the tall<b>est</b> · difficult – <b>more</b> difficult – the <b>most</b> difficult<br>good – better – best · bad – worse – worst · bigger <b>than</b> · <b>as</b> big <b>as</b>"],
+        en_adverb: ["Adjektiv oder Adverb?", "🎻", "#8f7cf0", "careful oder carefully?", "6 7 8", "Mit -ly oder ohne?", "Wie ist etwas? Adjektiv. Wie tut man etwas? Adverb mit -ly.", "<b>Adjektiv:</b> a careful driver · <b>Adverb:</b> He drives careful<b>ly</b>.<br>good → well · fast → fast · hard → hard · Nach look, smell, taste, feel: Adjektiv"],
+        en_perfekt: ["Present Perfect", "🔗", "#e08a3c", "have done, since, for", "6 7 8 9 10", "Zählt der Zeitpunkt oder das Ergebnis?", "yesterday, ago, in 2020: Simple Past. ever, never, yet, already, since, for: Present Perfect.", (k) => "<b>have/has + 3. Form:</b> I have seen it.<br><b>since</b> + Zeitpunkt (since Monday) · <b>for</b> + Zeitraum (for two days)<br>yesterday, ago, last week → Simple Past" + (k >= 10 ? "<br><b>have been + -ing:</b> Es dauert bis jetzt an." : "")],
+        en_pastprog: ["Past Progressive", "🎬", "#58b487", "was playing when …", "6 7 8", "Was lief gerade, was kam dazwischen?", "Lief es gerade? was/were + -ing. Kurze Handlung dazwischen: Simple Past.", "<b>was/were + -ing:</b> Es lief gerade.<br>I <b>was reading</b> when the phone <b>rang</b>."],
+        en_modal: ["can, must & Co.", "🚦", "#e66a6a", "mustn't, have to, might", "5 6 7 8 9 10", "Können, müssen oder dürfen?", "mustn't = nicht dürfen! don't have to = nicht müssen.", (k) => "can = können · must = müssen · <b>mustn't = nicht dürfen</b>" + (k >= 6 ? "<br>don't have to = nicht müssen · had to = musste · be able to = können · be allowed to = dürfen" : "") + (k >= 10 ? "<br>must = sicher · might = vielleicht · can't = unmöglich · must have + 3. Form = Vergangenheit" : "")],
+        en_relativ: ["who, which, whose", "🧷", "#5b8def", "Relativsätze", "6 7 8 9 10", "Person oder Sache?", "Person: who. Sache oder Tier: which. Besitz: whose. Ort: where.", (k) => "<b>who</b> = Person · <b>which</b> = Sache, Tier · <b>that</b> = beides · <b>whose</b> = dessen/deren · <b>where</b> = Ort" + (k >= 9 ? "<br>Zwischen Kommas nie that. Folgt ein eigenes Subjekt, kann who/which/that wegfallen." : "")],
+        en_tags: ["Question Tags", "🪝", "#c2569b", "isn't it? don't you?", "6 7 8", "Nicht wahr? Welches Anhängsel passt?", "Satz positiv? Dann Anhängsel negativ – und umgekehrt.", "You <b>are</b> tired, <b>aren't</b> you? · She <b>can't</b> swim, <b>can</b> she?<br>Ohne Hilfsverb: do, does, did. You like tea, <b>don't</b> you?"],
+        en_prep: ["in, on, at & Co.", "📦", "#2a9d8f", "under, between, across", "5 6 7 8", "Wo, wann oder wohin?", "Uhrzeit: at. Tag und Datum: on. Monat und Jahr: in.", "<b>at</b> 8 o'clock · <b>on</b> Monday · <b>in</b> May<br>under = unter · behind = hinter · between = zwischen · next to = neben"],
+        en_zukunft: ["Zukunft", "🔮", "#8f7cf0", "will oder going to?", "7 8 9", "Geplant oder spontan?", "Spontan oder Vermutung: will. Plan oder man sieht es kommen: going to.", "<b>will:</b> spontan, Vermutung · <b>going to:</b> Plan, man sieht es kommen<br><b>am/is/are + -ing:</b> feste Verabredung · <b>Simple Present:</b> Fahrplan, Programm"],
+        en_if: ["If-Sätze", "🔀", "#e08a3c", "If it rains, we will …", "6 7 8 9 10", "Was passiert, wenn …?", "Im if-Teil steht nie will oder would!", (k) => "<b>Typ I</b> (möglich): if + Present, will" + (k >= 8 ? "<br><b>Typ II</b> (nur gedacht): if + Past, would" : "") + (k >= 9 ? "<br><b>Typ III</b> (vorbei): if + had + 3. Form, would have + 3. Form" : "")],
+        en_passiv: ["The Passive", "🔄", "#c0563b", "is made, was built", "8 9 10", "Was wird gemacht?", "Passiv = Form von be + 3. Form. Eins oder mehrere? Heute oder früher?", "<b>be + 3. Form:</b> It <b>is made</b>. It <b>was built</b>. It <b>has been closed</b>. It <b>will be opened</b>.<br><b>by</b> = von"],
+        en_rede: ["Reported Speech", "📣", "#5b8def", "She said she was …", "8 9 10", "Was hat er oder sie gesagt?", "Eine Zeitstufe zurück: am → was, will → would, can → could.", "am/is → was · Present → Past · Past → had + 3. Form · will → would · can → could<br>Ja/Nein-Frage: <b>asked if</b> · Aufforderung: <b>told me to …</b>"],
+        en_gerund: ["-ing oder to?", "🍴", "#58b487", "enjoy doing, want to do", "8 9 10", "Folgt -ing oder to?", "Nach Präpositionen und enjoy, mind, finish, avoid, suggest: -ing.", "<b>-ing:</b> enjoy, mind, finish, avoid, suggest, nach Präpositionen<br><b>to:</b> want, hope, decide, promise, agree, learn, would like"],
+        en_vorver: ["Past Perfect", "⏪", "#d9a400", "had done: noch früher", "8 9", "Was passierte zuerst?", "Das Frühere bekommt had + 3. Form.", "<b>had + 3. Form</b> = noch früher<br>When I arrived (danach), the train <b>had left</b> (davor)."],
+        en_wunsch: ["I wish …", "🌠", "#8f7cf0", "I wish I were taller", "9 10", "Wunsch für jetzt oder für früher?", "Wunsch für jetzt: Past. Wunsch für früher: had + 3. Form.", "<b>Jetzt:</b> I wish I <b>had</b> more time. · <b>Früher:</b> I wish I <b>had studied</b>.<br>Jemand soll etwas ändern: I wish you <b>would</b> stop."],
+        en_partizip: ["Partizipien", "🪄", "#c2569b", "standing, stolen", "9 10", "-ing oder 3. Form?", "Tut es selbst etwas? -ing. Wird etwas damit gemacht? 3. Form.", "<b>-ing</b> = aktiv: the girl <b>standing</b> there · <b>3. Form</b> = passiv: the car <b>stolen</b> last night<br>Having finished … = nachdem"],
+        en_phrasal: ["Phrasal Verbs", "🔌", "#e66a6a", "turn on, look after", "8 9 10", "Welches kleine Wort gehört dazu?", "Das kleine Wort ändert die Bedeutung. Lies das deutsche Wort in Klammern.", "turn on/off = an/aus · put on/take off = anziehen/ausziehen · look for = suchen · look after = aufpassen<br>Pronomen in die Mitte: turn <b>it</b> off"],
+        en_formell: ["Briefe & Comment", "✉️", "#2a9d8f", "Dear Sir or Madam", "9 10", "Was passt in den Text?", "Formell heißt: höflich, ohne Kurzformen, ohne Umgangssprache.", "Dear Sir or Madam → Yours <b>faithfully</b> · Dear Mr Brown → Yours <b>sincerely</b><br>Comment: Meinung → Gründe → Gegenseite → Schluss"]
+    };
+    Object.keys(EN_GR).forEach(t => {
+        const [name, icon, farbe, text, kl, start, tip, merk] = EN_GR[t]; EN_BANK[t] = deZeilen(EN_BANK[t]);
+        MACHER3[t] = (k) => { const l = enZiehe(t, k, 5); return macheSek(t, (i) => { if (!l[i]) return null; const [s, a, f, w] = l[i].t, lue = s.includes("___"); return { kopf: lue ? deLuecke(s) : esc(s), sig: a, zeilen: [[WS(a, mische([a].concat(f.split(";").map(x => x.trim()))))]], tip, weg: `${lue ? gefuellt(s, a) : fett(a)}<br>${esc(w)}` }; }, l.length); };
+        TYPEN[t] = { name, icon, farbe, text, anzahl: 2, fach: "en" }; START3[t] = start; MERK[t] = merk; TIPP3[t] = (f) => f.karte.tip;
+        kl.split(" ").forEach(k => VOK_KLASSEN[k].push(t));
+    });
+
     function macheRaetsel(typ, k, nr) {
         if (MACHER3[typ]) return MACHER3[typ](k);
         if (EN_MACHER[typ]) return EN_MACHER[typ](k);
@@ -2561,11 +3380,21 @@
         const karte = (id) => { const T = TYPEN[id], st = d.sterne[id + "_" + klasse] || 0; return `<button class="rr-typ" style="--f:${T.farbe}" onclick="Raetsel.runde('${id}')"><span class="rr-typ-icon">${T.icon}</span><b>${T.name}</b><small>${T.text}</small><span class="rr-st">${st ? '<i class="rr-geloest">✅</i>' : ""}${"★".repeat(st)}${"☆".repeat(3 - st)}</span></button>`; };
         root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.zurueck()" aria-label="Zurück">‹</button><h2>${EN ? "🇬🇧 Englisch-Rätsel" : DE ? "📖 Deutsch-Rätsel" : "🧩 Mathe-Rätsel"}</h2></div>
 <div class="rr-inhalt">
-${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>${offen.map(t => `<button onclick="rrStartAufgabe('${esc(t.id)}')">${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1} ▶</button>`).join("")}</div>` : ""}
+${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>${offen.map(t => `<button onclick="rrStartAufgabe('${esc(t.id)}')"><span>${esc(t.title)} ▶</span>${t.runden > 1 ? `<small>${t.erledigt || 0} von ${t.runden} Runden fertig</small>${rundenKreise(t.erledigt || 0, t.runden, true)}` : ""}</button>`).join("")}</div>` : ""}
 <div class="rr-klassen en">${Object.keys(STU).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${+k === klasse ? "Klasse " + k : k}</button>`).join("")}</div>
 <div class="rr-typen">${KT[klasse].map(id => karte(id).replace('class="rr-typ"', `class="rr-typ${(NEU[klasse] || []).includes(id) ? " neu" : ""}"`)).join("")}</div>
 <button class="rr-mix" onclick="Raetsel.runde('${KT[klasse].join("+")}')">🎲 Bunte Mischung Klasse ${klasse}</button>
 <p class="rr-hinweis">Für jedes Rätsel ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
+    }
+
+    // ---------------- Aufgabe der Eltern sichtbar machen ----------------
+    const auftragVon = () => S ? offeneRaetsel(spieler()).find(x => x.id === S.id + "~" + S.k) : null;
+    // Kreise: ✓ = geschafft, gelb = gerade dran, leer = kommt noch
+    const rundenKreise = (geschafft, runden, dran) => `<div class="rr-runden" role="img" aria-label="${geschafft} von ${runden} Runden geschafft">${Array.from({ length: Math.min(runden, 10) }, (_, i) => `<i class="${i < geschafft ? "ok" : dran && i === geschafft ? "dran" : ""}">${i < geschafft ? "✓" : i + 1}</i>`).join("")}</div>`;
+    function auftragLeiste() {
+        const t = auftragVon(); if (!t) return "";
+        const n = t.runden || 1, e = Math.min(t.erledigt || 0, n - 1);
+        return `<div class="rr-leiste"><div><b>📋 Aufgabe von deinen Eltern</b><span>${n > 1 ? `Runde ${e + 1} von ${n} · ` : ""}Rätsel ${S.nr} von ${S.plan.length}</span></div>${n > 1 ? rundenKreise(e, n, true) : ""}</div>`;
     }
 
     // ---------------- Runde ----------------
@@ -2624,7 +3453,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         nachOben();
         const T = TYPEN[S.R.typ];
         root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.start()" aria-label="Beenden">✕</button><h2>${T.icon} ${T.name}</h2><span class="rr-fort">${S.nr} / ${S.plan.length}</span></div>
-<div class="rr-inhalt" style="--f:${T.farbe}"><div class="rr-blatt">${inhaltHtml(S.R)}</div>${TAFEL_TYPEN.includes(S.R.typ) ? `<button class="rr-tafelknopf" onclick="Raetsel.tafel()">💯 ${S.R.basis ? "Tausenderbuch-Seite" : S.k === 1 ? "Zwanzigerfeld" : "Hundertertafel"} ansehen</button>` : ""}<div class="rr-blase" id="rr-blase">${startTipp(S.R)}</div></div>`;
+<div class="rr-inhalt" style="--f:${T.farbe}">${auftragLeiste()}<div class="rr-blatt">${inhaltHtml(S.R)}</div>${TAFEL_TYPEN.includes(S.R.typ) ? `<button class="rr-tafelknopf" onclick="Raetsel.tafel()">💯 ${S.R.basis ? "Tausenderbuch-Seite" : S.k === 1 ? "Zwanzigerfeld" : "Hundertertafel"} ansehen</button>` : ""}<div class="rr-blase" id="rr-blase">${startTipp(S.R)}</div>${window.raetselLektionKnopf ? raetselLektionKnopf(S.R.typ, S.k) : ""}</div>`;
         const erstes = root().querySelector("input.rr-in");
         if (erstes && window.matchMedia("(pointer:fine)").matches) erstes.focus();
         if (S.R.typ === "wort") S.R.zeilen.forEach(l => l.forEach(t => { if (t.c.gegeben) buchstabe(t.c.id); }));
@@ -2862,8 +3691,9 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const c = geraten ? 0 : coinsGeben(ohne ? 5 : 3); S.coins += c;
         const d = daten(); d.geloest++; speichern();
         sfx("correct");
-        const letzte = S.nr >= S.plan.length;
-        blase(`${ohne ? "🎉 Ganz allein gelöst!" : "👍 Geschafft!"}${c ? ` +${c} 🪙` : ""}<br><button class="rr-weiter" onclick="Raetsel.naechstes()">${letzte ? "Fertig ✓" : "Nächstes Rätsel ›"}</button>`, "gut");
+        const letzte = S.nr >= S.plan.length, at = letzte ? auftragVon() : null;
+        const ab = !at ? "Fertig ✓" : (at.erledigt || 0) + 1 >= (at.runden || 1) ? "Aufgabe fertig ✓" : `Runde ${(at.erledigt || 0) + 1} fertig ✓`;
+        blase(`${ohne ? "🎉 Ganz allein gelöst!" : "👍 Geschafft!"}${c ? ` +${c} 🪙` : ""}<br><button class="rr-weiter" onclick="Raetsel.naechstes()">${letzte ? ab : "Nächstes Rätsel ›"}</button>`, "gut");
         const w = root().querySelector(".rr-weiter"); if (w) setTimeout(() => { try { w.focus(); w.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) { } }, 50);
     }
     function ende() {
@@ -2871,7 +3701,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const streng = typeof lernzeitStreng === "function" && lernzeitStreng();
         if (S.rundeRaten >= 2 && streng) {
             speichern();
-            root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.start()">✕</button><h2>Runde zählt nicht</h2></div><div class="rr-inhalt"><div class="rr-ende"><div class="rr-gross">🎲</div><p>Bei ${S.rundeRaten} Rätseln wurde geraten. Diese Runde zählt nicht für deine Aufgabe.</p><p>Rechne in Ruhe – du kannst das!</p><button class="rr-knopf" onclick="Raetsel.runde('${S.id}')">Nochmal in Ruhe</button><button class="rr-leise" onclick="Raetsel.start()">Andere Rätsel</button></div></div>`;
+            root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.start()">✕</button><h2>Runde zählt nicht</h2></div><div class="rr-inhalt"><div class="rr-ende"><div class="rr-gross">🎲</div><p>Bei ${S.rundeRaten} Rätseln wurde geraten. Diese Runde zählt nicht für deine Aufgabe.</p><p>Mach es in Ruhe – du kannst das!</p>${(() => { const t = auftragVon(); return t ? `<div class="rr-aufgabe"><b>📋 ${t.runden > 1 ? `Runde ${(t.erledigt || 0) + 1} von ${t.runden} ist noch offen` : "Deine Aufgabe ist noch offen"}</b>${t.runden > 1 ? rundenKreise(t.erledigt || 0, t.runden, true) : ""}</div>` : ""; })()}<button class="rr-knopf" onclick="Raetsel.runde('${S.id}')">Nochmal in Ruhe</button><button class="rr-leise" onclick="Raetsel.start()">Andere Rätsel</button></div></div>`;
             return;
         }
         const st = S.hilfen === 0 ? 3 : S.hilfen <= 2 ? 2 : 1, d = daten(), key = S.id + "_" + S.k;
@@ -2880,12 +3710,16 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const auf = aufgabeAbhaken(S.id, S.k, st);
         sfx("win");
         try { if (typeof confetti === "function" && (st === 3 || (auf && auf.fertig))) confetti({ particleCount: auf && auf.fertig ? 160 : 110, spread: 80, origin: { y: 0.7 } }); } catch (x) { }
+        const rest = auf ? auf.runden - auf.erledigt : 0;
         const aufHtml = !auf ? "" : auf.fertig
-            ? `<div class="rr-aufgabe fertig"><div class="rr-aufgabe-gross">✅</div><b>Aufgabe erledigt!</b><span>${esc(auf.title)}</span><small>Deine Eltern sehen, dass du fertig bist. +5 Min. Lernzeit</small></div>`
-            : `<div class="rr-aufgabe"><b>📋 Aufgabe: Runde ${auf.erledigt} von ${auf.runden} geschafft</b><span>${esc(auf.title)}</span><div class="rr-balken"><i style="width:${Math.round(100 * auf.erledigt / auf.runden)}%"></i></div><small>Noch ${auf.runden - auf.erledigt} Runde${auf.runden - auf.erledigt === 1 ? "" : "n"} – du schaffst das!</small></div>`;
-        root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.start()">✕</button><h2>Runde geschafft!</h2></div><div class="rr-inhalt"><div class="rr-ende"><div class="rr-gross rr-sterne">${"★".repeat(st)}${"☆".repeat(3 - st)}</div>
-<p>${st === 3 ? "Alles ohne Hilfe – stark!" : st === 2 ? "Fast ohne Hilfe – sehr gut!" : "Gut geübt! Mit jeder Runde wird es leichter."}</p><p class="rr-coins">+${S.coins} 🪙</p>${aufHtml}
-<button class="rr-knopf" onclick="Raetsel.runde('${S.id}')">${auf && !auf.fertig ? "Nächste Runde ›" : "Noch eine Runde"}</button><button class="rr-leise" onclick="Raetsel.start()">Andere Rätsel</button></div></div>`;
+            ? `<div class="rr-aufgabe fertig"><div class="rr-aufgabe-gross">✅</div><b>Du bist fertig!</b><span>${esc(auf.title)}</span>${auf.runden > 1 ? rundenKreise(auf.runden, auf.runden) : ""}<small>${auf.runden > 1 ? `Alle ${auf.runden} Runden geschafft. ` : ""}Deine Eltern sehen das jetzt. +5 Min. Lernzeit</small></div>`
+            : `<div class="rr-aufgabe teil"><div class="rr-aufgabe-gross">🎯</div><b>Runde ${auf.erledigt} von ${auf.runden} ist fertig!</b><span>${esc(auf.title)}</span>${rundenKreise(auf.erledigt, auf.runden, true)}<small>${rest === 1 ? "Nur noch 1 Runde, dann bist du fertig!" : `Noch ${rest} Runden, dann bist du fertig.`}</small></div>`;
+        const knoepfe = !auf ? `<button class="rr-knopf" onclick="Raetsel.runde('${S.id}')">Noch eine Runde</button><button class="rr-leise" onclick="Raetsel.start()">Andere Rätsel</button>`
+            : auf.fertig ? `<button class="rr-knopf" onclick="Raetsel.zurueck()">Fertig ✓</button><button class="rr-leise" onclick="Raetsel.runde('${S.id}')">Freiwillig weiter üben</button>`
+            : `<button class="rr-knopf" onclick="Raetsel.runde('${S.id}')">Runde ${auf.erledigt + 1} starten ›</button><button class="rr-leise" onclick="Raetsel.zurueck()">Später weitermachen</button><p class="rr-tipp">Deine fertigen Runden sind gespeichert.</p>`;
+        root().innerHTML = `<div class="rr-kopf"><button class="rr-rund" onclick="Raetsel.start()" aria-label="Schließen">✕</button><h2>${!auf ? "Runde geschafft!" : auf.fertig ? "🎉 Aufgabe fertig!" : `Runde ${auf.erledigt} von ${auf.runden} fertig!`}</h2></div><div class="rr-inhalt"><div class="rr-ende">${aufHtml}<div class="rr-gross rr-sterne">${"★".repeat(st)}${"☆".repeat(3 - st)}</div>
+<p>${st === 3 ? "Alles ohne Hilfe – stark!" : st === 2 ? "Fast ohne Hilfe – sehr gut!" : "Gut geübt! Mit jeder Runde wird es leichter."}</p><p class="rr-coins">+${S.coins} 🪙</p>
+${knoepfe}</div></div>`;
     }
 
     // ---------------- Ansicht einbauen ----------------
@@ -2941,6 +3775,15 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
 #view-raetsel .rr-aufgabe span{font-size:.85rem;opacity:.75}
 #view-raetsel .rr-aufgabe small{font-size:.8rem;font-weight:800}
 #view-raetsel .rr-aufgabe.fertig{background:#dcf5e6;border-style:solid;border-color:#16a34a;animation:rr-hops .6s}
+#view-raetsel .rr-aufgabe.teil{background:#e7f1ff;border-style:solid;border-color:#5b8def;animation:rr-hops .6s}
+#view-raetsel .rr-ende .rr-aufgabe{margin-top:0}#view-raetsel .rr-aufgabe.fertig b,#view-raetsel .rr-aufgabe.teil b{font-size:1.35rem}
+#view-raetsel .rr-runden{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
+#view-raetsel .rr-runden i{width:36px;height:36px;box-sizing:border-box;border-radius:50%;border:2.5px solid var(--k);background:#fff;color:var(--k);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:1rem}
+#view-raetsel .rr-runden i.ok{background:#22a35a;color:#fff}#view-raetsel .rr-runden i.dran{background:#ffcf3f}
+#view-raetsel .rr-leiste{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e7f1ff;border:2.5px solid #5b8def;border-radius:14px;padding:8px 12px;margin-bottom:12px;color:var(--k)}
+#view-raetsel .rr-leiste b{display:block;font-weight:900;font-size:.9rem}#view-raetsel .rr-leiste span{font-size:.85rem;font-weight:700}
+#view-raetsel .rr-leiste .rr-runden{margin:0;gap:5px;flex-shrink:0;max-width:55%}#view-raetsel .rr-leiste .rr-runden i{width:28px;height:28px;font-size:.85rem;border-width:2px}
+#view-raetsel .rr-auftrag button small{display:block;font-weight:700;margin-top:2px}#view-raetsel .rr-auftrag .rr-runden{justify-content:flex-start;margin:4px 0 0}#view-raetsel .rr-auftrag .rr-runden i{width:26px;height:26px;font-size:.8rem;border-width:2px}
 #view-raetsel .rr-aufgabe-gross{font-size:2.6rem;line-height:1}
 #view-raetsel .rr-balken{width:100%;height:12px;border-radius:999px;border:2px solid var(--k);background:#fff;overflow:hidden}
 #view-raetsel .rr-balken i{display:block;height:100%;background:#22c55e}
@@ -3239,7 +4082,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
             p.rrNotices = [{ id: t.id, title: t.title, at: Date.now(), sterne, seen: false }].concat(p.rrNotices || []).slice(0, 8);
             if (typeof showToast === "function") showToast(istEn(typ) ? "✅ Englisch-Rätsel-Aufgabe erledigt!" : fachVon(typ) === "de" ? "✅ Deutsch-Rätsel-Aufgabe erledigt!" : "✅ Mathe-Rätsel-Aufgabe erledigt!", "success");
             try { if (typeof addZeit === "function") addZeit(5); } catch (x) { }
-        } else if (typeof showToast === "function") showToast(`🧩 Noch ${(t.runden || 1) - t.erledigt} Runde(n) für deine Aufgabe`, "info");
+        }
         speichern();
         try { if (typeof renderAufgabenKarte === "function") renderAufgabenKarte(); } catch (x) { }
         return stand;

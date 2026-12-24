@@ -4151,7 +4151,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         // Profil hatte schon ein Haus, ist aber (noch) nicht geladen: nicht leer überschreiben
         if ((!d || !d.zimmer) && p && (p.meinHausUmfang || 0) > 0) {
             const best = sicherungen().sort((a, b) => b.n - a.n)[0];
-            if (best && best.d && best.d.zimmer) { d = JSON.parse(JSON.stringify(best.d)); setTimeout(() => { try { meldung("🏠 Dein Haus wurde aus der Sicherung wiederhergestellt."); } catch (x) { } }, 600); }
+            if (best && best.d && best.d.zimmer) { d = JSON.parse(JSON.stringify(best.d)); setTimeout(() => { try { meldung("🌍 Deine Welt wurde aus der Sicherung wiederhergestellt."); } catch (x) { } }, 600); }
         }
         if (!d || !d.zimmer) d = neuerStand();
         if ((d.v || 1) < 2) { for (const r of Object.values(d.zimmer)) for (const o of r.dinge) o.x += 640; d.v = 2; }
@@ -5015,7 +5015,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
             b.id = "mh-kachel"; b.setAttribute("onclick", "MeinHaus.oeffne()");
             b.className = "w-full flex items-center gap-4 p-5 rounded-2xl text-left shadow-lg transition hover:scale-[1.02]";
             b.style.cssText = "background:linear-gradient(140deg,#ffcf3f,#f2906c);color:#3d2b29;margin-top:12px";
-            b.innerHTML = `<span class="shrink-0" style="display:flex;width:56px">${svgVon(KAT.sofa_blau, 'width="56"')}</span><span><span class="block text-lg font-black">Mein Haus</span><span class="block text-xs font-bold" style="opacity:.75">Einrichten und mit Coins neue Möbel kaufen</span></span>`;
+            b.innerHTML = `<span class="shrink-0" style="display:flex;width:56px">${svgVon(KAT.sofa_blau, 'width="56"')}</span><span><span class="block text-lg font-black">Meine Welt</span><span class="block text-xs font-bold" style="opacity:.75">Einrichten und mit Coins neue Möbel kaufen</span></span>`;
             const er = $("er-kachel"), zurueck = rw.querySelector("button");
             if (er) er.insertAdjacentElement("afterend", b); else if (zurueck) zurueck.insertAdjacentElement("afterend", b); else rw.prepend(b);
         }
@@ -5038,7 +5038,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 <button class="mh-plus" onclick="MeinHaus._menu(true)"><b>＋</b> Einrichten</button>
 <div class="mh-schublade" id="mh-schublade"><div class="mh-sl-kopf"><h3>Einrichten</h3><button class="mh-leeren" onclick="MeinHaus._leerenFrage()">🧹 Zimmer leer räumen</button><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._menu(false)">✕</button></div>
 <div class="mh-sl-inhalt"><div class="mh-tabs" id="mh-tabs"></div><div id="mh-panel"></div></div></div>
-<div class="mh-drehen" id="mh-drehen"><div class="mh-dialog"><span>📱</span><h3>Dreh dein Handy quer</h3><p>Dann ist dein Haus viel größer.</p><button class="mh-ja" onclick="MeinHaus._drehenZu()">Okay</button></div></div>
+<div class="mh-drehen" id="mh-drehen"><div class="mh-dialog"><span>📱</span><h3>Dreh dein Handy quer</h3><p>Dann ist deine Welt viel größer.</p><button class="mh-ja" onclick="MeinHaus._drehenZu()">Okay</button></div></div>
 <div id="mh-modal"></div>
 </div>`;
         zeichneRaeume(); zeichneZimmer(); zeichneTabs(); zeichnePanel();
@@ -5053,7 +5053,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         const art = (id) => istLaden(id) ? "laeden" : (istDraussenOrt(id) || id === "garten") ? "draussen" : "haus";
         const r = reiter || art(raum), liste = RAEUME.filter(x => art(x.id) === r);
         const tab = (id, t) => `<button class="${r === id ? "an" : ""}" onclick="MeinHaus._zimmerwahl('${id}')">${t}</button>`;
-        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-raumdialog"><div class="mh-reiter">${tab("haus", "🏠 Mein Haus")}${tab("laeden", "🏙️ Läden")}${tab("draussen", "🌳 Draußen")}</div>
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-raumdialog"><div class="mh-reiter">${tab("haus", "🏠 Zuhause")}${tab("laeden", "🏙️ Läden")}${tab("draussen", "🌳 Draußen")}</div>
 <div class="mh-zimmer">${liste.map(x => { const hat = D.raeume.includes(x.id); return `<button class="mh-zkarte ${x.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${x.id}')"><span class="mh-zicon">${x.icon}</span><b>${x.name}</b>${hat ? (x.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${x.preis} 🪙</small>`}</button>`; }).join("")}</div>
 ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙️ Straße von außen ansehen</button>` : ""}<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
     }

@@ -1957,7 +1957,7 @@
                     <div class="tv-show-footer">${footer}</div>
                 </div>`);
             if (typeof wrRenderFigureBase === "function") {
-                wrRenderFigureBase(theme, "tv-wr-figure");
+                wrRenderFigureBase(theme, "tv-wr-figure", maxW);
                 for (let i = 1; i <= Math.min(data.wrongCount || 0, maxW); i++) {
                     if (typeof wrRevealFigureStage === "function") wrRevealFigureStage(i, "tv-wr-figure");
                 }

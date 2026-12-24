@@ -229,6 +229,30 @@
 .bg-verlauf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
 .bg-verlauf span{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;color:#fff;background:var(--c,#64748b);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .bg-gross-bingo{font-size:3rem;font-weight:900;text-align:center;letter-spacing:.2em;background:linear-gradient(90deg,#ef4444,#f59e0b,#10b981,#06b6d4,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:kaPuls .6s infinite alternate}
+/* Bilderbuch-Stil: Los in Sonnengelb, Zahlen als bunte Kärtchen, markiert = volle Farbe mit Häkchen */
+.bg-bingo-btn{background:#d9363e;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+html.stil-buch .bg-bingo-btn{background:#e2474b;border:3px solid #3d2b29;border-radius:18px;box-shadow:0 5px 0 #3d2b29}
+html.stil-buch .bg-bingo-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #3d2b29}
+html.stil-buch .bg-bingo-btn:disabled{background:#d8c9b4;color:#5e4a40;text-shadow:none;opacity:1}
+html.stil-buch .bg-btn:not(.grau){background:#ffcf3f;color:#3d2b29;border:3px solid #3d2b29;box-shadow:0 4px 0 #3d2b29}
+html.stil-buch #view-bingo .bg-karte{border:3px solid #3d2b29;box-shadow:0 4px 0 #3d2b29}
+html.stil-buch .bg-kugel{border:3px solid #3d2b29;box-shadow:inset 0 -9px 0 rgba(0,0,0,.14),0 4px 0 #3d2b29;color:#3d2b29}
+html.stil-buch .bg-kugel span,html.stil-buch .bg-handkugel span{color:#3d2b29;border:2.5px solid #3d2b29;box-sizing:border-box}
+html.stil-buch .bg-handkugel{border:3px solid #3d2b29;box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 4px 0 #3d2b29}
+html.stil-buch .bg-tombola{background:#ffd658;border:3px solid #3d2b29;box-shadow:0 5px 0 #3d2b29;padding:34px 9px 12px;gap:5px}
+html.stil-buch .bg-tombola::before{color:#3d2b29;font-size:.78rem;top:9px}
+html.stil-buch .bg-tombola::after{color:#5c4420;font-size:.74rem;top:9px}
+html.stil-buch .bg-tombola .bg-zelle{background:#fff;background:color-mix(in srgb,var(--c) 24%,#fff);color:#2e1f1d;border:2.5px solid #3d2b29;box-shadow:0 2.5px 0 #3d2b29}
+html.stil-buch .bg-tombola .bg-zelle.leer{background:rgba(255,255,255,.34);border:2.5px solid transparent;box-shadow:none}
+html.stil-buch .bg-tombola .bg-zelle.an{background:var(--c);color:#fff;border-color:#3d2b29;box-shadow:none;text-shadow:1.5px 0 #3d2b29,-1.5px 0 #3d2b29,0 1.5px #3d2b29,0 -1.5px #3d2b29,1px 1px #3d2b29,-1px 1px #3d2b29,1px -1px #3d2b29,-1px -1px #3d2b29}
+html.stil-buch .bg-tombola .bg-zelle.an::after{content:"✓";inset:auto -5px -6px auto;width:16px;height:16px;border:2px solid #3d2b29;border-radius:50%;background:#fff;color:#1c7a4d;font-size:10px;line-height:12px;text-align:center;text-shadow:none;box-sizing:border-box}
+html.stil-buch .bg-feld .bg-zelle{border:3px solid #3d2b29}
+html.stil-buch .bg-feld .bg-zelle:not(.an):not(.frei){background:#fffdf6;color:#2e1f1d;box-shadow:0 3px 0 #3d2b29}
+html.stil-buch .bg-feld .bg-zelle.an{background:#ffcf3f;color:#2e1f1d;isolation:isolate}
+html.stil-buch .bg-feld .bg-zelle.an::after{inset:12%;background:#fff;border:0;z-index:-1}
+html.stil-buch .bg-feld .bg-zelle.frei{background:#3fb984;color:#fff}
+html.stil-buch .bg-zelle.tipp{outline:4px solid #7c3aed;outline-offset:1px}
+html.sb-nacht.stil-buch .bg-tombola{background:#efbf3e}
 `;
     function einbauen() {
         if (!$("view-bingo")) {
@@ -722,6 +746,12 @@ ${M.sp.map(k => `<div class="bg-karte" style="padding:10px"><div class="bg-multi
     function pause() { const d = O.data; if (!d) return; O.ref.update({ pause: !d.pause, naechsteTs: Date.now() + 1500 }).catch(() => { }); }
     function jetztZiehen() { const d = O.data; if (!d) return; O.ref.update({ naechsteTs: 0 }).catch(() => { }); }
     function istHost(d) { return !!d && O.rolle === "spieler" && d.createdBy === ich(); }
+    // Gleiches Teilen-Fenster wie im Quiz-Duell (teilen.js)
+    function teilen() {
+        const d = O.data; if (!d || !O.ref || typeof window.teilenFenster !== "function") return;
+        const code = d.code || O.ref.id, link = joinLink(code);
+        window.teilenFenster({ titel: `Einladung zu ${rufName(d.groesse)}`, link, code, text: `Spiel mit bei ${rufName(d.groesse)}! Code ${code}\n${link}` });
+    }
     function lobbyBlock(d, code) {
         const ch = (f, obj) => Object.keys(obj).map(k => `<div class="bg-chip ${String(d[f]) === k ? "an" : ""}" onclick="Bingo._lobbySet('${f}','${k}')">${obj[k]}</div>`).join("");
         return `<div class="bg-lbl">Spiel</div>${spielWahl(d, "Bingo._lobbySet")}
@@ -732,7 +762,8 @@ ${Number(d.groesse) === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOL
 ${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIELE)}</div>`}<div class="bg-grid3" style="margin-top:6px">${ch("tempo", TEMPI)}</div>
 <div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(d, "Bingo._lobbySet")}</div>
 <div class="bg-qr" style="margin-top:14px"><img alt="QR-Code" src="${qrBildUrl(joinLink(code))}">
-<div><div class="bg-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="bg-code">${e(code)}</div></div></div>
+<div><div class="bg-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="bg-code">${e(code)}</div>
+<button type="button" class="btn-secondary text-sm py-2.5 px-4" style="margin-top:4px" onclick="Bingo._teilen()">📤 Link teilen</button></div></div>
 `;
     }
     function lobbySet(f, v) { const d = O.data; if (!d || d.status !== "lobby" || !(O.rolle === "leiter" || istHost(d))) return; const u = {}; if (f === "groesse" && Number(v) !== 9) { u.bingoGroesse = Number(v); cfg.bingoGroesse = Number(v); } u[f] = (f === "art") ? v : (SCHALTER.indexOf(f) >= 0 ? (v === true || v === "1" || v === "true") : Number(v)); O.ref.update(u).catch(() => { }); cfg[f] = u[f]; merkeCfg(); }
@@ -762,6 +793,7 @@ ${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIE
             O.rundeId = "";
             return zeigeO(kopf + `<div class="bg-karte"><div class="bg-h">🎱 Deine Runde</div>
 <div class="bg-sub" style="text-align:center;margin-bottom:6px">Die anderen scannen den QR-Code oder geben den Code ein.</div>
+<div style="text-align:center"><button type="button" class="btn-secondary text-sm py-2.5 px-4" style="margin-top:2px" onclick="Bingo._teilen()">📤 Freunde einladen</button></div>
 ${lobbyBlock(d, O.ref.id)}
 ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(me.stufe || holeStufe())}</select>` : ""}
 <div class="bg-lbl">Dabei (${Object.keys(d.players).length})</div><div>${Object.keys(d.players).map(k => `<span class="bg-chip an" style="display:inline-block;margin:3px">${e(d.players[k].name)}</span>`).join("")}</div>
@@ -773,7 +805,8 @@ ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="inp
 <div class="bg-sub" style="margin:8px 0">${ARTEN[d.art].icon} ${ARTEN[d.art].titel} · ${kartenName(d.groesse)} · ${ZIELE[d.ziel]}</div>
 <div class="bg-sub" style="margin-bottom:12px">${e(ARTEN[d.art].text)}</div>
 ${d.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(me.stufe || holeStufe())}</select>` : ""}
-<div class="bg-sub" style="margin-top:12px">${ohneTV ? "Warte auf " + e(hostName) + " – gleich rollt die erste Kugel!" : "Schau auf den Fernseher – gleich rollt die erste Kugel!"}</div></div>`);
+<div class="bg-sub" style="margin-top:12px">${ohneTV ? "Warte auf " + e(hostName) + " – gleich rollt die erste Kugel!" : "Schau auf den Fernseher – gleich rollt die erste Kugel!"}</div>
+<button type="button" class="btn-secondary text-sm py-2.5 px-4" style="margin-top:14px" onclick="Bingo._teilen()">📤 Freunde einladen</button></div>`);
         }
         if (d.status === "spiel") {
             if (O.rundeId !== d.rundeId) {
@@ -924,7 +957,7 @@ ${aufgaben}${verlauf}
         _multi: multiStart, _multiSpieler: multiSpieler, _tippM: tippM, _bingoM: bingoM,
         _multiPause: () => { if (M) { M.pause = !M.pause; M.naechste = Date.now() + 1500; toast(M.pause ? "⏸ Pause" : "▶️ Weiter"); } },
         _multiJetzt: () => { if (M) { M.naechste = 0; M.pause = false; } },
-        _solo: solo, _startLokal: startLokal, _erstelle: erstelle, _code: (c) => beitreten(c || ($("bingo-code-in") || {}).value), _verlassen: verlassen,
+        _solo: solo, _startLokal: startLokal, _erstelle: erstelle, _code: (c) => beitreten(c || ($("bingo-code-in") || {}).value), _verlassen: verlassen, _teilen: teilen,
         _tipp: tipp, _tippZeigen: tippZeigen, _bingo: bingoRufen, _starten: starten, _pause: pause, _jetzt: jetztZiehen,
         _beenden: () => { if (O.data) beenden(O.data); }, _nochmal: nochmal, _lobbySet: lobbySet, _leitung: leitungFortsetzen,
         _test: { neueKarte, darfMarkieren, hatBingo, volleReihen, K: () => K, G: () => G, S: () => S }

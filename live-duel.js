@@ -1088,6 +1088,23 @@
             return !!(document.getElementById("live-duel-alters-modus") || {}).checked;
         }
 
+        // Neue Frage: Karte ganz oben ins Bild holen (nur einmal je Frage, danach darf man frei scrollen)
+        let _ldObenKey = "";
+        function ldFrageNachOben(data) {
+            const key = ldRundenKey(data);
+            if (_ldObenKey === key) return;
+            _ldObenKey = key;
+            const hin = () => {
+                const k = document.getElementById("dx-frage");
+                if (!k) return;
+                const r = k.getBoundingClientRect(), oben = r.top + window.scrollY, kopf = document.querySelector(".app-header");
+                const fest = kopf && /fixed|sticky/.test(getComputedStyle(kopf).position) ? kopf.offsetHeight : 0;
+                // passt die Karte ganz oben auf die Seite, dort anfangen – sonst direkt an der Karte
+                window.scrollTo(0, oben + r.height <= window.innerHeight ? 0 : Math.max(0, oben - fest - 10));
+            };
+            try { hin(); requestAnimationFrame(hin); } catch (e) { }
+        }
+
         function renderLiveDuelQuizPlay(data, wahl) {
             const q = ldFrageFuer(data, activePlayerKey), ziel = document.getElementById("live-duel-play-content");
             if (!q || !Array.isArray(q.answers)) {
@@ -1095,6 +1112,7 @@
                 return;
             }
             ziel.innerHTML = DX.frage(data, q, wahl == null ? null : wahl);
+            ldFrageNachOben(data);
             if (wahl == null) liveDuelInputLockUntil = Date.now() + 450;
         }
 
@@ -1356,9 +1374,9 @@
             const scoresHtml = Object.keys(data.players).filter(k => data.players[k] && !data.players[k].pending).sort().map(k => {
                 const p = data.players[k];
                 const active = k === key && !data.roundOver;
-                return `<div class="flex-shrink-0 px-3 py-2 rounded-xl border text-center ${active ? 'bg-sky-500/25 border-sky-400 ring-2 ring-sky-300 animate-pulse' : 'bg-white/5 border-white/5 opacity-60'}">
-                    <div class="${active ? 'text-base' : 'text-xs'} font-black text-white whitespace-nowrap">${esc(p.name)}${active ? " · dran" : ""}</div>
-                    <div class="text-sm font-black text-sky-300">${p.score || 0} Pkt.</div>
+                return `<div class="flex-shrink-0 px-3 py-2 rounded-xl border text-center ${active ? 'border-sky-400 ring-2 ring-sky-300' : 'bg-white/5 border-white/5 opacity-60'}"${active ? ' style="background:#0369a1"' : ''}>
+                    <div class="${active ? 'text-base' : 'text-xs text-white'} font-black whitespace-nowrap"${active ? ' style="color:#fff"' : ''}>${esc(p.name)}${active ? " · dran" : ""}</div>
+                    <div class="text-sm font-black ${active ? "" : "text-sky-300"}"${active ? ' style="color:#fff"' : ""}>${p.score || 0} Pkt.</div>
                 </div>`;
             }).join("");
 
@@ -1399,7 +1417,7 @@
                     ${(data.currentRound === 1 && !data.roundOver) ? `<p class="text-[11px] text-gray-500 text-center">Regel: Buchstabe tippen oder das ganze Wort wagen. Wer dran ist, sieht „dran“.</p>` : ""}
                     <div class="flex justify-center gap-2 overflow-x-auto py-1">${scoresHtml}</div>
                     <div class="glass-card p-4 flex items-center justify-center">
-                        <div id="live-duel-wr-figure" class="w-32 h-36"></div>
+                        <div id="live-duel-wr-figure" style="width:172px;height:189px;margin:-6px 0"></div>
                     </div>
                     <div class="flex flex-wrap justify-center gap-1.5">${wordHtml}</div>
                     ${banner}
@@ -1409,7 +1427,7 @@
                     ${continueBtn}
                 </div>`;
 
-            wrRenderFigureBase(data.theme, "live-duel-wr-figure");
+            wrRenderFigureBase(data.theme, "live-duel-wr-figure", maxWrongForCounter);
             const maxW = typeof wrMaxWrong === "function" ? wrMaxWrong(data.wordMode) : 7;
             for (let i = 1; i <= Math.min(data.wrongCount || 0, maxW); i++) wrRevealFigureStage(i, "live-duel-wr-figure");
 

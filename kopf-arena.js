@@ -770,6 +770,12 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         await O.ref.update(u);
     }
     function istHost(d) { return !!d && O.rolle === "spieler" && d.createdBy === ich(); }
+    // Gleiches Teilen-Fenster wie im Quiz-Duell (teilen.js)
+    function teilen() {
+        const d = O.data; if (!d || !O.ref || typeof window.teilenFenster !== "function") return;
+        const code = d.code || O.ref.id, link = joinLink(code);
+        window.teilenFenster({ titel: `Einladung zur Kopfrechen-Arena`, link, code, text: `Rechne mit in der Kopfrechen-Arena! Code ${code}\n${link}` });
+    }
     function lobbyBlock(d, code) {
         const link = joinLink(code);
         return `<div class="ka-lbl">Spielart</div><div class="ka-grid3">${Object.keys(MODI).map(k => `<div class="ka-chip ${d.modus === k ? "an" : ""}" onclick="KopfArena._lobbySet('modus','${k}')">${MODI[k].icon} ${MODI[k].titel}</div>`).join("")}</div>
@@ -777,7 +783,8 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
 ${MODI[d.modus].zeit ? `<div class="ka-grid3">${[30, 60, 90].map(z => `<div class="ka-chip ${d.sek === z ? "an" : ""}" onclick="KopfArena._lobbySet('sek',${z})">${z} s</div>`).join("")}</div>` : ""}
 <div class="ka-grid2" style="margin-top:8px">${[[1, "1 Runde"], [3, "Best of 3"]].map(([z, t]) => `<div class="ka-chip ${d.runden === z ? "an" : ""}" onclick="KopfArena._lobbySet('runden',${z})">${t}</div>`).join("")}</div>
 <div class="ka-qr" style="margin-top:14px"><img alt="QR-Code" src="${qrBildUrl(link)}">
-<div><div class="ka-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="ka-code">${e(code)}</div></div></div>
+<div><div class="ka-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="ka-code">${e(code)}</div>
+<button type="button" class="btn-secondary text-sm py-2.5 px-4" style="margin-top:4px" onclick="KopfArena._teilen()">📤 Link teilen</button></div></div>
 `;
     }
     function setModusLobby(f, v) { const d = O.data; if (!d || d.status !== "lobby" || !(O.rolle === "leiter" || istHost(d))) return; const u = {}; u[f] = v; O.ref.update(u).catch(() => { }); cfg[f] = v; merkeCfg(); }
@@ -816,7 +823,8 @@ ${lobbyBlock(d, O.ref.id)}
 <div class="ka-sub" style="margin:8px 0">${MODI[d.modus].icon} ${MODI[d.modus].titel}${MODI[d.modus].zeit ? " · " + d.sek + " s" : ""}${d.runden > 1 ? " · Best of " + d.runden : ""}</div>
 <div class="ka-sub" style="margin-bottom:12px">${e(MODI[d.modus].text)}</div>
 <div class="ka-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="KopfArena._stufeNehmen(this.value)">${optionen(me.stufe || holeStufe())}</select>
-<div class="ka-sub" style="margin-top:12px">${ohneTV ? "Warte auf " + e(hostName) + " – gleich geht's los!" : "Schau auf den Bildschirm der Spielleitung – gleich geht's los!"}</div></div>`);
+<div class="ka-sub" style="margin-top:12px">${ohneTV ? "Warte auf " + e(hostName) + " – gleich geht's los!" : "Schau auf den Bildschirm der Spielleitung – gleich geht's los!"}</div>
+<button type="button" class="btn-secondary text-sm py-2.5 px-4" style="margin-top:14px" onclick="KopfArena._teilen()">📤 Freunde einladen</button></div>`);
         }
         if (d.status === "spiel") {
             if (me.spaet === d.rundeId) return zeigeO(kopf + `<div class="ka-karte" style="text-align:center;padding:30px"><div style="font-size:3rem">⏳</div><div class="ka-h">Gleich bist du dran!</div><div class="ka-sub">Die Runde läuft schon – in der nächsten rechnest du mit.</div></div>`);
@@ -982,7 +990,7 @@ ${d.modus === "buzzer" ? `<div class="ka-buzz" id="ka-buzz-text">${buzzText}</di
         _reihum: reihumStart, _reihumSpieler: reihumSpieler, _rhLos: reihumLos, _rhWeiter: reihumWeiter,
         _rhRunde: () => { RH.runde++; RH.idx = 0; RH.erg = {}; reihumUebergabe(); },
         _rhStufe: (k, id) => { try { localStorage.setItem("kaStufe:" + k, id); } catch (x) { } },
-        _erstelle: erstelle, _code: (c) => beitreten(c || ($("ka-code-in") || {}).value), _verlassen: verlassen,
+        _erstelle: erstelle, _code: (c) => beitreten(c || ($("ka-code-in") || {}).value), _verlassen: verlassen, _teilen: teilen,
         _rundeStarten: rundeStarten, _nochmal: nochmal, _lobbySet: setModusLobby, _leitung: leitungFortsetzen,
         _test: { rundenPunkte, gen, stufen, R: () => R, S: () => S }
     };

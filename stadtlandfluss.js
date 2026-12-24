@@ -1123,7 +1123,8 @@ ${lobbyBlock(d, O.ref.id)}
 <div class="slf-sub">${ohneTV ? "Warte auf " + e(hostName) + " – gleich dreht sich das Glücksrad …" : "Schau auf den Bildschirm der Spielleitung – gleich dreht sich das Glücksrad …"}</div>
 ${me.team && TEAMS[me.team] ? `<div class="slf-h" style="color:${TEAMS[me.team].farbe};margin-top:10px">${TEAMS[me.team].icon} Du bist in ${TEAMS[me.team].name}</div>` : ""}
 <div style="margin-top:14px">${Object.keys(d.players).map(k => `<span class="slf-chip an" style="display:inline-block;margin:3px">${d.players[k].team && TEAMS[d.players[k].team] ? TEAMS[d.players[k].team].icon + " " : ""}${hIcon(d.players[k].hilfe)}${e(d.players[k].name)}</span>`).join("")}</div>
-<div class="slf-lbl">Meine Hilfe</div><div class="slf-grid3" style="grid-template-columns:repeat(4,1fr)">${HILFE_REIHE.map(h => `<div class="slf-chip ${hilfeArt(me.hilfe) === h ? "an" : ""}" onclick="SLF._hilfeOnline('${h}')">${HILFE[h].icon}<br><small>${HILFE[h].name}</small></div>`).join("")}</div></div>`);
+<div class="slf-lbl">Meine Hilfe</div><div class="slf-grid3" style="grid-template-columns:repeat(4,1fr)">${HILFE_REIHE.map(h => `<div class="slf-chip ${hilfeArt(me.hilfe) === h ? "an" : ""}" onclick="SLF._hilfeOnline('${h}')">${HILFE[h].icon}<br><small>${HILFE[h].name}</small></div>`).join("")}</div>
+<button type="button" class="btn-secondary text-sm py-2.5 px-4" style="margin-top:14px" onclick="SLF._teilen('${e(d.code || O.ref.id)}')">📤 Freunde einladen</button></div>`);
         }
         if (d.status === "schreiben") {
             const schl = d.runde + d.buchstabe;

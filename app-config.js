@@ -2933,7 +2933,9 @@ const geladen = _questionCounts[key] || 0;
         }
 
         function getActiveInviteCode() {
-            const fromLobby = (document.getElementById("live-duel-lobby-code") || {}).innerText || "";
+            // Der Code bleibt nach dem Spiel im HTML stehen – nur gültig, solange der Warteraum offen ist
+            const raum = document.getElementById("view-live-duel-lobby");
+            const fromLobby = raum && !raum.classList.contains("hidden") ? (document.getElementById("live-duel-lobby-code") || {}).textContent || "" : "";
             const fromTV = window._activeTVCode || "";
             const raw = (fromLobby || fromTV).trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
             return raw.length >= 4 ? raw.slice(0, 4) : "";

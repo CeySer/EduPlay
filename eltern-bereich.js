@@ -653,6 +653,11 @@
 #eb-modal .eb-sheet{background:#17183a;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;color:#eef0ff}
 #eb-modal .eb-opt{display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}
 #eb-modal .eb-opt.eb-on{border-color:#6366f1;background:rgba(99,102,241,.16)}#eb-modal .eb-opt b.eb-i{font-size:24px}
+#eb-modal .eb-gruppe{display:block;cursor:default}#eb-modal .eb-gkopf{display:flex;gap:12px;align-items:center}
+#eb-modal .eb-faecher{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#eb-modal .eb-faecher button{border:2px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-weight:800;font-size:14px;padding:10px 4px;cursor:pointer}
+#eb-modal .eb-faecher button i{display:block;font-style:normal;font-size:22px;line-height:1.3}
+#eb-modal .eb-faecher button.eb-on{background:#ffcf3f;border-color:#ffcf3f;color:#3d2b29}
 #eb-modal .eb-steps{display:flex;gap:6px;margin:8px 0 12px}#eb-modal .eb-steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.12)}#eb-modal .eb-steps i.eb-on{background:#f59e0b}
 #eb-modal .eb-seg{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 6px}#eb-modal .eb-seg button{border:1px solid rgba(255,255,255,.12);background:transparent;color:#9aa0c3;border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;cursor:pointer}
 #eb-modal .eb-seg button.eb-on{background:#fff;color:#111}
@@ -981,11 +986,10 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         ['lern', '🎓', 'Kurse', 'ganzer Kurs oder einzelne Lektionen daraus'],
         ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
         ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
-        ['raetsel', '🧩', 'Mathe-Rätsel', 'Prozent, Dreisatz, Brüche, Zahlenmauer & mehr (Kl. 1–10)'],
-        ['vraetsel', '🇬🇧', 'Englisch-Rätsel', 'Englisch: Buchstaben-Salat, Kreuzworträtsel & mehr (Kl. 1–10)'],
-        ['draetsel', '📖', 'Deutsch-Rätsel', 'Silben, Verben, Kommas, das/dass, Satzglieder & mehr (Kl. 1–10)'],
         ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
+    // Rätsel stehen als eine Karte ganz oben: [Auswahl, Fach, Symbol, Name]
+    const WIZ_RAETSEL = [['raetsel', 'mathe', '🔢', 'Mathe'], ['draetsel', 'de', '📖', 'Deutsch'], ['vraetsel', 'en', '🇬🇧', 'Englisch']];
     const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel';
     const SR_ART = { plus: '➕ Plus', minus: '➖ Minus', mal: '✖️ Mal', geteilt: '➗ Geteilt' };
     const SR_STUFE = { 3: 'Klasse 3', 4: 'Klasse 4', 5: 'Klasse 5+' };
@@ -1137,7 +1141,10 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         const multi = istMulti(w.typ);
         let body = '';
         if (w.schritt === 1) {
-            body = WIZ_TYPEN.map(t => `<div class="eb-opt ${(t[0] === 'vraetsel' ? (w.typ === 'raetsel' && w.rrFach === 'en') : t[0] === 'draetsel' ? (w.typ === 'raetsel' && w.rrFach === 'de') : t[0] === 'raetsel' ? (w.typ === 'raetsel' && (w.rrFach || 'mathe') === 'mathe') : w.typ === t[0]) ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
+            const istR = w.typ === 'raetsel', rf = w.rrFach || 'mathe';
+            body = `<div class="eb-opt eb-gruppe ${istR ? 'eb-on' : ''}"><div class="eb-gkopf"><b class="eb-i">🧩</b><div><b>Rätsel</b><div class="eb-sub" style="margin:0">Fach antippen (Klasse 1–10)</div></div></div><div class="eb-faecher">` +
+                WIZ_RAETSEL.map(t => `<button type="button" class="${istR && rf === t[1] ? 'eb-on' : ''}" aria-pressed="${istR && rf === t[1]}" onclick="ebWiz('typ','${t[0]}')"><i>${t[2]}</i>${t[3]}</button>`).join('') + `</div></div>` +
+                WIZ_TYPEN.map(t => `<div class="eb-opt ${w.typ === t[0] ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
         } else if (w.schritt === 2) {
             body = `<div class="eb-sub" style="margin-top:0">${multi ? 'Mehrere möglich.' : 'Ein Kind – Themen und Lektionen richten sich nach der Klasse.'}</div>` +
                 ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')">${ava(k, d[k])}<div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');

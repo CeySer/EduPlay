@@ -1580,8 +1580,8 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         return h;
     }
     const CREME = { rosa: ["Erdbeer-Creme", "#f6aec7"], schoko: ["Schoko", "#8a5530"], vanille: ["Vanille", "#fff3d6"], blau: ["Himmelblau", "#9fd8f7"], minze: ["Minze", "#a3dccb"], lila: ["Lavendel", "#c9b3f0"], zitrone: ["Zitrone", "#ffe680"], karamell: ["Karamell", "#d9a86c"] };
-    function bildTorte([n, c, d]) {
-        const f = CREME[c][1], dunkel = c === "schoko" ? "#5a3420" : "#fff", stock = +n || 1;
+    function bildTorte([n, c, d], Z) {
+        const f = Z && Z.teig ? "#e8b96a" : CREME[c][1], dunkel = Z && Z.teig ? "#d39a48" : c === "schoko" ? "#5a3420" : "#fff", stock = +n || 1;
         let h = `<ellipse cx="60" cy="98" rx="58" ry="8" fill="#e6f4fb" ${S3}/>`, top = 96;
         const breit = [104, 78, 54];
         for (let i = 0; i < stock; i++) {
@@ -3210,7 +3210,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
                 { id: "bad", icon: "🫧", name: "Handbad", art: "rub", p: HAND_P, r: 15, tool: "🧼", tipp: "Wasch die Hand mit dem Finger sauber!", fertig: "Schön sauber! ✨", ton: "plitsch" },
                 { id: "feile", icon: "📏", name: "Feilen", art: "feile", tool: `<svg viewBox="0 0 60 26" width="58"><rect x="2" y="6" width="56" height="14" rx="7" fill="#ef8fb0" stroke="#3d2b29" stroke-width="3"/><path d="M12 10 v6 M20 10 v6 M28 10 v6 M36 10 v6 M44 10 v6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`, tipp: "Rubbel über jeden Nagel, bis er schön kurz ist!", fertig: "Alle Nägel sind glatt! 👌", ton: "feile" },
                 { id: "lack", icon: "💅", name: "Lack", art: "nagel", reihen: [0], tipp: "Such eine Farbe aus und tippe die Nägel an. Jeder Nagel darf anders sein!" },
-                { id: "trocken", icon: "💡", name: "Trocknen", art: "lampe", tipp: "Der Lack ist noch nass. Schalte die Lampe an!" },
+                { id: "trocken", icon: "💡", name: "Trocknen", art: "lampe", tipp: "Der Lack ist noch nass. Schalte die Lampe an!", fertig: "Trocken und glänzend! ✨" },
                 { id: "muster", icon: "✨", name: "Muster", art: "nagel", reihen: [1], tipp: "Muster aussuchen und Nägel antippen." },
                 { id: "sticker", icon: "⭐", name: "Sticker", art: "nagel", reihen: [2], tipp: "Sticker aussuchen und Nägel antippen." }
             ]
@@ -3225,7 +3225,9 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         }
     };
     let ST = null;
-    const stFertigP = (id) => { const s = STUDIO[ST.typ].schritte.find(x => x.id === id); return s && s.p ? ST.punkte[id].length >= s.p.length : !!ST.fertig[id]; };
+    const stP = (s) => typeof s.p === "function" ? s.p() : s.p || MAL_P;
+    const stVb = (S) => typeof S.vb === "function" ? S.vb() : S.vb;
+    const stFertigP = (id) => { const s = STUDIO[ST.typ].schritte.find(x => x.id === id); return !!s && (!!ST.fertig[id] || s.art === "rub" && ST.punkte[id].length >= stP(s).length); };
     function studioCss() {
         if ($("mh-studio-css")) return;
         const st = document.createElement("style"); st.id = "mh-studio-css";
@@ -3242,6 +3244,11 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 #mh-modal .st-auftrag{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px dashed #3d2b29;border-radius:14px;padding:3px 8px;margin-bottom:6px;font-weight:900;font-size:.8rem;color:#3d2b29;text-align:left}
 #mh-modal .st-auftrag svg{width:58px;height:54px;flex-shrink:0}#mh-modal .st-auftrag button{margin-left:auto;border:0;background:none;font-size:1.3rem;cursor:pointer}
 #mh-modal .sl-schritte.vier{grid-template-columns:repeat(4,minmax(0,1fr))}@media (orientation:portrait){#mh-modal .mh-studio .sl-schritte:not(.vier){grid-template-columns:repeat(3,minmax(0,1fr))}}
+#mh-modal .st-bild.ofen::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,rgba(255,120,30,.8),rgba(255,180,60,.35));animation:st-uv 2.3s ease forwards}
+#mh-modal .st-bild.fahrt .st-auto{animation:st-fahrt 2.6s ease-in-out}@keyframes st-fahrt{0%,8%,16%,24%,32%{transform:translate(0,0)}4%,12%,20%,28%{transform:translate(-2px,1.500px) rotate(-.6deg)}38%{transform:translate(-8px,0)}62%{transform:translate(260px,0)}62.1%{transform:translate(-260px,0)}90%{transform:translate(5px,0)}100%{transform:translate(0,0)}}
+#mh-modal .st-fieber{stroke-dasharray:34;animation:st-fieber 1.6s ease-out forwards}@keyframes st-fieber{from{stroke-dashoffset:34}to{stroke-dashoffset:0}}
+#mh-modal .st-loeffel{animation:st-loeffel 1.4s ease-in-out}@keyframes st-loeffel{0%{transform:translate(40px,-20px)}50%,75%{transform:translate(0,0)}100%{transform:translate(40px,-20px);opacity:0}}
+#mh-modal .mh-puls-herz{transform-box:fill-box;transform-origin:center;animation:st-herz .8s ease-in-out infinite}@keyframes st-herz{0%,100%{transform:scale(.85)}30%{transform:scale(1.15)}}
 @media (max-height:520px) and (orientation:landscape){#view-haus .mh-dialog.mh-studio{max-width:780px;grid-template-columns:minmax(0,46%) minmax(0,1fr);padding:10px 12px}#mh-modal .st-bild{height:calc(100dvh - 122px);min-height:150px}#mh-modal .mh-studio .mh-bastel-knoepfe{display:flex;gap:8px}#mh-modal .mh-studio .mh-bastel-knoepfe button{margin-top:4px}#mh-modal .mh-studio h3{display:none}#mh-modal .mh-studio .sl-schritte button{padding:3px 2px;font-size:.64rem}#mh-modal .mh-studio .sl-schritte button b{font-size:1.05rem}}`;
         document.head.appendChild(st);
     }
@@ -3251,16 +3258,20 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         D.bestellungen = D.bestellungen || {};
         if (!frei && !D.bestellungen[bk]) D.bestellungen[bk] = neueBestellung(typ);
         const v = typ === "h" ? [rnd(["weiss", "braun", "gold", "grau"]), "wuschel", "keine", "keine"]
-            : typ === "n" ? [Array(5).fill("natur"), Array(5).fill("uni"), Array(5).fill("keine")] : ["schmetterling", "lila", "keine"];
-        const S = STUDIO[typ];
-        ST = { typ, bk, v, b: frei ? null : D.bestellungen[bk], schritt: S.schritte[0].id, fertig: {}, punkte: {}, lang: [9, 9, 9, 9, 9], pinsel: { lack: "rot", muster: "punkte", sticker: "stern" }, vorlage: P };
+            : typ === "n" ? [Array(5).fill("natur"), Array(5).fill("uni"), Array(5).fill("keine")] : typ === "m" ? ["schmetterling", "lila", "keine"] : P.start.slice();
+        const S = STUDIO[typ], soll0 = !frei && produktTeile(D.bestellungen[bk].code)[1];
+        if (typ === "v") { v[0] = soll0 ? soll0[0] : rnd(AUTO_MODELL); v[3] = v[4] = "keine"; }
+        if (typ === "i") { const q = produktTeile((D.bestellungen[bk] = D.bestellungen[bk] || neueBestellung("i")).code)[1]; v[0] = q[0]; v[1] = q[1]; }
+        if (typ === "t") v[2] = "keine";
+        ST = { typ, bk, v, b: frei ? null : D.bestellungen[bk], schritt: S.schritte[0].id, fertig: {}, punkte: {}, lang: [9, 9, 9, 9, 9], pinsel: { lack: "rot", muster: "punkte", sticker: "stern" }, vorlage: P, fall: rnd(TIER_FALL) };
+        if (typ === "i") ST.b = D.bestellungen[bk];
         S.schritte.forEach(s => { ST.punkte[s.id] = []; });
         if (typ === "h" && ST.b) { const soll = produktTeile(ST.b.code)[1]; if (soll[0] === v[0]) v[0] = v[0] === "braun" ? "weiss" : "braun"; if (soll[1] === "wuschel") v[1] = "kurz"; }
         studioZeichnen();
     }
     const studioCode = () => ST.typ + ":" + ST.v.map(x => Array.isArray(x) ? x.join("+") : x).join(":");
     function studioBildSvg() {
-        const { typ, v, punkte: Q } = ST, vb = STUDIO[typ].vb;
+        const { typ, v, punkte: Q } = ST, vb = stVb(STUDIO[typ]);
         let h = "";
         const blase = ([x, y], i) => `<circle cx="${x}" cy="${y}" r="${10 + (i % 3) * 2}" fill="#fff" stroke="#bcd9ee" stroke-width="2"/><circle cx="${x - 3}" cy="${y - 4}" r="2.500" fill="#dff1fb"/>`;
         const tropfen = ([x, y]) => `<path d="M${x} ${y - 6} q-5 7 0 10 q5 -3 0 -10Z" fill="#7cc8f5" ${S3} stroke-width="1.500"/>`;
@@ -3276,7 +3287,8 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
             h = bildNaegel(v, { lang: ST.lang });
             HAND_P.forEach((p, i) => { if (!Q.bad.includes(i) && i % 2 === 0) h += `<path d="M${p[0] - 6} ${p[1]} q3 -6 7 -3 q6 1 4 5 q-5 5 -11 -2Z" fill="#7a5a40" opacity=".6"/>`; else if (Q.bad.includes(i) && !ST.fertig.bad) h += blase(p, i).replace(/r="1[024]"/, 'r="7"'); });
             if (ST.nass) h += NAGEL_P.map(([x, y]) => `<circle cx="${x + 3}" cy="${y - 3}" r="2" fill="#fff"/>`).join("");
-        } else {
+        } else if (typ !== "m") h = studioBildNeu(typ);
+        else {
             const alles = ST.fertig.malen;
             h = bildSchminke(v, { mal: alles ? null : Q.malen.map(i => MAL_P[i]) });
             GESICHT_P.forEach((p, i) => { if (!Q.putzen.includes(i)) h += `<path d="M${p[0] - 7} ${p[1]} q2 -7 8 -5 q8 0 6 6 q-6 6 -14 -1Z" fill="#6b3f2a" opacity=".8"/>`; });
@@ -3292,8 +3304,8 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
     }
     function studioAnteil(s) {
         if (ST.fertig[s.id]) return 1;
-        if (s.art === "rub") return ST.punkte[s.id].length / s.p.length;
-        if (s.art === "malen") return Math.min(1, ST.punkte.malen.length / (MAL_P.length * 0.85));
+        if (s.art === "rub") return ST.punkte[s.id].length / stP(s).length;
+        if (s.art === "malen") return Math.min(1, ST.punkte[s.id].length / (stP(s).length * (s.anteil || 0.85)));
         if (s.art === "feile") return 1 - ST.lang.reduce((a, x) => a + x, 0) / 45;
         return 0;
     }
@@ -3306,11 +3318,12 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
     let studioTonT = 0;
     function studioTon(art) {
         const t = Date.now(); if (t - studioTonT < 130) return; studioTonT = t;
-        if (art === "plitsch") klang2("plitsch"); else if (art === "wind") { if (t % 3 === 0 || !studioTon.w || t - studioTon.w > 900) { studioTon.w = t; klang2("foehn"); } } else if (art === "feile") klang2("rascheln"); else klang("ploppEins");
+        if (art === "plitsch") klang2("plitsch"); else if (art === "wind") { if (t % 3 === 0 || !studioTon.w || t - studioTon.w > 900) { studioTon.w = t; klang2("foehn"); } } else if (art === "feile" || art === "spray") klang2("rascheln"); else if (art === "klong") klang2("klong"); else if (art === "herz") { klang2("plumps"); setTimeout(() => klang2("plumps"), 220); } else klang("ploppEins");
     }
     function studioGesperrt(s) {   // Reihenfolge: erst der Schritt davor
-        if (s.nach && !stFertigP(s.nach) && !ST.fertig[s.nach]) return STUDIO[ST.typ].schritte.find(x => x.id === s.nach);
+        if (s.nach && !stFertigP(s.nach)) return STUDIO[ST.typ].schritte.find(x => x.id === s.nach);
         if (ST.typ === "n" && s.id === "trocken" && !ST.v[0].some(x => x !== "natur")) return STUDIO.n.schritte[2];
+        if (s.id === "motor" && !ST.fertig.reifen) return STUDIO.v.schritte[2];
         return null;
     }
     function studioSchrittFertig(s) {
@@ -3318,6 +3331,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         ST.fertig[s.id] = 1; klang("tada"); studioZeichnen();
         studioSagt(s.fertig || "Super! ✨", true);
         if (ST.typ === "h") setTimeout(() => klang2("wuff"), 500);
+        if (ST.typ === "i") setTimeout(() => klang2({ hund: "wuff", katze: "miau", hase: "quietsch" }[ST.v[0]]), 500);
     }
     function studioFinger(ev, neu) {
         const box = document.querySelector("#mh-modal .st-bild"), svg = box && box.querySelector("svg.st-svg"), S = STUDIO[ST.typ], s = S.schritte.find(x => x.id === ST.schritt);
@@ -3326,7 +3340,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()), r = box.getBoundingClientRect();
         if (s.art === "nagel" || s.art === "lampe") {
             if (!neu) return;
-            if (s.art === "lampe") return studioLampe();
+            if (s.art === "lampe") return studioLampe(s);
             let i = -1, bd = 14; NAGEL_P.forEach(([x, y], j) => { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; i = j; } });
             if (i < 0) return;
             const ri = s.reihen[0], w = ST.pinsel[s.id];
@@ -3336,6 +3350,16 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
             klang("ploppEins"); studioBild();
             if (ri === 0 && ST.v[0].every(x => x !== "natur") && !ST.fertig.lack) studioSchrittFertig(Object.assign({}, s, { fertig: "Wunderschön! Jetzt trocknen. 💡" }));
             else if (ri && !ST.fertig[s.id]) { ST.fertig[s.id] = 1; const kn = document.querySelector(`#mh-modal [data-s="${s.id}"]`); if (kn) kn.classList.add("ok"); }
+            return;
+        }
+        if (s.art === "stueck") {
+            if (!neu || ST.fertig[s.id]) return;
+            const vor = studioGesperrt(s); if (vor) { studioSagt(`Erst: ${vor.icon} ${vor.name}!`); sfx("tap"); return; }
+            const Q = ST.punkte[s.id], l = stP(s); let i = -1, bd = s.r; l.forEach(([x, y], j) => { const d = Math.hypot(p.x - x, p.y - y); if (!Q.includes(j) && d < bd) { bd = d; i = j; } });
+            if (i < 0) return;
+            Q.push(i); studioTon(s.ton); if (ST.typ === "i") klang2("quietsch"); studioBild();
+            if (Q.length >= l.length) studioSchrittFertig(s);
+            else studioSagt(ST.typ === "v" ? (i < 2 ? "Alter Reifen ab! Nochmal tippen 🔧" : "Der sitzt! 🛞") : ST.typ === "i" ? pick2(["Gut gemacht! 👍", "Ganz tapfer! 💛"]) : "Super!");
             return;
         }
         if (!["rub", "malen", "feile"].includes(s.art)) return;
@@ -3348,18 +3372,20 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
         if (s.art === "feile") {
             NAGEL_P.forEach(([x, y], i) => { if (Math.hypot(p.x - x, p.y - y) < 13 && ST.lang[i] > 0) { ST.lang[i] = Math.max(0, ST.lang[i] - 0.9); neuP = true; } });
         } else {
-            const liste = s.art === "malen" ? MAL_P : s.p, rad = s.art === "malen" ? 13 : s.r, Q = ST.punkte[s.id];
+            const liste = stP(s), rad = s.art === "malen" ? (ST.typ === "t" ? 16 : 13) : s.r, Q = ST.punkte[s.id];
             liste.forEach(([x, y], i) => { if (!Q.includes(i) && Math.hypot(p.x - x, p.y - y) < rad) { Q.push(i); neuP = true; } });
         }
         if (!neuP) return;
         studioTon(s.ton); studioBild();
         if (studioAnteil(s) >= 0.999) studioSchrittFertig(s);
     }
-    function studioLampe() {
-        const vor = studioGesperrt({ id: "trocken" }); if (vor) { studioSagt(`Erst: ${vor.icon} ${vor.name}!`); sfx("tap"); return; }
-        if (ST.fertig.trocken || ST.lampe) return;
-        const b = document.querySelector("#mh-modal .st-bild"), ich = ST; ST.lampe = true; b.classList.add("uv"); klang("summen");
-        setTimeout(() => { ich.lampe = false; ich.nass = false; if (ST !== ich || !document.querySelector("#mh-modal .st-bild")) return; b.classList.remove("uv"); studioSchrittFertig(Object.assign({}, STUDIO.n.schritte[3], { fertig: "Trocken und glänzend! ✨" })); }, 1800);
+    function studioLampe(s) {
+        const vor = studioGesperrt(s); if (vor) { studioSagt(`Erst: ${vor.icon} ${vor.name}!`); sfx("tap"); return; }
+        if (ST.fertig[s.id] || ST.lampe) return;
+        const b = document.querySelector("#mh-modal .st-bild"), ich = ST, cls = s.cls || "uv"; ST.lampe = true; b.classList.add(cls); studioBild();
+        if (s.ton === "motor") motorTon(); else if (["tick", "blubb"].includes(s.ton)) klang2(s.ton); else klang(s.ton || "summen");
+        document.querySelectorAll("#mh-modal [data-lampe],#mh-modal [data-s]").forEach(x => { x.disabled = true; });
+        setTimeout(() => { ich.lampe = false; if (s.id === "trocken") ich.nass = false; if (ST !== ich || !document.querySelector("#mh-modal .st-bild")) return; b.classList.remove(cls); studioSchrittFertig(s); }, s.ms || 1800);
     }
     function studioZeichnen(scroll) {
         const S = STUDIO[ST.typ], P = ST.vorlage, l = aktLaden(), si = S.schritte.findIndex(x => x.id === ST.schritt), s = S.schritte[si], b = ST.b;
@@ -3367,11 +3393,11 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
             return `<div class="mh-bastelreihe"><b>${titel}</b><div>${Object.entries(liste).map(([id, [name, farbe]]) => `<button class="mh-chip${an === id ? " an" : ""}" data-r="${ri}" data-v="${id}">${farbe ? `<i style="background:${farbe}"></i>` : ""}${name}</button>`).join("")}</div></div>`; };
         const rubbel = ["rub", "malen", "feile"].includes(s.art), weiter = S.schritte[si + 1];
         const inhalt = (s.tipp ? `<p class="sl-tipp">${s.tipp}</p>` : "") + (rubbel ? `<div class="st-balken"><i style="width:${Math.round(studioAnteil(s) * 100)}%"></i></div>` : "")
-            + (s.art === "lampe" && !ST.fertig.trocken ? `<div class="sl-gross"><button data-lampe="1">💡 Lampe an</button></div>` : "") + (s.reihen || []).map(reihe).join("")
+            + (s.art === "lampe" && !ST.fertig[s.id] ? `<div class="sl-gross"><button data-lampe="1">${s.knopf || "💡 Lampe an"}</button></div>` : "") + (s.reihen || []).filter(ri => !(b && s.festeReihe === ri) && !(ST.typ === "t" && ri === 0 && ST.fertig.backen)).map(reihe).join("")
             + (weiter && (ST.fertig[s.id] || s.art === "wahl" || (s.art === "nagel" && s.id !== "lack")) ? `<button class="st-weiter" data-weiter="${weiter.id}">Weiter: ${weiter.icon} ${weiter.name}</button>` : "");
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel mh-studio"><div class="mh-bastel-links"><div class="st-bild" style="--sth:${l.hell}">${rubbel && !studioAnteil(s) ? '<div class="st-hand">👆</div>' : ""}</div><h3>${P.titel}</h3></div>
-<div class="mh-bastel-rechts"><div class="mh-modus"><button class="${b ? "an" : ""}" data-m="bestellung">📝 Bestellung</button><button class="${b ? "" : "an"}" data-m="frei">🎨 Frei</button></div>
-${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätte ich es gern!“</span><button data-neu="1" aria-label="Andere Bestellung">🔄</button></div>` : ""}
+<div class="mh-bastel-rechts">${S.immerGut ? `<div class="st-auftrag"><span style="font-size:1.7rem">${b.kunde}</span><span>„${ST.fall}“</span><button data-neu="1" aria-label="Anderer Patient">🔄</button></div>` : `<div class="mh-modus"><button class="${b ? "an" : ""}" data-m="bestellung">📝 Bestellung</button><button class="${b ? "" : "an"}" data-m="frei">🎨 Frei</button></div>`}
+${b && !S.immerGut ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätte ich es gern!“</span><button data-neu="1" aria-label="Andere Bestellung">🔄</button></div>` : ""}
 <div class="sl-schritte${S.schritte.length === 4 ? " vier" : ""}">${S.schritte.map(x => `<button class="${x.id === s.id ? "an" : ""}${ST.fertig[x.id] ? " ok" : ""}" data-s="${x.id}"><b>${x.icon}</b>${x.name}</button>`).join("")}</div>${inhalt}</div>
 <div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
         studioBild();
@@ -3384,14 +3410,17 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
         m.querySelectorAll("[data-s]").forEach(x => x.onclick = () => geh(x.dataset.s));
         const we = m.querySelector("[data-weiter]"); if (we) we.onclick = () => { if (s.art === "wahl") ST.fertig[s.id] = 1; geh(we.dataset.weiter); };
         m.querySelectorAll("[data-m]").forEach(x => x.onclick = () => { D.bastelModus = x.dataset.m; speichern(); sfx("tap"); studioOeffnen(ST.typ); });
-        const nb = m.querySelector("[data-neu]"); if (nb) nb.onclick = () => { ST.b = D.bestellungen[ST.bk] = neueBestellung(ST.typ); speichern(); klang("dingdong"); studioZeichnen(rechts.scrollTop); };
-        const la = m.querySelector("[data-lampe]"); if (la) la.onclick = studioLampe;
+        const nb = m.querySelector("[data-neu]"); if (nb) nb.onclick = () => { ST.b = D.bestellungen[ST.bk] = neueBestellung(ST.typ); speichern(); klang("dingdong"); if (S.immerGut || ST.typ === "v") return studioOeffnen(ST.typ); studioZeichnen(rechts.scrollTop); };
+        const la = m.querySelector("[data-lampe]"); if (la) la.onclick = () => studioLampe(s);
         m.querySelectorAll("[data-r]").forEach(x => x.onclick = () => {
             const ri = +x.dataset.r, w = x.dataset.v;
             if (ST.typ === "n") ST.pinsel[s.id] = w;
             else {
                 if (ST.typ === "m" && ri === 0 && ST.v[0] !== w) { ST.punkte.malen = []; delete ST.fertig.malen; }
-                ST.v[ri] = w; if (s.art === "wahl") ST.fertig[s.id] = 1;
+                if (ST.typ === "t" && ri === 0 && ST.v[0] !== w) { ST.punkte.creme = []; delete ST.fertig.creme; }
+                if (s.ohne && ST.v[ri] === s.ohne && w !== s.ohne) { ST.punkte[s.id] = []; delete ST.fertig[s.id]; }
+                if (s.art === "wahl") { const vor = studioGesperrt(s); if (vor) { studioSagt(`Erst: ${vor.icon} ${vor.name}!`); sfx("tap"); return; } }
+                ST.v[ri] = w; if (s.art === "wahl" || (s.ohne === w && !studioGesperrt(s))) ST.fertig[s.id] = 1;
             }
             klang("ploppEins"); studioZeichnen(rechts.scrollTop);
             if (ST.typ === "h") { salonFxAuf(s.id === "schnitt" ? "schnipp" : "pling"); studioSagt(pick2(["Wuff! 😍", "Wau, schick!", "Wuff wuff! 💛"]), true); }
@@ -3419,7 +3448,9 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
             if (!ST.fertig.putzen) return halt("putzen", "Erst das Gesicht waschen! 🧽");
             if (!ST.fertig.malen) return halt("malen", "Mal noch fertig! 🖌️");
         }
+        const offen = S.schritte.find(x => x.pflicht && !ST.fertig[x.id]); if (offen) return halt(offen.id, offen.pflicht);
         const code = studioCode(), b = ST.b; if (!b) return produktFertig(code);
+        if (S.immerGut) { const g = bonusCoins(2); delete D.bestellungen[ST.bk]; speichern(); return produktFertig(code, `${b.kunde} „${S.lob}“${g ? ` +${g} 🪙` : ""}`); }
         const P = ST.vorlage, soll = produktTeile(b.code)[1], stimmt = (i) => ST.typ !== "n" ? ST.v[i] === soll[i] : i === 2 ? (soll[2] === "keine" ? ST.v[2].every(x => x === "keine") : ST.v[2].includes(soll[2])) : ST.v[i].every(x => x === soll[i]);
         const ist = (i) => { const l = P.reihen[i][1], x = ST.v[i]; if (!Array.isArray(x)) return l[x][0]; const s = [...new Set(x)]; return s.length > 1 ? "Gemischt" : (l[s[0]] || ["–"])[0]; };
         const falsch = P.reihen.map(([titel, liste], i) => stimmt(i) ? "" : `<li><i>${reiheName(titel)}</i><b class="soll">${liste[soll[i]][0]}</b><span>statt</span><b class="ist">${ist(i)}</b></li>`).join("");
@@ -3431,6 +3462,187 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
 <div class="mh-vg-knoepfe"><button class="mh-ja" data-zurueck="1">✏️ Nochmal ändern</button><button class="mh-nein" data-trotzdem="1">Trotzdem fertig</button></div></div></div>`;
         $("mh-modal").querySelector("[data-zurueck]").onclick = () => studioZeichnen();
         $("mh-modal").querySelector("[data-trotzdem]").onclick = () => produktFertig(code);
+    }
+
+    // ---------------- Autowerkstatt, Tierarzt, Pizza und Torte als Studio (25.12.2026, v47) ----------------
+    const AUTO_FARBE = opt({ rot: ["Rot", "#e0433a"], blau: ["Blau", "#3f7be0"], gelb: ["Gelb", "#ffcf3f"], gruen: ["Neongrün", "#7ed63f"], orange: ["Orange", "#f58a2e"], lila: ["Lila", "#8f62e0"], schwarz: ["Schwarz", "#3b3d49"], silber: ["Silber", "#cfd5de"], tuerkis: ["Türkis", "#3fc4c9"] });
+    const AUTO_MODELL = opt({ flitzer: "Sportwagen", jeep: "Geländewagen", bulli: "Bulli" }), AUTO_FELGE = opt({ stern: "Stern", turbo: ["Gold", "#ffcf3f"], neon: ["Neon", "#7ed63f"], monster: "Monster-Reifen" });
+    const AUTO_DESIGN = opt({ flammen: "Flammen", streifen: "Rennstreifen", blitz: "Blitze", nummer: "Startnummer", keine: "Ohne" }), AUTO_EXTRA = opt({ spoiler: "Spoiler", lampen: "Dachlampen", turbine: "Turbine", flagge: "Rennflagge", keine: "Ohne" });
+    const AUTO_FORM = {
+        flitzer: ["M8 88 Q5 70 22 64 L50 58 Q72 34 104 34 Q132 34 148 58 L172 64 Q185 68 184 88Z", "M62 57 Q78 42 99 42 V57Z M106 42 Q126 43 137 57 H106Z", 34, [22, 63]],
+        jeep: ["M8 88 V54 Q8 48 14 48 H38 V24 Q38 17 46 17 H122 Q130 17 134 26 L144 48 H174 Q183 48 183 56 V88Z", "M48 27 H82 V48 H48Z M90 27 H120 L130 48 H90Z", 17, [24, 47]],
+        bulli: ["M9 88 V34 Q9 15 28 15 H150 Q167 15 173 34 L183 58 V88Z", "M21 27 H54 V50 H21Z M62 27 H95 V50 H62Z M103 27 H136 V50 H103Z M144 27 H154 Q162 28 166 40 L169 50 H144Z", 15, [22, 15]]
+    };
+    const RAD_X = [47, 145], RAD_Y = 90;
+    const AUTO_P = [[24, 74], [48, 64], [74, 70], [98, 74], [122, 70], [148, 66], [172, 76], [78, 48], [112, 46], [96, 88]];
+    function autoRad(x, fe, z) {
+        const r = fe === "monster" ? 23 : 18, y = fe === "monster" ? RAD_Y - 3 : RAD_Y;
+        if (z === 1) return `<circle cx="${x}" cy="${RAD_Y}" r="9" fill="#83869a" ${S3}/><circle cx="${x}" cy="${RAD_Y}" r="2.500" fill="${K}"/>`;
+        if (z === 0) return `<path d="M${x - 17} ${RAD_Y - 2} Q${x} ${RAD_Y - 17} ${x + 17} ${RAD_Y - 2} Q${x + 28} ${RAD_Y + 12} ${x + 21} ${RAD_Y + 18} H${x - 21} Q${x - 28} ${RAD_Y + 12} ${x - 17} ${RAD_Y - 2}Z" fill="#3a3c46" ${S3}/><circle cx="${x}" cy="${RAD_Y + 2}" r="8" fill="#a08f80" ${S3}/><path d="M${x - 5} ${RAD_Y + 12} l10 4 M${x + 5} ${RAD_Y + 12} l-10 4" stroke="#fff" stroke-width="2" opacity=".6"/>`;
+        const f = fe === "turbo" ? "#ffcf3f" : fe === "neon" ? "#7ed63f" : "#dfe4ea", zacken = fe === "monster" ? Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<circle cx="${(x + Math.cos(a) * r).toFixed(1)}" cy="${(y + Math.sin(a) * r).toFixed(1)}" r="3.500" fill="#2c2f3a" ${S3} stroke-width="2"/>`; }).join("") : "";
+        return `${zacken}<circle cx="${x}" cy="${y}" r="${r}" fill="#2c2f3a" ${S3}/><circle cx="${x}" cy="${y}" r="${r * .6}" fill="${f}" ${S3} stroke-width="2"/>` + (fe === "stern" ? stern5(x, y, r * .5, "#83869a").replace(/stroke-width="[\d.]+"/g, 'stroke-width="1"') : [0, 60, 120].map(a => `<path d="M${x - r * .55} ${y} H${x + r * .55}" stroke="${K}" stroke-width="2" transform="rotate(${a} ${x} ${y})"/>`).join("")) + `<circle cx="${x}" cy="${y}" r="3" fill="${K}"/>`;
+    }
+    function bildAuto([mo, fa, fe, de, ex], Z) {
+        const F = AUTO_FORM[mo] || AUTO_FORM.flitzer, C = (AUTO_FARBE[fa] || AUTO_FARBE.rot)[1], id = nlId(), dach = F[2], heck = F[3], mal = Z && Z.mal;
+        let h = "";
+        if (ex === "spoiler") h += `<path d="M${heck[0] + 4} ${heck[1] + 4} L${heck[0] - 2} ${heck[1] - 14} M${heck[0] + 18} ${heck[1] + 4} L${heck[0] + 12} ${heck[1] - 14}" stroke="${K}" stroke-width="5"/><rect x="${heck[0] - 20}" y="${heck[1] - 22}" width="46" height="9" rx="4" fill="${C}" ${S3}/>`;
+        else if (ex === "turbine") h += `<path d="M10 58 H-8 L-12 78 H10Z" fill="#83869a" ${S3}/><path class="mh-flamme" d="M-10 60 Q-30 62 -26 68 Q-34 72 -11 77Z" fill="#f58a2e" ${S3}/>`;
+        else if (ex === "flagge") h += `<path d="M${heck[0] + 6} ${heck[1] + 2} V${heck[1] - 34}" stroke="${K}" stroke-width="3.500"/><rect x="${heck[0] + 7}" y="${heck[1] - 34}" width="24" height="16" fill="#fff" ${S3} stroke-width="2"/>${[[0, 0], [2, 0], [1, 1], [3, 1], [0, 2], [2, 2]].map(([a, b]) => `<rect x="${heck[0] + 8 + a * 5.5}" y="${heck[1] - 33 + b * 4.7}" width="5.500" height="4.700" fill="${K}"/>`).join("")}`;
+        else if (ex === "lampen") h += [82, 98, 114].map(x => `<rect x="${x - 6}" y="${dach - 11}" width="12" height="11" rx="4" fill="#ffe680" ${S3} stroke-width="2.500"/>`).join("");
+        h += `<defs><clipPath id="${id}"><path d="${F[0]}"/></clipPath>${mal ? `<mask id="${id}m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="160">${mal.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16" fill="#fff"/>`).join("")}</mask>` : ""}</defs>`;
+        h += `<path d="${F[0]}" fill="${mal ? "#b9b4ac" : C}" ${S}/>`;
+        if (mal) h += `<g clip-path="url(#${id})"><path d="M20 72 q10 -8 18 0 q-4 10 -14 8Z M112 74 q12 -6 18 2 q-8 8 -18 4Z M76 62 q8 -4 12 2 q-6 6 -12 2Z" fill="#a8693d" opacity=".7"/><path d="${F[0]}" fill="${C}" mask="url(#${id}m)"/></g><path d="${F[0]}" fill="none" ${S}/>`;
+        h += `<g clip-path="url(#${id})"><path d="M0 82 H200" stroke="#000" stroke-opacity=".14" stroke-width="14"/>`;
+        if (de === "flammen") h += `<path d="M190 60 H164 Q150 60 138 66 Q146 68 148 72 Q126 66 104 74 Q118 76 122 80 Q104 80 92 86 Q140 92 190 90Z" fill="#f58a2e" ${S3} stroke-width="2"/><path d="M190 70 Q160 68 148 78 Q138 78 130 84 Q160 88 190 86Z" fill="#ffe07a"/>`;
+        else if (de === "streifen") h += `<path d="M0 64 H200 M0 74 H200" stroke="${["silber", "gelb"].includes(fa) ? K : "#fff"}" stroke-width="5"/>`;
+        else if (de === "blitz") h += [[74, 52, 1], [118, 54, .8]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M10 6 L-4 24 H6 L0 38 L20 16 H9 L16 6Z" fill="${fa === "gelb" ? "#3f7be0" : "#ffe03f"}" ${S3} stroke-width="2.500"/>`).join("");
+        else if (de === "nummer") h += `<circle cx="96" cy="70" r="14" fill="#fff" ${S3} stroke-width="2.500"/><text x="96" y="78" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="21" fill="${K}">7</text>`;
+        h += `</g><path d="${F[1]}" fill="#cfeaf7" ${S3} stroke-linejoin="round"/><path d="M${mo === "flitzer" ? 74 : 56} ${dach + 20} l8 -8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+        h += `<ellipse cx="177" cy="69" rx="6" ry="7" fill="#fff3a8" ${S3} stroke-width="2.500"/><rect x="6" y="66" width="8" height="12" rx="3" fill="#e0433a" ${S3} stroke-width="2.500"/><path d="M112 66 h10" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;
+        return h + RAD_X.map((x, i) => autoRad(x, fe, Z && Z.rad ? Z.rad[i] : 2)).join("");
+    }
+    // ---- Patient beim Tierarzt: Hund, Katze oder Hase ----
+    const TIER_ART = opt({ hund: "Hund", katze: "Katze", hase: "Hase" }), TIER_FELL = opt({ gold: ["Golden", "#e8b45a"], weiss: ["Weiß", "#fffaf0"], braun: ["Braun", "#b07a4a"], grau: ["Grau", "#b8bcc6"], orange: ["Orange", "#f2a65a"] });
+    const PFLASTER = opt({ rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gruen: ["Grün", "#58b487"], gelb: ["Gelb", "#ffcf3f"], lila: ["Lila", "#9b7ce0"] }), TIER_LOHN = opt({ medaille: "Tapfer-Medaille", leckerli: "Leckerli", ballon: "Luftballon", schleife: "Schleife" });
+    const WUNDEN = [[80, 27], [44, 88]], DORNEN = [[72, 96], [38, 34], [84, 76]];
+    function bildPatient([art, fell, pf, lohn], Z) {
+        const F = (TIER_FELL[fell] || TIER_FELL.gold)[1], Dk = { gold: "#c08a35", weiss: "#e2d3bf", braun: "#82532e", grau: "#8f949e", orange: "#cf7a2e" }[fell] || "#c08a35", krank = Z && Z.krank, wz = Z ? Z.wunde : 2, P = (PFLASTER[pf] || PFLASTER.rosa)[1];
+        let h = art === "hase" ? `<circle cx="90" cy="98" r="9" fill="#fff" ${S3}/>` : `<path d="M86 94 Q108 86 ${art === "katze" ? "102 56" : "104 66"}" stroke="${K}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M86 94 Q108 86 ${art === "katze" ? "102 56" : "104 66"}" stroke="${F}" stroke-width="6.500" fill="none" stroke-linecap="round"/>`;
+        if (art === "katze") h += `<path d="M36 34 L34 6 L56 20Z M84 34 L86 6 L64 20Z" fill="${F}" ${S}/><path d="M41 26 L40 15 L49 21Z M79 26 L80 15 L71 21Z" fill="#f6aec7"/>`;
+        if (art === "hase") h += `<ellipse cx="48" cy="2" rx="9" ry="25" fill="${F}" ${S} transform="rotate(-8 48 20)"/><ellipse cx="72" cy="2" rx="9" ry="25" fill="${F}" ${S} transform="rotate(${krank ? 40 : 8} 72 20)"/><ellipse cx="48" cy="3" rx="4" ry="17" fill="#f6aec7" transform="rotate(-8 48 20)"/><ellipse cx="72" cy="3" rx="4" ry="17" fill="#f6aec7" transform="rotate(${krank ? 40 : 8} 72 20)"/>`;
+        h += `<ellipse cx="60" cy="88" rx="30" ry="25" fill="${F}" ${S}/><ellipse cx="60" cy="92" rx="17" ry="17" fill="#fffaf0" opacity=".6"/><rect x="43" y="96" width="13" height="20" rx="6" fill="${F}" ${S3}/><rect x="64" y="96" width="13" height="20" rx="6" fill="${F}" ${S3}/><circle cx="60" cy="44" r="28" fill="${F}" ${S}/>`;
+        if (art === "hund") h += `<ellipse cx="33" cy="46" rx="9" ry="19" fill="${Dk}" ${S3} transform="rotate(12 33 46)"/><ellipse cx="87" cy="46" rx="9" ry="19" fill="${Dk}" ${S3} transform="rotate(-12 87 46)"/>`;
+        if (art === "katze") h += `<path d="M55 19 V27 M60 18 V28 M65 19 V27" stroke="${Dk}" stroke-width="3.500" stroke-linecap="round"/><path d="M26 50 H42 M27 58 L42 55 M94 50 H78 M93 58 L78 55" stroke="${K}" stroke-width="1.800" stroke-linecap="round"/>`;
+        h += `<ellipse cx="60" cy="55" rx="14" ry="10" fill="#fffaf0" opacity=".65"/>` + [49, 71].map(x => `<circle cx="${x}" cy="42" r="5" fill="${K}"/><circle cx="${x + 1.6}" cy="40" r="1.700" fill="#fff"/>${krank ? `<path d="M${x - 7} 40 Q${x} 34 ${x + 7} 40 V35 H${x - 7}Z" fill="${F}"/><path d="M${x - 6} 39.500 Q${x} 36 ${x + 6} 39.500" stroke="${K}" stroke-width="2.500" fill="none"/>` : ""}`).join("");
+        h += `<ellipse cx="60" cy="51" rx="4.500" ry="3.300" fill="${art === "hund" ? K : "#ef8fb0"}" ${art === "hund" ? "" : S3 + ' stroke-width="2"'}/>` + (krank ? `<path d="M52 63 Q60 56 68 63" stroke="${K}" stroke-width="2.800" fill="none" stroke-linecap="round"/><path d="M44 50 q-4 6 0 8 q4 -2 0 -8Z" fill="#7cc8f5"/>` : `<path d="M51 57 Q60 67 69 57" stroke="${K}" stroke-width="2.800" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>${art === "hase" ? `<rect x="57" y="59" width="6" height="6" rx="1.500" fill="#fff" ${S3} stroke-width="1.500"/>` : ""}<circle cx="40" cy="53" r="4.500" fill="#f2708f" opacity=".4"/><circle cx="80" cy="53" r="4.500" fill="#f2708f" opacity=".4"/>`);
+        WUNDEN.forEach(([x, y], i) => {
+            if (wz > i) h += `<g transform="rotate(${i ? 24 : -28} ${x} ${y})"><rect x="${x - 12}" y="${y - 5.5}" width="24" height="11" rx="5.500" fill="${P}" ${S3} stroke-width="2.500"/><rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="1.500" fill="#fff" opacity=".8"/></g>`;
+            else h += `<path d="M${x - 7} ${y - 3} L${x + 7} ${y + 3} M${x - 6} ${y + 3} L${x + 4} ${y - 4}" stroke="#e0607a" stroke-width="3" stroke-linecap="round"/>`;
+        });
+        if (lohn === "medaille") h += `<path d="M48 70 L60 86 L72 70" stroke="#3f7be0" stroke-width="5" fill="none"/><circle cx="60" cy="90" r="9" fill="#ffcf3f" ${S3} stroke-width="2.500"/>${herzP(60, 90, 4, "#e0433a")}`;
+        else if (lohn === "ballon") h += `<path d="M96 100 Q110 60 106 30" stroke="${K}" stroke-width="2" fill="none"/><ellipse cx="106" cy="14" rx="12" ry="15" fill="#e0433a" ${S3}/><path d="M101 8 q2 -5 6 -5" stroke="#fff" stroke-width="2.500" fill="none"/>`;
+        else if (lohn === "schleife") h += `<path d="M60 72 L44 64 V82Z M60 72 L76 64 V82Z" fill="#ef6fa8" ${S3}/><circle cx="60" cy="73" r="4.500" fill="#ef6fa8" ${S3}/>`;
+        else if (lohn === "leckerli") h += art === "hase" ? `<path d="M88 108 L106 116 L90 118Z" fill="#f58a2e" ${S3}/><path d="M88 110 l-7 -5 M88 114 l-8 1" stroke="#58b487" stroke-width="4" stroke-linecap="round"/>` : art === "katze" ? `<path d="M82 112 Q94 102 104 112 L112 105 V119 L104 113 Q94 122 82 112Z" fill="#7ec8f2" ${S3}/><circle cx="89" cy="111" r="1.500" fill="${K}"/>` : `<g ${S3} fill="#fffaf0"><circle cx="86" cy="108" r="4"/><circle cx="86" cy="115" r="4"/><circle cx="108" cy="108" r="4"/><circle cx="108" cy="115" r="4"/><rect x="87" y="108" width="20" height="7"/></g><rect x="86" y="109" width="22" height="5" fill="#fffaf0"/>`;
+        return h;
+    }
+    Object.assign(PRODUKTE, {
+        v: { name: "Auto", titel: "Auto tunen", vb: [-14, -8, 212, 122], bild: bildAuto, reihen: [["🚗 Modell", AUTO_MODELL], ["🎨 Lack", AUTO_FARBE], ["🛞 Reifen", AUTO_FELGE], ["🔥 Design", AUTO_DESIGN], ["🏁 Extra", AUTO_EXTRA]], start: ["flitzer", "rot", "turbo", "flammen", "spoiler"] },
+        i: { name: "Tier", titel: "Beim Tierarzt", vb: [0, -28, 122, 150], bild: bildPatient, reihen: [["🐾 Tier", TIER_ART], ["🎨 Fell", TIER_FELL], ["🩹 Pflaster", PFLASTER], ["🏅 Belohnung", TIER_LOHN]], start: ["hund", "gold", "rosa", "medaille"] }
+    });
+    LADENLISTE.push({ id: "autowerkstatt", name: "Werkstatt", icon: "🏎️", produkt: "v", farbe: "#e0433a", hell: "#ffe9e0", schild: "TUNING", tapete: "werkstattwand", boden: "betonboden", extra: [["rennbahn", 1900, 610], ["reifenturm", 2230, 600], ["zapfsaeule", 300, 600]] });
+    Object.assign(ART, {
+        rennbahn: () => `<rect x="4" y="40" width="292" height="100" rx="50" fill="#58b487" ${S}/><rect x="20" y="52" width="260" height="76" rx="38" fill="#4a4d5a" ${S3}/><rect x="60" y="78" width="180" height="24" rx="12" fill="#58b487" ${S3}/><rect x="39" y="65" width="222" height="50" rx="25" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="9 8"/>
+<path d="M150 104 V126" stroke="#fff" stroke-width="7" stroke-dasharray="4 4"/><path d="M130 40 V4 M170 40 V4" stroke="${K}" stroke-width="5"/><rect x="118" y="0" width="64" height="20" rx="5" fill="#e0433a" ${S3}/><text x="150" y="15" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="#fff">START</text>
+${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${c}"><rect x="-13" y="-8" width="26" height="16" rx="7" fill="${f}" ${S3}/><rect x="-2" y="-5" width="7" height="10" rx="2" fill="#cfeaf7"/><path d="M-8 -9 h5 M4 -9 h5 M-8 9 h5 M4 9 h5" stroke="${K}" stroke-width="4"/></g>`).join("")}`,
+        reifenturm: () => [0, 1, 2, 3].map(i => `<rect x="${8 + (i % 2) * 6}" y="${128 - i * 34}" width="104" height="34" rx="15" fill="#3a3c46" ${S}/><path d="M${30 + (i % 2) * 6} ${138 - i * 34} v14 M${50 + (i % 2) * 6} ${138 - i * 34} v14 M${70 + (i % 2) * 6} ${138 - i * 34} v14 M${90 + (i % 2) * 6} ${138 - i * 34} v14" stroke="#6b6e7a" stroke-width="4" stroke-linecap="round"/>`).join(""),
+        zapfsaeule: () => `<rect x="14" y="20" width="82" height="196" rx="10" fill="#e0433a" ${S}/><circle cx="55" cy="16" r="16" fill="#ffcf3f" ${S}/><path d="M55 6 q-9 11 0 18 q9 -7 0 -18Z" fill="#3b3d49"/><rect x="26" y="46" width="58" height="44" rx="5" fill="#33303a" ${S3}/><text class="mh-preis" x="55" y="74" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#8ccf5a">20 L</text><rect x="26" y="110" width="58" height="60" rx="5" fill="#fffaf0" ${S3}/><text x="55" y="147" text-anchor="middle" font-size="26">⚡</text><path d="M96 70 Q124 70 120 120 Q116 164 100 150 V104" stroke="${K}" stroke-width="7" fill="none"/><rect x="92" y="86" width="16" height="26" rx="4" fill="#83869a" ${S3}/><rect x="4" y="212" width="102" height="14" rx="5" fill="#83869a" ${S3}/>`
+    });
+    const AUTO_KAT = [
+        { id: "rennbahn", neu: true, aktion: true, dauer: 4200, gruppe: "l_v", name: "Rennbahn", art: "rennbahn", kat: "boden", w: 300, h: 144, preis: 120 },
+        { id: "reifenturm", neu: true, gruppe: "l_v", name: "Reifen-Turm", art: "reifenturm", kat: "boden", w: 126, h: 164, preis: 40 },
+        { id: "zapfsaeule", neu: true, aktion: true, dauer: 1300, klang: "plaetschern", gruppe: "l_v", name: "Tanksäule", art: "zapfsaeule", kat: "boden", w: 126, h: 228, preis: 60 }
+    ];
+    // ---- Pizza und Torte in Arbeit ----
+    const EIN_KREIS = (cx, cy, rx, ry, d) => { const l = []; for (let y = cy - ry; y <= cy + ry; y += d) for (let x = cx - rx; x <= cx + rx; x += d) if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) l.push([x, y]); return l; };
+    const PIZZA_P = EIN_KREIS(60, 54, 46, 33, 11), KAESE_P = [[40, 40], [66, 34], [82, 56], [56, 64], [34, 62], [62, 48]], BELAG_P1 = [[30, 50], [44, 30], [64, 26], [84, 40], [88, 62], [70, 74], [46, 76], [58, 52]], BELAG_P2 = [[38, 40], [54, 38], [76, 32], [76, 56], [56, 66], [34, 66], [92, 52]];
+    const RUEHR_P = Array.from({ length: 12 }, (_, i) => [60 + Math.cos(i * Math.PI / 6) * 30, 34 + Math.sin(i * Math.PI / 6) * 13]);
+    const tortenP = () => { const n = +ST.v[0] || 1, l = []; for (let i = 0; i < n; i++) { const w = [104, 78, 54][i]; for (let x = 60 - w / 2 + 6; x <= 60 + w / 2 - 4; x += 13) l.push([x, 82 - i * 30]); } return l; };
+    function pizzaArbeit() {
+        const Q = ST.punkte, v = ST.v, t = 0.5 + 0.5 * Math.min(1, Q.teig.length / PIZZA_P.length), roh = !ST.fertig.ofen, rand = roh ? "#f6e2b8" : "#e8b36a", id = nlId(), fertigS = ST.fertig.sosse;
+        let h = `<ellipse cx="60" cy="62" rx="68" ry="50" fill="${HOLZ}" ${S}/><path d="M4 48 Q60 40 116 48 M2 74 Q60 82 118 74" stroke="${HOLZD}" stroke-width="2.500" fill="none" opacity=".6"/><g transform="translate(60 55) scale(${t.toFixed(2)}) translate(-60 -55)"><ellipse cx="60" cy="56" rx="58" ry="44" fill="${rand}" ${S}/><ellipse cx="60" cy="54" rx="49" ry="36" fill="${roh ? "#fbedcd" : "#f3d29a"}"/></g>`;
+        if (v[0] !== "keine" && (fertigS || Q.sosse.length)) h += `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="110">${(fertigS ? PIZZA_P : Q.sosse.map(i => PIZZA_P[i])).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff"/>`).join("")}</mask><ellipse cx="60" cy="54" rx="49" ry="36" fill="${{ tomate: "#e0543f", pesto: "#6fae4a", weiss: "#fff3d6" }[v[0]]}" mask="url(#${id})"/>`;
+        h += KAESE_P.map(([x, y], i) => Q.kaese.includes(i) ? `<path d="M${x - 9} ${y} q4 -8 10 -4 q8 -2 8 6 q-2 8 -10 6 q-8 2 -8 -8Z" fill="${roh ? "#fff0b0" : "#ffd968"}"/>` : "").join("");
+        h += BELAG_P1.map(([x, y], i) => Q.belag.includes(i) ? belagStueck(v[1], x, y, i) : "").join("") + BELAG_P2.map(([x, y], i) => Q.extra.includes(i) ? belagStueck(v[2], x, y, i + 1) : "").join("");
+        if (!roh) h += `<path class="mh-dampf" d="M44 8 q-6 -8 0 -14 M60 4 q-6 -8 0 -14 M76 8 q-6 -8 0 -14" fill="none" stroke="#c9b7a6" stroke-width="4" stroke-linecap="round"/>`;
+        return h;
+    }
+    function torteArbeit() {
+        const Q = ST.punkte, v = ST.v;
+        if (ST.lampe) return bildTorte([v[0], v[1], "keine"], { teig: true });
+        if (!ST.fertig.backen) {
+            const n = Q.ruehren.length, f = n >= 12 ? "#f3d08a" : n > 5 ? "#f6dfae" : "#fff6e0";
+            return `<path d="M10 34 H110 Q108 96 60 96 Q12 96 10 34Z" fill="#7cc4b0" ${S}/><ellipse cx="60" cy="34" rx="50" ry="20" fill="#5aa894" ${S}/><ellipse cx="60" cy="37" rx="43" ry="15" fill="${f}"/>` + (n < 4 ? `<circle cx="46" cy="34" r="7" fill="#ffb020"/><circle cx="74" cy="38" r="7" fill="#ffb020"/><rect x="54" y="25" width="16" height="9" rx="2" fill="#ffe07a" ${S3} stroke-width="2"/>` : `<path d="M34 38 Q60 22 86 38 Q60 50 44 40 Q60 32 74 39" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>`) + `<path d="M20 58 Q30 84 52 88" stroke="#fff" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/>`;
+        }
+        if (ST.fertig.creme) return bildTorte(v);
+        const id = nlId(), P = tortenP();
+        return bildTorte([v[0], v[1], "keine"], { teig: true }) + `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="-60" width="120" height="180">${Q.creme.map(i => P[i] && `<ellipse cx="${P[i][0]}" cy="${P[i][1]}" rx="12" ry="17" fill="#fff"/>`).join("")}</mask><g mask="url(#${id})">${bildTorte([v[0], v[1], "keine"])}</g>`;
+    }
+    const T_SVG = (b, h, i) => `<svg viewBox="0 0 ${b} ${h}" width="${b}" height="${h}" overflow="visible">${i}</svg>`;
+    const T_ROLLE = T_SVG(84, 24, `<path d="M4 12 H80" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M4 12 H80" stroke="${HOLZD}" stroke-width="5" stroke-linecap="round"/><rect x="16" y="2" width="52" height="20" rx="8" fill="${HOLZL}" ${S3}/>`), T_KELLE = T_SVG(50, 60, `<path d="M40 4 L22 36" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M40 4 L22 36" stroke="#c4c8d2" stroke-width="3.500" stroke-linecap="round"/><ellipse cx="18" cy="42" rx="14" ry="10" fill="#c4c8d2" ${S3}/>`), T_BESEN = T_SVG(44, 70, `<path d="M22 4 V30" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M22 4 V30" stroke="#ef8fb0" stroke-width="4" stroke-linecap="round"/><path d="M22 30 Q2 46 22 66 Q42 46 22 30 M22 30 Q14 48 22 66 Q30 48 22 30" stroke="#83869a" stroke-width="3" fill="none"/>`), T_SPACHTEL = T_SVG(76, 26, `<rect x="2" y="6" width="26" height="12" rx="6" fill="${HOLZD}" ${S3}/><path d="M28 8 H66 Q74 12 66 17 H28Z" fill="#e6ebf0" ${S3}/>`), T_DOSE = T_SVG(40, 62, `<rect x="6" y="18" width="28" height="42" rx="5" fill="#e0433a" ${S3}/><rect x="12" y="6" width="16" height="12" rx="3" fill="#dfe4ea" ${S3}/><path d="M6 32 H34" stroke="#fff" stroke-width="6"/><path d="M10 8 L-6 2 M10 12 H-8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`), T_STETHO = T_SVG(54, 54, `<path d="M8 4 Q4 34 24 34 Q42 34 38 4 M24 34 Q26 46 40 44" fill="none" stroke="#3f7be0" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="44" r="8" fill="#dfe4ea" ${S3}/>`);
+    const TIER_FALL = ["Mein Tier ist in die Dornen gefallen!", "Sie frisst nicht und ist ganz schlapp.", "Aua, die Pfote tut weh!", "Bitte hilf meinem kleinen Freund!", "Er hat sich beim Spielen verletzt."];
+    Object.assign(STUDIO, {
+        v: {
+            vb: [-22, -14, 226, 134], schritte: [
+                { id: "schaum", pflicht: "Das Auto ist noch dreckig! 🧽", icon: "🧽", name: "Einseifen", art: "rub", p: AUTO_P, r: 17, tool: "🧽", tipp: "Rubbel das ganze Auto mit Schaum ein!", fertig: "Volle Schaum-Power! 🫧", ton: "ploppEins" },
+                { id: "dusche", pflicht: "Spül erst den Schaum ab! 🚿", icon: "🚿", name: "Abspülen", art: "rub", p: AUTO_P, r: 18, tool: "🚿", nach: "schaum", tipp: "Spritz den Schaum weg!", fertig: "Sauber! Aber der Lack ist rostig …", ton: "plitsch" },
+                { id: "reifen", pflicht: "Die Reifen sind noch platt! 🛞", icon: "🛞", name: "Reifen", art: "stueck", p: [[47, 90], [145, 90], [47, 90], [145, 90]], r: 26, reihen: [2], tipp: "Beide Reifen sind platt! Antippen: alter Reifen ab, neuer Reifen drauf.", fertig: "Neue Reifen – festgeschraubt! 🔧", ton: "klong" },
+                { id: "lack", pflicht: "Da fehlt noch Farbe! 🎨", icon: "🎨", name: "Lack", art: "malen", reihen: [1], tool: T_DOSE, tipp: "Farbe aussuchen und mit dem Finger sprühen!", fertig: "Was für ein Glanz! ✨", ton: "spray", p: () => EIN_KREIS(96, 58, 92, 44, 15) },
+                { id: "tuning", icon: "🔥", name: "Tuning", art: "wahl", reihen: [0, 3, 4], festeReihe: 0, tipp: "" },
+                { id: "motor", icon: "🏁", name: "Fahren", art: "lampe", cls: "fahrt", ms: 2600, ton: "motor", knopf: "🔑 Motor starten", tipp: "Dreh den Schlüssel um und gib Gas!", nach: "reifen", fertig: "WROOOM! Der Motor läuft super! 🏎️" }
+            ]
+        },
+        i: {
+            vb: [-12, -32, 146, 158], immerGut: true, lob: "Danke, du hast meinem Tier geholfen! 💚", schritte: [
+                { id: "fieber", pflicht: "Miss erst das Fieber! 🌡️", icon: "🌡️", name: "Fieber", art: "lampe", cls: "fieber", ms: 1800, ton: "tick", knopf: "🌡️ Fieber messen", tipp: "Ist dein Patient ganz warm?", fertig: "39,8 °C – ein bisschen Fieber!" },
+                { id: "herz", pflicht: "Hör noch das Herz ab! 🩺", icon: "🩺", name: "Abhören", art: "rub", p: [[52, 80], [66, 82], [58, 92]], r: 9, tool: T_STETHO, tipp: "Such mit dem Stethoskop das Herz – irgendwo am Bauch!", fertig: "Bumm-bumm, bumm-bumm! 💓", ton: "herz" },
+                { id: "dorn", pflicht: "Da stecken noch Dornen! 🌵", icon: "🌵", name: "Dornen", art: "stueck", p: DORNEN, r: 14, tipp: "Zieh alle drei Dornen vorsichtig heraus!", fertig: "Alle Dornen sind raus! 😮‍💨", ton: "ploppEins" },
+                { id: "pflaster", pflicht: "Die Wunden brauchen ein Pflaster! 🩹", icon: "🩹", name: "Pflaster", art: "stueck", p: WUNDEN, r: 17, reihen: [2], tipp: "Such eine Farbe aus und tippe die roten Stellen an.", fertig: "Schon viel besser! 🥰", ton: "ploppEins" },
+                { id: "medizin", pflicht: "Es fehlt noch die Medizin! 🥄", icon: "🥄", name: "Medizin", art: "lampe", cls: "medizin", ms: 1500, ton: "blubb", knopf: "🥄 Medizin geben", tipp: "Ein Löffel Saft gegen das Fieber.", nach: "fieber", fertig: "Schluck! Das Fieber ist weg. 💪" },
+                { id: "lohn", icon: "🏅", name: "Preis", art: "wahl", reihen: [3], tipp: "Dein Patient war so tapfer!" }
+            ]
+        },
+        p: {
+            vb: [-14, -14, 148, 130], schritte: [
+                { id: "teig", pflicht: "Roll erst den Teig aus! 🫓", icon: "🫓", name: "Teig", art: "rub", p: PIZZA_P, r: 15, tool: T_ROLLE, tipp: "Roll den Teig mit dem Nudelholz ganz groß!", fertig: "Perfekt ausgerollt! 👌", ton: "ploppEins" },
+                { id: "sosse", pflicht: "Da fehlt noch die Soße! 🍅", icon: "🍅", name: "Soße", art: "malen", p: PIZZA_P, reihen: [0], ohne: "keine", nach: "teig", tool: T_KELLE, tipp: "Verstreich die Soße mit dem Finger!", fertig: "Lecker verteilt! 😋", ton: "ploppEins" },
+                { id: "kaese", pflicht: "Ohne Käse? 🧀", icon: "🧀", name: "Käse", art: "rub", p: KAESE_P, r: 14, nach: "sosse", tool: "🧀", tipp: "Streu den Käse überall drauf!", fertig: "Käse, Käse, Käse! 🧀", ton: "ploppEins" },
+                { id: "belag", pflicht: "Such noch einen Belag aus! 🍕", icon: "🍕", name: "Belag", art: "rub", p: BELAG_P1, r: 13, nach: "kaese", reihen: [1], ohne: "keiner", tool: "🤏", tipp: "Belag aussuchen und verteilen!", fertig: "Mmh, sieht das gut aus!", ton: "ploppEins" },
+                { id: "extra", icon: "➕", name: "Extra", art: "rub", p: BELAG_P2, r: 13, nach: "belag", reihen: [2], ohne: "keiner", tool: "🤏", tipp: "Noch etwas dazu?", fertig: "Jetzt ab in den Ofen! 🔥", ton: "ploppEins", pflicht: "Verteil noch das Extra – oder nimm „Ohne“!" },
+                { id: "ofen", pflicht: "Die Pizza ist noch roh! 🔥", icon: "🔥", name: "Ofen", art: "lampe", cls: "ofen", ms: 2300, ton: "brutzeln", nach: "extra", knopf: "🔥 In den Ofen", tipp: "Ab in den heißen Ofen damit!", fertig: "Knusprig gebacken! 🍕" }
+            ]
+        },
+        t: {
+            vb: () => ST.fertig.backen || ST.lampe ? [-8, -52, 136, 166] : [-8, -4, 136, 112], schritte: [
+                { id: "ruehren", pflicht: "Rühr erst den Teig! 🥣", icon: "🥣", name: "Rühren", art: "rub", p: RUEHR_P, r: 13, tool: T_BESEN, tipp: "Rühr mit dem Finger im Kreis, bis der Teig glatt ist!", fertig: "Schön cremig! 🥣", ton: "ploppEins" },
+                { id: "backen", pflicht: "Der Kuchen muss noch backen! 🔥", icon: "🔥", name: "Backen", art: "lampe", cls: "ofen", ms: 2300, ton: "brutzeln", nach: "ruehren", reihen: [0], knopf: "🔥 In den Ofen", tipp: "Wie hoch soll die Torte werden?", fertig: "Mmh, das duftet! 🎂" },
+                { id: "creme", pflicht: "Da fehlt noch Creme! 🍰", icon: "🍰", name: "Creme", art: "malen", p: tortenP, anteil: 1, nach: "backen", reihen: [1], tool: T_SPACHTEL, tipp: "Streich die Creme auf die ganze Torte!", fertig: "Glatt wie vom Konditor! 😍", ton: "ploppEins" },
+                { id: "deko", icon: "🕯️", name: "Deko", art: "wahl", nach: "creme", reihen: [2], tipp: "Und oben drauf?" }
+            ]
+        }
+    });
+    STUDIO_TYPEN.push("v", "i", "p", "t");
+    // Bild und Ton der neuen Studios
+    function studioBildNeu(typ) {
+        const { v, punkte: Q } = ST;
+        if (typ === "p") return pizzaArbeit();
+        if (typ === "t") return torteArbeit();
+        if (typ === "v") {
+            const z = [0, 0]; Q.reifen.forEach(i => { z[i % 2]++; }); const P = STUDIO.v.schritte[3].p();
+            let h = `<ellipse cx="96" cy="110" rx="98" ry="8" fill="#000" opacity=".12"/>` + `<g class="st-auto">${bildAuto(v, { rad: z, mal: ST.fertig.lack ? null : Q.lack.map(i => P[i]) })}</g>`;
+            AUTO_P.forEach(([x, y], i) => {
+                if (Q.dusche.includes(i)) return;
+                h += Q.schaum.includes(i) ? `<circle cx="${x}" cy="${y}" r="${12 + (i % 3) * 2}" fill="#fff" stroke="#bcd9ee" stroke-width="2"/><circle cx="${x - 4}" cy="${y - 4}" r="3" fill="#dff1fb"/>` : `<path d="M${x - 11} ${y} q3 -9 11 -6 q10 -2 10 5 q3 8 -8 7 q-11 3 -13 -6Z" fill="#8a6a48" opacity=".85"/>`;
+            });
+            return h;
+        }
+        const gut = ST.fertig.medizin && ST.fertig.pflaster && ST.fertig.dorn;
+        let h = `<rect x="-2" y="112" width="124" height="12" rx="6" fill="#cfeaf7" ${S3}/>` + bildPatient([v[0], v[1], v[2], ST.fertig.lohn ? v[3] : ""], { krank: !gut, wunde: Q.pflaster.includes(0) && Q.pflaster.includes(1) ? 2 : 0 });
+        if (Q.pflaster.length === 1) { const [x, y] = WUNDEN[Q.pflaster[0]]; h += `<g transform="rotate(${Q.pflaster[0] ? 24 : -28} ${x} ${y})"><rect x="${x - 12}" y="${y - 5.5}" width="24" height="11" rx="5.500" fill="${PFLASTER[v[2]][1]}" ${S3} stroke-width="2.500"/></g>`; }
+        DORNEN.forEach(([x, y], i) => { if (!Q.dorn.includes(i)) h += `<path d="M${x} ${y} L${x + (i === 1 ? -14 : 14)} ${y - 12}" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M${x} ${y} L${x + (i === 1 ? -14 : 14)} ${y - 12}" stroke="#58b487" stroke-width="2.500" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="3" fill="#e0607a"/>`; });
+        if (ST.fertig.herz && !ST.fertig.lohn) h += `<g class="mh-puls-herz">${herzP(59, 86, 8, "#e0433a", S3)}</g>`;
+        if (ST.lampe && ST.schritt === "fieber") h += `<path d="M66 58 L104 48" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M66 58 L104 48" stroke="#fff" stroke-width="5.500" stroke-linecap="round"/><path class="st-fieber" d="M68 57.500 L98 49.600" stroke="#e0433a" stroke-width="3" stroke-linecap="round"/>`;
+        if (ST.lampe && ST.schritt === "medizin") h += `<g class="st-loeffel"><path d="M72 60 L114 44" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M72 60 L114 44" stroke="#dfe4ea" stroke-width="3" stroke-linecap="round"/><ellipse cx="70" cy="61" rx="9" ry="6" fill="#ef6fa8" ${S3}/></g>`;
+        if (ST.fertig.fieber && !ST.fertig.medizin) h += `<rect x="86" y="-26" width="46" height="18" rx="7" fill="#fff" ${S3} stroke-width="2.500"/><text x="109" y="-13" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="11" fill="#e0433a">39,8°</text>`;
+        return h;
+    }
+    function motorTon() {
+        try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume();
+            const t = audio.currentTime + .02, os = audio.createOscillator(), g = audio.createGain(), fl = audio.createBiquadFilter(); os.type = "sawtooth"; fl.type = "lowpass"; fl.frequency.value = 700;
+            [[0, 55], [.3, 90], [.55, 60], [.9, 150], [1.15, 90], [2, 230], [2.5, 120]].forEach(([d, f], i) => i ? os.frequency.linearRampToValueAtTime(f, t + d) : os.frequency.setValueAtTime(f, t));
+            g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.16, t + .1); g.gain.setValueAtTime(.16, t + 1.8); g.gain.linearRampToValueAtTime(.0001, t + 2.5);
+            os.connect(fl); fl.connect(g); g.connect(audio.destination); os.start(t); os.stop(t + 2.55);
+        } catch (x) { }
     }
 
     // =====================================================================
@@ -3459,7 +3671,7 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
     };
     // Gegenstand + Figur daneben → die Figur sagt etwas dazu
     const FIGUR_DAZU = {
-        nageltrockner: ["Meine Nägel glänzen! 💅"], lackregal: ["Rot oder lieber Lila? 🤔", "So viele Farben!"], salonspiegel: ["Ich sehe toll aus! 😍"], standspiegel: ["Schick bin ich! 😎"], schminktisch: ["Noch etwas Glitzer! ✨"], trockenhaube: ["Schön warm da drunter! 💨"], waschsessel: ["Ahh, tut das gut! 🫧"],
+        nageltrockner: ["Meine Nägel glänzen! 💅"], zapfsaeule: ["Einmal volltanken, bitte! ⛽"], reifenturm: ["So viele Reifen! 🛞"], hebebuehne: ["Hoch damit! 🔧"], werkbank: ["Ich bin Mechaniker! 🔧"], auto: ["Brumm, brumm! 🚗"], lackregal: ["Rot oder lieber Lila? 🤔", "So viele Farben!"], salonspiegel: ["Ich sehe toll aus! 😍"], standspiegel: ["Schick bin ich! 😎"], schminktisch: ["Noch etwas Glitzer! ✨"], trockenhaube: ["Schön warm da drunter! 💨"], waschsessel: ["Ahh, tut das gut! 🫧"],
         fritteuse: ["Pommes! Mein Lieblingsessen! 🍟"], obstwaage: ["Genau 750 Gramm! 🍎"], einkaufswagen: ["Alles eingekauft! 🛒"], kuehlregal: ["Brrr, ist das kalt! 🧊"], pfandautomat: ["Klirr! Wieder eine Flasche. ♻️"], kleiderstange: ["Das Kleid ist hübsch! 👗"], schmuckvitrine: ["Wie das funkelt! 💎"], etagere: ["Darf ich einen Cupcake? 🧁"], keksglas: ["Nur ein Keks … oder zwei! 🍪"], perlentopf: ["Blubb! Da kommen die Perlen. ⚫"], kugelbahn: ["Schau, wie sie rollt! 🔵"], hundewanne: ["Wasch dich, kleiner Hund! 🐶"], ballregal: ["Fang! 🏀"], obstkorb: ["Ich nehme die Erdbeere! 🍓"]
     };
     const laeuftGerade = {};
@@ -3475,6 +3687,8 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
 #view-haus .mh-kundin.geht>svg{animation:mh-kgeht .42s ease-in-out infinite}@keyframes mh-kgeht{0%,100%{transform:rotate(-2.500deg)}50%{transform:rotate(2.500deg) translateY(-2.500%)}}
 #view-haus .mh-kundin .mh-wunsch{position:absolute;left:50%;bottom:101%;transform:translateX(-50%);background:#fffaf0;border:3px solid #3d2b29;border-radius:16px;padding:4px 8px;width:max-content;text-align:center;font-weight:900;font-size:.72rem;color:#3d2b29;box-shadow:0 3px 0 rgba(61,43,41,.35);animation:st-auf .35s cubic-bezier(.3,1.6,.5,1);line-height:1.15}
 #view-haus .mh-kundin .mh-wunsch svg{width:46px;height:42px;display:block;margin:0 auto 1px}#view-haus .mh-kundin .mh-wunsch::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#3d2b29;border-bottom:0}`;
+        st.textContent += `#view-haus .mh-renner{offset-rotate:auto}#view-haus .mh-renner.r1{offset-path:path("M150 59 H230 A31 31 0 0 1 230 121 H70 A31 31 0 0 1 70 59 Z");offset-distance:47%}#view-haus .mh-renner.r2{offset-path:path("M150 70 H232 A20 20 0 0 1 232 110 H68 A20 20 0 0 1 68 70 Z");offset-distance:43%}
+#view-haus .mh-obj.spielt .mh-renner.r1{animation:mh-renn1 4.1s ease-in-out}#view-haus .mh-obj.spielt .mh-renner.r2{animation:mh-renn2 4.1s ease-in-out}@keyframes mh-renn1{to{offset-distance:447%}}@keyframes mh-renn2{to{offset-distance:443%}}`;
         st.textContent += `@keyframes st-auf{from{transform:translateX(-50%) scale(.5);opacity:0}}
 @media (max-height:520px) and (orientation:landscape){#view-haus .mh-dialog:has(>[data-ziel]){max-width:640px;padding:12px}#view-haus .mh-dialog:has(>[data-ziel]) .mh-bild:has(.mh-bastelbild),#view-haus .mh-dialog:has(>[data-ziel]) .mh-salonbild{height:min(130px,36dvh)!important}#view-haus .mh-dialog>[data-ziel]{display:inline-block;width:auto;min-width:30%;margin:8px 4px 4px;padding:10px 14px;font-size:1rem}}`;
         document.head.appendChild(st);
@@ -3569,6 +3783,11 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
             const L = lookVon(f); if (KAT[f.id].fest || L.typ === "m" || /^tuch/.test(L.frisur || "")) { figurEmo(f, "lacht"); sprechblase(f, "Hui, der Stuhl dreht sich! 💺"); return true; }
             setTimeout(() => salonOeffnen(f), 500); return true;
         }
+        if (id === "rennbahn") {
+            if (laeuftGerade[o.u]) return true; laeuftGerade[o.u] = 1; motorTon(); setTimeout(motorTon, 1700); sprechblase(o, "3 … 2 … 1 … LOS! 🏁"); const hier = raum;
+            setTimeout(() => { delete laeuftGerade[o.u]; if (raum !== hier || !elVon(o)) return; const f = figurBei(o, 420), t = pick2(["Blau gewinnt! 🏆", "Gelb gewinnt! 🏆", "Unentschieden! 🤝"]); klang("jubel"); effekt(k, o, "konfetti", [0.5, 0.1]); if (f && !lookVon(f).liegt) { figurEmo(f, "lacht"); sprechblase(f, t); } else sprechblase(o, t); }, 4200);
+            return true;
+        }
         if (id === "umkleide") return umziehen(o);
         if (MASCHINEN[id] && !(k.schalt && !istAn(o))) return maschine(o, el, k);
         if (FAHRTEN[id] && mitfahren(o, el, k)) return true;
@@ -3629,8 +3848,8 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
     }
     function kundeBekommt(code) {
         if (!KU) return; const typ = KU.typ;
-        if (!["n", "m"].includes(typ)) KU.hand = { id: "pr_" + typ, c: code, f: 0 };
-        klang("tada"); kundeGeht(typ === "n" ? "So schöne Nägel! 💅" : typ === "m" ? "Wow, ich bin verwandelt! 🎭" : pick2(["Danke! 😍", "Perfekt, danke!", "Juhu! Bis bald!"]));
+        if (!["n", "m", "v"].includes(typ)) KU.hand = { id: "pr_" + typ, c: code, f: 0 };
+        klang("tada"); kundeGeht(typ === "n" ? "So schöne Nägel! 💅" : typ === "m" ? "Wow, ich bin verwandelt! 🎭" : typ === "v" ? "Brumm! Was für ein Flitzer! 🏎️" : pick2(["Danke! 😍", "Perfekt, danke!", "Juhu! Bis bald!"]));
     }
 
     // ---------------- Gegenstände, die funktionieren (Dez 2026) ----------------
@@ -4139,7 +4358,7 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
         { id: "roterteppich", gruppe: "schloss", name: "Roter Teppich", art: "roterteppich", kat: "teppich", w: 300, h: 48, preis: 40 },
         { id: "wappen", gruppe: "schloss", name: "Wappen", art: "wappen", stoff: "blau", kat: "wand", w: 120, h: 146, preis: 35 },
         // Tierarzt
-        { id: "behandlungstisch", gruppe: "praxis", name: "Behandlungstisch", art: "behandlungstisch", kat: "boden", w: 200, h: 116, preis: 90 },
+        { id: "behandlungstisch", neu: true, aktion: true, dauer: 700, oeffne: "bastel", produkt: "i", klang: "ploppEins", gruppe: "praxis", name: "Behandlungstisch", art: "behandlungstisch", kat: "boden", w: 200, h: 116, preis: 90 },
         { id: "medizinschrank", gruppe: "praxis", name: "Medizinschrank", art: "medizinschrank", kat: "boden", w: 120, h: 204, preis: 70 },
         { id: "transportbox", gruppe: "praxis", name: "Transportbox", art: "transportbox", kat: "deko", w: 120, h: 90, preis: 35, mass: 0.8 },
         { id: "hundekorb", gruppe: "praxis", name: "Hundekorb", art: "hundekorb", kat: "boden", w: 160, h: 66, preis: 40 },
@@ -4441,7 +4660,8 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
         { id: "ramazanschild", gruppe: "ramadan", name: "Schild „Hayırlı Ramazanlar“", art: "ramazanschild", kat: "wand", w: 240, h: 82, preis: 25 },
         { id: "lokum", gruppe: "ramadan", name: "Lokum", art: "lokum", kat: "deko", w: 88, h: 46, preis: 10, mass: 0.7 },
         { id: "bayramsuesses", gruppe: "ramadan", name: "Bayram-Süßigkeiten", art: "bayramsuesses", kat: "deko", w: 88, h: 58, preis: 10, mass: 0.7 },
-        ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: ({ y: 1.1, w: 0.95, k: 0.75, z: 0.65 })[t] || 0.5 }))
+        ...AUTO_KAT,
+        ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: ({ y: 1.1, w: 0.95, k: 0.75, z: 0.65, v: 1.25, i: 0.75 })[t] || 0.5 }))
     ];
     KATALOG.push(...FIG_KATALOG, ...GERAET_KATALOG, ...NEUE_SACHEN, ...NEUE_LAEDEN_KAT, ...MEHR_MOEBEL,
         { id: "spielkasse", neu: true, aktion: true, oeffne: "kasse", dauer: 1450, fx: "muenzen", fxPos: [0.5, 0.6], fxVerz: 450, klang: "kasse", gruppe: "spiel", name: "Spiel-Kasse (Wechselgeld)", art: "ladenkasse", kat: "deko", w: 120, h: 88, preis: 30 });
@@ -4449,7 +4669,7 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
     const GRUPPEN = [["moebel", "🛋️ Möbel"], ["betten", "🛏️ Betten"], ["tische", "🪑 Tische & TV-Möbel"], ["licht", "💡 Licht & LED"], ["technik", "🎮 Technik"], ["fenster", "🪟 Fenster"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["spass", "🎪 Spaß & Automaten"], ["laden", "🏪 Laden-Einrichtung"], ["l_d", "🍩 Donut-Sachen"], ["l_t", "🎂 Torten-Sachen"], ["l_e", "🍦 Eis-Sachen"], ["l_p", "🍕 Pizza-Sachen"], ["l_b", "🧋 Bubble-Tea-Sachen"], ["l_g", "🍔 Burger-Sachen"], ["l_s", "💐 Blumen-Sachen"], ["l_n", "💅 Nagel-Sachen"], ["l_a", "🥣 Açaí-Sachen"], ["l_k", "🛒 Supermarkt-Sachen"], ["l_z", "🧸 Spielzeug-Sachen"], ["l_y", "🛝 Spielplatz"], ["l_w", "💦 Wasserpark"], ["l_u", "🍣 Sushi-Sachen"], ["l_f", "💇 Friseur-Sachen"], ["l_j", "⚽ Sportladen-Sachen"], ["l_q", "🏋️ Fitness-Sachen"], ["halloween", "🎃 Halloween"], ["silvester", "🎆 Silvester"], ["weihnachten", "🎄 Weihnachten"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["sport", "🏀 Sport, Fitness & Klettern"], ["garage", "🔧 Garage"], ["wasser", "🏊 Schwimmbad"], ["musik", "🎵 Musik"], ["weltraum", "🚀 Weltraum"], ["schloss", "🏰 Schloss"], ["praxis", "🩺 Tierarzt"], ["baecker", "🥐 Bäckerei"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
     GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "garten"), 0, ["winter", "❄️ Winter"]);
     GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "winter"), 0, ["ramadan", "🌙 Ramadan"]);
-    GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "halloween"), 0, ["l_h", "🐶 Hundesalon-Sachen"], ["l_m", "🎭 Schmink-Sachen"], ["l_o", "👗 Boutique-Sachen"], ["l_x", "💍 Schmuck-Sachen"], ["l_r", "🍪 Keks-Sachen"]);
+    GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "halloween"), 0, ["l_h", "🐶 Hundesalon-Sachen"], ["l_m", "🎭 Schmink-Sachen"], ["l_o", "👗 Boutique-Sachen"], ["l_x", "💍 Schmuck-Sachen"], ["l_r", "🍪 Keks-Sachen"], ["l_v", "🏎️ Werkstatt-Sachen"]);
 
     // ---------------- Tapeten & Böden ----------------
     const TAPETEN = [
@@ -4465,6 +4685,7 @@ ${b ? `<div class="st-auftrag">${produktSvg(b.code)}<span>${b.kunde} „So hätt
         { id: "regenbogen", name: "Regenbogen", preis: 50, bg: "#fff6fa", g: 120, p: `<rect y="0" width="120" height="14" fill="#ffd6df"/><rect y="20" width="120" height="14" fill="#ffe8c2"/><rect y="40" width="120" height="14" fill="#fff4b8"/><rect y="60" width="120" height="14" fill="#d6f3df"/><rect y="80" width="120" height="14" fill="#d6e6fb"/><rect y="100" width="120" height="14" fill="#e6dcfb"/>` },
         { id: "herzen", name: "Herzchen", preis: 40, bg: "#fff0f5", g: 56, p: `<path d="M14 22 C 4 15 5 6 11 6 C 13 6 14 8 14 9 C 14 8 15 6 17 6 C 23 6 24 15 14 22Z" fill="#f9c4d6"/><path d="M42 50 C 32 43 33 34 39 34 C 41 34 42 36 42 37 C 42 36 43 34 45 34 C 51 34 52 43 42 50Z" fill="#d9ccfb"/>` },
         { id: "halle", name: "Turnhalle", preis: 40, bg: "#f3ead8", g: 200, gh: 400, p: `<rect y="300" width="200" height="10" fill="#e66a6a" opacity=".55"/><rect y="320" width="200" height="6" fill="#5b8def" opacity=".55"/>` },
+        { id: "werkstattwand", name: "Werkstatt", preis: 40, bg: "#d9dee6", g: 120, gh: 120, p: `<rect y="84" width="120" height="16" fill="#ffcf3f"/><path d="M0 100 L16 84 H32 L16 100Z M32 100 L48 84 H64 L48 100Z M64 100 L80 84 H96 L80 100Z M96 100 L112 84 H120 V92 L112 100Z" fill="#3b3d49"/><path d="M60 0 V84" stroke="#c6ccd6" stroke-width="3"/><circle cx="12" cy="12" r="3" fill="#b8bfca"/><circle cx="108" cy="12" r="3" fill="#b8bfca"/>` },
         { id: "beton", name: "Beton", preis: 40, bg: "#c9ccd1", g: 120, gh: 80, p: `<circle cx="20" cy="20" r="3" fill="#b4b8be"/><circle cx="80" cy="56" r="3" fill="#b4b8be"/><path d="M0 79 H120 M60 0 V80" stroke="#bcc0c6" stroke-width="2"/>` },
         { id: "ziegel", name: "Ziegel", preis: 40, bg: "#c9765a", g: 80, gh: 40, p: `<path d="M0 0 H80 M0 20 H80 M40 0 V20 M0 20 V40 M80 20 V40" stroke="#e8c4b2" stroke-width="3"/>` },
         { id: "tuerkis", name: "Türkis-Fliesen", preis: 40, bg: "#bfeaf0", g: 36, p: `<rect width="36" height="36" fill="none" stroke="#97d8e2" stroke-width="3"/>` },
@@ -6085,7 +6306,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         badewanne: ["", "blasen", "plitsch"], waschbecken: ["", "tropfen", "plitsch"], toilette: ["zittern", "blasen", "spuelen", "Wuuusch!"], handtuch: ["schwingen"], ente: ["huepfen", "blasen", "quietsch", "Quietsch!"], badschrank: ["wackeln", "", "knarz"], badematte: ["quetschen"], zahnputzbecher: ["wackeln", "blasen", "plitsch"], waschtisch: ["wackeln", "", "knarz"], badhochschrank: ["wackeln", "", "knarz"], handtuchleiter: ["wackeln"], handtuchstapel: ["quetschen"], bademantel: ["schwingen"], seifenspender: ["huepfen", "blasen", "plitsch"], shampoo: ["huepfen", "blasen", "plitsch"], foehn: ["zittern", "", "foehn"], haarbuerste: ["wackeln"], waage: ["huepfen", "", "boing", "Federleicht!"], klopapier: ["hoch", "", "plumps"], badekorb: ["wackeln"],
         baum: ["wiegen", "apfel", "rascheln"], rutsche: ["wackeln"], sandkasten: ["quetschen"], planschbecken: ["", "tropfen", "plitsch"], blumenbeet: ["wiegen", "blueten", "rascheln"], gartenbank: ["quetschen", "", "knarz"], hundehuette: ["zittern", "", "wuff", "Wuff!"], zaun: ["wackeln"], vogelhaus: ["wiegen", "noten", "piep"], trampolin: ["quetschen", "", "boing"], sonnenschirm: ["wiegen"], teich: ["huepfen", "blasen", "plitsch", "Quaak!"], fahrrad: ["zittern", "", "klingel"], gartenzwerg: ["huepfen", "", "quietsch", "Hallo!"],
         sprossenwand: ["wackeln", "", "klopf"], ecksofa: ["quetschen", "", "plumps"], ecksofa_rosa: ["quetschen", "", "plumps"], ecksofa_gruen: ["quetschen", "", "plumps"], ohrensessel: ["quetschen", "", "plumps"], schaukelstuhl: ["schaukeln", "", "knarz"], vitrinenschrank: ["zittern", "", "klong"], garderobe: ["schwingen"], schuhschrank: ["wackeln", "", "klopf"], bettbank: ["quetschen", "", "plumps"], raumteiler: ["wackeln", "", "klopf"], sideboard: ["wackeln", "", "klopf"], unterschrank: ["wackeln", "", "klopf"], unterschrank_holz: ["wackeln", "", "klopf"], unterschrank_mint: ["wackeln", "", "klopf"], schubladenschrank: ["wackeln", "", "klopf"], oberschrank: ["zittern", "", "klong"], eckbank: ["quetschen", "", "plumps"], brotkasten: ["huepfen", "", "mmh", "Frisches Brot! 🍞"], geschirrregal: ["zittern", "", "klong"], teeglaeser: ["huepfen", "rauch", "mmh", "Afiyet olsun! 🍵"], ramadankalender: ["wackeln", "sterne", "pling"], iftartisch: ["huepfen", "", "mmh", "Afiyet olsun! 🍲"], dattelschale: ["huepfen", "", "mmh"], davul: ["huepfen", "noten", "klopf", "Bum, bum! 🥁"], gebetsteppich: [""], tesbih: [""], rahle: [""], ramadanschild: ["schwingen", "sterne"], ramazanschild: ["schwingen", "sterne"], lokum: ["huepfen", "", "mmh", "Lecker! 🍬"], bayramsuesses: ["huepfen", "", "mmh", "Bayram Şekeri! 🍬"], buecherwand: ["wackeln", "buecher", "plumps"], kuschelecke: ["quetschen", "herzen", "plumps"], kuschelecke_blau: ["quetschen", "herzen", "plumps"], weltkarte: ["schwingen", "", "", "Wohin reisen wir? 🌍"], strassenteppich: ["quetschen", "", "tuut", "Brumm brumm! 🚗"], keksdose: ["huepfen", "", "mmh", "Ein Keks! 🍪"], gewuerzregal: ["wackeln", "", "klopf"], papagei: ["wackeln", "federn", "piep"], futternapf: ["huepfen", "", "klopf"], kratzbaum: ["wackeln", "", "knarz"], terrarium: ["huepfen", "blaetter", "quietsch", "Ich bin Frieda 🐢"], luftballons: ["schwingen", "", "quietsch"], karaoke: ["wackeln", "noten", "party", "Sing mit! 🎤"], kakao: ["huepfen", "rauch", "mmh", "Mmh, Kakao! ☕"], iglu: ["wackeln", "schnee", "plumps"], schlittschuhe: ["schwingen", "schnee", "klingel"], football: ["hoch", "", "boing", "Touchdown! 🏈"], footballhelm: ["huepfen", "", "klong"], torpfosten: ["wackeln", "", "klong"], volleyballnetz: ["wackeln", "", "klopf"], volleyball: ["hoch", "", "boing"], basketball: ["hoch", "", "boing"], hockeyset: ["schwingen", "", "klack"], golfmatte: ["quetschen", "", "klopf", "Einlochen! ⛳"], faszienrolle: ["drehen", "", "quietsch"], balanceboard: ["schaukeln", "", "knarz"], fitnessspiegel: ["wackeln", "sterne", "pling", "Stark siehst du aus! 💪"], boxhandschuhe: ["schwingen", "", "klopf", "Bumm! 🥊"], trinkflasche: ["huepfen", "tropfen", "plitsch", "Trinken nicht vergessen! 💧"], baseballschlaeger: ["schwingen", "", "klack", "Home Run!"], baseballhandschuh: ["huepfen", "", "plumps"], baseball: ["hoch", "", "klack"], klimmzugstange: ["wackeln", "", "klong", "Hoch mit dir!"], fitnesswand: ["wackeln", "", "klong"], turnmatte: ["quetschen"], ringe: ["schwingen"], gymnastikball: ["hoch", "", "boing"], hanteln: ["huepfen", "", "klong", "Stark!"], fussballtor: ["wackeln", "baelle", "klopf"], kletterwand: ["wackeln"], kletterseil: ["schwingen"], kletternetz: ["schwingen"], schaumwuerfel: ["hoch", "", "boing"], balancierbalken: ["wackeln"], sprungkasten: ["quetschen", "", "plumps"], weichboden: ["quetschen", "", "plumps"],
-        werkbank: ["zittern", "funkenKlein", "klong"], werkzeugwand: ["wackeln", "", "klong"], werkzeugkasten: ["huepfen", "", "klong"], reifen: ["huepfen", "", "boing"], kanister: ["wackeln", "", "plitsch"], roller: ["zittern", "", "klingel"],
+        werkbank: ["zittern", "funkenKlein", "klong"], werkzeugwand: ["wackeln", "", "klong"], werkzeugkasten: ["huepfen", "", "klong"], reifen: ["huepfen", "", "boing"], reifenturm: ["wiegen", "", "boing"], kanister: ["wackeln", "", "plitsch"], roller: ["zittern", "", "klingel"],
         pool: ["", "blasen", "plitsch"], liege: ["quetschen"], schwimmreif: ["hoch", "", "boing"], wasserball: ["hoch", "", "boing"], poolleiter: ["wackeln"],
         notenstaender: ["wackeln", "noten"], planet: ["drehen", "sterne"], astronaut: ["hoch", "sterne", "boing", "Hallo Erde!"], teleskop: ["wackeln", "sterne", "pling"], alien: ["huepfen", "", "piep", "Blib blob!"],
         thron: ["quetschen", "sterne", "pling", "Eure Majestät!"], krone: ["huepfen", "sterne", "pling"], ruestung: ["zittern", "", "klong"], roterteppich: ["quetschen"], wappen: ["schwingen"],
@@ -6427,8 +6648,9 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         klang("tada"); funken();
         const name = typ === "n" ? "Deine Nägel sind" : (["Torte", "Pizza", "Sandburg", "Açaí-Bowl", "Frisur", "Cap"].includes(P.name) ? "Deine " : "Dein ") + P.name + " ist";
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog"><div class="mh-bild">${produktSvg(code, "mh-bastelbild hops")}</div><h3>${lob || `Super! ${name} fertig ✨`}</h3><p>Und jetzt?</p>
-${kundeDa ? `<button class="mh-ja" style="background:#58b487;color:#fff" data-ziel="kunde">🛍️ Übergeben</button>` : ""}${draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</button>` : `<button class="mh-ja" data-ziel="vitrine">🏪 In die Vitrine</button>`}${typ === "n" ? "" : `<button class="mh-ja" style="background:#7cc4b0" data-ziel="haus">🏠 Mit nach Hause nehmen</button>`}</div></div>`;
+${kundeDa ? `<button class="mh-ja" style="background:#58b487;color:#fff" data-ziel="kunde">🛍️ Übergeben</button>` : ""}${typ === "i" ? `<button class="mh-ja" data-ziel="naechster">🐾 Nächster Patient</button>` : draussen ? `<button class="mh-ja" data-ziel="hier">📍 Hier aufstellen</button>` : `<button class="mh-ja" data-ziel="vitrine">🏪 In die Vitrine</button>`}${typ === "n" ? "" : `<button class="mh-ja" style="background:#7cc4b0" data-ziel="haus">🏠 Mit nach Hause nehmen</button>`}</div></div>`;
         const m = $("mh-modal");
+        const np = m.querySelector('[data-ziel="naechster"]'); if (np) np.onclick = () => { sfx("tap"); studioOeffnen("i"); };
         const kb = m.querySelector('[data-ziel="kunde"]'); if (kb) kb.onclick = () => { $("mh-modal").innerHTML = ""; kundeBekommt(code); };
         const v = m.querySelector('[data-ziel="vitrine"]'); if (v) v.onclick = () => { const weg = inVitrine(code, raum); $("mh-modal").innerHTML = ""; sfx("coin"); if (weg) meldung("😋 Die Vitrine war voll – das älteste Stück ist weg!"); };
         const hi = m.querySelector('[data-ziel="hier"]'); if (hi) hi.onclick = () => {
@@ -6439,7 +6661,7 @@ ${kundeDa ? `<button class="mh-ja" style="background:#58b487;color:#fff" data-zi
         const h = m.querySelector('[data-ziel="haus"]'); if (h) h.onclick = () => raumFuerProdukt(code);
     }
     // Kasse: Wechselgeld ausrechnen
-    const PREISE = { h: [15, 40], m: [3, 8], o: [10, 40], x: [5, 30], r: [1, 4], u: [4, 14], d: [1.2, 3], t: [8, 24], e: [1, 4.5], p: [5, 12], b: [3, 6], g: [4, 9], s: [5, 15], n: [8, 20], a: [5, 9], k: [3, 19], z: [6, 25], y: [1, 3], w: [4, 12], f: [12, 35], j: [15, 45], q: [3, 7], c: [8, 22] };
+    const PREISE = { h: [15, 40], m: [3, 8], o: [10, 40], x: [5, 30], r: [1, 4], u: [4, 14], d: [1.2, 3], t: [8, 24], e: [1, 4.5], p: [5, 12], b: [3, 6], g: [4, 9], s: [5, 15], n: [8, 20], a: [5, 9], k: [3, 19], z: [6, 25], y: [1, 3], w: [4, 12], f: [12, 35], j: [15, 45], q: [3, 7], c: [8, 22], v: [15, 48] };
     const euro = (c) => (c / 100).toFixed(2).replace(".", ",") + " €";
     // ---------------- Kasse mit Wechselgeld (Münzen & Scheine) ----------------
     const GELD = [[1000, "s", "#e8737a"], [500, "s", "#9cc9b4"], [200, "m", "#f2c94c"], [100, "m", "#f2c94c"], [50, "c", "#e5b75a"], [20, "c", "#e5b75a"], [10, "c", "#e5b75a"]];
@@ -6581,7 +6803,8 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     function einpacken() {
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === auswahl); if (i < 0) return;
         merke(); const weg = z.dinge.splice(i, 1)[0]; if (KAT[weg.id].figur && weg.look) { D.figLook = D.figLook || {}; D.figLook[weg.id] = weg.look; } if (weg.hand) { legHin(weg, weg.hand); delete weg.hand; } z.dinge.forEach(x => { if (x.auf && x.auf.u === weg.u) { delete x.auf; x.y = Math.min(H - 6, weg.y + 14); } }); auswahl = null; sfx("tap");
-        if (weg && weg.c && /^pr_/.test(weg.id) && !(LADENLISTE.find(l => l.produkt === produktTeile(weg.c)[0]) || {}).draussen) { if (inVitrine(weg.c)) meldung("😋 Die Vitrine war voll – das älteste Stück ist weg!"); else meldung("🏪 Zurück in der Vitrine vom Laden"); }
+        if (weg && weg.id === "pr_i") meldung("👋 Das Tier ist wieder bei seiner Familie!");
+        else if (weg && weg.c && /^pr_/.test(weg.id) && !(LADENLISTE.find(l => l.produkt === produktTeile(weg.c)[0]) || {}).draussen) { if (inVitrine(weg.c)) meldung("😋 Die Vitrine war voll – das älteste Stück ist weg!"); else meldung("🏪 Zurück in der Vitrine vom Laden"); }
         speichern(); zeichneZimmer();
     }
     function hinstellen(id) {
@@ -6614,7 +6837,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
         const vorne = eigene ? (istLaden(raum) ? [eigene, "laden"] : [eigene]) : [];
         return [...vorne.map(v => GRUPPEN.find(([g]) => g === v)), ...GRUPPEN.filter(([g]) => !vorne.includes(g))].map(([g, titel]) => { const l = liste.filter(k => (k.gruppe || "deko") === g); return l.length ? `<h4 class="mh-gruppe">${titel}</h4><div class="mh-grid">${l.map(karte).join("")}</div>` : ""; }).join("");
     }
-    const RAUMGRUPPEN = { wohn: ["weihnachten", "halloween", "silvester", "moebel", "tische", "licht", "technik", "fenster", "wand", "deko", "tiere"], kueche: ["kueche", "tische", "licht", "fenster", "deko"], kinder: ["weihnachten", "halloween", "silvester", "betten", "moebel", "spiel", "sport", "licht", "technik", "fenster", "wand", "deko"], bad: ["bad", "licht", "fenster"], garten: ["garten", "silvester", "halloween", "spass", "weihnachten", "tiere", "sport"], spielzimmer: ["spiel", "spass", "tische", "licht", "technik", "wand", "fenster"], turnhalle: ["sport"], kletterhalle: ["sport"], garage: ["garage"], schwimmbad: ["wasser", "garten"], musik: ["musik", "technik"], weltraum: ["weltraum", "technik"], schloss: ["schloss", "fenster", "wand"], tierarzt: ["praxis", "tiere"], baeckerei: ["baecker", "kueche"], spielhalle: ["spass", "licht", "technik", "tische", "halloween", "silvester"] };
+    const RAUMGRUPPEN = { wohn: ["weihnachten", "halloween", "silvester", "moebel", "tische", "licht", "technik", "fenster", "wand", "deko", "tiere"], kueche: ["kueche", "tische", "licht", "fenster", "deko"], kinder: ["weihnachten", "halloween", "silvester", "betten", "moebel", "spiel", "sport", "licht", "technik", "fenster", "wand", "deko"], bad: ["bad", "licht", "fenster"], garten: ["garten", "silvester", "halloween", "spass", "weihnachten", "tiere", "sport"], spielzimmer: ["spiel", "spass", "tische", "licht", "technik", "wand", "fenster"], turnhalle: ["sport"], kletterhalle: ["sport"], garage: ["garage", "l_v"], schwimmbad: ["wasser", "garten"], musik: ["musik", "technik"], weltraum: ["weltraum", "technik"], schloss: ["schloss", "fenster", "wand"], tierarzt: ["praxis", "tiere"], baeckerei: ["baecker", "kueche"], spielhalle: ["spass", "licht", "technik", "tische", "halloween", "silvester"] };
     LADENLISTE.forEach(l => { RAUMGRUPPEN[l.id] = l.draussen ? ["l_" + l.produkt, "garten", "spass", "sport", "wasser", "silvester"] : ["laden", "l_" + l.produkt, "tische", "licht"]; });
     ["sportladen", "fitnessstudio"].forEach(id => RAUMGRUPPEN[id].push("sport"));
     ["wohn", "kinder", "garten"].forEach(id => RAUMGRUPPEN[id] && RAUMGRUPPEN[id].push("winter"));
@@ -6771,7 +6994,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         _tab: (t) => { if (t !== tab) bereichOffen = false; tab = t; zeichneTabs(); zeichnePanel(); sfx("tap"); },
         _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken, _figur: figurEditor, _sitz: figurSitz, _ablegen: handAblegen, _raumFigur: raumFuerFigur, _salon: salonOeffnen,
         _flaeche: flaeche, _kauf: kaufDialog, _kaufen: kaufen, _zu: () => { $("mh-modal").innerHTML = ""; },
-        _svg: (id) => svgVon(KAT[id]), _ids: () => KATALOG.map(k => k.id),
+        _bild: (code) => produktSvg(code), _svg: (id) => svgVon(KAT[id]), _ids: () => KATALOG.map(k => k.id),
         _stand: () => D,
         sicherungen: () => sicherungen().map(s => ({ t: s.t, n: s.n })),
         wiederherstellen: (i) => { const s = sicherungen()[i || 0]; if (!s || !s.d) return false; D = JSON.parse(JSON.stringify(s.d)); speichern(); try { zeichneAlles(); } catch (x) { } return true; }, _neu: () => { D = neuerStand(); speichern(); zeichneAlles(); }

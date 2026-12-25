@@ -3,7 +3,8 @@
 //  Sitzt im Solo-Quiz unten links. Antippen → Tipp für 5 Coins:
 //  - hat die Frage ein Feld `hint`, sagt Eddi den Tipp,
 //  - sonst nimmt er zwei falsche Antworten weg (50/50).
-//  Reagiert auf Serien (3, 5, 10 richtig) und tröstet bei Fehlern.
+//  Reagiert auf jede Antwort (Gesicht, Flügel, Sterne), lobt Serien, tröstet bei Fehlern.
+//  melde(text, fn): kleines Schild statt Sprechblase, verdeckt keine Antworten.
 //  Im Test-Modus (Klassenarbeit) und bei Lernkarten bleibt er weg.
 // ============================================================
 (function () {
@@ -13,64 +14,98 @@
     let serie = 0;
     let blaseTimer = null;
 
-    // --- Die Eule (eigene Zeichnung) ---
-    function eulenSVG(froh) {
-        const augen = froh
-            ? '<path d="M30 47 q8 -8 16 0" stroke="#3b2414" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
-              + '<path d="M54 47 q8 -8 16 0" stroke="#3b2414" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
-            : '<circle cx="38" cy="47" r="12" fill="#fff"/><circle cx="62" cy="47" r="12" fill="#fff"/>'
-              + '<g class="eddi-pupillen"><circle cx="40" cy="48" r="6" fill="#2a1a10"/><circle cx="64" cy="48" r="6" fill="#2a1a10"/>'
-              + '<circle cx="42" cy="46" r="2" fill="#fff"/><circle cx="66" cy="46" r="2" fill="#fff"/></g>'
-              + '<g class="eddi-lider"><rect x="25" y="34" width="26" height="0" rx="6" fill="#a8693c"/><rect x="49" y="34" width="26" height="0" rx="6" fill="#a8693c"/></g>';
-        return '<svg viewBox="0 0 100 110" width="100%" height="100%" aria-hidden="true">'
+    // --- Die Eule (eigene Zeichnung, Bilderbuch-Konturen) ---
+    // laune: true/"froh", false/"normal", "jubel", "traurig", "staunt", "denkt", "zwinker"
+    const K = "#3d2b29";
+    function eulenSVG(laune) {
+        const l = laune === true ? "froh" : (laune || "normal");
+        const o = (w) => 'stroke="' + K + '" stroke-width="' + (w || 3) + '" stroke-linejoin="round" stroke-linecap="round"';
+        const bogen = (x) => '<path d="M' + (x - 8) + ' 49 q8 -9 16 0" fill="none" ' + o(3.6) + '/>';
+        const auge = (x, r, pr) => '<circle cx="' + x + '" cy="47" r="' + r + '" fill="#fff" ' + o(2.5) + '/>'
+            + '<g class="eddi-pupille"><circle cx="' + x + '" cy="47" r="' + pr + '" fill="#2a1a10"/><circle cx="' + (x + 2.2) + '" cy="44.5" r="' + (pr * 0.36).toFixed(1) + '" fill="#fff"/><circle cx="' + (x - 2) + '" cy="50" r="1" fill="#fff"/></g>'
+            + '<ellipse class="eddi-lid" cx="' + x + '" cy="47" rx="' + r + '" ry="' + r + '" fill="#c98a55" ' + o(2.5) + '/>';
+        const gross = l === "staunt" ? [14, 6] : [12.5, 7.2];
+        const augen = l === "froh" || l === "jubel" ? bogen(37) + bogen(63)
+            : l === "zwinker" ? auge(37, 12.5, 7.2) + bogen(63)
+            : auge(37, gross[0], gross[1]) + auge(63, gross[0], gross[1]);
+        const brauen = l === "traurig" ? '<path d="M27 34 L42 29 M73 34 L58 29" fill="none" ' + o(3) + '/>'
+            : l === "denkt" ? '<path d="M27 31 L43 32 M57 27 Q66 23 74 29" fill="none" ' + o(3) + '/>' : "";
+        const schnabel = l === "jubel" || l === "staunt"
+            ? '<path d="M43 57 Q50 53 57 57 L50 64Z" fill="#ffb23e" ' + o(2.5) + '/><path d="M45 62 Q50 76 55 62 L50 65Z" fill="#e0607a" ' + o(2.5) + '/>'
+            : '<path d="M43 57 Q50 53 57 57 L50 67Z" fill="#ffb23e" ' + o(2.5) + '/>';
+        const monat = new Date().getMonth(), winter = monat === 11 || monat < 2;
+        const schal = winter ? '<path d="M22 73 Q50 88 78 73 L77 82 Q50 97 23 82Z" fill="#e0543f" ' + o(2.5) + '/><path d="M62 85 L72 83 L74 101 L63 102Z" fill="#e0543f" ' + o(2.5) + '/><path d="M64 95 L73 94" stroke="#fff" stroke-width="2.5"/><path d="M36 81 V89 M50 84 V92" stroke="#fff" stroke-width="2.5" opacity=".8"/>' : "";
+        return '<svg viewBox="-6 -6 112 120" width="100%" height="100%" overflow="visible" aria-hidden="true" class="eddi-svg eddi-' + l + '">'
             // Füße
-            + '<ellipse cx="40" cy="103" rx="8" ry="4" fill="#f59e0b"/><ellipse cx="60" cy="103" rx="8" ry="4" fill="#f59e0b"/>'
-            // Körper + Ohren
-            + '<path d="M22 30 L18 8 L36 22 Z" fill="#8a5530"/><path d="M78 30 L82 8 L64 22 Z" fill="#8a5530"/>'
-            + '<ellipse cx="50" cy="64" rx="36" ry="40" fill="#a8693c"/>'
-            // Flügel
-            + '<path d="M16 62 q-6 22 10 34 q-2 -18 4 -30 Z" fill="#8a5530"/><path d="M84 62 q6 22 -10 34 q2 -18 -4 -30 Z" fill="#8a5530"/>'
-            // Bauch mit Federmuster
-            + '<ellipse cx="50" cy="76" rx="22" ry="24" fill="#f3d9b1"/>'
-            + '<path d="M40 70 q4 4 8 0 M52 70 q4 4 8 0 M44 80 q4 4 8 0 M56 80 q-2 3 -4 2 M36 80 q2 3 4 2 M40 90 q4 4 8 0 M52 90 q4 4 8 0" stroke="#d9b07c" stroke-width="2" fill="none" stroke-linecap="round"/>'
+            + '<path d="M31 110 q3 -9 6 0 q3 -9 6 0 q3 -9 5 0Z M52 110 q3 -9 6 0 q3 -9 6 0 q3 -9 5 0Z" fill="#ffb23e" ' + o(2.5) + '/>'
+            // Körper + Federohren
+            + '<path d="M50 20 Q32 20 18 6 Q15 22 20 34 Q10 48 12 68 Q14 103 50 104 Q86 103 88 68 Q90 48 80 34 Q85 22 82 6 Q68 20 50 20Z" fill="#a8693c" ' + o(3) + '/>'
+            + '<path d="M21 14 Q21 24 27 30 M79 14 Q79 24 73 30" fill="none" stroke="#c98a55" stroke-width="4" stroke-linecap="round"/>'
+            // Bauch mit Federn
+            + '<path d="M50 62 Q74 62 73 82 Q71 100 50 100 Q29 100 27 82 Q26 62 50 62Z" fill="#f7dfb8"/>'
+            + '<path d="M36 78 q4 5 8 0 M46 78 q4 5 8 0 M56 78 q4 5 8 0 M41 87 q4 5 8 0 M51 87 q4 5 8 0" stroke="#d9a86c" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+            + schal
+            // Flügel (bewegen sich)
+            + '<g class="eddi-fl-l"><path d="M15 58 Q-1 72 8 94 Q22 90 25 70 Q24 58 15 58Z" fill="#8a5530" ' + o(3) + '/><path d="M9 78 q5 3 9 0 M10 86 q4 2 7 0" stroke="#c98a55" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>'
+            + '<g class="eddi-fl-r"><path d="M85 58 Q101 72 92 94 Q78 90 75 70 Q76 58 85 58Z" fill="#8a5530" ' + o(3) + '/><path d="M91 78 q-5 3 -9 0 M90 86 q-4 2 -7 0" stroke="#c98a55" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>'
             // Gesicht
-            + '<ellipse cx="38" cy="47" rx="15" ry="15" fill="#c98a55"/><ellipse cx="62" cy="47" rx="15" ry="15" fill="#c98a55"/>'
-            + augen
-            // Schnabel
-            + '<path d="M45 57 L55 57 L50 66 Z" fill="#f59e0b"/>'
-            // Bäckchen
-            + '<ellipse cx="26" cy="60" rx="5" ry="3" fill="#f472b6" opacity="0.45"/><ellipse cx="74" cy="60" rx="5" ry="3" fill="#f472b6" opacity="0.45"/>'
-            // Doktorhut
-            + '<rect x="38" y="24" width="24" height="10" rx="2" fill="#4338ca"/><path d="M22 22 L50 10 L78 22 L50 34 Z" fill="#6366f1" stroke="#c7d2fe" stroke-width="1.5" stroke-linejoin="round"/>'
-            + '<path d="M50 22 L70 26 L70 38" stroke="#fbbf24" stroke-width="2" fill="none"/><circle cx="70" cy="40" r="3" fill="#fbbf24"/>'
+            + '<path d="M50 38 Q42 28 31 31 Q18 35 20 50 Q23 65 38 64 Q46 63 50 56 Q54 63 62 64 Q77 65 80 50 Q82 35 69 31 Q58 28 50 38Z" fill="#e0ac78"/>'
+            + augen + brauen + schnabel
+            + '<ellipse cx="24" cy="62" rx="5.5" ry="3.5" fill="#f2708f" opacity=".55"/><ellipse cx="76" cy="62" rx="5.5" ry="3.5" fill="#f2708f" opacity=".55"/>'
+            + (l === "traurig" ? '<path class="eddi-traene" d="M28 58 q-5 7 0 9 q5 -2 0 -9Z" fill="#7cc8f5" ' + o(1.8) + '/>' : "")
+            // Doktorhut mit schwingender Quaste
+            + '<path d="M33 19 V28 Q50 35 67 28 V19Z" fill="#4338ca" ' + o(2.8) + '/><path d="M16 15 L50 1 L84 15 L50 29Z" fill="#6366f1" ' + o(3) + '/><path d="M30 14 L50 6" stroke="#a5b4fc" stroke-width="3" stroke-linecap="round"/>'
+            + '<g class="eddi-quaste"><path d="M50 14 L74 18 V31" fill="none" stroke="' + K + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 14 L74 18 V31" fill="none" stroke="#ffcf3f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 30 H78 L79 39 H69Z" fill="#ffcf3f" ' + o(2) + '/></g>'
             + '</svg>';
     }
 
     function css() {
         const st = document.createElement("style");
         st.textContent =
-            "#eddi{position:fixed;left:12px;bottom:14px;width:74px;height:82px;z-index:60;cursor:pointer;"
-            + "filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));transition:transform .2s;-webkit-tap-highlight-color:transparent}"
-            + "#eddi.eddi-weg{display:none}"
-            + "#eddi .eddi-koerper{width:100%;height:100%;animation:eddiWippen 3.2s ease-in-out infinite}"
+            "#eddi{position:fixed;left:12px;bottom:14px;width:78px;height:86px;z-index:60;cursor:pointer;"
+            + "filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));transition:transform .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}"
+            + "#eddi.eddi-weg,#eddi-blase.eddi-weg,#eddi-schild.eddi-weg{display:none}"
             + "#eddi:active{transform:scale(.92)}"
-            + "#eddi.eddi-hopp .eddi-koerper{animation:eddiHopp .6s ease-out 2}"
-            + "@keyframes eddiWippen{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}"
-            + "@keyframes eddiHopp{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}"
-            + "#eddi .eddi-lider rect{animation:eddiBlinzeln 5s infinite}"
-            + "@keyframes eddiBlinzeln{0%,94%,100%{height:0}96%{height:26px}}"
-            + "#eddi-blase{position:fixed;left:14px;bottom:104px;max-width:min(290px,calc(100vw - 28px));z-index:61;"
-            + "background:#fff;color:#1e1b4b;border-radius:16px;padding:12px 14px;font-weight:700;font-size:14px;line-height:1.35;"
-            + "box-shadow:0 10px 30px rgba(0,0,0,.4)}"
-            + "#eddi-blase:after{content:'';position:absolute;left:28px;bottom:-9px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}"
-            + "#eddi-blase.eddi-weg{display:none}"
-            + "#eddi-blase .eddi-knopf{display:inline-block;margin-top:8px;margin-right:6px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:900;border:0;cursor:pointer}"
-            + "#eddi-blase .eddi-ja{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff}"
-            + "#eddi-blase .eddi-nein{background:#e5e7eb;color:#374151}";
+            + ".eddi-koerper{width:100%;height:100%;transform-origin:50% 95%;animation:eddiWippen 3.4s ease-in-out infinite}"
+            + "#eddi.eddi-hopp .eddi-koerper{animation:eddiHopp .55s ease-out 2}"
+            + "#eddi.eddi-nick .eddi-koerper{animation:eddiNick .5s ease-out}"
+            + "#eddi.eddi-neig .eddi-koerper{animation:eddiNeig 1.8s ease-in-out}"
+            + "#eddi.eddi-schuettel .eddi-koerper{animation:eddiSchuettel .6s ease-in-out}"
+            + "@keyframes eddiWippen{0%,100%{transform:scale(1)}50%{transform:scale(1.02,.975)}}"
+            + "@keyframes eddiHopp{0%,100%{transform:translateY(0) scale(1.05,.94)}45%{transform:translateY(-20px) scale(.96,1.05)}}"
+            + "@keyframes eddiNick{40%{transform:translateY(-7px) scale(.98,1.03)}75%{transform:scale(1.05,.95)}}"
+            + "@keyframes eddiNeig{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(-9deg)}}"
+            + "@keyframes eddiSchuettel{20%,60%{transform:rotate(-4deg)}40%,80%{transform:rotate(4deg)}}"
+            + ".eddi-svg .eddi-lid{opacity:0}#eddi .eddi-lid{animation:eddiBlinzeln 4.6s infinite}"
+            + "@keyframes eddiBlinzeln{0%,93%,98%,100%{opacity:0}94.5%,96.5%{opacity:1}}"
+            + "#eddi .eddi-pupille{transition:transform .25s ease-out;transform:translate(var(--bx,0px),var(--by,0px))}"
+            + "#eddi .eddi-denkt .eddi-pupille{transform:translate(2.5px,-4px)}"
+            + ".eddi-fl-l{transform-box:view-box;transform-origin:20px 60px}.eddi-fl-r{transform-box:view-box;transform-origin:80px 60px}"
+            + ".eddi-svg.eddi-jubel .eddi-fl-l{animation:eddiFlL .28s ease-in-out 6 alternate}.eddi-svg.eddi-jubel .eddi-fl-r{animation:eddiFlR .28s ease-in-out 6 alternate}"
+            + "#eddi.eddi-wink .eddi-fl-r{animation:eddiWink .38s ease-in-out 4 alternate}"
+            + "@keyframes eddiFlL{from{transform:rotate(15deg)}to{transform:rotate(95deg)}}@keyframes eddiFlR{from{transform:rotate(-15deg)}to{transform:rotate(-95deg)}}"
+            + "@keyframes eddiWink{from{transform:rotate(-95deg)}to{transform:rotate(-135deg)}}"
+            + ".eddi-quaste{transform-box:view-box;transform-origin:50px 14px}#eddi .eddi-quaste{animation:eddiQuaste 3.4s ease-in-out infinite}@keyframes eddiQuaste{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(4deg)}}"
+            + "#eddi .eddi-traene{animation:eddiTraene 1.4s ease-in infinite}@keyframes eddiTraene{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}"
+            + ".eddi-stern{position:absolute;left:50%;top:20%;font-size:18px;pointer-events:none;animation:eddiStern .9s ease-out forwards}@keyframes eddiStern{from{transform:translate(-50%,0) scale(.3);opacity:1}to{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.1) rotate(80deg);opacity:0}}"
+            + "#eddi-blase{position:fixed;left:14px;bottom:112px;max-width:min(300px,calc(100vw - 28px));z-index:61;"
+            + "background:#fffdf6;color:#3d2b29;border:3px solid #3d2b29;border-radius:18px;padding:10px 13px;font-weight:700;font-size:14.5px;line-height:1.35;"
+            + "box-shadow:0 4px 0 #3d2b29,0 10px 22px rgba(0,0,0,.22);animation:eddiAuf .28s cubic-bezier(.3,1.6,.6,1);transform-origin:36px 100%}"
+            + "@keyframes eddiAuf{from{transform:scale(.6);opacity:0}}"
+            + "#eddi-blase:before,#eddi-blase:after{content:'';position:absolute;border:solid transparent;border-bottom:0}"
+            + "#eddi-blase:before{left:24px;bottom:-15px;border-width:13px 11px 0;border-top-color:#3d2b29}"
+            + "#eddi-blase:after{left:28px;bottom:-8px;border-width:9px 7px 0;border-top-color:#fffdf6}"
+            + "#eddi-blase .eddi-knopf{display:inline-block;margin-top:8px;margin-right:7px;padding:7px 14px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:800;border:2.5px solid #3d2b29;box-shadow:0 3px 0 #3d2b29;cursor:pointer;color:#3d2b29}"
+            + "#eddi-blase .eddi-knopf:active{transform:translateY(2px);box-shadow:0 1px 0 #3d2b29}"
+            + "#eddi-blase .eddi-ja{background:#ffcf3f}#eddi-blase .eddi-nein{background:#fff}"
+            // Kleines Schild statt großer Blase, wenn Eddi von sich aus Hilfe anbietet
+            + "#eddi-schild{position:fixed;left:14px;bottom:104px;z-index:61;background:#ffcf3f;color:#3d2b29;border:2.5px solid #3d2b29;border-radius:999px;box-shadow:0 3px 0 #3d2b29;padding:5px 12px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;animation:eddiAuf .3s cubic-bezier(.3,1.6,.6,1),eddiSchild 2.6s ease-in-out .6s infinite}"
+            + "@keyframes eddiSchild{0%,80%,100%{transform:rotate(0)}85%,95%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}}"
+            + "@media (prefers-reduced-motion:reduce){#eddi *,#eddi,#eddi-blase,#eddi-schild,.eddi-svg *{animation:none!important}}";
         document.head.appendChild(st);
     }
 
-    let eddiEl, blaseEl, koerperEl;
+    let eddiEl, blaseEl, koerperEl, schildEl, launeJetzt = "normal", launeTimer = null;
     function bauen() {
         css();
         eddiEl = document.createElement("div");
@@ -87,7 +122,12 @@
         blaseEl.className = "eddi-weg";
         document.body.appendChild(eddiEl);
         document.body.appendChild(blaseEl);
+        schildEl = document.createElement("button");
+        schildEl.type = "button"; schildEl.id = "eddi-schild"; schildEl.className = "eddi-weg";
+        document.body.appendChild(schildEl);
         eddiEl.addEventListener("click", angetippt);
+        // Eddi schaut dorthin, wo getippt wird
+        document.addEventListener("pointerdown", function (ev) { blick(ev.clientX, ev.clientY); }, { passive: true });
     }
 
     function aktuelleFrage() {
@@ -105,25 +145,74 @@
         return !!(b && !b.classList.contains("hidden"));
     }
 
-    function froh(an) {
-        koerperEl.innerHTML = eulenSVG(an);
+    // Gesicht zeigen; mit ms kehrt er danach zum normalen Blick zurück
+    function laune(l, ms) {
+        clearTimeout(launeTimer);
+        if (l !== launeJetzt || l === "jubel") { launeJetzt = l; koerperEl.innerHTML = eulenSVG(l); }
+        if (ms) launeTimer = setTimeout(function () { laune("normal"); }, ms);
     }
-    function hopp() {
-        eddiEl.classList.remove("eddi-hopp");
+    const BEWEG = ["hopp", "nick", "neig", "schuettel", "wink"];
+    let bewegTimer = null;
+    function beweg(art) {
+        BEWEG.forEach(function (b) { eddiEl.classList.remove("eddi-" + b); });
         void eddiEl.offsetWidth;
-        eddiEl.classList.add("eddi-hopp");
+        eddiEl.classList.add("eddi-" + art);
+        clearTimeout(bewegTimer);
+        bewegTimer = setTimeout(function () { eddiEl.classList.remove("eddi-" + art); }, 1900);
+    }
+    function hopp() { beweg("hopp"); }
+    function blick(x, y) {
+        if (!eddiEl || eddiEl.classList.contains("eddi-weg")) return;
+        const r = eddiEl.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.42), d = Math.hypot(dx, dy) || 1;
+        eddiEl.style.setProperty("--bx", (dx / d * 4).toFixed(1) + "px");
+        eddiEl.style.setProperty("--by", (dy / d * 4).toFixed(1) + "px");
+    }
+    function sterne(n) {
+        for (let i = 0; i < n; i++) {
+            const s = document.createElement("span"), a = Math.PI * (1.1 + 0.8 * (i + 0.5) / n);
+            s.className = "eddi-stern"; s.textContent = i % 2 ? "✨" : "⭐";
+            s.style.setProperty("--dx", Math.round(Math.cos(a) * 60) + "px"); s.style.setProperty("--dy", Math.round(Math.sin(a) * 60) + "px");
+            eddiEl.appendChild(s); setTimeout(function () { s.remove(); }, 950);
+        }
+    }
+    // Ab und zu lebt er ein bisschen: winken, Kopf schief legen, umschauen, zwinkern
+    let naechsteRegung = 0;
+    function regung() {
+        const t = Date.now();
+        if (!naechsteRegung) naechsteRegung = t + 7000;
+        if (t < naechsteRegung || launeJetzt !== "normal" || !blaseEl.classList.contains("eddi-weg")) return;
+        naechsteRegung = t + 8000 + Math.random() * 9000;
+        const z = Math.random();
+        if (z < 0.25) beweg("wink");
+        else if (z < 0.5) beweg("neig");
+        else if (z < 0.65) laune("zwinker", 900);
+        else { eddiEl.style.setProperty("--bx", (Math.random() < 0.5 ? -4 : 4) + "px"); eddiEl.style.setProperty("--by", "0px"); setTimeout(zurFrage, 1100); }
+    }
+    function zurFrage() {
+        const f = document.getElementById("question-text"); if (!f || !f.getBoundingClientRect) return;
+        const r = f.getBoundingClientRect(); if (r.width) blick(r.left + r.width / 2, r.top + r.height / 2);
+    }
+    // Kleines Schild über Eddi: verdeckt keine Antworten, Antippen öffnet die Hilfe
+    function melde(text, fn) {
+        if (!schildEl) return;
+        clearTimeout(blaseTimer); blaseEl.classList.add("eddi-weg");
+        schildEl.textContent = text; schildEl.classList.remove("eddi-weg");
+        schildEl.onclick = function (ev) { ev.stopPropagation(); schildEl.classList.add("eddi-weg"); fn(); };
+        laune("denkt", 6000); beweg("wink");
     }
 
     function sage(html, dauerMs) {
         clearTimeout(blaseTimer);
+        schildEl.classList.add("eddi-weg");
         blaseEl.innerHTML = html;
+        blaseEl.classList.add("eddi-weg"); void blaseEl.offsetWidth;
         blaseEl.classList.remove("eddi-weg");
         if (dauerMs) blaseTimer = setTimeout(schweige, dauerMs);
     }
     function schweige() {
         clearTimeout(blaseTimer);
         blaseEl.classList.add("eddi-weg");
-        froh(false);
+        if (schildEl) schildEl.classList.add("eddi-weg");
     }
     function escH(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -141,6 +230,7 @@
         const q = aktuelleFrage();
         if (!q) return;
         if (!blaseEl.classList.contains("eddi-weg")) { schweige(); return; }
+        if (!schildEl.classList.contains("eddi-weg")) { schildEl.click(); return; }
         if (beantwortet()) {
             sage("Hu-huu! Bei der nächsten Frage helfe ich dir gern. 🦉", 2500);
             return;
@@ -155,6 +245,7 @@
             sage("Hu-huu! Ein Tipp kostet " + PREIS + " 🪙 – du hast " + coins + ". Spar noch ein bisschen!", 3500);
             return;
         }
+        laune("denkt", 5000); beweg("neig");
         const art = q.hint ? "dir einen Tipp geben" : "zwei falsche Antworten wegnehmen";
         sage("Soll ich dir helfen? Ich kann " + art + "."
             + "<br><button type='button' class='eddi-knopf eddi-ja' id='eddi-ja'>Ja! (" + (hatSpieler ? PREIS + " 🪙" : "gratis") + ")</button>"
@@ -181,7 +272,7 @@
             if (neu) fuenfzigFuenfzig(q);
             sage("Zwei falsche Antworten habe ich weggenommen – jetzt bist du dran! 💪", 4000);
         }
-        hopp();
+        laune("froh", 2500); hopp();
     }
 
     function fuenfzigFuenfzig(q) {
@@ -202,18 +293,26 @@
 
     // --- Reaktionen auf Antworten ---
     const LOB = { 3: "3 richtig in Folge! Hu-huu! 🎉", 5: "5 am Stück – du bist ja ein echter Profi! 🌟", 10: "10 in Folge?! Ich bin sprachlos … fast. 🏆" };
-    const TROST = ["Nicht schlimm – beim nächsten Mal klappt's! 🦉", "Fehler sind zum Lernen da! 💪", "Knapp daneben ist auch vorbei … weiter geht's!"];
+    const TROST = ["Nicht schlimm – beim nächsten Mal klappt's! 🦉", "Fehler sind zum Lernen da! 💪", "Knapp daneben … weiter geht's!", "Lies die Erklärung, dann weißt du es! 📖", "Das war auch echt knifflig!"];
+    const WEITER = ["Da ist er wieder! 💪", "Siehst du? Du kannst das! 🌟", "Super aufgeholt! 🎉"];
+    let warFalsch = 0;
 
     function nachAntwort(richtig) {
         if (!sichtbar()) return;
         if (richtig) {
             serie++;
-            if (LOB[serie]) { froh(true); hopp(); sage(LOB[serie], 3000); }
-            else schweige();
+            if (LOB[serie]) { sage(LOB[serie], 3000); laune("jubel", 3000); hopp(); sterne(serie >= 5 ? 8 : 5); }
+            else {
+                schweige();
+                if (warFalsch >= 2) sage(WEITER[Math.floor(Math.random() * WEITER.length)], 2600);
+                laune("froh", 1800); beweg("nick"); sterne(3);
+            }
+            warFalsch = 0;
         } else {
-            serie = 0;
-            if (Math.random() < 0.4) sage(TROST[Math.floor(Math.random() * TROST.length)], 2800);
+            serie = 0; warFalsch++;
+            if (warFalsch === 1 && Math.random() < 0.4 || warFalsch === 3) sage(TROST[Math.floor(Math.random() * TROST.length)], 2800);
             else schweige();
+            laune(Math.random() < 0.3 ? "staunt" : "traurig", 2200); beweg("schuettel");
         }
     }
 
@@ -232,7 +331,7 @@
             const altS = window.showQuestion;
             const neuS = function () {
                 tippGenutzt = false;
-                if (blaseEl) schweige();
+                if (blaseEl) { schweige(); laune("normal"); setTimeout(zurFrage, 350); }
                 return altS.apply(this, arguments);
             };
             neuS._eddi = true;
@@ -246,7 +345,7 @@
                 setTimeout(function () {
                     if (sichtbar() && !localStorage.getItem("eddiBegruesst")) {
                         try { localStorage.setItem("eddiBegruesst", "1"); } catch (e) { /* */ }
-                        hopp();
+                        beweg("wink");
                         sage("Hallo, ich bin Eddi! 🦉 Tipp mich an, wenn du einen Tipp brauchst.", 4500);
                     }
                 }, 600);
@@ -269,13 +368,14 @@
                 const m = document.querySelector("main");
                 const links = m ? Math.max(12, Math.round(m.getBoundingClientRect().left) + 8) : 12;
                 eddiEl.style.left = links + "px";
-                blaseEl.style.left = (links + 2) + "px";
+                blaseEl.style.left = schildEl.style.left = (links + 2) + "px";
+                regung();
             }
-            if (!an && !blaseEl.classList.contains("eddi-weg")) schweige();
+            if (!an && !(blaseEl.classList.contains("eddi-weg") && schildEl.classList.contains("eddi-weg"))) schweige();
         }, 400);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
     else start();
 
-    window.Eddi = { sage: sage, schweige: schweige, svg: eulenSVG };
+    window.Eddi = { sage: sage, schweige: schweige, melde: melde, svg: eulenSVG };
 })();

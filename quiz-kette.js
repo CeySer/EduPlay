@@ -36,6 +36,20 @@
 #quiz-kette .qk-balken i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#6366f1,#ec4899);transition:width .5s}
 #quiz-kette .qk-rakete{position:absolute;top:50%;font-size:22px;transform:translate(-50%,-55%) rotate(45deg);transition:left .5s;filter:drop-shadow(0 0 6px rgba(236,72,153,.7))}
 #quiz-kette .qk-balken .qk-pokal{position:absolute;right:-26px;top:50%;transform:translateY(-50%);font-size:20px}
+/* Heller Modus: dunkle Schrift auf hellem Grund (vorher weiß auf Creme, kaum lesbar) */
+body:not(.dark-theme) #quiz-kette{background:#fffaf0;border:2.5px solid #3d2b29;box-shadow:0 3px 0 #3d2b29}
+body:not(.dark-theme) #quiz-kette .qk-zahl{color:#3d2b29!important}
+body:not(.dark-theme) #quiz-kette .qk-zahl small{color:#7a6252!important}
+body:not(.dark-theme) #quiz-kette .qk-stufe{color:#5b4a42!important;background:#f3e4cd}
+body:not(.dark-theme) #quiz-kette .qk-stufe.ok{color:#0b6b46!important;background:#c9f0da}
+body:not(.dark-theme) #quiz-kette .qk-stufe.an{color:#fff!important;background:#5b4bd6;box-shadow:none}
+body:not(.dark-theme) #quiz-kette .qk-reihe::before,body:not(.dark-theme) #quiz-kette .qk-balken{background:#e8d6ba}
+body:not(.dark-theme) #quiz-kette .qk-p{background:#fff;color:#5b4a42;border-color:#b9a48c}
+body:not(.dark-theme) #quiz-kette .qk-p.r{background:#1f9d63;border-color:#14633f;color:#fff;box-shadow:none}
+body:not(.dark-theme) #quiz-kette .qk-p.f{background:#e0384f;border-color:#8f1e30;color:#fff}
+body:not(.dark-theme) #quiz-kette .qk-p.g{background:#7c5cf0;border-color:#4a34a8;color:#fff}
+body:not(.dark-theme) #quiz-kette .qk-p.jetzt{background:#ffcf3f;color:#3d2b29;border-color:#3d2b29;box-shadow:0 0 0 3px rgba(255,207,63,.45);animation:none}
+body:not(.dark-theme) #quiz-kette .qk-serie{color:#fff;background:#c2410c;box-shadow:none}
 @keyframes qk-puls{0%,100%{box-shadow:0 0 0 4px rgba(236,72,153,.35),0 0 14px rgba(236,72,153,.6)}50%{box-shadow:0 0 0 7px rgba(236,72,153,.15),0 0 24px rgba(236,72,153,.9)}}
 @keyframes qk-pop{0%{transform:scale(1.35)}40%{transform:scale(1.7)}100%{transform:scale(1)}}
 @keyframes qk-hops{0%,100%{transform:scale(1.15) translateY(0)}50%{transform:scale(1.15) translateY(-4px)}}

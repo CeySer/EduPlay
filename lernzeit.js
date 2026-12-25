@@ -240,6 +240,11 @@
         if (!q || !window.Eddi || imTest() || quizBeantwortet() || !Array.isArray(q.answers)) return;
         try { if (typeof quizMode !== "undefined" && quizMode === "flashcards") return; } catch (x) { }
         hilfeStufe = stufe;
+        // Erst nur ein kleines Schild, die große Blase kommt beim Antippen (verdeckte sonst die Antworten)
+        if (Eddi.melde) return Eddi.melde(stufe === 1 ? "💡 Tipp? Gratis!" : "👀 Lösung?", () => { if (quizFrage() === q && !quizBeantwortet()) eddiHilfeZeigen(stufe, q); });
+        eddiHilfeZeigen(stufe, q);
+    }
+    function eddiHilfeZeigen(stufe, q) {
         if (stufe === 1) {
             Eddi.sage("Hängst du fest? 🦉 Ich helfe dir – heute gratis!<br><button type='button' class='eddi-knopf eddi-ja' id='lz-tipp'>💡 Tipp</button><button type='button' class='eddi-knopf eddi-nein' id='lz-nein'>Schaff ich allein</button>");
         } else {

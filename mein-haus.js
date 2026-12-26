@@ -3082,7 +3082,13 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         else { e.className = "sl-fx " + (art === "schnipp" ? "sl-schnipp" : art === "pust" ? "sl-pust" : "sl-pling"); e.textContent = art === "schnipp" ? "✂️" : art === "pust" ? "💨" : "✨"; }
         b.appendChild(e); setTimeout(() => e.remove(), 1200);
     }
+    function salonText(w) {
+        const n = (liste, id) => { const v = liste[id]; return v ? (Array.isArray(v) ? v[0] : v) : ""; }, z = (t, x) => x ? `<span class="mh-bz"><i>${t}:</i> <b>${x}</b></span>` : "";
+        const zwei = w.faerb === "straehnen" || w.faerb === "ombre";
+        return z("Frisur", n(Object.assign({}, SALON_STYLE, SALON_LAENGE), w.frisur)) + (w.faerb === "regenbogen" ? "" : z("Farbe", n(FG_HAAR, w.haar))) + (w.faerb && w.faerb !== "ganz" ? z("Art", n(FG_FAERB, w.faerb)) : "") + (zwei ? z("Zweite Farbe", n(FG_HAAR, w.haar2)) : "") + (w.extra && w.extra !== "keine" ? z("Schmuck", n(SALON_SCHMUCK, w.extra)) : "");
+    }
     function salonZeichnen() {
+        studioCss();
         const S2 = SAL, L = S2.L;
         const chips = (key, liste, farbig) => `<div>${Object.entries(liste).map(([id, v]) => {
             const name = Array.isArray(v) ? v[0] : v, punkt = farbig && v[1] && v[1] !== "transparent" ? `<i style="background:${v[1]}"></i>` : "";
@@ -3091,7 +3097,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         const reihe = (titel, inhalt) => `<div class="mh-bastelreihe"><b>${titel}</b>${inhalt}</div>`;
         let inhalt = "";
         const sch = S2.schritt;
-        if (sch === "waschen") inhalt = `<p class="sl-tipp">Erst Shampoo drauf, bis der Kopf voller Schaum ist – dann ausspülen!</p><div class="sl-gross"><button data-akt="shampoo">🧴 Shampoo</button><button data-akt="spuelen">🚿 Ausspülen</button></div>`;
+        if (sch === "waschen") inhalt = `<p class="sl-tipp">Erst einseifen, dann ausspülen!</p><div class="sl-gross"><button data-akt="shampoo">🧴 Shampoo</button><button data-akt="spuelen">🚿 Ausspülen</button></div>`;
         if (sch === "foehnen") inhalt = `<p class="sl-tipp">${S2.Z.nass ? "Die Haare sind noch nass. Tippe ein paar Mal auf den Föhn!" : "Die Haare sind trocken und fluffig ✨"}</p><div class="sl-gross"><button data-akt="foehn">💨 Föhnen ${"●".repeat(S2.foehn)}${"○".repeat(Math.max(0, 3 - S2.foehn))}</button></div>`;
         if (sch === "schneiden") inhalt = `<p class="sl-tipp">Wie lang sollen die Haare sein?</p>` + reihe("✂️ Länge", chips("frisur", SALON_LAENGE));
         if (sch === "faerben") inhalt = reihe("🎨 Art", chips("faerb", FG_FAERB)) + reihe("🖌️ Farbe", chips("haar", FG_HAAR, true)) + (L.faerb === "straehnen" || L.faerb === "ombre" ? reihe("🖌️ Zweite Farbe", chips("haar2", FG_HAAR, true)) : "");
@@ -3100,8 +3106,8 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         const w = S2.wunsch;
         const kopfB = S2.f ? "" : `<div class="mh-modus"><button class="${w ? "an" : ""}" data-m="bestellung">📝 Kundenwunsch</button><button class="${w ? "" : "an"}" data-m="frei">🎨 Frei frisieren</button></div>`;
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel"><div class="mh-bastel-links"><div class="mh-bild mh-salonbild"></div><h3>${esc2(S2.name)} im Salon</h3>
-${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3.org/2000/svg">${figurInner(w, "froh")}</svg><span>„Ich hätte gern so eine Frisur!“</span></div>` : ""}</div>
-<div class="mh-bastel-rechts">${kopfB}<div class="sl-schritte">${SALON_SCHRITTE.map(([id, ic, n]) => `<button class="${sch === id ? "an" : ""}${S2.fertig[id] ? " ok" : ""}" data-s="${id}"><b>${ic}</b>${n}</button>`).join("")}</div>${inhalt}</div>
+</div>
+<div class="mh-bastel-rechts">${kopfB}${w ? `<div class="st-auftrag"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3.org/2000/svg">${figurInner(w, "froh")}</svg><span class="st-text"><small>Ich hätte gern:</small>${salonText(w)}</span></div>` : ""}<div class="sl-schritte">${SALON_SCHRITTE.map(([id, ic, n]) => `<button class="${sch === id ? "an" : ""}${S2.fertig[id] ? " ok" : ""}" data-s="${id}"><b>${ic}</b>${n}</button>`).join("")}</div>${inhalt}</div>
 <div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!${S2.f ? " · 🪙 " + SALON_PREIS : ""}</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
         salonBild();
         const m = $("mh-modal");
@@ -3206,7 +3212,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
     const STUDIO = {
         h: {
             gast: "Der Hund", wuff: "wuff", vb: [-6, -8, 132, 134], schritte: [
-                { id: "schaum", icon: "🧴", name: "Einseifen", art: "rub", p: HUND_P, r: 15, tool: "🧽", tipp: "Rubbel den Hund mit dem Finger ein, bis er voller Schaum ist!", fertig: "Ganz viel Schaum! 🫧", ton: "ploppEins" },
+                { id: "schaum", icon: "🧴", name: "Einseifen", art: "rub", p: HUND_P, r: 15, tool: "🧽", tipp: "Rubbel den Hund mit dem Finger voll Schaum!", fertig: "Ganz viel Schaum! 🫧", ton: "ploppEins" },
                 { id: "dusche", icon: "🚿", name: "Dusche", art: "rub", p: HUND_P, r: 17, tool: "🚿", nach: "schaum", tipp: "Dusch den ganzen Schaum wieder ab!", fertig: "Blitzeblank – aber klitschnass! 💦", ton: "plitsch" },
                 { id: "foehn", icon: "💨", name: "Föhnen", art: "rub", p: HUND_P, r: 19, tool: "💨", nach: "dusche", tipp: "Föhn das Fell trocken!", fertig: "Kuschelweich und trocken! 🐶", ton: "wind" },
                 { id: "schnitt", icon: "✂️", name: "Schnitt", art: "wahl", reihen: [1], tipp: "Welcher Schnitt soll es sein?" },
@@ -3218,7 +3224,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
             gast: "Die Kundin", vb: [-6, -4, 122, 128], schritte: [
                 { id: "bad", icon: "🫧", name: "Handbad", art: "rub", p: HAND_P, r: 15, tool: "🧼", tipp: "Wasch die Hand mit dem Finger sauber!", fertig: "Schön sauber! ✨", ton: "plitsch" },
                 { id: "feile", icon: "📏", name: "Feilen", art: "feile", tool: `<svg viewBox="0 0 60 26" width="58"><rect x="2" y="6" width="56" height="14" rx="7" fill="#ef8fb0" stroke="#3d2b29" stroke-width="3"/><path d="M12 10 v6 M20 10 v6 M28 10 v6 M36 10 v6 M44 10 v6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`, tipp: "Rubbel über jeden Nagel, bis er schön kurz ist!", fertig: "Alle Nägel sind glatt! 👌", ton: "feile" },
-                { id: "lack", icon: "💅", name: "Lack", art: "nagel", reihen: [0], tipp: "Such eine Farbe aus und tippe die Nägel an. Jeder Nagel darf anders sein!" },
+                { id: "lack", icon: "💅", name: "Lack", art: "nagel", reihen: [0], tipp: "Farbe aussuchen, dann die Nägel antippen!" },
                 { id: "trocken", icon: "💡", name: "Trocknen", art: "lampe", tipp: "Der Lack ist noch nass. Schalte die Lampe an!", fertig: "Trocken und glänzend! ✨" },
                 { id: "muster", icon: "✨", name: "Muster", art: "nagel", reihen: [1], tipp: "Muster aussuchen und Nägel antippen." },
                 { id: "sticker", icon: "⭐", name: "Sticker", art: "nagel", reihen: [2], tipp: "Sticker aussuchen und Nägel antippen." }
@@ -3251,14 +3257,15 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
 #mh-modal .st-bild.uv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(155,107,255,.75),rgba(155,107,255,.25));animation:st-uv 1.8s ease forwards}@keyframes st-uv{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
 #mh-modal .st-weiter{width:100%;margin-top:8px;padding:9px;border-radius:14px;border:3px solid #3d2b29;background:#58b487;color:#fff;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 3px 0 #3d2b29;font-family:inherit;text-shadow:0 1px 0 rgba(0,0,0,.3)}
 #mh-modal .st-auftrag{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px dashed #3d2b29;border-radius:14px;padding:3px 8px;margin-bottom:6px;font-weight:900;font-size:.8rem;color:#3d2b29;text-align:left}
-#mh-modal .st-auftrag svg{width:58px;height:54px;flex-shrink:0}#mh-modal .st-auftrag button{margin-left:auto;border:0;background:none;font-size:1.3rem;cursor:pointer}
-#mh-modal .sl-schritte.vier{grid-template-columns:repeat(4,minmax(0,1fr))}@media (orientation:portrait){#mh-modal .mh-studio .sl-schritte:not(.vier){grid-template-columns:repeat(3,minmax(0,1fr))}}
+#mh-modal .st-auftrag svg{width:58px;height:54px;flex-shrink:0}#mh-modal .st-text{flex:1;min-width:0;line-height:1.25}#mh-modal .st-text small{display:block;font-size:.72rem;opacity:.7}#mh-modal .st-auftrag button{margin-left:auto;border:0;background:none;font-size:1.3rem;cursor:pointer}
+#mh-modal .sl-schritte.vier{grid-template-columns:repeat(4,minmax(0,1fr))}@media (orientation:portrait){#mh-modal .mh-bastel .sl-schritte:not(.vier){grid-template-columns:repeat(3,minmax(0,1fr))}}
 #mh-modal .st-bild.ofen::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,rgba(255,120,30,.8),rgba(255,180,60,.35));animation:st-uv 2.3s ease forwards}
 #mh-modal .st-bild.fahrt .st-auto{animation:st-fahrt 2.6s ease-in-out}@keyframes st-fahrt{0%,8%,16%,24%,32%{transform:translate(0,0)}4%,12%,20%,28%{transform:translate(-2px,1.500px) rotate(-.6deg)}38%{transform:translate(-8px,0)}62%{transform:translate(260px,0)}62.1%{transform:translate(-260px,0)}90%{transform:translate(5px,0)}100%{transform:translate(0,0)}}
 #mh-modal .st-fieber{stroke-dasharray:34;animation:st-fieber 1.6s ease-out forwards}@keyframes st-fieber{from{stroke-dashoffset:34}to{stroke-dashoffset:0}}
 #mh-modal .st-loeffel{animation:st-loeffel 1.4s ease-in-out}@keyframes st-loeffel{0%{transform:translate(40px,-20px)}50%,75%{transform:translate(0,0)}100%{transform:translate(40px,-20px);opacity:0}}
 #mh-modal .mh-puls-herz{transform-box:fill-box;transform-origin:center;animation:st-herz .8s ease-in-out infinite}@keyframes st-herz{0%,100%{transform:scale(.85)}30%{transform:scale(1.15)}}
-@media (max-height:520px) and (orientation:landscape){#view-haus .mh-dialog.mh-studio{max-width:780px;grid-template-columns:minmax(0,46%) minmax(0,1fr);padding:10px 12px}#mh-modal .st-bild{height:calc(100dvh - 122px);min-height:150px}#mh-modal .mh-studio .mh-bastel-knoepfe{display:flex;gap:8px}#mh-modal .mh-studio .mh-bastel-knoepfe button{margin-top:4px}#mh-modal .mh-studio h3{display:none}#mh-modal .mh-studio .sl-schritte button{padding:3px 2px;font-size:.64rem}#mh-modal .mh-studio .sl-schritte button b{font-size:1.05rem}}`;
+@media (max-height:520px) and (orientation:landscape){#view-haus .mh-dialog.mh-studio{max-width:820px;grid-template-columns:minmax(0,43%) minmax(0,1fr)}#mh-modal .st-bild{height:auto;flex:1;min-height:0;margin-bottom:0}#mh-modal .mh-studio h3{display:none}#mh-modal .sl-schritte{gap:4px;margin-bottom:4px}#mh-modal .sl-schritte button{position:relative;padding:2px 1px;font-size:.62rem;border-width:2px;border-radius:11px}#mh-modal .sl-schritte button b{font-size:.95rem}#mh-modal .sl-schritte button.ok::after{content:"✓";position:absolute;right:3px;top:0;font-size:.85rem}
+#mh-modal .sl-tipp{font-size:.74rem;margin:1px 0 3px}#mh-modal .st-balken{height:10px;margin:3px 0}#mh-modal .st-weiter{margin-top:5px;padding:5px;font-size:.88rem}#mh-modal .st-auftrag{padding:2px 7px;margin-bottom:4px;gap:6px}#mh-modal .st-auftrag>svg{width:46px;height:44px}#mh-modal .st-auftrag>svg.mh-kbild{width:38px!important;height:38px!important}#mh-modal .st-text .mh-bz{font-size:.74rem;margin:0 7px 0 0}#mh-modal .st-text small{display:none}#mh-modal .sl-gross button{padding:9px}}`;
         document.head.appendChild(st);
     }
     function studioOeffnen(typ) {
@@ -3407,7 +3414,7 @@ ${w ? `<div class="sl-wunsch"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3
             + (weiter && (ST.fertig[s.id] || s.art === "wahl" || (s.art === "nagel" && s.id !== "lack")) ? `<button class="st-weiter" data-weiter="${weiter.id}">Weiter: ${weiter.icon} ${weiter.name}</button>` : "");
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel mh-studio"><div class="mh-bastel-links"><div class="st-bild" style="--sth:${l.hell}">${rubbel && !studioAnteil(s) ? '<div class="st-hand">👆</div>' : ""}</div><h3>${P.titel}</h3></div>
 <div class="mh-bastel-rechts">${S.immerGut ? `<div class="st-auftrag">${kundeKopf(b, "traurig")}<span>„${ST.fall}“</span><button data-neu="1" aria-label="Anderer Patient">🔄</button></div>` : `<div class="mh-modus"><button class="${b ? "an" : ""}" data-m="bestellung">📝 Bestellung</button><button class="${b ? "" : "an"}" data-m="frei">🎨 Frei</button></div>`}
-${b && !S.immerGut ? `<div class="st-auftrag">${kundeKopf(b)}${produktSvg(b.code)}<span>„So hätte ich es gern!“</span><button data-neu="1" aria-label="Andere Bestellung">🔄</button></div>` : ""}
+${b && !S.immerGut ? `<div class="st-auftrag">${kundeKopf(b)}${produktSvg(b.code)}<span class="st-text"><small>Ich hätte gern:</small>${bestellText(b.code)}</span><button data-neu="1" aria-label="Andere Bestellung">🔄</button></div>` : ""}
 <div class="sl-schritte${S.schritte.length === 4 ? " vier" : ""}">${S.schritte.map(x => `<button class="${x.id === s.id ? "an" : ""}${ST.fertig[x.id] ? " ok" : ""}" data-s="${x.id}"><b>${x.icon}</b>${x.name}</button>`).join("")}</div>${inhalt}</div>
 <div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
         studioBild();
@@ -3585,7 +3592,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             vb: [-22, -14, 226, 134], schritte: [
                 { id: "schaum", pflicht: "Das Auto ist noch dreckig! 🧽", icon: "🧽", name: "Einseifen", art: "rub", p: AUTO_P, r: 17, tool: "🧽", tipp: "Rubbel das ganze Auto mit Schaum ein!", fertig: "Volle Schaum-Power! 🫧", ton: "ploppEins" },
                 { id: "dusche", pflicht: "Spül erst den Schaum ab! 🚿", icon: "🚿", name: "Abspülen", art: "rub", p: AUTO_P, r: 18, tool: "🚿", nach: "schaum", tipp: "Spritz den Schaum weg!", fertig: "Sauber! Aber der Lack ist rostig …", ton: "plitsch" },
-                { id: "reifen", pflicht: "Die Reifen sind noch platt! 🛞", icon: "🛞", name: "Reifen", art: "stueck", p: [[47, 90], [145, 90], [47, 90], [145, 90]], r: 26, reihen: [2], tipp: "Beide Reifen sind platt! Antippen: alter Reifen ab, neuer Reifen drauf.", fertig: "Neue Reifen – festgeschraubt! 🔧", ton: "klong" },
+                { id: "reifen", pflicht: "Die Reifen sind noch platt! 🛞", icon: "🛞", name: "Reifen", art: "stueck", p: [[47, 90], [145, 90], [47, 90], [145, 90]], r: 26, reihen: [2], tipp: "Platte Reifen antippen: alt ab, neu drauf!", fertig: "Neue Reifen – festgeschraubt! 🔧", ton: "klong" },
                 { id: "lack", pflicht: "Da fehlt noch Farbe! 🎨", icon: "🎨", name: "Lack", art: "malen", reihen: [1], tool: T_DOSE, tipp: "Farbe aussuchen und mit dem Finger sprühen!", fertig: "Was für ein Glanz! ✨", ton: "spray", p: () => EIN_KREIS(96, 58, 92, 44, 15) },
                 { id: "tuning", icon: "🔥", name: "Tuning", art: "wahl", reihen: [0, 3, 4], festeReihe: 0, tipp: "" },
                 { id: "motor", icon: "🏁", name: "Fahren", art: "lampe", cls: "fahrt", ms: 2600, ton: "motor", knopf: "🔑 Motor starten", tipp: "Dreh den Schlüssel um und gib Gas!", nach: "reifen", fertig: "WROOOM! Der Motor läuft super! 🏎️" }
@@ -3594,7 +3601,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         i: {
             vb: [-12, -32, 146, 158], immerGut: true, lob: "Danke, du hast meinem Tier geholfen! 💚", schritte: [
                 { id: "fieber", pflicht: "Miss erst das Fieber! 🌡️", icon: "🌡️", name: "Fieber", art: "lampe", cls: "fieber", ms: 1800, ton: "tick", knopf: "🌡️ Fieber messen", tipp: "Ist dein Patient ganz warm?", fertig: "39,8 °C – ein bisschen Fieber!" },
-                { id: "herz", pflicht: "Hör noch das Herz ab! 🩺", icon: "🩺", name: "Abhören", art: "rub", p: [[52, 80], [66, 82], [58, 92]], r: 9, tool: T_STETHO, tipp: "Such mit dem Stethoskop das Herz – irgendwo am Bauch!", fertig: "Bumm-bumm, bumm-bumm! 💓", ton: "herz" },
+                { id: "herz", pflicht: "Hör noch das Herz ab! 🩺", icon: "🩺", name: "Abhören", art: "rub", p: [[52, 80], [66, 82], [58, 92]], r: 9, tool: T_STETHO, tipp: "Such mit dem Finger das Herz am Bauch!", fertig: "Bumm-bumm, bumm-bumm! 💓", ton: "herz" },
                 { id: "dorn", pflicht: "Da stecken noch Dornen! 🌵", icon: "🌵", name: "Dornen", art: "stueck", p: DORNEN, r: 14, tipp: "Zieh alle drei Dornen vorsichtig heraus!", fertig: "Alle Dornen sind raus! 😮‍💨", ton: "ploppEins" },
                 { id: "pflaster", pflicht: "Die Wunden brauchen ein Pflaster! 🩹", icon: "🩹", name: "Pflaster", art: "stueck", p: WUNDEN, r: 17, reihen: [2], tipp: "Such eine Farbe aus und tippe die roten Stellen an.", fertig: "Schon viel besser! 🥰", ton: "ploppEins" },
                 { id: "medizin", pflicht: "Es fehlt noch die Medizin! 🥄", icon: "🥄", name: "Medizin", art: "lampe", cls: "medizin", ms: 1500, ton: "blubb", knopf: "🥄 Medizin geben", tipp: "Ein Löffel Saft gegen das Fieber.", nach: "fieber", fertig: "Schluck! Das Fieber ist weg. 💪" },
@@ -3613,7 +3620,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         },
         t: {
             vb: () => ST.fertig.backen || ST.lampe ? [-8, -52, 136, 166] : [-8, -4, 136, 112], schritte: [
-                { id: "ruehren", pflicht: "Rühr erst den Teig! 🥣", icon: "🥣", name: "Rühren", art: "rub", p: RUEHR_P, r: 13, tool: T_BESEN, tipp: "Rühr mit dem Finger im Kreis, bis der Teig glatt ist!", fertig: "Schön cremig! 🥣", ton: "ploppEins" },
+                { id: "ruehren", pflicht: "Rühr erst den Teig! 🥣", icon: "🥣", name: "Rühren", art: "rub", p: RUEHR_P, r: 13, tool: T_BESEN, tipp: "Rühr mit dem Finger im Kreis!", fertig: "Schön cremig! 🥣", ton: "ploppEins" },
                 { id: "backen", pflicht: "Der Kuchen muss noch backen! 🔥", icon: "🔥", name: "Backen", art: "lampe", cls: "ofen", ms: 2300, ton: "brutzeln", nach: "ruehren", reihen: [0], knopf: "🔥 In den Ofen", tipp: "Wie hoch soll die Torte werden?", fertig: "Mmh, das duftet! 🎂" },
                 { id: "creme", pflicht: "Da fehlt noch Creme! 🍰", icon: "🍰", name: "Creme", art: "malen", p: tortenP, anteil: 1, nach: "backen", reihen: [1], tool: T_SPACHTEL, tipp: "Streich die Creme auf die ganze Torte!", fertig: "Glatt wie vom Konditor! 😍", ton: "ploppEins" },
                 { id: "deko", icon: "🕯️", name: "Deko", art: "wahl", nach: "creme", reihen: [2], tipp: "Und oben drauf?" }
@@ -5369,6 +5376,12 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .mh-vitrinenwahl button{background:#fff0f5;border:3px solid var(--mh-k);border-radius:14px;padding:4px;cursor:pointer}
 #view-haus .mh-vitrinenwahl svg{width:100%;height:60px}
 @media (max-height:520px) and (orientation:landscape){#view-haus .mh-dialog.mh-bastel{max-width:680px;display:grid;grid-template-columns:180px 1fr;grid-template-areas:"links rechts" "knoepfe rechts";column-gap:14px;align-items:start}#view-haus .mh-bastel-links{grid-area:links}#view-haus .mh-bastel-rechts{grid-area:rechts}#view-haus .mh-bastel-knoepfe{grid-area:knoepfe}#view-haus .mh-bastel .mh-ja{padding:9px;margin-top:6px}#view-haus .mh-bastel .mh-nein{padding:7px}#view-haus .mh-bastel h3{font-size:1.05rem}#view-haus .mh-bastelreihe{margin-top:4px}#view-haus .mh-chip{padding:4px 9px;font-size:.8rem}#view-haus .mh-dialog .mh-bild:has(.mh-bastelbild){height:110px}#view-haus .mh-dialog .mh-bild svg.mh-bastelbild{height:110px}}
+/* Querformat: Fenster passt immer ganz ins Bild. Bild und Knöpfe stehen fest, nur die Auswahl rechts kann scrollen */
+@media (max-height:520px) and (orientation:landscape){#view-haus .mh-modal:has(>.mh-bastel){padding:6px}#view-haus .mh-dialog.mh-bastel{max-width:760px;height:calc(100dvh - 12px);max-height:none;overflow:hidden;box-sizing:border-box;padding:9px 11px;grid-template-columns:minmax(0,34%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;row-gap:7px;box-shadow:none}
+#view-haus .mh-bastel .mh-bastel-links{min-height:0;display:flex;flex-direction:column;justify-content:center}#view-haus .mh-bastel .mh-bastel-links .mh-bild{flex:1 1 0;height:auto!important;min-height:0;margin:0;display:flex;align-items:center;justify-content:center}#view-haus .mh-bastel .mh-bastel-links .mh-bild svg{width:100%!important;height:100%!important;max-height:100%!important}#view-haus .mh-bastel .mh-bastel-links h3{margin:2px 0 0;font-size:.95rem;line-height:1.15}
+#view-haus .mh-bastel .mh-bastel-rechts{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 3px 4px 0}#view-haus .mh-bastel .mh-bastel-knoepfe{display:flex;gap:8px;padding-bottom:3px}#view-haus .mh-bastel .mh-bastel-knoepfe button{flex:1;width:auto;margin:0;padding:8px 6px;font-size:.92rem}
+#view-haus .mh-bastel .mh-modus{margin-bottom:4px}#view-haus .mh-bastel .mh-modus button{padding:3px 8px;font-size:.76rem;border-width:2px}#view-haus .mh-bastel .mh-bastelreihe{margin-top:2px}#view-haus .mh-bastel .mh-bastelreihe b{font-size:.78rem;margin-bottom:2px}#view-haus .mh-bastel .mh-bastelreihe div{gap:4px}#view-haus .mh-bastel .mh-chip{padding:3px 8px;font-size:.76rem;border-width:2px}#view-haus .mh-bastel .mh-chip.an{box-shadow:0 2px 0 var(--mh-k)}#view-haus .mh-bastel .mh-bestellung{padding:3px 8px;margin-bottom:3px;align-items:center}#view-haus .mh-bastel .mh-bestellung small{display:none}#view-haus .mh-bastel .mh-bz{font-size:.76rem;margin:0 8px 0 0}#view-haus .mh-bastel .mh-bestellbild{flex-basis:52px;height:42px}#view-haus #mh-modal .mh-bastel .mh-kbild{width:38px;height:38px}#view-haus .mh-bastel .mh-bastelreihe{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px}#view-haus .mh-bastel .mh-bastelreihe>div{display:contents}#view-haus .mh-bastel .mh-bastelreihe b{margin:0 2px 0 0}#view-haus .mh-bastel .mh-bz b{font-size:inherit}}
+#view-haus .mh-dialog.mh-bastel{animation:none}
 #view-haus .mh-bon{transform:translateY(34px)}
 #view-haus .mh-obj.spielt .mh-bon{animation:mh-bonAnim 1.4s ease-out}
 @keyframes mh-bonAnim{0%{transform:translateY(34px)}40%,85%{transform:translateY(0)}100%{transform:translateY(34px)}}

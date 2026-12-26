@@ -227,7 +227,7 @@
     }
     function runde(art, eigene) {
         sfx("tap");
-        S = { art, k: klasse, nr: 0, rundeHilfen: 0, eigene: eigene || null, coins: 0 };
+        S = { art, k: klasse, nr: 0, rundeHilfen: 0, eigene: eigene || null, coins: 0, erg: [] };
         naechste();
     }
     // gemischte Runden: art = "mal+geteilt"
@@ -253,7 +253,7 @@
     }
     function beginne() {
         S.modus = "heft";
-        S.blatt = blattVon(S.aufgabe); S.i = 0; S.fehler = 0; S.hilfen = 0; S.eingaben = {}; S.aRaten = 0;
+        S.blatt = blattVon(S.aufgabe); S.i = 0; S.fehler = 0; S.hilfen = 0; S.eingaben = {}; S.aRaten = 0; S.aUnsicher = 0;
         zeichneHeft();
         try { window.scrollTo(0, 0); } catch (x) { }
     }
@@ -301,7 +301,7 @@
             S.eingaben[key] = { t: akt.soll }; S.fehler = 0; sfx("tap");
             weiter();
         } else {
-            S.fehler++; sfx("wrong");
+            S.fehler++; if (S.fehler === 2) S.aUnsicher++; sfx("wrong");
             if (schnell) { S.aRaten = (S.aRaten || 0) + 1; S.rateFolge = (S.rateFolge || 0) + 1; } else S.rateFolge = 0;
             if (S.rateFolge >= 3) {
                 S.rateFolge = 0; S.gesperrt = true;
@@ -334,14 +334,17 @@
             klangGut();
             return knoepfe(false);
         }
-        const ohneHilfe = S.hilfen === 0, warGeraten = (S.aRaten || 0) >= 3;
+        // Gelöst = selbst gerechnet. Geraten, vorgemacht oder in vielen Spalten mehrmals probiert:
+        // am Ende richtig, in der Endbewertung aber nicht gelöst.
+        const warGeraten = (S.aRaten || 0) >= 3, selbst = !warGeraten && S.hilfen + S.aUnsicher < Math.max(2, Math.ceil(S.blatt.schritte.length / 4)), ohneHilfe = selbst && S.hilfen === 0;
+        if (!S.eigene) S.erg[S.nr - 1] = selbst ? 1 : warGeraten ? 2 : 0;
         S.rundeHilfen += S.hilfen; S.rundeRaten = (S.rundeRaten || 0) + (warGeraten ? 1 : 0);
-        if (!S.eigene && !warGeraten) { const c = coinsGeben((ohneHilfe ? 5 : 3) + (S.ue && !S.ueGeholfen ? 1 : 0)); S.coins += c; const d = daten(); d.geloest++; speichern(); }
+        if (!S.eigene && !warGeraten) { const c = coinsGeben((ohneHilfe ? 5 : 3) + (S.ue && !S.ueGeholfen ? 1 : 0)); S.coins += c; const d = daten(); if (selbst) d.geloest++; speichern(); }
         let ueTxt = "";
         if (S.ue) { const abst = Math.abs(e - S.ue.soll); ueTxt = ` Überschlag ${S.ue.soll} – ${abst <= Math.max(10, S.ue.soll * 0.15) ? "passt gut! 👍" : "liegt ein Stück weg, das ist beim Runden okay."}`; }
         if (!S.ue && S.ueMoeglich) ueTxt = " 📐 Denk beim nächsten Mal an den Überschlag – damit merkst du Fehler schneller (und es gibt 1 🪙 extra).";
         else if (S.ue && !S.ueGeholfen && !S.eigene) ueTxt += " +1 🪙 für den Überschlag.";
-        blase(`🎉 ${ohneHilfe ? "Super, ganz allein!" : "Geschafft!"} ${erg}.${ueTxt}`, "gut");
+        blase(`${ohneHilfe ? "🎉 Super, ganz allein!" : selbst ? "🎉 Geschafft!" : warGeraten ? "🎲 Am Ende richtig, aber geraten – das zählt nicht als gelöst." : "👍 Am Ende richtig! Mit so vielen Versuchen zählt es noch nicht als gelöst."} ${erg}.${ueTxt}`, "gut");
         klangGut();
         knoepfe(!!probeVon(a));
     }
@@ -369,12 +372,14 @@
 <button class="sr-gross" onclick="Schriftlich.runde('${S.art}')">Nochmal in Ruhe</button><button class="sr-leise" onclick="Schriftlich.start()">Andere Rechenart</button></div></div>`;
             return;
         }
-        const st = S.rundeHilfen === 0 ? 3 : S.rundeHilfen <= 3 ? 2 : 1, d = daten(), key = S.art + "_" + S.k, alt = d.sterne[key] || 0;
+        const gel = S.erg.filter(x => x === 1).length, ges = S.erg.length;
+        const st = gel === ges ? (S.rundeHilfen === 0 ? 3 : 2) : gel * 2 >= ges ? 2 : 1, d = daten(), key = S.art + "_" + S.k, alt = d.sterne[key] || 0;
         if (st > alt) d.sterne[key] = st;
         speichern();
-        aufgabeAbhaken(S.art, S.k, st);
+        aufgabeAbhaken(S.art, S.k, st, gel, ges);
         root().innerHTML = `<div class="sr-kopf"><button class="sr-rund" onclick="Schriftlich.start()">✕</button><h2>Runde geschafft!</h2></div><div class="sr-inhalt"><div class="sr-karte sr-ende"><div class="sr-grosssterne">${"★".repeat(st)}${"☆".repeat(3 - st)}</div>
-<p>${st === 3 ? "Alles ohne Hilfe – stark!" : st === 2 ? "Fast ohne Hilfe – sehr gut!" : "Gut geübt! Mit jeder Runde wird es leichter."}</p><p class="sr-coins">+${S.coins} 🪙</p>
+<p class="sr-bilanz">${S.erg.map(x => `<i class="${x === 1 ? "ja" : "nein"}">${x === 1 ? "✓" : x === 2 ? "🎲" : "↻"}</i>`).join("")}</p><p><b>${gel} von ${ges} gelöst</b></p>
+<p>${gel < ges ? `${ges - gel === 1 ? "Eine Aufgabe war" : ges - gel + " Aufgaben waren"} am Ende richtig, aber ${S.erg.includes(2) ? "geraten" : "mit vielen Versuchen"} – das zählt nicht als gelöst.` : st === 3 ? "Alles ohne Hilfe – stark!" : "Fast ohne Hilfe – sehr gut!"}</p><p class="sr-coins">+${S.coins} 🪙</p>
 <button class="sr-gross" onclick="Schriftlich.runde('${S.art}')">Noch eine Runde</button><button class="sr-leise" onclick="Schriftlich.start()">Andere Rechenart</button></div></div>`;
         sfx("win");
     }
@@ -492,6 +497,7 @@
 #view-schriftlich .sr-check{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:800}
 #view-schriftlich .sr-fehlertext{color:#c2410c;text-align:center;min-height:1em}
 #view-schriftlich .sr-ende{text-align:center}
+#view-schriftlich .sr-bilanz{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:8px 0}#view-schriftlich .sr-bilanz i{font-style:normal;font-weight:900;width:34px;height:34px;border-radius:50%;border:2.5px solid #3d2b29;display:grid;place-items:center;background:#ffe0b8}#view-schriftlich .sr-bilanz i.ja{background:#bfe8cd}
 #view-schriftlich .sr-grosssterne{font-size:3rem;color:#f5b301;letter-spacing:6px}
 #view-schriftlich .sr-coins{font-size:1.4rem;font-weight:900!important}
 @media (max-height:500px) and (orientation:landscape){#view-schriftlich .sr-inhalt{max-width:900px;display:grid;grid-template-columns:1fr minmax(260px,360px);gap:12px;align-items:start}#view-schriftlich .sr-heftrahmen{grid-row:span 4;padding:4px 0}#view-schriftlich .sr-pad{grid-template-columns:repeat(4,1fr)}#view-schriftlich .sr-pad button{padding:8px 0;font-size:1.15rem}#view-schriftlich .sr-blase{font-size:.85rem;margin:0}#view-schriftlich .sr-kopf{padding:6px 14px}#view-schriftlich .sr-sub,#view-schriftlich .sr-chips,#view-schriftlich .sr-arten,#view-schriftlich .sr-eigen,#view-schriftlich .sr-hinweis,#view-schriftlich .sr-karte{grid-column:1/-1}}
@@ -521,13 +527,13 @@
     function offeneSchriftlich(p) { return (p && Array.isArray(p.pendingSchriftlich)) ? p.pendingSchriftlich.filter(x => x && x.id) : []; }
     window.offeneSchriftlich = offeneSchriftlich;
     const titelVon = (art, k, runden) => `${artListe(art).map(a => ARTEN[a].name).join(" + ")} · ${STUFEN[k]}${runden > 1 ? ` (${runden}×)` : ""}`;
-    function aufgabeAbhaken(art, k, sterne) {
+    function aufgabeAbhaken(art, k, sterne, gel, ges) {
         const p = spieler(); if (!p) return;
         const liste = offeneSchriftlich(p), t = liste.find(x => x.id === art + "~" + k); if (!t) return;
-        t.erledigt = (t.erledigt || 0) + 1;
+        t.erledigt = (t.erledigt || 0) + 1; t.gel = (t.gel || 0) + gel; t.ges = (t.ges || 0) + ges;
         if (t.erledigt >= (t.runden || 1)) {
             p.pendingSchriftlich = liste.filter(x => x !== t);
-            p.srNotices = [{ id: t.id, title: t.title, at: Date.now(), sterne, seen: false }].concat(p.srNotices || []).slice(0, 8);
+            p.srNotices = [{ id: t.id, title: t.title, at: Date.now(), sterne, gel: t.gel, ges: t.ges, seen: false }].concat(p.srNotices || []).slice(0, 8);
             if (typeof showToast === "function") showToast("✅ Schriftlich-rechnen-Aufgabe erledigt!", "success");
             try { if (typeof addZeit === "function") addZeit(5); } catch (x) { }
         } else if (typeof showToast === "function") showToast(`✏️ Noch ${(t.runden || 1) - t.erledigt} Runde(n) für deine Aufgabe`, "info");
@@ -641,7 +647,7 @@
 <span class="text-[11px] font-bold text-sky-200 min-w-0 truncate">Offen: ${esc(t.title)} · ${t.erledigt || 0}/${t.runden || 1}${ft(t)}</span>
 <button type="button" onclick="srZuruecknehmen('${esc(t.id)}')" class="text-[10px] font-black text-gray-400 hover:text-white shrink-0">✕ Zurücknehmen</button></div>`).join("");
         (p.srNotices || []).forEach((n, i) => { if (n.seen) return; html += `<div class="flex items-start justify-between gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-2.5 py-2">
-<div class="text-[11px] font-bold text-emerald-200">Fertig: ${esc(n.title)}${n.sterne ? " · " + "★".repeat(n.sterne) : ""}</div><button type="button" class="text-[10px] font-black text-gray-400" onclick="srNoticeOk(${i})">OK</button></div>`; });
+<div class="text-[11px] font-bold text-emerald-200">Fertig: ${esc(n.title)}${n.ges ? ` · ${n.gel} von ${n.ges} gelöst` : ""}${n.sterne ? " · " + "★".repeat(n.sterne) : ""}</div><button type="button" class="text-[10px] font-black text-gray-400" onclick="srNoticeOk(${i})">OK</button></div>`; });
         box.innerHTML = html;
         const s = $("dash-sr-sterne"); if (s) s.innerHTML = sterneHtml(p);
     }

@@ -211,7 +211,7 @@
                 .sort((x, y) => Date.parse(x.date) - Date.parse(y.date))[0];
             if (treffer) {
                 r.code = 'erledigt'; r.fort = 1;
-                r.ergebnis = treffer.correct + '/' + treffer.total + ' richtig';
+                r.ergebnis = treffer.correct + '/' + treffer.total + ' gelöst' + (treffer.geraten ? ' · 🎲 ' + treffer.geraten + '× geraten' : '');
                 r.fertigAm = Date.parse(treffer.date); r.dauer = treffer.durationSec;
                 return r;
             }
@@ -278,10 +278,10 @@
             liste.push({ id: 'alt-krn-' + i, kind: k, typ: 'kopf', alt: true, fertig: true, srNr: i, titel: 'Kopfrechnen: ' + n.title, erstellt: n.at || 0, sterne: 0 });
         });
         (p.rrNotices || []).slice(0, 5).forEach((n, i) => {
-            liste.push({ id: 'alt-rrn-' + i, kind: k, typ: 'raetsel', alt: true, fertig: true, srNr: i, titel: 'Rätsel: ' + n.title, erstellt: n.at || 0, sterne: n.sterne || 0 });
+            liste.push({ id: 'alt-rrn-' + i, kind: k, typ: 'raetsel', alt: true, fertig: true, srNr: i, titel: 'Rätsel: ' + n.title + (n.ges ? ' · ' + n.gel + ' von ' + n.ges + ' gelöst' : ''), erstellt: n.at || 0, sterne: n.sterne || 0 });
         });
         (p.srNotices || []).slice(0, 5).forEach((n, i) => {
-            liste.push({ id: 'alt-srn-' + i, kind: k, typ: 'schriftlich', alt: true, fertig: true, srNr: i, titel: 'Schriftlich: ' + n.title, erstellt: n.at || 0, sterne: n.sterne || 0 });
+            liste.push({ id: 'alt-srn-' + i, kind: k, typ: 'schriftlich', alt: true, fertig: true, srNr: i, titel: 'Schriftlich: ' + n.title + (n.ges ? ' · ' + n.gel + ' von ' + n.ges + ' gelöst' : ''), erstellt: n.at || 0, sterne: n.sterne || 0 });
         });
         const g = p.studyGoal;
         if (g && g.minutes && (!g.day || g.day === tag())
@@ -898,7 +898,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         if ((p.testHistory || []).length) {
             html += `<div class="eb-h2">Letzte Tests</div>` + p.testHistory.slice(0, 3).map(t =>
                 `<div class="eb-card"><div class="eb-row"><span class="eb-sp">📝 ${h(katTitel(t.categories) || 'Test')}</span><b>${t.correct}/${t.total}</b></div>
-                <div class="eb-sub">${tagName(Date.parse(t.date))} ${uhrzeit(Date.parse(t.date))} · ${minuten(t.durationSec)}</div></div>`).join('');
+                <div class="eb-sub">${tagName(Date.parse(t.date))} ${uhrzeit(Date.parse(t.date))} · ${minuten(t.durationSec)}${t.geraten ? ` · 🎲 ${t.geraten}× geraten` : ''}</div></div>`).join('');
         }
         return html;
     }

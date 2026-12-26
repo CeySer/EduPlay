@@ -63,7 +63,8 @@
             <div class="text-7xl">${emoji}</div>
             <h2 class="text-2xl font-black text-white">${msg}</h2>
             <div class="text-5xl font-black text-emerald-400">${correct} / ${total}</div>
-            <div class="text-gray-400 font-bold">${pct}% richtig</div>
+            <div class="text-gray-400 font-bold">${pct}% gelöst</div>
+            ${geratenHinweisHTML()}
             <div class="flex gap-3 mt-4">
                 <button onclick="replayLesson()" class="flex-1 p-3 bg-blue-600 rounded-xl font-bold text-white shadow-lg hover:bg-blue-500 transition">🔄 Nochmal</button>
                 <button onclick="switchView('menu')" class="flex-1 p-3 bg-emerald-600 rounded-xl font-bold text-white shadow-lg hover:bg-emerald-500 transition">⬅ Beenden</button>
@@ -417,6 +418,14 @@
             }
         }
 
+        // Geraten und trotzdem richtig (Rate-Erkennung in lernzeit.js): Die Antwort wird als
+        // richtig angezeigt, zählt aber in der Endbewertung nicht als gelöst.
+        let quizGeraten = 0;
+        function geratenHinweisHTML() {
+            if (!quizGeraten) return "";
+            return `<div class="text-sm font-bold text-amber-300">🎲 ${quizGeraten === 1 ? "1 Frage war" : quizGeraten + " Fragen waren"} zwar richtig, aber geraten – das zählt nicht als gelöst.</div>`;
+        }
+
         function checkQuiz(sel, cor, exp, correctAnswerText) {
             if (testMode && testTimeRemaining <= 0) return;
             const btns = document.getElementById("options-container").children;
@@ -428,12 +437,16 @@
             }
 
             const q = currentQuestions[qIndex];
+            const geraten = sel === cor && window.__quizGeraten === true, geloest = sel === cor && !geraten;
+            window.__quizGeraten = false;
+            if (testAnsweredCount === 0) quizGeraten = 0;
+            if (geraten) quizGeraten++;
             if (currentPlayer) {
                 if (!currentPlayer.stats) currentPlayer.stats = {};
                 if (!currentPlayer.stats[q.category]) currentPlayer.stats[q.category] = { attempts: 0, correct: 0 };
                 currentPlayer.stats[q.category].attempts++;
                 if (!currentPlayer.wrongQuestions) currentPlayer.wrongQuestions = [];
-                if (sel === cor) {
+                if (geloest) {
                     currentPlayer.stats[q.category].correct++;
                     currentPlayer.wrongQuestions = currentPlayer.wrongQuestions.filter(w => !(w.category === q.category && ((w.id && q.id) ? w.id === q.id : w.question === q.question)));
                 } else {
@@ -453,13 +466,20 @@
                     if (!currentPlayer.topicStats) currentPlayer.topicStats = {};
                     if (!currentPlayer.topicStats[topicKey]) currentPlayer.topicStats[topicKey] = { attempts: 0, correct: 0 };
                     currentPlayer.topicStats[topicKey].attempts++;
-                    if (sel === cor) currentPlayer.topicStats[topicKey].correct++;
+                    if (geloest) currentPlayer.topicStats[topicKey].correct++;
                 }
             }
-            testAnsweredCount++; if (sel === cor) testCorrectCount++;
+            testAnsweredCount++; if (geloest) testCorrectCount++;
 
             const expBox = document.getElementById("explanation-box");
-            if (sel === cor) {
+            if (geraten) {
+                savePlayerProgress();
+                SFX.correct();
+                expBox.innerHTML =
+                    `<div class="font-black text-amber-300 mb-1 flex items-center gap-2"><span class="text-2xl">🎲</span> Richtig – aber das ging sehr schnell.</div><div class="text-white text-sm font-bold">Geraten zählt am Ende nicht als gelöst. Lies die nächste Frage in Ruhe!</div><div class="text-gray-300 text-sm mt-2">${exp}</div>`;
+                expBox.className =
+                    "p-4 bg-white/5 border-l-4 border-amber-400 rounded-xl text-left mt-5 shadow-inner block";
+            } else if (sel === cor) {
                 addXP((typeof quizBelohnung === "function") ? quizBelohnung(q) : 10);
                 SFX.correct();
                 expBox.innerHTML =
@@ -879,6 +899,7 @@
                     date: new Date().toISOString(),
                     correct: testCorrectCount,
                     total: total,
+                    geraten: quizGeraten,
                     durationSec: durationSec,
                     seenByParent: false,
                     categories: cats
@@ -913,7 +934,8 @@
             <div class="text-7xl">${emoji}</div>
             <h2 class="text-2xl font-black text-white">${msg}</h2>
             <div class="text-5xl font-black text-emerald-400">${correct} / ${total}</div>
-            <div class="text-gray-400 font-bold">${pct}% richtig beantwortet</div>
+            <div class="text-gray-400 font-bold">${pct}% gelöst</div>
+            ${geratenHinweisHTML()}
             ${dur ? `<div class="text-sm text-indigo-300 font-bold">⏱ Dauer: ${dur}</div>` : ""}
             <div class="flex gap-3 mt-4">
                 <button onclick="startAssignedTest()" class="flex-1 p-3 bg-blue-600 rounded-xl font-bold text-white shadow-lg hover:bg-blue-500 transition">🔄 Nochmal</button>

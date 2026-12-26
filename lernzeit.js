@@ -195,7 +195,7 @@
         btns.forEach(b => { b.disabled = true; b.style.opacity = "0.45"; });
         setTimeout(() => btns.forEach(b => { b.disabled = false; b.style.opacity = ""; }), sek * 1000);
     }
-    let frageGezeigt = 0;
+    let frageGezeigt = 0, schnellFalsch = 0;
     function quizHaken() {
         if (typeof window.showQuestion === "function" && !window.showQuestion.__lz) {
             const altS = window.showQuestion;
@@ -205,18 +205,23 @@
         if (typeof window.checkQuiz !== "function" || window.checkQuiz.__lz) return;
         const alt = window.checkQuiz;
         const neu = function (sel, cor, exp, txt) {
+            window.__quizGeraten = false;
             try {
+                if (typeof testAnsweredCount !== "undefined" && testAnsweredCount === 0) schnellFalsch = 0;
                 const p = spieler(), q = quizFrage();
                 if (p && q && sel !== undefined && !(sel === cor && hilfeStufe === 2) && !quizBeantwortet()) {
                     const grenze = Math.min(5, Math.max(2, 1 + String(q.question || "").length / 25));
                     const seit = frageGezeigt && Date.now() - frageGezeigt < 600000 ? (Date.now() - frageGezeigt) / 1000 : (Date.now() - aufgabeStartMs) / 1000 + 1;
                     if (seit < grenze) {
                         geraten("view-quiz", 1); rateFolge++;
+                        if (sel !== cor) schnellFalsch++;
                         if (sel === cor) {
-                            if (streng(p)) {
-                                const falsch = (q.answers || []).findIndex((a, i) => i !== cor);
-                                if (falsch >= 0) { sel = falsch; arguments[0] = falsch; }
-                                setTimeout(() => { try { if (window.Eddi) Eddi.sage("🎲 Das ging zu schnell – geraten zählt nicht. Lies die Frage in Ruhe!", 4000); } catch (x) { } }, 300);
+                            // Bleibt richtig, zählt am Ende aber nicht als gelöst (quiz-core.js). Jüngere
+                            // Kinder erst, wenn sie in dieser Runde schon schnell danebengetippt haben –
+                            // sonst träfe es die, die es einfach wissen.
+                            if (streng(p) || schnellFalsch > 0) {
+                                window.__quizGeraten = true;
+                                setTimeout(() => { try { if (window.Eddi) Eddi.sage("🎲 Das ging zu schnell – geraten zählt nicht als gelöst. Lies die Frage in Ruhe!", 4000); } catch (x) { } }, 300);
                             } else {
                                 const w = p.wrongQuestions = Array.isArray(p.wrongQuestions) ? p.wrongQuestions : [];
                                 if (q.category && !w.some(x => x.category === q.category && ((x.id && q.id) ? x.id === q.id : x.question === q.question))) setTimeout(() => { if (!w.some(x => x.question === q.question)) w.push({ category: q.category, question: q.question, id: q.id || "" }); }, 0);

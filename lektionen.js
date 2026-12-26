@@ -17661,7 +17661,7 @@ function renderLektionUebergang(stufe, richtig, total, pct) {
     const gut = pct >= 60;
     document.getElementById("lektion-uebergang-emoji").innerText = gut ? "🎉" : "💪";
     document.getElementById("lektion-uebergang-titel").innerText = gut ? "Stark gemacht!" : "Noch nicht bestanden";
-    document.getElementById("lektion-uebergang-ergebnis").innerText = `${richtig} von ${total} richtig (${pct}%)`;
+    document.getElementById("lektion-uebergang-ergebnis").innerText = `${richtig} von ${total} gelöst (${pct}%)` + (typeof quizGeraten !== "undefined" && quizGeraten ? `\n🎲 ${quizGeraten}× geraten – zählt nicht als gelöst` : "");
     const btn = document.getElementById("lektion-uebergang-weiter-btn");
     if (!gut) {
         btn.innerText = "🔄 Übung nochmal";

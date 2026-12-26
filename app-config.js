@@ -1717,7 +1717,11 @@ const geladen = _questionCounts[key] || 0;
         }
 
         function togglePushNotifications() {
-            if (!pushNotifOn) {
+            if (!notificationsEnabled()) {
+                if (notificationsSupported() && Notification.permission === "denied") {
+                    showToast("Benachrichtigungen sind blockiert. Bitte in den Handy-Einstellungen für EduPlay erlauben.", "error");
+                    return;
+                }
                 enablePushNotifications();
                 return;
             }
@@ -1728,11 +1732,10 @@ const geladen = _questionCounts[key] || 0;
         }
 
         function updatePushToggleUI() {
-            const el = document.getElementById("push-toggle-label");
-            if (!el) return;
-            if (!notificationsSupported()) { el.textContent = "nicht verfügbar"; return; }
-            if (Notification.permission === "denied") { el.textContent = "blockiert"; return; }
-            el.textContent = (pushNotifOn && Notification.permission === "granted") ? "an" : "aus";
+            const text = !notificationsSupported() ? "nicht verfügbar"
+                : Notification.permission === "denied" ? "blockiert"
+                : notificationsEnabled() ? "an" : "aus";
+            document.querySelectorAll(".push-toggle-label").forEach(function (el) { el.textContent = text; });
         }
 
         function showDuelNotification(title, body, tag, urlHash) {
@@ -2003,10 +2006,22 @@ const geladen = _questionCounts[key] || 0;
 
         // ============================================================
         //  HINTERGRUNDMUSIK (26.12.2026) – eigene Melodie, eigener Schalter
-        //  Läuft nur in MUSIK_VIEWS; beim Lernen, im Quiz und in Spielen ist
-        //  es still. Geladen wird erst nach dem ersten Antippen.
+        //  Läuft in MUSIK_VIEWS und leiser in MUSIK_SPIELE (gegeneinander);
+        //  beim Lernen und im Quiz ist es still. Geladen wird erst nach dem
+        //  ersten Antippen.
         // ============================================================
         const MUSIK_VIEWS = ['family-hub', 'menu', 'spielen', 'rewards', 'einstellungen', 'haus'];
+        // Spielen mehrere Handys in einem Raum, läuft die Musik nur auf einem:
+        // bei dem, der das Spiel erstellt hat.
+        const musikNurErsteller = function () { return typeof isLiveDuelCreator !== "undefined" && isLiveDuelCreator; };
+        const musikFrag = function (name) { return function () { const m = window[name]; return !m || !m._musik || m._musik(); }; };
+        const MUSIK_SPIELE = {
+            'live-duel-setup': true, 'live-duel-lobby': musikNurErsteller, 'live-duel-play': musikNurErsteller, 'live-duel-result': musikNurErsteller,
+            'duel-setup': true, 'duel-play': true, 'duel-result': true, 'coded-lobby-setup': true,
+            'wortraten-setup': true, 'wortraten-play': true, 'wortraten-result': true,
+            'scrabble-setup': true, 'scrabble-play': true, 'scrabble-result': true,
+            'bingo': musikFrag("Bingo"), 'ka': musikFrag("KopfArena"), 'slf': musikFrag("SLF")
+        };
         const MUSIK_DATEI = "audio/bgm/froehlich.mp3";
         // Die Datei enthält die Melodie etwas länger als einmal. Ein Durchlauf
         // sind 64 Schläge bei 116 bpm, darum ist der Sprung nicht zu hören.
@@ -2024,8 +2039,14 @@ const geladen = _questionCounts[key] || 0;
         function musikIstAn() { return musikWahl ? musikWahl === "on" : soundOn; }
         function musikSoll() {
             return musikAngetippt && !musikGesperrt && !document.hidden && musikIstAn()
-                && musicVolume > 0 && MUSIK_VIEWS.indexOf(musikView) !== -1;
+                && musicVolume > 0 && (MUSIK_VIEWS.indexOf(musikView) !== -1 || musikImSpiel());
         }
+        function musikImSpiel() {
+            const s = Object.prototype.hasOwnProperty.call(MUSIK_SPIELE, musikView) ? MUSIK_SPIELE[musikView] : false;
+            return typeof s === "function" ? !!s() : s;
+        }
+        // Im Spiel leiser, damit Töne und Ansagen gut zu hören sind
+        function musikPegel() { return musicVolume / 2 * (MUSIK_VIEWS.indexOf(musikView) === -1 ? 0.55 : 1); }
 
         function musikLaden() {
             if (!musikLaedt) {
@@ -2048,9 +2069,10 @@ const geladen = _questionCounts[key] || 0;
                 if (!musicCtx) {
                     musicCtx = new (window.AudioContext || window.webkitAudioContext)();
                     musicGain = musicCtx.createGain();
-                    musicGain.gain.value = musicVolume / 2;
+                    musicGain.gain.value = musikPegel();
                     musicGain.connect(musicCtx.destination);
                 }
+                musicGain.gain.setTargetAtTime(musikPegel(), musicCtx.currentTime, 0.2);
                 if (musicCtx.state !== "running") musicCtx.resume();
                 if (musikQuelle) return;
                 if (!musikPuffer) {
@@ -2096,7 +2118,7 @@ const geladen = _questionCounts[key] || 0;
         function setMusicVolume(pct) {
             musicVolume = Math.max(0, Math.min(100, parseInt(pct) || 0)) / 100;
             try { localStorage.setItem("eduplayMusikLaut", musicVolume); } catch (e) { /* */ }
-            if (musicGain) musicGain.gain.setTargetAtTime(musicVolume / 2, musicCtx.currentTime, 0.05);
+            if (musicGain) musicGain.gain.setTargetAtTime(musikPegel(), musicCtx.currentTime, 0.05);
             updateMusikUI();
             musikAktualisieren();
         }
@@ -2105,11 +2127,12 @@ const geladen = _questionCounts[key] || 0;
         ["click", "keydown"].forEach(function (art) {
             document.addEventListener(art, function () {
                 musikAngetippt = true;
-                if (!musicCtx || musicCtx.state !== "running") musikAktualisieren();
+                musikAktualisieren();
             }, { passive: true });
         });
         document.addEventListener("visibilitychange", musikAktualisieren);
         document.addEventListener("DOMContentLoaded", updateMusikUI);
+        document.addEventListener("DOMContentLoaded", updatePushToggleUI);
 
         // ============================================================
         //  VORLESEFUNKTION (Klasse 1/2)

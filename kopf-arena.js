@@ -983,7 +983,7 @@ ${d.modus === "buzzer" ? `<div class="ka-buzz" id="ka-buzz-text">${buzzText}</di
     // nach stadtlandfluss.js einhaken (dessen Wrapper bleibt darunter erhalten)
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(init, 50)); else setTimeout(init, 50);
 
-    window.KopfArena = {
+    window.KopfArena = { _musik: () => O.rolle !== "spieler" || istHost(O.data),
         tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(true); },
         oeffne, t: taste,
         _set: set, _start: () => { stoppAlles(); startSeite(); }, _stufeNehmen: stufeNehmen, _alt: alt,

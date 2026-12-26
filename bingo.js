@@ -952,7 +952,7 @@ ${aufgaben}${verlauf}
     function init() { einbauen(); const a = haken(), b = hakenJoin(); if (!a || !b) setTimeout(init, 500); }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(init, 100)); else setTimeout(init, 100);
 
-    window.Bingo = {
+    window.Bingo = { _musik: () => O.rolle !== "spieler" || istHost(O.data),
         tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(true); },
         oeffne, _set: set, _start: () => { stoppAlles(); startSeite(); }, _stufe: (id) => { setzeStufe(id); if (O.ref && O.rolle === "spieler") { const u = {}; u["players." + ich() + ".stufe"] = id; O.ref.update(u).catch(() => { }); } },
         _multi: multiStart, _multiSpieler: multiSpieler, _tippM: tippM, _bingoM: bingoM,

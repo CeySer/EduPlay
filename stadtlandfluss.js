@@ -1372,7 +1372,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
     function init() { einbauen(); const a = haken(), b = hakenJoin(); if (!a || !b) setTimeout(init, 500); }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
-    window.SLF = {
+    window.SLF = { _musik: () => O.rolle !== "spieler" || istHost(O.data),
         oeffne, kat, stufe, set, reihumSpieler, solo, reihumStart, erstelle, _startLokal: startLokal,
         raus: () => { stopTimer(); switchView("spielen"); },
         _startSeite: startSeite, _los: (k) => dreheUndSchreibe(k), hilfe, _hilfeOnline: hilfeOnline, _eddiTipp: eddiTipp, _eingabe: eingabe,

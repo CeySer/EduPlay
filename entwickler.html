@@ -38,6 +38,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}
 .op input{width:22px;height:22px;flex:none;margin:0;accent-color:#1c7a3f}
 .op.fertig span{text-decoration:line-through;color:#6b5a50}
 .op button{background:none;border:0;padding:9px 12px;font-size:16px;color:#6b5a50}
+.op button.tc-b{background:#ffcf40;border:2px solid #3d2b29;padding:8px 12px;font-size:14px;color:#3d2b29}.op button.tc-b.still{background:#fffaf0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -71,6 +72,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}
       <button id="fb-los">Neu laden</button><div id="fb" class="liste"></div></section>
     <section class="karte"><h2>⚠️ Gemeldete Fragen</h2><p class="grau">Häufigste zuerst.</p>
       <button id="rp-los">Neu laden</button><div id="rp" class="liste"></div></section>
+    <section class="karte"><h2>🪙 Test-Coins</h2><p class="grau">Zum Ausprobieren in „Meine Welt“. Nur Profile aus deinem eigenen Konto. Die App vorher überall ganz schließen.</p>
+      <div id="tc"></div><p id="tc-info" role="status"></p></section>
     <section class="karte"><h2>👤 Anmeldungen</h2><div id="anz" class="zahl">–</div>
       <p class="grau">Zählt jedes neue Konto einmal.</p></section>
     <section class="karte"><h2>🧪 Fragen-Check</h2><p class="grau">Doppelte IDs, doppelte Antworten, kaputte Struktur.</p>
@@ -86,6 +89,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}
 <script src="vendor/firebase-10.12.3/firebase-app-compat.js"></script>
 <script src="vendor/firebase-10.12.3/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-10.12.3/firebase-firestore-compat.js"></script>
-<script src="entwickler.js?v=2"></script>
+<script src="entwickler.js?v=3"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@
         const drin = !!u && !u.isAnonymous;
         if (opStopp) { opStopp(); opStopp = null; }
         $("login").hidden = drin; $("ab").hidden = !drin; $("bereich").hidden = true;
-        ["fb", "rp", "ck", "su"].forEach(id => { $(id).innerHTML = ""; });
+        ["fb", "rp", "ck", "su", "tc"].forEach(id => { $(id).innerHTML = ""; });
         if (!drin) return melde("");
         melde("Prüfe Zugang …");
         try {
@@ -40,7 +40,7 @@
             return melde(e.code === "permission-denied" ? "Dieses Konto hat hier keinen Zugang." : "Keine Verbindung zur Datenbank. Bitte neu laden.", true);
         }
         melde(""); $("bereich").hidden = false;
-        punkte(); feedback(); meldungen(); datenLaden().then(filter).catch(() => { });
+        punkte(); testCoins(); feedback(); meldungen(); datenLaden().then(filter).catch(() => { });
     });
 
     // ---------- Offene Punkte (Firestore: entwickler/liste) ----------
@@ -70,6 +70,29 @@
         ev.preventDefault();
         const g = +$("op-g").value, neu = $("op-t").value.split("\n").map(t => t.trim().slice(0, 300)).filter(Boolean).map((t, i) => ({ id: Date.now().toString(36) + i.toString(36) + Math.random().toString(36).slice(2, 6), g, t, ok: false }));
         if (neu.length) opAendern(L => L.concat(neu)).then(() => { $("op-t").value = ""; }).catch(opFehler);
+    };
+
+    // ---------- Test-Coins (nur eigene Profile, siehe Regel parents/{uid}) ----------
+    const TC = 1000000, tcRef = () => db.collection("parents").doc(auth.currentUser.uid).collection("profiles");
+    const tcAlt = (id) => { try { return localStorage.getItem("eduplayTestCoins:" + id); } catch (e) { return null; } };
+    const tcSag = (t, fehler) => { $("tc-info").textContent = t; $("tc-info").className = fehler ? "fehler" : "gut"; };
+    async function testCoins() {
+        try {
+            const snap = await tcRef().get(), L = []; snap.forEach(d => { const p = d.data(); if (!p.isGuest) L.push([d.id, p.name || "ohne Name", p.coins || 0]); });
+            $("tc").innerHTML = L.length ? L.sort((a, b) => a[1].localeCompare(b[1], "de")).map(([id, n, c]) => `<div class="op" style="align-items:center;flex-wrap:wrap;padding:8px 0"><span style="flex:1"><b>${esc(n)}</b><br><span class="grau">🪙 ${c.toLocaleString("de-DE")}</span></span><button class="tc-b" data-gib="${esc(id)}">1 Million geben</button>${tcAlt(id) !== null ? `<button class="tc-b still" data-zurueck="${esc(id)}">Zurück auf ${(+tcAlt(id)).toLocaleString("de-DE")}</button>` : ""}</div>`).join("") : grau("In diesem Konto gibt es keine Profile. Ist die App mit einem anderen Konto angemeldet?");
+        } catch (e) { $("tc").innerHTML = rot("Profile konnten nicht geladen werden."); }
+    }
+    $("tc").onclick = async (ev) => {
+        const { gib, zurueck } = ev.target.dataset, id = gib || zurueck; if (!id) return;
+        ev.target.disabled = true;
+        try {
+            const ref = tcRef().doc(id), key = "eduplayTestCoins:" + id;
+            if (gib) {
+                const d = await ref.get(); if (tcAlt(id) === null) try { localStorage.setItem(key, String(d.data().coins || 0)); } catch (e) { /* egal */ }
+                await ref.update({ coins: TC });
+            } else { await ref.update({ coins: +tcAlt(id) || 0 }); localStorage.removeItem(key); }
+            tcSag("✓ Gespeichert. Jetzt die App neu öffnen."); testCoins();
+        } catch (e) { ev.target.disabled = false; tcSag("Das hat nicht geklappt. Bitte nochmal versuchen.", true); }
     };
 
     // ---------- Feedback ----------

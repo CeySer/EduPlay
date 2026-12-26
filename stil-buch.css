@@ -303,6 +303,12 @@ html.stil-buch #eb-modal .eb-opt { background: #2a3462; border: 2px solid #0b0f2
 html.stil-buch #eb-modal .eb-opt.eb-on { background: #3a2f78; border-color: #ffcf3f; }
 html.stil-buch #eb-modal .eb-seg button.eb-on { background: #ffcf3f; color: #3d2b29; }
 html.stil-buch #eb-modal .eb-mini { background: #323d70; border: 2px solid #0b0f24; border-radius: 999px; }
+/* Eingebettete Bereiche (Statistik, Shop): Karten sind im hellen Design hell, also auch das Fenster */
+html.stil-buch body:not(.dark-theme) #eb-modal .eb-einbett { background: #fff3df; border-color: #3d2b29; color: #3d2b29; }
+html.stil-buch body:not(.dark-theme) #eb-modal .eb-einbett .eb-mini { background: #ffcf3f; border-color: #3d2b29; color: #3d2b29; }
+html.stil-buch body:not(.dark-theme) #eb-modal .eb-einbett .label { color: #3d2b29; font-weight: 700; }
+html.stil-buch body:not(.dark-theme) #eb-modal .eb-einbett td.text-center[style] { color: #d97706 !important; }
+html.stil-buch body:not(.dark-theme) #eb-modal .eb-einbett td.text-center[style] > span { color: #3d2b29; opacity: .55 !important; }
 
 /* ============================================================
    Farb-Check 22.12. (v5)

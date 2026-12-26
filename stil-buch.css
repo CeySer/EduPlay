@@ -443,3 +443,9 @@ html.stil-buch body .kd-tv .kd-klein { color: var(--sb-text2) !important; }
 html.stil-buch body .kd-tv .kd-zeile { background-color: var(--sb-karte); border: 2.5px solid var(--sb-kontur); padding: .25em .5em !important; }
 html.stil-buch body .kd-tv .kd-aufg { background: #fff1c2 !important; color: #3d2b29 !important; }
 html.stil-buch body .kd-tv .tv-show-exit { background: var(--sb-karte); border: 2.5px solid var(--sb-kontur); color: var(--sb-text); }
+
+/* Helles Design: Schrift und Linien in Grafiken lesbar */
+html.stil-buch:not(.sb-nacht) body svg text:is([fill="#e5e7eb"],[fill="#e2e8f0"],[fill="#cbd5e1"],[fill="#f8fafc"],[fill="#f1f5f9"]) { fill: #3d2b29; }
+html.stil-buch:not(.sb-nacht) body svg text[fill="#94a3b8"] { fill: #6b5a50; }
+html.stil-buch:not(.sb-nacht) body svg :is([stroke="#e5e7eb"],[stroke="#e2e8f0"],[stroke="#cbd5e1"]) { stroke: #6b5a50; }
+html.stil-buch body #eb-root h1 { color: #f4f1ff !important; }

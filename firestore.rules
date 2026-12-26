@@ -279,6 +279,11 @@ service cloud.firestore {
                             || request.resource.data.count == resource.data.count + 1));
     }
 
+    // Merkliste der Entwickler-Seite (entwickler.html)
+    match /entwickler/{doc} {
+      allow read, write: if istEntwickler();
+    }
+
     // --------------------------------------------------------
     //  Alles andere ist zu.
     // --------------------------------------------------------

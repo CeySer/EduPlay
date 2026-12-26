@@ -28,6 +28,7 @@
 
     auth.onAuthStateChanged(async (u) => {
         const drin = !!u && !u.isAnonymous;
+        if (opStopp) { opStopp(); opStopp = null; }
         $("login").hidden = drin; $("ab").hidden = !drin; $("bereich").hidden = true;
         ["fb", "rp", "ck", "su"].forEach(id => { $(id).innerHTML = ""; });
         if (!drin) return melde("");
@@ -39,8 +40,37 @@
             return melde(e.code === "permission-denied" ? "Dieses Konto hat hier keinen Zugang." : "Keine Verbindung zur Datenbank. Bitte neu laden.", true);
         }
         melde(""); $("bereich").hidden = false;
-        feedback(); meldungen(); datenLaden().then(filter).catch(() => { });
+        punkte(); feedback(); meldungen(); datenLaden().then(filter).catch(() => { });
     });
+
+    // ---------- Offene Punkte (Firestore: entwickler/liste) ----------
+    const GRUPPEN = ["Veröffentlichung", "Selbst testen", "Technik & Datenschutz", "Später / Ideen"];
+    const opDoc = db.collection("entwickler").doc("liste");
+    let opStopp = null;
+    $("op-g").innerHTML = GRUPPEN.map((g, i) => `<option value="${i}">${esc(g)}</option>`).join("");
+    const opFehler = (e) => { $("op-info").textContent = e.code === "permission-denied" ? "Die Firestore-Regel für „entwickler“ fehlt noch." : "Das hat nicht geklappt. Bitte nochmal versuchen."; };
+    // Immer den neuesten Stand ändern, damit Handy und PC sich nicht überschreiben
+    const opAendern = (fn) => db.runTransaction(async (t) => { const d = await t.get(opDoc); t.set(opDoc, { punkte: fn((d.exists && d.data().punkte) || []) }); }).then(() => { $("op-info").textContent = ""; });
+    function punkte() {
+        opStopp = opDoc.onSnapshot((d) => {
+            const L = (d.exists && d.data().punkte) || [], offen = L.filter(p => !p.ok).length;
+            $("op-info").textContent = "";
+            $("op-zahl").textContent = L.length ? `(${offen} offen)` : "";
+            $("op-weg").hidden = offen === L.length;
+            $("op").innerHTML = L.length ? `<div class="op-gruppen">` + GRUPPEN.map((g, i) => {
+                const X = L.filter(p => p.g === i).sort((a, b) => !!a.ok - !!b.ok);
+                return X.length ? `<div><h3>${esc(g)}</h3>` + X.map(p => `<div class="op${p.ok ? " fertig" : ""}"><label><input type="checkbox" data-ok="${esc(p.id)}"${p.ok ? " checked" : ""}><span>${esc(p.t)}</span></label><button type="button" data-weg="${esc(p.id)}" aria-label="Löschen: ${esc(p.t)}">✕</button></div>`).join("") + `</div>` : "";
+            }).join("") + `</div>` : grau("Noch nichts eingetragen.");
+        }, opFehler);
+    }
+    $("op").onchange = (ev) => { const id = ev.target.dataset.ok, ok = ev.target.checked; if (id) opAendern(L => L.map(p => p.id === id ? Object.assign({}, p, { ok }) : p)).catch(e => { ev.target.checked = !ok; opFehler(e); }); };
+    $("op").onclick = (ev) => { const id = ev.target.dataset.weg; if (id) opAendern(L => L.filter(p => p.id !== id)).catch(opFehler); };
+    $("op-weg").onclick = () => opAendern(L => L.filter(p => !p.ok)).catch(opFehler);
+    $("op-form").onsubmit = (ev) => {
+        ev.preventDefault();
+        const g = +$("op-g").value, neu = $("op-t").value.split("\n").map(t => t.trim().slice(0, 300)).filter(Boolean).map((t, i) => ({ id: Date.now().toString(36) + i.toString(36) + Math.random().toString(36).slice(2, 6), g, t, ok: false }));
+        if (neu.length) opAendern(L => L.concat(neu)).then(() => { $("op-t").value = ""; }).catch(opFehler);
+    };
 
     // ---------- Feedback ----------
     const gelesen = () => { try { return JSON.parse(localStorage.getItem("eduplayFbSeen") || "[]"); } catch (e) { return []; } };

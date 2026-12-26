@@ -3,7 +3,7 @@
 //  Spieler melden komische/falsche Fragen direkt im Quiz.
 //  Speichert in Firestore: questionReports (nur anlegen erlaubt,
 //  lesen/löschen nur Entwickler – siehe firestore.rules).
-//  Entwickler-Ansicht: dev-admin.js → „⚠️ Gemeldete Fragen“.
+//  Entwickler-Ansicht: entwickler.html.
 // ============================================================
 (function () {
     const GRUENDE = [

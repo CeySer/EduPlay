@@ -7,12 +7,6 @@
     <meta name="theme-color" content="#080c18">
     <title>EduPlay Hub - Familien Edition v2.39</title>
 
-    <!-- Build-Stempel fürs Entwickler-Modus-Panel: bei jeder gelieferten
-         Änderung hier Datum/Uhrzeit aktualisieren. So erkennt man beim Testen
-         (Einstellungen -> Entwickler-Modus -> "Build"), ob der Cache/die
-         installierte App wirklich den neuesten Stand geladen hat. -->
-    <script>window.EDUPLAY_BUILD = "24.08.2026 · 11:55";</script>
-
     <link rel="stylesheet" href="styles.css?v=12.9">
     <link rel="stylesheet" href="tailwind-build.css?v=1">
     <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2166,9 +2160,6 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                             style="border-color:rgba(244,63,94,0.3);">Konto endgültig löschen</button>
                     </div>
 
-                    <div id="dev-admin-entry" class="hidden pt-3 border-t border-white/5">
-                        <button type="button" onclick="openDevAdmin()" class="btn-secondary w-full text-sm text-cyan-300">🛠 Entwickler-Seite</button>
-                    </div>
                     <div class="pt-3 border-t border-white/5 text-center text-xs text-gray-500">EduPlay Hub · v2.39
                     </div>
                 </div>
@@ -2754,70 +2745,6 @@ VIEW: QUIZ SETUP
         style="position:fixed;top:12px;right:12px;z-index:60;background:rgba(225,29,72,0.92);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.3);">✕
         Beenden</button>
 
-            <div id="view-dev-admin" class="view hidden space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                    <button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('einstellungen')">Zurück</button>
-                    <span class="text-sm font-bold text-cyan-400">🛠 Entwickler</span>
-                    <span class="w-16"></span>
-                </div>
-                <p class="text-xs text-gray-500">Nur dein Konto sieht diese Ansicht.</p>
-
-                <div class="glass-card p-4 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <div class="font-black text-cyan-300">📋 Status-Panel</div>
-                        <button type="button" onclick="renderDevPanel()" class="text-xs text-gray-400 font-bold">🔄</button>
-                    </div>
-                    <div id="dev-panel-content" class="bg-black/20 rounded-xl p-3 overflow-x-auto"></div>
-                    <button type="button" onclick="runDevQuizAudits()" class="btn-secondary w-full text-sm text-amber-300">🧪 Quiz-Daten-Checks</button>
-                    <button type="button" onclick="devClearLocalData()" class="btn-secondary w-full text-sm text-rose-400">🗑 Lokale Daten leeren</button>
-                    <div id="dev-audit-result" class="hidden glass-card p-3 text-xs text-gray-300 space-y-1"></div>
-                </div>
-
-                <div class="glass-card p-4 space-y-3">
-                    <div class="font-black text-indigo-300">🔎 Fragen / Vokabeln</div>
-                    <select id="dev-browser-mode" class="input-modern text-sm font-bold" onchange="fillDevBrowserFilters()">
-                        <option value="wissen">Wissen (Schulfragen)</option>
-                        <option value="spass">Spaß-Quiz</option>
-                        <option value="vokabeln">Vokabeln</option>
-                        <option value="woerter">Wort-Duell</option>
-                    </select>
-                    <input id="dev-browser-q" class="input-modern text-sm" placeholder="Suche Text oder ID">
-                    <div class="grid grid-cols-2 gap-2">
-                        <select id="dev-filter-grade" class="input-modern text-sm"></select>
-                        <select id="dev-filter-cat" class="input-modern text-sm"></select>
-                    </div>
-                    <button type="button" onclick="runDevBrowser()" class="btn-primary w-full">Durchsuchen</button>
-                    <div id="dev-browser-out" class="space-y-2 max-h-[70vh] overflow-y-auto"></div>
-                </div>
-
-                <div class="glass-card p-4 space-y-3">
-                    <div class="font-black text-amber-300">🧪 Fragen-Check</div>
-                    <p class="text-xs text-gray-500">Doppelte IDs, doppelte Antworten, kaputter Index, Längen-Bias.</p>
-                    <button type="button" onclick="runDevQuestionCheck()" class="btn-secondary w-full">Check starten</button>
-                    <div id="dev-check-out" class="space-y-2"></div>
-                </div>
-
-                <div class="glass-card p-4 space-y-3">
-                    <div class="font-black text-amber-300">⚠️ Gemeldete Fragen</div>
-                    <p class="text-xs text-gray-500">Von Spielern im Quiz gemeldet. Gruppiert nach Frage, häufigste zuerst.</p>
-                    <button type="button" onclick="loadDevReports()" class="btn-secondary w-full">Liste laden</button>
-                    <div id="dev-reports-out" class="space-y-2 max-h-[70vh] overflow-y-auto"></div>
-                </div>
-
-                <div class="glass-card p-4 space-y-3">
-                    <div class="font-black text-emerald-300">📮 Feedback</div>
-                    <button type="button" onclick="loadDevFeedback()" class="btn-secondary w-full">Liste laden</button>
-                    <div id="dev-feedback-out" class="space-y-2 max-h-80 overflow-y-auto"></div>
-                </div>
-
-                <div class="glass-card p-4 space-y-2">
-                    <div class="font-black text-white">👤 Anmeldungen</div>
-                    <div class="text-3xl font-black text-indigo-300" id="dev-signup-count">–</div>
-                    <p id="dev-signup-hint" class="text-[11px] text-gray-500">Zähler steigt nur bei neuen Konten.</p>
-                    <button type="button" onclick="loadDevSignups()" class="btn-secondary w-full text-sm">Zähler lesen</button>
-                </div>
-            </div>
-
     </main>
     </div>
 
@@ -2828,13 +2755,12 @@ VIEW: QUIZ SETUP
     <script src="vendor/qrcode-generator-1.4.4.js"></script>
     <script src="qr-bild.js?v=1"></script>
     <script src="teilen.js?v=1"></script>
-    <script src="app-config.js?v=13.32"></script>
+    <script src="app-config.js?v=13.33"></script>
     <script src="app-ui.js?v=9.5"></script>
     <script src="figur.js?v=10"></script>
-    <script src="family-dashboard.js?v=11.59"></script>
-    <script src="dev-admin.js?v=1.8"></script>
+    <script src="family-dashboard.js?v=11.60"></script>
     <script src="ui-common.js?v=9.7"></script>
-    <script src="frage-melden.js?v=2"></script>
+    <script src="frage-melden.js?v=3"></script>
     <script src="quiz-core.js?v=10.22"></script>
     <script src="quiz-kette.js?v=2"></script>
     <script src="eddi.js?v=4"></script>
@@ -2842,7 +2768,7 @@ VIEW: QUIZ SETUP
          geladen, sondern von lektionen-loader.js im Leerlauf nachgeholt bzw.
          spaetestens beim ersten Antippen von "Kurse". Die Dateiliste und die
          ?v=-Nummern stehen jetzt in lektionen-loader.js. -->
-    <script src="lektionen-loader.js?v=1.52"></script>
+    <script src="lektionen-loader.js?v=1.53"></script>
     <script src="videos.js?v=34"></script>
     <script src="vocab.js?v=9.2"></script>
     <script src="suchsel.js?v=1.3"></script>
@@ -2869,7 +2795,7 @@ VIEW: QUIZ SETUP
     <script src="quiz-stufen.js?v=2"></script>
     <script src="karteikasten.js?v=4"></script>
     <script src="klassenarbeit.js?v=2"></script>
-    <script src="lobby-avatar.js?v=11.5"></script>
+    <script src="lobby-avatar.js?v=11.6"></script>
     <script src="duell-runden.js?v=1"></script>
     <script src="gluecksrad.js?v=2"></script>
     <script src="eltern-bereich.js?v=25"></script>

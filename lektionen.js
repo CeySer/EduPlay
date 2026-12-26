@@ -17133,22 +17133,6 @@ function getLektionenForKurs(kursId) {
     return LEKTIONEN.filter(l => l.kurs === kursId).sort((a, b) => a.order - b.order);
 }
 
-// Entwickler: alle Lektionen freischalten (nur deine Accounts / manueller Schalter)
-function isDevAdmin() {
-    try {
-        if (window.__eduplayDevUnlock === true) return true;
-        const email = String(
-            (typeof currentParentUser !== "undefined" && currentParentUser && currentParentUser.email) ||
-            (typeof auth !== "undefined" && auth.currentUser && auth.currentUser.email) ||
-            ""
-        ).toLowerCase().trim();
-        return email === "cu.oezdemir@gmail.com" || email === "ceyhun.oezdemir@outlook.com";
-    } catch (e) {
-        return false;
-    }
-}
-window.isDevAdmin = isDevAdmin;
-
 function istLektionAbgeschlossen(id) {
     return !!(currentPlayer && currentPlayer.lektionen && currentPlayer.lektionen[id] && currentPlayer.lektionen[id].bestanden);
 }

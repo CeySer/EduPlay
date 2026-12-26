@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EduPlay Hub – Entwickler</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Fredoka;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#fff3df;color:#3d2b29;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,button,summary b{font-family:Fredoka,system-ui,sans-serif}
+h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 4px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start}
+.karte{background:#fffaf0;border:3px solid #3d2b29;border-radius:20px;padding:16px;box-shadow:0 5px 0 #3d2b29;min-width:0}
+.breit{grid-column:1/-1}
+button{background:#ffcf40;color:#3d2b29;border:3px solid #3d2b29;border-radius:14px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+button.still{background:#fffaf0}button.klein{font-size:13px;padding:5px 11px;border-width:2px;margin-top:8px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4f8ef0;outline-offset:2px}
+input,select{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid #3d2b29;border-radius:12px;padding:9px 12px;min-width:0}
+.felder{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:10px 0}
+.grau{color:#6b5a50;font-size:14px;margin:0 0 10px}.fehler{color:#b3261e}.gut{color:#1c7a3f;font-weight:700}
+.zahl{font:700 44px Fredoka,system-ui,sans-serif;line-height:1.1}
+.liste{margin-top:12px;max-height:65vh;overflow:auto}
+details{border:2px solid #e3cfae;border-radius:12px;margin-bottom:8px;background:#fff}details details{background:#fffaf0}
+summary{cursor:pointer;padding:9px 12px;overflow-wrap:anywhere}
+.innen{padding:0 12px 12px;overflow-wrap:anywhere}.text{white-space:pre-wrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}
+.anzahl{float:right;font-weight:700;margin-left:10px}.gelesen{opacity:.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>🛠 EduPlay Entwickler</h1><button id="ab" class="still" hidden>Abmelden</button></header>
+
+  <section id="login" class="karte" style="max-width:440px" hidden>
+    <h2>Anmelden</h2>
+    <p class="grau">Nur für das Entwickler-Konto.</p>
+    <button id="google">Mit Google anmelden</button>
+    <form id="mailform">
+      <div class="felder" style="grid-template-columns:1fr">
+        <input id="mail" type="email" autocomplete="username" placeholder="E-Mail" aria-label="E-Mail" required>
+        <input id="pw" type="password" autocomplete="current-password" placeholder="Passwort" aria-label="Passwort" required>
+      </div>
+      <button class="still">Mit E-Mail anmelden</button>
+    </form>
+  </section>
+  <p id="meldung" role="status">Lädt …</p>
+
+  <div id="bereich" class="raster" hidden>
+    <section class="karte"><h2>📮 Feedback</h2><p class="grau">Die letzten 40 Nachrichten.</p>
+      <button id="fb-los">Neu laden</button><div id="fb" class="liste"></div></section>
+    <section class="karte"><h2>⚠️ Gemeldete Fragen</h2><p class="grau">Häufigste zuerst.</p>
+      <button id="rp-los">Neu laden</button><div id="rp" class="liste"></div></section>
+    <section class="karte"><h2>👤 Anmeldungen</h2><div id="anz" class="zahl">–</div>
+      <p class="grau">Zählt jedes neue Konto einmal.</p></section>
+    <section class="karte"><h2>🧪 Fragen-Check</h2><p class="grau">Doppelte IDs, doppelte Antworten, kaputte Struktur.</p>
+      <button id="ck-los">Check starten</button><div id="ck" class="liste"></div></section>
+    <section class="karte breit"><h2>🔎 Fragen und Vokabeln</h2>
+      <form id="su-form"><div class="felder">
+        <select id="su-art" aria-label="Bereich"><option value="wissen">Wissen (Schulfragen)</option><option value="spass">Spaß-Quiz</option><option value="vokabeln">Vokabeln</option><option value="woerter">Wort-Duell</option></select>
+        <select id="su-klasse" aria-label="Klasse"></select><select id="su-kat" aria-label="Kategorie"></select>
+        <input id="su-text" placeholder="Text oder ID" aria-label="Suche"></div>
+        <button>Suchen</button></form><div id="su" class="liste"></div></section>
+  </div>
+</main>
+<script src="vendor/firebase-10.12.3/firebase-app-compat.js"></script>
+<script src="vendor/firebase-10.12.3/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-10.12.3/firebase-firestore-compat.js"></script>
+<script src="entwickler.js?v=1"></script>
+</body>
+</html>

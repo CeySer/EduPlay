@@ -10,3 +10,5 @@ BGM (audio/bgm)
   quiz.mp3  – "Coffee Ring Notebook" from Open Lo-Fi (CC0 1.0)
   https://github.com/btahir/open-lofi
   No attribution required; credit optional and appreciated.
+
+  froehlich.mp3 – eigene Melodie für EduPlay, mit Claude komponiert und erzeugt (26.12.2026), keine fremden Samples

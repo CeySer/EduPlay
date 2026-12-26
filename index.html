@@ -2073,13 +2073,18 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                         </div>
                         <p class="text-[11px] text-gray-500">Soft · Klar · Arcade. Ganz aus über „Töne" im Menü.</p>
                     </div>
-                    <div class="py-2 border-b border-white/5 space-y-2" style="display:none">
+                    <div class="py-2 border-b border-white/5 space-y-2">
                         <div class="flex items-center justify-between gap-3">
                             <span class="font-bold text-white">🎵 Musik</span>
-                            <span id="music-volume-label" class="text-xs text-gray-400 font-bold">25%</span>
+                            <button type="button" id="musik-schalter" class="btn-secondary text-sm py-2 px-4"
+                                aria-label="Musik" aria-pressed="true" onclick="toggleMusik()">An</button>
                         </div>
-                        <input type="range" id="music-volume-slider" min="0" max="100" value="25"
-                            oninput="setMusicVolume(this.value)" class="w-full accent-indigo-500">
+                        <div class="flex items-center gap-3">
+                            <input type="range" id="music-volume-slider" min="0" max="100" value="40" aria-label="Lautstärke der Musik"
+                                oninput="setMusicVolume(this.value)" class="w-full accent-indigo-500">
+                            <span id="music-volume-label" class="text-xs text-gray-400 font-bold">40%</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500">Auf der Startseite und in „Meine Welt“. Beim Lernen und im Quiz bleibt es still.</p>
                     </div>
                     <div class="py-2 border-b border-white/5 space-y-2">
                         <div class="flex items-center justify-between gap-3">
@@ -2755,7 +2760,7 @@ VIEW: QUIZ SETUP
     <script src="vendor/qrcode-generator-1.4.4.js"></script>
     <script src="qr-bild.js?v=1"></script>
     <script src="teilen.js?v=1"></script>
-    <script src="app-config.js?v=13.33"></script>
+    <script src="app-config.js?v=13.34"></script>
     <script src="app-ui.js?v=9.5"></script>
     <script src="figur.js?v=10"></script>
     <script src="family-dashboard.js?v=11.60"></script>
@@ -2787,7 +2792,7 @@ VIEW: QUIZ SETUP
     <script src="lernzeit.js?v=16"></script>
     <script src="lernraum.js?v=10"></script>
     <script src="lektion-raetsel.js?v=2"></script>
-    <script src="mein-haus.js?v=51"></script>
+    <script src="mein-haus.js?v=52"></script>
     <script src="kopf-duell.js?v=8"></script>
     <script src="kopf-arena.js?v=10"></script>
     <script src="bingo.js?v=16"></script>
@@ -2860,6 +2865,9 @@ DRAWER 1: FAMILY HUB (ohne Dashboard)
             <button onclick="toggleQuietMode(); closeDrawer()" class="drawer-menu-item">
                 <span class="icon sound-toggle-icon">🔊</span> <span>Töne <span class="quiet-toggle-label">an</span></span>
             </button>
+            <button onclick="toggleMusik(); closeDrawer()" class="drawer-menu-item">
+                <span class="icon">🎵</span> <span>Musik <span class="musik-toggle-label">an</span></span>
+            </button>
             <button onclick="closeDrawer(); togglePushNotifications()" class="drawer-menu-item">
                 <span class="icon">🔔</span> <span>Duell-Benachr. <span class="push-toggle-label">aus</span></span>
             </button>
@@ -2908,6 +2916,9 @@ DRAWER 2: HAUPTMENÜ (mit Dashboard)
             </button>
             <button onclick="toggleQuietMode(); closeDrawer()" class="drawer-menu-item">
                 <span class="icon sound-toggle-icon">🔊</span> <span>Töne <span class="quiet-toggle-label">an</span></span>
+            </button>
+            <button onclick="toggleMusik(); closeDrawer()" class="drawer-menu-item">
+                <span class="icon">🎵</span> <span>Musik <span class="musik-toggle-label">an</span></span>
             </button>
             <button onclick="closeDrawer(); togglePushNotifications()" class="drawer-menu-item">
                 <span class="icon">🔔</span> <span>Duell-Benachr. <span class="push-toggle-label">aus</span></span>

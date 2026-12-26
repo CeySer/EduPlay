@@ -1771,7 +1771,7 @@ const geladen = _questionCounts[key] || 0;
 
         // ============================================================
         //  SOUND – Datei-SFX (Kenney CC0) + Web-Audio-Fallback
-        //  audio/ui/*.ogg · audio/book/*.ogg · optional audio/bgm/*.mp3
+        //  audio/ui/*.ogg · audio/book/*.ogg · audio/bgm/froehlich.mp3
         // ============================================================
         let audioCtx = null;
         let soundOn = true;
@@ -1976,11 +1976,6 @@ const geladen = _questionCounts[key] || 0;
         }
 
         function silenceAllAudio() {
-            try { stopBackgroundMusic(); } catch (e) { /* */ }
-            try { stopFileBgm(); } catch (e) { /* */ }
-            try { if (bgmEl) { bgmEl.pause(); bgmEl.volume = 0; } } catch (e) { /* */ }
-            try { if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } } catch (e) { /* */ }
-            try { if (musicGain && musicCtx) musicGain.gain.setValueAtTime(0, musicCtx.currentTime); } catch (e) { /* */ }
             try { if (audioCtx && audioCtx.state === "running") audioCtx.suspend(); } catch (e) { /* */ }
             // Das Vorlesen wird hier NICHT abgebrochen – es hängt am eigenen
             // Schalter, nicht am Leise-Modus (siehe vorlesenVerfuegbar).
@@ -1990,14 +1985,14 @@ const geladen = _questionCounts[key] || 0;
             soundOn = !soundOn;
             try { localStorage.setItem("eduplaySound", soundOn ? "on" : "off"); } catch (e) { }
             updateQuietUI();
+            updateMusikUI(); // ohne eigene Wahl folgt die Musik den Tönen
+            musikAktualisieren();
             if (!soundOn) {
                 silenceAllAudio();
                 hapticPulse("tap");
                 if (typeof showToast === "function") showToast("🔇 Töne aus – Vorlesen läuft weiter", "success", "sound");
             } else {
                 try { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); } catch (e) { /* */ }
-                try { if (musicGain && musicCtx) musicGain.gain.setValueAtTime(musicVolume, musicCtx.currentTime); } catch (e) { /* */ }
-                if (musicVolume > 0) startBackgroundMusic();
                 SFX.tap();
                 if (typeof showToast === "function") showToast("🔊 Töne an", "success", "sound");
             }
@@ -2007,276 +2002,114 @@ const geladen = _questionCounts[key] || 0;
         try { document.addEventListener("DOMContentLoaded", updateQuietUI); } catch (e) { /* */ }
 
         // ============================================================
-        //  HINTERGRUNDMUSIK
-        //  1) optional audio/bgm/menu.mp3 + quiz.mp3 (selbst ablegen)
-        //  2) sonst Web-Audio Lo-fi / Bounce
+        //  HINTERGRUNDMUSIK (26.12.2026) – eigene Melodie, eigener Schalter
+        //  Läuft nur in MUSIK_VIEWS; beim Lernen, im Quiz und in Spielen ist
+        //  es still. Geladen wird erst nach dem ersten Antippen.
         // ============================================================
-        let musicCtx = null;
-        let musicGain = null;
-        let musicVolume = 0.18;
-        let musicTimer = null;
-        let musicStep = 0;
-        let musicMode = 'menu';
-        let gameStep = 0;
-        let bgmEl = null;
-        let bgmFileMode = null; // 'menu' | 'quiz' | null wenn Datei fehlt
-        const BGM_PATHS = {
-            menu: ["audio/bgm/menu.mp3", "audio/bgm/menu.ogg"],
-            quiz: ["audio/bgm/quiz.mp3", "audio/bgm/quiz.ogg"]
-        };
+        const MUSIK_VIEWS = ['family-hub', 'menu', 'spielen', 'rewards', 'einstellungen', 'haus'];
+        const MUSIK_DATEI = "audio/bgm/froehlich.mp3";
+        // Die Datei enthält die Melodie etwas länger als einmal. Ein Durchlauf
+        // sind 64 Schläge bei 116 bpm, darum ist der Sprung nicht zu hören.
+        const MUSIK_START = 1, MUSIK_LAENGE = 64 * 60 / 116;
+        let musicCtx = null, musicGain = null, musikQuelle = null, musikPuffer = null, musikLaedt = null;
+        let musikView = "", musikGesperrt = false, musikAngetippt = false;
+        let musicVolume = 0.4;
+        let musikWahl = null; // "on" | "off" | null = noch nicht gewählt, dann wie die Töne
         try {
-            const savedVol = localStorage.getItem("eduplayMusicVolume");
-            if (savedVol !== null) musicVolume = Math.max(0, Math.min(1, parseFloat(savedVol)));
-        } catch (e) { }
+            musikWahl = localStorage.getItem("eduplayMusik");
+            const v = parseFloat(localStorage.getItem("eduplayMusikLaut"));
+            if (v >= 0 && v <= 1) musicVolume = v;
+        } catch (e) { /* */ }
 
-        function stopFileBgm() {
-            if (bgmEl) {
-                try { bgmEl.pause(); bgmEl.currentTime = 0; } catch (e) { /* */ }
-            }
+        function musikIstAn() { return musikWahl ? musikWahl === "on" : soundOn; }
+        function musikSoll() {
+            return musikAngetippt && !musikGesperrt && !document.hidden && musikIstAn()
+                && musicVolume > 0 && MUSIK_VIEWS.indexOf(musikView) !== -1;
         }
 
-        function tryPlayFileBgm(mode) {
-            if (!soundOn) return false;
-            const paths = BGM_PATHS[mode === 'game' ? 'quiz' : 'menu'];
-            if (!paths || !paths.length) return false;
-            if (!bgmEl) {
-                bgmEl = new Audio();
-                bgmEl.loop = true;
-                bgmEl.preload = "auto";
+        function musikLaden() {
+            if (!musikLaedt) {
+                musikLaedt = fetch(MUSIK_DATEI)
+                    .then(function (r) { if (!r.ok) throw new Error("Musik " + r.status); return r.arrayBuffer(); })
+                    .then(function (b) { return new Promise(function (ok, nein) { musicCtx.decodeAudioData(b, ok, nein); }); })
+                    .then(function (p) { musikPuffer = p; })
+                    .catch(function () { musikLaedt = null; }); // offline: beim nächsten Wechsel nochmal
             }
-            const want = paths[0];
-            // schon diese Datei?
-            if (bgmFileMode === mode && bgmEl.src && bgmEl.src.indexOf(want.replace(/^audio\//, "")) !== -1) {
-                bgmEl.volume = musicVolume;
-                const p = bgmEl.play();
-                if (p && p.catch) p.catch(function () { });
-                return true;
-            }
-            let idx = 0;
-            function loadNext() {
-                if (idx >= paths.length) {
-                    bgmFileMode = null;
-                    return false;
-                }
-                const path = paths[idx++];
-                bgmEl.oncanplaythrough = function () {
-                    if (!soundOn) { stopFileBgm(); return; }
-                    bgmFileMode = mode === 'game' ? 'quiz' : 'menu';
-                    bgmEl.volume = musicVolume;
-                    const p = bgmEl.play();
-                    if (p && p.catch) p.catch(function () { });
-                };
-                bgmEl.onerror = function () { loadNext(); };
-                try {
-                    bgmEl.src = path;
-                    bgmEl.load();
-                } catch (e) { return loadNext(); }
-                return true;
-            }
-            stopFileBgm();
-            return loadNext();
+            return musikLaedt;
         }
 
-        // Warme Progressions (F – Dm – Bb – C), edu/lo-fi
-        const MENU_CHORDS = [
-            [174.61, 220.00, 261.63, 349.23], // F
-            [146.83, 220.00, 261.63, 349.23], // Dm
-            [116.54, 174.61, 233.08, 349.23], // Bb
-            [130.81, 196.00, 261.63, 329.63]  // C
-        ];
-        // F-Pentatonik Melodie (sparsam)
-        const MENU_PENTA = [349.23, 392.00, 440.00, 523.25, 587.33, 698.46];
-        const MENU_MELODY = [0, -1, 2, 4, 2, 0, 3, -1, 1, 3, 4, 2, 0, -1, 2, 0];
-
-        // Spiel: G-Dur Bounce
-        const GAME_ARP = [196.00, 246.94, 293.66, 392.00, 493.88, 392.00, 293.66, 246.94];
-        const GAME_BASS = [98.00, 110.00, 123.47, 130.81];
-
-        function ensureMusicAudio() {
+        // Einzige Stelle, die Musik startet oder anhält.
+        function musikAktualisieren() {
             try {
-                if (!musicCtx) musicCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (musicCtx.state === "suspended") musicCtx.resume();
-                if (!musicGain) {
+                if (!musikSoll()) {
+                    if (musicCtx && musicCtx.state === "running") musicCtx.suspend();
+                    return;
+                }
+                if (!musicCtx) {
+                    musicCtx = new (window.AudioContext || window.webkitAudioContext)();
                     musicGain = musicCtx.createGain();
-                    musicGain.gain.value = musicVolume;
+                    musicGain.gain.value = musicVolume / 2;
                     musicGain.connect(musicCtx.destination);
                 }
-                return musicCtx;
-            } catch (e) { return null; }
-        }
-
-        function _musicTone(ctx, type, freq, t, attack, peak, release, filterHz, detune) {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, t);
-            if (detune) osc.detune.setValueAtTime(detune, t);
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + Math.max(0.01, attack));
-            g.gain.exponentialRampToValueAtTime(0.0001, t + release);
-            if (filterHz) {
-                const f = ctx.createBiquadFilter();
-                f.type = "lowpass";
-                f.frequency.setValueAtTime(filterHz, t);
-                f.Q.value = 0.55;
-                osc.connect(f);
-                f.connect(g);
-            } else {
-                osc.connect(g);
-            }
-            g.connect(musicGain);
-            osc.start(t);
-            osc.stop(t + release + 0.08);
-        }
-
-        // Leises „Vinyl“-Rauschen für Lo-fi-Feeling (sehr dezent)
-        function _musicNoise(ctx, t, dur, peak) {
-            try {
-                const n = Math.max(1, Math.floor(ctx.sampleRate * dur));
-                const buf = ctx.createBuffer(1, n, ctx.sampleRate);
-                const data = buf.getChannelData(0);
-                for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
-                const src = ctx.createBufferSource();
-                src.buffer = buf;
-                const g = ctx.createGain();
-                const f = ctx.createBiquadFilter();
-                f.type = "bandpass";
-                f.frequency.value = 1800;
-                f.Q.value = 0.4;
-                g.gain.setValueAtTime(0.0001, t);
-                g.gain.linearRampToValueAtTime(peak, t + 0.05);
-                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-                src.connect(f);
-                f.connect(g);
-                g.connect(musicGain);
-                src.start(t);
-                src.stop(t + dur + 0.02);
-            } catch (e) { /* */ }
-        }
-
-        function playMusicNote() {
-            if (!soundOn) return;
-            const ctx = ensureMusicAudio();
-            if (!ctx || musicVolume <= 0) return;
-            const t = ctx.currentTime;
-            const step = musicStep % 32;
-
-            // Warme Pads alle 8 Steps (langsamer Wechsel)
-            if (step % 8 === 0) {
-                const chord = MENU_CHORDS[Math.floor(step / 8) % MENU_CHORDS.length];
-                chord.forEach((freq, i) => {
-                    _musicTone(ctx, "sine", freq, t, 0.6, 0.055 - i * 0.008, 3.8, 1400, i * 3);
-                    _musicTone(ctx, "triangle", freq * 0.5, t, 0.7, 0.03, 4.0, 700, -i * 2);
-                });
-                _musicNoise(ctx, t, 2.2, 0.012);
-            }
-
-            // Sparsame Melodie (nur manche Steps)
-            if (step % 2 === 0) {
-                const mIdx = MENU_MELODY[(step / 2) % MENU_MELODY.length];
-                if (mIdx >= 0) {
-                    const mf = MENU_PENTA[mIdx % MENU_PENTA.length];
-                    _musicTone(ctx, "sine", mf, t, 0.12, 0.07, 1.1, 2600, 4);
-                    _musicTone(ctx, "sine", mf * 2.01, t, 0.1, 0.02, 0.7, 4000, -6);
+                if (musicCtx.state !== "running") musicCtx.resume();
+                if (musikQuelle) return;
+                if (!musikPuffer) {
+                    musikLaden().then(function () { if (musikPuffer) musikAktualisieren(); });
+                    return;
                 }
-            }
-
-            // Sanfter Sub-Bass-Puls
-            if (step % 4 === 0) {
-                const bf = MENU_CHORDS[Math.floor(step / 8) % MENU_CHORDS.length][0];
-                _musicTone(ctx, "sine", bf * 0.5, t, 0.2, 0.09, 1.6, 280);
-            }
-
-            musicStep++;
+                musikQuelle = musicCtx.createBufferSource();
+                musikQuelle.buffer = musikPuffer;
+                musikQuelle.loop = true;
+                musikQuelle.loopStart = MUSIK_START;
+                musikQuelle.loopEnd = MUSIK_START + MUSIK_LAENGE;
+                musikQuelle.connect(musicGain);
+                musikQuelle.start(0, 0.05);
+            } catch (e) { /* ohne Musik geht es auch */ }
         }
 
-        function playMusicNoteGame() {
-            if (!soundOn) return;
-            const ctx = ensureMusicAudio();
-            if (!ctx || musicVolume <= 0) return;
-            const t = ctx.currentTime;
-            const step = gameStep % 16;
-            const note = GAME_ARP[step % GAME_ARP.length];
+        // Für die Lernvideos (videos.js): Pause, solange eines läuft
+        function startBackgroundMusic() { musikGesperrt = false; musikAktualisieren(); }
+        function stopBackgroundMusic() { musikGesperrt = true; musikAktualisieren(); }
 
-            // Arpeggio (weich)
-            _musicTone(ctx, "triangle", note, t, 0.02, 0.09, 0.32, 2800, 2);
-            _musicTone(ctx, "sine", note * 2, t, 0.015, 0.025, 0.2, 4500);
+        // Kommt bei jedem Ansichtswechsel aus switchView
+        function setMusicMode(viewId) { musikView = viewId; musikAktualisieren(); }
 
-            // Bass alle 4
-            if (step % 4 === 0) {
-                const bf = GAME_BASS[Math.floor(step / 4) % GAME_BASS.length];
-                _musicTone(ctx, "sine", bf, t, 0.03, 0.12, 0.7, 500);
-            }
-
-            // Offbeat-Click (sehr leise)
-            if (step % 2 === 1) {
-                _musicTone(ctx, "sine", 1200, t, 0.004, 0.02, 0.05, 6000);
-            }
-
-            gameStep++;
+        function updateMusikUI() {
+            const an = musikIstAn(), pct = Math.round(musicVolume * 100);
+            document.querySelectorAll(".musik-toggle-label").forEach(function (el) { el.textContent = an ? "an" : "aus"; });
+            const knopf = document.getElementById("musik-schalter");
+            if (knopf) { knopf.textContent = an ? "An" : "Aus"; knopf.setAttribute("aria-pressed", an ? "true" : "false"); }
+            const regler = document.getElementById("music-volume-slider"), label = document.getElementById("music-volume-label");
+            if (regler) regler.value = pct;
+            if (label) label.innerText = pct + "%";
         }
 
-        // Hintergrundmusik ist abgeschaltet (Ceyhun, 08.11.2026): spart 2 MB
-        // beim Start. Wieder an: MUSIK_AN = true und Regler in index.html zeigen.
-        const MUSIK_AN = false;
-        function startBackgroundMusic() {
-            if (!MUSIK_AN) return;
-            if (!soundOn || musicVolume <= 0) return;
-            // Datei-BGM bevorzugen (wenn vorhanden)
-            stopBackgroundMusic(true);
-            if (tryPlayFileBgm(musicMode)) return;
-            if (musicTimer) return;
-            if (!ensureMusicAudio()) return;
-            const tick = musicMode === 'game' ? playMusicNoteGame : playMusicNote;
-            tick();
-            musicTimer = setInterval(tick, musicMode === 'game' ? 200 : 520);
-        }
-
-        function stopBackgroundMusic(keepFile) {
-            if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-            if (!keepFile) stopFileBgm();
-        }
-
-        const GAME_MUSIC_VIEWS = ['quiz', 'duel-play', 'scrabble-play', 'wortraten-play',
-            'live-duel-play', 'tv-quiz-player', 'tv-quiz-host'];
-
-        function setMusicMode(viewId) {
-            const mode = GAME_MUSIC_VIEWS.includes(viewId) ? 'game' : 'menu';
-            if (mode === musicMode) return;
-            musicMode = mode;
-            musicStep = 0;
-            gameStep = 0;
-            if (soundOn && musicVolume > 0) {
-                stopBackgroundMusic();
-                startBackgroundMusic();
-            }
+        function toggleMusik() {
+            musikWahl = musikIstAn() ? "off" : "on";
+            if (musikWahl === "on" && musicVolume <= 0) setMusicVolume(40);
+            try { localStorage.setItem("eduplayMusik", musikWahl); } catch (e) { /* */ }
+            updateMusikUI();
+            musikAktualisieren();
+            if (typeof showToast === "function") showToast(musikWahl === "on" ? "🎵 Musik an" : "🔇 Musik aus", "success", "musik");
         }
 
         function setMusicVolume(pct) {
             musicVolume = Math.max(0, Math.min(100, parseInt(pct) || 0)) / 100;
-            try { localStorage.setItem("eduplayMusicVolume", musicVolume); } catch (e) { }
-            const label = document.getElementById("music-volume-label");
-            if (label) label.innerText = Math.round(musicVolume * 100) + "%";
-            if (musicGain && musicCtx) musicGain.gain.setTargetAtTime(musicVolume, musicCtx.currentTime, 0.05);
-            if (bgmEl) bgmEl.volume = musicVolume;
-            if (soundOn && musicVolume > 0) startBackgroundMusic();
-            else if (musicVolume <= 0 || !soundOn) stopBackgroundMusic();
+            try { localStorage.setItem("eduplayMusikLaut", musicVolume); } catch (e) { /* */ }
+            if (musicGain) musicGain.gain.setTargetAtTime(musicVolume / 2, musicCtx.currentTime, 0.05);
+            updateMusikUI();
+            musikAktualisieren();
         }
 
-        // Browser lassen Audio erst nach einer Nutzer-Geste zu - Musik daher
-        // beim allerersten Klick/Tastendruck einmalig anstoßen. Läuft danach
-        // durch, aber nicht im Leise-Modus.
-        let musicStartBound = false;
-        function bindMusicAutostart() {
-            if (musicStartBound) return;
-            musicStartBound = true;
-            const starter = () => {
-                if (soundOn && musicVolume > 0) startBackgroundMusic();
-            };
-            document.addEventListener("pointerdown", starter, { once: true });
-            document.addEventListener("keydown", starter, { once: true });
-        }
-        bindMusicAutostart();
+        // Browser lassen Audio erst nach einer Nutzer-Geste zu.
+        ["click", "keydown"].forEach(function (art) {
+            document.addEventListener(art, function () {
+                musikAngetippt = true;
+                if (!musicCtx || musicCtx.state !== "running") musikAktualisieren();
+            }, { passive: true });
+        });
+        document.addEventListener("visibilitychange", musikAktualisieren);
+        document.addEventListener("DOMContentLoaded", updateMusikUI);
 
         // ============================================================
         //  VORLESEFUNKTION (Klasse 1/2)

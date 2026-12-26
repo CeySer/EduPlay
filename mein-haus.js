@@ -160,11 +160,11 @@ ${GLANZ("M22 20 L22 80", 7)}${GLANZ("M22 106 L22 230", 7)}
 <rect x="-40" y="6" width="46" height="86" rx="10" fill="${c.m}" ${S}/><rect x="-40" y="96" width="46" height="154" rx="10" fill="${c.m}" ${S}/><path d="M-32 30 V60 M-32 120 V170" stroke="#b8c4cf" stroke-width="6" stroke-linecap="round"/>
 <path d="M-30 196 h26 M-30 214 h26" stroke="#d3ccc0" stroke-width="5"/></g>`,
 
-        herd: () => `
+        herd: (st, farbe, o) => `
 <rect x="4" y="44" width="132" height="122" rx="8" fill="#eef3f7" ${S}/><rect x="0" y="36" width="140" height="14" rx="4" fill="#4a4d5a" ${S}/>
 <circle cx="24" cy="62" r="6" fill="#4a4d5a"/><circle cx="44" cy="62" r="6" fill="#4a4d5a"/><circle cx="96" cy="62" r="6" fill="#4a4d5a"/><circle cx="116" cy="62" r="6" fill="#4a4d5a"/>
 <rect x="18" y="78" width="104" height="72" rx="8" fill="#4a4d5a" ${S}/><rect x="30" y="90" width="80" height="44" rx="6" fill="#f5a25d" class="mh-ofen"/><rect class="mh-aus" x="30" y="90" width="80" height="44" rx="6" fill="#2c2f3a"/>
-<rect x="38" y="82" width="64" height="6" rx="3" fill="#b8c4cf" ${S3}/>${GLANZ("M36 96 L48 96", 4)}<g class="mh-an"><circle cx="34" cy="43" r="10" fill="#e66a6a" opacity=".55"/><circle cx="106" cy="43" r="10" fill="#e66a6a" opacity=".55"/></g>`,
+<rect x="38" y="82" width="64" height="6" rx="3" fill="#b8c4cf" ${S3}/>${GLANZ("M36 96 L48 96", 4)}<g class="mh-an"><circle cx="34" cy="43" r="10" fill="#e66a6a" opacity=".55"/><circle cx="106" cy="43" r="10" fill="#e66a6a" opacity=".55"/></g>${garDrin(o, 30, 90, 80, 44)}`,
 
         spuele: (c) => `
 <rect x="4" y="50" width="182" height="116" rx="8" fill="${c.m}" ${S}/><path d="M95 58 V158" stroke="${K}" stroke-width="3.5"/>
@@ -296,9 +296,9 @@ ${[["#ef8fb0", 26], ["#7ea8f6", 52], ["#ffcf3f", 78], ["#58b487", 104], ["#8f7cf
 ${stern5(22, 22, 7, "#ffcf3f")}${stern5(80, 108, 7, "#7ea8f6")}`,
 
         // --- Küche ---
-        mikrowelle: () => `
+        mikrowelle: (st, farbe, o) => `
 <rect x="4" y="4" width="92" height="56" rx="8" fill="#eef3f7" ${S}/><rect x="12" y="12" width="56" height="40" rx="5" fill="#4a4d5a" ${S3}/><rect class="mh-an" x="18" y="18" width="44" height="28" rx="3" fill="#f5c46b" opacity=".85"/>
-<rect x="76" y="14" width="12" height="8" rx="2" fill="#58b487"/><circle cx="82" cy="34" r="4" fill="#4a4d5a"/><circle cx="82" cy="46" r="4" fill="#4a4d5a"/>${GLANZ("M16 16 L28 16", 3)}`,
+<rect x="76" y="14" width="12" height="8" rx="2" fill="#58b487"/><circle cx="82" cy="34" r="4" fill="#4a4d5a"/><circle cx="82" cy="46" r="4" fill="#4a4d5a"/>${GLANZ("M16 16 L28 16", 3)}${garDrin(o, 18, 18, 44, 28)}`,
 
         toaster: () => `
 <path class="mh-toast" d="M20 18 Q20 4 32 4 Q44 4 44 18Z" fill="#e8b36a" ${S3}/>
@@ -2974,7 +2974,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         const s = tiefe(f), n = Object.assign({}, it, { u: uidN++, x: p ? p.x : f.x + (f.f ? -1 : 1) * 85 * s, y: p ? p.y : f.y });
         grenzen(n); zimmer().dinge.push(n); const el = objEl(n); $("mh-buehne").appendChild(el); return { o: n, el };
     }
-    const H_KUSCHEL = /teddy|einhorn|dino|hase_pluesch|alien|rentier|^pr_z$|kissen|plaid|gluecksschwein/, H_ESSEN = /cupcakes|kuchen|brezel|^brot$|^obst$|lokum|dattelschale|suessigkeiten|lebkuchenhaus|zuckerstangen|bayramsuesses|muesli|keksdose|keksglas|^pizza$|backblech|^pr_[dtepgaur]$/, H_TRINKEN = /^pr_[bq]$|kakao$|trinkflasche|punsch|milchkanne|teeglaeser/, H_BALL = /ball$/, H_BUCH = /buch|buecher|rahle/, H_MUSIK = /trompete|radio|spieluhr/, H_PUTZ = /zahnbuerste|zahnputzbecher/;
+    const H_KUSCHEL = /teddy|einhorn|dino|hase_pluesch|alien|rentier|^pr_z$|kissen|plaid|gluecksschwein/, H_ESSEN = /^gericht$|cupcakes|kuchen|brezel|^brot$|^obst$|lokum|dattelschale|suessigkeiten|lebkuchenhaus|zuckerstangen|bayramsuesses|muesli|keksdose|keksglas|^pizza$|backblech|^pr_[dtepgaur]$/, H_TRINKEN = /^pr_[bq]$|kakao$|trinkflasche|punsch|milchkanne|teeglaeser/, H_BALL = /ball$/, H_BUCH = /buch|buecher|rahle/, H_MUSIK = /trompete|radio|spieluhr/, H_PUTZ = /zahnbuerste|zahnputzbecher/;
     // Antippen, wenn die Figur etwas hält
     function handBenutzen(o) {
         const it = o.hand, k = KAT[it.id], id = k.id, B = BEHAELTER[k.art];
@@ -2988,6 +2988,10 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
             if (!it.fuell) return zeig("traurig", "Leer! Stell mich unter den Hahn oder die Kaffeemaschine. ☕");
             const g = it.fuell; it.n = (it.n || B.max) - 1; if (it.n <= 0) { it.fuell = null; it.n = 0; }
             zeig("isst", pick2(TRINK_SAGEN[g] || ["Lecker!"]), true, "blubb"); speichern(); return;
+        }
+        if (id === "gericht") {
+            it.biss = (it.biss || 0) + 1; const leer = it.biss >= 3; if (leer) delete o.hand;
+            zeig("isst", leer ? "Alles aufgegessen! 😋" : (GERICHTE[it.c] || GERICHTE.pizza)[2], !leer, "ploppEins"); speichern(); werkzeug(); return;
         }
         if (H_TRINKEN.test(id)) return zeig("isst", pick2(["Schlürf! 😋", "Mmh, erfrischend!", "Lecker! 🥤"]), true, "blubb");
         if (H_ESSEN.test(id)) return zeig("isst", pick2(["Mampf! 😋", "Mmh, lecker!", "Knusper knusper!", "Noch ein Stück!"]), true, "ploppEins");
@@ -4302,6 +4306,131 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         speichern();
         return true;
     }
+    // ---------------- Backofen und Mikrowelle (v279): Essen hinein, warten, herausholen ----------------
+    // Gericht → [Name, Gerät, sagt beim Essen]
+    const GERICHTE = {
+        pizza: ["Pizza", "herd", "Mmh, Pizza! 🍕"], auflauf: ["Auflauf", "herd", "So viel Käse! 🧀"], haehnchen: ["Hähnchen", "herd", "Schön knusprig! 🍗"], croissant: ["Croissants", "herd", "Knusper! 🥐"], muffin: ["Muffins", "herd", "Fluffig und süß! 🧁"], pommes: ["Pommes", "herd", "Pommes! Juhu! 🍟"],
+        suppe: ["Suppe", "mikrowelle", "Schön warm! 🍲"], popcorn: ["Popcorn", "mikrowelle", "Popp, popp! 🍿"], nudeln: ["Spaghetti", "mikrowelle", "Schlürf! 🍝"], milchreis: ["Milchreis", "mikrowelle", "Mit Zimt! 😋"], mais: ["Maiskolben", "mikrowelle", "Lecker, Mais! 🌽"], hotdog: ["Hotdog", "mikrowelle", "Mampf! 🌭"]
+    };
+    // Zeichnung 90 x 56, Z.roh = noch nicht gegart, Z.biss = schon abgebissen (0–2)
+    ART.gericht = (st, c, o) => {
+        c = GERICHTE[c] ? c : "pizza";
+        const roh = o && o.roh, biss = (o && o.biss) || 0, id = nlId(), M = `stroke="${K}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+        const teller = `<ellipse cx="45" cy="46" rx="42" ry="9" fill="#fffdf6" ${M}/><ellipse cx="45" cy="44.5" rx="30" ry="5" fill="#e6edf5"/>`, schale = (f) => `<path d="M10 28 H80 Q78 54 45 54 Q12 54 10 28Z" fill="${f}" ${M}/><path d="M18 36 Q22 46 34 49" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`;
+        let v = "", h = "", davor = "";
+        if (c === "pizza") { v = teller; h = `<ellipse cx="45" cy="38" rx="36" ry="12" fill="${roh ? "#f3dfb4" : "#d99a4e"}" ${M}/><ellipse cx="45" cy="36" rx="30" ry="8.5" fill="${roh ? "#fff0b8" : "#ffc94a"}"/>${[[30, 35], [44, 31], [58, 35], [40, 40], [54, 41]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="2.6" fill="${roh ? "#e8857a" : "#d14a3c"}" stroke="${K}" stroke-width="1.2"/>`).join("")}<path d="M36 34 l3 -2 M50 37 l3 1" stroke="#4fa65a" stroke-width="2.2" stroke-linecap="round"/>`; }
+        else if (c === "auflauf") { h = `<path d="M14 34 Q18 20 45 20 Q72 20 76 34Z" fill="${roh ? "#fff0b8" : "#ffbe45"}" ${M}/>${roh ? "" : `<path d="M26 28 q5 -4 9 0 M44 25 q6 -4 11 0 M58 30 q4 -3 8 0" stroke="#d1822a" stroke-width="3" fill="none" stroke-linecap="round"/>`}`; davor = `<path d="M10 32 H80 L76 52 H14Z" fill="#4f9fd8" ${M}/><path d="M4 32 H12 M78 32 H86" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M18 40 H60" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>`; }
+        else if (c === "haehnchen") { v = teller; const f = roh ? "#f7cdb4" : "#c9793a", g = roh ? "#fbe3d3" : "#e8a45e"; h = `<path d="M16 38 Q14 18 40 16 Q66 14 70 32 Q72 46 44 46 Q20 47 16 38Z" fill="${f}" ${M}/><path d="M56 34 Q62 22 72 26 Q80 30 72 38 Q64 44 56 34Z" fill="${f}" ${M}/><path d="M74 27 L83 20" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M74 27 L83 20" stroke="#fffaf0" stroke-width="3.5" stroke-linecap="round"/><path d="M24 30 Q28 22 40 21" stroke="${g}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M12 44 q6 -6 12 0 q5 -5 10 1" fill="#6cc06a" stroke="${K}" stroke-width="1.8"/>`; }
+        else if (c === "croissant") { v = teller; h = [[30, 36, 0], [60, 37, 1]].map(([x, y]) => `<path d="M${x - 19} ${y + 6} Q${x - 20} ${y - 13} ${x} ${y - 14} Q${x + 20} ${y - 13} ${x + 19} ${y + 6} Q${x + 12} ${y + 8} ${x + 9} ${y} Q${x} ${y - 5} ${x - 9} ${y} Q${x - 12} ${y + 8} ${x - 19} ${y + 6}Z" fill="${roh ? "#f6e3b8" : "#dd9440"}" ${M}/><path d="M${x - 9} ${y - 11} L${x - 6} ${y - 2} M${x + 9} ${y - 11} L${x + 6} ${y - 2} M${x} ${y - 13} V${y - 4}" stroke="${roh ? "#d9bd82" : "#a8622a"}" stroke-width="2" stroke-linecap="round"/>`).join(""); }
+        else if (c === "muffin") { v = teller; h = [[24, "#f59ac4"], [66, "#8fd0f5"], [45, "#ffd34d"]].map(([x, f]) => `<path d="M${x - 11} 30 H${x + 11} L${x + 8} 47 H${x - 8}Z" fill="${f}" ${M}/><path d="M${x - 4} 32 L${x - 3} 46 M${x + 4} 32 L${x + 3} 46" stroke="#fff" stroke-width="1.8" opacity=".8"/><path d="M${x - 14} 31 Q${x - 15} ${roh ? 25 : 14} ${x} ${roh ? 24 : 12} Q${x + 15} ${roh ? 25 : 14} ${x + 14} 31Z" fill="${roh ? "#f6e3b8" : "#b8713a"}" ${M}/>${roh ? "" : `<circle cx="${x - 5}" cy="22" r="1.8" fill="#4a2c1d"/><circle cx="${x + 4}" cy="19" r="1.8" fill="#4a2c1d"/><circle cx="${x + 6}" cy="26" r="1.8" fill="#4a2c1d"/>`}`).join(""); }
+        else if (c === "pommes") { h = [[24, -12], [31, -6], [38, -3], [45, 0], [52, 3], [59, 6], [66, 12], [35, -9], [55, 9], [45, -4]].map(([x, w], q) => `<rect x="${x - 3.5}" y="${6 + (q % 3) * 3}" width="7" height="34" rx="1.5" fill="${roh ? "#fbeec0" : "#ffc93f"}" stroke="${K}" stroke-width="1.8" transform="rotate(${w} ${x} 40)"/>`).join(""); davor = `<path d="M18 28 Q45 38 72 28 L66 54 H24Z" fill="#e0433a" ${M}/><path d="M34 33 L36 53 M54 33 L52 53" stroke="#fff" stroke-width="4" opacity=".85"/>`; }
+        else if (c === "suppe") { h = `<ellipse cx="45" cy="28" rx="34" ry="8" fill="${roh ? "#f0b27a" : "#f08a3c"}"/>${[[28, 27, "#ff8f3a"], [40, 30, "#6cc06a"], [52, 26, "#ffd84d"], [62, 29, "#ff8f3a"], [44, 25, "#6cc06a"]].map(([x, y, f]) => `<circle cx="${x}" cy="${y}" r="3" fill="${f}" stroke="${K}" stroke-width="1.2"/>`).join("")}`; davor = schale("#5b8def") + `<ellipse cx="45" cy="28" rx="35" ry="8.5" fill="none" ${M}/>`; }
+        else if (c === "popcorn") { h = roh ? `<path d="M20 26 Q45 16 70 26 V34 H20Z" fill="#fff3d6" ${M}/>` : [[24, 24], [36, 18], [50, 16], [63, 20], [68, 28], [30, 30], [44, 27], [57, 28], [42, 10], [56, 9]].map(([x, y]) => `<path d="M${x - 7} ${y} q-1 -7 5 -6 q3 -5 7 0 q6 0 3 6 q1 6 -5 5 q-5 4 -7 0 q-4 0 -3 -5Z" fill="#fff6d8" stroke="${K}" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="1.5" fill="#ffc93f"/>`).join(""); davor = `<path d="M16 28 H74 L68 55 H22Z" fill="#fff" ${M}/><path d="M26 29 L30 54 M45 29 V54 M64 29 L60 54" stroke="#e0433a" stroke-width="7"/><path d="M16 28 H74 L68 55 H22Z" fill="none" ${M}/>`; }
+        else if (c === "nudeln") { v = teller; h = `<path d="M16 42 Q14 22 45 20 Q76 22 74 42 Q45 50 16 42Z" fill="#ffe08a" ${M}/><path d="M22 38 q10 -12 22 -4 q12 8 24 -4 M24 30 q12 -8 22 0 q10 6 20 -2 M30 43 q14 -6 30 -1" stroke="#dca63a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 24 Q45 10 60 24 Q62 32 45 32 Q28 32 30 24Z" fill="${roh ? "#e88a78" : "#d8432f"}" ${M}/><circle cx="38" cy="20" r="5" fill="#8a5530" stroke="${K}" stroke-width="1.8"/><circle cx="52" cy="21" r="5" fill="#8a5530" stroke="${K}" stroke-width="1.8"/>`; }
+        else if (c === "milchreis") { h = `<ellipse cx="45" cy="28" rx="34" ry="8" fill="#fffaf0"/>${[[26, 28], [36, 25], [46, 30], [56, 26], [64, 29]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.4" fill="#e9dcc2"/>`).join("")}${roh ? "" : `<path d="M34 27 q5 -4 10 0 t10 0" stroke="#a8622a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="1 4"/><circle cx="58" cy="24" r="4" fill="#e0433a" stroke="${K}" stroke-width="1.5"/>`}`; davor = schale("#f59ac4") + `<ellipse cx="45" cy="28" rx="35" ry="8.5" fill="none" ${M}/>`; }
+        else if (c === "mais") { v = teller; h = `<g transform="rotate(-8 45 36)"><rect x="20" y="26" width="50" height="17" rx="8.5" fill="${roh ? "#f6e6a0" : "#ffd22e"}" ${M}/><path d="M28 27 V42 M35 27 V42 M42 27 V42 M49 27 V42 M56 27 V42 M63 28 V41 M21 32 H69 M21 37 H69" stroke="#dca32a" stroke-width="1.4"/><path d="M26 26 Q10 22 6 34 Q12 46 26 43 Q20 35 26 26Z" fill="#6cc06a" ${M}/></g>`; }
+        else { v = teller; h = `<rect x="14" y="26" width="62" height="19" rx="9.5" fill="#e8b068" ${M}/><rect x="9" y="22" width="72" height="13" rx="6.5" fill="${roh ? "#e79a88" : "#b8442f"}" ${M}/><path d="M16 28 q6 -6 12 0 t12 0 t12 0 t12 0 t9 0" stroke="#ffcf3f" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M18 40 H60" stroke="#fff" stroke-width="2.5" opacity=".5" stroke-linecap="round"/>`; }
+        if (biss) h = `<mask id="${id}" maskUnits="userSpaceOnUse" x="-5" y="-12" width="100" height="76"><rect x="-5" y="-12" width="100" height="76" fill="#fff"/>${(biss > 1 ? [[78, 20, 17], [70, 40, 15], [56, 12, 12]] : [[80, 24, 15], [70, 14, 9]]).map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}" fill="#000"/>`).join("")}</mask><g mask="url(#${id})">${h}</g>`;
+        return v + h + davor + (!roh && !biss && !(o && o.kalt) ? `<path class="mh-dampf" d="M32 6 q-5 -6 0 -12 M45 3 q-5 -6 0 -12 M58 6 q-5 -6 0 -12" fill="none" stroke="#c9b7a6" stroke-width="3" stroke-linecap="round"/>` : "");
+    };
+    const garFertig = (o) => !!(o && o.gar && Date.now() >= o.gar.bis);
+    // Blick durch die Scheibe: Licht an, Essen steht drin
+    function garDrin(o, x, y, b, h) {
+        const g = o && o.gar, k = g && KAT[g.ding.id]; if (!k) return "";
+        const fertig = garFertig(o), oben = k.oben || 0, ding = Object.assign({}, g.ding, { roh: !fertig && g.ding.id === "gericht" && !g.warm, kalt: 1 });
+        return `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="4" fill="${fertig ? "#ffe7a8" : "#ffb347"}"/><path d="M${x + 3} ${y + h - 4} H${x + b - 3}" stroke="#83869a" stroke-width="2"/><g class="${fertig ? "" : "mh-gart"}">${svgVon(k, `x="${x + 3}" y="${y + 2}" width="${b - 6}" height="${h - 5}"`, ding.c, ding)}</g><path d="M${x + 5} ${y + 9} L${x + 12} ${y + 3}" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><circle cx="${x + b - 5}" cy="${y + 5}" r="3" fill="${fertig ? "#58b487" : "#e0433a"}" stroke="#fff" stroke-width="1.2"/>`;
+    }
+    const istGarGeraet = (k) => !!k && ["herd", "mikrowelle"].includes(k.art), garDing = (u) => zimmer().dinge.find(x => x.u === u);
+    function garUhr(o) {
+        const u = o.u; clearTimeout(garUhr["t" + u]);
+        garUhr["t" + u] = setTimeout(() => {
+            const d = garDing(u); if (!d || !garFertig(d)) return;
+            const el = neuZeichnen(d); if (!el) return;
+            klang("pling"); bewegung(el, "hoch", 700); sprechblase(d, "Ding! ✨ Tippe mich an, es ist fertig!");
+        }, Math.max(0, o.gar.bis - Date.now()) + 60);
+    }
+    function garStart(o, ding, warm) {
+        const herd = KAT[o.id].art === "herd";
+        o.gar = { ding, warm: warm ? 1 : 0, bis: Date.now() + (warm ? 3500 : herd ? 6000 : 4500) };
+        const el = neuZeichnen(o, "platsch"); klang(herd ? "brutzeln" : "summen"); sprechblase(o, warm ? "Das wird schön warm! ♨️" : herd ? "Brutzel, brutzel … 🔥" : "Summ, summ … 🌀");
+        if (el) effekt(KAT[o.id], o, "rauch", [0.5, 0.05]);
+        speichern(); garUhr(o);
+    }
+    function garHeraus(o) {
+        const k = KAT[o.id], s = tiefe(o), { roh, ...d } = o.gar.ding, herd = k.art === "herd"; merke(); delete o.gar;
+        const n = Object.assign({}, d, { u: uidN++, f: 0, x: herd ? o.x : o.x + (o.x > W - 200 ? -1 : 1) * (k.w * s / 2 + 58), y: herd ? o.y - k.h * s * 0.77 : o.y });
+        grenzen(n); neuZeichnen(o); zimmer().dinge.push(n); const el = objEl(n); el.classList.add("plopp"); $("mh-buehne").appendChild(el);
+        auswahl = null; markiere(); klang("tada"); sprechblase(n, pick2(["Vorsicht, heiß! ♨️", "Mmh, wie das duftet! 😋", "Guten Appetit! 😋"])); speichern();
+        entdecken(n.id);
+    }
+    // Antippen: leer = aussuchen, läuft = warten, fertig = herausholen
+    function garTipp(o) {
+        const k = KAT[o.id];
+        if (!o.gar) return garFenster(o);
+        if (garFertig(o)) return garHeraus(o);
+        sfx("tap"); bewegung(elVon(o), "zittern", 500); sprechblase(o, `Noch ${Math.max(1, Math.ceil((o.gar.bis - Date.now()) / 1000))} Sekunden … ⏲️`); garUhr(o);
+    }
+    function garFenster(o) {
+        const art = KAT[o.id].art, herd = art === "herd", u = o.u; geraetCss(); sfx("tap");
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-garfenster"><h3>${herd ? "🔥 Was kommt in den Backofen?" : "🌀 Was kommt in die Mikrowelle?"}</h3>
+<div class="mh-gerichte">${Object.entries(GERICHTE).filter(([, g]) => g[1] === art).map(([id, g]) => `<button data-g="${id}">${svgVon(KAT.gericht, "", id, { kalt: 1 })}<b>${g[0]}</b></button>`).join("")}</div>
+<p>Tipp: Du kannst auch Essen aus deinem Haus hineinziehen und warm machen.</p>
+<div class="mh-garknoepfe">${herd ? `<button class="mh-ja" data-platte="1">🍳 Herdplatten ${istAn(o) ? "aus" : "an"}</button>` : ""}<button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
+        const m = $("mh-modal");
+        m.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const d = garDing(u); m.innerHTML = ""; if (!d || d.gar) return; merke(); garStart(d, { id: "gericht", c: b.dataset.g }); });
+        const pl = m.querySelector("[data-platte]"); if (pl) pl.onclick = () => { const d = garDing(u), el = d && elVon(d); m.innerHTML = ""; if (!el) return; schalten(d, el); if (istAn(d)) { klang("brutzeln"); effekt(KAT[d.id], d, "rauch", [0.5, 0.05]); kette(d, KAT[d.id]); } };
+    }
+    // Essen, das man hineinziehen kann
+    function garbar(o) { const k = o && KAT[o.id]; return !!k && !k.figur && k.kat === "deko" && !/^pr_[eu]$/.test(k.id) && (k.id === "gericht" || H_ESSEN.test(k.id) || k.id === "pr_g" || !!(BEHAELTER[k.art] && o.fuell)); }
+    function garZiel(o, p) {
+        if (!garbar(o)) return null;
+        return zimmer().dinge.find(g => { const k = KAT[g.id]; if (g === o || g.gar || !istGarGeraet(k)) return false; const s = tiefe(g), oben = k.art === "herd" ? 0.62 : 1; return Math.abs(p.x - g.x) < k.w * s / 2 && p.y < g.y && p.y > g.y - k.h * s * oben; }) || null;
+    }
+    function garHinein(g, o) {
+        const z = zimmer(), i = z.dinge.indexOf(o); if (i < 0) return;
+        z.dinge.splice(i, 1); const e = elVon(o); if (e) e.remove(); auswahl = null; markiere();
+        const { x, y, u, auf, ...rest } = o; garStart(g, rest, true);
+    }
+    function gerichtEssen(o) {
+        const f = figurBei(o, 480), g = GERICHTE[o.c] || GERICHTE.pizza;
+        if (!f) { sprechblase(o, "Stell eine Figur daneben – sie hat bestimmt Hunger! 😋"); return; }
+        o.biss = (o.biss || 0) + 1; klang("ploppEins"); figurEmo(f, "isst"); bewegung(elVon(f), "figkau", 1500);
+        if (o.biss >= 3) { const z = zimmer(), i = z.dinge.indexOf(o), e = elVon(o); if (i >= 0) z.dinge.splice(i, 1); if (e) e.remove(); auswahl = null; markiere(); sprechblase(f, pick2(["Alles aufgegessen! 😋", "Bin ich satt! 😊", "Noch mal, bitte! 🤩"])); }
+        else { neuZeichnen(o, "schluck"); sprechblase(f, g[2]); }
+        speichern();
+    }
+
+    // ---------------- Kleidung anziehen (v279): Selbstgemachtes auf die Figur ziehen, Kleiderschrank ----------------
+    const KLEID_FARBE = (f) => ({ rosa: "rosa", blau: "blau", gruen: "gruen", lila: "lila", gelb: "gelb", rot: "rot", tuerkis: "tuerkis", weiss: "weiss", schwarz: "schwarz", orange: "orange" })[f] || "blau";
+    function kleidungVon(o, f) {
+        if (!o || !/^pr_[ojc]$/.test(o.id) || !f || KAT[f.id].fest) return null;
+        const v = produktTeile(o.c)[1], L = lookVon(f), ganz = ["kleid", "latz", "raumanzug", "ballkleid", "held", "einhorn", "tutu", "karate", "abaya", "thobe"].includes(L.oben), unten = L.unten ? {} : { unten: "hose", untenF: "jeans" };
+        if (o.id === "pr_c") return /^tuch/.test(L.frisur || "") ? { nein: "Ich trage schon mein Kopftuch! 😊" } : { extra: "cap" };
+        if (o.id === "pr_j") return Object.assign({ oben: "trikot", obenF: KLEID_FARBE(v[1]) }, unten);
+        const mann = window.Figur && Figur.typVon && Figur.typVon(L) === "m";
+        if (mann && (v[0] === "kleid" || v[0] === "rock")) return { nein: "Für mich lieber ein Shirt oder ein Pulli! 👕" };
+        if (v[0] === "kleid") return { oben: "kleid", obenF: KLEID_FARBE(v[1]) };
+        if (v[0] === "rock") return Object.assign({ unten: "rock", untenF: KLEID_FARBE(v[1]) }, ganz ? { oben: "tshirt", obenF: "weiss" } : {});
+        return Object.assign({ oben: v[0] === "pulli" ? "hoodie" : v[2] === "streifen" ? "streifen" : "tshirt", obenF: KLEID_FARBE(v[1]) }, unten);
+    }
+    function anziehen(f, o, neu) {
+        const z = zimmer(), i = z.dinge.indexOf(o); if (i < 0) return;
+        z.dinge.splice(i, 1); const e = elVon(o); if (e) e.remove();
+        f.look = Object.assign({}, lookVon(f), neu); if (window.Figur && Figur.schenke) Figur.schenke(spieler(), neu);
+        auswahl = f.u; const el = neuZeichnen(f, "platsch"); markiere();
+        if (el) { bewegung(el, "fighops", 800); figurEmo(f, "lacht"); effekt(KAT[f.id], f, "sterne", [0.5, 0.35]); }
+        klang("tada"); sprechblase(f, pick2(["Passt perfekt! 😍", "Das steht mir! ✨", "Mein neues Lieblingsteil! 💛"])); speichern();
+    }
+    function schrankOeffnen(o) {
+        const l = imZimmer((id, k) => !!k.figur && !k.fest).filter(f => !lookVon(f).liegt).sort((a, b) => Math.abs(a.x - o.x) - Math.abs(b.x - o.x));
+        const los = (f) => { $("mh-modal").innerHTML = ""; auswahl = f.u; markiere(); figurEditor(); };
+        if (!l.length) return sprechblase(o, "Stell eine Figur ins Zimmer, dann ziehen wir sie an! 👗");
+        if (l.length === 1) return los(l[0]);
+        figCss(); geraetCss();
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-garfenster"><h3>👕 Wen ziehen wir an?</h3><div class="mh-gerichte figuren">${l.map(f => `<button data-f="${f.u}" aria-label="Diese Figur anziehen"><svg viewBox="-16 -10 152 250" xmlns="http://www.w3.org/2000/svg">${figurInner(Object.assign({}, lookVon(f), { sitz: false }), "lacht")}</svg></button>`).join("")}</div><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div>`;
+        $("mh-modal").querySelectorAll("[data-f]").forEach(b => b.onclick = () => { const f = garDing(+b.dataset.f); if (f) los(f); });
+    }
+
     // Rückgabe true = Berührung ist erledigt (keine Standard-Reaktion)
     function geraetBeruehrt(o, el, k) {
         const art = k.art || o.id, an = istAn(o);
@@ -4334,12 +4463,8 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             setTimeout(() => { const e = elVon(o); if (!e) return; klang("plopp"); effekt(k, o, "toast", [0.5, 0.1]); bewegung(e, "hoch", 700); sprechblase(o, "🍞 Toast ist fertig!"); if (istAn(o)) schalten(o, e); }, 1800);
             return true;
         }
-        if (art === "mikrowelle" && an) {
-            klang("summen");
-            setTimeout(() => { const e = elVon(o); if (!e) return; klang("pling"); sprechblase(o, "Pling! 🍲 Das Essen ist warm."); if (istAn(o)) schalten(o, e); }, 2400);
-            return true;
-        }
-        if (art === "herd" && an) { klang("brutzeln"); effekt(k, o, "rauch", [0.5, 0.05]); return true; }
+        if (k.id === "gericht") { gerichtEssen(o); return true; }
+        if (art === "kleiderschrank" && an) { klang2("rascheln"); setTimeout(() => { const d = garDing(o.u); if (d && istAn(d) && !$("mh-modal").innerHTML) schrankOeffnen(d); }, 650); return true; }
         if (art === "waschmaschine" && an) { klang("blubb"); effekt(k, o, "blasen", [0.5, 0.4]); setTimeout(() => { if (elVon(o) && istAn(o)) sprechblase(o, "✨ Die Wäsche ist sauber!"); }, 3500); return true; }
         if (art === "badewanne") {
             const f = figurBei(o, 200);
@@ -4941,6 +5066,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "lokum", gruppe: "ramadan", name: "Lokum", art: "lokum", kat: "deko", w: 88, h: 46, preis: 10, mass: 0.7 },
         { id: "bayramsuesses", gruppe: "ramadan", name: "Bayram-Süßigkeiten", art: "bayramsuesses", kat: "deko", w: 88, h: 58, preis: 10, mass: 0.7 },
         ...AUTO_KAT,
+        { id: "gericht", versteckt: true, gruppe: "kueche", name: "Essen", art: "gericht", kat: "deko", w: 90, h: 56, oben: 12, preis: 0, mass: 0.95 },
         ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: ({ y: 1.1, w: 0.95, k: 0.75, z: 0.65, v: 1.25, i: 0.75 })[t] || 0.5 }))
     ];
     KATALOG.push(...FIG_KATALOG, ...GERAET_KATALOG, ...NEUE_SACHEN, ...NEUE_LAEDEN_KAT, ...MEHR_MOEBEL,
@@ -5964,6 +6090,12 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 @keyframes mh-trommelAnim{to{transform:rotate(360deg)}}
 #view-haus .mh-leer{padding:16px;text-align:center;font-weight:700;color:var(--text-secondary,#64748b)}
 #view-haus .mh-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.5);padding:18px}
+#view-haus .mh-dialog.mh-garfenster{max-width:620px}#view-haus .mh-garfenster h3{margin:0 0 8px}#view-haus .mh-garfenster p{font-size:.8rem;margin:8px 0;opacity:.75}
+#view-haus .mh-gerichte{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media (orientation:portrait){#view-haus .mh-gerichte{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#view-haus .mh-gerichte button{border:3px solid #3d2b29;border-radius:16px;background:#fff;padding:8px 4px 6px;cursor:pointer;color:#3d2b29;box-shadow:0 3px 0 #3d2b29;font-family:inherit;min-width:0}#view-haus .mh-gerichte button:active{transform:translateY(2px);box-shadow:0 1px 0 #3d2b29}
+#view-haus .mh-gerichte svg{width:100%;height:62px;display:block}#view-haus .mh-gerichte.figuren svg{height:120px}#view-haus .mh-gerichte b{display:block;font-size:.76rem;margin-top:4px;overflow-wrap:anywhere}
+#view-haus .mh-garknoepfe{display:flex;gap:8px}#view-haus .mh-garknoepfe button{flex:1;margin-top:0}
+#view-haus .mh-gart{animation:mh-gart .5s ease-in-out infinite alternate}@keyframes mh-gart{from{transform:translateY(0)}to{transform:translateY(-1.200px)}}
 #view-haus .mh-dialog{width:100%;max-width:330px;background:#fffaf0;border:4px solid var(--mh-k);border-radius:22px;padding:18px;text-align:center;color:var(--mh-k);box-shadow:0 8px 0 rgba(61,43,41,.35);animation:mh-plopp .35s cubic-bezier(.3,1.6,.5,1);max-height:calc(100dvh - 16px);overflow-y:auto}
 #view-haus .mh-dialog .mh-bild{height:110px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
 #view-haus .mh-dialog .mh-bild svg{max-height:110px;max-width:200px;width:auto;height:auto;overflow:visible}
@@ -6417,7 +6549,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
             letzt = { x: ev.clientX, y: ev.clientY };
             bewege(ev.clientX, ev.clientY);
             if (KAT[zieh.o.id] && KAT[zieh.o.id].figur) { const zl = zielUnter(ev.clientX, ev.clientY); zielMarkieren(zl); const si = zl ? null : sitzUnter(zieh.o, logisch(ev)); helles(si && si.m); }
-            else if (haltbar(zieh.o)) helles(figurUnter(zieh.o, logisch(ev)));
+            else if (haltbar(zieh.o) || garbar(zieh.o) || /^pr_[ojc]$/.test(zieh.o.id)) { const lo = logisch(ev); helles(garZiel(zieh.o, lo) || figurUnter(zieh.o, lo)); }
             if (!randRaf) randRaf = requestAnimationFrame(rand);
         });
         const ende = () => {
@@ -6444,12 +6576,15 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
             if (bewegt && lp && gezogen && KAT[gezogen.id]) {
                 const p = logisch({ clientX: lp.x, clientY: lp.y });
                 if (KAT[gezogen.id].figur) { const si = sitzUnter(gezogen, p); if (si) { hinsetzen(gezogen, si); sfx("tap"); speichern(); werkzeug(); return; } }
+                else if (garZiel(gezogen, p)) { garHinein(garZiel(gezogen, p), gezogen); werkzeug(); return; }
+                else if (/^pr_[ojc]$/.test(gezogen.id) && kleidungVon(gezogen, figurUnter(gezogen, p))) { const f = figurUnter(gezogen, p), neu = kleidungVon(gezogen, f); if (!neu.nein) anziehen(f, gezogen, neu); else { sprechblase(f, neu.nein); sfx("tap"); speichern(); } werkzeug(); return; }
                 else if (haltbar(gezogen)) { const f = figurUnter(gezogen, p); if (f) { nimmInHand(f, gezogen); speichern(); werkzeug(); return; } }
             }
             if (bewegt) { el.classList.remove("platsch"); void el.offsetWidth; el.classList.add("platsch"); sfx("tap"); speichern(); }
             else {
                 const o = zimmer().dinge.find(x => String(x.u) === el.dataset.u), k = o && KAT[o.id];
                 if (k && k.tagnacht) { const z = zimmer(); z.tz = k.tagnacht === 2 ? (z.tz ? 0 : 1) : ((z.tz || 0) + 1) % 3; sfx("tap"); speichern(); zeichneZimmer(); markiere(); werkzeug(); return; }
+                if (istGarGeraet(k)) { garTipp(o); entdecken(o.id); werkzeug(); return; }
                 if (k && k.schalt) schalten(o, el);
                 if (k && k.ton) spiele(k.ton, o);
                 if (k && k.aktion) { el.classList.remove("spielt"); void el.offsetWidth; el.classList.add("spielt"); clearTimeout(el._spielt); el._spielt = setTimeout(() => el.classList.remove("spielt"), k.dauer || 1300); (k.fxListe || (k.fx ? [[k.fx, k.fxVerz || 0, k.fxPos]] : [])).forEach(([f, v, p]) => setTimeout(() => effekt(k, o, f, p), v)); if (k.klang) klang(k.klang); }

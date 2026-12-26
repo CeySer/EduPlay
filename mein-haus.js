@@ -1566,10 +1566,13 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     const herzForm = (x, y, r, f) => `<path d="M${x} ${y + r} C${x - r * 2} ${y - r * 0.3} ${x - r} ${y - r * 1.7} ${x} ${y - r * 0.6} C${x + r} ${y - r * 1.7} ${x + r * 2} ${y - r * 0.3} ${x} ${y + r}Z" fill="${f}" ${S3}/>`;
     const DSTREU = [[22, 30], [34, 22], [50, 19], [66, 22], [78, 30], [84, 42], [76, 52], [60, 57], [40, 57], [24, 52], [16, 42], [30, 40], [70, 40], [42, 27], [58, 27], [50, 54]];
 
-    function bildDonut([g, s, e]) {
-        const ring = (rx, ry, cy) => `M${50 - rx} ${cy} a${rx} ${ry} 0 1 0 ${rx * 2} 0 a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z M38 ${cy - 2} a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0Z`;
-        let h = REGEN_DEF + `<path d="${ring(44, 28, 42)}" fill="#e2a65f" fill-rule="evenodd" ${S}/><path d="M10 46 Q50 78 90 46" stroke="#c98b4a" stroke-width="3" fill="none" opacity=".5"/>`;
-        if (g !== "keine") h += `<path d="M8 38 Q6 22 28 15 Q50 8 72 15 Q94 22 92 38 Q90 46 84 44 Q80 52 72 48 Q64 56 56 50 Q48 56 40 50 Q30 56 26 48 Q16 50 12 44 Q8 44 8 38Z M38 38 a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0Z" fill="${GLASUR[g][1]}" fill-rule="evenodd" ${S3}/><path d="M20 24 Q34 16 46 16" stroke="#fff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>`;
+    // Z (nur beim Backen): farbe = Teigfarbe, glasur/streu = schon bestrichene/bestreute Punkte
+    function bildDonut([g, s, e], Z) {
+        const ring = (rx, ry, cy) => `M${50 - rx} ${cy} a${rx} ${ry} 0 1 0 ${rx * 2} 0 a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z M38 ${cy - 4} a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0Z`, id = nlId(), F = (Z && Z.farbe) || ["#e2a65f", "#c98b4a", "#f7d9a0"];
+        const maske = (n, P, rad) => `<mask id="${id}${n}" maskUnits="userSpaceOnUse" x="-10" y="-30" width="120" height="120">${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${rad}" fill="#fff"/>`).join("")}</mask>`;
+        let h = REGEN_DEF + `<path d="${ring(44, 28, 42)}" fill="${F[0]}" fill-rule="evenodd" ${S}/><path d="M10 50 Q50 86 90 50 Q84 70 50 70 Q16 70 10 50Z" fill="${F[1]}" opacity=".55"/><path d="M9 47 Q50 77 91 47" stroke="${F[2]}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>`;
+        if (g !== "keine") h += (Z && Z.glasur ? maske("g", Z.glasur, 11) : "") + `<g${Z && Z.glasur ? ` mask="url(#${id}g)"` : ""}><path d="M8 38 Q6 22 28 15 Q50 8 72 15 Q94 22 92 38 Q90 48 84 45 Q80 54 72 49 Q64 58 56 51 Q48 58 40 51 Q30 58 26 49 Q16 52 12 45 Q8 45 8 38Z M38 38 a12 7 0 1 0 24 0 a12 7 0 1 0 -24 0Z" fill="${GLASUR[g][1]}" fill-rule="evenodd" ${S3}/><path d="M17 29 Q24 20 40 16.5" stroke="#fff" stroke-width="4.5" fill="none" opacity=".65" stroke-linecap="round"/><circle cx="49" cy="15.5" r="2" fill="#fff" opacity=".65"/></g>`;
+        if (Z && Z.streu) h += maske("s", Z.streu, 10) + `<g mask="url(#${id}s)">${streusel(DSTREU, s)}</g>`; else
         h += streusel(DSTREU, s);
         if (e === "kirsche") h += kirscheOben(50, 16);
         else if (e === "smarties") h += [[26, 28, "#e66a6a"], [44, 20, "#5b8def"], [62, 20, "#ffcf3f"], [76, 32, "#58b487"], [68, 50, "#8f7cf0"], [32, 50, "#f2906c"]].map(([x, y, f]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="3.5" fill="${f}" ${S3}/>`).join("");
@@ -1657,11 +1660,12 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         return h;
     }
     const SCHICHT = { kaese: "Käse", salat: "Salat", tomate: "Tomate", gurke: "Gurke", ei: "Spiegelei", zwiebel: "Zwiebel", bacon: "Bacon", pilze: "Pilze", keiner: "Ohne" };
-    function bildBurger([b, n, s1, s2]) {
+    // Z (nur beim Stapeln): unten/fleisch/oben = schon drauf, deckel = Höhe über dem Burger
+    function bildBurger([b, n, s1, s2], Z) {
         const bf = { sesam: "#e8a85a", normal: "#d99a4e", bunt: "#f6aec7", vollkorn: "#a8693d" }[b] || "#e8a85a";
         let h = "", y = 100;
         const lage = (art) => {
-            if (art === "patty") { y -= 13; return `<rect x="10" y="${y}" width="90" height="13" rx="6" fill="#7a4a2a" ${S3}/><path d="M18 ${y + 5} h8 M36 ${y + 8} h10 M58 ${y + 5} h8 M76 ${y + 8} h10" stroke="#5a3420" stroke-width="2"/>`; }
+            if (art === "patty") { y -= 13; return `<rect x="10" y="${y}" width="90" height="13" rx="6" fill="#7a4a2a" ${S3}/><path d="M17 ${y + 3.5} H70" stroke="#a87048" stroke-width="2.5" stroke-linecap="round"/><path d="M18 ${y + 7} h8 M36 ${y + 8} h10 M58 ${y + 5} h8 M76 ${y + 8} h10" stroke="#5a3420" stroke-width="2"/>`; }
             if (art === "kaese") { y -= 6; return `<path d="M8 ${y} H102 L96 ${y + 6} L84 ${y + 14} L76 ${y + 6} H40 L30 ${y + 13} L22 ${y + 6} H14Z" fill="#ffcf3f" ${S3}/>`; }
             if (art === "salat") { y -= 8; return `<path d="M6 ${y + 6} ${Array.from({ length: 9 }, () => "q5 -8 10 0 q0 2 1 0").join(" ")} V${y + 9} H6Z" fill="#8ccf5a" ${S3}/>`; }
             if (art === "tomate") { y -= 8; return [22, 44, 66, 88].map(x => `<ellipse cx="${x}" cy="${y + 4}" rx="12" ry="5" fill="#e66a6a" ${S3}/>`).join(""); }
@@ -1673,10 +1677,11 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
             return "";
         };
         h += `<path d="M10 ${y} Q10 ${y - 12} 20 ${y - 12} H90 Q100 ${y - 12} 100 ${y}Z" fill="${bf}" ${S}/>`; y -= 12;
-        h += lage(s1);
-        for (let i = 0; i < (+n || 1); i++) h += lage("patty") + (i === 0 && (+n || 1) > 1 ? lage("kaese") : "");
-        h += lage(s2);
-        h += `<path d="M8 ${y} Q8 ${y - 40} 55 ${y - 40} Q102 ${y - 40} 102 ${y}Z" fill="${bf}" ${S}/>`;
+        if (!Z || Z.unten) h += lage(s1);
+        if (!Z || Z.fleisch) for (let i = 0; i < (+n || 1); i++) h += lage("patty") + (i === 0 && (+n || 1) > 1 ? lage("kaese") : "");
+        if (!Z || Z.oben) h += lage(s2);
+        if (Z && Z.deckel) y -= Z.deckel;
+        h += `<path d="M8 ${y} Q8 ${y - 40} 55 ${y - 40} Q102 ${y - 40} 102 ${y}Z" fill="${bf}" ${S}/><path d="M11 ${y - 4} Q55 ${y + 1} 99 ${y - 4} L99.5 ${y - 10} Q55 ${y - 4} 10.5 ${y - 10}Z" fill="${K}" opacity=".13"/>`;
         if (b === "sesam" || b === "bunt") h += [[30, -24], [44, -32], [58, -30], [72, -26], [52, -20], [38, -14], [70, -14]].map(([x, dy]) => `<ellipse cx="${x}" cy="${y + dy}" rx="2.6" ry="1.5" fill="${b === "bunt" ? F6[(x / 2) % 6 | 0] : "#fffaf0"}"/>`).join("");
         h += `<path d="M24 ${y - 28} Q36 ${y - 36} 50 ${y - 36}" stroke="#fff" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>`;
         return h;
@@ -1737,12 +1742,12 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
     const opt = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v : [v]]));
     const MIT_OHNE = (o, ohne) => ({ ...o, keine: [ohne || "Keine"] });
     const PRODUKTE = {
-        d: { name: "Donut", titel: "Donut verzieren", vb: [0, -20, 100, 98], bild: bildDonut, reihen: [["🍫 Glasur", GLASUR], ["🌈 Streusel", opt({ bunt: "Bunte Streusel", schoko: "Schokoraspel", sterne: "Sterne", herzen: "Herzen", perlen: "Zuckerperlen", kokos: "Kokosraspel", keine: "Ohne" })], ["🍒 Extra", opt({ kirsche: "Kirsche", smarties: "Schokolinsen", schrift: "Zuckerschrift", glitzer: "Glitzer", erdbeere: "Erdbeere", marshmallow: "Marshmallows", keine: "Ohne" })]], start: ["erdbeere", "bunt", "keine"] },
+        d: { name: "Donut", titel: "Donuts backen", vb: [0, -20, 100, 98], bild: bildDonut, reihen: [["🍫 Glasur", GLASUR], ["🌈 Streusel", opt({ bunt: "Bunte Streusel", schoko: "Schokoraspel", sterne: "Sterne", herzen: "Herzen", perlen: "Zuckerperlen", kokos: "Kokosraspel", keine: "Ohne" })], ["🍒 Extra", opt({ kirsche: "Kirsche", smarties: "Schokolinsen", schrift: "Zuckerschrift", glitzer: "Glitzer", erdbeere: "Erdbeere", marshmallow: "Marshmallows", keine: "Ohne" })]], start: ["erdbeere", "bunt", "keine"] },
         t: { name: "Torte", titel: "Torte backen", vb: [0, -50, 120, 156], bild: bildTorte, reihen: [["🎂 Stockwerke", opt({ 1: "1 Stock", 2: "2 Stöcke", 3: "3 Stöcke" })], ["🍰 Creme", CREME], ["🕯️ Deko", opt({ kerzen: "Kerzen", erdbeeren: "Erdbeeren", streusel: "Streusel", herz: "Herz", stern: "Stern", blumen: "Zuckerblumen", figur: "Teddy-Figur", keine: "Ohne" })]], start: ["2", "rosa", "kerzen"] },
         e: { name: "Eis", titel: "Eis machen", vb: [0, -28, 80, 160], bild: bildEis, reihen: [["🍦 Darin", opt({ waffel: "Waffel", becher: "Becher" })], ["1. Kugel", SORTE], ["2. Kugel", MIT_OHNE(SORTE)], ["3. Kugel", MIT_OHNE(SORTE)], ["🍒 Topping", opt({ sahne: "Sahne", schoko: "Schokosoße", streusel: "Streusel", kirsche: "Kirsche", keks: "Keks", gummi: "Gummibärchen", keine: "Ohne" })]], start: ["waffel", "erdbeere", "vanille", "keine", "sahne"] },
         p: { name: "Pizza", titel: "Pizza belegen", vb: [0, 0, 120, 104], bild: bildPizza, reihen: [["🍅 Soße", opt({ tomate: ["Tomate", "#e0543f"], pesto: ["Pesto", "#6fae4a"], weiss: ["Sahne", "#fff3d6"], keine: ["Ohne", "#e8b36a"] })], ["🍕 Belag", opt(BELAG)], ["➕ Extra-Belag", opt(BELAG)]], start: ["tomate", "salami", "pilze"], leer: ["keine", "keiner", "keiner"] },
         b: { name: "Bubble-Tea", titel: "Bubble-Tea mixen", vb: [0, -24, 80, 138], bild: bildBubbletea, reihen: [["🧋 Tee", TEE], ["⚫ Perlen", opt({ tapioka: "Tapioka", bunt: "Bunte Perlen", glitzer: "Glitzer-Perlen", jelly: "Fruchtwürfel", keine: "Ohne" })], ["🎩 Oben drauf", opt({ deckel: "Deckel", sahne: "Sahnehaube", obst: "Erdbeere", keine: "Ohne" })], ["🥤 Strohhalm", opt({ rosa: ["Rosa", "#ef8fb0"], blau: ["Blau", "#5b8def"], gelb: ["Gelb", "#ffcf3f"], gruen: ["Grün", "#58b487"] })]], start: ["milch", "tapioka", "deckel", "rosa"] },
-        g: { name: "Burger", titel: "Burger stapeln", vb: [0, -20, 110, 122], bild: bildBurger, reihen: [["🍞 Brötchen", opt({ sesam: "Sesam", normal: "Normal", vollkorn: "Vollkorn", bunt: "Rosa Brötchen" })], ["🥩 Fleisch", opt({ 1: "1 Scheibe", 2: "2 Scheiben", 3: "3 Scheiben" })], ["🥬 Unten", opt(SCHICHT)], ["🧀 Oben", opt(SCHICHT)]], start: ["sesam", "1", "salat", "kaese"] },
+        g: { name: "Burger", titel: "Burger machen", vb: [0, -20, 110, 122], bild: bildBurger, reihen: [["🍞 Brötchen", opt({ sesam: "Sesam", normal: "Normal", vollkorn: "Vollkorn", bunt: "Rosa Brötchen" })], ["🥩 Fleisch", opt({ 1: "1 Scheibe", 2: "2 Scheiben", 3: "3 Scheiben" })], ["🥬 Unten", opt(SCHICHT)], ["🧀 Oben", opt(SCHICHT)]], start: ["sesam", "1", "salat", "kaese"] },
         s: { name: "Blumenstrauß", titel: "Strauß binden", vb: [0, -6, 100, 132], bild: bildStrauss, reihen: [["🌹 Blumen", opt(BLUME)], ["🎨 Farbe", BFARBE], ["🌿 Dazu", opt({ schleier: "Schleierkraut", lavendel: "Lavendel", gruen: "Blätter", keine: "Ohne" })], ["🎀 Papier", opt({ kraft: ["Braun", "#d9b48a"], rosa: ["Rosa", "#f6aec7"], blau: ["Blau", "#9fd8f7"], lila: ["Lila", "#c9b3f0"], gruen: ["Grün", "#a3dccb"] })]], start: ["rose", "rot", "schleier", "kraft"] },
         n: { name: "Nägel", titel: "Nägel lackieren", vb: [0, 0, 110, 122], bild: bildNaegel, reihen: [["💅 Lack", LACK], ["✨ Muster", opt({ uni: "Einfarbig", punkte: "Punkte", streifen: "Streifen", herz: "Herzchen", glitzer: "Glitzer", french: "Weiße Spitze", sterne: "Sternchen" })], ["⭐ Sticker", opt({ stern: "Stern", herz: "Herz", stein: "Glitzerstein", blume: "Blume", keine: "Ohne" })]], start: ["rosa", "glitzer", "stern"] }
     };
@@ -2140,24 +2145,25 @@ ${clipBox(20, 14, 280, 64, `<g class="mh-wellen">${[30, 46, 62].map((y, i) => `<
     const SUSHI_BELAG = { lachs: ["Lachs", "#f2906c"], thunfisch: ["Thunfisch", "#d14f4f"], gurke: ["Gurke", "#8ccf5a"], avocado: ["Avocado", "#b8d96a"], ei: ["Ei (Tamago)", "#ffd84d"], garnele: ["Garnele", "#ffb48a"], tofu: ["Tofu", "#f4efe6"] };
     function sushiStueck(art, x, y, f) {
         if (art === "maki") return `<ellipse cx="${x}" cy="${y + 10}" rx="15" ry="7" fill="#2f3b2f" ${S3}/><rect x="${x - 15}" y="${y - 4}" width="30" height="14" fill="#2f3b2f"/><ellipse cx="${x}" cy="${y - 4}" rx="15" ry="7" fill="#fffaf0" stroke="#2f3b2f" stroke-width="4"/><ellipse cx="${x}" cy="${y - 4}" rx="6" ry="3" fill="${f}"/><path d="M${x - 15} ${y - 4} V${y + 10} M${x + 15} ${y - 4} V${y + 10}" stroke="${K}" stroke-width="2.5"/>`;
-        if (art === "nigiri") return `<ellipse cx="${x}" cy="${y + 6}" rx="16" ry="8" fill="#fffaf0" ${S3}/><path d="M${x - 19} ${y + 2} Q${x - 18} ${y - 10} ${x} ${y - 10} Q${x + 18} ${y - 10} ${x + 19} ${y + 2} Q${x} ${y + 6} ${x - 19} ${y + 2}Z" fill="${f}" ${S3}/><path d="M${x - 10} ${y - 6} l6 6 M${x - 2} ${y - 8} l6 6 M${x + 6} ${y - 8} l5 5" stroke="#fff" stroke-width="1.8" opacity=".6"/>`;
+        if (art === "nigiri") return `<ellipse cx="${x}" cy="${y + 6}" rx="16" ry="8" fill="#fffaf0" ${S3}/><path d="M${x - 19} ${y + 2} Q${x - 18} ${y - 10} ${x} ${y - 10} Q${x + 18} ${y - 10} ${x + 19} ${y + 2} Q${x} ${y + 6} ${x - 19} ${y + 2}Z" fill="${f}" ${S3}/><path d="M${x - 10} ${y - 6} l6 6 M${x - 2} ${y - 8} l6 6 M${x + 6} ${y - 8} l5 5" stroke="#fff" stroke-width="1.8" opacity=".6"/><circle cx="${x - 5}" cy="${y + 8}" r="1.5" fill="${K}"/><circle cx="${x + 5}" cy="${y + 8}" r="1.5" fill="${K}"/><path d="M${x - 2} ${y + 9.5} q2 2 4 0" stroke="${K}" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="${x - 8.5}" cy="${y + 10}" r="1.7" fill="#f6aec7"/><circle cx="${x + 8.5}" cy="${y + 10}" r="1.7" fill="#f6aec7"/>`;
         if (art === "inside") return `<ellipse cx="${x}" cy="${y + 10}" rx="15" ry="7" fill="#fffaf0" ${S3}/><rect x="${x - 15}" y="${y - 4}" width="30" height="14" fill="#fffaf0"/><ellipse cx="${x}" cy="${y - 4}" rx="15" ry="7" fill="#fffaf0" ${S3}/><ellipse cx="${x}" cy="${y - 4}" rx="9" ry="4.5" fill="#2f3b2f"/><ellipse cx="${x}" cy="${y - 4}" rx="5" ry="2.5" fill="${f}"/><path d="M${x - 15} ${y - 4} V${y + 10} M${x + 15} ${y - 4} V${y + 10}" stroke="${K}" stroke-width="2.5"/>${[-9, -3, 4, 10].map((d, i) => `<ellipse cx="${x + d}" cy="${y + 4 + (i % 2) * 4}" rx="1.4" ry=".8" fill="#c9a35a"/>`).join("")}`;
         // Onigiri
-        return `<path d="M${x} ${y - 16} Q${x + 4} ${y - 16} ${x + 18} ${y + 8} Q${x + 18} ${y + 14} ${x + 12} ${y + 14} H${x - 12} Q${x - 18} ${y + 14} ${x - 18} ${y + 8} Q${x - 4} ${y - 16} ${x} ${y - 16}Z" fill="#fffaf0" ${S3}/><rect x="${x - 8}" y="${y + 2}" width="16" height="12" fill="#2f3b2f"/><circle cx="${x}" cy="${y - 3}" r="3.4" fill="${f}"/>`;
+        return `<path d="M${x} ${y - 16} Q${x + 4} ${y - 16} ${x + 18} ${y + 8} Q${x + 18} ${y + 14} ${x + 12} ${y + 14} H${x - 12} Q${x - 18} ${y + 14} ${x - 18} ${y + 8} Q${x - 4} ${y - 16} ${x} ${y - 16}Z" fill="#fffaf0" ${S3}/><rect x="${x - 8}" y="${y + 2}" width="16" height="12" fill="#2f3b2f"/><circle cx="${x}" cy="${y - 9}" r="2.8" fill="${f}" stroke="${K}" stroke-width="1"/><circle cx="${x - 5}" cy="${y - 2.5}" r="1.5" fill="${K}"/><circle cx="${x + 5}" cy="${y - 2.5}" r="1.5" fill="${K}"/><path d="M${x - 2} ${y - 1} q2 2 4 0" stroke="${K}" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="${x - 8.5}" cy="${y - .2}" r="1.7" fill="#f6aec7"/><circle cx="${x + 8.5}" cy="${y - .2}" r="1.7" fill="#f6aec7"/>`;
     }
-    function bildSushi([t, a, b, e]) {
+    // Z.stk (nur beim Anrichten): welche Stücke schon auf dem Teller liegen
+    function bildSushi([t, a, b, e], Z) {
         const tf = { holz: "#d9a86c", schwarz: "#3d3a40", rot: "#c0392b" }[t] || "#d9a86c", f = SUSHI_BELAG[b][1];
         let h = t === "holz" ? `<rect x="6" y="44" width="128" height="22" rx="4" fill="${tf}" ${S}/><rect x="18" y="66" width="10" height="8" fill="${tf}" ${S3}/><rect x="112" y="66" width="10" height="8" fill="${tf}" ${S3}/><path d="M12 52 H128 M12 58 H128" stroke="#c48f52" stroke-width="1.5"/>`
             : `<ellipse cx="70" cy="58" rx="66" ry="16" fill="${tf}" ${S}/><ellipse cx="70" cy="55" rx="54" ry="10" fill="#fff" opacity=".08"/>`;
         if (e === "wasabi") h += `<path d="M106 46 q4 -10 10 -2 q6 -4 6 4 q-8 4 -16 -2Z" fill="#8ccf5a" ${S3}/><path d="M112 52 q6 -6 14 -2 q-4 6 -14 2Z" fill="#f6aec7" ${S3}/>`;
         else if (e === "soja") h += `<ellipse cx="118" cy="22" rx="14" ry="6" fill="#fffaf0" ${S3}/><ellipse cx="118" cy="22" rx="10" ry="3.5" fill="#5a3420"/>`;
         else if (e === "staebchen") h += `<path d="M20 40 L120 16 M22 46 L122 22" stroke="${HOLZ}" stroke-width="4" stroke-linecap="round"/>`;
-        h += [30, 62, 94].map(x => sushiStueck(a, x, 42, f)).join("");
+        h += [30, 62, 94].map((x, i) => !Z || Z.stk.includes(i) ? sushiStueck(a, x, 42, f) : `<ellipse cx="${x}" cy="50" rx="15" ry="6" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>`).join("");
         if (e === "sesam") h += [24, 34, 56, 66, 88, 100, 46, 78].map((x, i) => `<ellipse cx="${x}" cy="${30 + (i % 3) * 3}" rx="1.6" ry=".9" fill="#fffaf0" stroke="#c9a35a" stroke-width=".6"/>`).join("");
         return h;
     }
     Object.assign(PRODUKTE, {
-        u: { name: "Sushi", titel: "Sushi-Teller machen", vb: [0, 4, 140, 72], bild: bildSushi, reihen: [["🍽️ Teller", opt({ holz: "Holzbrett", schwarz: "Schwarzer Teller", rot: "Roter Teller" })], ["🍣 Sorte", opt({ maki: "Maki", nigiri: "Nigiri", inside: "Inside-Out", onigiri: "Onigiri" })], ["🐟 Füllung", SUSHI_BELAG], ["🥢 Dazu", opt({ sesam: "Sesam", wasabi: "Wasabi & Ingwer", soja: "Sojasoße", staebchen: "Stäbchen", keine: "Nichts" })]], start: ["holz", "maki", "lachs", "staebchen"] }
+        u: { name: "Sushi", titel: "Sushi machen", vb: [0, 4, 140, 72], bild: bildSushi, reihen: [["🍽️ Teller", opt({ holz: "Holzbrett", schwarz: "Schwarzer Teller", rot: "Roter Teller" })], ["🍣 Sorte", opt({ maki: "Maki", nigiri: "Nigiri", inside: "Inside-Out", onigiri: "Onigiri" })], ["🐟 Füllung", SUSHI_BELAG], ["🥢 Dazu", opt({ sesam: "Sesam", wasabi: "Wasabi & Ingwer", soja: "Sojasoße", staebchen: "Stäbchen", keine: "Nichts" })]], start: ["holz", "maki", "lachs", "staebchen"] }
     });
     LADENLISTE.push({ id: "sushiladen", name: "Sushi-Bar", icon: "🍣", produkt: "u", farbe: "#2c3e66", hell: "#eef1f8", schild: "SUSHI", tapete: "sushiwand", boden: "tatami", extra: [["sushiband", 1860, 600], ["reiskocher", 1110, 444], ["winkekatze", 2150, 600], ["laterne_rot", 1600, 120]] });
     Object.assign(ART, {
@@ -3339,6 +3345,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         if (typ === "i") { const q = produktTeile((D.bestellungen[bk] = D.bestellungen[bk] || neueBestellung("i")).code)[1]; v[0] = q[0]; v[1] = q[1]; }
         if (typ === "t") v[2] = "keine";
         if (typ === "z") v[2] = v[3] = "keine";
+        if (typ === "u") v[3] = "keine";
         const hautVon = () => { const b = D.bestellungen[bk], ku = kundeDaVon(typ); if (!b) return null; kundeKopf(b); const L = ku ? ku.L : (FIG_PRESETS.find(x => x[0] === b.fig) || [])[4]; return HAND_HAUT[L && L.haut] || null; };
         ST = { typ, bk, v, b: frei ? null : D.bestellungen[bk], haut: typ === "n" && !frei ? hautVon() : null, schritt: S.schritte[0].id, fertig: {}, punkte: {}, lang: [9, 9, 9, 9, 9], pinsel: { lack: "rot", muster: "punkte", sticker: "stern" }, vorlage: P, fall: rnd(TIER_FALL) };
         if (typ === "i") ST.b = D.bestellungen[bk];
@@ -3396,7 +3403,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     let studioTonT = 0;
     function studioTon(art) {
         const t = Date.now(); if (t - studioTonT < 130) return; studioTonT = t;
-        if (art === "plitsch") klang2("plitsch"); else if (art === "wind") { if (t % 3 === 0 || !studioTon.w || t - studioTon.w > 900) { studioTon.w = t; klang2("foehn"); } } else if (art === "feile" || art === "spray" || art === "rascheln") klang2("rascheln"); else if (art === "klong") klang2("klong"); else if (art === "herz") { klang2("plumps"); setTimeout(() => klang2("plumps"), 220); } else klang("ploppEins");
+        if (art === "plitsch") klang2("plitsch"); else if (art === "brutzeln") klang("brutzeln"); else if (art === "wind") { if (t % 3 === 0 || !studioTon.w || t - studioTon.w > 900) { studioTon.w = t; klang2("foehn"); } } else if (art === "feile" || art === "spray" || art === "rascheln") klang2("rascheln"); else if (art === "klong") klang2("klong"); else if (art === "herz") { klang2("plumps"); setTimeout(() => klang2("plumps"), 220); } else klang("ploppEins");
     }
     function studioGesperrt(s) {   // Reihenfolge: erst der Schritt davor
         if (s.nach && !stFertigP(s.nach)) return STUDIO[ST.typ].schritte.find(x => x.id === s.nach);
@@ -3437,7 +3444,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
             if (i < 0) return;
             Q.push(i); studioTon(s.ton); if (ST.typ === "i") klang2("quietsch"); studioBild();
             if (Q.length >= l.length) studioSchrittFertig(s);
-            else studioSagt(ST.typ === "v" ? (i < 2 ? "Alter Reifen ab! Nochmal tippen 🔧" : "Der sitzt! 🛞") : ST.typ === "i" ? pick2(["Gut gemacht! 👍", "Ganz tapfer! 💛"]) : "Super!");
+            else studioSagt(s.sagt ? s.sagt[Q.length - 1] : ST.typ === "v" ? (i < 2 ? "Alter Reifen ab! Nochmal tippen 🔧" : "Der sitzt! 🛞") : ST.typ === "i" ? pick2(["Gut gemacht! 👍", "Ganz tapfer! 💛"]) : "Super!");
             return;
         }
         if (!["rub", "malen", "feile"].includes(s.art)) return;
@@ -3650,15 +3657,17 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     // ---- Kekse, Eis und Kuscheltiere in Arbeit (26.12.2026) ----
     const TEIG_P = EIN_KREIS(55, 52, 46, 34, 11), GUSS_P = EIN_KREIS(55, 53, 30, 30, 11);
     const schuessel = (n, fuell, drin) => `<path d="M10 34 H110 Q108 96 60 96 Q12 96 10 34Z" fill="#7cc4b0" ${S}/><ellipse cx="60" cy="34" rx="50" ry="20" fill="#5aa894" ${S}/><ellipse cx="60" cy="37" rx="43" ry="15" fill="${fuell}"/>${drin}<path d="M20 58 Q30 84 52 88" stroke="#fff" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/>`;
+    const teigSchuessel = (n) => `<g transform="translate(-5 4)">${schuessel(n, "#fff6e0", n < 4 ? `<path d="M24 38 Q40 20 62 34 Q80 24 96 38 Q60 52 24 38Z" fill="#fff"/><circle cx="44" cy="34" r="7" fill="#ffb020"/><rect x="62" y="26" width="18" height="10" rx="2" fill="#ffe07a" ${S3} stroke-width="2"/>` : `<path d="M${40 - n} 40 Q${36 - n * .5} ${26 - n} 60 ${24 - n * .8} Q${84 + n * .5} ${26 - n} ${80 + n} 40 Q60 52 ${40 - n} 40Z" fill="${n > 8 ? "#f0cf90" : "#f6e0b0"}" ${S3}/><path d="M46 ${34 - n * .4} q8 -6 16 -2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`)}</g>`;
+    const teigBrett = (t) => `<rect x="-14" y="-4" width="138" height="112" rx="14" fill="${HOLZ}" ${S}/><path d="M-8 22 Q55 14 118 22 M-8 84 Q55 92 118 84" stroke="${HOLZD}" stroke-width="2.5" fill="none" opacity=".6"/>${[[-4, 6], [112, 12], [4, 98], [110, 96], [60, 2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".6"/>`).join("")}<g transform="translate(55 52) scale(${t.toFixed(2)} ${(t * .98).toFixed(2)}) translate(-55 -52)"><path d="M2 50 Q0 10 40 6 Q82 0 104 24 Q118 58 96 84 Q58 106 22 92 Q0 80 2 50Z" fill="#f3d79c" ${S}/><path d="M14 40 Q20 18 44 15" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
     function keksArbeit() {
         const Q = ST.punkte, v = ST.v, F = ST.fertig, form = KEKS_FORM[v[0]];
         if (!F.kneten) {
             const n = Q.kneten.length;
-            return `<g transform="translate(-5 4)">${schuessel(n, "#fff6e0", n < 4 ? `<path d="M24 38 Q40 20 62 34 Q80 24 96 38 Q60 52 24 38Z" fill="#fff"/><circle cx="44" cy="34" r="7" fill="#ffb020"/><rect x="62" y="26" width="18" height="10" rx="2" fill="#ffe07a" ${S3} stroke-width="2"/>` : `<path d="M${40 - n} 40 Q${36 - n * .5} ${26 - n} 60 ${24 - n * .8} Q${84 + n * .5} ${26 - n} ${80 + n} 40 Q60 52 ${40 - n} 40Z" fill="${n > 8 ? "#f0cf90" : "#f6e0b0"}" ${S3}/><path d="M46 ${34 - n * .4} q8 -6 16 -2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`)}</g>`;
+            return teigSchuessel(n);
         }
         if (!F.form) {
             const t = 0.45 + 0.55 * Math.min(1, Q.rollen.length / TEIG_P.length);
-            return `<rect x="-14" y="-4" width="138" height="112" rx="14" fill="${HOLZ}" ${S}/><path d="M-8 22 Q55 14 118 22 M-8 84 Q55 92 118 84" stroke="${HOLZD}" stroke-width="2.5" fill="none" opacity=".6"/>${[[-4, 6], [112, 12], [4, 98], [110, 96], [60, 2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".6"/>`).join("")}<g transform="translate(55 52) scale(${t.toFixed(2)} ${(t * .98).toFixed(2)}) translate(-55 -52)"><path d="M2 50 Q0 10 40 6 Q82 0 104 24 Q118 58 96 84 Q58 106 22 92 Q0 80 2 50Z" fill="#f3d79c" ${S}/><path d="M14 40 Q20 18 44 15" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/></g>`
+            return teigBrett(t)
                 + (F.rollen ? `<g transform="translate(55 52) scale(.74) translate(-55 -52)"><g fill="#fff" fill-opacity=".35" stroke="${K}" stroke-width="9" stroke-linejoin="round">${form}</g><g fill="none" stroke="#dfe4ea" stroke-width="4.5" stroke-linejoin="round">${form}</g></g>` : "");
         }
         const blech = `<rect x="-14" y="-6" width="138" height="116" rx="12" fill="#83869a" ${S}/><rect x="-6" y="2" width="122" height="100" rx="8" fill="#eef1f5"/>`, roh = !F.ofen;
@@ -3706,6 +3715,65 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         if (F.buersten && !F.dazu) h += [[8, 10], [94, 4], [96, 62]].map(([x, y]) => `<path d="M${x} ${y - 7} L${x + 2} ${y - 2} L${x + 7} ${y} L${x + 2} ${y + 2} L${x} ${y + 7} L${x - 2} ${y + 2} L${x - 7} ${y} L${x - 2} ${y - 2}Z" fill="#ffcf3f" stroke="${K}" stroke-width="1.5"/>`).join("");
         return h;
     }
+    // ---- Donuts, Burger und Sushi in Arbeit (v277) ----
+    const DONUT_P = EIN_KREIS(50, 34, 40, 21, 10), SCHNITT_P = [[36, 50], [60, 50], [84, 50]], MATTE_P = EIN_KREIS(60, 48, 44, 32, 12), HACK_P = EIN_KREIS(60, 52, 38, 30, 12);
+    const dampf = (x, y) => `<path class="mh-dampf" d="M${x - 16} ${y} q-6 -8 0 -14 M${x} ${y - 4} q-6 -8 0 -14 M${x + 16} ${y} q-6 -8 0 -14" fill="none" stroke="#c9b7a6" stroke-width="4" stroke-linecap="round"/>`;
+    const DTEIG = [["#f8e6bd", "#e0c48e", "#fff6dc"], ["#f1cf92", "#d3a863", "#fbe7bd"], ["#e2a65f", "#c98b4a", "#f7d9a0"]];
+    function donutArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig;
+        if (!F.kneten) return teigSchuessel(Q.kneten.length);
+        if (!F.form) return teigBrett(1) + `<g fill="#fff" fill-opacity=".35" stroke="${K}" stroke-width="8"><circle cx="55" cy="51" r="31"/><circle cx="55" cy="51" r="10"/></g><g fill="none" stroke="#dfe4ea" stroke-width="4"><circle cx="55" cy="51" r="31"/><circle cx="55" cy="51" r="10"/></g>`;
+        if (!F.fett) {
+            const n = Q.fett.length;
+            return `<rect x="-14" y="24" width="138" height="76" rx="14" fill="#83869a" ${S}/><ellipse cx="55" cy="34" rx="66" ry="24" fill="#c4c8d2" ${S}/><ellipse cx="55" cy="36" rx="57" ry="18" fill="#f2b632"/><path d="M12 32 Q30 24 50 24" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="10" cy="80" r="6" fill="#e0433a" ${S3}/><path d="M28 80 H104" stroke="#5d6070" stroke-width="5" stroke-linecap="round"/>`
+                + `<g transform="translate(${n ? 25 : 25} ${n ? 6 : -34}) scale(.6)">${bildDonut(["keine", "keine", "keine"], { farbe: DTEIG[Math.max(0, n - 1)] })}</g>` + (n ? [[8, 34], [18, 42], [92, 42], [102, 34], [30, 48], [80, 48], [55, 50], [96, 28], [14, 28]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${2.5 + (i % 3) * 1.5}" fill="#ffe08a" stroke="#d99a1c" stroke-width="1.3"/>`).join("") + dampf(55, 0) : "");
+        }
+        return `<ellipse cx="50" cy="60" rx="60" ry="22" fill="#dfe9f7" ${S}/><ellipse cx="50" cy="57" rx="48" ry="15" fill="#fff"/>` + bildDonut([v[0], v[1], F.extra ? v[2] : "keine"], { glasur: F.glasur ? null : Q.glasur.map(i => DONUT_P[i]), streu: F.streu ? null : Q.streu.map(i => DONUT_P[i]) }) + (Q.glasur.length || F.glasur ? "" : dampf(50, 4));
+    }
+    function burgerArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig;
+        if (!F.formen) {
+            const t = Q.formen.length / HACK_P.length, w = 24 + t * 18, h = 26 + t * 6;
+            return `<rect x="-8" y="0" width="136" height="104" rx="14" fill="${HOLZ}" ${S}/><path d="M0 22 Q60 14 120 22 M0 84 Q60 92 120 84" stroke="${HOLZD}" stroke-width="2.5" fill="none" opacity=".6"/><g transform="translate(60 52)"><path d="M${-w} 2 Q${-w - 4 + t * 4} ${-h * .8} ${-w * .4} ${-h} Q${w * .3} ${-h - 8 + t * 8} ${w * .7} ${-h * .7} Q${w + 8 - t * 8} ${-h * .2} ${w} ${h * .4} Q${w * .6} ${h + 4 - t * 4} 0 ${h} Q${-w * .8} ${h} ${-w} 2Z" fill="#d9695f" ${S}/>${[[-14, -10], [6, -14], [16, 2], [-4, 6], [-18, 8], [8, 16], [-6, -2]].map(([x, y]) => `<path d="M${x} ${y} q4 -4 8 0" stroke="#f3a79c" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")}</g>`;
+        }
+        if (!F.braten) {
+            const n = Q.braten.length, zahl = +v[1] || 1, xs = zahl === 1 ? [60] : zahl === 2 ? [32, 88] : [20, 60, 100], rad = zahl === 3 ? 17 : 23, y = n ? 50 : 30, f = ["#d9695f", "#d9695f", "#8a5530"][n] || "#8a5530";
+            return `<rect x="-14" y="14" width="148" height="78" rx="12" fill="#5d6070" ${S}/><rect x="-5" y="22" width="130" height="58" rx="7" fill="#3a3c46"/>${[32, 42, 52, 62, 72].map(q => `<path d="M0 ${q} H120" stroke="#6b6e7a" stroke-width="3" stroke-linecap="round"/>`).join("")}<circle cx="8" cy="86" r="4" fill="#e0433a"/><circle cx="22" cy="86" r="4" fill="#ffcf3f"/>`
+                + (n ? "" : `<rect x="-6" y="6" width="132" height="48" rx="10" fill="#fff" ${S}/>`) + xs.map(x => `<ellipse cx="${x}" cy="${y + 4}" rx="${rad}" ry="${rad * .8}" fill="#4a2c1d"/><ellipse cx="${x}" cy="${y}" rx="${rad}" ry="${rad * .8}" fill="${f}" ${S3}/>` + (n > 1 ? `<path d="M${x - rad * .6} ${y - 6} L${x + rad * .4} ${y - 10} M${x - rad * .7} ${y + 1} L${x + rad * .7} ${y - 3} M${x - rad * .4} ${y + 8} L${x + rad * .6} ${y + 4}" stroke="#4a2c1d" stroke-width="3.5" stroke-linecap="round"/>` : `<path d="M${x - 9} ${y - 5} q4 -4 8 0 M${x + 1} ${y + 4} q4 -4 8 0" stroke="#f3a79c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`)).join("") + (n ? dampf(60, 12) : "");
+        }
+        if (!F.brot) {
+            const bf = { sesam: "#e8a85a", normal: "#d99a4e", bunt: "#f6aec7", vollkorn: "#a8693d" }[v[0]], in1 = v[0] === "bunt" ? "#fde3ec" : v[0] === "vollkorn" ? "#d9b083" : "#fdebc4", korn = v[0] === "sesam" || v[0] === "bunt";
+            return `<ellipse cx="60" cy="76" rx="70" ry="24" fill="#dfe9f7" ${S}/><g><ellipse cx="28" cy="66" rx="34" ry="21" fill="${bf}" ${S}/><ellipse cx="28" cy="62" rx="28" ry="15" fill="${ST.lampe ? "#eeb866" : in1}" ${S3}/></g><path d="M58 70 Q56 22 92 22 Q128 22 126 70 Q92 84 58 70Z" fill="${bf}" ${S}/><path d="M70 40 Q76 30 88 29" stroke="#fff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>${korn ? [[82, 40], [98, 36], [108, 50], [90, 52], [74, 54]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" fill="${v[0] === "bunt" ? F6[i] : "#fffaf0"}"/>`).join("") : ""}` + (ST.lampe ? dampf(60, 6) : "");
+        }
+        if (F.deckel) return bildBurger(v);
+        return bildBurger(v, { unten: F.unten, fleisch: F.unten, oben: F.oben, deckel: 28 });
+    }
+    function sushiArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, f = SUSHI_BELAG[v[2]][1];
+        const koerner = (l) => l.map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2" fill="#fff" stroke="#d9d2c4" stroke-width="1" transform="rotate(${(i * 47) % 180} ${x} ${y})"/>`).join("");
+        if (!F.kochen) return `<rect x="8" y="34" width="104" height="60" rx="16" fill="#e0433a" ${S}/><path d="M8 52 H-4 M112 52 H124" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M22 48 V76" stroke="#fff" stroke-width="5" opacity=".5" stroke-linecap="round"/>` + (ST.lampe ? `<path d="M4 34 Q60 8 116 34Z" fill="#f08c86" ${S}/><circle cx="60" cy="16" r="6" fill="#ffcf3f" ${S3}/>${dampf(60, 4)}` : `<ellipse cx="60" cy="34" rx="52" ry="15" fill="#f08c86" ${S}/><ellipse cx="60" cy="35" rx="44" ry="10" fill="#a5dbf8"/>${koerner([[36, 34], [50, 38], [64, 33], [78, 37], [90, 34], [56, 31], [44, 40], [72, 41]])}`) + `<path d="M36 100 q4 -8 8 0 M56 100 q4 -8 8 0 M76 100 q4 -8 8 0" stroke="#f58a2e" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+        if (!F.reis) {
+            const n = Q.reis.length;
+            return schuessel(n, "#fffaf0", `<path d="M22 38 Q34 ${20 - n * .4} 60 ${18 - n * .5} Q86 ${20 - n * .4} 98 38 Q60 54 22 38Z" fill="#fffdf8" stroke="#d9d2c4" stroke-width="2"/>${koerner([[40, 34], [54, 26], [70, 28], [82, 36], [62, 38], [48, 40], [34, 38], [74, 42]])}`) + (n < 5 ? `<path d="M88 0 L76 14" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M88 0 L76 14" stroke="#fff3d6" stroke-width="8" stroke-linecap="round"/><path d="M71 20 q-3 5 0 7 q3 -2 0 -7Z" fill="#e8b33f"/>` : n >= 9 ? [[14, 14], [106, 12]].map(([x, y]) => `<path d="M${x} ${y - 7} L${x + 2} ${y - 2} L${x + 7} ${y} L${x + 2} ${y + 2} L${x} ${y + 7} L${x - 2} ${y + 2} L${x - 7} ${y} L${x - 2} ${y - 2}Z" fill="#ffcf3f" stroke="${K}" stroke-width="1.5"/>`).join("") : "");
+        }
+        if (!F.schneiden) {
+            const teil = (x, w) => `<rect x="${x}" y="32" width="${w}" height="38" rx="5" fill="${f}" ${S3}/><path d="M${x + 5} 42 q${w * .35} -6 ${w - 10} 0 M${x + 5} 54 q${w * .35} -6 ${w - 10} 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/>`;
+            const g = [12, ...Q.schneiden.map(i => SCHNITT_P[i][0]).sort((a, b) => a - b), 108], n = g.length - 1;
+            return `<rect x="-8" y="8" width="136" height="88" rx="12" fill="${HOLZL}" ${S}/><path d="M0 22 Q60 16 120 22 M0 84 Q60 90 120 84" stroke="${HOLZ}" stroke-width="2.5" fill="none"/>` + g.slice(0, -1).map((x, i) => teil(x + (i - (n - 1) / 2) * 4 + (i ? 1.5 : 0), g[i + 1] - x - (i ? 1.5 : 0))).join("") + SCHNITT_P.map(([x], i) => Q.schneiden.includes(i) ? "" : `<path d="M${x} 24 V78" stroke="#e0433a" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>`).join("");
+        }
+        if (!F.rollen || ST.schritt === "rollen") {
+            const t = F.rollen ? 1 : Math.min(1, Q.rollen.length / MATTE_P.length), rolle = v[1] === "maki" || v[1] === "inside";
+            let h = `<rect x="-2" y="2" width="124" height="96" rx="6" fill="#e6cf8f" ${S}/>${Array.from({ length: 13 }, (_, i) => `<path d="M2 ${9 + i * 7} H118" stroke="#c9a85a" stroke-width="1.8"/>`).join("")}<path d="M20 2 V98 M100 2 V98" stroke="#a8693d" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+            if (rolle) {
+                const y = 88 - t * 40, a = v[1] === "maki" ? ["#2f3b2f", "#fffaf0"] : ["#fffaf0", "#2f3b2f"];
+                if (t < 1) h += `<rect x="12" y="12" width="96" height="${Math.max(8, y - 14)}" rx="3" fill="${a[0]}" ${S3}/><rect x="16" y="20" width="88" height="${Math.max(3, y - 26)}" fill="${a[1]}"/>` + (y > 62 ? `<rect x="14" y="48" width="92" height="9" rx="4" fill="${f}" ${S3}/>` : "");
+                h += `<rect x="8" y="${y - 12 - t * 4}" width="104" height="${16 + t * 10}" rx="${8 + t * 5}" fill="${a[0]}" ${S}/><path d="M18 ${y - 7 - t * 3} H86" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/><ellipse cx="109" cy="${y - 4 + t}" rx="${5 + t * 3}" ry="${8 + t * 5}" fill="${a[1]}" ${S3}/><ellipse cx="109" cy="${y - 4 + t}" rx="${2 + t * 1.5}" ry="${3 + t * 2}" fill="${f}"/>`;
+            } else h += t < .99 ? `<path d="M${30 + t * 6} 56 Q${28 + t * 4} ${30 - t * 4} 54 ${26 - t * 2} Q${90 - t * 6} ${22 + t * 4} ${92 - t * 6} 52 Q${90 - t * 6} 76 60 76 Q${32 + t * 4} 76 ${30 + t * 6} 56Z" fill="#fffdf8" ${S}/>${koerner([[48, 42], [62, 38], [74, 48], [54, 58], [68, 62], [44, 54], [60, 50]])}` : `<g transform="translate(60 48) scale(2.2) translate(-60 -42)">${sushiStueck(v[1], 60, 42, f)}</g>`;
+            return h;
+        }
+        return `<g transform="translate(0 14)">${bildSushi([v[0], v[1], v[2], F.dazu ? v[3] : "keine"], F.anrichten ? null : { stk: Q.anrichten })}</g>`;
+    }
+    const T_REISLOEFFEL = T_SVG(44, 70, `<path d="M22 34 V66" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M22 34 V66" stroke="${HOLZL}" stroke-width="5" stroke-linecap="round"/><ellipse cx="22" cy="20" rx="15" ry="18" fill="${HOLZL}" ${S3}/>`);
     const T_PORTION = T_SVG(66, 44, `<path d="M26 20 L62 6" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M26 20 L62 6" stroke="#ef8fb0" stroke-width="5" stroke-linecap="round"/><path d="M4 18 H32 Q32 40 18 40 Q4 40 4 18Z" fill="#dfe4ea" ${S3}/>`), T_WATTE = T_SVG(54, 44, `<path d="M12 34 Q0 30 6 20 Q6 8 20 11 Q28 0 38 9 Q52 10 48 24 Q52 36 38 36 Q26 44 12 34Z" fill="#fff" ${S3}/><path d="M16 22 q5 -5 10 0 M30 26 q5 -5 10 0" stroke="#cfdbe6" stroke-width="2.5" fill="none" stroke-linecap="round"/>`), T_BUERSTE = T_SVG(74, 34, `<path d="M10 20 v9 M18 20 v9 M26 20 v9 M34 20 v9 M42 20 v9" stroke="${K}" stroke-width="3" stroke-linecap="round"/><rect x="4" y="6" width="66" height="14" rx="7" fill="#c9a8f5" ${S3}/>`), T_STREUER = T_SVG(40, 60, `<g transform="rotate(180 20 30)"><rect x="8" y="14" width="24" height="40" rx="5" fill="#fff" ${S3}/><rect x="6" y="4" width="28" height="12" rx="4" fill="#5b8def" ${S3}/><path d="M14 26 h5 M23 32 h5 M13 38 h5 M22 44 h5" stroke="#ef8fb0" stroke-width="3" stroke-linecap="round"/></g>`), T_NADEL = T_SVG(54, 54, `<path d="M6 48 L42 12" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M6 48 L42 12" stroke="#dfe4ea" stroke-width="2.5" stroke-linecap="round"/><path d="M42 12 Q54 0 50 18 Q46 34 54 44" stroke="#e0433a" stroke-width="2.5" fill="none"/>`);
     const TIER_FALL = ["Mein Tier ist in die Dornen gefallen!", "Sie frisst nicht und ist ganz schlapp.", "Aua, die Pfote tut weh!", "Bitte hilf meinem kleinen Freund!", "Er hat sich beim Spielen verletzt."];
     Object.assign(STUDIO, {
@@ -3780,7 +3848,39 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             ]
         }
     });
-    STUDIO_TYPEN.push("v", "i", "p", "t", "r", "e", "z");
+    Object.assign(STUDIO, {
+        d: {
+            vb: () => !ST.fertig.kneten ? [-13, -2, 136, 112] : !ST.fertig.form ? [-20, -18, 150, 134] : !ST.fertig.fett ? [-22, -46, 154, 154] : [-16, -18, 132, 106], schritte: [
+                { id: "kneten", pflicht: "Knete erst den Teig! 🥣", icon: "🥣", name: "Teig", art: "rub", p: () => RUEHR_P.map(([x, y]) => [x - 5, y + 4]), r: 13, tool: "✊", tipp: "Mehl, Ei und Butter: Knete mit dem Finger im Kreis!", fertig: "Ein schöner Teigklumpen! 💪", ton: "ploppEins" },
+                { id: "form", pflicht: "Stich noch einen Ring aus! 🍩", icon: "⭕", name: "Ring", art: "stueck", p: [[55, 51]], r: 60, nach: "kneten", tipp: "Tippe auf den Teig und stich einen Ring aus!", fertig: "Ein perfekter Ring! 🍩", ton: "ploppEins" },
+                { id: "fett", pflicht: "Der Donut ist noch roh! 🫧", icon: "🫧", name: "Backen", art: "stueck", p: [[55, 30], [55, 30], [55, 30]], r: 90, nach: "form", tipp: "Antippen: hinein, umdrehen, herausholen!", sagt: ["Brutzel! Tipp zum Umdrehen 🔄", "Schön braun! Raus damit 🥢"], fertig: "Goldbraun und luftig! 😋", ton: "brutzeln" },
+                { id: "glasur", pflicht: "Streich noch die Glasur drauf – oder nimm „Ohne“!", icon: "🍫", name: "Glasur", art: "malen", p: DONUT_P, r: 12, nach: "fett", reihen: [0], ohne: "keine", tool: T_SPACHTEL, tipp: "Glasur aussuchen und mit dem Finger verstreichen!", fertig: "Mmh, wie das glänzt! ✨", ton: "ploppEins" },
+                { id: "streu", pflicht: "Streu noch etwas drauf – oder nimm „Ohne“!", icon: "🌈", name: "Streusel", art: "malen", p: DONUT_P, r: 12, nach: "glasur", reihen: [1], ohne: "keine", tool: T_STREUER, tipp: "Streusel aussuchen und losstreuen!", fertig: "Kunterbunt! 🌈", ton: "spray" },
+                { id: "extra", icon: "🍒", name: "Extra", art: "wahl", nach: "streu", reihen: [2], tipp: "Und oben drauf?" }
+            ]
+        },
+        g: {
+            vb: () => !ST.fertig.formen ? [-16, -8, 152, 120] : !ST.fertig.braten ? [-20, -26, 160, 130] : !ST.fertig.brot ? [-16, -20, 152, 126] : [-12, -62, 134, 170], schritte: [
+                { id: "formen", pflicht: "Form erst das Fleisch! 🥩", icon: "🥩", name: "Formen", art: "rub", p: HACK_P, r: 14, tool: "✋", tipp: "Drück das Hackfleisch mit dem Finger rund und flach!", fertig: "Rund und flach – perfekt! 👌", ton: "ploppEins" },
+                { id: "braten", pflicht: "Das Fleisch ist noch roh! 🔥", icon: "🔥", name: "Grillen", art: "stueck", p: [[60, 50], [60, 50], [60, 50]], r: 90, nach: "formen", reihen: [1], tipp: "Antippen: auf den Grill, wenden, herunternehmen!", sagt: ["Zisch! Tipp zum Wenden 🔄", "Lecker! Runter damit 🍖"], fertig: "Saftig gegrillt! 😋", ton: "brutzeln" },
+                { id: "brot", pflicht: "Toaste noch das Brötchen! 🍞", icon: "🍞", name: "Brötchen", art: "lampe", cls: "warm", ms: 1800, ton: "brutzeln", nach: "braten", reihen: [0], knopf: "🔥 Brötchen toasten", tipp: "Welches Brötchen soll es sein?", fertig: "Knusprig! Jetzt wird gestapelt. 🍔" },
+                { id: "unten", pflicht: "Leg unten noch etwas drauf – oder nimm „Ohne“!", icon: "🥬", name: "Unten", art: "stueck", p: [[55, 60]], r: 140, nach: "brot", reihen: [2], ohne: "keiner", tipp: "Aussuchen und auf das Brötchen tippen!", fertig: "Und das Fleisch gleich dazu! 🥩", ton: "ploppEins" },
+                { id: "oben", pflicht: "Leg oben noch etwas drauf – oder nimm „Ohne“!", icon: "🧀", name: "Oben", art: "stueck", p: [[55, 60]], r: 140, nach: "unten", reihen: [3], ohne: "keiner", tipp: "Was kommt oben auf das Fleisch? Dann tippen!", fertig: "Sieht das lecker aus! 😍", ton: "ploppEins" },
+                { id: "deckel", pflicht: "Da fehlt noch der Deckel! 🍔", icon: "🍔", name: "Deckel", art: "stueck", p: [[55, 60]], r: 140, nach: "oben", tipp: "Tippe, dann kommt der Deckel drauf!", fertig: "Plopp! Was für ein Burger! 🍔", ton: "herz" }
+            ]
+        },
+        u: {
+            vb: () => !ST.fertig.reis ? [-12, -18, 144, 130] : !ST.fertig.rollen || ST.schritt === "rollen" ? [-14, -6, 148, 114] : [-8, 4, 156, 94], schritte: [
+                { id: "kochen", pflicht: "Koch erst den Reis! 🍚", icon: "🍚", name: "Kochen", art: "lampe", cls: "warm", ms: 2000, ton: "blubb", knopf: "🔥 Reis kochen", tipp: "Deckel drauf und los!", fertig: "Der Reis ist fertig und dampft! 🍚" },
+                { id: "reis", pflicht: "Würz noch den Reis! 🥄", icon: "🥄", name: "Würzen", art: "rub", p: RUEHR_P, r: 13, nach: "kochen", tool: T_REISLOEFFEL, tipp: "Etwas Reisessig dazu und im Kreis umrühren!", fertig: "Schön klebrig – so muss es sein! 👌", ton: "rascheln" },
+                { id: "schneiden", pflicht: "Schneide noch die Füllung! 🔪", icon: "🐟", name: "Schneiden", art: "stueck", p: SCHNITT_P, r: 16, nach: "reis", reihen: [2], tipp: "Füllung aussuchen und auf die roten Linien tippen!", sagt: ["Schnipp! ✂️", "Noch einer! ✂️"], fertig: "Sauber geschnitten! 🐟", ton: "ploppEins" },
+                { id: "rollen", pflicht: "Roll oder form noch das Sushi! 🍣", icon: "🍣", name: "Rollen", art: "rub", p: MATTE_P, r: 14, nach: "schneiden", reihen: [1], tool: "✋", tipp: "Sorte aussuchen, dann mit dem Finger rollen und formen!", fertig: "Wie vom Sushi-Meister! 🥋", ton: "rascheln" },
+                { id: "anrichten", pflicht: "Leg noch alle Stücke auf den Teller! 🍽️", icon: "🍽️", name: "Teller", art: "stueck", p: [[30, 58], [62, 58], [94, 58]], r: 24, nach: "rollen", reihen: [0], tipp: "Teller aussuchen und drei Stücke drauflegen!", sagt: ["Eins! 🍣", "Zwei! 🍣"], fertig: "Drei! Wunderschön angerichtet. 😍", ton: "ploppEins" },
+                { id: "dazu", icon: "🥢", name: "Dazu", art: "wahl", nach: "anrichten", reihen: [3], tipp: "Was gehört noch dazu?" }
+            ]
+        }
+    });
+    STUDIO_TYPEN.push("v", "i", "p", "t", "r", "e", "z", "d", "g", "u");
     // Bild und Ton der neuen Studios
     function studioBildNeu(typ) {
         const { v, punkte: Q } = ST;
@@ -3789,6 +3889,9 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         if (typ === "r") return keksArbeit();
         if (typ === "e") return eisArbeit();
         if (typ === "z") return tierArbeit();
+        if (typ === "d") return donutArbeit();
+        if (typ === "g") return burgerArbeit();
+        if (typ === "u") return sushiArbeit();
         if (typ === "v") {
             const z = [0, 0]; Q.reifen.forEach(i => { z[i % 2]++; }); const P = STUDIO.v.schritte[3].p();
             let h = `<ellipse cx="96" cy="110" rx="98" ry="8" fill="#000" opacity=".12"/>` + `<g class="st-auto">${bildAuto(v, { rad: z, mal: ST.fertig.lack ? null : Q.lack.map(i => P[i]) })}</g>`;

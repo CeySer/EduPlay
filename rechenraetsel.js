@@ -2664,6 +2664,179 @@
     KLASSEN_TYPEN[9].splice(4, 0, "dreisatz_um", "dreisatz_zus"); dazu(KLASSEN_TYPEN, 9, "lgs", "strahlensatz", "wachstum");
     KLASSEN_TYPEN[10].splice(4, 0, "dreisatz_um", "dreisatz_zus"); dazu(KLASSEN_TYPEN, 10, "lgs", "strahlensatz", "wachstum", "koerper2", "statistik");
     dazu(DE_KLASSEN, 5, "de_rede", "de_reimschema"); dazu(DE_KLASSEN, 6, "de_steigern2", "de_rede", "de_reimschema"); dazu(DE_KLASSEN, 7, "de_reimschema"); dazu(DE_KLASSEN, 8, "de_attribut"); dazu(DE_KLASSEN, 9, "de_relativ", "de_perspektive"); dazu(DE_KLASSEN, 10, "de_perspektive", "de_reimschema");
+    // ================= Formen, Symmetrie, Netze, Bauwerke + Lesen und Schreiben (26.12.2026) =================
+    const FK = `fill="#ffe3a8" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round"`;
+    const fsvg = (inner, w, h) => `<svg viewBox="0 0 ${w || 140} ${h || 120}" class="rr-svg klein" style="max-width:${(w || 140) * 1.15}px;margin:0 auto">${inner}</svg>`;
+    const vieleck = (n, R, d) => Array.from({ length: n }, (_, i) => { const a = (d || 0) + i * 2 * Math.PI / n - Math.PI / 2; return `${(70 + R * Math.cos(a)).toFixed(1)},${(60 + R * Math.sin(a)).toFixed(1)}`; }).join(" ");
+    const FIG = {
+        Kreis: `<circle cx="70" cy="60" r="44" ${FK}/>`, Dreieck: `<path d="M70 14 118 102H22Z" ${FK}/>`, Quadrat: `<rect x="28" y="18" width="84" height="84" ${FK}/>`, Rechteck: `<rect x="14" y="32" width="112" height="56" ${FK}/>`,
+        Sechseck: `<polygon points="${vieleck(6, 48)}" ${FK}/>`, "Fünfeck": `<polygon points="${vieleck(5, 48)}" ${FK}/>`, Raute: `<path d="M70 10 112 60 70 110 28 60Z" ${FK}/>`, Trapez: `<path d="M42 28H98L126 94H14Z" ${FK}/>`,
+        Parallelogramm: `<path d="M44 30H130L98 92H12Z" ${FK}/>`, Drachen: `<path d="M70 8 108 44 70 114 32 44Z" ${FK}/>`, Herz: `<path d="M70 106C10 66 20 18 48 20 62 21 70 36 70 36S78 21 92 20C120 18 130 66 70 106Z" ${FK}/>`,
+        "gleichschenkliges Dreieck": `<path d="M70 10 104 106H36Z" ${FK}/>`, "gleichseitiges Dreieck": `<polygon points="${vieleck(3, 54)}" transform="translate(0 10)" ${FK}/>`, "S": `<text x="70" y="98" text-anchor="middle" font-size="110" font-weight="700" font-family="Arial" fill="#3d2b29">S</text>`,
+        "schiefes Dreieck": `<path d="M30 16 126 104H16Z" ${FK}/>`
+    };
+    const KOERPER_SVG = {
+        "Würfel": `<path d="M28 42H88V102H28Z" ${FK}/><path d="M28 42 52 18H112L88 42Z" fill="#fff3d0" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round"/><path d="M88 42 112 18V78L88 102Z" fill="#f3c878" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round"/>`,
+        Quader: `<path d="M10 52H98V100H10Z" ${FK}/><path d="M10 52 34 30H122L98 52Z" fill="#fff3d0" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round"/><path d="M98 52 122 30V78L98 100Z" fill="#f3c878" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round"/>`,
+        Kugel: `<circle cx="70" cy="60" r="46" ${FK}/><ellipse cx="70" cy="60" rx="46" ry="14" fill="none" stroke="#3d2b29" stroke-width="2" stroke-dasharray="5 5"/><circle cx="54" cy="42" r="8" fill="#fff" opacity=".7"/>`,
+        Zylinder: `<path d="M34 28V94A36 12 0 0 0 106 94V28" ${FK}/><ellipse cx="70" cy="28" rx="36" ry="12" fill="#fff3d0" stroke="#3d2b29" stroke-width="3"/>`,
+        Kegel: `<path d="M70 10 30 94A40 13 0 0 0 110 94Z" ${FK}/><path d="M30 94A40 13 0 0 1 110 94" fill="none" stroke="#3d2b29" stroke-width="2" stroke-dasharray="5 5"/>`,
+        Pyramide: `<path d="M66 10 18 90 82 108Z" ${FK}/><path d="M66 10 82 108 124 78Z" fill="#f3c878" stroke="#3d2b29" stroke-width="3" stroke-linejoin="round"/>`
+    };
+    function sFormen(k) {
+        if (k <= 2) { const E = { Kreis: 0, Dreieck: 3, Quadrat: 4, Rechteck: 4, Sechseck: 6, "Fünfeck": 5 }, l = mische(k === 1 ? ["Kreis", "Dreieck", "Quadrat", "Rechteck"] : Object.keys(E));
+            return macheSek("formen", (i) => { const n = l[i]; if (!n) return null; return i % 2 === 0 ? { kopf: "Wie heißt die Form?", bild: fsvg(FIG[n]), sig: n, zeilen: [[WS(n, mische([n].concat(mische(l.filter(x => x !== n)).slice(0, 2))))]], tip: "Zähle die Ecken. Sind alle Seiten gleich lang?", weg: `Das ist: <b>${n}</b>.` } : { kopf: "Wie viele Ecken hat die Form?", bild: fsvg(FIG[n]), sig: n, zeilen: [["Ecken:", Z(E[n])]], tip: "Fahr mit dem Finger außen herum und zähle mit. Rund heißt: keine Ecke.", weg: `${n}: <b>${E[n]}</b> Ecken.` }; }, 4); }
+        const KO = { "Würfel": [8, 12, 6], Quader: [8, 12, 6], Pyramide: [5, 8, 5], Zylinder: [0, 2, 3], Kugel: [0, 0, 1], Kegel: [1, 1, 2] };
+        const VI = [["Quadrat", "4 gleich lange Seiten, 4 rechte Winkel"], ["Rechteck", "gegenüberliegende Seiten gleich lang, 4 rechte Winkel"], ["Raute", "4 gleich lange Seiten, keine rechten Winkel"], ["Parallelogramm", "gegenüberliegende Seiten parallel und gleich lang, keine rechten Winkel"], ["Trapez", "nur ein Paar paralleler Seiten"], ["Drachen", "zweimal zwei gleich lange Nachbarseiten"]];
+        const a = mische(Object.keys(KO)), b = mische(["Würfel", "Quader", "Pyramide"]), c = mische(VI);
+        return macheSek("formen", (i) => {
+            if (k >= 5 && i < 2) { const [n, m] = c[i]; return { kopf: "Welches Viereck ist es?", bild: fsvg(FIG[n]), sig: n, zeilen: [[WS(n, mische([n].concat(mische(VI.map(x => x[0]).filter(x => x !== n)).slice(0, 3))))]], tip: "Schau: Welche Seiten sind parallel? Gibt es rechte Winkel?", weg: `<b>${n}</b>: ${m}.` }; }
+            if (i % 2 === 0) { const n = a[i]; return { kopf: "Wie heißt der Körper?", bild: fsvg(KOERPER_SVG[n]), sig: n, zeilen: [[WS(n, mische([n].concat(mische(a.filter(x => x !== n)).slice(0, 3))))]], tip: "Kann er rollen? Hat er eine Spitze? Sind alle Kanten gleich lang?", weg: `Das ist: <b>${n}</b>.` }; }
+            const n = b[(i - 1) / 2 % 3], j = r(0, 2); return { kopf: `Wie viele ${["Ecken", "Kanten", "Flächen"][j]} hat der Körper? (${n})`, bild: fsvg(KOERPER_SVG[n]), sig: n + j, zeilen: [["Anzahl:", Z(KO[n][j])]], tip: "Vergiss die Teile hinten nicht, die man nicht sieht.", weg: `${n}: ${KO[n][0]} Ecken, ${KO[n][1]} Kanten, ${KO[n][2]} Flächen.` };
+        }, 4);
+    }
+    function sSymmetrie(k) {
+        const A = { Rechteck: 2, Quadrat: 4, Raute: 2, Parallelogramm: 0, Herz: 1, "gleichschenkliges Dreieck": 1, "gleichseitiges Dreieck": 3, Trapez: 1, Drachen: 1, Sechseck: 6, "Fünfeck": 5, "schiefes Dreieck": 0 };
+        const AN = { Rechteck: 1, Quadrat: 1, Raute: 1, Parallelogramm: 1, S: 1, Sechseck: 1, Kreis: 1, "Fünfeck": 0, Herz: 0, "gleichseitiges Dreieck": 0, Trapez: 0, Drachen: 0 };
+        // [Figur, Linie, ist Achse]
+        const L = [["Rechteck", "M70 20V100", 1], ["Rechteck", "M4 60H136", 1], ["Rechteck", "M14 32 126 88", 0], ["Quadrat", "M20 10 120 110", 1], ["Quadrat", "M70 6V114", 1], ["Parallelogramm", "M71 16V106", 0], ["Parallelogramm", "M2 61H138", 0], ["Herz", "M70 8V114", 1], ["Herz", "M10 60H130", 0], ["Raute", "M70 2V118", 1], ["Drachen", "M70 0V120", 1], ["Drachen", "M20 44H120", 0], ["Trapez", "M70 14V106", 1], ["Trapez", "M4 61H136", 0], ["gleichschenkliges Dreieck", "M70 2V116", 1], ["gleichschenkliges Dreieck", "M20 58H120", 0], ["Kreis", "M22 12 118 108", 1], ["schiefes Dreieck", "M57 6V112", 0]];
+        const l = mische(L), z = mische(Object.keys(A).filter(n => k >= 5 || A[n] < 5)), p = mische(Object.keys(AN));
+        return macheSek("symmetrie", (i) => {
+            if (i < 2) { const [n, d, ok] = l[i]; return { kopf: "Ist die rote Linie eine Spiegelachse?", bild: fsvg(FIG[n] + `<path d="${d}" stroke="#e04f5f" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round"/>`), sig: n + d, zeilen: [[WS(ok ? "ja" : "nein", ["ja", "nein"])]], tip: "Stell dir vor, du faltest an der roten Linie. Liegen beide Hälften genau aufeinander?", weg: ok ? "<b>Ja:</b> Beim Falten passen beide Hälften genau aufeinander." : "<b>Nein:</b> Beim Falten stehen Teile über." }; }
+            if (k >= 5 && i === 3) { const n = p[0]; return { kopf: "Ist die Figur punktsymmetrisch? (halb gedreht sieht sie gleich aus)", bild: fsvg(FIG[n]), sig: "p" + n, zeilen: [[WS(AN[n] ? "ja" : "nein", ["ja", "nein"])]], tip: "Dreh dein Gerät auf den Kopf: Sieht die Figur noch genauso aus?", weg: AN[n] ? "<b>Ja</b>, nach einer halben Drehung (180°) sieht sie genauso aus." : "<b>Nein</b>, auf dem Kopf sieht sie anders aus." }; }
+            const n = z[i]; return { kopf: "Wie viele Spiegelachsen hat die Figur?", bild: fsvg(FIG[n]), sig: "a" + n, zeilen: [["Achsen:", Z(A[n])]], tip: "Probiere: senkrecht, waagerecht und schräg durch die Ecken falten.", weg: `${n[0].toUpperCase() + n.slice(1)}: <b>${A[n]}</b> ${A[n] === 1 ? "Achse" : "Achsen"}.` };
+        }, 4);
+    }
+    // Netz falten: Würfel über das Netz rollen – jede Fläche muss genau einmal unten liegen
+    function falte(z) {
+        const h = {}, s = new Set(z.map(String)), weg = [[z[0], [0, 1, 2, 3, 4, 5]]];   // Lage: [unten, oben, nord, süd, west, ost]
+        while (weg.length) { const [[x, y], w] = weg.pop(), id = x + "," + y; if (h[id] !== undefined) continue; h[id] = w[0]; const [u, o, n, sd, we, os] = w; [[x + 1, y, [os, we, n, sd, u, o]], [x - 1, y, [we, os, n, sd, o, u]], [x, y - 1, [n, sd, o, u, we, os]], [x, y + 1, [sd, n, u, o, we, os]]].forEach(([a, b, l]) => { if (s.has(a + "," + b)) weg.push([[a, b], l]); }); }
+        return h;
+    }
+    const istNetz = (z) => new Set(Object.values(falte(z))).size === 6;
+    function zufallsNetz(gut) {
+        for (let t = 0; t < 3000; t++) { const z = [[0, 0]]; while (z.length < 6) { const [x, y] = pick(z), [a, b] = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]); if (!z.some(q => q[0] === x + a && q[1] === y + b)) z.push([x + a, y + b]); }
+            const mx = Math.min(...z.map(q => q[0])), my = Math.min(...z.map(q => q[1])), n = z.map(q => [q[0] - mx, q[1] - my]); if (Math.max(...n.map(q => q[0])) > 4 || Math.max(...n.map(q => q[1])) > 3) continue; if (istNetz(n) === gut) return n.sort((p, q) => p[1] - q[1] || p[0] - q[0]); }
+        return [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]];
+    }
+    const netzSvg = (z, t, an) => { const w = Math.max(...z.map(q => q[0])) + 1, h = Math.max(...z.map(q => q[1])) + 1; return `<svg viewBox="-3 -3 ${w * 34 + 6} ${h * 34 + 6}" class="rr-svg klein" style="max-width:${w * 40}px;margin:0 auto">${z.map(([x, y], i) => `<rect x="${x * 34}" y="${y * 34}" width="34" height="34" fill="${an === i ? "#ffcf3f" : "#d3e6ff"}" stroke="#3d2b29" stroke-width="3"/>${t ? `<text x="${x * 34 + 17}" y="${y * 34 + 24}" text-anchor="middle" font-size="19" font-weight="700" fill="#3d2b29">${t[i]}</text>` : ""}`).join("")}</svg>`; };
+    function sNetze() {
+        const g = Math.random() < .5; return macheSek("netze", (i) => {
+            if (i < 2) { const gut = i === 0 ? g : !g, z = zufallsNetz(gut); return { kopf: "Kann man daraus einen Würfel falten?", bild: netzSvg(z), sig: String(z), zeilen: [[WS(gut ? "ja" : "nein", ["ja", "nein"])]], tip: "Such dir ein Quadrat als Boden. Klapp die anderen im Kopf hoch. Liegen zwei übereinander?", weg: gut ? "<b>Ja</b>, jede der 6 Seiten kommt genau einmal vor." : "<b>Nein</b>, beim Falten liegen zwei Quadrate übereinander und eine Seite bleibt offen." }; }
+            const z = zufallsNetz(true), f = falte(z), t = mische([1, 2, 3, 4, 5, 6]), a = r(0, 5), geg = [1, 0, 3, 2, 5, 4][f[z[a].join(",")]], b = z.findIndex(q => f[q.join(",")] === geg);
+            return { kopf: `Welche Zahl liegt beim Würfel gegenüber von der <b>${t[a]}</b>?`, bild: netzSvg(z, t, a), sig: String(z) + a, zeilen: [["Gegenüber liegt die", Z(t[b])]], tip: "In einer geraden Reihe liegt immer das übernächste Quadrat gegenüber.", weg: `Gegenüber von ${t[a]} liegt die <b>${t[b]}</b>.` };
+        }, 4);
+    }
+    function bauSvg(g) {
+        const S2 = 20, q = (x, y, z) => [150 + (x - y) * S2 * .87, 40 + (x + y) * S2 * .5 - z * S2], P2 = (l) => l.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), T = g.length, B2 = g[0].length; let h = "", x0 = 999, x1 = 0, y0 = 999, y1 = 0;
+        const fl = (l, c) => { l.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); h += `<polygon points="${P2(l)}" fill="${c}" stroke="#3d2b29" stroke-width="2" stroke-linejoin="round"/>`; };
+        for (let y = 0; y < T; y++) for (let x = 0; x < B2; x++) for (let z = 0; z < g[y][x]; z++) { fl([q(x, y + 1, z), q(x + 1, y + 1, z), q(x + 1, y + 1, z + 1), q(x, y + 1, z + 1)], "#ffcf8a"); fl([q(x + 1, y, z), q(x + 1, y + 1, z), q(x + 1, y + 1, z + 1), q(x + 1, y, z + 1)], "#e8a95c"); fl([q(x, y, z + 1), q(x + 1, y, z + 1), q(x + 1, y + 1, z + 1), q(x, y + 1, z + 1)], "#fff0cf"); }
+        return `<svg viewBox="${x0 - 4} ${y0 - 4} ${x1 - x0 + 8} ${y1 - y0 + 8}" class="rr-svg klein" style="max-width:190px;margin:0 auto">${h}</svg>`;
+    }
+    const planHtml = (g) => `<table class="rr-plan" style="margin:0 auto;border-collapse:collapse">${g.map(z => `<tr>${z.map(n => `<td style="border:2.5px solid #3d2b29;width:38px;height:38px;text-align:center;font-weight:900;background:#fff;color:#3d2b29">${n || ""}</td>`).join("")}</tr>`).join("")}</table>`;
+    function sBau(k) {
+        // hinten hoch, vorne niedrig: So ist kein Turm verdeckt
+        const bau = () => { const b = r(2, k >= 4 ? 4 : 3), t = r(2, k >= 4 ? 3 : 2), g = []; for (let y = 0; y < t; y++) { g.push([]); for (let x = 0; x < b; x++) { const m = Math.min(y ? g[y - 1][x] : 4, x ? g[y][x - 1] : 4); g[y].push(r(Math.max(0, m - 2), m)); } } return g[0][0] && g.flat().filter(n => n).length > 2 ? g : bau(); };
+        return macheSek("wuerfelbau", (i) => {
+            const g = bau(), s = g.flat().reduce((a, b) => a + b, 0), wer = g.flat().filter(n => n).join(" + ");
+            if (i === 2) { const a = r(2, 5), b = r(2, 3), c = r(2, 4); return { kopf: "Der Quader ist ganz gefüllt. Wie viele Würfel sind es?", bild: bauSvg(Array.from({ length: b }, () => Array(a).fill(c))), sig: "q" + a + b + c, zeilen: [["Würfel:", Z(a * b * c)]], tip: "Zähle eine Schicht. Dann mal die Anzahl der Schichten.", weg: `Eine Schicht: ${a} · ${b} = ${a * b}. Mal ${c} Schichten = <b>${a * b * c}</b>.` }; }
+            return i % 2 ? { kopf: "Das ist der Bauplan von oben. Die Zahl sagt, wie hoch der Turm ist. Wie viele Würfel sind es?", bild: planHtml(g), sig: String(g), zeilen: [["Würfel:", Z(s)]], tip: "Zähle alle Zahlen im Plan zusammen.", weg: `${wer} = <b>${s}</b>` } : { kopf: "Wie viele Würfel sind verbaut? Unter jedem Würfel steht wieder einer.", bild: bauSvg(g), sig: String(g), zeilen: [["Würfel:", Z(s)]], tip: "Zähle Turm für Turm. Denk an die Würfel, die unter anderen stehen.", weg: `Turm für Turm: ${wer} = <b>${s}</b>` };
+        }, 4);
+    }
+    // Lesetexte: Klasse:Text|Frage;richtig;falsch;falsch|Frage;… 
+    const DE_LESEN = deZeilen(`
+1:Mia hat einen Hund. Er heißt Bo. Bo ist braun.|Wie heißt der Hund?;Bo;Mia;Tom|Welche Farbe hat er?;braun;weiß;schwarz
+1:Tom ist im Garten. Er isst eine Birne.|Wo ist Tom?;im Garten;im Bett;im Bad|Was isst er?;eine Birne;ein Brot;ein Eis
+1:Lea malt ein Haus. Das Dach ist rot. Die Tür ist blau.|Was malt Lea?;ein Haus;ein Auto;eine Katze|Was ist blau?;die Tür;das Dach;die Sonne
+1:Oma kommt am Sonntag. Sie bringt Kuchen mit.|Wann kommt Oma?;am Sonntag;am Montag;am Freitag|Was bringt sie mit?;Kuchen;Blumen;ein Buch
+1:Der Vogel sitzt auf dem Dach. Die Katze sitzt unter dem Baum.|Wer sitzt auf dem Dach?;der Vogel;die Katze;der Hund|Wo sitzt die Katze?;unter dem Baum;auf dem Dach;im Haus
+2:Ben geht mit Papa in den Zoo. Zuerst sehen sie die Affen. Dann essen sie Pommes. Zum Schluss füttern sie die Ziegen.|Was sehen sie zuerst?;die Affen;die Ziegen;die Löwen|Was machen sie zum Schluss?;Ziegen füttern;Pommes essen;nach Hause fahren
+2:Es regnet. Ela zieht ihre gelben Gummistiefel an. Draußen springt sie in jede Pfütze. Mama lacht.|Warum zieht Ela Stiefel an?;weil es regnet;weil es schneit;weil sie reitet|Was macht Mama?;Sie lacht.;Sie schimpft.;Sie schläft.
+2:Der Igel frisst im Herbst viel. Er wird dick. Im Winter schläft er in einem Haufen aus Laub. Im Frühling wacht er wieder auf.|Wann frisst der Igel viel?;im Herbst;im Winter;im Frühling|Wo schläft er?;in einem Laubhaufen;auf einem Baum;im Wasser
+2:Jan sucht seinen Schuh. Er schaut unter das Bett. Dort liegt nur eine Socke. Da bellt Rex. Er hat den Schuh im Maul!|Was liegt unter dem Bett?;eine Socke;der Schuh;Rex|Wer hat den Schuh?;Rex;Jan;Mama
+3:Bienen tanzen, um sich etwas zu sagen. Hat eine Biene viele Blüten gefunden, fliegt sie zurück zum Stock. Dort tanzt sie. So wissen die anderen, wohin sie fliegen müssen.|Warum tanzen Bienen?;um den Weg zu zeigen;weil ihnen kalt ist;weil sie Musik hören|Wo tanzt die Biene?;im Bienenstock;auf der Blüte;im Gras
+3:Am Dienstag fiel der Sportunterricht aus, weil in der Halle das Licht kaputt war. Die Klasse 3b ging stattdessen auf den Spielplatz. Am Donnerstag war alles repariert.|Warum fiel Sport aus?;Das Licht war kaputt.;Der Lehrer war krank.;Es war Ferienzeit.|Wann war alles repariert?;am Donnerstag;am Dienstag;am Freitag
+3:Samira spart auf ein Skateboard für 40 €. Sie hat schon 25 €. Von Opa bekommt sie 10 € zum Geburtstag.|Reicht das Geld jetzt?;nein;ja|Wie viel fehlt noch?;5 €;10 €;15 €
+4:Eichhörnchen vergraben im Herbst viele Nüsse. Nicht alle finden sie wieder. Aus manchen vergessenen Nüssen wachsen neue Bäume. So helfen die Tiere dem Wald, ohne es zu merken.|Wie helfen Eichhörnchen dem Wald?;Aus vergessenen Nüssen wachsen Bäume.;Sie gießen die Bäume.;Sie fressen Schädlinge.|Finden sie alle Nüsse wieder?;nein;ja
+4:Als Emil die Tür öffnete, war es dunkel. „Überraschung!“, riefen plötzlich zwölf Stimmen. Emil ließ vor Schreck seinen Schulranzen fallen. Dann musste er grinsen: Er hatte seinen eigenen Geburtstag vergessen.|Warum war es dunkel?;Es war eine Überraschungsfeier.;Der Strom war ausgefallen.;Es war Nacht.|Wie fühlt sich Emil am Ende?;Er freut sich.;Er ist wütend.;Er ist traurig.
+4:Die Bücherei hat montags geschlossen. Dienstag bis Freitag öffnet sie um 10 Uhr, am Samstag erst um 11 Uhr. Kinder zahlen nichts, Erwachsene 12 € im Jahr.|An welchem Tag ist zu? (Mo bis Sa);am Montag;am Samstag;am Freitag|Was zahlt ein Kind?;nichts;12 €;6 €
+5:Viele Menschen glauben, dass Fledermäuse blind sind. Das stimmt nicht. Im Dunkeln verlassen sie sich aber lieber auf ihre Ohren: Sie rufen sehr hoch und hören das Echo. So wissen sie, wo eine Mücke fliegt.|Was stimmt nicht über Fledermäuse?;Sie sind blind.;Sie rufen sehr hoch.;Sie hören das Echo.|Wozu dient das Echo?;um Beute zu finden;um zu schlafen;um Feinde zu verjagen
+5:Der Weg zur Hütte dauert laut Schild zwei Stunden. Familie Kaya startet um 9.30 Uhr und macht unterwegs eine halbe Stunde Pause. Oben gibt es ab 12 Uhr warmes Essen.|Wann kommt Familie Kaya oben an?;um 12 Uhr;um 11.30 Uhr;um 12.30 Uhr|Bekommt sie gleich warmes Essen?;ja;nein
+5:„Schon wieder Nudeln“, murmelte Pia und schob den Teller weg. Ihr Bruder zog die Augenbrauen hoch und nahm sich den Teller. „Umso besser“, sagte er mit vollem Mund.|Wie findet Pia das Essen?;Sie hat keine Lust darauf.;Sie freut sich.;Sie kennt es nicht.|Was macht der Bruder?;Er isst ihre Portion.;Er kocht neu.;Er schimpft.
+6:In Deutschland fallen pro Jahr viele Lebensmittel in den Müll, ein großer Teil davon zu Hause. Oft wird zu viel eingekauft. Außerdem verwechseln viele das Mindesthaltbarkeitsdatum mit einem Wegwerfdatum: Joghurt ist meist noch länger gut.|Was ist ein Grund für den Müll?;Es wird zu viel gekauft.;Joghurt ist zu teuer.;Es gibt zu wenig Läden.|Was bedeutet das Mindesthaltbarkeitsdatum?;Danach ist es oft noch gut.;Danach ist es sofort giftig.;Dann muss man es wegwerfen.
+6:Die Erfindung war ein Versehen: 1928 vergaß Alexander Fleming, eine Schale mit Bakterien wegzuräumen. Darin wuchs Schimmel. Rund um den Schimmel waren die Bakterien tot. So entdeckte er das Penicillin.|Was tötete die Bakterien?;der Schimmel;das Wasser;die Kälte|Wie kam es zur Entdeckung?;durch Zufall;durch langes Planen;durch einen Auftrag`);
+    const mLesen = (k) => { const stufe = Math.max(...DE_LESEN.map(x => x.ab).filter(a => a <= k)), l = deZiehe("de_lesen", DE_LESEN.filter(x => x.ab >= stufe - 1), k, 2); return macheSek("de_lesen", (i) => { if (!l[i]) return null; const [t, ...fr] = l[i].t; return { kopf: `<span style="display:block;text-align:left;background:#fffdf6;border:2.5px solid #3d2b29;border-radius:14px;padding:10px 13px;line-height:1.6">${esc(t)}</span>`, zeilen: fr.flatMap(f => { const [q, a, ...x] = f.split(";").map(y => y.trim()); return [[`<span style="font-size:1rem">${esc(q)}</span>`], [WS(a, mische([a].concat(x)))]]; }), tip: "Lies den Text noch einmal. Such den Satz, in dem die Antwort steckt.", weg: fr.map(f => { const [q, a] = f.split(";"); return `${esc(q)} <b>${esc(a)}</b>`; }).join("<br>") }; }, l.length); };
+    // Brief, Bericht, Erzählung: Klasse:Frage|richtig|falsch;falsch|Erklärung
+    const DE_BRIEF = deZeilen(`
+4:Was steht im Brief oben rechts?|Ort und Datum|die Unterschrift;die Grüße|Oben rechts: Ort und Datum.
+4:Du schreibst deiner Oma. Welche Anrede passt?|Liebe Oma,|Sehr geehrte Oma,;Hey du,|In der Familie schreibst du „Liebe …“ oder „Lieber …“.
+4:Du schreibst deiner Schulleiterin. Welche Anrede passt?|Sehr geehrte Frau Kaya,|Hallo du,;Liebste Frau Kaya,|Bei Erwachsenen, die du siezt: „Sehr geehrte …“.
+4:Was kommt ganz am Ende vom Brief?|die Unterschrift|der Betreff;das Datum|Erst der Gruß, dann deine Unterschrift.
+4:Was gehört in den Betreff einer E-Mail?|worum es geht|dein Alter;die Grüße|Der Betreff nennt kurz das Thema.
+4:Welcher Gruß passt an einen Freund?|Viele Grüße|Hochachtungsvoll;Mit freundlichen Grüßen|An Freunde: „Viele Grüße“, „Bis bald“.
+4:Wie schreibst du in einem Brief an die Lehrerin? „Können ___ mir helfen?“|Sie|sie;du|Die höfliche Anrede „Sie“ schreibt man groß.
+5:Nach „Liebe Emma,“ geht es in der nächsten Zeile weiter mit …|einem kleinen Buchstaben|einem großen Buchstaben;einem Punkt|Nach dem Komma schreibt man klein weiter: „wie geht es dir?“
+5:Welcher Betreff ist am besten?|Entschuldigung für Montag, Klasse 5b|Hallo;Wichtig!!!|Ein guter Betreff sagt genau, worum es geht.
+5:Welcher Satz ist höflich?|Könnten Sie mir bitte antworten?|Antworten Sie sofort!;Ich warte schon ewig.|Mit „könnten“ und „bitte“ klingt es freundlich.
+5:Du siezt jemanden. Was schreibst du groß?|Sie, Ihnen, Ihr|er, ihm, sein;du, dir, dein|Alle Formen der höflichen Anrede schreibt man groß.
+7:Welche Reihenfolge stimmt im formellen Brief?|Absender, Empfänger, Datum, Betreff, Anrede|Anrede, Betreff, Absender, Datum, Empfänger;Betreff, Datum, Anrede, Absender, Empfänger|So findet jeder die Angaben sofort.
+7:Du kennst den Namen nicht. Welche Anrede passt?|Sehr geehrte Damen und Herren,|Hallo zusammen,;Liebes Team, hi,|Diese Anrede passt immer, wenn kein Name bekannt ist.
+7:Welche Grußformel passt in einen formellen Brief?|Mit freundlichen Grüßen|Liebe Grüße und Küsse;Tschüssi|Formell heißt: „Mit freundlichen Grüßen“, ohne Komma danach.
+9:Welcher Satz überzeugt im Anschreiben am meisten?|Im Praktikum habe ich Reifen gewechselt und Kunden beraten.|Ich bin teamfähig und flexibel.;Ihre Firma ist bei mir um die Ecke.|Konkrete Beispiele überzeugen mehr als leere Wörter.
+9:Was gehört nicht in den Lebenslauf?|deine schlechteste Note in Sport|deine Schulbildung;dein Praktikum|Nur, was für die Stelle wichtig ist.
+9:Wie heißt die Datei am besten?|Bewerbung_Mia_Kaya.pdf|scan0001.jpg;neu_final_2.docx|Name und Inhalt, als PDF.
+9:Welche E-Mail-Adresse passt für eine Bewerbung?|mia.kaya@…|zuckerschnute2010@…;gamerking99@…|Am besten Vor- und Nachname.
+10:Welche Frage stellst du im Vorstellungsgespräch am besten?|Wie läuft das erste Ausbildungsjahr ab?|Wann ist Feierabend?;Was macht Ihre Firma eigentlich?|So zeigst du echtes Interesse.
+10:Was machst du vor dem Gespräch?|mich über die Firma informieren|absichtlich zu spät kommen;das Handy laut stellen|Gute Vorbereitung merkt man sofort.
+10:Welcher Einstieg im Anschreiben ist am besten?|Seit meinem Praktikum in einer Tischlerei weiß ich: Das ist mein Beruf.|Hiermit bewerbe ich mich.;Ich habe Ihre Anzeige gesehen.|Ein eigener, konkreter Satz bleibt im Kopf.`);
+    const DE_BERICHT = deZeilen(`
+4:Welcher Satz passt in einen Bericht?|Um 8 Uhr stürzte ein Kind vom Rad.|Oh Schreck, da lag er plötzlich!;Mir wurde ganz mulmig.|Ein Bericht ist sachlich: keine Gefühle, keine Spannung.
+4:In welcher Zeitform schreibst du einen Bericht?|Präteritum|Präsens;Futur|Es ist schon passiert: „fuhr“, „stürzte“, „kam“.
+4:Welche Frage beantwortet „am Montag um 8 Uhr“?|Wann?|Wo?;Wer?|Wann = Zeit.
+4:Welche Frage beantwortet „an der Kreuzung“?|Wo?|Wann?;Warum?|Wo = Ort.
+4:Welche Frage beantwortet „weil die Straße nass war“?|Warum?|Wer?;Wo?|Warum = Grund.
+4:Welche Reihenfolge ist richtig?|so, wie es passiert ist|das Spannendste zuerst;ganz egal|Ein Bericht erzählt der Reihe nach.
+4:Setze ins Präteritum: Der Junge (fahren) ___ nach Hause.|fuhr|fährt;gefahren|fahren – fuhr.
+4:Setze ins Präteritum: Die Frau (rufen) ___ den Arzt.|rief|ruft;gerufen|rufen – rief.
+5:Setze ins Präteritum: Das Auto (halten) ___ an.|hielt|hält;haltete|halten – hielt.
+5:Was steht in der Einleitung eines Berichts?|Wer? Was? Wann? Wo?|Folgen und Schaden;deine Meinung|Die wichtigsten Angaben zuerst, kurz und knapp.
+6:Welches Wort ist sachlich?|der Fahrer|der Raser;der Idiot|Keine Wertung im Bericht.
+6:Welcher Satz ist sachlich?|Zwei Fenster gingen zu Bruch.|Zum Glück gingen nur zwei Fenster kaputt.;Voll krass, zwei Fenster hinüber!|„Zum Glück“ ist schon eine Wertung.
+6:Was gehört in den Schluss eines Berichts?|die Folgen|die Personen vorstellen;ein Witz|Am Ende stehen Folgen, zum Beispiel Schaden oder Verletzte.
+6:Welche Form passt? „Der Radfahrer ___, dass er das Auto nicht gesehen habe.“|sagte aus|quatschte;jammerte|Sachliche Verben benutzen.
+6:Ersetze die Umgangssprache: „Das Rad war hin.“|Das Rad war beschädigt.|Das Rad war Schrott.;Das Rad war im Eimer.|Im Bericht schreibst du Standardsprache.`);
+    const DE_ERZ = deZeilen(`
+3:Was kommt in der Geschichte zuerst?|die Einleitung|der Höhepunkt;der Schluss|Einleitung – Hauptteil – Schluss.
+3:Welcher Satzanfang ist am spannendsten?|Plötzlich …|Und dann …;Dann …|„Plötzlich“ zeigt: Jetzt passiert etwas.
+3:Ersetze „sagte ganz leise“.|flüsterte|brüllte;fragte|flüstern = leise sprechen.
+3:Ersetze „ging ganz schnell“.|rannte|schlich;bummelte|rennen = schnell laufen.
+3:Welche Überschrift macht neugierig?|Das Geräusch im Keller|Eine Geschichte;Montag|Sie verrät ein bisschen, aber nicht alles.
+4:Was gehört in die Einleitung?|Wer? Wann? Wo?|die Lösung;der Höhepunkt|So weiß man, worum es geht.
+4:Wo ist die Geschichte am spannendsten?|am Höhepunkt|in der Einleitung;in der Überschrift|Der Höhepunkt steht im Hauptteil.
+4:Welcher Satz zeigt Angst am besten?|Mein Herz klopfte bis zum Hals.|Ich hatte Angst.;Es war nicht schön.|Zeige das Gefühl, statt es nur zu nennen.
+4:In welcher Zeitform erzählst du meistens?|Präteritum|Futur;Präsens|„Es war …“, „Er ging …“.
+4:Womit wird eine Geschichte lebendiger?|mit wörtlicher Rede|mit vielen Zahlen;mit immer gleichen Satzanfängen|„Wer ist da?“, rief Tom.
+5:Welcher Satz baut Spannung auf?|Die Klinke bewegte sich ganz langsam nach unten.|Die Tür ging auf und es war Mama.;Es war ein schöner Tag.|Langsam erzählen und noch nicht alles verraten.
+5:„Ich schlich durch den Flur.“ Wer erzählt?|ein Ich-Erzähler|ein Er-Erzähler;niemand|Das „ich“ verrät es.
+5:Was macht einen guten Schluss aus?|Die Spannung löst sich auf.|Er beginnt eine neue Geschichte.;Er wiederholt die Einleitung.|Am Ende wird das Rätsel gelöst.
+5:Welches Wort passt für „schön“ bei einem Sonnenuntergang?|glutrot|nett;gut|Genaue Adjektive malen Bilder im Kopf.`);
+    const mBrief = deFrei("de_brief", DE_BRIEF, 4, "Überlege: An wen schreibst du? Freund oder Erwachsener, den du siezt?", (a, w) => `${fett(a)} – ${esc(w)}`), mBericht = deFrei("de_bericht", DE_BERICHT, 4, "Ein Bericht ist sachlich, der Reihe nach und in der Vergangenheit.", (a, w) => `${fett(a)} – ${esc(w)}`), mErz = deFrei("de_erzaehlen", DE_ERZ, 4, "Was macht die Geschichte spannend und klar?", (a, w) => `${fett(a)} – ${esc(w)}`);
+    Object.assign(MACHER3, { formen: sFormen, symmetrie: sSymmetrie, netze: sNetze, wuerfelbau: sBau, de_lesen: mLesen, de_brief: mBrief, de_bericht: mBericht, de_erzaehlen: mErz });
+    Object.assign(TYPEN, {
+        formen: sekTyp("Formen & Körper", "🔷", "#5b8def", "Kreis, Würfel, Trapez …"), symmetrie: sekTyp("Spiegelachsen", "🦋", "#c2569b", "Passt es beim Falten?"), netze: sekTyp("Würfelnetze", "📦", "#e08a3c", "Wird daraus ein Würfel?"), wuerfelbau: sekTyp("Würfel-Bauwerke", "🧊", "#2a9d8f", "Wie viele Würfel sind es?"),
+        de_lesen: deTyp("Lese-Detektiv", "🔎", "#5b8def", "Text lesen, Fragen lösen"), de_brief: deTyp("Brief & E-Mail", "✉️", "#e08a3c", "Anrede, Gruß, Betreff"), de_bericht: deTyp("Bericht-Reporter", "📰", "#c0563b", "Sachlich und der Reihe nach"), de_erzaehlen: deTyp("Geschichten-Werkstatt", "📖", "#8f7cf0", "Spannend erzählen")
+    });
+    Object.assign(START3, { formen: "Schau genau: Ecken, Kanten, rund oder gerade?", symmetrie: "Falte im Kopf an der Linie!", netze: "Klapp das Netz im Kopf zusammen.", wuerfelbau: "Zähle Turm für Turm.", de_lesen: "Lies erst den Text, dann die Fragen.", de_brief: "An wen schreibst du?", de_bericht: "Sachlich bleiben!", de_erzaehlen: "Wie wird die Geschichte spannend?" });
+    Object.assign(MERK, {
+        formen: (k) => k <= 2 ? "Kreis: keine Ecke · Dreieck: 3 · Quadrat und Rechteck: 4 Ecken. Beim Quadrat sind alle Seiten gleich lang." : "Würfel und Quader: 8 Ecken, 12 Kanten, 6 Flächen. Zylinder, Kegel und Kugel haben runde Flächen.",
+        symmetrie: (k) => "An einer Spiegelachse kannst du falten: Beide Hälften liegen genau aufeinander." + (k >= 5 ? "<br>Punktsymmetrisch: Nach einer halben Drehung (180°) sieht die Figur gleich aus." : ""),
+        netze: "Ein Würfelnetz hat 6 Quadrate. In einer geraden Reihe liegt das <b>übernächste</b> Quadrat gegenüber.", wuerfelbau: "Quader: Länge · Breite = eine Schicht. Dann mal die Höhe. Sonst Turm für Turm zählen.",
+        de_lesen: "<b>1.</b> Text lesen · <b>2.</b> Frage lesen · <b>3.</b> Satz mit der Antwort suchen.", de_brief: "Freunde: Liebe …, / Viele Grüße · Offiziell: Sehr geehrte …, / Mit freundlichen Grüßen · „Sie“ und „Ihnen“ groß.",
+        de_bericht: "Wer? Was? Wann? Wo? Wie? Warum? Welche Folgen? – sachlich, der Reihe nach, im Präteritum.", de_erzaehlen: "Einleitung (Wer, wann, wo) → Hauptteil mit Höhepunkt → Schluss."
+    });
+    ["formen", "symmetrie", "netze", "wuerfelbau", "de_lesen", "de_brief", "de_bericht", "de_erzaehlen"].forEach(t => { TIPP3[t] = (f) => f.karte.tip; });
+    dazu(KLASSEN_TYPEN, 1, "formen"); dazu(KLASSEN_TYPEN, 2, "formen"); dazu(KLASSEN_TYPEN, 3, "formen", "symmetrie", "wuerfelbau"); dazu(KLASSEN_TYPEN, 4, "symmetrie", "netze", "wuerfelbau", "formen"); dazu(KLASSEN_TYPEN, 5, "formen", "symmetrie", "netze", "wuerfelbau"); dazu(KLASSEN_TYPEN, 6, "formen", "symmetrie", "netze");
+    [1, 2, 3, 4, 5, 6].forEach(i => dazu(DE_KLASSEN, i, "de_lesen")); dazu(DE_KLASSEN, 3, "de_erzaehlen"); [4, 5].forEach(i => dazu(DE_KLASSEN, i, "de_erzaehlen", "de_brief", "de_bericht")); dazu(DE_KLASSEN, 6, "de_bericht", "de_brief"); [7, 8, 9, 10].forEach(i => dazu(DE_KLASSEN, i, "de_brief"));
     // ================= Englisch-Grammatik (Dez 2026) =================
     // Zeilen: "Klasse:Satz mit ___|richtig|falsch;falsch|Erklärung" – ohne ___ ist es eine Frage
     const EN_BANK = {};

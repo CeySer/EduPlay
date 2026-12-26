@@ -626,7 +626,7 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
             'live-duel-lobby', 'live-duel-play', 'live-duel-result',
             'feedback',
             // Geteilte Lektion ohne Konto ausprobieren (siehe versucheAufgabenLink)
-            'kurs-lektionen', 'lektion-intro', 'lektion-uebergang', 'lektion-ergebnis', 'quiz', 'kopfrechnen'
+            'kurs-lektionen', 'lektion-intro', 'lektion-uebergang', 'lektion-ergebnis', 'quiz', 'kopfrechnen', 'schritte', 'mitmachen'
         ];
 
         function switchView(viewId) {

@@ -61,8 +61,8 @@
                     geschickt. Bitte den Link darin antippen – danach geht es los.
                 </p>
 
-                <p class="text-xs text-gray-500">
-                    Nichts angekommen? Schau bitte auch im Spam-Ordner nach.
+                <p class="text-sm font-bold" style="background:#fff3b0;color:#3d2b29;border:2px solid #3d2b29;border-radius:12px;padding:8px 10px;">
+                    📂 Nichts da? Schau im <u>Spam-Ordner</u> nach und tippe dort auf „Kein Spam“.
                 </p>
 
                 <div id="mail-sperre-hinweis" class="hidden"></div>
@@ -93,7 +93,46 @@
     function schliesse() {
         const o = el("mail-sperre-overlay");
         if (o) o.style.display = "none";
+        clearInterval(waechter);
         melde("");
+    }
+
+    // Merkt von selbst, wenn der Link in der Mail angetippt wurde
+    let waechter = null, prueft = false;
+    async function leisePruefen() {
+        const o = el("mail-sperre-overlay"), user = auth.currentUser;
+        if (prueft || !user || !o || o.style.display === "none" || document.hidden) return;
+        prueft = true;
+        try { await user.reload(); if (auth.currentUser && auth.currentUser.emailVerified) geschafft(); } catch (e) { /* offline – nächster Versuch */ }
+        prueft = false;
+    }
+    document.addEventListener("visibilitychange", leisePruefen);
+    window.addEventListener("focus", leisePruefen);
+
+    // Bestätigung nach dem Bestätigen: eigener Bildschirm statt kurzer Meldung
+    function geschafft() {
+        if (el("mail-geschafft")) return;
+        const adresse = (auth.currentUser && auth.currentUser.email) || "";
+        schliesse();
+        const o = document.createElement("div");
+        o.id = "mail-geschafft";
+        o.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,12,24,0.9);overflow-y:auto;";
+        o.innerHTML = `
+            <div role="dialog" aria-label="E-Mail bestätigt" style="max-width:400px;width:100%;margin:auto;background:#fffdf6;color:#3d2b29;border:3px solid #3d2b29;border-radius:24px;padding:24px;text-align:center;">
+                <div style="font-size:3.4rem;line-height:1.1">✅</div>
+                <h2 style="font-size:1.4rem;font-weight:900;margin:8px 0">E-Mail bestätigt!</h2>
+                <p style="font-weight:600;line-height:1.5;margin:0 0 16px"><b id="mail-geschafft-adresse"></b><br>gehört jetzt zu deinem Familien-Konto. Willkommen bei EduPlay Hub!</p>
+                <button type="button" style="width:100%;padding:14px;border-radius:16px;border:3px solid #3d2b29;background:#8fd9a8;color:#3d2b29;font-weight:900;font-size:1.1rem;cursor:pointer">Los geht's ›</button>
+            </div>`;
+        document.body.appendChild(o);
+        el("mail-geschafft-adresse").textContent = adresse;
+        const knopf = o.querySelector("button");
+        knopf.focus();
+        knopf.addEventListener("click", function () {
+            o.remove();
+            if (typeof loadFamilyProfiles === "function") loadFamilyProfiles();
+        });
+        try { if (typeof confetti === "function") confetti(); } catch (e) { /* */ }
     }
 
     window.zeigeEmailSperre = function (user) {
@@ -102,6 +141,8 @@
         if (adr) adr.textContent = (user && user.email) || "";
         melde("");
         el("mail-sperre-overlay").style.display = "flex";
+        clearInterval(waechter);
+        waechter = setInterval(leisePruefen, 5000);
     };
 
     // Firebase merkt die Bestätigung nicht von selbst – der Zustand
@@ -119,11 +160,7 @@
             const frisch = auth.currentUser;
 
             if (frisch && frisch.emailVerified) {
-                schliesse();
-                if (typeof showToast === "function") {
-                    showToast("Danke! Deine E-Mail ist bestätigt 🎉", "success");
-                }
-                if (typeof loadFamilyProfiles === "function") loadFamilyProfiles();
+                geschafft();
             } else {
                 melde("Noch nicht bestätigt. Bitte zuerst den Link in der Mail antippen.", "fehler");
             }

@@ -7,7 +7,7 @@
     const BEREICHE = {
         "view-quiz": "Quiz", "view-kopfrechnen": "Kopfrechnen", "view-schriftlich": "Schriftlich rechnen",
         "view-kartei": "Karteikasten", "view-arbeit": "Klassenarbeit", "view-vokabeln": "Vokabeln",
-        "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel", get "view-raetsel"() { try { const f = window.Raetsel && Raetsel.fach ? Raetsel.fach() : ""; return f === "en" ? "Englisch-Rätsel" : f === "de" ? "Deutsch-Rätsel" : "Mathe-Rätsel"; } catch (x) { return "Mathe-Rätsel"; } }
+        "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-schritte": "Schritt für Schritt", "view-mitmachen": "Mitmachen", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel", get "view-raetsel"() { try { const f = window.Raetsel && Raetsel.fach ? Raetsel.fach() : ""; return f === "en" ? "Englisch-Rätsel" : f === "de" ? "Deutsch-Rätsel" : "Mathe-Rätsel"; } catch (x) { return "Mathe-Rätsel"; } }
     };
     // Nachspielzeit: Normalzeit je Aufgabe (Sek.) und woran man eine neue Aufgabe erkennt
     const AUFGABE = {
@@ -77,7 +77,7 @@
     const utcTag = () => new Date().toISOString().slice(0, 10);
     let gutschrift = 0;                                   // noch nicht an studyLog gemeldete Sekunden
     // Ein Lernauftrag zählt ab Zuteilung, nur im passenden Bereich, und merkt sich seinen Stand.
-    const ZIEL_VIEWS = { vokabeln: ["view-vokabeln", "view-kartei"], wissen: ["view-quiz", "view-lektion-intro"], lesen: ["view-lesen"], suchsel: ["view-suchsel-play"] };
+    const ZIEL_VIEWS = { vokabeln: ["view-vokabeln", "view-kartei"], wissen: ["view-quiz", "view-lektion-intro", "view-schritte", "view-mitmachen"], lesen: ["view-lesen"], suchsel: ["view-suchsel-play"] };
     const ZIEL_NAME = { any: "Lernen", vokabeln: "Vokabeln", wissen: "Wissen-Quiz", lesen: "Lesen", suchsel: "Suchsel" };
     const ZIEL_START = { any: "lernen", vokabeln: "vokabeln", wissen: "quiz-setup", lesen: "lesen", suchsel: "suchsel-setup" };
     const zielHeute = (g) => !g.day || g.day === utcTag() || g.day === heute();

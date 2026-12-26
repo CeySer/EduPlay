@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduPlay Vorschule – Spielend bereit für Klasse 1</title>
+<meta name="description" content="Zählen, Zuordnen und Muster erkennen: Lernspiele für Vorschulkinder von 5 bis 6 Jahren. Ohne Lesen, ohne Konto, ohne Werbung.">
+<meta name="theme-color" content="#bfe8f7">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./stil.css?v=1">
+</head>
+<body>
+<div class="landschaft" aria-hidden="true">
+  <i class="sonne"></i><i class="wolke w1"></i><i class="wolke w2"></i>
+  <svg class="huegel" viewBox="0 0 1000 220" preserveAspectRatio="none"><path d="M0 110 Q230 0 520 95 T1000 60 V220 H0Z" fill="#9bdc9f"/><path d="M0 160 Q300 70 620 150 T1000 130 V220 H0Z" fill="#6cc583"/></svg>
+</div>
+
+<!-- Start: ein Tipp auf Eddi schaltet auch den Ton frei -->
+<main id="s-start" class="seite">
+  <h1>EduPlay <span>Vorschule</span></h1>
+  <button id="start-knopf" class="start-knopf" aria-label="Spiel starten"><span class="eddi" data-laune="froh"></span><i class="play" aria-hidden="true"></i></button>
+</main>
+
+<main id="s-wahl" class="seite" hidden>
+  <div class="kopf">
+    <button class="rund klein-knopf" id="eltern-knopf" aria-label="Für Eltern"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none"/></svg><small>Eltern</small></button>
+    <button class="rund" data-hoeren aria-label="Noch einmal hören"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 8.5q3 3.5 0 7M19 6q5 6 0 12" fill="none"/></svg></button>
+  </div>
+  <button class="eddi eddi-wahl" id="eddi-wahl" aria-label="Eddi" data-laune="normal"></button>
+  <div class="kacheln">
+    <button class="kachel k-zaehlen" data-spiel="zaehlen"><span class="bild" aria-hidden="true"><b>🍎</b><b>🍎</b><b>🍎</b></span><small>Zählen</small></button>
+    <button class="kachel k-passt" data-spiel="passt"><span class="bild" aria-hidden="true"><b>🐶</b><b>🐱</b><b class="anders">🚗</b></span><small>Was passt nicht?</small></button>
+    <button class="kachel k-muster" data-spiel="muster"><span class="bild" id="muster-bild" aria-hidden="true"></span><small>Muster</small></button>
+  </div>
+  <button class="album-knopf" id="album-knopf" aria-label="Meine Sticker"><span aria-hidden="true">⭐</span><small>Meine Sticker</small></button>
+</main>
+
+<main id="s-spiel" class="seite" hidden>
+  <div class="kopf">
+    <button class="rund" data-heim aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M6 10v10h12V10" /></svg></button>
+    <div class="weg" id="weg" aria-hidden="true"></div>
+    <button class="rund" data-hoeren aria-label="Noch einmal hören"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 8.5q3 3.5 0 7M19 6q5 6 0 12" fill="none"/></svg></button>
+  </div>
+  <div id="feld" class="feld"></div>
+  <div class="fuss"><span class="eddi eddi-spiel" id="eddi-spiel"></span><div id="antworten" class="antworten"></div></div>
+</main>
+
+<main id="s-preis" class="seite" hidden>
+  <span class="eddi eddi-preis" data-laune="jubel"></span>
+  <button id="geschenk" class="geschenk" aria-label="Geschenk öffnen">🎁</button>
+  <div class="preis-knoepfe" id="preis-knoepfe" hidden>
+    <button class="rund gross" data-heim aria-label="Zur Auswahl"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg></button>
+    <button class="rund gross gruen" id="nochmal" aria-label="Noch einmal spielen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg></button>
+  </div>
+</main>
+
+<main id="s-album" class="seite" hidden>
+  <div class="kopf">
+    <button class="rund" data-heim aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg></button>
+    <h2>Meine Sticker</h2><span class="platz"></span>
+  </div>
+  <div id="album" class="album"></div>
+</main>
+
+<main id="s-eltern" class="seite eltern" hidden>
+  <div class="blatt">
+    <div class="blatt-kopf"><h2>Für Eltern</h2><button class="textknopf" data-heim>Schließen</button></div>
+    <p>Kurze Spiele für Kinder von 5 bis 6 Jahren. Eine Runde hat 6 Aufgaben. Es gibt keine Uhr, keine Rangliste und keine Punktabzüge.</p>
+    <h3>Schwierigkeit</h3>
+    <p class="leise">Passt sich nach jeder Runde von selbst an. Hier können Sie sie ändern.</p>
+    <div id="stufen"></div>
+    <h3>Ton</h3>
+    <label class="schalter"><input type="checkbox" id="ton"> Ansagen und Töne</label>
+    <p id="stimme-info" class="leise"></p>
+    <button class="textknopf" id="stimme-test">Stimme testen</button>
+    <h3>Bald in Klasse 1?</h3>
+    <p>In EduPlay Hub geht es weiter: Lesen, Rechnen und mehr für Klasse 1 bis 10.</p>
+    <a class="textknopf haupt" href="https://eduplayhub.de/" target="_blank" rel="noopener">EduPlay Hub öffnen</a>
+    <h3>Datenschutz</h3>
+    <p>Kein Konto, keine Werbung. Sticker und Schwierigkeit bleiben auf diesem Gerät. Die Stimme kommt vom Gerät oder Browser; manche Browser erzeugen sie online. <a href="../datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a></p>
+    <button class="textknopf" id="loeschen">Sticker und Fortschritt löschen</button>
+  </div>
+</main>
+
+<div id="sperre" class="sperre" hidden>
+  <form id="sperre-form" role="dialog" aria-labelledby="sperre-frage">
+    <h2>Nur für Eltern</h2>
+    <label for="sperre-zahl" id="sperre-frage"></label>
+    <input id="sperre-zahl" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3">
+    <div><button type="button" class="textknopf" id="sperre-zu">Zurück</button><button class="textknopf haupt">Weiter</button></div>
+  </form>
+</div>
+
+<script src="./eddi-figur.js?v=1"></script>
+<script src="./ton.js?v=1"></script>
+<script src="./spiele.js?v=1"></script>
+<script src="./app.js?v=1"></script>
+</body>
+</html>

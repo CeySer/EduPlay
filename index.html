@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#080c18">
     <title>EduPlay Hub - Familien Edition v2.39</title>
 
-    <link rel="stylesheet" href="styles.css?v=12.9">
+    <link rel="stylesheet" href="styles.css?v=13.0">
     <link rel="stylesheet" href="tailwind-build.css?v=1">
     <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="stil-buch.css?v=10">
@@ -148,6 +148,11 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                     <div id="auth-aufgabe-banner" class="hidden max-w-sm mx-auto mt-5"></div>
                     <p class="text-[10px] text-gray-500 mt-1">Version 2.39</p>
                 </div>
+                <button type="button" onclick="loginAsGuest()" id="auth-code-zeile">
+                    <span aria-hidden="true">🔑</span>
+                    <span class="acz-text"><b>Code bekommen?</b> Hier mitspielen</span>
+                    <span aria-hidden="true">›</span>
+                </button>
                 <div class="glass-card p-6 space-y-4">
                     <p class="text-xs text-gray-400 text-center mb-1">Bitte mit dem Eltern-Account anmelden oder einen
                         neuen erstellen.</p>
@@ -161,11 +166,6 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                         <button type="button" id="auth-password-toggle" onclick="togglePasswordVisibility('auth-password','auth-password-toggle')"
                             class="password-toggle-btn" aria-label="Passwort anzeigen" title="Passwort anzeigen">👁</button>
                     </div>
-                    <label for="auth-eltern-ok" class="flex items-start gap-3 text-xs text-gray-400" style="cursor:pointer;">
-                        <input type="checkbox" id="auth-eltern-ok" style="width:20px;height:20px;flex-shrink:0;">
-                        <span>Ich bin Elternteil oder erziehungsberechtigt und lege das Konto für meine Familie an.
-                            <span class="text-gray-500">(Nötig zum Registrieren und für die Google-Anmeldung)</span></span>
-                    </label>
                     <div class="flex gap-2 pt-2">
                         <button onclick="loginParent()" class="flex-1 btn-primary text-center">Einloggen</button>
                         <button onclick="registerParent()"
@@ -195,17 +195,18 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                     </button>
                 </div>
 
-                <div class="glass-card p-5 mt-4 space-y-3" style="border-color:rgba(16,185,129,0.25);">
-                    <div class="text-center">
-                        <div class="text-2xl mb-1">🔑</div>
-                        <h3 class="text-base font-black text-emerald-400">Lobby-Code eingeben</h3>
-                        <p class="text-[11px] text-gray-500 mt-1">Du hast einen 4-stelligen Code von der Familie?
-                            Ohne Konto – nur für diese eine Runde.</p>
+                <div id="auth-eltern-box" class="hidden" role="dialog" aria-modal="true" aria-labelledby="auth-eltern-titel">
+                    <div class="glass-card p-6">
+                        <h3 id="auth-eltern-titel">Kurz für die Eltern</h3>
+                        <label for="auth-eltern-ok">
+                            <input type="checkbox" id="auth-eltern-ok">
+                            <span>Ich bin Elternteil oder erziehungsberechtigt und lege das Konto für meine Familie an.</span>
+                        </label>
+                        <div class="flex gap-2">
+                            <button type="button" id="auth-eltern-zurueck" class="flex-1 btn-secondary text-center">Zurück</button>
+                            <button type="button" id="auth-eltern-weiter" class="flex-1 btn-primary text-center" disabled>Weiter</button>
+                        </div>
                     </div>
-                    <button onclick="loginAsGuest()" class="btn-primary w-full text-center py-3"
-                        style="background:var(--gradient-green);box-shadow:0 4px 24px rgba(16,185,129,0.35);">
-                        Mit Code mitspielen
-                    </button>
                 </div>
 
                 <p class="text-center text-[11px] text-gray-500 mt-4">
@@ -2763,7 +2764,7 @@ VIEW: QUIZ SETUP
     <script src="app-config.js?v=13.35"></script>
     <script src="app-ui.js?v=9.5"></script>
     <script src="figur.js?v=10"></script>
-    <script src="family-dashboard.js?v=11.60"></script>
+    <script src="family-dashboard.js?v=11.61"></script>
     <script src="ui-common.js?v=9.7"></script>
     <script src="frage-melden.js?v=3"></script>
     <script src="quiz-core.js?v=10.23"></script>

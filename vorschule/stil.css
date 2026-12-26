@@ -1,0 +1,162 @@
+/* EduPlay Vorschule – Bilderbuch-Stil, eigene Farbwelt (Himmel und Wiese) */
+@font-face { font-family: "Fredoka"; src: url("fonts/fredoka-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url("fonts/fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url("fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { --kontur: #3d2b29; --karte: #fffaf0; --gelb: #ffcf3f; --gruen: #3faa74; --himbeer: #ef5a7a; --lila: #9b6fe0; --blau: #4fb3f0;
+    --rand: 3px solid var(--kontur); --kante: 0 5px 0 var(--kontur); }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { height: 100%; background: #bfe8f7; }
+body { min-height: 100%; font-family: "Fredoka", system-ui, sans-serif; font-weight: 600; color: var(--kontur); user-select: none; -webkit-user-select: none; touch-action: manipulation; overflow-x: hidden; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid #1d4ed8; outline-offset: 3px; }
+
+/* Landschaft */
+.landschaft { position: fixed; inset: 0; z-index: -1; background: linear-gradient(#bfe8f7, #e6f7f3 75%); overflow: hidden; }
+.huegel { position: absolute; left: 0; bottom: 0; width: 100%; height: 30%; }
+.sonne { position: absolute; top: -50px; right: -50px; width: 170px; height: 170px; border-radius: 50%; background: #ffe28a; box-shadow: 0 0 0 26px rgba(255, 226, 138, .35); }
+.wolke { position: absolute; width: 120px; height: 34px; border-radius: 40px; background: #fff; opacity: .8; animation: zieh 60s linear infinite alternate; }
+.wolke::before { content: ""; position: absolute; left: 26px; top: -24px; width: 54px; height: 54px; border-radius: 50%; background: #fff; }
+.w1 { top: 15%; left: 6%; } .w2 { top: 34%; left: 62%; scale: .75; animation-duration: 85s; }
+@keyframes zieh { to { transform: translateX(16vw); } }
+
+/* Seiten */
+.seite { min-height: 100vh; min-height: 100dvh; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;
+    padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+.kopf { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rund { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--karte); border: var(--rand); box-shadow: 0 4px 0 var(--kontur); display: grid; place-items: center; }
+.rund:active, .kachel:active, .zahl:active, .karte:active, .stein:active, .fertig:active, .album-knopf:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--kontur); }
+.rund svg, .fertig svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.klein-knopf { width: auto; height: 44px; border-radius: 22px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 0 var(--kontur); font-size: 15px; }
+.klein-knopf svg { width: 22px; height: 22px; } .klein-knopf small { font-size: 15px; }
+.gross { width: 92px; height: 92px; } .gross svg { width: 48px; height: 48px; }
+.gruen { background: var(--gruen); color: #fff; } .gruen svg { fill: currentColor; }
+
+/* Eddi */
+.eddi { display: block; flex: none; }
+.eddi svg { display: block; transform-origin: 50% 95%; animation: wipp 3.4s ease-in-out infinite; }
+.eddi.hopp svg { animation: hopp .55s ease-out 2; }
+.eddi-lid { opacity: 0; animation: blinzel 4.6s infinite; }
+.eddi-fl-l { transform-box: view-box; transform-origin: 20px 60px; } .eddi-fl-r { transform-box: view-box; transform-origin: 80px 60px; }
+.eddi-jubel .eddi-fl-l { animation: fll .28s ease-in-out 6 alternate; } .eddi-jubel .eddi-fl-r { animation: flr .28s ease-in-out 6 alternate; }
+@keyframes wipp { 50% { transform: scale(1.02, .975); } }
+@keyframes hopp { 0%, 100% { transform: scale(1.05, .94); } 45% { transform: translateY(-18px) scale(.96, 1.05); } }
+@keyframes blinzel { 0%, 93%, 98%, 100% { opacity: 0; } 94.5%, 96.5% { opacity: 1; } }
+@keyframes fll { from { transform: rotate(15deg); } to { transform: rotate(95deg); } }
+@keyframes flr { from { transform: rotate(-15deg); } to { transform: rotate(-95deg); } }
+
+/* Start */
+#s-start { justify-content: center; gap: 5vh; }
+h1 { font-size: clamp(30px, 8vw, 52px); font-weight: 700; line-height: 1; text-align: center; }
+h1 span { display: block; font-size: 1.35em; color: #fff; -webkit-text-stroke: 9px var(--kontur); paint-order: stroke fill; margin-top: 8px; }
+.start-knopf { position: relative; width: min(62vw, 42vh, 320px); }
+.start-knopf .eddi { width: 100%; }
+.play { position: absolute; right: -8%; bottom: -4%; width: 38%; aspect-ratio: 1; border-radius: 50%; background: var(--gruen); border: 4px solid var(--kontur); box-shadow: var(--kante); animation: puls 1.6s ease-in-out infinite; }
+.play::after { content: ""; position: absolute; left: 37%; top: 26%; border-style: solid; border-color: transparent transparent transparent #fff; border-width: clamp(13px, 3.6vmin, 24px) 0 clamp(13px, 3.6vmin, 24px) clamp(22px, 6vmin, 40px); }
+@keyframes puls { 50% { transform: scale(1.08); } }
+
+/* Auswahl */
+#s-wahl { gap: 10px; }
+.eddi-wahl { width: min(30vw, 17vh, 170px); margin-top: -34px; }
+.kacheln { width: 100%; flex: 1 1 0; max-height: 640px; margin: auto 0; display: grid; gap: 14px; grid-auto-rows: minmax(84px, 1fr); }
+.kachel { border: 4px solid var(--kontur); border-radius: 30px; box-shadow: var(--kante); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.k-zaehlen { background: #ffd95c; } .k-passt { background: #8fd3f7; } .k-muster { background: #c9aef2; }
+.kachel .bild { display: flex; gap: 10px; font-size: clamp(38px, 7.5vh, 70px); line-height: 1.1; }
+.kachel .bild b { font-weight: 400; } .kachel .form { width: 1em; height: 1em; display: block; }
+.kachel .anders { transform: rotate(12deg) translateY(-4px); }
+.kachel small { font-size: 17px; }
+.album-knopf { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 8px 22px 8px 14px; background: var(--karte); border: var(--rand); border-radius: 999px; box-shadow: 0 4px 0 var(--kontur); }
+.album-knopf span { font-size: 32px; line-height: 1; } .album-knopf small { font-size: 17px; }
+
+/* Spiel */
+.weg { flex: 1; display: flex; justify-content: center; gap: 7px; }
+.weg i { width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .75); border: 2.5px solid var(--kontur); }
+.weg .jetzt { background: #fff; box-shadow: 0 0 0 4px rgba(255, 207, 63, .9); }
+.weg .voll { background: var(--gelb); }
+.feld { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 14px 0; }
+.feld.neu > * { animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(16px); opacity: 0; } }
+.fuss { width: 100%; display: flex; align-items: flex-end; gap: 10px; }
+.eddi-spiel { width: clamp(64px, 19vw, 120px); }
+.antworten { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 12px; }
+
+.wiese { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 2vmin 4vmin; max-width: 640px; }
+.ding { position: relative; line-height: 1; transform: translateY(var(--hoch)) rotate(var(--dreh)); }
+.ding span { display: block; padding: 6px; }
+.m1 .ding { font-size: clamp(72px, 22vmin, 130px); } .m2 .ding { font-size: clamp(64px, 18vmin, 108px); } .m3 .ding { font-size: clamp(52px, 14.5vmin, 90px); }
+.ding[data-nr] span { animation: plopp .3s; }
+.ding[data-nr]::after { content: attr(data-nr); position: absolute; right: -4px; bottom: -4px; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: var(--rand); font-size: 21px; font-weight: 700; display: grid; place-items: center; transform: rotate(calc(var(--dreh) * -1)); }
+.nehmbar[data-nr] span { background: rgba(255, 255, 255, .85); border-radius: 50%; box-shadow: 0 0 0 4px var(--gruen); }
+@keyframes plopp { 50% { transform: scale(1.18); } }
+.wunsch { display: flex; align-items: center; gap: 14px; background: var(--karte); border: var(--rand); border-radius: 22px; padding: 6px 20px; }
+.wunsch b { font-size: 46px; line-height: 1; }
+.zahl { flex: 1; max-width: 130px; min-height: 104px; background: var(--karte); border: 4px solid var(--kontur); border-radius: 24px; box-shadow: var(--kante); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; }
+.zahl b { font-size: 46px; line-height: 1; font-weight: 700; }
+.punkte { display: grid; grid-template-columns: repeat(var(--sp), 9px); gap: 4px; min-height: 22px; align-content: start; }
+.punkte i { width: 9px; height: 9px; border-radius: 50%; background: var(--himbeer); }
+.fertig { width: 104px; height: 104px; border-radius: 50%; background: var(--gruen); color: #fff; border: 4px solid var(--kontur); box-shadow: var(--kante); display: grid; place-items: center; }
+.fertig svg { width: 60px; height: 60px; stroke-width: 3.4; } .fertig:disabled { background: #b9cfc2; }
+
+.karten { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(100%, 56vh, 460px); }
+.karte { aspect-ratio: 1; background: var(--karte); border: 4px solid var(--kontur); border-radius: 30px; box-shadow: var(--kante); font-size: min(23vw, 15vh, 125px); line-height: 1; display: grid; place-items: center; }
+
+.reihe { --n: 6; display: flex; justify-content: center; gap: 5px; max-width: 100%; background: var(--karte); border: 4px solid var(--kontur); border-radius: 26px; padding: 20px 10px; box-shadow: var(--kante); }
+.r5 { --n: 5; } .r7 { --n: 7; } .r8 { --n: 8; }
+.perle { --g: min(84px, calc((100vw - 60px) / var(--n) - 5px)); width: var(--g); height: var(--g); font-size: calc(var(--g) * .84); line-height: 1; display: grid; place-items: center; }
+.perle .form, .stein .form { width: 100%; height: 100%; display: block; }
+.luecke { border: 3px dashed var(--kontur); border-radius: 14px; background: #fff3c9; } .luecke b { font-size: .8em; }
+.stein { flex: 1; min-width: 0; max-width: 110px; aspect-ratio: 1; background: var(--karte); border: 4px solid var(--kontur); border-radius: 26px; box-shadow: var(--kante); padding: 10px; font-size: min(11vw, 62px); line-height: 1; display: grid; place-items: center; }
+.welle { animation: welle .5s ease-out; } @keyframes welle { 40% { transform: translateY(-14px); } }
+
+.richtig { background: #b9efc9 !important; animation: plopp .35s; } .fertig.richtig { background: var(--gruen) !important; }
+.wackel { animation: wackel .45s; } @keyframes wackel { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.tipp { box-shadow: 0 0 0 6px var(--gelb), var(--kante); animation: puls 1s ease-in-out infinite; }
+
+/* Belohnung */
+#s-preis { justify-content: center; gap: 3vh; }
+.eddi-preis { width: min(38vw, 24vh, 210px); }
+.geschenk { width: min(52vw, 32vh, 250px); aspect-ratio: 1; font-size: min(36vw, 22vh, 170px); line-height: 1; display: grid; place-items: center; animation: puls 1.1s ease-in-out infinite; }
+.geschenk.offen { background: #fff; border: 5px solid var(--kontur); border-radius: 50%; box-shadow: 0 0 0 10px #fff, var(--kante); font-size: min(28vw, 18vh, 135px); animation: auf .5s cubic-bezier(.3, 1.6, .6, 1); color: inherit; }
+.gold { background: #ffe07a !important; }
+@keyframes auf { from { transform: scale(.3) rotate(-30deg); } }
+.preis-knoepfe { display: flex; gap: 26px; margin-top: 10px; }
+.konfetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.konfetti i { position: absolute; top: -20px; width: 12px; height: 18px; border-radius: 3px; animation: fall 2.6s ease-in forwards; }
+@keyframes fall { to { transform: translate(var(--weg), 105vh) rotate(700deg); } }
+
+/* Album */
+h2 { font-size: 24px; font-weight: 700; } .platz { width: 60px; }
+.album { width: 100%; max-width: 620px; margin: 20px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 12px; }
+.sticker { aspect-ratio: 1; border-radius: 50%; background: #fff; border: var(--rand); font-size: 42px; line-height: 1; display: grid; place-items: center; }
+.sticker.fehlt { background: rgba(255, 255, 255, .45); border: 3px dashed rgba(61, 43, 41, .4); }
+
+/* Eltern */
+.eltern { user-select: text; -webkit-user-select: text; }
+.blatt { width: 100%; max-width: 560px; background: var(--karte); border: var(--rand); border-radius: 22px; padding: 18px; font-weight: 400; font-size: 17px; line-height: 1.45; }
+.blatt h3 { margin: 22px 0 6px; font-size: 19px; font-weight: 700; } .blatt p { margin: 6px 0; } .leise { color: #6d5a4e; font-size: 15px; }
+.blatt a:not(.textknopf) { color: #1d4ed8; }
+.blatt-kopf { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.textknopf { display: inline-block; min-height: 44px; padding: 9px 18px; border: 2.5px solid var(--kontur); border-radius: 999px; background: #fff; color: var(--kontur); font-size: 16px; font-weight: 600; text-decoration: none; }
+.haupt { background: var(--gelb); }
+.stufe { border: 0; padding: 0; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 6px; } .stufe legend { font-weight: 600; margin-bottom: 4px; }
+.stufe input { position: absolute; opacity: 0; } .stufe span { display: block; padding: 9px 16px; border: 2px solid var(--kontur); border-radius: 999px; background: #fff; }
+.stufe input:checked + span { background: var(--gelb); font-weight: 600; } .stufe input:focus-visible + span { outline: 3px solid #1d4ed8; }
+.schalter { display: flex; align-items: center; gap: 10px; min-height: 44px; } .schalter input { width: 24px; height: 24px; accent-color: var(--gruen); }
+.sperre { position: fixed; inset: 0; background: rgba(40, 28, 26, .55); display: grid; place-items: center; padding: 20px; z-index: 5; }
+.sperre form { width: min(100%, 340px); background: var(--karte); border: var(--rand); border-radius: 22px; padding: 20px; display: grid; gap: 14px; text-align: center; font-size: 19px; }
+.sperre input { width: 120px; margin: 0 auto; font: inherit; font-size: 28px; text-align: center; padding: 8px; border: var(--rand); border-radius: 14px; background: #fff; color: var(--kontur); }
+.sperre form div { display: flex; justify-content: center; gap: 12px; }
+
+/* Breite Bildschirme und Querformat */
+@media (min-width: 700px), (orientation: landscape) {
+    .kacheln { grid-template-columns: repeat(3, 1fr); max-height: 260px; }
+    .kachel .bild { font-size: min(6vw, 60px); gap: 6px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+    .karten { grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 640px; } .karte { font-size: min(11vw, 26vh); }
+    .feld { padding: 4px 0; gap: 6px; } .eddi-wahl { width: 66px; margin-top: -48px; } .kachel .bild { font-size: 44px; } .album-knopf { padding: 2px 18px 2px 12px; } #s-wahl { gap: 4px; }
+    .m1 .ding { font-size: 78px; } .m2 .ding { font-size: 58px; } .m3 .ding { font-size: 46px; } .wiese { gap: 2px 14px; max-width: 100%; }
+    .zahl { min-height: 78px; } .zahl b { font-size: 34px; } .fertig { width: 78px; height: 78px; } .stein { max-width: 80px; font-size: 42px; } .rund:not(.gross):not(.klein-knopf) { width: 50px; height: 50px; }
+    .eddi-spiel { width: 74px; } #s-preis { flex-direction: row; } #s-start { gap: 14px; } .perle { --g: min(60px, calc((100vw - 60px) / var(--n) - 5px)); } .reihe { padding: 10px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; } .konfetti { display: none; } }

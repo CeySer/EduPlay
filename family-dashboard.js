@@ -3,39 +3,80 @@
         // ============================================================
         // Konten legt nur ein Erziehungsberechtigter an (Datenschutzerklärung,
         // Punkt 6). Beim Registrieren und bei der Google-Anmeldung (die auch neue
-        // Konten anlegt) muss das bestätigt sein. Das Gerät merkt sich den Haken.
+        // Konten anlegt) fragt ein Fenster danach. Das Gerät merkt sich den Haken.
         const ELTERN_OK_KEY = "eduplayElternBestaetigt";
-        function elternBestaetigt() {
+        function elternBestaetigt(weiter) {
+            try { if (localStorage.getItem(ELTERN_OK_KEY) === "1") return weiter(); } catch (e) { /* */ }
+            const fenster = document.getElementById("auth-eltern-box");
             const box = document.getElementById("auth-eltern-ok");
-            if (box && box.checked) {
+            const knopf = document.getElementById("auth-eltern-weiter");
+            box.checked = false;
+            knopf.disabled = true;
+            box.onchange = () => { knopf.disabled = !box.checked; };
+            const zu = () => fenster.classList.add("hidden");
+            document.getElementById("auth-eltern-zurueck").onclick = zu;
+            fenster.onclick = (ev) => { if (ev.target === fenster) zu(); };
+            fenster.onkeydown = (ev) => { if (ev.key === "Escape") zu(); };
+            knopf.onclick = () => {
+                if (!box.checked) return;
                 try { localStorage.setItem(ELTERN_OK_KEY, "1"); } catch (e) { /* */ }
-                return true;
-            }
-            showToast("Bitte zuerst bestätigen, dass du ein Elternteil bist.", "error");
-            if (box) box.focus();
-            return false;
+                zu();
+                weiter();
+            };
+            fenster.classList.remove("hidden");
+            box.focus();
         }
-        (function elternHakenVorbelegen() {
-            const box = document.getElementById("auth-eltern-ok");
-            try { if (box && localStorage.getItem(ELTERN_OK_KEY) === "1") box.checked = true; } catch (e) { /* */ }
-        })();
+
+        // Firebase meldet Fehler auf Englisch – hier die deutschen Texte dazu.
+        function authFehlerText(err) {
+            const texte = {
+                "auth/email-already-in-use": "Diese E-Mail hat schon ein Konto. Bitte einloggen.",
+                "auth/invalid-email": "Diese E-Mail-Adresse stimmt so nicht.",
+                "auth/missing-email": "Bitte zuerst die E-Mail eintragen.",
+                "auth/missing-password": "Bitte ein Passwort eingeben.",
+                "auth/weak-password": "Das Passwort braucht mindestens 6 Zeichen.",
+                "auth/user-not-found": "E-Mail oder Passwort stimmt nicht.",
+                "auth/wrong-password": "E-Mail oder Passwort stimmt nicht.",
+                "auth/invalid-credential": "E-Mail oder Passwort stimmt nicht.",
+                "auth/invalid-login-credentials": "E-Mail oder Passwort stimmt nicht.",
+                "auth/user-disabled": "Dieses Konto ist gesperrt.",
+                "auth/too-many-requests": "Zu viele Versuche. Bitte warte ein paar Minuten.",
+                "auth/network-request-failed": "Keine Internet-Verbindung. Bitte nochmal versuchen.",
+                "auth/popup-blocked": "Das Google-Fenster wurde blockiert. Bitte Pop-ups erlauben.",
+                "auth/account-exists-with-different-credential": "Für diese E-Mail gibt es schon ein Konto mit Passwort."
+            };
+            return texte[err && err.code] || "Das hat nicht geklappt. Bitte nochmal versuchen.";
+        }
+
+        // E-Mail und Passwort lesen; fehlt etwas, kommt ein Hinweis und null zurück.
+        function authFelder() {
+            const mail = document.getElementById("auth-email");
+            const pw = document.getElementById("auth-password");
+            const e = mail.value.trim(), p = pw.value;
+            if (e && p) return { e, p };
+            showToast(!e && !p ? "Bitte E-Mail und Passwort eingeben." : !e ? "Bitte die E-Mail eingeben." : "Bitte das Passwort eingeben.", "error");
+            (e ? pw : mail).focus();
+            return null;
+        }
 
         function registerParent() {
-            if (!elternBestaetigt()) return;
-            const e = document.getElementById("auth-email").value;
-            const p = document.getElementById("auth-password").value;
-auth.createUserWithEmailAndPassword(e, p)
-                .then((cred) => cred.user.sendEmailVerification()
-                    .then(() => showToast("Account erstellt! Wir haben dir eine Bestätigungsmail geschickt 📧", "success"))
-                    .catch(() => showToast("Account erstellt – die Bestätigungsmail ging leider nicht raus.", "error")))
-                .catch(e => showToast(e.message, "error"));
-                    }
+            const f = authFelder();
+            if (!f) return;
+            if (f.p.length < 6) { showToast(authFehlerText({ code: "auth/weak-password" }), "error"); return; }
+            elternBestaetigt(() => {
+                auth.createUserWithEmailAndPassword(f.e, f.p)
+                    .then((cred) => cred.user.sendEmailVerification()
+                        .then(() => showToast("Account erstellt! Wir haben dir eine Bestätigungsmail geschickt 📧", "success"))
+                        .catch(() => showToast("Account erstellt – die Bestätigungsmail ging leider nicht raus.", "error")))
+                    .catch(err => showToast(authFehlerText(err), "error"));
+            });
+        }
 
         function loginParent() {
-            const e = document.getElementById("auth-email").value;
-            const p = document.getElementById("auth-password").value;
-            auth.signInWithEmailAndPassword(e, p)
-                .catch(() => showToast("Falsche Daten", "error"));
+            const f = authFelder();
+            if (!f) return;
+            auth.signInWithEmailAndPassword(f.e, f.p)
+                .catch(err => showToast(authFehlerText(err), "error"));
         }
 
         function logoutParent() {
@@ -44,10 +85,14 @@ auth.createUserWithEmailAndPassword(e, p)
         }
 
         function loginWithGoogle() {
-            if (!elternBestaetigt()) return;
-            const provider = new firebase.auth.GoogleAuthProvider();
-            auth.signInWithPopup(provider)
-                .catch(err => showToast(err.message, "error"));
+            elternBestaetigt(() => {
+                auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+                    .catch(err => {
+                        // Fenster selbst geschlossen: kein Fehler
+                        if (err && /popup-closed-by-user|cancelled-popup-request/.test(err.code)) return;
+                        showToast(authFehlerText(err), "error");
+                    });
+            });
         }
 
         function resetPassword() {
@@ -55,7 +100,7 @@ auth.createUserWithEmailAndPassword(e, p)
             if (!e) { showToast("Bitte zuerst E-Mail eintragen", "error"); return; }
             auth.sendPasswordResetEmail(e)
                 .then(() => showToast("E-Mail zum Zurücksetzen verschickt 📧", "success"))
-                .catch(err => showToast(err.message, "error"));
+                .catch(err => showToast(authFehlerText(err), "error"));
         }
 
         function togglePasswordVisibility(inputId, btnId) {
@@ -85,7 +130,7 @@ auth.createUserWithEmailAndPassword(e, p)
                     if (code.indexOf("operation-not-allowed") !== -1) {
                         showToast("Gast-Beitritt ist in Firebase noch nicht freigeschaltet (Authentication → Anmeldemethode → Anonym).", "error");
                     } else {
-                        showToast((err && err.message) || "Gast-Beitritt hat nicht geklappt.", "error");
+                        showToast(authFehlerText(err), "error");
                     }
                 });
         }

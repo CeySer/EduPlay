@@ -449,3 +449,6 @@ html.stil-buch:not(.sb-nacht) body svg text:is([fill="#e5e7eb"],[fill="#e2e8f0"]
 html.stil-buch:not(.sb-nacht) body svg text[fill="#94a3b8"] { fill: #6b5a50; }
 html.stil-buch:not(.sb-nacht) body svg :is([stroke="#e5e7eb"],[stroke="#e2e8f0"],[stroke="#cbd5e1"]) { stroke: #6b5a50; }
 html.stil-buch body #eb-root h1 { color: #f4f1ff !important; }
+
+/* „… ist dran!“ im Wort-Duell und Wort-Rätsel: war im hellen Design weiß auf hell */
+body:not(.dark-theme) :is(#duel-turn-title, #wortraten-turn-title, #scrabble-turn-title) { color: #3d2b29 !important; text-shadow: none !important; }

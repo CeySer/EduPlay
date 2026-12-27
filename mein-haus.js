@@ -2402,19 +2402,40 @@ ${[0, 30, 60, 90, 120, 150].map(a => { const dx = (52 * Math.cos(a * Math.PI / 1
     }
     function bildSchminke([mo, fa, gl], Z) {
         const C = nlF(fa), mal = Z && Z.mal, mid = mal && nlId();
-        let h = `<path d="M14 58 Q10 10 55 10 Q100 10 96 58 Q100 80 90 96 H20 Q10 80 14 58Z" fill="#6b4a3a" ${S}/>`;
-        h += `<circle cx="55" cy="60" r="38" fill="#f6cfa9" ${S}/>`;
+        // Kopf mit Hals, Ohren und echter Frisur; Haut und Haare kommen vom Kunden (Z.L)
+        const L = Z && Z.L || {}, [HF, HD] = HAND_HAUT[L.haut] || ["#f8d2b0", "#e0a580"], HA = (FG_HAAR[L.haar] || FG_HAAR.braun)[1], kurz = L.typ === "m";
+        const F2 = `stroke="${K}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+        let h = kurz ? "" : `<path d="M55 11 Q100 11 98 58 Q98 82 103 95 Q92 102 80 97 H30 Q18 102 7 95 Q12 82 12 58 Q10 11 55 11Z" fill="${HA}" ${F2}/><path d="M15 66 Q15 82 12 92 M95 66 Q95 82 98 92" stroke="${K}" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+        h += `<path d="M44 90 H66 V98 Q82 98 88 106 H22 Q28 98 44 98Z" fill="${HF}" ${F2}/><path d="M45 97 Q55 103 65 97" stroke="${HD}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+        if (kurz) h += `<path d="M17 56 Q10 12 55 11 Q100 12 93 56Z" fill="${HA}" ${F2}/>`;
+        h += [18, 92].map(x => `<ellipse cx="${x}" cy="62" rx="6" ry="8" fill="${HF}" ${F2}/><path d="M${x} 58 q${x < 55 ? -3 : 3} 4 0 8" stroke="${HD}" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("");
+        h += `<path d="M18 54 Q18 24 55 24 Q92 24 92 54 Q93 76 78 89 Q67 98 55 98 Q43 98 32 89 Q17 76 18 54Z" fill="${HF}" ${F2}/>`;
         if (mal) h += `<mask id="${mid}" maskUnits="userSpaceOnUse" x="-10" y="-20" width="140" height="140">${mal.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="12" fill="#fff"/>`).join("")}</mask><g mask="url(#${mid})">`;
-        if (mo === "tiger") h += `<path d="M30 40 Q55 22 80 40 Q70 60 55 62 Q40 60 30 40Z" fill="${C}" opacity=".85"/><path d="M38 30 l6 8 M55 24 V36 M72 30 l-6 8 M20 58 l12 2 M22 68 l11 -2 M90 58 l-12 2 M88 68 l-11 -2" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="55" cy="70" rx="5" ry="3.5" fill="${K}"/>`;
+        if (mo === "tiger") h += `<path d="M30 40 Q55 22 80 40 Q70 60 55 62 Q40 60 30 40Z" fill="${C}" opacity=".85"/><path d="M42 38 l5 7 M55 36 V46 M68 38 l-5 7 M20 58 l12 2 M22 68 l11 -2 M90 58 l-12 2 M88 68 l-11 -2" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="55" cy="70" rx="5" ry="3.5" fill="${K}"/>`;
         else if (mo === "schmetterling") h += `<path d="M55 58 Q28 26 20 46 Q14 62 30 64 Q16 76 30 82 Q44 84 55 64Z" fill="${C}" ${S3}/><path d="M55 58 Q82 26 90 46 Q96 62 80 64 Q94 76 80 82 Q66 84 55 64Z" fill="${C}" ${S3}/><circle cx="30" cy="48" r="4" fill="#fff" opacity=".8"/><circle cx="80" cy="48" r="4" fill="#fff" opacity=".8"/><circle cx="34" cy="74" r="3" fill="#fff" opacity=".8"/><circle cx="76" cy="74" r="3" fill="#fff" opacity=".8"/><path d="M55 44 V70" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`;
-        else if (mo === "katze") h += `<path d="M24 34 L30 12 L44 28Z M86 34 L80 12 L66 28Z" fill="${C}" ${S3}/><ellipse cx="55" cy="68" rx="6" ry="4.5" fill="${C}" ${S3}/><path d="M30 70 H44 M30 76 L44 73 M80 70 H66 M80 76 L66 73" stroke="${K}" stroke-width="2" stroke-linecap="round"/><ellipse cx="38" cy="54" rx="11" ry="8" fill="${C}" opacity=".5"/><ellipse cx="72" cy="54" rx="11" ry="8" fill="${C}" opacity=".5"/>`;
-        else if (mo === "einhorn") h += `<path d="M48 30 L55 -6 L62 30Z" fill="#ffcf3f" ${S3}/><path d="M50 22 L60 18 M51 12 L59 9" stroke="${K}" stroke-width="2"/><path d="M30 40 q10 -10 20 0 M60 40 q10 -10 20 0" stroke="${C}" stroke-width="4" fill="none" stroke-linecap="round"/>${stern4(26, 74, 6, C)}${stern4(86, 70, 5, C)}`;
+        else if (mo === "katze") h += `<ellipse cx="55" cy="68" rx="6" ry="4.5" fill="${C}" ${S3}/><path d="M30 70 H44 M30 76 L44 73 M80 70 H66 M80 76 L66 73" stroke="${K}" stroke-width="2" stroke-linecap="round"/><ellipse cx="38" cy="54" rx="11" ry="8" fill="${C}" opacity=".5"/><ellipse cx="72" cy="54" rx="11" ry="8" fill="${C}" opacity=".5"/>`;
+        else if (mo === "einhorn") h += `<path d="M30 40 q10 -10 20 0 M60 40 q10 -10 20 0" stroke="${C}" stroke-width="4" fill="none" stroke-linecap="round"/>${stern4(26, 74, 6, C)}${stern4(86, 70, 5, C)}`;
         else if (mo === "superheld") h += `<path d="M16 52 Q55 36 94 52 Q90 66 76 66 Q64 66 55 58 Q46 66 34 66 Q20 66 16 52Z" fill="${C}" ${S3}/>`;
+        else if (mo === "pirat") h += `<path d="M18 40 Q55 28 93 47" stroke="${K}" stroke-width="3" fill="none"/><path d="M60 47 Q71 42 82 47 Q83 62 71 65 Q59 62 60 47Z" fill="${K}"/><path d="M30 62 L38 72 M33 69 L38 64" stroke="#c0563b" stroke-width="2.6" stroke-linecap="round"/><path d="M42 74 Q48 69 55 73 Q62 69 68 74" stroke="${K}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+        else if (mo === "dino") h += `<path d="M19 48 Q20 32 40 36 Q55 40 70 36 Q90 32 91 48 Q92 74 80 84 Q74 66 55 66 Q36 66 30 84 Q18 74 19 48Z" fill="${C}" ${S3}/>${[[27, 66, 3], [32, 74, 2.4], [83, 66, 3], [78, 74, 2.4], [55, 44, 3.2], [49, 49, 2.2], [61, 49, 2.2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K}" opacity=".3"/>`).join("")}<path d="M46 88 l3 -5 l3 5 l3 -5 l3 5 l3 -5 l3 5" fill="#fff" stroke="${K}" stroke-width="1.6"/>`;
+        else if (mo === "fussball") h += `<g><circle cx="29" cy="70" r="9.5" fill="#fff" ${S3}/><path d="M29 65 l4.500 3.300 l-1.700 5.200 h-5.600 l-1.700 -5.200Z" fill="${K}"/><path d="M29 65 V61 M33.500 68.300 l4 -1.300 M31.800 73.500 l2.400 3.500 M26.200 73.500 l-2.400 3.500 M24.500 68.300 l-4 -1.300" stroke="${K}" stroke-width="1.8"/></g><rect x="73" y="64" width="16" height="4.500" fill="${C}"/><rect x="73" y="68.500" width="16" height="4.500" fill="#fff"/><rect x="73" y="73" width="16" height="4.500" fill="${C}"/><rect x="73" y="64" width="16" height="13.500" rx="2" fill="none" stroke="${K}" stroke-width="2"/>`;
+        else if (mo === "vampir") h += `<path d="M18 54 Q18 24 55 24 Q92 24 92 54 Q93 76 78 89 Q67 98 55 98 Q43 98 32 89 Q17 76 18 54Z" fill="#fff" opacity=".55"/><ellipse cx="39" cy="57" rx="10" ry="10" fill="${C}" opacity=".6"/><ellipse cx="71" cy="57" rx="10" ry="10" fill="${C}" opacity=".6"/><path d="M66 88 q3 3 1 7 q-4 1 -4 -3Z" fill="#c62f3b"/>`;
         else h += [[28, 72, 1], [84, 70, .8], [30, 34, .7]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-8" rx="5" ry="8" fill="${C}" ${S3} transform="rotate(${a})"/>`).join("")}<circle r="5" fill="#ffcf3f" ${S3}/></g>`).join("");
         if (mal) h += "</g>";
-        h += `<path d="M22 32 Q30 14 55 14 Q80 14 88 32 Q70 22 55 26 Q40 22 22 32Z" fill="#6b4a3a" ${S3}/>`;
-        h += `<circle cx="40" cy="55" r="4.5" fill="${K}"/><circle cx="70" cy="55" r="4.5" fill="${K}"/><circle cx="41.5" cy="53.5" r="1.5" fill="#fff"/><circle cx="71.5" cy="53.5" r="1.5" fill="#fff"/><path d="M42 78 Q55 90 68 78" stroke="${K}" stroke-width="3" fill="#fff" stroke-linecap="round"/>`;
-        if (mo !== "tiger" && mo !== "katze") h += `<circle cx="32" cy="70" r="5" fill="#f2906c" opacity=".35"/><circle cx="78" cy="70" r="5" fill="#f2906c" opacity=".35"/>`;
+        h += kurz ? `<path d="M17 48 Q14 11 55 10 Q97 11 93 48 Q88 40 86 33 Q76 37 66 30 Q58 37 47 30 Q38 37 27 33 Q22 40 17 48Z" fill="${HA}" ${F2}/>`
+            : `<path d="M15 56 Q11 12 55 11 Q99 12 95 56 Q90 36 66 24 Q46 38 26 38 Q18 46 15 56Z" fill="${HA}" ${F2}/><path d="M66 24 Q70 18 68 14" stroke="${K}" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+        const an = !mal || mal.length > 24;
+        if (an && mo === "einhorn") h += `<path d="M47 24 L55 -9 L63 24 Q55 28 47 24Z" fill="#ffcf3f" ${F2}/><path d="M49 17 L61 13 M51 8 L59 5" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`;
+        if (an && mo === "katze") h += `<path d="M20 30 L24 4 L44 15Z M90 30 L86 4 L66 15Z" fill="${C}" ${F2}/><path d="M26 23 L28 11 L37 16Z M84 23 L82 11 L73 16Z" fill="#fff" opacity=".6"/>`;
+        if (an && mo === "pirat") h += `<path d="M14 36 Q16 8 55 8 Q94 8 96 36 Q76 24 55 24 Q34 24 14 36Z" fill="${C}" ${F2}/>${[[30, 22], [46, 16], [64, 16], [80, 22]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/>`).join("")}<path d="M94 34 q10 2 9 14 q-8 -2 -11 -9Z" fill="${C}" ${F2}/>`;
+        h += `<path d="M33 20 Q43 14 54 14" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+        h += [39, 71].filter(x => !(an && mo === "pirat" && x === 71)).map(x => `<ellipse cx="${x}" cy="56" rx="5.2" ry="6.4" fill="${K}"/><circle cx="${x + 1.7}" cy="53.4" r="2.1" fill="#fff"/><circle cx="${x - 1.6}" cy="58.8" r="1.1" fill="#fff" opacity=".8"/>`).join("");
+        h += `<path d="M33 45.500 Q39 42 45 45 M65 45 Q71 42 77 45.500" stroke="${HA === "#2b2220" ? K : HA}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+        if (mo !== "tiger" && mo !== "katze") h += `<path d="M52.500 67 Q55 69.500 57.500 67" stroke="${HD}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+        if (["blume", "einhorn", "superheld"].includes(mo)) h += `<circle cx="29" cy="70" r="5" fill="#f2785c" opacity=".35"/><circle cx="81" cy="70" r="5" fill="#f2785c" opacity=".35"/>`;
+        h += `<path d="M44 77 Q55 80 66 77 Q64 88 55 88 Q46 88 44 77Z" fill="#8c3b3b" ${F2}/><path d="M47.500 79.200 Q55 81 62.500 79.200 L61.500 82 Q55 83 48.500 82Z" fill="#fff"/>`;
+        if (an && mo === "vampir") h += `<path d="M48 80.500 l2 5 l2 -4.600 M58 81 l2 4.600 l2 -5" fill="#fff" stroke="${K}" stroke-width="1.4" stroke-linejoin="round"/>`;
+        h += `<path d="M18 107 Q22 96 43 95 Q55 105 67 95 Q88 96 92 107Z" fill="#8fd0e8" ${F2}/>`;
         if (gl === "ja") h += [[30, 44], [78, 44], [50, 34], [64, 76], [36, 82], [84, 82], [44, 66]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.4 + (i % 2)}" fill="${i % 2 ? "#fff" : "#ffcf3f"}"/>`).join("");
         else if (gl === "sterne") h += stern4(24, 50, 5, "#ffcf3f") + stern4(88, 46, 4, "#fff") + stern4(66, 30, 3.5, "#ffcf3f");
         return h;
@@ -2484,7 +2505,7 @@ ${[0, 30, 60, 90, 120, 150].map(a => { const dx = (52 * Math.cos(a * Math.PI / 1
     }
     Object.assign(PRODUKTE, {
         h: { name: "Hund", titel: "Hund stylen", vb: [0, -2, 120, 120], bild: bildHund, reihen: [["🐶 Fell", FELL], ["✂️ Schnitt", opt({ kurz: "Kurz", wuschel: "Wuschelig", pudel: "Pudel-Bommel", zopf: "Ohr-Zöpfchen" })], ["🎀 Extra", opt({ schleife: "Schleife", halstuch: "Halstuch", krone: "Krönchen", brille: "Sonnenbrille", keine: "Ohne" })], ["🫧 Pflege", opt({ glanz: "Glanz", glitzer: "Glitzer", duft: "Duft-Herzen", keine: "Ohne" })]], start: ["weiss", "wuschel", "schleife", "glanz"] },
-        m: { name: "Kinderschminken", titel: "Gesicht schminken", vb: [0, -8, 110, 108], bild: bildSchminke, reihen: [["🎭 Motiv", opt({ tiger: "Tiger", schmetterling: "Schmetterling", katze: "Katze", einhorn: "Einhorn", superheld: "Superheld-Maske", blume: "Blumen" })], ["🌈 Farbe", NL_FARBE], ["✨ Glitzer", opt({ ja: "Glitzer", sterne: "Sternchen", keine: "Ohne" })]], start: ["schmetterling", "lila", "ja"] },
+        m: { name: "Kinderschminken", titel: "Gesicht schminken", vb: [0, -8, 110, 108], bild: bildSchminke, reihen: [["🎭 Motiv", opt({ tiger: "Tiger", schmetterling: "Schmetterling", katze: "Katze", einhorn: "Einhorn", superheld: "Superheld-Maske", blume: "Blumen", pirat: "Pirat", dino: "Dino", fussball: "Fußball-Fan", vampir: "Vampir" })], ["🌈 Farbe", NL_FARBE], ["✨ Glitzer", opt({ ja: "Glitzer", sterne: "Sternchen", keine: "Ohne" })]], start: ["schmetterling", "lila", "ja"] },
         o: { name: "Outfit", titel: "Outfit entwerfen", vb: [0, 0, 110, 120], bild: bildOutfit, reihen: [["👗 Teil", opt({ kleid: "Kleid", shirt: "T-Shirt", pulli: "Pulli", rock: "Rock" })], ["🎨 Farbe", NL_FARBE], ["🌸 Muster", opt({ uni: "Einfarbig", punkte: "Punkte", streifen: "Streifen", herzen: "Herzen", sterne: "Sterne" })], ["🏷️ Extra", opt({ schleife: "Schleife", tasche: "Tasche", glitzer: "Glitzer", keine: "Ohne" })]], start: ["kleid", "rosa", "punkte", "schleife"] },
         x: { name: "Schmuck", titel: "Schmuck machen", vb: [0, 0, 110, 96], bild: bildSchmuck, reihen: [["💍 Art", opt({ kette: "Kette", armband: "Armband", krone: "Krone" })], ["💎 Stein", STEIN], ["✨ Metall", METALL]], start: ["kette", "rubin", "gold"] },
         r: { name: "Keks", titel: "Kekse backen", vb: [0, 2, 110, 96], bild: bildKeks, reihen: [["🍪 Form", opt({ rund: "Rund", stern: "Stern", herz: "Herz", baer: "Bär", blume: "Blume", tanne: "Tanne" })], ["🍰 Glasur", GLASUR_K], ["🍬 Deko", opt({ streusel: "Streusel", schokodrops: "Schokodrops", smiley: "Smiley", zucker: "Perlen", herzen: "Herzchen", keine: "Ohne" })]], start: ["stern", "rosa", "streusel"] }
@@ -3274,7 +3295,8 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     const HUND_P = [[60, 24], [42, 32], [78, 32], [34, 52], [86, 52], [60, 46], [44, 74], [76, 74], [60, 86], [42, 96], [78, 96], [60, 106]];
     const HAND_P = [[28, 34], [48, 24], [70, 30], [88, 46], [14, 70], [32, 54], [49, 48], [68, 54], [82, 66], [40, 80], [60, 78], [80, 88], [58, 100]];
     const NAGEL_P = HAND_F.map(([x, y, l, a]) => [x + Math.sin(a * Math.PI / 180) * (l - 9.5), y - Math.cos(a * Math.PI / 180) * (l - 9.5)]);
-    const GESICHT_P = [[36, 40], [55, 36], [74, 40], [28, 58], [55, 56], [82, 58], [34, 76], [55, 72], [76, 76], [55, 90]];
+    const GESICHT_P = [[36, 75], [73, 78], [28, 64], [55, 69], [82, 66], [43, 88], [64, 91], [47, 40], [77, 42]];
+    const SCHOKO = (x, y, i) => { const g = [1.05, .95, .6, .55, .7, .65, .5, .6, .45][i % 9]; return `<g transform="translate(${x} ${y}) rotate(${i * 67 % 180}) scale(${g})"><path d="M-9 1 Q-10 -6 -3 -5 Q0 -9 5 -5 Q11 -5 9 1 Q11 6 4 6 Q-1 9 -4 5 Q-9 6 -9 1Z" fill="#6b3f2a"/><path d="M-4 -2 Q0 -4.500 4 -2" stroke="#a06a4a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="13" cy="4" r="1.8" fill="#6b3f2a"/></g>`; };
     const MAL_P = []; for (let y = 14; y <= 88; y += 12) for (let x = 20; x <= 92; x += 12) if (Math.hypot(x - 55, y - 58) < 46) MAL_P.push([x, y]);
     const S_FARBE = (liste) => Object.fromEntries(Object.entries(liste).filter(([k]) => k !== "keine"));
     // art: rub = Punkte abrubbeln, nagel = je Nagel antippen, wahl = nur auswählen
@@ -3330,6 +3352,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
 #mh-modal .sl-schritte.vier{grid-template-columns:repeat(4,minmax(0,1fr))}@media (orientation:portrait){#mh-modal .mh-bastel .sl-schritte:not(.vier){grid-template-columns:repeat(3,minmax(0,1fr))}}
 #mh-modal .st-bild.ofen::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,rgba(255,120,30,.8),rgba(255,180,60,.35));animation:st-uv 2.3s ease forwards}
 #mh-modal .st-bild.fahrt .st-auto{animation:st-fahrt 2.6s ease-in-out}@keyframes st-fahrt{0%,8%,16%,24%,32%{transform:translate(0,0)}4%,12%,20%,28%{transform:translate(-2px,1.500px) rotate(-.6deg)}38%{transform:translate(-8px,0)}62%{transform:translate(260px,0)}62.1%{transform:translate(-260px,0)}90%{transform:translate(5px,0)}100%{transform:translate(0,0)}}
+#mh-modal .st-ruettel{animation:st-ruettel .09s linear infinite alternate}@keyframes st-ruettel{from{transform:translate(-1.5px,0)}to{transform:translate(1.5px,1px)}}#mh-modal .mh-hopsleicht{animation:st-hopsl 1s ease-in-out infinite alternate}@keyframes st-hopsl{to{transform:translateY(-4px)}}
 #mh-modal .st-fieber{stroke-dasharray:34;animation:st-fieber 1.6s ease-out forwards}@keyframes st-fieber{from{stroke-dashoffset:34}to{stroke-dashoffset:0}}
 #mh-modal .st-loeffel{animation:st-loeffel 1.4s ease-in-out}@keyframes st-loeffel{0%{transform:translate(40px,-20px)}50%,75%{transform:translate(0,0)}100%{transform:translate(40px,-20px);opacity:0}}
 #mh-modal .mh-puls-herz{transform-box:fill-box;transform-origin:center;animation:st-herz .8s ease-in-out infinite}@keyframes st-herz{0%,100%{transform:scale(.85)}30%{transform:scale(1.15)}}
@@ -3351,7 +3374,8 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         if (typ === "z") v[2] = v[3] = "keine";
         if (typ === "u") v[3] = "keine";
         const hautVon = () => { const b = D.bestellungen[bk], ku = kundeDaVon(typ); if (!b) return null; kundeKopf(b); const L = ku ? ku.L : (FIG_PRESETS.find(x => x[0] === b.fig) || [])[4]; return HAND_HAUT[L && L.haut] || null; };
-        ST = { typ, bk, v, b: frei ? null : D.bestellungen[bk], haut: typ === "n" && !frei ? hautVon() : null, schritt: S.schritte[0].id, fertig: {}, punkte: {}, lang: [9, 9, 9, 9, 9], pinsel: { lack: "rot", muster: "punkte", sticker: "stern" }, vorlage: P, fall: rnd(TIER_FALL) };
+        const lookVon = () => { const b = D.bestellungen[bk], ku = !frei && kundeDaVon(typ); if (frei || !b) return rnd(FIG_PRESETS)[4]; kundeKopf(b); return ku ? ku.L : (FIG_PRESETS.find(x => x[0] === b.fig) || FIG_PRESETS[0])[4]; };
+        ST = { typ, bk, look: typ === "m" ? lookVon() : null, v, b: frei ? null : D.bestellungen[bk], haut: typ === "n" && !frei ? hautVon() : null, schritt: S.schritte[0].id, fertig: {}, punkte: {}, lang: [9, 9, 9, 9, 9], pinsel: { lack: "rot", muster: "punkte", sticker: "stern" }, vorlage: P, fall: rnd(TIER_FALL) };
         if (typ === "i") ST.b = D.bestellungen[bk];
         if (typ === "e") ST.fertig.k3 = 1;
         S.schritte.forEach(s => { ST.punkte[s.id] = []; });
@@ -3379,8 +3403,8 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         } else if (typ !== "m") h = studioBildNeu(typ);
         else {
             const alles = ST.fertig.malen;
-            h = bildSchminke(v, { mal: alles ? null : Q.malen.map(i => MAL_P[i]) });
-            GESICHT_P.forEach((p, i) => { if (!Q.putzen.includes(i)) h += `<path d="M${p[0] - 7} ${p[1]} q2 -7 8 -5 q8 0 6 6 q-6 6 -14 -1Z" fill="#6b3f2a" opacity=".8"/>`; });
+            h = bildSchminke(v, { L: ST.look, mal: alles ? null : Q.malen.map(i => MAL_P[i]) });
+            GESICHT_P.forEach((p, i) => { if (!Q.putzen.includes(i)) h += SCHOKO(p[0], p[1], i); });
         }
         return `<svg class="st-svg" viewBox="${vb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${h}</svg>`;
     }
@@ -3407,7 +3431,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     let studioTonT = 0;
     function studioTon(art) {
         const t = Date.now(); if (t - studioTonT < 130) return; studioTonT = t;
-        if (art === "plitsch") klang2("plitsch"); else if (art === "brutzeln") klang("brutzeln"); else if (art === "wind") { if (t % 3 === 0 || !studioTon.w || t - studioTon.w > 900) { studioTon.w = t; klang2("foehn"); } } else if (art === "feile" || art === "spray" || art === "rascheln") klang2("rascheln"); else if (art === "klong") klang2("klong"); else if (art === "herz") { klang2("plumps"); setTimeout(() => klang2("plumps"), 220); } else klang("ploppEins");
+        if (art === "plitsch") klang2("plitsch"); else if (art === "brutzeln") klang("brutzeln"); else if (art === "wind") { if (t % 3 === 0 || !studioTon.w || t - studioTon.w > 900) { studioTon.w = t; klang2("foehn"); } } else if (art === "feile" || art === "spray" || art === "rascheln") klang2("rascheln"); else if (art === "klong") klang2("klong"); else if (art === "wasser") klang("blubb"); else if (art === "mixer") klang("mixer"); else if (art === "herz") { klang2("plumps"); setTimeout(() => klang2("plumps"), 220); } else klang("ploppEins");
     }
     function studioGesperrt(s) {   // Reihenfolge: erst der Schritt davor
         if (s.nach && !stFertigP(s.nach)) return STUDIO[ST.typ].schritte.find(x => x.id === s.nach);
@@ -3509,6 +3533,7 @@ ${b && !S.immerGut ? `<div class="st-auftrag">${kundeKopf(b)}${produktSvg(b.code
                 if (ST.typ === "t" && ri === 0 && ST.v[0] !== w) { ST.punkte.creme = []; delete ST.fertig.creme; }
                 if (s.ohne && ST.v[ri] === s.ohne && w !== s.ohne) { ST.punkte[s.id] = []; delete ST.fertig[s.id]; }
                 if (s.art === "wahl") { const vor = studioGesperrt(s); if (vor) { studioSagt(`Erst: ${vor.icon} ${vor.name}!`); sfx("tap"); return; } }
+                if (ST.v[ri] !== w) STUDIO[ST.typ].schritte.forEach(q => { if (ARBEIT_NEU[ST.typ] && typeof q.p === "function" && !ST.fertig[q.id]) ST.punkte[q.id] = []; });
                 ST.v[ri] = w; if (s.art === "wahl" || (s.ohne === w && !studioGesperrt(s))) ST.fertig[s.id] = 1;
             }
             klang("ploppEins"); studioZeichnen(rechts.scrollTop);
@@ -3538,7 +3563,8 @@ ${b && !S.immerGut ? `<div class="st-auftrag">${kundeKopf(b)}${produktSvg(b.code
             if (!ST.fertig.malen) return halt("malen", "Mal noch fertig! 🖌️");
         }
         const offen = S.schritte.find(x => x.pflicht && !ST.fertig[x.id]); if (offen) return halt(offen.id, offen.pflicht);
-        const code = studioCode(), b = ST.b; if (!b) return produktFertig(code);
+        const code = studioCode(), b = ST.b; if (ST.typ === "v") (D.sport = D.sport || {}).auto = code;
+        if (!b) return produktFertig(code);
         if (S.immerGut) { const g = bonusCoins(2); delete D.bestellungen[ST.bk]; speichern(); return produktFertig(code, `${kundeKopf(b, "lacht")} „${S.lob}“${g ? ` +${g} 🪙` : ""}`); }
         const P = ST.vorlage, soll = produktTeile(b.code)[1], stimmt = (i) => ST.typ !== "n" ? ST.v[i] === soll[i] : i === 2 ? (soll[2] === "keine" ? ST.v[2].every(x => x === "keine") : ST.v[2].includes(soll[2])) : ST.v[i].every(x => x === soll[i]);
         const ist = (i) => { const l = P.reihen[i][1], x = ST.v[i]; if (!Array.isArray(x)) return l[x][0]; const s = [...new Set(x)]; return s.length > 1 ? "Gemischt" : (l[s[0]] || ["–"])[0]; };
@@ -3631,6 +3657,63 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "reifenturm", neu: true, gruppe: "l_v", name: "Reifen-Turm", art: "reifenturm", kat: "boden", w: 126, h: 164, preis: 40 },
         { id: "zapfsaeule", neu: true, aktion: true, dauer: 1300, klang: "plaetschern", gruppe: "l_v", name: "Tanksäule", art: "zapfsaeule", kat: "boden", w: 126, h: 228, preis: 60 }
     ];
+    // ---- Fußballstadion und Rennstrecke (27.12.2026): Spiele in sport-spiele.js ----
+    LADENLISTE.push(
+        { id: "stadion", name: "Fußballstadion", icon: "🏟️", produkt: "j", grp: "l_st", draussen: true, preis: 450, farbe: "#58b487", hell: "#e8f6ee", schild: "STADION", tapete: "stadionwand", boden: "rasenstreifen", extra: [["tribuene", 700, 470], ["tribuene", 1700, 470], ["flutlicht", 330, 500], ["flutlicht", 2080, 500], ["stadiontor", 1200, 520], ["anzeigetafel", 1200, 285], ["freistossmauer", 800, 610], ["torwand", 1640, 610], ["trainerbank", 420, 620], ["eckfahne", 960, 600], ["eckfahne", 1440, 600], ["pokaltisch", 1960, 620]] },
+        { id: "rennstrecke", name: "Rennstrecke", icon: "🏁", produkt: "v", grp: "l_rs", draussen: true, preis: 450, farbe: "#e0433a", hell: "#ffe9e0", schild: "RENNEN", tapete: "rennhimmel", boden: "asphalt", extra: [["startbogen", 1200, 520], ["renntribuene", 700, 470], ["renntribuene", 1720, 470], ["boxengarage", 380, 560], ["reifenwechsel", 850, 620], ["siegertreppchen", 1580, 620], ["reifenturm", 1330, 625], ["zapfsaeule", 2040, 610], ["huetchenreihe", 1060, 630], ["zielflaggen", 2180, 580]] },
+        { id: "feuerwache", name: "Feuerwache", icon: "🚒", produkt: "v", grp: "l_fw", draussen: true, preis: 450, farbe: "#e0433a", hell: "#ffe9e0", schild: "FEUERWEHR", tapete: "wachehimmel", boden: "asphalt", extra: [["fw_auto", 560, 560], ["fw_haus", 1240, 500], ["fw_baum", 1580, 520], ["fw_tuch", 1850, 610], ["fw_stange", 960, 520], ["fw_spinde", 210, 490], ["fw_hydrant", 2060, 600], ["fw_glocke", 760, 300], ["fw_loescher", 1090, 600]] },
+        { id: "dinopark", name: "Dino-Park", icon: "🦕", produkt: "z", grp: "l_dp", draussen: true, preis: 450, farbe: "#58b487", hell: "#e8f6ee", schild: "DINO-PARK", tapete: "urwald", boden: "wiese", extra: [["dp_tor", 1200, 500], ["dp_vulkan", 1880, 470], ["dp_palme", 180, 520], ["dp_palme", 2260, 540], ["dp_rex", 1600, 590], ["dp_lang", 620, 540], ["dp_grabung", 960, 620], ["dp_geruest", 330, 625], ["dp_nest", 1960, 620]] },
+        { id: "sportplatz", name: "Sportplatz", icon: "🏅", produkt: "q", grp: "l_sp", draussen: true, preis: 450, farbe: "#5b8def", hell: "#e6efff", schild: "SPORT", tapete: "stadionwand", boden: "tartan", extra: [["sp_tafel", 1200, 480], ["sp_korb", 760, 530], ["sp_netz", 360, 610], ["sp_scheibe", 1560, 520], ["sp_rampe", 1960, 620], ["sp_ring", 1330, 630], ["sp_bank", 900, 620]] }
+    );
+    const FANREIHE = (n, x0, y, d, v) => Array.from({ length: n }, (_, i) => `<g class="mh-fan f${(i + v) % 5}"><path d="M${x0 + i * d - 11} ${y + 24} q0 -17 11 -17 q11 0 11 17Z" fill="${["#ef5a5a", "#ffd34d", "#4f8ef0", "#5cc07a", "#f7a04a", "#9b6fe0", "#fffaf0"][(i * 3 + v) % 7]}" ${S3} stroke-width="2"/><circle cx="${x0 + i * d}" cy="${y}" r="8.500" fill="${["#fde0c8", "#9a6440", "#e0a77a", "#6b4329", "#f6c9a8"][(i + v * 2) % 5]}" ${S3} stroke-width="2"/>${(i + v) % 4 === 0 ? `<path d="M${x0 + i * d + 9} ${y + 12} V${y - 16}" stroke="${K}" stroke-width="2.500"/><path d="M${x0 + i * d + 9} ${y - 16} h16 l-4 5 l4 5 h-16Z" fill="${i % 2 ? "#ef5a5a" : "#4f8ef0"}" ${S3} stroke-width="2"/>` : ""}</g>`).join("");
+    const TRIB = (farbe, text, dach) => `${dach ? `<path d="M4 34 L30 4 H450 L476 34Z" fill="${farbe}" ${S}/><path d="M20 34 V190 M460 34 V190" stroke="#83869a" stroke-width="7"/>` : ""}<path d="M10 200 V120 H70 V90 H130 V60 H350 V90 H410 V120 H470 V200Z" fill="none"/><rect x="12" y="52" width="456" height="150" rx="6" fill="#aab3c0" ${S}/>${[0, 1, 2].map(r => `<rect x="12" y="${88 + r * 38}" width="456" height="10" fill="#8d97a6"/>${FANREIHE(15, 34, 62 + r * 38, 29.5, r)}`).join("")}<rect x="4" y="186" width="472" height="34" rx="6" fill="#fff8e8" ${S}/><text x="240" y="210" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="20" fill="${farbe}">${text}</text>`;
+    const RT = (x, y, t, g, f) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="${g}" fill="${f || "#fff"}">${t}</text>`;
+    const PAK = window.MHPakete || { ART: {}, KAT: [], RX: {}, GRUPPEN: [], PLAETZE: {}, FAHRTEN: {}, DAZU: {}, CSS: "" };
+    Object.assign(ART, PAK.ART); Object.assign(PLAETZE, PAK.PLAETZE);
+    Object.assign(ART, {
+        tribuene: () => TRIB("#58b487", "TOOOR! ⚽ TOOOR!", true),
+        renntribuene: () => TRIB("#e0433a", "🏁 VOLLGAS! 🏁", true),
+        stadiontor: () => { let n = ""; for (let x = 28; x < 330; x += 14) n += `M${x} 20 V158 `; for (let y = 32; y < 160; y += 13) n += `M20 ${y} H322 `; return `<ellipse cx="171" cy="170" rx="176" ry="12" fill="#000" opacity=".12"/><path d="${n}" stroke="#fff" stroke-width="2" opacity=".85"/><path d="M14 172 V14 H328 V172" fill="none" stroke="${K}" stroke-width="17" stroke-linejoin="round"/><path d="M14 172 V14 H328 V172" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><g class="mh-ballhops" transform="translate(171 160)"><circle r="19" fill="#fff" ${S3}/><path d="M0 -8 L7.600 -2.500 L4.700 6.500 H-4.700 L-7.600 -2.500Z" fill="${K}"/><path d="M0 -8 V-17 M7.600 -2.500 L16 -5.500 M4.700 6.500 L10 14 M-4.700 6.500 L-10 14 M-7.600 -2.500 L-16 -5.500" stroke="${K}" stroke-width="2.500"/></g><g transform="translate(171 60)"><rect x="-64" y="-21" width="128" height="40" rx="20" fill="#ffcf3f" ${S}/>${RT(0, 7, "▶ Elfmeter", 19, K)}</g>`; },
+        freistossmauer: () => `<ellipse cx="110" cy="176" rx="106" ry="9" fill="#000" opacity=".12"/>${[0, 1, 2, 3].map(i => `<g transform="translate(${12 + i * 50} 0)"><path d="M8 172 V70 Q8 50 23 50 Q38 50 38 70 V172Z" fill="${i % 2 ? "#4f8ef0" : "#ef5a5a"}" ${S}/><circle cx="23" cy="32" r="18" fill="#f6c9a8" ${S}/><path d="M16 30 v2 M30 30 v2 M17 40 q6 4 12 0" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>${RT(23, 100, i + 2, 24)}</g>`).join("")}<g transform="translate(110 146)"><rect x="-62" y="-19" width="124" height="36" rx="18" fill="#ffcf3f" ${S}/>${RT(0, 6, "▶ Freistoß", 18, K)}</g>`,
+        anzeigetafel: () => { const p = (D && D.sport && D.sport.pokale) || 0; return `<path d="M60 150 V196 M240 150 V196" stroke="#83869a" stroke-width="10"/><rect x="4" y="4" width="292" height="152" rx="14" fill="#33303a" ${S}/><rect x="16" y="16" width="268" height="128" rx="8" fill="#1f2a44"/>${RT(150, 46, "🏆 " + p + (p === 1 ? " POKAL" : " POKALE"), 25, "#ffcf3f")}<g class="mh-an">${RT(150, 92, "HEIM 3 : 2 GAST", 25, "#8ce0a0")}</g><rect x="70" y="106" width="160" height="32" rx="16" fill="#ffcf3f" ${S3}/>${RT(150, 129, "▶ Alle Spiele", 18, K)}`; },
+        flutlicht: () => `<path d="M60 300 L66 90 H74 L80 300Z" fill="#83869a" ${S}/><rect x="6" y="8" width="128" height="84" rx="8" fill="#5a5d6b" ${S}/>${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${30 + (i % 3) * 40}" cy="${30 + Math.floor(i / 3) * 38}" r="14" fill="#fff3a8" ${S3}/>`).join("")}<ellipse class="mh-schein" cx="70" cy="50" rx="110" ry="70" fill="#fff3a8" opacity=".22"/>`,
+        eckfahne: () => `<ellipse cx="22" cy="146" rx="18" ry="5" fill="#000" opacity=".15"/><rect x="18" y="8" width="7" height="138" rx="3" fill="#fff" ${S3}/><path class="mh-wehen" d="M25 10 Q48 14 62 28 Q44 34 25 44Z" fill="#f58a2e" ${S3}/>`,
+        trainerbank: () => `<path d="M8 40 Q8 8 40 8 H220 Q252 8 252 40 V120 H8Z" fill="#cfeaf7" opacity=".75" ${S}/><path d="M24 30 L52 14 M70 30 L98 14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="20" y="86" width="220" height="16" rx="6" fill="#5b8def" ${S}/><path d="M40 102 V134 M220 102 V134" stroke="${K}" stroke-width="8" stroke-linecap="round"/><g transform="translate(176 52)"><rect width="22" height="36" rx="7" fill="#7ec8f2" ${S3}/><rect x="5" y="-8" width="12" height="10" rx="3" fill="#5b8def" ${S3}/></g>`,
+        pokaltisch: () => `<path d="M10 100 H190 L180 176 H20Z" fill="#5b8def" ${S}/><rect x="2" y="88" width="196" height="16" rx="7" fill="#fffaf0" ${S}/>${[[42, .8, "#dfe4ea"], [100, 1.15, "#ffcf3f"], [158, .8, "#e0a06a"]].map(([x, g, f]) => `<g transform="translate(${x} 88) scale(${g})"><path d="M-18 -8 H18 V0 H-18Z" fill="${K}"/><path d="M-5 -26 H5 V-8 H-5Z" fill="${f}" ${S3}/><path d="M-20 -68 H20 Q20 -28 0 -26 Q-20 -28 -20 -68Z" fill="${f}" ${S3}/><path d="M-20 -60 q-14 0 -10 14 q3 9 14 9 M20 -60 q14 0 10 14 q-3 9 -14 9" fill="none" ${S3}/></g>`).join("")}`,
+        startbogen: () => `<path d="M10 236 V20 H50 V236Z M330 236 V20 H370 V236Z" fill="#fffaf0" ${S}/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M10 ${36 + i * 34} h20 v17 h20 v-17 M330 ${36 + i * 34} h20 v17 h20 v-17" fill="${K}" opacity=".85"/>`).join("")}<rect x="0" y="4" width="380" height="58" rx="10" fill="#e0433a" ${S}/>${RT(190, 43, "START & ZIEL", 30)}<g transform="translate(190 92)"><rect x="-62" y="-24" width="124" height="44" rx="12" fill="#33303a" ${S}/><circle class="mh-ampel a1" cx="-36" cy="-2" r="13" fill="#e0433a" ${S3}/><circle class="mh-ampel a2" cx="0" cy="-2" r="13" fill="#ffcf3f" ${S3}/><circle class="mh-ampel a3" cx="36" cy="-2" r="13" fill="#58b487" ${S3}/></g><g transform="translate(190 160)"><rect x="-74" y="-23" width="148" height="44" rx="22" fill="#ffcf3f" ${S}/>${RT(0, 8, "▶ Rennen", 22, K)}</g>`,
+        boxengarage: () => `<path d="M6 214 V50 L150 6 L294 50 V214Z" fill="#e0433a" ${S}/><rect x="34" y="76" width="232" height="138" rx="6" fill="#4a4d5a" ${S}/><rect x="60" y="34" width="180" height="32" rx="8" fill="#fffaf0" ${S3}/>${RT(150, 57, "🔧 TUNING-BOX", 18, K)}<g transform="translate(58 108)">${bildAuto(String((D && D.sport && D.sport.auto) || "v:flitzer:rot:turbo:flammen:spoiler").split(":").slice(1))}</g>`,
+        reifenwechsel: () => `<ellipse cx="100" cy="146" rx="98" ry="9" fill="#000" opacity=".14"/>${[[46, 108], [100, 108], [73, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="29" fill="#2c2f3a" ${S}/><circle cx="${x}" cy="${y}" r="15" fill="#ffcf3f" ${S3}/><circle cx="${x}" cy="${y}" r="4" fill="${K}"/>`).join("")}<g transform="translate(160 100) rotate(-20)"><rect x="-10" y="-40" width="20" height="62" rx="6" fill="#5b8def" ${S3}/><rect x="-26" y="-50" width="40" height="20" rx="6" fill="#83869a" ${S3}/></g><g transform="translate(100 22)"><rect x="-76" y="-19" width="152" height="36" rx="18" fill="#ffcf3f" ${S}/>${RT(0, 6, "▶ Boxenstopp", 18, K)}</g>`,
+        siegertreppchen: () => `<path d="M4 150 V96 H84 V150Z" fill="#dfe4ea" ${S}/><path d="M164 150 V112 H244 V150Z" fill="#e0a06a" ${S}/><path d="M80 150 V60 H168 V150Z" fill="#ffcf3f" ${S}/>${RT(44, 134, 2, 32, K)}${RT(124, 116, 1, 42, K)}${RT(204, 142, 3, 26, K)}<g transform="translate(124 60)"><path d="M-14 -6 H14 V0 H-14Z" fill="${K}"/><path d="M-4 -18 H4 V-6 H-4Z M-15 -48 H15 Q15 -20 0 -18 Q-15 -20 -15 -48Z" fill="#ffe07a" ${S3}/></g>`,
+        huetchenreihe: () => [0, 1, 2].map(i => `<g transform="translate(${30 + i * 52} 0)"><path d="M-22 74 H22 L18 64 H-18Z" fill="#e2573b" ${S}/><path d="M-15 64 L-4 12 H4 L15 64Z" fill="#f58a2e" ${S}/><path d="M-10 42 H10" stroke="#fff" stroke-width="9"/></g>`).join(""),
+        zielflaggen: () => [-1, 1].map(s => `<g transform="translate(75 176) scale(${s} 1) rotate(16)"><rect x="-4" y="-166" width="8" height="166" rx="4" fill="#fffaf0" ${S3}/><g class="mh-wehen"><rect x="4" y="-164" width="66" height="48" fill="#fff" ${S3}/>${Array.from({ length: 12 }, (_, i) => i).filter(i => (i % 4 + Math.floor(i / 4)) % 2 === 0).map(i => `<rect x="${4 + (i % 4) * 16.5}" y="${-164 + Math.floor(i / 4) * 16}" width="16.500" height="16" fill="${K}"/>`).join("")}</g></g>`).join("")
+    });
+    const SPORTORT_KAT = [
+        { id: "anzeigetafel", aktion: true, oeffne: "spiel:menu", dauer: 500, klang: "pling", gruppe: "l_st", name: "Anzeigetafel (alle Spiele)", art: "anzeigetafel", kat: "wand", w: 300, h: 196, preis: 80 },
+        { id: "stadiontor", aktion: true, oeffne: "spiel:elfer", dauer: 700, klang: "wusch", gruppe: "l_st", name: "Stadion-Tor (Elfmeter)", art: "stadiontor", kat: "boden", w: 342, h: 182, preis: 90 },
+        { id: "freistossmauer", aktion: true, oeffne: "spiel:frei", dauer: 500, klang: "boing", gruppe: "l_st", name: "Freistoß-Mauer", art: "freistossmauer", kat: "boden", w: 220, h: 186, preis: 60 },
+        { id: "tribuene", aktion: true, dauer: 2200, klang: "jubel", fx: "konfetti", gruppe: "l_st", name: "Fan-Tribüne", art: "tribuene", kat: "boden", w: 480, h: 222, preis: 120 },
+        { id: "flutlicht", gruppe: "l_st", name: "Flutlicht", art: "flutlicht", kat: "boden", w: 140, h: 304, preis: 70 },
+        { id: "eckfahne", gruppe: "l_st", name: "Eckfahne", art: "eckfahne", kat: "boden", w: 66, h: 152, preis: 15 },
+        { id: "trainerbank", gruppe: "l_st", name: "Trainerbank", art: "trainerbank", kat: "boden", w: 260, h: 138, preis: 50 },
+        { id: "pokaltisch", aktion: true, dauer: 900, klang: "tada", gruppe: "l_st", name: "Pokal-Tisch", art: "pokaltisch", kat: "boden", w: 200, h: 180, preis: 60 },
+        { id: "startbogen", aktion: true, oeffne: "spiel:renn", dauer: 1300, klang: "countdown", gruppe: "l_rs", name: "Startbogen (Rennen)", art: "startbogen", kat: "boden", w: 380, h: 240, preis: 120 },
+        { id: "boxengarage", aktion: true, oeffne: "bastel", produkt: "v", dauer: 500, klang: "klack", gruppe: "l_rs", name: "Tuning-Box", art: "boxengarage", kat: "boden", w: 300, h: 218, preis: 100 },
+        { id: "reifenwechsel", aktion: true, oeffne: "spiel:boxenstopp", dauer: 500, klang: "klack", gruppe: "l_rs", name: "Reifen-Station (Boxenstopp)", art: "reifenwechsel", kat: "boden", w: 200, h: 156, preis: 60 },
+        { id: "renntribuene", aktion: true, dauer: 2200, klang: "jubel", fx: "konfetti", gruppe: "l_rs", name: "Renn-Tribüne", art: "renntribuene", kat: "boden", w: 480, h: 222, preis: 120 },
+        { id: "siegertreppchen", aktion: true, dauer: 900, klang: "tada", fx: "konfetti", gruppe: "l_rs", name: "Siegertreppchen", art: "siegertreppchen", kat: "boden", w: 248, h: 154, preis: 60 },
+        { id: "huetchenreihe", gruppe: "l_rs", name: "Verkehrshütchen", art: "huetchenreihe", kat: "boden", w: 164, h: 80, preis: 15 },
+        { id: "zielflaggen", gruppe: "l_rs", name: "Zielflaggen", art: "zielflaggen", kat: "boden", w: 150, h: 180, preis: 25 }
+    ];
+    // Die Spiele bekommen Figuren, Autos, Töne und Coins von hier
+    function sportSpiel(name) {
+        if (!window.MHSpiele) return;
+        auswahl = null; werkzeug(); markiere();
+        const neu = () => { zeichneZimmer(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); };
+        MHSpiele.start(name, {
+            D: () => D, speichern, klang: klang2, sfx, art: (id) => ART[id] ? ART[id]() : "", bonus: bonusCoins, figur: figurInner, ich: ichLook, leute: () => FIG_PRESETS.map(f => f[4]).filter(l => l && !l.erw && !(l.bart && l.bart !== "keine")), auto: bildAuto, fertig: neu,
+            tunen: () => bastelOeffnen(null, "v"), geschenk: (id) => { if (!KAT[id] || D.besitz.includes(id)) return false; D.besitz.push(id); return true; }
+        });
+    }
     // ---- Pizza und Torte in Arbeit ----
     const EIN_KREIS = (cx, cy, rx, ry, d) => { const l = []; for (let y = cy - ry; y <= cy + ry; y += d) for (let x = cx - rx; x <= cx + rx; x += d) if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) l.push([x, y]); return l; };
     const PIZZA_P = EIN_KREIS(60, 54, 46, 33, 11), KAESE_P = [[40, 40], [66, 34], [82, 56], [56, 64], [34, 62], [62, 48]], BELAG_P1 = [[30, 50], [44, 30], [64, 26], [84, 40], [88, 62], [70, 74], [46, 76], [58, 52]], BELAG_P2 = [[38, 40], [54, 38], [76, 32], [76, 56], [56, 66], [34, 66], [92, 52]];
@@ -3884,10 +3967,219 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             ]
         }
     });
-    STUDIO_TYPEN.push("v", "i", "p", "t", "r", "e", "z", "d", "g", "u");
+    // =====================================================================
+    //  Letzte Läden als Ablauf (27.12.2026, v285): Bubble-Tea, Blumen, Açaí, Supermarkt,
+    //  Trikot, Cap, Shake, Outfit, Schmuck, Sandburg, Schwimmring
+    // =====================================================================
+    // Bild nur dort zeigen, wo der Finger schon war
+    const freiGemalt = (P, r, inhalt) => { const id = nlId(); return P.length ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="300" height="300">${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join("")}</mask><g mask="url(#${id})">${inhalt}</g>` : ""; };
+    const gemalt = (id, l) => ST.punkte[id].map(i => l[i]);
+    const tisch = (y, f) => `<rect x="-60" y="${y}" width="260" height="60" fill="${f || "#e9c79c"}"/><path d="M-60 ${y} H200" ${S3}/>`;
+    const glanzStern = (l) => l.map(([x, y]) => stern4(x, y, 6, "#fff")).join("");
+    const BT_SCHUETTEL = [[40, 20], [40, 44], [40, 68], [40, 92], [24, 32], [56, 56], [24, 80], [56, 100]], SCHNITT5 = [[18, 92], [34, 92], [50, 92], [66, 92], [82, 92]], STRAUSS_P = [[50, 24], [34, 32], [66, 32], [42, 46], [58, 46]], PAPIER_P = EIN_KREIS(50, 84, 30, 34, 13);
+    const BOWL_P = EIN_KREIS(55, 40, 44, 12, 11), OBST_P = [[26, 36], [40, 32], [56, 30], [72, 32], [86, 37], [34, 44], [52, 45], [70, 44]], STOFF_P = EIN_KREIS(60, 62, 44, 50, 14), CAP_P = EIN_KREIS(60, 42, 40, 26, 12), NAHT_J = [[34, 112], [34, 92], [34, 72], [34, 52], [46, 40], [60, 38], [74, 40], [86, 52], [86, 72], [86, 92], [86, 112]], NAHT_C = [[20, 66], [22, 46], [32, 28], [48, 17], [62, 14], [76, 18], [90, 30], [98, 48], [100, 66]];
+    const NAHT_O = [[32, 34], [55, 24], [78, 34], [82, 60], [86, 86], [90, 112], [55, 116], [20, 112], [24, 86], [28, 60]], STEIN_P = EIN_KREIS(55, 48, 30, 30, 11), POLIER_P = EIN_KREIS(55, 50, 48, 38, 15), RING_P = EIN_KREIS(60, 50, 52, 25, 13), SAND_P = [[24, 62], [44, 60], [64, 60], [84, 60], [104, 62], [116, 78], [96, 82], [74, 82], [50, 82], [28, 82]];
+    const TEAM_NEUTRAL = "#eee7da";
+    const T_SHAKE = "🤝", T_BUEGEL = T_SVG(64, 46, `<path d="M4 38 Q6 14 34 14 H52 L60 38Z" fill="#5b8def" ${S3}/><path d="M4 38 H60" stroke="#dfe4ea" stroke-width="7" stroke-linecap="round"/><path d="M22 16 Q26 4 46 6" stroke="${K}" stroke-width="6" fill="none" stroke-linecap="round"/>`), T_SCHERE = "✂️";
+    // ---- Bubble-Tea ----
+    function bubbleArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, ohne = v[1] === "keine";
+        if (!F.kochen) return tisch(92) + `<ellipse cx="40" cy="96" rx="44" ry="8" fill="#5d6070" ${S3}/>${ST.lampe ? `<path class="mh-flamme" d="M10 104 q5 -16 10 0 q5 -18 10 0 q5 -18 10 0 q5 -18 10 0 q5 -16 10 0 q4 -12 8 0Z" fill="#f58a2e"/>` : ""}<path d="M2 40 H78 L74 88 H6Z" fill="#c4c8d2" ${S}/><path d="M-10 48 H4 M76 48 H90" ${S} stroke-width="9"/><ellipse cx="40" cy="40" rx="38" ry="12" fill="#dfe4ea" ${S}/><ellipse cx="40" cy="41" rx="31" ry="8" fill="${ohne ? "#cfeaf7" : "#9c6b4a"}"/>${ohne ? "" : [[22, 40], [34, 43], [46, 39], [56, 42], [40, 37], [28, 37], [62, 39]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="4" fill="${v[1] === "bunt" || v[1] === "jelly" ? F6[i % 5] : v[1] === "glitzer" ? "#ffcf3f" : K}"/>`).join("")}${ST.lampe ? dampf(40, 24) : ""}`;
+        const n = F.tee ? 3 : Q.tee.length, y = 110 - n * 30, voll = TEE[v[0]][1], id = nlId();
+        if (F.deckel) return tisch(104) + bildBubbletea([v[0], v[1], v[2], v[3]]).replace(F.halm ? "§" : /<path d="M48[^>]*>\s*<path d="M48[^>]*>/, "");
+        const w = ST.schritt === "schuetteln" && !F.schuetteln ? (Q.schuetteln.length % 2 ? 9 : -9) * (Q.schuetteln.length ? 1 : 0) : 0;
+        let h = tisch(104) + `<g transform="rotate(${w} 40 60)"><clipPath id="${id}"><path d="M10 12 H70 L62 110 H18Z"/></clipPath><path d="M10 12 H70 L62 110 H18Z" fill="#fff" opacity=".6"/><g clip-path="url(#${id})"><rect x="0" y="${y}" width="80" height="120" fill="${voll}"/>${n && !F.schuetteln ? `<rect x="0" y="${y}" width="80" height="14" fill="#fff" opacity=".45"/>` : ""}${F.schuetteln ? [[24, 30], [40, 26], [56, 32], [32, 38], [48, 40]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r="4" fill="#fff" opacity=".7"/>`).join("") : ""}</g>`;
+        const pn = F.perlen && !ohne ? 14 : Q.perlen.length * 4; h += Array.from({ length: ohne ? 0 : Math.min(14, pn) }, (_, i) => v[1] === "jelly" ? `<rect x="${22 + (i * 11) % 34}" y="${98 - Math.floor(i / 4) * 8}" width="7" height="7" rx="2" fill="${F6[i % 5]}" ${S3} stroke-width="1"/>` : `<circle cx="${24 + (i * 13) % 34}" cy="${102 - Math.floor(i / 4) * 7}" r="4.200" fill="${v[1] === "bunt" ? F6[i % 5] : v[1] === "glitzer" ? "#ffcf3f" : K}"/>`).join("");
+        h += `<path d="M10 12 H70 L62 110 H18Z" fill="none" ${S}/><path d="M18 22 L24 96" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></g>`;
+        if (ST.schritt === "tee" && n < 3) h += `<g transform="translate(62 -22) rotate(-28)"><path d="M0 0 H34 V34 H0Z" fill="${voll}" ${S}/><path d="M34 8 q14 2 10 18 h-10" fill="none" ${S}/><path d="M0 4 L-12 -2 L-6 10Z" fill="${voll}" ${S3}/></g>`;
+        return h;
+    }
+    // ---- Blumenstrauß ----
+    function straussArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, fc = BFARBE[v[1]][1];
+        if (!F.schneiden) return `<rect x="-3" y="-3" width="106" height="124" rx="10" fill="${HOLZL}" ${S}/>` + [18, 34, 50, 66, 82].map((x, i) => { const ab = Q.schneiden.includes(i); return `<path d="M${x} 26 V${ab ? 90 : 116}" stroke="${K}" stroke-width="6"/><path d="M${x} 26 V${ab ? 90 : 116}" stroke="#58b487" stroke-width="3"/><path d="M${x} 60 q10 -8 12 2 q-6 6 -12 -2Z" fill="#58b487" ${S3} stroke-width="1.800"/>${blume(v[0], x, i % 2 ? 26 : 18, fc)}${ab ? `<path d="M${x + 4} 100 l5 16" stroke="#58b487" stroke-width="4"/>` : `<path d="M${x - 8} 92 h16" stroke="#e0433a" stroke-width="3" stroke-dasharray="4 3"/>`}`; }).join("");
+        const da = F.binden ? STRAUSS_P : Q.binden.map(i => STRAUSS_P[i]), ganz = bildStrauss([v[0], v[1], F.dazu ? v[2] : "keine", v[3]]);
+        if (F.schleife) return ganz;
+        const stiel = da.map(([x, y]) => `<path d="M${x} ${y} L50 120" stroke="${K}" stroke-width="5"/><path d="M${x} ${y} L50 120" stroke="#58b487" stroke-width="3"/>`).join("");
+        const blatt = v[2] === "keine" ? "" : (F.dazu ? [0, 1, 2, 3] : Q.dazu).map(i => { const [x, y] = [[22, 38], [78, 38], [32, 14], [68, 14]][i]; return v[2] === "schleier" ? [[0, 0], [6, -6], [-6, -5], [2, -12]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="3" fill="#fff" ${S3} stroke-width="2"/>`).join("") : v[2] === "lavendel" ? `<path d="M${x} ${y + 24} V${y}" stroke="#58b487" stroke-width="2"/>${[0, 5, 10, 15].map(d => `<ellipse cx="${x}" cy="${y + d}" rx="3" ry="2.400" fill="#9b7ce0"/>`).join("")}` : `<ellipse cx="${x}" cy="${y}" rx="6" ry="13" fill="#58b487" ${S3} transform="rotate(${x < 50 ? -25 : 25} ${x} ${y})"/>`; }).join("");
+        const pc = PRODUKTE.s.reihen[3][1][v[3]][1], papier = `<path d="M18 52 H82 L56 124 H44Z" fill="${pc}" ${S}/><path d="M18 52 L50 76 L82 52" stroke="${K}" stroke-width="2" fill="none" opacity=".3"/>`;
+        let h = blatt + stiel + da.map(([x, y]) => blume(v[0], x, y, fc)).join("");
+        if (!F.binden) h += STRAUSS_P.filter((_, i) => !Q.binden.includes(i)).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#fff" fill-opacity=".6" stroke="#ef8fb0" stroke-width="2.500" stroke-dasharray="4 4"/>`).join("");
+        if (ST.schritt === "dazu" && !F.dazu && v[2] !== "keine") h += [[22, 38], [78, 38], [32, 14], [68, 14]].filter((_, i) => !Q.dazu.includes(i)).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#58b487" stroke-width="2.500" stroke-dasharray="4 4"/>`).join("");
+        return h + (F.papier ? papier : freiGemalt(gemalt("papier", PAPIER_P), 13, papier)) + (F.papier ? `<circle cx="50" cy="92" r="13" fill="none" stroke="#ef8fb0" stroke-width="3" stroke-dasharray="4 4"/>` : "");
+    }
+    // ---- Açaí-Bowl ----
+    function acaiArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, sorten = v[2] === "mix" ? ["banane", "erdbeere", "blaubeere", "kiwi"] : [v[2]];
+        if (!F.schneiden) return `<rect x="-4" y="6" width="118" height="78" rx="12" fill="${HOLZL}" ${S}/>${[[24, 34], [54, 34], [84, 34], [38, 62], [70, 62]].map(([x, y], i) => `<g transform="translate(${x} ${y}) scale(${Q.schneiden.includes(i) ? 1.5 : 2.300}) translate(${-x} ${-y})">${obstStueck(sorten[i % sorten.length], x, y, i)}</g>${Q.schneiden.includes(i) ? `<g transform="translate(${x + 12} ${y + 6}) scale(1.4) translate(${-x} ${-y})">${obstStueck(sorten[i % sorten.length], x, y, i + 1)}</g>` : `<path d="M${x} ${y - 17} V${y + 17}" stroke="#e0433a" stroke-width="3" stroke-dasharray="4 4"/>`}`).join("")}`;
+        if (!F.mixen) return tisch(78) + `<rect x="24" y="66" width="62" height="24" rx="8" fill="#9b59b6" ${S}/><circle cx="55" cy="78" r="6" fill="#fff" ${S3}/><g class="${ST.lampe ? "st-ruettel" : ""}"><path d="M26 2 H84 L76 66 H34Z" fill="#e6f4fb" ${S}/><path d="M30 26 H80 L75 63 H35Z" fill="${BASIS[v[1]][1]}"/>${ST.lampe ? `<path d="M38 40 q16 10 34 0 M40 52 q14 8 30 0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>` : [[42, 34], [56, 30], [68, 36], [50, 46]].map(([x, y], i) => obstStueck(sorten[i % sorten.length], x, y, i)).join("")}<rect x="22" y="-6" width="66" height="11" rx="5" fill="#5d6070" ${S3}/></g>`;
+        const leer = `<path d="M6 40 Q8 78 55 80 Q102 78 104 40Z" fill="${{ kokos: "#8a5530", weiss: "#fffaf0", rosa: "#f6aec7" }[v[0]]}" ${S}/><ellipse cx="55" cy="40" rx="49" ry="15" fill="${{ kokos: "#f6ead7", weiss: "#e9e2d6", rosa: "#e08cab" }[v[0]]}" ${S}/>`, basis = `<ellipse cx="55" cy="40" rx="47" ry="13.500" fill="${BASIS[v[1]][1]}"/>`;
+        if (!F.fuellen) return leer + freiGemalt(gemalt("fuellen", BOWL_P), 12, basis);
+        if (!F.obst) return leer + basis + Q.obst.map(i => obstStueck(sorten[i % sorten.length], OBST_P[i][0], OBST_P[i][1], i)).join("") + OBST_P.filter((_, i) => !Q.obst.includes(i)).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>`).join("");
+        return bildAcai([v[0], v[1], v[2], "keine"]) + (v[3] === "keine" ? "" : F.topping ? bildAcai(v) : freiGemalt(gemalt("topping", BOWL_P), 11, bildAcai(v)));
+    }
+    // ---- Supermarkt: einpacken und scannen ----
+    const KORB_TEILE = [["obst", 1], ["gemuese", 4], ["trinken", 2], ["dazu", 3]];
+    function korbArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, t = v.map((x, i) => { const k = KORB_TEILE.find(q => q[1] === i); return !k || F[k[0]] ? x : "keine"; });
+        const b = bildKorb(t); if (!F.dazu || ST.schritt !== "scannen" && !F.scannen) {
+            const k = KORB_TEILE.find(q => q[0] === ST.schritt); if (!k || F[k[0]] || v[k[1]] === "keine") return b;
+            const nur = ["rot", "keine", "keine", "keine", "keine"], L = bildKorb(nur); nur[k[1]] = v[k[1]];
+            // nur das Teil selbst: alles weg, was auch im leeren Korb steckt
+            const T = bildKorb(nur); let p0 = 0, p1 = 0; while (p0 < L.length && L[p0] === T[p0]) p0++; while (p1 < L.length - p0 && L[L.length - 1 - p1] === T[T.length - 1 - p1]) p1++;
+            const c0 = T.lastIndexOf("<", p0), teil = T.slice(T[p0] === "<" ? p0 : c0, T.length - p1);
+            return b + `<g class="mh-hopsleicht"><circle cx="60" cy="-12" r="33" fill="#fff" ${S}/><svg x="32" y="-40" width="56" height="56" viewBox="${{ obst: "14 14 92 62", gemuese: "14 14 92 62", trinken: "52 -4 56 74", dazu: "14 6 60 66" }[k[0]]}">${teil}</svg><path d="M60 26 l-8 -6 h16Z" fill="${K}"/></g>`;
+        }
+        const n = F.scannen ? 5 : Q.scannen.length;
+        return `<g transform="translate(8 12) scale(.78)">${b}</g>` + `<rect x="-16" y="96" width="152" height="20" rx="6" fill="#5d6070" ${S}/>${SCAN_P.map(([x], i) => `<rect x="${x - 9}" y="99" width="18" height="13" rx="2" fill="${i < n ? "#a5dc9a" : "#fff"}" ${S3} stroke-width="1.800"/><path d="M${x - 6} 102 v7 M${x - 3} 102 v7 M${x} 102 v7 M${x + 4} 102 v7" stroke="${K}" stroke-width="1.600"/>`).join("")}<rect x="96" y="${-26}" width="34" height="${18 + n * 15}" fill="#fff" ${S3}/>${Array.from({ length: n }, (_, i) => `<path d="M101 ${-12 + i * 15} H116 M120 ${-12 + i * 15} H125" stroke="#83869a" stroke-width="3"/>`).join("")}`;
+    }
+    const SCAN_P = [[0, 105], [30, 105], [60, 105], [90, 105], [120, 105]];
+    // ---- Trikot ----
+    function trikotArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, d = TRIKOTFORM[v[0]] || TRIKOTFORM.fussball;
+        if (!F.naehen) return `<rect x="-14" y="-10" width="148" height="140" rx="10" fill="#dbeaf7" ${S3}/><path d="${d}" fill="${TEAM_NEUTRAL}" ${S}/><path d="${d}" transform="translate(6 6) scale(.9)" fill="none" stroke="#c3a98f" stroke-width="2.500" stroke-dasharray="6 5"/>` + Q.naehen.map(i => { const [x, y] = NAHT_J[i]; return `<path d="M${x - 5} ${y - 4} L${x + 5} ${y + 4} M${x + 5} ${y - 4} L${x - 5} ${y + 4}" stroke="#e0433a" stroke-width="3" stroke-linecap="round"/>`; }).join("");
+        const nr = v[3], weiss = `<path d="${d}" fill="${TEAM_NEUTRAL}" ${S}/>`, uni = bildTrikot([v[0], v[1], "uni", ""]);
+        if (!F.farbe) return weiss + freiGemalt(gemalt("farbe", STOFF_P), 16, uni);
+        if (!F.muster) return uni; if (!F.nummer) return bildTrikot([v[0], v[1], v[2], ""]) + `<circle cx="60" cy="70" r="24" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/>`;
+        return bildTrikot(v) + (F.buegeln ? glanzStern([[20, 20], [100, 60], [40, 100]]) : STOFF_P.map(([x, y], i) => Q.buegeln.includes(i) || i % 2 ? "" : `<path d="M${x - 8} ${y} q4 -6 8 0 t8 0" stroke="${K}" stroke-opacity=".45" stroke-width="2.500" fill="none"/>`).join(""));
+    }
+    // ---- Cap ----
+    function capArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, roh = (sch) => bildCap([v[0], "weiss", sch || "weiss", "keine"]);
+        if (!F.naehen) return roh() + (ST.schritt === "form" ? "" : NAHT_C.map(([x, y], i) => Q.naehen.includes(i) ? `<path d="M${x - 4} ${y - 4} L${x + 4} ${y + 4} M${x + 4} ${y - 4} L${x - 4} ${y + 4}" stroke="#e0433a" stroke-width="2.800" stroke-linecap="round"/>` : `<circle cx="${x}" cy="${y}" r="3" fill="#ef8fb0"/>`).join(""));
+        const kopf = bildCap([v[0], v[1], "weiss", "keine"]); if (!F.farbe) return roh() + freiGemalt(gemalt("farbe", CAP_P), 14, kopf);
+        if (!F.schirm) return kopf; const ganz = bildCap([v[0], v[1], v[2], "keine"]);
+        const x = v[0] === "rueck" ? 35 : 46, y = v[0] === "rueck" ? 42 : 40;
+        return F.symbol ? bildCap(v) : ganz + (v[3] === "keine" ? "" : Q.symbol.length ? `<g opacity="${.25 + Q.symbol.length * .22}">${bildCap(v)}</g>` : `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#ffcf3f" stroke-width="3" stroke-dasharray="4 4"/>`);
+    }
+    // ---- Fitness-Shake ----
+    const SHAKE_P = [[40, 24], [40, 44], [40, 64], [40, 84], [40, 100], [26, 34], [54, 54], [26, 74], [54, 94]];
+    function shakeArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, c = SHAKESORTE[v[1]][1];
+        if (F.schuetteln) return bildShake([v[0], v[1], F.dazu ? v[2] : "keine"]);
+        const m = F.milch, n = F.pulver ? 3 : Q.pulver.length, w = Q.schuetteln.length ? (Q.schuetteln.length % 2 ? 14 : -14) : 0, id = nlId();
+        return tisch(108, "#dfe4ea") + `<g transform="rotate(${w} 40 66)"><clipPath id="${id}"><rect x="16" y="22" width="48" height="84" rx="9"/></clipPath><rect x="16" y="22" width="48" height="84" rx="9" fill="#eef6fb"/><g clip-path="url(#${id})">${m ? `<rect x="0" y="44" width="80" height="80" fill="${n > 2 && Q.schuetteln.length > 4 ? c : "#fffdf6"}"/>` : ""}${Array.from({ length: n * 5 }, (_, i) => `<circle cx="${22 + (i * 17) % 38}" cy="${(m ? 46 : 100) + (i * 7) % 12}" r="5" fill="${c}"/>`).join("")}</g><rect x="16" y="22" width="48" height="84" rx="9" fill="none" ${S}/>${[44, 60, 76].map(y => `<path d="M18 ${y} H28" stroke="#83869a" stroke-width="2.500"/>`).join("")}${F.pulver ? `<rect x="12" y="6" width="56" height="20" rx="6" fill="#4a4d5a" ${S}/><rect x="46" y="-6" width="12" height="13" rx="3" fill="#83869a" ${S3}/>` : ""}</g>` + (m && !F.pulver ? `<g transform="translate(74 6) rotate(24)"><rect x="0" y="-5" width="34" height="9" rx="4" fill="#83869a" ${S3}/><path d="M-20 -8 H2 V8 H-20Z" fill="${c}" ${S3}/></g>` : !m ? `<g transform="translate(72 -8) rotate(-32)"><path d="M0 10 L5 0 H21 L26 10 V44 H0Z" fill="#fffdf6" ${S}/><path d="M0 24 H26 V36 H0Z" fill="#7db4f5"/></g>` : "");
+    }
+    // ---- Outfit ----
+    function outfitArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, P = KLEID_FORM[v[0]] || KLEID_FORM.kleid;
+        if (!F.schneiden) return `<rect x="-8" y="0" width="126" height="126" rx="8" fill="#f7e6ef" ${S}/><path d="${P}" fill="#fff" stroke="#c98bb0" stroke-width="3" stroke-dasharray="7 5"/>` + Q.schneiden.map(i => `<circle cx="${NAHT_O[i][0]}" cy="${NAHT_O[i][1]}" r="4" fill="#ef6fa8"/>`).join("");
+        const weiss = bildOutfit([v[0], "§", "uni", "keine"]).replace(/fill="(undefined|#[0-9a-f]{6})"\/>/, `fill="${TEAM_NEUTRAL}"/>`), uni = bildOutfit([v[0], v[1], "uni", "keine"]);
+        if (!F.farbe) return `<path d="${P}" fill="${TEAM_NEUTRAL}" ${S}/>` + freiGemalt(gemalt("farbe", STOFF_P), 16, uni);
+        if (!F.naehen) return uni + NAHT_O.map(([x, y], i) => Q.naehen.includes(i) ? `<path d="M${x - 5} ${y - 3} L${x + 5} ${y + 3}" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>` : `<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="#ef6fa8" stroke-width="2"/>`).join("");
+        if (!F.muster) return uni; return bildOutfit([v[0], v[1], v[2], F.extra ? v[3] : "keine"]);
+    }
+    // ---- Schmuck ----
+    const FASSUNG = { kette: [[55, 72, 14]], armband: [[34, 72, 9], [55, 78, 11], [76, 72, 9]], krone: [[55, 22, 9], [30, 83, 7], [80, 83, 7]] };
+    function schmuckArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, M = METALL[v[2]][1];
+        if (!F.schmelzen) return tisch(76, "#8a909c") + `<path d="M18 26 H92 L82 78 H28Z" fill="#5d6070" ${S}/><ellipse cx="55" cy="26" rx="37" ry="11" fill="#83869a" ${S}/><ellipse cx="55" cy="27" rx="29" ry="7" fill="${M}"/>${ST.lampe ? dampf(55, 10) + `<path class="mh-flamme" d="M24 90 q6 -16 12 0 q6 -18 12 0 q6 -18 12 0 q6 -18 12 0 q6 -16 12 0Z" fill="#f58a2e" ${S3}/>` : [[42, 24], [58, 22], [66, 28]].map(([x, y]) => `<rect x="${x - 6}" y="${y - 5}" width="13" height="8" rx="2" fill="${M}" ${S3} stroke-width="2"/>`).join("")}`;
+        if (!F.schleifen) { const t = Q.schleifen.length / STEIN_P.length; return `<circle cx="55" cy="48" r="46" fill="#dfe4ea" ${S}/><circle cx="55" cy="48" r="38" fill="none" stroke="#c4c8d2" stroke-width="3" stroke-dasharray="6 6"/>${t < 1 ? `<path d="M26 40 L38 18 L62 14 L84 30 L86 58 L68 80 L40 78 L24 60Z" fill="${STEIN[v[1]][1]}" ${S}/><path d="M36 34 l8 8 M62 26 l-4 12 M70 58 l-10 -4 M42 64 l8 -8" stroke="${K}" stroke-opacity=".35" stroke-width="3"/>` + `<g opacity="${t.toFixed(2)}">${edel(55, 48, 32, v[1])}</g>` : ""}`; }
+        const st = v[1], leer = bildSchmuck([v[0], st, v[2]]), fas = FASSUNG[v[0]];
+        if (!F.fassen) return `<g opacity="1">${leer}</g>` + fas.filter((_, i) => !Q.fassen.includes(i)).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 2}" fill="#fff" ${S3}/><circle cx="${x}" cy="${y}" r="${r - 3}" fill="none" stroke="#ef6fa8" stroke-width="2.500" stroke-dasharray="3 3"/>`).join("");
+        return leer + (F.polieren ? glanzStern([[16, 20], [94, 30], [78, 90]]) : POLIER_P.map(([x, y], i) => Q.polieren.includes(i) ? "" : `<circle cx="${x}" cy="${y}" r="7" fill="#83869a" opacity=".28"/>`).join(""));
+    }
+    // ---- Sandburg ----
+    function burgArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, sand = "#f0cf8a", dk = "#d9b06a", grund = `<path d="M-30 96 Q70 84 170 96 V130 H-30Z" fill="${dk}" ${S3}/>`;
+        if (!F.eimer) { const n = Q.eimer.length; return grund + `<path d="M42 28 H98 L90 92 H50Z" fill="#5b8def" ${S}/><path d="M42 30 Q70 -8 98 30" stroke="${K}" stroke-width="4" fill="none"/>${n ? `<path d="M${44 + (3 - n) * 2} ${82 - n * 18} Q70 ${72 - n * 20} ${96 - (3 - n) * 2} ${82 - n * 18} L90 90 H50Z" fill="${sand}" ${S3}/>` : ""}<g transform="translate(116 34) rotate(24)"><path d="M0 0 V46" stroke="#8a5a34" stroke-width="7" stroke-linecap="round"/><path d="M-13 44 H13 V62 Q0 78 -13 62Z" fill="#e66a6a" ${S3}/></g>`; }
+        const n = +v[0] || 1, xs = n === 1 ? [70] : n === 2 ? [32, 108] : [26, 70, 114];
+        if (!F.mauer) return grund + `<path d="M18 96 Q16 60 40 58 Q70 50 100 58 Q124 60 122 96Z" fill="${dk}" ${S}/>` + freiGemalt(gemalt("mauer", SAND_P), 16, `<rect x="20" y="56" width="100" height="40" fill="${sand}" ${S}/>${[30, 50, 70, 90, 110].map(x => `<rect x="${x - 6}" y="48" width="10" height="10" fill="${sand}" ${S3}/>`).join("")}<path d="M62 96 V78 Q70 68 78 78 V96Z" fill="${dk}" ${S3}/>`);
+        const ganz = bildSandburg([v[0], v[1], F.deko ? v[2] : "keine"]);
+        if (F.tuerme) return (F.graben ? `<path d="M-30 100 Q70 90 170 100 V130 H-30Z" fill="#7cc8f5" ${S3}/><path d="M-10 112 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>` : grund) + ganz;
+        const cid = nlId(), da = Q.tuerme.length; return grund + `<clipPath id="${cid}"><rect x="-30" y="46" width="200" height="90"/>${TURM_P().filter((_, i) => i < da).map(([x]) => `<rect x="${x - 20}" y="-40" width="40" height="110"/>`).join("")}</clipPath><g clip-path="url(#${cid})">${ganz}</g>` + TURM_P().filter((_, i) => i >= da).map(([x]) => `<rect x="${x - 14}" y="10" width="28" height="38" rx="4" fill="none" stroke="${dk}" stroke-width="3" stroke-dasharray="5 5"/>`).join("");
+    }
+    const TURM_P = () => { const n = +(ST && ST.v[0]) || 1; return (n === 1 ? [70] : n === 2 ? [32, 108] : [26, 70, 114]).map(x => [x, 36]); };
+    // ---- Schwimmring ----
+    function ringArbeit() {
+        const Q = ST.punkte, v = ST.v, F = ST.fertig, n = F.pumpen ? 5 : Q.pumpen.length, g = .45 + n * .11, wasser = `<path d="M-30 58 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V140 H-30Z" fill="#7cc8f5" ${S3}/>`;
+        const weiss = `<ellipse cx="60" cy="50" rx="54" ry="26" fill="${TEAM_NEUTRAL}" ${S}/><ellipse cx="60" cy="48" rx="24" ry="10" fill="#9fd8f7" ${S3}/>`;
+        if (!F.pumpen) return tisch(76, "#f0cf8a") + `<g transform="translate(60 ${50 + (5 - n) * 4}) scale(${(.75 + n * .05).toFixed(2)} ${g.toFixed(2)}) translate(-60 -50)">${weiss}${n < 3 ? `<path d="M20 46 q8 8 14 0 M84 58 q8 -8 14 0" stroke="${K}" stroke-opacity=".4" stroke-width="3" fill="none"/>` : ""}</g><g transform="translate(112 ${66 - (n % 2) * 8})"><rect x="-10" y="-4" width="20" height="34" rx="4" fill="#e66a6a" ${S3}/><path d="M0 -4 V-22 M-13 -22 H13" stroke="${K}" stroke-width="6" stroke-linecap="round"/></g>`;
+        const uni = bildRing([v[0], "uni", "keine"]);
+        if (!F.farbe) return weiss + freiGemalt(gemalt("farbe", RING_P), 15, uni);
+        const b = bildRing([v[0], F.muster ? v[1] : "uni", F.tier ? v[2] : "keine"]);
+        return F.testen || ST.lampe ? `<g class="mh-hopsleicht">${b}</g>${wasser}` : b;
+    }
+    const A_ = (id, icon, name, art, tipp, fertig, o) => Object.assign({ id, icon, name, art, tipp, fertig, ton: "ploppEins" }, o);
+    Object.assign(STUDIO, {
+        b: { vb: () => !ST.fertig.kochen ? [-26, -10, 132, 124] : [-26, -36, 140, 156], schritte: [
+            A_("kochen", "🫧", "Perlen", "lampe", "Welche Perlen? Dann kochen, bis sie weich sind!", "Weich und glänzend! ⚫", { cls: "warm", ms: 2000, ton: "blubb", reihen: [1], knopf: () => ST.v[1] === "keine" ? "💧 Wasser aufkochen" : "🔥 Perlen kochen", pflicht: "Koch erst die Perlen! 🫧" }),
+            A_("perlen", "⚫", "Einfüllen", "stueck", "Tippe auf den Becher: Perlen hinein!", "Plopp, plopp, plopp! 🧋", { p: [[40, 90], [40, 90], [40, 90], [40, 90]], r: 90, nach: "kochen", reihen: [1], ohne: "keine", sagt: ["Plopp!", "Plopp, plopp!", "Noch mehr!"], pflicht: "Füll noch die Perlen ein! ⚫" }),
+            A_("tee", "🍵", "Tee", "stueck", "Sorte aussuchen und dreimal eingießen!", "Voll bis oben! 🍵", { p: [[40, 60], [40, 60], [40, 60]], r: 90, nach: "perlen", reihen: [0], sagt: ["Gluck!", "Gluck, gluck!"], ton: "plitsch", pflicht: "Da fehlt noch der Tee! 🍵" }),
+            A_("schuetteln", "🤝", "Schütteln", "rub", "Schüttle den Becher mit dem Finger rauf und runter!", "Schön schaumig! 🫧", { p: BT_SCHUETTEL, r: 16, nach: "tee", tool: T_SHAKE, ton: "rascheln", pflicht: "Schüttel noch den Becher! 🤝" }),
+            A_("deckel", "🎩", "Oben drauf", "stueck", "Aussuchen und oben auf den Becher tippen!", "Sieht das lecker aus! 😍", { p: [[40, 20]], r: 90, nach: "schuetteln", reihen: [2], pflicht: "Was kommt oben drauf? 🎩" }),
+            A_("halm", "🥤", "Strohhalm", "stueck", "Farbe aussuchen, dann: Plopp!", "Plopp! Fertig ist der Bubble-Tea! 🧋", { p: [[40, 20]], r: 90, nach: "deckel", reihen: [3], ton: "herz", pflicht: "Es fehlt noch der Strohhalm! 🥤" })] },
+        s: { vb: () => !ST.fertig.schneiden ? [-8, -8, 116, 134] : [-10, -14, 120, 146], schritte: [
+            A_("blumen", "🌹", "Blumen", "wahl", "Welche Blumen sollen es sein?", "", { reihen: [0, 1] }),
+            A_("schneiden", "✂️", "Schneiden", "stueck", "Tippe auf die roten Linien und schneide die Stiele!", "Alle gleich lang! ✂️", { p: SCHNITT5, r: 14, sagt: ["Schnipp!", "Schnapp!", "Schnipp!", "Schnapp!"], pflicht: "Schneide erst die Stiele! ✂️" }),
+            A_("binden", "💐", "Binden", "stueck", "Steck die Blumen auf ihre Plätze!", "Das wird ein schöner Strauß! 💐", { p: STRAUSS_P, r: 14, nach: "schneiden", pflicht: "Bind erst den Strauß! 💐" }),
+            A_("dazu", "🌿", "Dazu", "stueck", "Aussuchen und in die Lücken tippen!", "Richtig üppig! 🌿", { p: [[22, 38], [78, 38], [32, 14], [68, 14]], r: 16, nach: "binden", reihen: [2], ohne: "keine", pflicht: "Steck noch etwas dazu – oder nimm „Ohne“!" }),
+            A_("papier", "🎁", "Papier", "malen", "Wickel das Papier mit dem Finger herum!", "Hübsch verpackt! 🎁", { p: PAPIER_P, r: 13, nach: "dazu", reihen: [3], tool: "✋", ton: "rascheln", pflicht: "Der Strauß braucht noch Papier! 🎁" }),
+            A_("schleife", "🎀", "Schleife", "stueck", "Tippe auf den Kreis und bind eine Schleife!", "Wunderschön! 🎀", { p: [[50, 92]], r: 26, nach: "papier", pflicht: "Es fehlt noch die Schleife! 🎀" })] },
+        a: { vb: () => !ST.fertig.schneiden ? [-10, 0, 130, 92] : !ST.fertig.mixen ? [-18, -18, 146, 116] : [-6, 10, 122, 82], schritte: [
+            A_("schneiden", "🔪", "Schneiden", "stueck", "Obst aussuchen und auf die roten Linien tippen!", "Alles klein geschnitten! 🍓", { p: [[24, 34], [54, 34], [84, 34], [38, 62], [70, 62]], r: 17, reihen: [2], sagt: ["Schnipp!", "Zack!", "Schnipp!", "Zack!"], pflicht: "Schneide erst das Obst! 🔪" }),
+            A_("mixen", "🌀", "Mixen", "lampe", "Welche Basis? Dann ab in den Mixer!", "Cremig wie Eis! 🫐", { cls: "misch", ms: 2000, ton: "mixer", nach: "schneiden", reihen: [1], knopf: "🌀 Mixer an", pflicht: "Mix noch die Basis! 🌀" }),
+            A_("fuellen", "🥣", "Einfüllen", "malen", "Schale aussuchen und mit dem Finger füllen!", "Glatt gestrichen! 🥣", { p: BOWL_P, r: 11, nach: "mixen", reihen: [0], tool: "🥄", pflicht: "Füll noch die Schale! 🥣" }),
+            A_("obst", "🍓", "Obst", "stueck", "Leg das Obst auf die Kreise!", "Kunterbunt! 🍓", { p: OBST_P, r: 11, nach: "fuellen", pflicht: "Leg noch das Obst darauf! 🍓" }),
+            A_("topping", "🥥", "Topping", "malen", "Topping aussuchen und darüberstreuen!", "Knusprig! 😋", { p: BOWL_P, r: 11, nach: "obst", reihen: [3], ohne: "keine", tool: T_STREUER, ton: "spray", pflicht: "Streu noch das Topping darauf – oder nimm „Ohne“!" })] },
+        k: { vb: [-20, -50, 160, 170], schritte: [
+            A_("korb", "🧺", "Korb", "wahl", "Nimm dir einen Korb!", "", { reihen: [0] }),
+            A_("obst", "🍎", "Obst", "stueck", "Aussuchen und in den Korb tippen!", "Frisch und lecker! 🍎", { p: [[60, 60]], r: 150, reihen: [1], ohne: "keine", pflicht: "Leg noch Obst hinein – oder nimm „Keins“!" }),
+            A_("gemuese", "🥕", "Gemüse", "stueck", "Aussuchen und in den Korb tippen!", "Schön knackig! 🥕", { p: [[60, 60]], r: 150, nach: "obst", reihen: [4], ohne: "keine", pflicht: "Leg noch Gemüse hinein – oder nimm „Keins“!" }),
+            A_("trinken", "🥛", "Getränk", "stueck", "Aussuchen und in den Korb tippen!", "Das steht sicher! 🥛", { p: [[60, 60]], r: 150, nach: "gemuese", reihen: [2], ohne: "keine", pflicht: "Nimm noch ein Getränk – oder „Keins“!" }),
+            A_("dazu", "🍞", "Dazu", "stueck", "Und noch etwas dazu?", "Der Korb ist voll! 🧺", { p: [[60, 60]], r: 150, nach: "trinken", reihen: [3], ohne: "keine", pflicht: "Nimm noch etwas dazu – oder „Nichts“!" }),
+            A_("scannen", "🧾", "Kasse", "stueck", "Tippe alle Strichcodes an: Piep!", "Alles gescannt. Hier ist der Bon! 🧾", { p: SCAN_P, r: 17, nach: "dazu", sagt: ["Piep!", "Piep, piep!", "Piep!", "Noch einer!"], ton: "klong", pflicht: "An der Kasse muss noch alles gescannt werden! 🧾" })] },
+        j: { vb: [-18, -12, 156, 144], schritte: [
+            A_("form", "🏅", "Sportart", "wahl", "Für welchen Sport?", "", { reihen: [0] }),
+            A_("naehen", "🪡", "Nähen", "rub", "Fahr mit dem Finger an der Naht entlang!", "Hält bombenfest! 🪡", { p: NAHT_J, r: 15, tool: T_NADEL, ton: "rascheln", pflicht: "Näh erst das Trikot! 🪡" }),
+            A_("farbe", "🎨", "Farbe", "malen", "Vereinsfarbe aussuchen und aufsprühen!", "Was für eine Farbe! 🎨", { p: STOFF_P, r: 15, nach: "naehen", reihen: [1], tool: T_DOSE, ton: "spray", pflicht: "Da fehlt noch Farbe! 🎨" }),
+            A_("muster", "✨", "Muster", "lampe", "Muster aussuchen und drucken!", "Perfekt gedruckt! ✨", { cls: "warm", ms: 1500, nach: "farbe", reihen: [2], knopf: "🖨️ Muster drucken", pflicht: "Druck noch das Muster! ✨" }),
+            A_("nummer", "🔢", "Nummer", "stueck", "Nummer aussuchen und auf das Trikot tippen!", "Deine Nummer sitzt! 🔢", { p: [[60, 70]], r: 60, nach: "muster", reihen: [3], ton: "herz", pflicht: "Es fehlt noch die Nummer! 🔢" }),
+            A_("buegeln", "♨️", "Bügeln", "rub", "Bügel alle Falten glatt!", "Bereit fürs Spiel! ⚽", { p: STOFF_P, r: 17, nach: "nummer", tool: T_BUEGEL, ton: "wind", pflicht: "Da sind noch Falten! ♨️" })] },
+        c: { vb: [-14, -8, 152, 100], schritte: [
+            A_("form", "🧢", "Form", "wahl", "Welche Cap soll es werden?", "", { reihen: [0] }),
+            A_("naehen", "🪡", "Nähen", "rub", "Fahr die Naht mit dem Finger nach!", "Super genäht! 🪡", { p: NAHT_C, r: 13, tool: T_NADEL, ton: "rascheln", pflicht: "Näh erst die Cap! 🪡" }),
+            A_("farbe", "🎨", "Farbe", "malen", "Farbe aussuchen und aufsprühen!", "Richtig cool! 😎", { p: CAP_P, r: 13, nach: "naehen", reihen: [1], tool: T_DOSE, ton: "spray", pflicht: "Da fehlt noch Farbe! 🎨" }),
+            A_("schirm", "🟦", "Schirm", "stueck", "Farbe für den Schirm aussuchen und antippen!", "Passt perfekt! 👌", { p: [[92, 66]], r: 90, nach: "farbe", reihen: [2], pflicht: "Der Schirm braucht noch Farbe! 🟦" }),
+            A_("symbol", "⭐", "Sticken", "stueck", "Symbol aussuchen und dreimal tippen!", "Das ist deine Cap! 🧢", { p: [[46, 40], [46, 40], [46, 40]], r: 80, nach: "schirm", reihen: [3], ohne: "keine", ton: "rascheln", sagt: ["Stich, stich!", "Gleich fertig!"], pflicht: "Stick noch ein Symbol darauf – oder nimm „Ohne“!" })] },
+        q: { vb: [-26, -34, 146, 154], schritte: [
+            A_("milch", "🥛", "Milch", "stueck", "Tippe und gieß Milch in den Becher!", "Kalt und frisch! 🥛", { p: [[40, 60]], r: 100, ton: "plitsch", pflicht: "Da fehlt noch die Milch! 🥛" }),
+            A_("pulver", "🥄", "Sorte", "stueck", "Sorte aussuchen und drei Löffel hinein!", "Drei Löffel – perfekt! 🥄", { p: [[40, 60], [40, 60], [40, 60]], r: 100, nach: "milch", reihen: [1], sagt: ["Eins!", "Zwei!"], pflicht: "Es fehlt noch das Pulver! 🥄" }),
+            A_("schuetteln", "💪", "Schütteln", "rub", "Deckel drauf! Jetzt kräftig rauf und runter schütteln!", "Was für Muskeln! 💪", { p: SHAKE_P, r: 15, nach: "pulver", tool: "💪", ton: "rascheln", pflicht: "Schüttel noch den Shake! 💪" }),
+            A_("becher", "🥤", "Becher", "wahl", "Worin soll der Shake sein?", "", { nach: "schuetteln", reihen: [0] }),
+            A_("dazu", "🍌", "Dazu", "stueck", "Aussuchen und daneben tippen!", "Volle Kraft! ⚡", { p: [[50, 80]], r: 120, nach: "schuetteln", reihen: [2], ohne: "keine", pflicht: "Leg noch etwas dazu – oder nimm „Nichts“!" })] },
+        o: { vb: [-16, -8, 142, 140], schritte: [
+            A_("form", "👗", "Teil", "wahl", "Was wollen wir nähen?", "", { reihen: [0] }),
+            A_("schneiden", "✂️", "Schneiden", "rub", "Schneide mit dem Finger an der Linie entlang!", "Sauber ausgeschnitten! ✂️", { p: NAHT_O, r: 15, tool: T_SCHERE, ton: "rascheln", pflicht: "Schneide erst den Stoff! ✂️" }),
+            A_("farbe", "🎨", "Färben", "malen", "Farbe aussuchen und den Stoff färben!", "Was für eine Farbe! 🎨", { p: STOFF_P, r: 15, nach: "schneiden", reihen: [1], tool: "🖌️", pflicht: "Färb noch den Stoff! 🎨" }),
+            A_("naehen", "🪡", "Nähen", "rub", "Näh mit dem Finger rundherum!", "Fest vernäht! 🧵", { p: NAHT_O, r: 14, nach: "farbe", tool: T_NADEL, ton: "rascheln", pflicht: "Näh noch die Kanten! 🪡" }),
+            A_("muster", "🌸", "Muster", "lampe", "Muster aussuchen und drucken!", "Traumhaft! 🌸", { cls: "warm", ms: 1500, nach: "naehen", reihen: [2], knopf: "🖨️ Muster drucken", pflicht: "Druck noch das Muster! 🌸" }),
+            A_("extra", "🎀", "Extra", "stueck", "Aussuchen und auf das Kleidungsstück tippen!", "Bereit für den Laufsteg! 💃", { p: [[55, 60]], r: 100, nach: "muster", reihen: [3], ohne: "keine", pflicht: "Noch ein Extra – oder nimm „Ohne“!" })] },
+        x: { vb: [-8, -8, 126, 112], schritte: [
+            A_("schmelzen", "🔥", "Schmelzen", "lampe", "Metall aussuchen und schmelzen!", "Flüssig wie Honig! 🔥", { cls: "ofen", ms: 2000, ton: "brutzeln", reihen: [2], knopf: "🔥 Ofen an", pflicht: "Schmilz erst das Metall! 🔥" }),
+            A_("schleifen", "💎", "Schleifen", "rub", "Stein aussuchen und mit dem Finger rund schleifen!", "Wie der funkelt! 💎", { p: STEIN_P, r: 13, nach: "schmelzen", reihen: [1], tool: "🪨", ton: "feile", pflicht: "Schleif noch den Stein! 💎" }),
+            A_("form", "💍", "Form", "wahl", "Was soll es werden?", "", { nach: "schleifen", reihen: [0] }),
+            A_("fassen", "📍", "Einsetzen", "stueck", "Setz die Steine in die Fassung!", "Sitzt perfekt! 📍", { p: () => FASSUNG[ST.v[0]].map(([x, y]) => [x, y]), r: 24, nach: "schleifen", ton: "klong", pflicht: "Setz noch die Steine ein! 📍" }),
+            A_("polieren", "✨", "Polieren", "rub", "Polier alles blitzblank!", "Glitzer, glitzer! ✨", { p: POLIER_P, r: 15, nach: "fassen", tool: "🧽", ton: "feile", pflicht: "Polier noch den Schmuck! ✨" })] },
+        y: { vb: [-20, -38, 180, 160], schritte: [
+            A_("eimer", "🪣", "Eimer", "stueck", "Schaufel dreimal Sand in den Eimer!", "Der Eimer ist voll! 🪣", { p: [[70, 50], [70, 50], [70, 50]], r: 120, sagt: ["Schipp!", "Schipp, schipp!"], ton: "rascheln", pflicht: "Schaufel erst Sand! 🪣" }),
+            A_("mauer", "🧱", "Mauer", "rub", "Klopf den Sand mit dem Finger fest!", "Eine stabile Mauer! 🧱", { p: SAND_P, r: 16, nach: "eimer", tool: "✋", ton: "rascheln", pflicht: "Bau erst die Mauer! 🧱" }),
+            A_("tuerme", "🏰", "Türme", "stueck", "Wie viele Türme? Tippe sie an!", "Was für eine Burg! 🏰", { p: TURM_P, r: 34, nach: "mauer", reihen: [0, 1], sagt: ["Plumps! Ein Turm!", "Noch einer!"], pflicht: "Es fehlen noch Türme! 🏰" }),
+            A_("graben", "🌊", "Graben", "lampe", "Lass Wasser in den Burggraben laufen!", "Platsch! Jetzt kommt keiner rein. 🌊", { cls: "misch", ms: 1300, ton: "wasser", nach: "tuerme", knopf: "🌊 Wasser marsch!" }),
+            A_("deko", "🐚", "Deko", "stueck", "Aussuchen und auf die Burg tippen!", "Die schönste Burg am Strand! 🐚", { p: [[70, 60]], r: 120, nach: "tuerme", reihen: [2], ohne: "keine", pflicht: "Noch Deko – oder nimm „Ohne“!" })] },
+        w: { vb: [-14, -26, 152, 130], schritte: [
+            A_("pumpen", "💨", "Pumpen", "stueck", "Pump den Ring mit fünf Tipps auf!", "Prall und rund! 💨", { p: [[60, 50], [60, 50], [60, 50], [60, 50], [60, 50]], r: 120, sagt: ["Pffft!", "Pffft, pffft!", "Weiter so!", "Gleich ist er voll!"], ton: "wind", pflicht: "Pump erst den Ring auf! 💨" }),
+            A_("farbe", "🎨", "Farbe", "malen", "Farbe aussuchen und anmalen!", "Schön bunt! 🎨", { p: RING_P, r: 14, nach: "pumpen", reihen: [0], tool: "🖌️", pflicht: "Mal den Ring noch an! 🎨" }),
+            A_("muster", "✨", "Muster", "wahl", "Welches Muster?", "", { nach: "farbe", reihen: [1] }),
+            A_("tier", "🦆", "Tier", "stueck", "Tier aussuchen und auf den Ring tippen!", "Wie süß! 🦆", { p: [[60, 40]], r: 120, nach: "farbe", reihen: [2], ohne: "keine", pflicht: "Welches Tier – oder nimm „Ohne“!" }),
+            A_("testen", "🌊", "Testen", "lampe", "Schwimmt er auch?", "Er schwimmt! 🌊", { cls: "misch", ms: 1500, ton: "wasser", nach: "tier", knopf: "🌊 Ab ins Wasser!" })] }
+    });
+    const ARBEIT_NEU = { b: bubbleArbeit, s: straussArbeit, a: acaiArbeit, k: korbArbeit, j: trikotArbeit, c: capArbeit, q: shakeArbeit, o: outfitArbeit, x: schmuckArbeit, y: burgArbeit, w: ringArbeit };
+    STUDIO_TYPEN.push("v", "i", "p", "t", "r", "e", "z", "d", "g", "u", "b", "s", "a", "k", "j", "c", "q", "o", "x", "y", "w");
     // Bild und Ton der neuen Studios
     function studioBildNeu(typ) {
         const { v, punkte: Q } = ST;
+        if (ARBEIT_NEU[typ]) return ARBEIT_NEU[typ]();
         if (typ === "p") return pizzaArbeit();
         if (typ === "t") return torteArbeit();
         if (typ === "r") return keksArbeit();
@@ -3954,11 +4246,32 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         nageltrockner: ["Meine Nägel glänzen! 💅"], zapfsaeule: ["Einmal volltanken, bitte! ⛽"], reifenturm: ["So viele Reifen! 🛞"], hebebuehne: ["Hoch damit! 🔧"], werkbank: ["Ich bin Mechaniker! 🔧"], auto: ["Brumm, brumm! 🚗"], lackregal: ["Rot oder lieber Lila? 🤔", "So viele Farben!"], salonspiegel: ["Ich sehe toll aus! 😍"], standspiegel: ["Schick bin ich! 😎"], schminktisch: ["Noch etwas Glitzer! ✨"], trockenhaube: ["Schön warm da drunter! 💨"], waschsessel: ["Ahh, tut das gut! 🫧"],
         fritteuse: ["Pommes! Mein Lieblingsessen! 🍟"], obstwaage: ["Genau 750 Gramm! 🍎"], einkaufswagen: ["Alles eingekauft! 🛒"], kuehlregal: ["Brrr, ist das kalt! 🧊"], pfandautomat: ["Klirr! Wieder eine Flasche. ♻️"], kleiderstange: ["Das Kleid ist hübsch! 👗"], schmuckvitrine: ["Wie das funkelt! 💎"], etagere: ["Darf ich einen Cupcake? 🧁"], keksglas: ["Nur ein Keks … oder zwei! 🍪"], perlentopf: ["Blubb! Da kommen die Perlen. ⚫"], kugelbahn: ["Schau, wie sie rollt! 🔵"], hundewanne: ["Wasch dich, kleiner Hund! 🐶"], ballregal: ["Fang! 🏀"], obstkorb: ["Ich nehme die Erdbeere! 🍓"]
     };
+    Object.assign(FAHRTEN, PAK.FAHRTEN); Object.assign(FIGUR_DAZU, PAK.DAZU);
+    // Schaukel, Wippe, Federtier, Schaukelpferd: wer sitzt, schwingt wirklich mit (Drehpunkt, Ausschlag in Grad, Länge eines Schwungs)
+    const SCHWINGER = { schaukel: { teil: ".mh-schaukeln", p: [110, 22], grad: 26, takt: 1500, n: 4, max: 1, sagt: ["Höher! Höher! 🎉", "Juhuuu!", "Ich fliege fast!"] }, wippe: { teil: ".mh-wippbrett", p: [100, 62], grad: 13, takt: 1200, n: 4, max: 2, sagt: ["Rauf und runter! 😄", "Jetzt du!", "Hui!"] }, federtier: { teil: ".mh-federn", p: [80, 128], grad: 13, takt: 720, n: 6, max: 1, sagt: ["Boing, boing! 🦊", "Hüa!"] }, ri_schaukel: { teil: null, p: [92, 146], grad: 12, takt: 1000, n: 4, max: 1, sagt: ["Hüa, mein Pferd! 🐴", "Auf zur Burg!"] } };
+    function schwingen(o, el, k) {
+        const F = SCHWINGER[o.id]; if (laeuftGerade[o.u]) return true;
+        const sitzer = () => zimmer().dinge.filter(x => x.auf && x.auf.u === o.u);
+        if (!sitzer().length) { const pl = PLAETZE[k.art] || [], l = figurenBei(o, k.w * tiefe(o) / 2 + 300).filter(f => !lookVon(f).liegt).slice(0, Math.min(F.max, pl.length)); if (!l.length) return false; merke(); l.forEach((f, i) => hinsetzen(f, { m: o, i })); speichern(); }
+        if (ruhig()) return true;
+        laeuftGerade[o.u] = 1; const dauer = F.takt * F.n, px = $("mh-buehne").offsetWidth / W, s = tiefe(o), dreh = { x: o.x + (F.p[0] - k.w / 2) * s * (o.f ? -1 : 1), y: o.y - (k.h - F.p[1]) * s };
+        const N = F.n * 8, winkel = (i) => Math.sin(i / 8 * 2 * Math.PI) * F.grad * Math.min(1, i / 8, (N - i) / 8);
+        const svg = el.querySelector("svg"), teil = F.teil ? el.querySelector(F.teil) : svg;
+        if (teil) { const alt = teil.style.cssText; teil.style.transformBox = "view-box"; teil.style.transformOrigin = F.teil ? `${F.p[0]}px ${F.p[1]}px` : `${F.p[0] / k.w * 100}% ${F.p[1] / k.h * 100}%`; const a = teil.animate(Array.from({ length: N + 1 }, (_, i) => ({ transform: `${!F.teil && o.f ? "scaleX(-1) " : ""}rotate(${winkel(i).toFixed(2)}deg)` })), { duration: dauer, easing: "linear" }); a.onfinish = a.oncancel = () => { teil.style.cssText = alt; }; }
+        sitzer().forEach(f => {
+            const e = elVon(f); if (!e) return; e.dataset.emo = "lacht"; const dx = (f.x - dreh.x) * px, dy = (f.y - dreh.y) * px;
+            e.animate(Array.from({ length: N + 1 }, (_, i) => { const w = winkel(i) * (o.f ? -1 : 1), r = w * Math.PI / 180; return { transform: `translate(${(dx * Math.cos(r) - dy * Math.sin(r) - dx).toFixed(1)}px,${(dx * Math.sin(r) + dy * Math.cos(r) - dy).toFixed(1)}px) rotate(${w.toFixed(2)}deg)` }; }), { duration: dauer, easing: "linear" });
+        });
+        for (let i = 0; i < F.n; i++) setTimeout(() => { if (elVon(o)) klang2(o.id === "federtier" ? "boing" : "knarz"); }, i * F.takt);
+        setTimeout(() => { delete laeuftGerade[o.u]; if (!elVon(o)) return; sitzer().forEach(f => figurEmo(f, "froh")); const f = sitzer()[0]; if (f) sprechblase(f, pick2(F.sagt)); }, dauer);
+        return true;
+    }
     const laeuftGerade = {};
     function lebtCss() {
         if ($("mh-lebt-css")) return;
         const st = document.createElement("style"); st.id = "mh-lebt-css";
-        st.textContent = `#view-haus .mh-obj[data-id="kaffeemaschine"] .mh-strahl{animation:none!important;opacity:0}#view-haus .mh-obj[data-id="kaffeemaschine"].spielt .mh-strahl{opacity:1}
+        st.textContent = PAK.CSS + `
+#view-haus .mh-obj[data-id="kaffeemaschine"] .mh-strahl{animation:none!important;opacity:0}#view-haus .mh-obj[data-id="kaffeemaschine"].spielt .mh-strahl{opacity:1}
 #view-haus .mh-kaffee.leer{transform:scaleY(0);animation:none}#view-haus .mh-obj[data-id="kaffeemaschine"].spielt .mh-kaffee.leer{animation:mh-kaffeeVoll 2.3s linear forwards}@keyframes mh-kaffeeVoll{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
 #view-haus .mh-obj[data-id="donutmaschine"]:not(.spielt) :is(.mh-band,.mh-oel circle),#view-haus .mh-obj[data-id="sushiband"]:not(.spielt) .mh-sushiband{animation-play-state:paused}
 #view-haus .mh-obj:is([data-id="grillplatte"],[data-id="reiskocher"]):not(.spielt) .mh-dampf,#view-haus .mh-obj[data-id="keksofen"].aus .mh-dampf{display:none}
@@ -4008,9 +4321,9 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         return true;
     }
     function mitfahren(o, el, k) {
-        const F = FAHRTEN[o.id], liste = figurenBei(o, k.w * tiefe(o) / 2 + 260).slice(0, 3); if (!liste.length || ruhig()) return false;
+        const F = FAHRTEN[o.id], liste = figurenBei(o, k.w * tiefe(o) / 2 + 260).slice(0, o.id === "seilbahn" ? 1 : 3); if (!liste.length || ruhig()) return false;
         const b = $("mh-buehne"), px = b.offsetWidth / W;
-        klang(F.ton); bewegung(el, "wackeln", 900);
+        klang2(F.ton); if (o.id === "seilbahn") { el.classList.remove("spielt"); void el.offsetWidth; el.classList.add("spielt"); clearTimeout(el._spielt); el._spielt = setTimeout(() => el.classList.remove("spielt"), F.ms + 100); } else bewegung(el, "wackeln", 900);
         liste.forEach((f, i) => setTimeout(() => {
             const e = elVon(f); if (!e || !zimmer().dinge.includes(o)) return;
             laeuftGerade["f" + f.u] = 1; const z = e.style.zIndex; e.style.zIndex = 8800; e.dataset.emo = "lacht";
@@ -4019,7 +4332,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             if (F.fx) setTimeout(() => effekt(k, o, F.fx[0], F.fx[1]), F.ms * .86);
             const ende = () => { delete laeuftGerade["f" + f.u]; const j = elVon(f); if (!j) return; j.style.zIndex = z; figurEmo(f, "lacht"); sprechblase(f, pick2(F.sagt)); };
             a.onfinish = ende; a.oncancel = ende;
-        }, i * 500));
+        }, o.id === "seilbahn" ? 0 : i * 500));
         return true;
     }
     // Umkleide: Figur verschwindet hinter dem Vorhang und kommt im neuen Outfit heraus (nur eigene Kleidung)
@@ -4070,6 +4383,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         }
         if (id === "umkleide") return umziehen(o);
         if (MASCHINEN[id] && !(k.schalt && !istAn(o))) return maschine(o, el, k);
+        if (SCHWINGER[id] && schwingen(o, el, k)) return true;
         if (FAHRTEN[id] && mitfahren(o, el, k)) return true;
         if (FIGUR_DAZU[id]) { const f = figurBei(o, 380); if (f && !lookVon(f).liegt) setTimeout(() => { if (elVon(f)) { figurEmo(f, "lacht"); sprechblase(f, pick2(FIGUR_DAZU[id])); } }, 500); }
         return false;
@@ -4404,7 +4718,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     const KLEID_FARBE = (f) => ({ rosa: "rosa", blau: "blau", gruen: "gruen", lila: "lila", gelb: "gelb", rot: "rot", tuerkis: "tuerkis", weiss: "weiss", schwarz: "schwarz", orange: "orange" })[f] || "blau";
     function kleidungVon(o, f) {
         if (!o || !/^pr_[ojc]$/.test(o.id) || !f || KAT[f.id].fest) return null;
-        const v = produktTeile(o.c)[1], L = lookVon(f), ganz = ["kleid", "latz", "raumanzug", "ballkleid", "held", "einhorn", "tutu", "karate", "abaya", "thobe"].includes(L.oben), unten = L.unten ? {} : { unten: "hose", untenF: "jeans" };
+        const v = produktTeile(o.c)[1], L = lookVon(f), ganz = ["kleid", "latz", "raumanzug", "ballkleid", "held", "einhorn", "tutu", "karate", "abaya", "thobe", "dino", "blumenkleid", "sternenkleid"].includes(L.oben), unten = L.unten ? {} : { unten: "hose", untenF: "jeans" };
         if (o.id === "pr_c") return /^tuch/.test(L.frisur || "") ? { nein: "Ich trage schon mein Kopftuch! 😊" } : { extra: "cap" };
         if (o.id === "pr_j") return Object.assign({ oben: "trikot", obenF: KLEID_FARBE(v[1]) }, unten);
         const mann = window.Figur && Figur.typVon && Figur.typVon(L) === "m";
@@ -4954,7 +5268,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "proteindose", gruppe: "l_q", name: "Protein-Dose", art: "proteindose", kat: "deko", w: 70, h: 90, preis: 15, mass: 0.75 },
         { id: "wasserspender", gruppe: "l_q", name: "Wasserspender", art: "wasserspender", kat: "boden", w: 90, h: 220, preis: 50 },
         { id: "spinde", gruppe: "l_q", name: "Spinde", art: "spinde", kat: "boden", w: 180, h: 260, preis: 80 },
-        { id: "torwand", aktion: true, dauer: 1300, fx: "konfetti", fxPos: [0.73, 0.25], fxVerz: 650, klang: "jubel", gruppe: "sport", name: "Torwand", art: "torwand", kat: "boden", w: 220, h: 230, preis: 80 },
+        { id: "torwand", aktion: true, oeffne: "spiel:wand", dauer: 1300, fx: "konfetti", fxPos: [0.73, 0.25], fxVerz: 650, klang: "jubel", gruppe: "sport", name: "Torwand", art: "torwand", kat: "boden", w: 220, h: 230, preis: 80 },
         { id: "hantelbank", aktion: true, dauer: 1400, klang: "klack", gruppe: "sport", name: "Hantelbank", art: "hantelbank", kat: "boden", w: 220, h: 200, preis: 100 },
         { id: "hantelrack", gruppe: "sport", name: "Hantel-Ständer", art: "hantelrack", kat: "boden", w: 220, h: 160, preis: 90 },
         { id: "spinningrad", aktion: true, dauer: 1600, klang: "summen", gruppe: "sport", name: "Spinning-Rad", art: "spinningrad", kat: "boden", w: 150, h: 200, preis: 100 },
@@ -5069,13 +5383,14 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "gericht", versteckt: true, gruppe: "kueche", name: "Essen", art: "gericht", kat: "deko", w: 90, h: 56, oben: 12, preis: 0, mass: 0.95 },
         ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: ({ y: 1.1, w: 0.95, k: 0.75, z: 0.65, v: 1.25, i: 0.75 })[t] || 0.5 }))
     ];
-    KATALOG.push(...FIG_KATALOG, ...GERAET_KATALOG, ...NEUE_SACHEN, ...NEUE_LAEDEN_KAT, ...MEHR_MOEBEL,
+    KATALOG.push(...PAK.KAT, ...SPORTORT_KAT.map(k => Object.assign({ neu: true }, k)), ...FIG_KATALOG, ...GERAET_KATALOG, ...NEUE_SACHEN, ...NEUE_LAEDEN_KAT, ...MEHR_MOEBEL,
         { id: "spielkasse", neu: true, aktion: true, oeffne: "kasse", dauer: 1450, fx: "muenzen", fxPos: [0.5, 0.6], fxVerz: 450, klang: "kasse", gruppe: "spiel", name: "Spiel-Kasse (Wechselgeld)", art: "ladenkasse", kat: "deko", w: 120, h: 88, preis: 30 });
     const KAT = Object.fromEntries(KATALOG.map(k => [k.id, k]));
     const GRUPPEN = [["moebel", "🛋️ Möbel"], ["betten", "🛏️ Betten"], ["tische", "🪑 Tische & TV-Möbel"], ["licht", "💡 Licht & LED"], ["technik", "🎮 Technik"], ["fenster", "🪟 Fenster"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["spass", "🎪 Spaß & Automaten"], ["laden", "🏪 Laden-Einrichtung"], ["l_d", "🍩 Donut-Sachen"], ["l_t", "🎂 Torten-Sachen"], ["l_e", "🍦 Eis-Sachen"], ["l_p", "🍕 Pizza-Sachen"], ["l_b", "🧋 Bubble-Tea-Sachen"], ["l_g", "🍔 Burger-Sachen"], ["l_s", "💐 Blumen-Sachen"], ["l_n", "💅 Nagel-Sachen"], ["l_a", "🥣 Açaí-Sachen"], ["l_k", "🛒 Supermarkt-Sachen"], ["l_z", "🧸 Spielzeug-Sachen"], ["l_y", "🛝 Spielplatz"], ["l_w", "💦 Wasserpark"], ["l_u", "🍣 Sushi-Sachen"], ["l_f", "💇 Friseur-Sachen"], ["l_j", "⚽ Sportladen-Sachen"], ["l_q", "🏋️ Fitness-Sachen"], ["halloween", "🎃 Halloween"], ["silvester", "🎆 Silvester"], ["weihnachten", "🎄 Weihnachten"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["sport", "🏀 Sport, Fitness & Klettern"], ["garage", "🔧 Garage"], ["wasser", "🏊 Schwimmbad"], ["musik", "🎵 Musik"], ["weltraum", "🚀 Weltraum"], ["schloss", "🏰 Schloss"], ["praxis", "🩺 Tierarzt"], ["baecker", "🥐 Bäckerei"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
     GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "garten"), 0, ["winter", "❄️ Winter"]);
     GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "winter"), 0, ["ramadan", "🌙 Ramadan"]);
-    GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "halloween"), 0, ["l_h", "🐶 Hundesalon-Sachen"], ["l_m", "🎭 Schmink-Sachen"], ["l_o", "👗 Boutique-Sachen"], ["l_x", "💍 Schmuck-Sachen"], ["l_r", "🍪 Keks-Sachen"], ["l_v", "🏎️ Werkstatt-Sachen"]);
+    GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "halloween"), 0, ["l_h", "🐶 Hundesalon-Sachen"], ["l_m", "🎭 Schmink-Sachen"], ["l_o", "👗 Boutique-Sachen"], ["l_x", "💍 Schmuck-Sachen"], ["l_r", "🍪 Keks-Sachen"], ["l_v", "🏎️ Werkstatt-Sachen"], ["l_st", "🏟️ Stadion-Sachen"], ["l_rs", "🏁 Rennstrecken-Sachen"]);
+    GRUPPEN.unshift(...PAK.GRUPPEN.filter(g => g[0].startsWith("pk_"))); GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "halloween"), 0, ...PAK.GRUPPEN.filter(g => !g[0].startsWith("pk_")));
 
     // ---------------- Tapeten & Böden ----------------
     const TAPETEN = [
@@ -5137,9 +5452,13 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "ladenfliesen", name: "Ladenfliesen", preis: 40, bg: "#eef0f3", g: 80, p: `<rect x="1" y="1" width="78" height="78" fill="none" stroke="#d3d7de" stroke-width="2"/>` },
         { id: "parkfliesen", name: "Badefliesen", preis: 40, bg: "#bfe6fb", g: 60, p: `<rect width="30" height="30" fill="#d8f1fd"/><rect x="30" y="30" width="30" height="30" fill="#d8f1fd"/>` },
         { id: "tatami", name: "Tatami", preis: 40, bg: "#d8d39a", g: 120, gh: 60, p: `<rect x="1" y="1" width="118" height="58" fill="none" stroke="#6b6b3a" stroke-width="3"/><path d="M0 10 H120 M0 20 H120 M0 30 H120 M0 40 H120 M0 50 H120" stroke="#c9c48a" stroke-width="1.5"/>` },
+        { id: "rasenstreifen", name: "Stadion-Rasen", preis: 40, bg: "#5cb85f", g: 240, gh: 80, p: `<rect width="120" height="80" fill="#53ab57"/><path d="M0 2 H240" stroke="#fff" stroke-width="4" opacity=".55"/>` },
+        { id: "asphalt", name: "Rennstrecke", preis: 40, bg: "#6b6e7c", g: 160, gh: 120, p: `<rect width="40" height="12" fill="#e0433a"/><rect x="40" width="40" height="12" fill="#fffaf0"/><rect x="80" width="40" height="12" fill="#e0433a"/><rect x="120" width="40" height="12" fill="#fffaf0"/><path d="M20 66 H100" stroke="#fff" stroke-width="6" opacity=".7"/>` },
+        { id: "tartan", name: "Sportplatz-Boden", preis: 40, bg: "#d97a4a", g: 200, gh: 100, p: `<path d="M0 4 H200" stroke="#fff" stroke-width="4" opacity=".6"/><rect y="50" width="200" height="50" fill="#cf7043"/>` },
         { id: "kunstrasen", name: "Kunstrasen", preis: 40, bg: "#4caf6a", g: 120, gh: 60, p: `<rect width="60" height="60" fill="#45a362"/><path d="M0 58 H120" stroke="#fff" stroke-width="3" opacity=".5"/>` },
         { id: "teppichboden", name: "Teppichboden", preis: 40, bg: "#a9b6d6", g: 16, p: `<circle cx="4" cy="4" r="1.6" fill="#97a5c8"/><circle cx="12" cy="12" r="1.6" fill="#bac5e0"/>` }
     ];
+    { const h = TAPETEN.find(t => t.id === "himmel"); TAPETEN.push(Object.assign({}, h, { id: "stadionwand", name: "Stadion-Himmel", preis: 50, bg: "#a7dcf5", verlauf: ["#6cbcee", "#e6f6fd"] }), Object.assign({}, h, { id: "rennhimmel", name: "Rennstrecken-Himmel", preis: 50, bg: "#ffe0b8", verlauf: ["#8fcff5", "#ffe9cc"] }), Object.assign({}, h, { id: "wachehimmel", name: "Abendhimmel", preis: 50, bg: "#ffd9c2", verlauf: ["#9cc9ee", "#ffd9c2"] }), Object.assign({}, h, { id: "urwald", name: "Urwald-Himmel", preis: 50, bg: "#cdeccf", verlauf: ["#8fd8d2", "#e4f7d5"] })); }
     TAPETEN.push(
         { id: "pfotenwand", name: "Pfoten", preis: 40, bg: "#e6f4fb", g: 70, gh: 70, p: `<g fill="#b9dcf0"><ellipse cx="20" cy="24" rx="7" ry="6"/><circle cx="12" cy="14" r="3"/><circle cx="20" cy="10" r="3"/><circle cx="28" cy="14" r="3"/></g><g fill="#b9dcf0" transform="translate(36 34)"><ellipse cx="14" cy="24" rx="7" ry="6"/><circle cx="6" cy="14" r="3"/><circle cx="14" cy="10" r="3"/><circle cx="22" cy="14" r="3"/></g>` },
         { id: "boutiquewand", name: "Boutique-Streifen", preis: 40, bg: "#fde8f1", g: 48, gh: 48, p: `<rect x="0" y="0" width="16" height="48" fill="#f9d2e3"/><circle cx="32" cy="24" r="3" fill="#ef9cc0"/>` },
@@ -5315,6 +5634,8 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     // ---------------- Ansicht ----------------
     const CSS = `
 #view-haus{--mh-k:#3d2b29}
+.mh-obj.spielt .mh-fan{animation:mh-fanhops .3s ease-in-out infinite alternate}.mh-obj.spielt .f1,.mh-obj.spielt .f3{animation-delay:.14s}@keyframes mh-fanhops{to{transform:translateY(-8px)}}
+#view-haus .mh-wehen{animation:mh-wehen 1.6s ease-in-out infinite alternate;transform-origin:0 0;transform-box:fill-box}@keyframes mh-wehen{to{transform:skewY(7deg)}}
 #view-haus .mh-voll{position:fixed;inset:0;z-index:9500;background:#5a3f2c;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:inherit}
 #view-haus .mh-oben{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) 8px calc(env(safe-area-inset-left) + 10px);pointer-events:none}
 #view-haus .mh-oben>*{pointer-events:auto}
@@ -6588,7 +6909,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
                 if (k && k.schalt) schalten(o, el);
                 if (k && k.ton) spiele(k.ton, o);
                 if (k && k.aktion) { el.classList.remove("spielt"); void el.offsetWidth; el.classList.add("spielt"); clearTimeout(el._spielt); el._spielt = setTimeout(() => el.classList.remove("spielt"), k.dauer || 1300); (k.fxListe || (k.fx ? [[k.fx, k.fxVerz || 0, k.fxPos]] : [])).forEach(([f, v, p]) => setTimeout(() => effekt(k, o, f, p), v)); if (k.klang) klang(k.klang); }
-                if (k && k.oeffne) setTimeout(() => (k.oeffne === "bastel" ? () => bastelOeffnen(null, k.produkt) : k.oeffne === "kasse" ? kasseSpiel : vitrineOeffnen)(), k.oeffne === "kasse" ? 1100 : 250);
+                if (k && k.oeffne) setTimeout(() => (/^spiel:/.test(k.oeffne) ? () => sportSpiel(k.oeffne.slice(6)) : k.oeffne === "bastel" ? () => bastelOeffnen(null, k.produkt) : k.oeffne === "kasse" ? kasseSpiel : vitrineOeffnen)(), k.oeffne === "kasse" ? 1100 : 250);
                 if (o && k) { try { beruehrt(o, el, k); } catch (x) { } }
             }
             werkzeug();
@@ -6703,6 +7024,9 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
                 klingel: () => { ton(2600, 0, .4, "sine", .12); ton(2600, .2, .4, "sine", .1); },
                 rascheln: () => { rausch(0, .25, .12, 3500); rausch(.2, .2, .1, 3000); },
                 foehn: () => rausch(0, 1, .15, 1800),
+                sirene: () => { for (let i = 0; i < 2; i++) { ton(440, i * .62, .3, "square", .05); ton(587, i * .62 + .31, .3, "square", .05); } },
+                trapp: () => { for (let i = 0; i < 6; i++) rausch(i * .13, .05, .16, i % 2 ? 700 : 1000); },
+                bruell: () => { ton(150, 0, .9, "sawtooth", .13, 60); ton(95, .05, 1, "square", .07, 48); rausch(0, .8, .1, 500); },
                 pfeif: () => ton(1800, 0, .8, "sine", .08, 2200),
                 mmh: () => { ton(220, 0, .3, "sine", .12, 260); ton(260, .3, .3, "sine", .12, 230); },
                 zzz: () => ton(110, 0, .9, "sine", .08, 90),
@@ -6739,7 +7063,8 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         salonspiegel: ["wackeln", "sterne", "pling", "Schick!"], shampooregal: ["wackeln", "blasen", "plitsch"], trikotstaender: ["wackeln", "", "rascheln"], schuhwand: ["wackeln", "", "quietsch"], proteindose: ["huepfen", "", "klopf", "Power!"], wasserspender: ["", "blasen", "blubb"], spinde: ["wackeln", "", "knarz"],
         hantelrack: ["zittern", "", "klong", "Puh, schwer!"], kettlebell: ["huepfen", "", "klong", "Hau ruck!"], yogamatte: ["quetschen", "", "", "Ommm …"], yogamatte_lila: ["quetschen", "", "", "Ommm …"], springseil: ["schwingen", "", "wusch"], medizinball: ["hoch", "", "plumps"], fussball: ["hoch", "", "boing", "Tor!"], tennisschlaeger: ["schwingen", "", "pingpong"], skateboard: ["zittern", "", "klack", "Cool!"], pokal: ["huepfen", "sterne", "jubel", "Gewonnen!"], medaillen: ["schwingen", "sterne", "pling"], trikotrahmen: ["schwingen", "sterne", "jubel"], sporttasche: ["huepfen", "", "plumps"], sportschuhe: ["huepfen", "", "quietsch", "Los geht's!"],
         lichtschalter: ["druecken", "", "klopf"]
-    };
+    };    Object.assign(RX, PAK.RX);
+
     Object.assign(RX, NEU_RX);
     const TIERE = { katze: "miau", hund: "wuff" };
     const MUSIK = ["karaoke", "lautsprecher", "plattenspieler", "soundbar", "schlagzeug", "radio", "klavier", "gitarre", "xylophon", "trompete", "mikrofon", "notenstaender"];
@@ -7263,22 +7588,26 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     const TABS = [["sachen", "📦", "Meine Sachen"], ["laden", "🛒", "Möbelhaus"], ["tapete", "🎨", "Tapete"], ["boden", "🪵", "Boden"]];
     function zeichneTabs() { $("mh-tabs").innerHTML = TABS.map(([id, i, n]) => `<button class="mh-tab ${tab === id ? "an" : ""}" onclick="MeinHaus._tab('${id}')"><b>${i}</b>${n}</button>`).join(""); }
     function gruppiert(liste, karte) {
-        const eigene = LADENLISTE.some(l => l.id === raum) ? "l_" + aktLaden().produkt : "";
+        const eigene = LADENLISTE.some(l => l.id === raum) ? aktLaden().grp || "l_" + aktLaden().produkt : "";
         const vorne = eigene ? (istLaden(raum) ? [eigene, "laden"] : [eigene]) : [];
         return [...vorne.map(v => GRUPPEN.find(([g]) => g === v)), ...GRUPPEN.filter(([g]) => !vorne.includes(g))].map(([g, titel]) => { const l = liste.filter(k => (k.gruppe || "deko") === g); return l.length ? `<h4 class="mh-gruppe">${titel}</h4><div class="mh-grid">${l.map(karte).join("")}</div>` : ""; }).join("");
     }
     const RAUMGRUPPEN = { wohn: ["weihnachten", "halloween", "silvester", "moebel", "tische", "licht", "technik", "fenster", "wand", "deko", "tiere"], kueche: ["kueche", "tische", "licht", "fenster", "deko"], kinder: ["weihnachten", "halloween", "silvester", "betten", "moebel", "spiel", "sport", "licht", "technik", "fenster", "wand", "deko"], bad: ["bad", "licht", "fenster"], garten: ["garten", "silvester", "halloween", "spass", "weihnachten", "tiere", "sport"], spielzimmer: ["spiel", "spass", "tische", "licht", "technik", "wand", "fenster"], turnhalle: ["sport"], kletterhalle: ["sport"], garage: ["garage", "l_v"], schwimmbad: ["wasser", "garten"], musik: ["musik", "technik"], weltraum: ["weltraum", "technik"], schloss: ["schloss", "fenster", "wand"], tierarzt: ["praxis", "tiere"], baeckerei: ["baecker", "kueche"], spielhalle: ["spass", "licht", "technik", "tische", "halloween", "silvester"] };
-    LADENLISTE.forEach(l => { RAUMGRUPPEN[l.id] = l.draussen ? ["l_" + l.produkt, "garten", "spass", "sport", "wasser", "silvester"] : ["laden", "l_" + l.produkt, "tische", "licht"]; });
+    LADENLISTE.forEach(l => { RAUMGRUPPEN[l.id] = l.draussen ? [l.grp || "l_" + l.produkt, "garten", "spass", "sport", "wasser", "silvester"] : ["laden", "l_" + l.produkt, "tische", "licht"]; });
     ["sportladen", "fitnessstudio"].forEach(id => RAUMGRUPPEN[id].push("sport"));
     ["wohn", "kinder", "garten"].forEach(id => RAUMGRUPPEN[id] && RAUMGRUPPEN[id].push("winter"));
     ["wohn", "kinder", "kueche"].forEach(id => RAUMGRUPPEN[id] && RAUMGRUPPEN[id].push("ramadan"));
     ["kinder", "spielzimmer"].forEach(id => RAUMGRUPPEN[id] && RAUMGRUPPEN[id].push("musik"));
+    const PK = PAK.GRUPPEN.map(g => g[0]).filter(g => g.startsWith("pk_"));
+    Object.keys(RAUMGRUPPEN).forEach(id => { const g = RAUMGRUPPEN[id]; if (/kinder|spiel|teen|jugend/.test(id)) g.splice(2, 0, ...PK.filter(x => x !== "pk_kueche")); else if (/wohn|schlaf|flur|bad/.test(id)) g.splice(1, 0, "pk_moebel", "pk_gaming"); else if (/kueche/.test(id)) g.splice(1, 0, "pk_kueche"); });
+    ["garten", "spielplatz"].forEach(id => RAUMGRUPPEN[id] && RAUMGRUPPEN[id].push("pk_camping", "pk_bau"));
+    [["dinopark", "pk_dino"], ["schloss", "pk_ritter"], ["garage", "pk_bau"], ["garage", "pk_polizei"], ["spielhalle", "pk_gaming"], ["feuerwache", "pk_polizei"], ["stadion", "pk_fussball"], ["sportplatz", "pk_fussball"], ["kinder", "betten"]].forEach(([id, g]) => { const r = RAUMGRUPPEN[id]; if (r && !r.includes(g)) r.push(g); });
     let filter = "hier", bereichOffen = false;
     // Auswahlfenster (Dez 2026): erst große Bereichs-Kacheln, dann die Sachen des Bereichs
     const NEU_IDS = new Set(["glas", "saftpresse", "milchkanne"]);
     const PANEL_FARBEN = [["#f59e0b", "#ef4444"], ["#6366f1", "#a855f7"], ["#0ea5e9", "#14b8a6"], ["#22c55e", "#0d9488"], ["#ec4899", "#f97316"], ["#8b5cf6", "#3b82f6"], ["#eab308", "#f97316"], ["#14b8a6", "#6366f1"]];
     const istNeu = (k) => NEU_IDS.has(k.id) || !!k.figur || !!k.neu;
-    const machtWas = (k) => !!(k.figur || k.schalt || k.aktion || k.ton || k.oeffne || k.tagnacht || TIERE[k.id] || SPENDER[k.art] || BEHAELTER[k.art] || MASCHINEN[k.id] || FAHRTEN[k.id] || FIGUR_DAZU[k.id] || ["badewanne", "giesskanne", "toaster", "mikrowelle", "herd", "waschmaschine"].includes(k.art));
+    const machtWas = (k) => !!(k.figur || k.schalt || k.aktion || k.ton || k.oeffne || k.tagnacht || TIERE[k.id] || SPENDER[k.art] || BEHAELTER[k.art] || MASCHINEN[k.id] || SCHWINGER[k.id] || FAHRTEN[k.id] || FIGUR_DAZU[k.id] || ["badewanne", "giesskanne", "toaster", "mikrowelle", "herd", "waschmaschine"].includes(k.art));
     function panelCss() {
         if ($("mh-panel-css")) return;
         const st = document.createElement("style"); st.id = "mh-panel-css";
@@ -7301,7 +7630,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
         panelCss();
         const da = new Set(alle.map(k => k.gruppe || "deko"));
         const rg = RAUMGRUPPEN[raum] || [];
-        const eigene = LADENLISTE.some(l => l.id === raum) ? "l_" + aktLaden().produkt : "";
+        const eigene = LADENLISTE.some(l => l.id === raum) ? aktLaden().grp || "l_" + aktLaden().produkt : "";
         const reihen = GRUPPEN.filter(([g]) => da.has(g));
         reihen.sort((a, b) => ((b[0] === eigene) - (a[0] === eigene)) || (rg.includes(b[0]) - rg.includes(a[0])) || (rg.indexOf(a[0]) - rg.indexOf(b[0])));
         const hier = alle.filter(k => rg.includes(k.gruppe || "deko"));

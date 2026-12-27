@@ -7,7 +7,7 @@
     const STICKER = ["🦄", "🦖", "🚀", "🌈", "🐼", "🦊", "🐙", "🦋", "🚒", "👑", "🍉", "🐳", "🎨", "🦁", "🚜", "🧁", "🐸", "⚽", "🎸", "🐧", "🏰", "🌻", "🐢", "🏆"];
 
     // ---------- Spielstand (nur auf dem Gerät) ----------
-    const leer = () => ({ stufe: { zaehlen: 1, passt: 1, muster: 1 }, sticker: {}, ton: true });
+    const leer = () => ({ stufe: { zaehlen: 1, passt: 1, muster: 1, spuren: 1 }, sticker: {}, ton: true });
     let stand = leer();
     try {
         const alt = JSON.parse(localStorage.getItem(SPEICHER) || "null");

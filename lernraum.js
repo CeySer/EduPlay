@@ -45,6 +45,10 @@
             ]
         }
     };
+    BEREICHE.schreiben = {
+        titel: "Schreiben lernen", icon: "✍️", farbe: "linear-gradient(140deg,#14b8a6,#22c55e)", text: "Buchstaben, Zahlen und deinen Namen nachspuren", direkt: true,
+        teile: [{ icon: "✍️", name: "Schreiben lernen", text: "", farbe: "", los: () => window.Schreiben && Schreiben.oeffne() }]
+    };
     const KINDER = { raetsel: ["raetsel"], kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video", "raetsel"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel"] };
     let hub = null;   // Bereich, aus dem das Kind gerade kommt
 
@@ -92,6 +96,11 @@ ${n ? `<span class="lr-badge">📋 ${n}</span>` : ""}<span class="lr-pfeil">›<
         // Rätsel kommt direkt hinter Kurse
         const kk2 = $("lr-kachel-kurse");
         if (kk2) { const r = $("lr-kachel-raetsel"), html = kachelHtml("raetsel"); if (!r) kk2.insertAdjacentHTML("afterend", html); else { if (r.outerHTML !== html) r.outerHTML = html; const r2 = $("lr-kachel-raetsel"); if (r2.previousElementSibling !== kk2) kk2.after(r2); } }
+        // Schreiben lernen: nur für die Jüngeren, vor den Kursen
+        const sb = $("lr-kachel-schreiben"), will = !!(window.Schreiben && Schreiben.passt());
+        if (!will) { if (sb) sb.remove(); }
+        else if (kk2 && !sb) kk2.insertAdjacentHTML("beforebegin", kachelHtml("schreiben"));
+        else if (kk2 && kk2.previousElementSibling !== sb) kk2.before(sb);
         const gNeu = $("lernen-gruppe-neu"), gUeben = $("lernen-gruppe-ueben");
         if (gNeu) gNeu.textContent = "🧠 Schnell-Quiz";
         if (gUeben) gUeben.textContent = "📚 Lernen & Üben";

@@ -112,6 +112,14 @@ h1 span { display: block; font-size: 1.35em; color: #fff; -webkit-text-stroke: 9
 .wackel { animation: wackel .45s; } @keyframes wackel { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 .tipp { box-shadow: 0 0 0 6px var(--gelb), var(--kante); animation: puls 1s ease-in-out infinite; }
 
+/* Nachspuren */
+.k-spuren { background: #a9e3b8; }
+.spur-kachel { height: 1.25em; width: auto; } .spur-kachel path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: .1 15; } .spur-kachel text { font-size: 34px; text-anchor: middle; dominant-baseline: middle; }
+.spur-blatt { width: min(100%, 62vh, 560px); aspect-ratio: 1.06; background: var(--karte); border: 4px solid var(--kontur); border-radius: 30px; box-shadow: var(--kante); overflow: hidden; touch-action: none; }
+.spur-blatt.breit { width: min(100%, 90vh, 760px); aspect-ratio: 1.5; }
+.zeigen { width: 84px; height: 84px; border-radius: 50%; background: var(--karte); border: 4px solid var(--kontur); box-shadow: var(--kante); display: grid; place-items: center; }
+.zeigen svg { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+
 /* Belohnung */
 #s-preis { justify-content: center; gap: 3vh; }
 .eddi-preis { width: min(38vw, 24vh, 210px); }
@@ -149,14 +157,15 @@ h2 { font-size: 24px; font-weight: 700; } .platz { width: 60px; }
 
 /* Breite Bildschirme und Querformat */
 @media (min-width: 700px), (orientation: landscape) {
-    .kacheln { grid-template-columns: repeat(3, 1fr); max-height: 260px; }
+    .kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); max-height: 260px; }
     .kachel .bild { font-size: min(6vw, 60px); gap: 6px; }
 }
+@media (min-width: 700px) and (orientation: portrait) { .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 560px; } .kachel .bild { font-size: 76px; } }
 @media (orientation: landscape) and (max-height: 520px) {
     .karten { grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 640px; } .karte { font-size: min(11vw, 26vh); }
     .feld { padding: 4px 0; gap: 6px; } .eddi-wahl { width: 66px; margin-top: -48px; } .kachel .bild { font-size: 44px; } .album-knopf { padding: 2px 18px 2px 12px; } #s-wahl { gap: 4px; }
     .m1 .ding { font-size: 78px; } .m2 .ding { font-size: 58px; } .m3 .ding { font-size: 46px; } .wiese { gap: 2px 14px; max-width: 100%; }
     .zahl { min-height: 78px; } .zahl b { font-size: 34px; } .fertig { width: 78px; height: 78px; } .stein { max-width: 80px; font-size: 42px; } .rund:not(.gross):not(.klein-knopf) { width: 50px; height: 50px; }
-    .eddi-spiel { width: 74px; } #s-preis { flex-direction: row; } #s-start { gap: 14px; } .perle { --g: min(60px, calc((100vw - 60px) / var(--n) - 5px)); } .reihe { padding: 10px 8px; }
+    .eddi-spiel { width: 74px; } .spur-blatt { width: auto; height: 60vh; } .spur-blatt.breit { width: auto; height: 56vh; } .zeigen { width: 64px; height: 64px; } #s-preis { flex-direction: row; } #s-start { gap: 14px; } .perle { --g: min(60px, calc((100vw - 60px) / var(--n) - 5px)); } .reihe { padding: 10px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; } .konfetti { display: none; } }

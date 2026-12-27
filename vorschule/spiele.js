@@ -214,10 +214,36 @@
         return { ansage: luecke === laenge - 1 ? "Was kommt als Nächstes?" : "Was fehlt in der Reihe?" };
     }
 
+    // ---------- 4. Nachspuren ----------
+    const SCHWUENGE = [
+        ["gerade", "🐝", "🌻", "Bring die Biene zur Blume!"], ["zacken", "🐸", "🍃", "Der Frosch springt hoch und runter!"], ["welle", "⛵", "🏖️", "Das Boot fährt über die Wellen!"],
+        ["huepfen", "🐰", "🥕", "Der Hase hüpft zur Karotte!"], ["schleifen", "🦋", "🌷", "Der Schmetterling fliegt Schleifen!"], ["schnecke", "🐌", "🥬", "Die Schnecke kriecht im Kreis!"]
+    ];
+    let spurReihe = [];
+    function spuren(s, stufe, nr) {
+        if (nr === 0) spurReihe = stufe === 1 ? mische(SCHWUENGE) : mische("1234567890".split("")).slice(0, 6);
+        const was = spurReihe[nr], schwung = stufe === 1, blatt = el("div", "spur-blatt" + (schwung ? " breit" : ""));
+        s.feld.appendChild(blatt);
+        const ansage = schwung ? was[3] : "Schreibe die " + gross(ZAHL[was]) + ".";
+        const sp = window.Spur.feld(blatt, {
+            schwung: schwung ? was[0] : null, zeichen: was, stufe: stufe === 3 ? 2 : 1, linien: !schwung, name: ansage, farbe: eins(["#ef5a7a", "#2f8fd6", "#3faa74", "#9b6fe0"]),
+            start: schwung ? was[1] : "", ziel: schwung ? was[2] : "", strich: () => Ton.tipp(),
+            tipp: function (art, n) { if (n % 3 === 0 && n) s.fehler("Mach beim grünen Punkt weiter. Ganz langsam."); else Ton.falsch(); },
+            fertig: () => s.geschafft(schwung ? eins(["Super! Angekommen!", "Toll! Geschafft!", "Klasse gemacht!"]) : "Super! Das ist die " + gross(ZAHL[was]) + ".")
+        });
+        const k = el("button", "zeigen", '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>');
+        k.setAttribute("aria-label", "Zeig es mir");
+        k.onclick = () => { if (!s.gesperrt()) { Ton.tipp(); sp.vormachen(); } };
+        s.antworten.appendChild(k);
+        if (nr === 0) sp.vormachen();
+        return { ansage: ansage + (nr === 0 ? " Fang beim grünen Punkt an." : "") };
+    }
+
     window.Spiele = {
         zaehlen: { name: "Zählen", ansage: "Zählen!", neu: (s, st, nr) => (nr % 2 ? gibEddi : wieViele)(s, st) },
         passt: { name: "Was passt nicht?", ansage: "Was passt nicht dazu?", neu: passt },
-        muster: { name: "Muster", ansage: "Muster!", neu: muster }
+        muster: { name: "Muster", ansage: "Muster!", neu: muster },
+        spuren: { name: "Nachspuren", ansage: "Nachspuren!", neu: spuren }
     };
     window.SpielHilfe = { form, el, eins };
 })();

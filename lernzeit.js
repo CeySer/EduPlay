@@ -5,7 +5,7 @@
 (function () {
     "use strict";
     const BEREICHE = {
-        "view-quiz": "Quiz", "view-kopfrechnen": "Kopfrechnen", "view-schriftlich": "Schriftlich rechnen",
+        "view-quiz": "Quiz", "view-kopfrechnen": "Kopfrechnen", "view-schriftlich": "Schriftlich rechnen", "view-schreiben": "Schreiben lernen",
         "view-kartei": "Karteikasten", "view-arbeit": "Klassenarbeit", "view-vokabeln": "Vokabeln",
         "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-schritte": "Schritt für Schritt", "view-mitmachen": "Mitmachen", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel", get "view-raetsel"() { try { const f = window.Raetsel && Raetsel.fach ? Raetsel.fach() : ""; return f === "en" ? "Englisch-Rätsel" : f === "de" ? "Deutsch-Rätsel" : "Mathe-Rätsel"; } catch (x) { return "Mathe-Rätsel"; } }
     };

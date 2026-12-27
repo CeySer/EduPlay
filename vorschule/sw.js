@@ -1,7 +1,7 @@
 // EduPlay Vorschule – Offline-Speicher. Gilt nur für den Ordner /vorschule/.
 const PRAEFIX = 'eduplay-vorschule-';
-const CACHE = PRAEFIX + 'v1';
-const DATEIEN = ['./', './index.html', './stil.css', './eddi-figur.js', './ton.js', './spiele.js', './app.js', './manifest.json',
+const CACHE = PRAEFIX + 'v2';
+const DATEIEN = ['./', './index.html', './stil.css', './eddi-figur.js', './ton.js', './spur-kern.js', './spiele.js', './app.js', './manifest.json',
     './fonts/fredoka-latin-600-normal.woff2', './fonts/fredoka-latin-700-normal.woff2', './icons/icon-192.png'];
 
 function fuellen() {

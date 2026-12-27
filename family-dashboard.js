@@ -4223,7 +4223,8 @@
             const kr = (typeof offeneKopfrechnen === "function") ? offeneKopfrechnen(currentPlayer) : [];
             const sr = (typeof offeneSchriftlich === "function") ? offeneSchriftlich(currentPlayer) : [];
             const rr = (typeof offeneRaetsel === "function") ? offeneRaetsel(currentPlayer) : [];
-            const gesamt = lek.length + kur.length + kr.length + sr.length + rr.length;
+            const wl = (typeof offeneListen === "function") ? offeneListen(currentPlayer) : [];
+            const gesamt = lek.length + kur.length + kr.length + sr.length + rr.length + wl.length;
             if (!gesamt) {
                 card.classList.add("hidden");
                 card.innerHTML = "";
@@ -4260,6 +4261,17 @@
                         <div class="font-black text-lg mb-1">🧩 ${raetselFach(t)} warten auf dich!</div>
                         <div class="text-xs opacity-80 mb-3">${esc(t.title)}${rundenText(t)}${faelligText(t)}</div>
                         <button onclick="rrStartAufgabe('${esc(t.id)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#f97316,#ec4899);">${t.erledigt ? "Runde " + (t.erledigt + 1) + " starten" : "Los geht's"}</button>
+                    </div>`;
+                card.classList.remove("hidden");
+                return;
+            }
+            if (gesamt === 1 && wl.length === 1) {
+                const t = wl[0];
+                card.innerHTML =
+                    `<div class="glass-card-glow p-5 text-white" style="${stil}">
+                        <div class="font-black text-lg mb-1">📝 ${t.art === "de" ? "Lernwörter" : "Vokabeln"} warten auf dich!</div>
+                        <div class="text-xs opacity-80 mb-3">${esc(t.name)} · ${t.w.length} Wörter${faelligText(t)}</div>
+                        <button onclick="wlStartAufgabe('${esc(t.listeId)}')" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#0ea5e9,#14b8a6);">Los geht's</button>
                     </div>`;
                 card.classList.remove("hidden");
                 return;
@@ -4302,6 +4314,8 @@
                     "srStartAufgabe('" + esc(t.id) + "')")))
                 .concat(rr.map(t => zeile("🧩", t.title, raetselFach(t) + rundenText(t) + faelligText(t),
                     "rrStartAufgabe('" + esc(t.id) + "')")))
+                .concat(wl.map(t => zeile("📝", t.name, (t.art === "de" ? "Lernwörter" : "Vokabeln") + faelligText(t),
+                    "wlStartAufgabe('" + esc(t.listeId) + "')")))
                 .join("");
 
             card.innerHTML =

@@ -29,7 +29,7 @@
     const BEREICH = { any: 'Alles', vokabeln: 'Vokabeln', wissen: 'Wissen', lesen: 'Lesen', suchsel: 'Suchsel', sonst: 'Sonstiges' };
     const BEREICH_ICON = { any: '🧩', vokabeln: '📚', wissen: '🧠', lesen: '📖', suchsel: '🔎', sonst: '✨' };
     const VIEW_BEREICH = { quiz: 'wissen', vokabeln: 'vokabeln', lesen: 'lesen', 'suchsel-play': 'suchsel' };
-    const TYP_ICON = { zeit: '⏱', test: '📝', lektion: '📚', kurs: '🎓', schwaeche: '🎯', schriftlich: '✏️', raetsel: '🧩', kopf: '🧮' };
+    const TYP_ICON = { zeit: '⏱', test: '📝', lektion: '📚', kurs: '🎓', schwaeche: '🎯', schriftlich: '✏️', raetsel: '🧩', kopf: '🧮', liste: '📝' };
     const STATUS = {
         offen: ['offen', ''], begonnen: ['begonnen', 'eb-c-yel'], ueberfaellig: ['überfällig', 'eb-c-red'],
         erledigt: ['erledigt', 'eb-c-grn'], weg: ['ersetzt', '']
@@ -177,6 +177,14 @@
             if (a.fertig) { r.code = 'erledigt'; r.fort = 1; r.fertigAm = a.erstellt; r.ergebnis = a.sterne ? '★'.repeat(a.sterne) : 'fertig'; return r; }
             r.fort = (a.srErledigt || 0) / (a.srRunden || 1); r.ergebnis = (a.srErledigt || 0) + ' von ' + (a.srRunden || 1) + ' Runden';
             if (a.srErledigt) r.code = 'begonnen';
+            if (a.faellig && a.faellig < heute) r.code = 'ueberfaellig';
+            return r;
+        }
+        if (a.typ === 'liste') {
+            const s = window.WortListen ? WortListen.stand(a, p) : { best: 0 };
+            r.fort = s.fertig ? 1 : s.best / 100; r.ergebnis = s.versucht ? 'bestes Ergebnis ' + s.best + ' %' : '';
+            if (s.fertig) { r.code = 'erledigt'; r.fertigAm = s.am; return r; }
+            if (s.versucht) r.code = 'begonnen';
             if (a.faellig && a.faellig < heute) r.code = 'ueberfaellig';
             return r;
         }
@@ -970,6 +978,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
 
     // ---------- Assistent „Neue Aufgabe“ ----------
     const WIZ_TYPEN = [
+        ['liste', '📝', 'Eigene Liste', 'Vokabeln oder Diktat-Wörter selbst eintragen'],
         ['raetsel', '🧩', 'Rätsel', 'Mathe, Deutsch oder Englisch (Kl. 1–10)'],
         ['zeit', '⏱', 'Lernzeit', 'z. B. 20 Min. Vokabeln heute'],
         ['test', '📝', 'Test', 'Themen wählen, Zeitlimit'],
@@ -979,11 +988,12 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
     const RR_FACH = [['mathe', '🔢 Mathe'], ['de', '📖 Deutsch'], ['en', '🇬🇧 Englisch']];
-    const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel';
+    const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel' || t === 'liste';
     const SR_ART = { plus: '➕ Plus', minus: '➖ Minus', mal: '✖️ Mal', geteilt: '➗ Geteilt' };
     const SR_STUFE = { 3: 'Klasse 3', 4: 'Klasse 4', 5: 'Klasse 5+' };
     function ebWizard(typ, kind) {
         css();
+        if (window.WortListen) WortListen.edSchluss();
         if (typ === 'lektion' || typ === 'kurs') typ = 'lern';
         const ks = kinder();
         EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: [], rrK: null, srK: null, srRunden: 1, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
@@ -994,6 +1004,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         renderWiz();
     }
     function schliesseWiz(still) {
+        if (window.WortListen && EB.wiz) WortListen.edSchluss();
         gibAltFormularZurueck();
         const m = document.getElementById('eb-modal');
         if (m) m.remove();
@@ -1137,6 +1148,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         } else {
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' || w.typ === 'lern' ? '' : coinsWahl();
             if (w.typ === 'lern') body += lernAuswahlHtml(w, d[w.kinder[0]]);
+            if (w.typ === 'liste') body += listeHtml(w, d);
             if (w.typ === 'raetsel') {
                 const KMAX = 10, KMIN = 1;
                 if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(KMIN, Math.min(KMAX, kl || 2)); }
@@ -1172,7 +1184,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
                     const sw = schwaechen(d[k], 3);
                     body += `<div class="eb-opt" style="cursor:default;display:block"><b>${h(d[k].name)}</b><div class="eb-sub" style="margin-top:4px">${sw.length ? sw.map(x => h(katLabel(x.cat)) + ' (' + Math.round(x.pct * 100) + ' %)').join(' · ') : 'Noch zu wenig geübt – keine Schwäche erkennbar.'}</div></div>`;
                 });
-            } else if (w.typ === 'lern') {
+            } else if (w.typ === 'lern' || w.typ === 'liste') {
                 // Auswahl steht schon oben (lernAuswahlHtml)
             } else {
                 const kind = w.kinder[0];
@@ -1199,7 +1211,24 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
                 ${w.schritt < 3 ? `<button class="eb-btn" ${kannWeiter ? '' : 'disabled style="opacity:.4"'} onclick="ebWiz('schritt',1)">Weiter</button>` : ''}
                 ${eigenerAbschluss ? `<button class="eb-btn" onclick="ebWizFertig()">Vergeben ✓</button>` : ''}
             </div></div>`;
+        if (w.typ === 'liste' && w.schritt === 3 && window.WortListen) WortListen.edZeichne();
         if (gleicheAnsicht) { const s = m.querySelector('.eb-sheet'); if (s) s.scrollTop = altScroll; }
+    }
+    // Eigene Liste: vorhandene wählen oder neu eintragen (Eingabe: wortlisten.js)
+    function alleListen(d) {
+        const alle = {};
+        kinder().forEach(k => {
+            WortListen.eigene(d[k]).forEach(l => { alle[l.id] = alle[l.id] || l; });
+            Object.values((d[k] || {}).aufgaben || {}).forEach(a => { if (a && a.typ === 'liste' && a.w) alle[a.listeId] = alle[a.listeId] || { id: a.listeId, name: a.name, art: a.art, w: a.w }; });
+        });
+        return alle;
+    }
+    function listeHtml(w, d) {
+        if (!window.WortListen) return '';
+        if (!WortListen.edAktiv()) WortListen.edStart(null);
+        const alle = Object.values(alleListen(d)).slice(0, 12);
+        return `<div class="eb-sub">Bis wann?</div>` + faelligWahl() + (alle.length ? `<div class="eb-sub">Vorhandene Liste nehmen</div><div class="wl-schon eb-seg">` + alle.map(l => `<button class="${w.listeId === l.id ? 'eb-on' : ''}" onclick="ebWiz('listeId','${js(l.id)}')">${(WortListen.ART[l.art] || {}).icon || '📝'} ${h(l.name)}</button>`).join('') + `<button class="${w.listeId ? '' : 'eb-on'}" onclick="ebWiz('listeId','')">➕ Neu</button></div>` : '<div class="eb-sub">Neue Liste</div>')
+            + `<div data-wl-editor></div><div class="eb-sub">Erledigt, sobald dein Kind beim Schreiben oder Diktat 80 % schafft.</div>`;
     }
     function coinsWahl() {
         const w = EB.wiz;
@@ -1219,6 +1248,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         if (!w) return;
         const n = document.getElementById('eb-wiz-notiz');
         if (n) w.notiz = n.value;
+        if (w.typ === 'liste' && window.WortListen) WortListen.edLesen();
         if (was === 'typ') { w.typ = wert; if (!(istMulti(w.typ)) && w.kinder.length > 1) w.kinder = [w.kinder[0]]; }
         else if (was === 'kind') {
             const multi = istMulti(w.typ);
@@ -1249,6 +1279,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             document.querySelectorAll('#eb-modal [data-lteilen]').forEach(b => b.classList.toggle('eb-on', w.lTeilen));
             return;
         }
+        else if (was === 'listeId') { w.listeId = wert; WortListen.edStart(wert ? alleListen(daten())[wert] : null); }
         else if (was === 'rrKlasse') { w.rrK = wert; }
         else if (was === 'rrFach') { if ((w.rrFach || 'mathe') !== wert) w.rrTyp = []; w.rrFach = wert; }
         else if (was === 'rrTyp') {
@@ -1306,6 +1337,16 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
                 speichereAufgabe(k, { typ: 'zeit', minuten: w.minuten, bereich: w.bereich, tag: tag(), notiz: w.notiz || '', titel: w.minuten + ' Min. ' + BEREICH[w.bereich], ref: studyGoal.createdAt, erstellt: Date.now(), faellig: tag(), coins: w.coins });
                 ok++;
             });
+        } else if (w.typ === 'liste') {
+            const l = WortListen.edFertig();
+            if (!l) return;
+            w.kinder.forEach(k => {
+                if (!d[k] || !currentParentUser) return;
+                speichereAufgabe(k, { typ: 'liste', listeId: l.id, name: l.name, art: l.art, w: l.w, titel: 'Liste: ' + l.name, erstellt: Date.now(), faellig: w.faellig || '', coins: w.coins });
+                if (activePlayerKey === k && currentPlayer && ALL_PROFILES[k]) currentPlayer.aufgaben = ALL_PROFILES[k].aufgaben;
+                ok++;
+            });
+            try { if (typeof renderAufgabenKarte === 'function') renderAufgabenKarte(); } catch (e) { }
         } else if (w.typ === 'raetsel') {
             if (!w.rrTyp.length) { toast('Bitte mindestens ein Rätsel antippen.', 'error'); return; }
             w.kinder.forEach(k => {

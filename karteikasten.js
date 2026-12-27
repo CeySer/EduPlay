@@ -32,6 +32,8 @@
 
     // ---------------- Stapel ----------------
     function vokSet(klasse) { return (typeof VOCABULARY_DATABASE !== "undefined" && VOCABULARY_DATABASE.en) ? VOCABULARY_DATABASE.en["k" + klasse] : null; }
+    // Eigene Listen (wortlisten.js): Stapel "list:<id>", Karten "l:<id>:<wort>"
+    function eigeneListe(id) { const m = String(id).match(/^list:(.+)$/); return m && window.WortListen ? WortListen.finde(m[1]) : null; }
     function deckInfo(id) {
         if (id === "1x1") return { titel: "Kleines 1×1", icon: "✖️" };
         if (id === "1x1g") return { titel: "1×1 geteilt", icon: "➗" };
@@ -41,12 +43,15 @@
             const th = m[2] && set && set.themen ? set.themen[m[2]] : "";
             return { titel: "Englisch Kl. " + m[1] + (th ? " · " + th : ""), icon: "🇬🇧" };
         }
+        const li = eigeneListe(id); if (li) return { titel: li.name, icon: "📝" };
+        if (/^list:/.test(id)) return { titel: "Gelöschte Liste", icon: "📝" };
         return { titel: id, icon: "🗂️" };
     }
     function deckKarten(id) {
         const out = [];
         if (id === "1x1") { for (let a = 2; a <= 10; a++) for (let b = 1; b <= 10; b++) out.push("x" + a + "_" + b); }
         else if (id === "1x1g") { for (let a = 2; a <= 10; a++) for (let b = 1; b <= 10; b++) out.push("g" + a + "_" + b); }
+        else if (/^list:/.test(id)) { const l = eigeneListe(id); if (l) l.w.forEach(function (w) { out.push("l:" + l.id + ":" + WortListen.paar(w)[0]); }); }
         else {
             const m = String(id).match(/^vok:(\d+)(?::(.+))?$/);
             const set = m && vokSet(m[1]);
@@ -73,6 +78,12 @@
             const w = vokWort(key.slice(2));
             if (!w) return null;
             return { art: "wort", frage: w.de, antwort: w.foreign, formen: w.formen || "", satz: w.satz || "" };
+        }
+        m = key.match(/^l:([^:]+):(.+)$/);
+        if (m) {
+            const l = eigeneListe("list:" + m[1]), w = l && l.w.map(WortListen.paar).find(function (x) { return x[0] === m[2]; });
+            if (!w) return null;
+            return l.art === "de" ? { art: "wort", hoeren: w[0], antwort: w[0], formen: "", satz: "" } : { art: "wort", frage: w[1], antwort: w[0], formen: "", satz: "" };
         }
         return null;
     }
@@ -336,11 +347,15 @@
               <button onclick="karteiTaste('1')">1</button><button onclick="karteiTaste('2')">2</button><button onclick="karteiTaste('3')">3</button>
               <span></span><button onclick="karteiTaste('0')">0</button><button onclick="karteiTaste('skip')" style="font-size:13px">weiß nicht</button></div>`;
         } else {
-            kb.innerHTML = `<div class="text-[11px] font-black text-gray-400 uppercase tracking-wider">Was heißt …</div><div class="kk-frage">${e(k.frage)}</div><div id="kk-rueck"></div>`;
+            if (k.hoeren) {
+                kb.innerHTML = `<div class="text-[11px] font-black text-gray-400 uppercase tracking-wider">Hör zu und schreibe das Wort auf ein Blatt</div><button onclick="karteiHoeren()" style="font-size:52px;line-height:1" aria-label="Anhören">🔊</button><div id="kk-rueck"></div>`;
+                karteiHoeren();
+            } else kb.innerHTML = `<div class="text-[11px] font-black text-gray-400 uppercase tracking-wider">Was heißt …</div><div class="kk-frage">${e(k.frage)}</div><div id="kk-rueck"></div>`;
             ak.innerHTML = `<button onclick="karteiUmdrehen()" class="btn-primary w-full text-center" style="background:linear-gradient(140deg,#14b8a6,#6366f1);">🔄 Umdrehen</button>
-                <p class="text-[11px] text-gray-500 text-center mt-2">Sag die Antwort erst laut oder im Kopf – dann umdrehen.</p>`;
+                <p class="text-[11px] text-gray-500 text-center mt-2">${k.hoeren ? "Schreibe es zuerst auf – dann umdrehen und vergleichen." : "Sag die Antwort erst laut oder im Kopf – dann umdrehen."}</p>`;
         }
     }
+    function karteiHoeren() { if (sp && sp.k && sp.k.hoeren && typeof speakText === "function") speakText(sp.k.hoeren); }
     function karteiUmdrehen() {
         if (!sp || sp.gezeigt) return;
         sp.gezeigt = true;
@@ -527,7 +542,7 @@
     else start();
 
     Object.assign(window, {
-        karteiOeffnen: karteiOeffnen, karteiStart: karteiStart, karteiTaste: karteiTaste, karteiUmdrehen: karteiUmdrehen,
+        karteiOeffnen: karteiOeffnen, karteiStart: karteiStart, karteiTaste: karteiTaste, karteiUmdrehen: karteiUmdrehen, karteiHoeren: karteiHoeren,
         karteiBewerten: karteiBewerten, karteiBeenden: karteiBeenden, karteiDeckAdd: karteiDeckAdd, karteiDeckAddVok: karteiDeckAddVok,
         karteiDeckWeg: karteiDeckWeg, karteiThemen: karteiThemen, karteiDashToggle: karteiDashToggle, karteiDashRender: karteiDashRender,
         karteiDashPflicht: karteiDashPflicht, karteiDashDeck: karteiDashDeck, karteiHubKarte: hubKarte

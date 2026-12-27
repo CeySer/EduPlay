@@ -12,7 +12,7 @@
 //  würde ihn nur stören.
 // ============================================================
 
-const CACHE = 'eduplay-v293';
+const CACHE = 'eduplay-v295';
 
 // Alles, was die App zum Starten braucht. Die Fragen-Dateien landen
 // beim ersten Laden automatisch im Cache (siehe unten), damit diese
@@ -67,6 +67,8 @@ const GRUNDGERUEST = [
     './lernzeit.js',
     './rechenraetsel.js',
     './startseite.js',
+    './wort-scan.js',
+    './wortlisten.js',
     './spur-kern.js',
     './schreiben.js',
     './lernraum.js',
@@ -150,6 +152,16 @@ self.addEventListener('fetch', function (event) {
         || url.indexOf('/audio/') !== -1
         || url.indexOf('formula.js') !== -1
         || (/\/lektionen[^/]*\.js/.test(url) && url.indexOf('lektionen-loader') === -1);
+
+    // Texterkennung (rund 8 MB, Ordner mit Version): nur einmal laden
+    if (url.indexOf('/vendor/tesseract') !== -1) {
+        event.respondWith(caches.open(CACHE).then(function (cache) {
+            return cache.match(req).then(function (t) {
+                return t || fetch(req).then(function (a) { if (a && a.ok) cache.put(req, a.clone()); return a; });
+            });
+        }));
+        return;
+    }
 
     if (istDatenDatei) {
         event.respondWith(

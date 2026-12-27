@@ -5,14 +5,14 @@
 (function () {
     "use strict";
     const BEREICHE = {
-        "view-quiz": "Quiz", "view-kopfrechnen": "Kopfrechnen", "view-schriftlich": "Schriftlich rechnen", "view-schreiben": "Schreiben lernen",
+        "view-quiz": "Quiz", "view-kopfrechnen": "Kopfrechnen", "view-schriftlich": "Schriftlich rechnen", "view-schreiben": "Schreiben lernen", "view-listen": "Meine Listen",
         "view-kartei": "Karteikasten", "view-arbeit": "Klassenarbeit", "view-vokabeln": "Vokabeln",
         "view-lesen": "Lesen", "view-lektion-intro": "Kurs-Erklärung", "view-schritte": "Schritt für Schritt", "view-mitmachen": "Mitmachen", "view-video": "Lernvideo", "view-suchsel-play": "Suchsel", get "view-raetsel"() { try { const f = window.Raetsel && Raetsel.fach ? Raetsel.fach() : ""; return f === "en" ? "Englisch-Rätsel" : f === "de" ? "Deutsch-Rätsel" : "Mathe-Rätsel"; } catch (x) { return "Mathe-Rätsel"; } }
     };
     // Nachspielzeit: Normalzeit je Aufgabe (Sek.) und woran man eine neue Aufgabe erkennt
     const AUFGABE = {
         "view-quiz": [45, "#question-text"], "view-kopfrechnen": [20, ".kr-task"],
-        "view-schriftlich": [180, ".sr-fort"], "view-vokabeln": [30, "#current-index-display"], "view-raetsel": [150, ".rr-fort"]
+        "view-schriftlich": [180, ".sr-fort"], "view-listen": [45, ".wl-fort"], "view-vokabeln": [30, "#current-index-display"], "view-raetsel": [150, ".rr-fort"]
     };
     const NACH_MAX = 600;
     const ZIEL_NAME_LOG = { any: "Lernzeit", vokabeln: "Vokabeln", wissen: "Wissen-Quiz", lesen: "Lesen", suchsel: "Suchsel" };

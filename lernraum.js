@@ -10,6 +10,7 @@
     const spieler = () => (typeof currentPlayer !== "undefined" && currentPlayer) ? currentPlayer : null;
     const rrAnz = (p, fach) => (Array.isArray(p.pendingRaetsel) ? p.pendingRaetsel : []).filter(t => { if (!t || !t.id) return false; const f = /^en_/.test(String(t.id)) ? "en" : /^de_/.test(String(t.id)) ? "de" : "mathe"; return f === (fach === true ? "en" : fach === false ? "mathe" : fach); }).length;
     const anz = (l) => Array.isArray(l) ? l.filter(Boolean).length : (l ? 1 : 0);
+    const listenOffen = (p) => { try { return window.offeneListen ? offeneListen(p).length : 0; } catch (x) { return 0; } };
     const KACHEL = "w-full flex items-center gap-4 p-5 rounded-2xl text-white text-left shadow-lg transition hover:scale-[1.02]";
 
     const BEREICHE = {
@@ -40,16 +41,21 @@
             titel: "Englisch", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben, Karteikasten und Englisch-Rätsel",
             teile: [
                 { icon: "🃏", name: "Vokabeltrainer", text: "Englisch üben nach Klasse und Thema", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.switchView && switchView("vokabeln") },
+                { icon: "📝", name: "Meine Listen", text: "Eigene Vokabeln eintragen und üben", farbe: "linear-gradient(140deg,#0ea5e9,#14b8a6)", los: () => window.WortListen && WortListen.oeffne(), offen: p => listenOffen(p) },
                 { icon: "🇬🇧", name: "Englisch-Rätsel", text: "Buchstaben-Salat, Kreuzworträtsel, Satz-Puzzle & mehr", farbe: "linear-gradient(140deg,#ec4899,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
                 { icon: "🗂️", name: "Karteikasten", text: "1×1 und Vokabeln sicher auswendig lernen", farbe: "linear-gradient(140deg,#14b8a6,#6366f1)", los: () => window.karteiOeffnen && karteiOeffnen(), faellig: p => { try { return typeof window.karteiFaellig === "function" ? window.karteiFaellig(p) : 0; } catch (x) { return 0; } } }
             ]
         }
     };
+    BEREICHE.listen = {
+        titel: "Meine Listen", icon: "📝", farbe: "linear-gradient(140deg,#0ea5e9,#14b8a6)", text: "Eigene Vokabeln und Diktat-Wörter eintragen", direkt: true,
+        teile: [{ icon: "📝", name: "Meine Listen", text: "", farbe: "", los: () => window.WortListen && WortListen.oeffne(), offen: listenOffen }]
+    };
     BEREICHE.schreiben = {
         titel: "Schreiben lernen", icon: "✍️", farbe: "linear-gradient(140deg,#14b8a6,#22c55e)", text: "Buchstaben, Zahlen und deinen Namen nachspuren", direkt: true,
         teile: [{ icon: "✍️", name: "Schreiben lernen", text: "", farbe: "", los: () => window.Schreiben && Schreiben.oeffne() }]
     };
-    const KINDER = { raetsel: ["raetsel"], kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video", "raetsel"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel"] };
+    const KINDER = { raetsel: ["raetsel"], kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video", "raetsel"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel", "listen"] };
     let hub = null;   // Bereich, aus dem das Kind gerade kommt
 
     function offenGesamt(id) {
@@ -96,6 +102,8 @@ ${n ? `<span class="lr-badge">📋 ${n}</span>` : ""}<span class="lr-pfeil">›<
         // Rätsel kommt direkt hinter Kurse
         const kk2 = $("lr-kachel-kurse");
         if (kk2) { const r = $("lr-kachel-raetsel"), html = kachelHtml("raetsel"); if (!r) kk2.insertAdjacentHTML("afterend", html); else { if (r.outerHTML !== html) r.outerHTML = html; const r2 = $("lr-kachel-raetsel"); if (r2.previousElementSibling !== kk2) kk2.after(r2); } }
+        const eng = $("lr-kachel-vokabeln");
+        if (eng && window.WortListen) { const l = $("lr-kachel-listen"), html = kachelHtml("listen"); if (!l) eng.insertAdjacentHTML("afterend", html); else if (l.outerHTML !== html) l.outerHTML = html; }
         // Schreiben lernen: nur für die Jüngeren, vor den Kursen
         const sb = $("lr-kachel-schreiben"), will = !!(window.Schreiben && Schreiben.passt());
         if (!will) { if (sb) sb.remove(); }
@@ -155,7 +163,7 @@ ${n ? `<span class="lr-badge">📋 ${n}</span>` : ""}<span class="lr-pfeil">›<
         neu.__lr = true; window.switchView = neu;
     }
 
-    const CSS = `.lr-badge{position:absolute;top:10px;right:34px;background:rgba(255,255,255,.95);color:#1e1b4b;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px}
+    const CSS = `.lr-badge{position:absolute;top:10px;right:34px;background:rgba(255,255,255,.95);color:#1e1b4b!important;text-shadow:none!important;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px}
 .lr-pfeil{margin-left:auto;font-size:28px;font-weight:900;opacity:.7;padding-left:6px}`;
     function start() {
         if (!$("lr-css")) { const s = document.createElement("style"); s.id = "lr-css"; s.textContent = CSS; document.head.appendChild(s); }

@@ -59,8 +59,8 @@
     const gegenF = (f) => f === "gelb" ? "gruen" : "gelb";
     // Torwart: Figur mit langen Armen und Handschuhen
     function keeperSvg(f) {
-        const L = trikot(pick(C.leute()), f);
-        return `<g id="sp-tw"><g id="sp-tw2"><g transform="translate(-34 -134) scale(.57)">${C.figur(L, "froh")}</g><path id="sp-arm" d="M-15 -66 L-38 -92 M15 -66 L38 -92" stroke="${K}" stroke-width="14" stroke-linecap="round"/><path id="sp-arm2" d="M-15 -66 L-38 -92 M15 -66 L38 -92" stroke="${STOFF[f]}" stroke-width="8" stroke-linecap="round"/><g id="sp-hs">${[-39, 39].map(x => `<circle cx="${x}" cy="-96" r="9.5" fill="#fff" ${S}/>`).join("")}</g></g></g>`;
+        const L = Object.assign(trikot(pick(C.leute()), f), { arme: "hoch", extra: "keine" }); delete L.sitz;
+        return `<g id="sp-tw"><g id="sp-tw2"><g transform="translate(-34 -134) scale(.57)">${C.figur(L, "froh")}</g></g></g>`;
     }
     // Ein Schuss: art = elfer | frei | wand; fertig(getroffen)
     function schussSzene(o) {

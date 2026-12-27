@@ -2250,7 +2250,7 @@ ${clipBox(16, 30, 248, 66, `<g class="mh-sushiband">${[-60, 0, 60, 120, 180, 240
     });
     LADENLISTE.push(
         { id: "friseur", name: "Friseur", icon: "💇", produkt: "f", farbe: "#d46a9f", hell: "#fdeaf3", schild: "FRISEUR", tapete: "salonwand", boden: "schach", extra: [["friseurstuhl", 1840, 600], ["salonspiegel", 1840, 330], ["waschsessel", 2120, 600], ["trockenhaube", 2330, 600], ["shampooregal", 2130, 300]] },
-        { id: "sportladen", name: "Sportladen", icon: "⚽", produkt: "j", farbe: "#2f9e5b", hell: "#e6f6ec", schild: "SPORT", tapete: "sportwand", boden: "kunstrasen", extra: [["trikotstaender", 1820, 600], ["ballregal", 2100, 600], ["schuhwand", 2100, 300], ["torwand", 300, 600]] },
+        { id: "sportladen", name: "Sportladen", icon: "⚽", produkt: "j", farbe: "#2f9e5b", hell: "#e6f6ec", schild: "SPORT", tapete: "sportwand", boden: "kunstrasen", extra: [["trikotstaender", 1820, 600], ["ballregal", 2100, 600], ["schuhwand", 2100, 300], ["torwand", 300, 600], ["umkleide", 2320, 610]] },
         { id: "fitnessstudio", name: "Fitnessstudio", icon: "🏋️", produkt: "q", farbe: "#e2573b", hell: "#fdece6", schild: "FITNESS", tapete: "beton", boden: "sportmatte", extra: [["hantelbank", 1840, 600], ["hantelrack", 2110, 600], ["spinningrad", 2320, 600], ["laufband", 300, 610], ["proteindose", 1110, 444]] }
     );
     const sportBall = (t, x, y, r) => {
@@ -4335,20 +4335,64 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         }, o.id === "seilbahn" ? 0 : i * 500));
         return true;
     }
-    // Umkleide: Figur verschwindet hinter dem Vorhang und kommt im neuen Outfit heraus (nur eigene Kleidung)
+    // Umkleide: zu Hause mit eigener Kleidung (behalten, nochmal, zurück), in Boutique und Sportladen als Anprobe zum Kaufen
+    const PROBE_TEILE = [["oben", "obenF", "👕"], ["unten", "untenF", "👖"], ["schuh", "schuhe", "👟"], ["extra", null, "✨"]];
+    const PROBE_SPORT = ["fussball", "basketball", "boxen", "karate", "ballett"];
+    const mischen = (l) => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    function probeListe(L, art) {
+        const typ = Figur.typVon(L), tuch = String(L.frisur || "").startsWith("tuch"), nimm = (k) => { const r = {}; PROBE_TEILE.forEach(([a, b]) => { if (k[a]) r[a] = k[a]; if (b && k[b]) r[b] = k[b]; }); if (tuch) delete r.extra; return r; };
+        let sets = Figur.SETS.filter(q => (!q.typ || q.typ === typ) && q.kleid && q.kleid.oben && (tuch || !/tuch/.test(q.id)) && (art === "sport" ? PROBE_SPORT.includes(q.id) : q.id !== "fussball")).map(q => [q.icon + " " + q.name, nimm(q.kleid)]);
+        if (art === "sport") for (const [f, h, n] of [["blau", "weiss", "Blaues Team"], ["gelb", "schwarz", "Gelbes Team"], ["gruen", "weiss", "Grünes Team"], ["lila", "schwarz", "Lila Team"], ["orange", "blau", "Oranges Team"]]) sets.push(["⚽ " + n, nimm({ oben: "trikot", obenF: f, unten: "shorts", untenF: h, schuh: "stutzen", schuhe: "schwarz", extra: Math.random() < .5 ? "stirnband" : "keine" })]);
+        const offen = (k) => Figur.teile(Figur.passend(Object.assign({}, L, k)) || Object.assign({}, L, k)).some(id => !Figur.gehoert(spieler(), id));
+        sets = mischen(sets); return [...sets.filter(q => offen(q[1])), ...sets.filter(q => !offen(q[1]))];
+    }
     function umziehen(o) {
         const f = figurenBei(o, 420).find(x => !KAT[x.id].fest && !lookVon(x).liegt); if (!f || !window.Figur || !Figur.zufall) { sprechblase(o, "Stell eine Figur daneben – sie zieht sich um! 👗"); return true; }
-        const e = elVon(f), px = $("mh-buehne").offsetWidth / W, dx = (o.x - f.x) * px; laeuftGerade["f" + f.u] = 1;
+        const wo = raum === "boutique" ? "mode" : raum === "sportladen" ? "sport" : "", lauf = "f" + f.u; if (laeuftGerade[lauf]) return true;
+        const e = elVon(f), dx = (o.x - f.x) * $("mh-buehne").offsetWidth / W, wer = raum; laeuftGerade[lauf] = 1;
         if (!ruhig()) e.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx}px,0)`, opacity: 1, offset: .8 }, { transform: `translate(${dx}px,0)`, opacity: 0 }], { duration: 900, fill: "forwards" });
         klang("rascheln");
-        setTimeout(() => {
-            delete laeuftGerade["f" + f.u]; if (!elVon(f)) return;
-            merke(); const L = lookVon(f), n = Figur.zufall(Figur.typVon(L), id => Figur.gehoert(spieler(), id)), look = Object.assign({}, f.look);
-            ["oben", "obenF", "unten", "untenF", "schuh", "schuhe"].forEach(x => { look[x] = n[x]; });
-            f.look = look; const e2 = neuZeichnen(f); speichern();
+        setTimeout(() => { delete laeuftGerade[lauf]; if (raum !== wer || !elVon(f)) return; if ($("mh-modal").innerHTML) return raus(null); wo ? anprobe() : schrank(); }, 1050);
+        const basis = Object.assign({}, lookVon(f)); delete basis.sitz; delete basis.liegt; delete basis.decke;
+        const zeig = (L, rechts) => {
+            $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-probe"><div class="mh-probe-bild"><svg viewBox="-16 -36 152 276" xmlns="http://www.w3.org/2000/svg">${figurInner(L, "lacht")}</svg></div><div class="mh-probe-rechts">${rechts}</div></div></div>`;
+            return $("mh-modal");
+        };
+        // Vorhang auf: L = neues Aussehen, null = alles bleibt wie vorher
+        const raus = async (L) => {
+            $("mh-modal").innerHTML = ""; if (!elVon(f)) return;
+            if (L) {
+                const n = Object.assign({}, L); delete n.sitz; delete n.liegt; delete n.decke; merke();
+                if (KAT[f.id].ich && typeof activePlayerKey !== "undefined" && activePlayerKey) { delete f.look; if (spieler()) spieler().figur = n; Figur.speichern(activePlayerKey, n).then(() => { try { Figur.menuScheibe(); } catch (x) { } }); }
+                else f.look = n;
+                speichern();
+            }
+            const e2 = neuZeichnen(f);
             if (e2 && !ruhig()) e2.animate([{ transform: `translate(${dx}px,0)`, opacity: 0 }, { transform: `translate(${dx}px,0)`, opacity: 1, offset: .2 }, { transform: "none", opacity: 1 }], { duration: 900 });
-            setTimeout(() => { figurEmo(f, "lacht"); sprechblase(f, pick2(["Tadaa! 👗", "Steht mir, oder? 😎", "Das nehme ich!"])); effekt(KAT[f.id], f, "sterne", [0.5, 0.3]); klang("tada"); }, 900);
-        }, 1700);
+            setTimeout(() => { if (!elVon(f)) return; if (!L) return sprechblase(f, "Ich bleibe so! 😊"); figurEmo(f, "lacht"); sprechblase(f, pick2(["Tadaa! 👗", "Steht mir, oder? 😎", "Das ist meins!"])); effekt(KAT[f.id], f, "sterne", [0.5, 0.3]); klang("tada"); }, ruhig() ? 100 : 900);
+        };
+        const schrank = () => {
+            const n = Figur.zufall(Figur.typVon(basis), id => Figur.gehoert(spieler(), id)), L = Object.assign({}, basis); ["oben", "obenF", "unten", "untenF", "schuh", "schuhe"].forEach(x => { L[x] = n[x]; }); Figur.passend(L);
+            const m = zeig(L, `<h3>Wie gefällt dir das?</h3><p>Aus deinem eigenen Kleiderschrank</p><button class="mh-ja" data-ja>✅ Behalten</button><button class="mh-nein" data-neu>🎲 Nochmal</button><button class="mh-nein" data-weg>↩️ Zurück</button>`);
+            klang("rascheln"); m.querySelector("[data-ja]").onclick = () => raus(L); m.querySelector("[data-neu]").onclick = schrank; m.querySelector("[data-weg]").onclick = () => raus(null);
+        };
+        let liste = null, nr = 0, aus = new Set();
+        const anprobe = () => {
+            liste = liste || probeListe(basis, wo); const [name, kleid] = liste[nr], p = spieler();
+            const mitTeilen = (weg) => { const L = Object.assign({}, basis); PROBE_TEILE.forEach(([a, b]) => { if (weg.has(a)) return; if (kleid[a]) L[a] = kleid[a]; if (b && kleid[b]) L[b] = kleid[b]; }); return Figur.passend(L) || L; };
+            const L = mitTeilen(aus), voll = mitTeilen(new Set()), neu = Figur.teile(L).filter(id => !Figur.gehoert(p, id)), preis = neu.reduce((a, id) => a + Figur.teilPreis(id), 0), fehlt = preis - coins(), gez = new Set();
+            const zeilen = PROBE_TEILE.filter(([a]) => kleid[a] && kleid[a] !== "keine" && !(a === "unten" && Figur.istGanz(voll.oben))).map(([a, b, ic]) => {
+                const ids = [Figur.teilId(a, voll[a]), ...(b && voll[b] ? [Figur.teilId(b, voll[b])] : [])].filter(id => !Figur.gehoert(p, id) && !gez.has(id)); ids.forEach(id => gez.add(id));
+                const pr = ids.reduce((x, id) => x + Figur.teilPreis(id), 0), an = !aus.has(a);
+                return `<button class="mh-probe-teil${an ? " an" : ""}" data-t="${a}" aria-pressed="${an}"><i>${an ? "✓" : ""}</i><span>${ic} ${esc2(Figur.teilName(a, voll[a]))}</span>${b && voll[a] !== "barfuss" ? `<em style="background:${Figur.farbe(voll[b])}"></em>` : ""}<b>${pr ? "🪙 " + pr : "Deins"}</b></button>`;
+            }).join("");
+            const leer = PROBE_TEILE.every(([a]) => !kleid[a] || aus.has(a));
+            const m = zeig(L, `<div class="mh-probe-kopf"><button data-w="-1" aria-label="Vorheriges Outfit">‹</button><h3>${esc2(name)}</h3><button data-w="1" aria-label="Nächstes Outfit">›</button></div><div class="mh-probe-liste">${zeilen}</div><div class="mh-probe-fuss"><button class="mh-ja" data-ja ${leer || fehlt > 0 ? "disabled" : ""}>${leer ? "Nichts ausgewählt" : fehlt > 0 && preis ? `Noch ${fehlt} 🪙 – lern weiter! 💪` : preis ? `🛍️ Kaufen für 🪙 ${preis}` : "✅ Anziehen"}</button><button class="mh-nein" data-weg>↩️ Nein</button></div>`);
+            m.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { nr = (nr + +b.dataset.w + liste.length) % liste.length; aus = new Set(); klang("rascheln"); anprobe(); });
+            m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const t = b.dataset.t; aus.has(t) ? aus.delete(t) : aus.add(t); klang("ploppEins"); anprobe(); });
+            m.querySelector("[data-weg]").onclick = () => raus(null);
+            m.querySelector("[data-ja]").onclick = () => { if (leer || preis && coins() < preis) return; if (preis) { if (p) { Figur.schrank(p).push(...neu); } zahle(preis); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); klang2("pling"); } raus(L); };
+        };
         return true;
     }
     // Rückgabe true = erledigt
@@ -5599,6 +5643,8 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         if (!d.raeume.includes("garage")) raumGeben("garage");      // Abenteuer-Welt: Garage ist frei
         // Schon gekaufte Figuren: ihre Kleidung gehört dem Kind auch
         d.besitz.forEach(id => { if (/^fig_/.test(id)) kleiderGeben(id); });
+        // Umkleide im Sportladen für alle, die ihn schon haben (einmalig)
+        if (d.raeume.includes("sportladen") && !d.probeSport) { d.probeSport = 1; const z = d.zimmer.sportladen; if (!d.besitz.includes("umkleide")) d.besitz.push("umkleide"); if (!z.dinge.some(x => x.id === "umkleide")) { const n = { u: uidN++, id: "umkleide", x: 2320, y: 610, f: 0 }; grenzen(n); z.dinge.push(n); } }
         doppelteWeg();
     }
     let speichernT = 0;
@@ -6432,6 +6478,14 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .mh-dialog{width:100%;max-width:330px;background:#fffaf0;border:4px solid var(--mh-k);border-radius:22px;padding:18px;text-align:center;color:var(--mh-k);box-shadow:0 8px 0 rgba(61,43,41,.35);animation:mh-plopp .35s cubic-bezier(.3,1.6,.5,1);max-height:calc(100dvh - 16px);overflow-y:auto}
 #view-haus .mh-dialog .mh-bild{height:110px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
 #view-haus .mh-dialog .mh-bild svg{max-height:110px;max-width:200px;width:auto;height:auto;overflow:visible}
+#view-haus .mh-dialog.mh-probe{max-width:min(620px,calc(100vw - 20px));display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:14px;align-items:center;padding:14px}
+#view-haus .mh-probe-bild{height:min(66vh,330px);border-radius:18px;border:3px solid var(--mh-k);background:radial-gradient(circle at 50% 35%,#fff 0,#ffe3ee 70%)}#view-haus .mh-probe-bild svg{width:100%;height:100%;animation:mh-dreh2 .7s ease-out}@keyframes mh-dreh2{0%{transform:scaleX(.1)}35%{transform:scaleX(-1)}70%{transform:scaleX(.2)}100%{transform:none}}
+#view-haus .mh-probe .mh-ja,#view-haus .mh-probe .mh-nein{margin-top:8px;padding:10px}#view-haus .mh-probe .mh-ja:disabled{background:#e9e2d6;box-shadow:none}
+#view-haus .mh-probe-kopf{display:flex;align-items:center;gap:6px}#view-haus .mh-probe-kopf h3{flex:1;font-size:1.1rem}#view-haus .mh-probe-kopf button{flex:none;width:44px;height:44px;border:3px solid var(--mh-k);border-radius:50%;background:#fff;color:var(--mh-k);font-weight:900;font-size:1.4rem;line-height:1}
+#view-haus .mh-probe-liste{display:grid;gap:6px;margin-top:8px}#view-haus .mh-probe-teil{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;border:2.5px solid var(--mh-k);border-radius:13px;background:#f1ebe0;color:var(--mh-k);font-weight:800;font-size:.95rem;text-align:left}#view-haus .mh-probe-teil.an{background:#fff}#view-haus .mh-probe-teil i{flex:none;width:22px;height:22px;border:2.5px solid var(--mh-k);border-radius:7px;font-style:normal;line-height:17px;text-align:center;background:#fff}#view-haus .mh-probe-teil.an i{background:#a5dc9a}#view-haus .mh-probe-teil span{flex:1}#view-haus .mh-probe-teil em{width:18px;height:18px;border-radius:50%;border:2px solid var(--mh-k)}
+#view-haus .mh-probe-fuss{display:grid;grid-template-columns:1fr auto;gap:8px}#view-haus .mh-probe-fuss .mh-nein{padding:10px 16px;width:auto}
+@media (max-width:480px){#view-haus .mh-dialog.mh-probe{grid-template-columns:1fr}#view-haus .mh-probe-bild{height:min(34vh,260px)}}
+@media (prefers-reduced-motion:reduce){#view-haus .mh-probe-bild svg{animation:none}}
 #view-haus .mh-dialog h3{font-weight:900;font-size:1.3rem;margin:0}
 #view-haus .mh-dialog p{margin:6px 0 0;font-weight:700}
 #view-haus .mh-ja{width:100%;margin-top:14px;padding:13px;border-radius:16px;border:3px solid var(--mh-k);background:#ffcf3f;color:var(--mh-k);font-weight:900;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 0 var(--mh-k)}

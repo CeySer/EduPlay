@@ -4524,3 +4524,4 @@ body:has(#view-guest-join:not(.hidden)) .fab-container { display: none !importan
 #lokal-frage button { width: 100%; min-height: 46px; text-align: center; }
 #lokal-frage .lf-weg { background: none; border: 0; color: inherit; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
 @media (max-height: 480px) { #lokal-frage .lf-bild { display: none; } }
+#auth-login-btn:disabled, #auth-register-btn:disabled, #auth-google-btn:disabled { opacity: .55; cursor: wait; }

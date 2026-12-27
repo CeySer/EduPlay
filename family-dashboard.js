@@ -59,24 +59,40 @@
             return null;
         }
 
+        // Doppeltes Tippen darf keine zweite Anfrage auslösen (sonst entstehen zwei
+        // Konten mit derselben E-Mail). Sperrt die Knöpfe, bis die Anfrage fertig ist.
+        let authLaeuft = false;
+        function authEinmal(knopfId, anfrage) {
+            if (authLaeuft) return;
+            authLaeuft = true;
+            const knoepfe = ["auth-login-btn", "auth-register-btn", "auth-google-btn"].map(id => document.getElementById(id)).filter(Boolean);
+            const mein = document.getElementById(knopfId), text = mein && mein.innerHTML;
+            knoepfe.forEach(b => { b.disabled = true; });
+            if (mein) mein.textContent = "Einen Moment …";
+            const frei = () => { authLaeuft = false; knoepfe.forEach(b => { b.disabled = false; }); if (mein) mein.innerHTML = text; };
+            let p;
+            try { p = Promise.resolve(anfrage()); } catch (e) { p = Promise.reject(e); }
+            p.catch(e => showToast(authFehlerText(e), "error")).then(frei);
+        }
+
         function registerParent() {
+            if (authLaeuft) return;
             const f = authFelder();
             if (!f) return;
             if (f.p.length < 6) { showToast(authFehlerText({ code: "auth/weak-password" }), "error"); return; }
             elternBestaetigt(() => {
-                auth.createUserWithEmailAndPassword(f.e, f.p)
+                authEinmal("auth-register-btn", () => auth.createUserWithEmailAndPassword(f.e, f.p)
                     .then((cred) => cred.user.sendEmailVerification()
                         .then(() => showToast("Account erstellt! Wir haben dir eine Bestätigungsmail geschickt 📧", "success"))
-                        .catch(() => showToast("Account erstellt – die Bestätigungsmail ging leider nicht raus.", "error")))
-                    .catch(err => showToast(authFehlerText(err), "error"));
+                        .catch(() => showToast("Account erstellt – die Bestätigungsmail ging leider nicht raus.", "error"))));
             });
         }
 
         function loginParent() {
+            if (authLaeuft) return;
             const f = authFelder();
             if (!f) return;
-            auth.signInWithEmailAndPassword(f.e, f.p)
-                .catch(err => showToast(authFehlerText(err), "error"));
+            authEinmal("auth-login-btn", () => auth.signInWithEmailAndPassword(f.e, f.p));
         }
 
         function logoutParent() {
@@ -87,12 +103,12 @@
 
         function loginWithGoogle() {
             elternBestaetigt(() => {
-                auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+                authEinmal("auth-google-btn", () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
                     .catch(err => {
                         // Fenster selbst geschlossen: kein Fehler
                         if (err && /popup-closed-by-user|cancelled-popup-request/.test(err.code)) return;
-                        showToast(authFehlerText(err), "error");
-                    });
+                        throw err;
+                    }));
             });
         }
 

@@ -5506,9 +5506,14 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "spielhalle", name: "Spielhalle", icon: "🎪", preis: 450, tapete: "arcade", boden: "arcadeboden", geschenk: [["spielautomat", 950, 520], ["popcorn", 1200, 540], ["kicker", 1450, 600]] },
         ...LADENLISTE.map(l => ({ id: l.id, name: l.name, icon: l.icon, preis: l.preis || 400, tapete: l.tapete, boden: l.boden, laden: !l.draussen, geschenk: l.draussen ? l.extra : [...LADEN_BASIS, ...l.extra] }))
     ];
+    // Zwei Welten, ein Stand: Coins, Figuren und Gegenstände sind gemeinsam. Alles, was hier nicht steht, gehört zu „Meine Welt“
+    const ABENTEUER = { tempo: ["garage", "autowerkstatt", "rennstrecke", "stadion", "sportplatz", "turnhalle", "kletterhalle"], entdecken: ["feuerwache", "dinopark", "schloss", "weltraum", "spielhalle"] };
+    const weltVon = (id) => ABENTEUER.tempo.includes(id) || ABENTEUER.entdecken.includes(id) ? "a" : "m";
+    const WELTEN = { m: { name: "Meine Welt", icon: "🏠", start: "wohn" }, a: { name: "Abenteuer-Welt", icon: "🏁", start: "garage" } };
+    { const r = [...ABENTEUER.tempo, ...ABENTEUER.entdecken]; RAEUME.sort((a, b) => r.indexOf(a.id) - r.indexOf(b.id)); }
     const START = {
-        besitz: ["mondsonne", "sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster"],
-        tapeten: ["creme"], boeden: ["dielen"], raeume: ["wohn"],
+        besitz: ["mondsonne", "sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster", "auto", "werkbank", "werkzeugwand"],
+        tapeten: ["creme", "ziegel"], boeden: ["dielen", "betonboden"], raeume: ["wohn", "garage"],
         zimmer: {
             wohn: { tapete: "creme", boden: "dielen", dinge: [["fenster", 1080, 345], ["fenster", 1640, 345], ["teppich", 1210, 594], ["sofa_blau", 1210, 540], ["couchtisch", 1210, 615], ["stehlampe", 1440, 548]] },
             kueche: { tapete: "creme", boden: "dielen", dinge: [] },
@@ -5517,7 +5522,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             garten: { tapete: "creme", boden: "dielen", dinge: [] },
             spielzimmer: { tapete: "creme", boden: "dielen", dinge: [] },
             turnhalle: { tapete: "creme", boden: "dielen", dinge: [] }, kletterhalle: { tapete: "creme", boden: "dielen", dinge: [] },
-            garage: { tapete: "creme", boden: "dielen", dinge: [] }, schwimmbad: { tapete: "creme", boden: "dielen", dinge: [] },
+            garage: { tapete: "ziegel", boden: "betonboden", dinge: [["auto", 1150, 600], ["werkbank", 1500, 520], ["werkzeugwand", 1500, 300]] }, schwimmbad: { tapete: "creme", boden: "dielen", dinge: [] },
             musik: { tapete: "creme", boden: "dielen", dinge: [] }, weltraum: { tapete: "creme", boden: "dielen", dinge: [] },
             schloss: { tapete: "creme", boden: "dielen", dinge: [] }, tierarzt: { tapete: "creme", boden: "dielen", dinge: [] },
             baeckerei: { tapete: "creme", boden: "dielen", dinge: [] }, spielhalle: { tapete: "creme", boden: "dielen", dinge: [] }
@@ -5558,6 +5563,12 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     }
     let leerCache = null;
     function neuerStandLeer() { if (!leerCache) { const u = uidN; leerCache = neuerStand(); uidN = u; } return leerCache; }
+    function raumGeben(id) {
+        const r = RAEUME.find(x => x.id === id), z = D.zimmer[id]; D.raeume.push(id);
+        if (r.tapete) { z.tapete = r.tapete; if (!D.tapeten.includes(r.tapete)) D.tapeten.push(r.tapete); }
+        if (r.boden) { z.boden = r.boden; if (!D.boeden.includes(r.boden)) D.boeden.push(r.boden); }
+        for (const [gid, x, y] of (r.geschenk || [])) { if (!D.besitz.includes(gid)) D.besitz.push(gid); const o = { u: uidN++, id: gid, x, y, f: 0 }; grenzen(o); z.dinge.push(o); }
+    }
     let ladeVersuche = 0;
     function laden() {
         let d = null;
@@ -5585,6 +5596,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         for (const r of RAEUME) if (!d.zimmer[r.id]) d.zimmer[r.id] = { tapete: "creme", boden: "dielen", dinge: [] };
         for (const r of Object.values(d.zimmer)) for (const o of r.dinge) uidN = Math.max(uidN, (o.u || 0) + 1);
         D = d;
+        if (!d.raeume.includes("garage")) raumGeben("garage");      // Abenteuer-Welt: Garage ist frei
         // Schon gekaufte Figuren: ihre Kleidung gehört dem Kind auch
         d.besitz.forEach(id => { if (/^fig_/.test(id)) kleiderGeben(id); });
         doppelteWeg();
@@ -6184,7 +6196,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .mh-plus{padding:7px 12px;border-radius:15px;border-width:2.5px;font-size:.85rem}
 #view-haus .mh-pfeil{width:34px;height:46px;border-radius:12px;border-width:2.5px;font-size:1.3rem}
 #view-haus .mh-werkzeug button{width:38px;height:38px;border-radius:12px;border-width:2.5px;font-size:1.05rem;box-shadow:0 2px 0 var(--mh-k)}
-#view-haus .mh-stadtknopf{margin-left:6px;flex:none}
+#view-haus .mh-stadtknopf,#view-haus .mh-weltknopf{margin-left:6px;flex:none}
 #view-haus [class^="ms-"]{display:none}
 #view-haus .ms-sonne{display:inline}
 #view-haus .w-regen .ms-sonne,#view-haus .w-gewitter .ms-sonne,#view-haus .w-schnee .ms-sonne,#view-haus .w-sturm .ms-sonne{display:none}
@@ -6442,18 +6454,29 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         const rw = $("view-rewards");
         if (rw && !$("mh-kachel")) {
             const b = document.createElement("button");
-            b.id = "mh-kachel"; b.setAttribute("onclick", "MeinHaus.oeffne()");
+            b.id = "mh-kachel"; b.setAttribute("onclick", "window.WeltStart?WeltStart.oeffne():MeinHaus.oeffne('m')");
             b.className = "w-full flex items-center gap-4 p-5 rounded-2xl text-left shadow-lg transition hover:scale-[1.02]";
-            b.style.cssText = "background:linear-gradient(140deg,#ffcf3f,#f2906c);color:#3d2b29;margin-top:12px";
-            b.innerHTML = `<span class="shrink-0" style="display:flex;width:56px">${svgVon(KAT.sofa_blau, 'width="56"')}</span><span><span class="block text-lg font-black">Meine Welt</span><span class="block text-xs font-bold" style="opacity:.75">Einrichten und mit Coins neue Möbel kaufen</span></span>`;
+            b.style.cssText = "background:linear-gradient(110deg,#ffcf3f 0,#f7a06c 48%,#7ea8f6 52%,#58b487 100%);color:#3d2b29;margin-top:12px";
+            b.innerHTML = `<span class="shrink-0" style="display:flex;flex-direction:column;gap:4px;width:56px">${svgVon(KAT.sofa_blau, 'width="50"')}${svgVon(KAT.auto, 'width="50"')}</span><span><span class="block text-lg font-black">Meine Welt &amp; Abenteuer-Welt</span><span class="block text-xs font-bold" style="opacity:.75">Figur wählen, einrichten, Rennen fahren, Feuer löschen</span></span>`;
             const er = $("er-kachel"), zurueck = rw.querySelector("button");
             if (er) er.insertAdjacentElement("afterend", b); else if (zurueck) zurueck.insertAdjacentElement("afterend", b); else rw.prepend(b);
         }
     }
 
-    function oeffne() {
+    function weltRaum(w) { const r = (D.letzter || {})[w]; return r && weltVon(r) === w && D.raeume.includes(r) ? r : WELTEN[w].start; }
+    function weltWechsel(w) { const m = $("mh-modal"); if (m) m.innerHTML = ""; window.MeinHaus._raum(weltRaum(w)); klang("wusch"); meldung(`${WELTEN[w].icon} ${WELTEN[w].name}`); }
+    // Die eigene Figur kommt mit in den Raum
+    function ichMitnehmen() {
+        if (!D.besitz.includes("fig_ich")) D.besitz.push("fig_ich");
+        const ziel = D.zimmer[raum].dinge; if (ziel.some(o => o.id === "fig_ich")) return;
+        let ichF = null; for (const z of [...Object.values(D.zimmer).map(z => z.dinge), D.korb || []]) for (let i = z.length - 1; i >= 0; i--) if (z[i].id === "fig_ich") ichF = z.splice(i, 1)[0];
+        const o = Object.assign({ u: uidN++, id: "fig_ich", f: 0 }, ichF || {}, { x: 860, y: 610 }); delete o.auf; grenzen(o); ziel.push(o); speichern();
+    }
+    function oeffne(w, mitFigur) {
         einbauen(); laden();
+        if (WELTEN[w]) raum = weltRaum(w);
         if (!D.raeume.includes(raum)) raum = "wohn";
+        if (mitFigur) ichMitnehmen();
         auswahl = null;
         if (typeof switchView === "function") switchView("haus");
         vollbild();
@@ -6480,16 +6503,17 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     }
     function zimmerwahl(reiter) {
         sfx("tap");
-        const art = (id) => istLaden(id) ? "laeden" : (istDraussenOrt(id) || id === "garten") ? "draussen" : "haus";
-        const r = reiter || art(raum), liste = RAEUME.filter(x => art(x.id) === r);
+        const art = (id) => ABENTEUER.tempo.includes(id) ? "tempo" : ABENTEUER.entdecken.includes(id) ? "entdecken" : istLaden(id) ? "laeden" : (istDraussenOrt(id) || id === "garten") ? "draussen" : "haus";
+        const r = reiter || art(raum), w = r === "tempo" || r === "entdecken" ? "a" : "m", andere = w === "a" ? "m" : "a", liste = RAEUME.filter(x => art(x.id) === r);
         const tab = (id, t) => `<button class="${r === id ? "an" : ""}" onclick="MeinHaus._zimmerwahl('${id}')">${t}</button>`;
-        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-raumdialog"><div class="mh-reiter">${tab("haus", "🏠 Zuhause")}${tab("laeden", "🏙️ Läden")}${tab("draussen", "🌳 Draußen")}</div>
+        $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-raumdialog"><div class="mh-reiter">${w === "a" ? tab("tempo", "🏁 Tempo &amp; Sport") + tab("entdecken", "🦖 Entdecken") : tab("haus", "🏠 Zuhause") + tab("laeden", "🏙️ Läden") + tab("draussen", "🌳 Draußen")}</div>
 <div class="mh-zimmer">${liste.map(x => { const hat = D.raeume.includes(x.id); return `<button class="mh-zkarte ${x.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${x.id}')"><span class="mh-zicon">${x.icon}</span><b>${x.name}</b>${hat ? (x.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${x.preis} 🪙</small>`}</button>`; }).join("")}</div>
-${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙️ Straße von außen ansehen</button>` : ""}<button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
+${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙️ Straße von außen ansehen</button>` : ""}<div class="mh-garknoepfe" style="margin-top:8px"><button class="mh-nein" style="background:${andere === "a" ? "#5b8def;color:#fff" : "#ffcf3f"}" onclick="MeinHaus._welt('${andere}')">${WELTEN[andere].icon} Zu: ${WELTEN[andere].name}</button><button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div></div>`;
     }
     function zeichneRaeume() {
         const r = RAEUME.find(x => x.id === raum) || RAEUME[0];
-        $("mh-raeume").innerHTML = `<button class="mh-raum an" onclick="MeinHaus._zimmerwahl()">${r.icon} ${r.name} <span style="opacity:.6">▾</span></button>` + ((istLaden(raum) || istDraussenOrt(raum)) ? `<button class="mh-rund mh-stadtknopf" aria-label="Nach Hause" onclick="MeinHaus._raum('wohn')">🏠</button>` : `<button class="mh-rund mh-stadtknopf" aria-label="Einkaufsstraße" onclick="MeinHaus._strasse()">🏙️</button>`);
+        const wa = weltVon(raum) === "a" ? "m" : "a"; D.letzter = D.letzter || {}; D.letzter[weltVon(raum)] = raum;
+        $("mh-raeume").innerHTML = `<button class="mh-raum an" onclick="MeinHaus._zimmerwahl()">${r.icon} ${r.name} <span style="opacity:.6">▾</span></button>` + (weltVon(raum) === "a" ? "" : (istLaden(raum) || istDraussenOrt(raum)) ? `<button class="mh-rund mh-stadtknopf" aria-label="Nach Hause" onclick="MeinHaus._raum('wohn')">🏠</button>` : `<button class="mh-rund mh-stadtknopf" aria-label="Einkaufsstraße" onclick="MeinHaus._strasse()">🏙️</button>`) + `<button class="mh-rund mh-weltknopf" aria-label="${WELTEN[wa].name}" onclick="MeinHaus._welt('${wa}')">${WELTEN[wa].icon}</button>`;
     }
     function zimmer() { return D.zimmer[raum]; }
     const WETTER = [["auto", "🔄", "Passend zur Jahreszeit"], ["sonne", "☀️", "Sonne"], ["wolken", "⛅", "Wolkig"], ["regen", "🌧️", "Regen"], ["gewitter", "⛈️", "Gewitter"], ["sturm", "🌬️", "Sturm & Wind"], ["schnee", "❄️", "Schnee"], ["regenbogen", "🌈", "Regenbogen"], ["nebel", "🌫️", "Nebel"]];
@@ -6568,11 +6592,11 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
     // ---------------- Nachbarzimmer (rüberwischen) ----------------
     function nachbar(r) {
         if (!D) return null;
-        const meine = RAEUME.filter(x => D.raeume.includes(x.id));
+        const meine = RAEUME.filter(x => D.raeume.includes(x.id) && weltVon(x.id) === weltVon(raum));
         const i = meine.findIndex(x => x.id === raum);
         const n = meine[i + r];
         if (n) return { id: n.id, name: n.name, icon: n.icon, zu: false };
-        if (r > 0) { const z = RAEUME.find(x => !D.raeume.includes(x.id)); if (z) return { id: z.id, name: z.name, icon: z.icon, preis: z.preis, zu: true }; }
+        if (r > 0) { const z = RAEUME.find(x => !D.raeume.includes(x.id) && weltVon(x.id) === weltVon(raum)); if (z) return { id: z.id, name: z.name, icon: z.icon, preis: z.preis, zu: true }; }
         return null;
     }
     let tuerKey = "";
@@ -7518,7 +7542,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     function strasse() {
         sfx("tap");
         $("mh-modal").innerHTML = `<div class="mh-strasse"><div class="mh-strasse-kopf"><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._zu()">✕</button><h3>🏙️ Einkaufsstraße</h3><button class="mh-heim" onclick="MeinHaus._zu();MeinHaus._raum('wohn')">🏠 Nach Hause</button></div>
-<div class="mh-strasse-reihe">${LADENLISTE.map(l => { const hat = D.raeume.includes(l.id); return `<button class="mh-laden${hat ? "" : " zu"}${l.id === raum ? " hier" : ""}" data-l="${l.id}" aria-label="${l.name}">${fassade(l, hat)}</button>`; }).join("")}</div></div>`;
+<div class="mh-strasse-reihe">${LADENLISTE.filter(l => weltVon(l.id) === "m").map(l => { const hat = D.raeume.includes(l.id); return `<button class="mh-laden${hat ? "" : " zu"}${l.id === raum ? " hier" : ""}" data-l="${l.id}" aria-label="${l.name}">${fassade(l, hat)}</button>`; }).join("")}</div></div>`;
         $("mh-modal").querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
             const id = b.dataset.l;
             if (!D.raeume.includes(id)) return kaufDialog("raum", id);
@@ -7713,11 +7737,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         zahle(preis); $("mh-modal").innerHTML = ""; sfx("win");
         if (art === "ding") { D.besitz.push(id); kleiderGeben(id); zeichnePanel(); hinstellen(id); }
         else if (art === "raum") {
-            const r = RAEUME.find(x => x.id === id), z = D.zimmer[id];
-            D.raeume.push(id); raum = id; auswahl = null;
-            if (r.tapete) { z.tapete = r.tapete; if (!D.tapeten.includes(r.tapete)) D.tapeten.push(r.tapete); }
-            if (r.boden) { z.boden = r.boden; if (!D.boeden.includes(r.boden)) D.boeden.push(r.boden); }
-            for (const [gid, x, y] of (r.geschenk || [])) { if (!D.besitz.includes(gid)) D.besitz.push(gid); const o = { u: uidN++, id: gid, x, y, f: 0 }; grenzen(o); z.dinge.push(o); }
+            raumGeben(id); raum = id; auswahl = null;
             zeichneRaeume(); zeichneZimmer(); zeichnePanel(); mitte();
         }
         else { (art === "tapete" ? D.tapeten : D.boeden).push(id); flaeche(id); }
@@ -7734,7 +7754,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
     }
 
     window.MeinHaus = {
-        oeffne,
+        oeffne, _welt: weltWechsel,
         _raum: (id) => { if (!D.raeume.includes(id)) return kaufDialog("raum", id); if (id !== raum) { filter = "hier"; bereichOffen = false; } raum = id; auswahl = null; zeichneRaeume(); zeichneZimmer(); zeichnePanel(); mitte(); sfx("tap"); },
         _filter: (f) => { filter = f; bereichOffen = true; zeichnePanel(); sfx("tap"); },
         _bereich: (g) => { if (g) { filter = g; bereichOffen = true; } else bereichOffen = false; zeichnePanel(); const pn = $("mh-panel"); if (pn) pn.scrollTop = 0; sfx("tap"); },

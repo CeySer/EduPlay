@@ -2681,7 +2681,7 @@ const geladen = _questionCounts[key] || 0;
         let onboardStep = 0;
 
         function maybeShowOnboarding() {
-            if (window.LOKAL && LOKAL.aktiv) return;   // ohne Konto: gleich losspielen
+            if (window.LOKAL && (LOKAL.aktiv || LOKAL.offen)) return;   // ohne Konto: gleich losspielen; offen: erst die Frage nach dem Spielstand
             try {
                 if (localStorage.getItem(ONBOARD_KEY) === "done") return;
             } catch (e) { return; }

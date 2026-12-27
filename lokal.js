@@ -125,7 +125,7 @@
         if (k.length === 1) await selectProfile(k[0]); else { renderFamilyHub(); switchView("family-hub"); }
         hinweisKarte();
     }
-    function beende() { LOKAL.aktiv = false; hoerer = []; document.documentElement.classList.remove("ohne-konto"); menueText(); hinweisKarte(); }
+    function beende() { LOKAL.offen = hat(); LOKAL.aktiv = false; hoerer = []; document.documentElement.classList.remove("ohne-konto"); menueText(); hinweisKarte(); }
     function menueText() { document.querySelectorAll(".drawer-menu-item.danger").forEach(b => { b.innerHTML = LOKAL.aktiv ? '<span class="icon">💾</span> Eltern: Spielstand sichern' : '<span class="icon">🚪</span> Ausloggen'; }); }
 
     // ---------- Startseite „Wer bist du?“ ----------
@@ -176,19 +176,56 @@
     }
 
     // ---------- Ins Familienkonto übernehmen ----------
+    const echte = () => Object.values(ALL_PROFILES || {}).filter(p => p && !p.isGuest);
+    function freierName(n) { const da = new Set(echte().map(p => String(p.name || "").trim().toLowerCase())); if (!da.has(n.trim().toLowerCase())) return n; for (let i = 2; ; i++) { const x = n.slice(0, 20) + " " + i; if (!da.has(x.toLowerCase())) return x; } }
+    // Konto hat schon Spieler: für jeden Spieler vom Gerät einzeln fragen → "neu" | "weg" | "spaeter"
+    function frageSpieler(p) {
+        return new Promise((fertig) => {
+            const n = p.name || "Spieler", vor = freierName(n), o = document.createElement("div"), alt = document.activeElement; o.id = "lokal-frage"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "lf-titel");
+            o.innerHTML = `<div class="glass-card"><div class="lf-bild">${p.figur && window.Figur ? Figur.ganz(p.figur, "lacht") : "💾"}</div><h3 id="lf-titel"></h3><p>Eure Spieler im Konto bleiben, wie sie sind.</p><label for="lf-name">Name im Konto</label><input id="lf-name" class="input-modern font-bold" maxlength="24" autocomplete="off"><small id="lf-doppelt"></small><button type="button" class="btn-primary" data-w="neu">➕ Als neuen Spieler hinzufügen</button><button type="button" class="btn-secondary" data-w="spaeter">⏰ Später entscheiden</button><button type="button" class="lf-weg" data-w="weg">🗑 Nicht übernehmen und löschen</button></div>`;
+            const inp = o.querySelector("#lf-name"); o.querySelector("#lf-titel").textContent = `„${n}“ von diesem Gerät (${(p.coins || 0).toLocaleString("de-DE")} Coins)`; inp.value = vor; o.querySelector("#lf-doppelt").textContent = vor !== n ? `„${n}“ gibt es im Konto schon. Du kannst den Namen ändern.` : "";
+            const zu = (was) => { document.removeEventListener("keydown", taste, true); o.remove(); try { if (alt) alt.focus(); } catch (e) { } fertig(was); };
+            const taste = (e) => { if (e.key === "Escape") { e.stopPropagation(); zu({ was: "spaeter" }); } }; document.addEventListener("keydown", taste, true);
+            o.querySelectorAll("[data-w]").forEach(b => b.onclick = async () => {
+                const was = b.dataset.w;
+                if (was === "neu") { const name = cleanInput(inp.value, 24); if (!name) { sag("Bitte einen Namen eingeben.", "error"); inp.focus(); return; } if (freierName(name) !== name) { sag(`„${name}“ gibt es im Konto schon.`, "error"); inp.focus(); return; } return zu({ was, name }); }
+                if (was === "weg") { o.style.visibility = "hidden"; const ja = await appConfirm(`Der Spielstand von „${n}“ auf diesem Gerät wird gelöscht. Das geht nicht rückgängig zu machen.`, { titel: "Wirklich löschen?", icon: "🗑", okText: "Löschen", abbrechenText: "Zurück", gefahr: true }); o.style.visibility = ""; if (!ja) return; }
+                zu({ was });
+            });
+            document.body.appendChild(o); o.querySelector("[data-w=neu]").focus();
+        });
+    }
+    let fragt = false;
     async function uebernehmen() {
-        if (!hat() || LOKAL.aktiv || !currentParentUser || currentParentUser.isAnonymous) return;
-        const P = profile(), namen = P.map(p => S.docs[p].name || "Spieler").join(", ");
-        if (!(await appConfirm(`Auf diesem Gerät gibt es einen Spielstand ohne Konto: ${namen}. In euer Familienkonto übernehmen?`, { titel: "Spielstand sichern?", icon: "💾", okText: "Ja, übernehmen", abbrechenText: "Nein" }))) return;
-        const uid = currentParentUser.uid, wurzel = altCol("parents").doc(uid), frist = (x) => Promise.race([x, new Promise((_, n) => setTimeout(() => n(new Error("Zeit")), 20000))]);
+        if (fragt) return;
+        if (LOKAL.aktiv || !hat() || !currentParentUser || currentParentUser.isAnonymous) { LOKAL.offen = false; return; }
+        fragt = true;
+        const uid = currentParentUser.uid, noch = () => currentParentUser && currentParentUser.uid === uid, wurzel = altCol("parents").doc(uid), frist = (x) => Promise.race([x, new Promise((_, n) => setTimeout(() => n(new Error("Zeit")), 20000))]);
+        const schreibe = (pfad, d) => { const [c, id] = pfad.split("/"); return frist(wurzel.collection(c).doc(id).set(d)); };
+        let dazu = 0;
         try {
-            const alt = await wurzel.get(), da = alt.exists ? alt.data() : {}, fam = S.docs[""] || {}, neu = {};
-            ["rewards", "adminPin", "testTemplates"].forEach(f => { if (fam[f] && (Array.isArray(fam[f]) ? fam[f].length && !(da[f] || []).length : !da[f])) neu[f] = fam[f]; });
-            for (const p of Object.keys(S.docs)) { if (!p || !/^(profiles|rewardRequests|slf_eigene)\//.test(p)) continue; const [c, id] = p.split("/"); await frist(wurzel.collection(c).doc(id).set(kopie(S.docs[p]))); }
-            if (Object.keys(neu).length) await frist(wurzel.set(neu, { merge: true }));
-            P.forEach(p => { ALL_PROFILES[p.slice(9)] = kopie(S.docs[p]); });
-            leeren(); await loadFamilyRewards(); renderFamilyHub(); sag("Gesichert! Der Spielstand ist jetzt in eurem Konto. 🎉", "success");
+            const P = profile(), wahl = {};
+            if (!echte().length) {
+                if (!(await appConfirm(`Auf diesem Gerät gibt es einen Spielstand ohne Konto: ${P.map(p => S.docs[p].name || "Spieler").join(", ")}. In euer Familienkonto übernehmen?`, { titel: "Spielstand sichern?", icon: "💾", okText: "Ja, übernehmen", abbrechenText: "Später" }))) return;
+                P.forEach(p => { wahl[p] = { was: "neu", name: S.docs[p].name || "Spieler" }; });
+            }
+            for (const p of P) {
+                const w = wahl[p] || await frageSpieler(S.docs[p]); if (!noch()) return;
+                if (w.was === "spaeter") continue;
+                const key = p.slice(9), mit = Object.keys(S.docs).filter(x => x.startsWith("rewardRequests/") && S.docs[x].profileKey === key);
+                if (w.was === "neu") { const d = Object.assign(kopie(S.docs[p]), { name: w.name }); await schreibe(p, d); for (const x of mit) await schreibe(x, kopie(S.docs[x])); if (!noch()) return; ALL_PROFILES[key] = d; dazu++; }
+                delete S.docs[p]; mit.forEach(x => { delete S.docs[x]; }); schreib(); renderFamilyHub();
+            }
+            if (dazu) {
+                const alt = await wurzel.get(), da = alt.exists ? alt.data() || {} : {}, fam = S.docs[""] || {}, neu = {};
+                ["rewards", "adminPin", "testTemplates"].forEach(f => { if (fam[f] && (Array.isArray(fam[f]) ? fam[f].length && !(da[f] || []).length : !da[f])) neu[f] = fam[f]; });
+                if (Object.keys(neu).length) await frist(wurzel.set(neu, { merge: true }));
+                for (const x of Object.keys(S.docs)) if (x.startsWith("slf_eigene/")) await frist(wurzel.collection("slf_eigene").doc(x.slice(11)).set(kopie(S.docs[x]), { merge: true }));
+                if (noch()) await loadFamilyRewards(); renderFamilyHub(); sag("Gesichert! Der Spielstand ist jetzt in eurem Konto. 🎉", "success");
+            }
+            if (!hat()) leeren();
         } catch (e) { console.warn("uebernehmen", e); sag("Das Sichern hat nicht geklappt. Der Stand ist noch auf diesem Gerät.", "error"); }
+        finally { fragt = false; LOKAL.offen = false; if (noch() && typeof maybeShowOnboarding === "function") setTimeout(maybeShowOnboarding, 2500); }
     }
     function leeren() { S = { docs: {} }; ls(KEY, null); ls(SPAETER_KEY, null); }
     async function loeschen() {
@@ -198,7 +235,7 @@
     }
 
     const LOKAL = window.LOKAL = {
-        aktiv: false, hat, starte, beende, zeig, zumLogin, zurueck, uebernehmen, loeschen, online, hinweisKarte,
+        aktiv: false, offen: false, hat, starte, beende, zeig, zumLogin, zurueck, uebernehmen, loeschen, online, hinweisKarte,
         kontoDa: () => ls(KONTO_KEY, "1"), ersteSeite: () => zeig(ls(KONTO_KEY) ? "login" : "start")
     };
 })();

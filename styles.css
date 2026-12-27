@@ -4513,3 +4513,14 @@ body:has(#view-guest-join:not(.hidden)) .fab-container { display: none !importan
 .lokal-hinweis [data-s] { padding: 0 14px; border-radius: 13px; background: #ffcf3f; color: #3d2b29; }
 #view-auth:has(#start-ohne-konto:not(.hidden)) > .text-center > p { display: none; }
 #view-auth:has(#start-ohne-konto:not(.hidden)) > .text-center > .text-5xl { font-size: 2rem; }
+#lokal-frage { position: fixed; inset: 0; z-index: 9500; display: flex; padding: 14px; overflow-y: auto; background: rgba(20, 14, 30, .6); }
+#lokal-frage .glass-card { width: 100%; max-width: 400px; margin: auto; padding: 18px; display: flex; flex-direction: column; gap: 9px; text-align: center; }
+#lokal-frage .lf-bild { height: 120px; font-size: 3rem; }
+#lokal-frage h3 { font-size: 1.15rem; font-weight: 900; }
+#lokal-frage p { font-size: .95rem; font-weight: 700; margin: 0; }
+#lokal-frage label { text-align: left; font-size: .85rem; font-weight: 800; }
+#lokal-frage small { font-size: .82rem; text-align: left; }
+#lokal-frage small:empty { display: none; }
+#lokal-frage button { width: 100%; min-height: 46px; text-align: center; }
+#lokal-frage .lf-weg { background: none; border: 0; color: inherit; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+@media (max-height: 480px) { #lokal-frage .lf-bild { display: none; } }

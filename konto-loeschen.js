@@ -113,6 +113,7 @@
 
     // Wird vom Button in den Einstellungen aufgerufen.
     window.openKontoLoeschen = function () {
+        if (window.LOKAL && LOKAL.aktiv) { LOKAL.loeschen(); return; }
         const user = (typeof auth !== "undefined") && auth.currentUser;
         if (!user) {
             if (typeof showToast === "function") {

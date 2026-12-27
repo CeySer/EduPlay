@@ -4485,3 +4485,31 @@ body:has(#view-guest-join:not(.hidden)) .fab-container { display: none !importan
 #auth-eltern-box label { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; font-size: 14px; line-height: 1.45; cursor: pointer; }
 #auth-eltern-ok { width: 24px; height: 24px; flex-shrink: 0; }
 #auth-eltern-weiter:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Start ohne Konto (lokal.js) */
+.sok-titel { font-size: 1.6rem; font-weight: 900; text-align: center; margin: 0 0 6px; }
+#sok-figuren { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -8px 10px; padding: 10px 8px 6px; }
+#sok-figuren::-webkit-scrollbar { display: none; }
+#sok-figuren button { flex: none; width: 78px; height: 126px; padding: 4px; border: 3px solid transparent; border-radius: 18px; background: none; opacity: .7; cursor: pointer; transition: transform .2s, opacity .2s; }
+#sok-figuren button.an { opacity: 1; border-color: #ffcf3f; background: rgba(255, 207, 63, .22); transform: translateY(-4px); }
+#sok-figuren svg { pointer-events: none; }
+.sok-frage { display: block; font-size: 1rem; font-weight: 800; margin: 12px 0 6px; }
+#sok-klassen { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+#sok-klassen button { min-height: 44px; border: 2.5px solid rgba(120, 110, 140, .55); border-radius: 13px; background: rgba(255, 255, 255, .1); color: inherit; font: inherit; font-weight: 800; cursor: pointer; padding: 0 2px; }
+#sok-klassen button:first-child { grid-column: span 2; font-size: .8rem; line-height: 1.1; }
+#sok-klassen button.an { background: #ffcf3f; border-color: #3d2b29; color: #3d2b29; }
+.sok-hinweis { display: flex; gap: 10px; margin: 12px 0; padding: 11px 13px; border: 2px solid #f0a83a; border-radius: 15px; background: rgba(240, 168, 58, .14); font-size: .86rem; line-height: 1.42; }
+.sok-hinweis p { margin: 0; }
+.sok-los { width: 100%; min-height: 54px; font-size: 1.15rem; text-align: center; }
+.sok-eltern { display: block; width: 100%; min-height: 44px; margin: 10px 0; background: none; border: 0; color: inherit; font: inherit; font-size: .92rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.sok-sichern { font-size: .9rem; font-weight: 700; text-align: center; margin: 0; }
+#view-auth:has(#start-ohne-konto:not(.hidden)) > .text-center { padding-top: 14px; padding-bottom: 14px; }
+#sok-figuren button:focus-visible, #sok-klassen button:focus-visible, .sok-eltern:focus-visible { outline: 3px solid #4f8ef0; outline-offset: 2px; }
+.lokal-hinweis { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 2px solid #f0a83a; border-radius: 16px; background: rgba(240, 168, 58, .14); }
+.lokal-hinweis div { flex: 1; min-width: 0; }
+.lokal-hinweis b, .lokal-hinweis small { display: block; line-height: 1.35; }
+.lokal-hinweis small { font-size: .8rem; }
+.lokal-hinweis button { min-height: 44px; min-width: 40px; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.lokal-hinweis [data-s] { padding: 0 14px; border-radius: 13px; background: #ffcf3f; color: #3d2b29; }
+#view-auth:has(#start-ohne-konto:not(.hidden)) > .text-center > p { display: none; }
+#view-auth:has(#start-ohne-konto:not(.hidden)) > .text-center > .text-5xl { font-size: 2rem; }

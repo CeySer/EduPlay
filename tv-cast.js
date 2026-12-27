@@ -880,7 +880,7 @@
         }
 
         async function startTVHostLobby() {
-            if (!currentParentUser) return showToast("Dafür musst du als Elternteil angemeldet sein.", "error",
+            if (!currentParentUser || LOKAL.aktiv) return showToast("Für das Spiel am Fernseher braucht ihr ein Familienkonto.", "error",
                 "noparent");
 
             const hostRef = db.collection("parents").doc(currentParentUser.uid).collection("tv_game").doc("lobby");

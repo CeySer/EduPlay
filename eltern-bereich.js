@@ -25,7 +25,7 @@
     };
     window.__EB = EB;
 
-    const ELTERN_FELDER = ['pendingTest', 'pendingLessons', 'pendingLesson', 'pendingKurse', 'pendingKurs', 'studyGoal', 'aufgaben', 'suggestedKurs', 'pendingKopfrechnen', 'pendingSchriftlich', 'pendingRaetsel', 'coinGeschenke', 'teilenFrei'];
+    const ELTERN_FELDER = ['pendingTest', 'pendingLessons', 'pendingLesson', 'pendingKurse', 'pendingKurs', 'studyGoal', 'aufgaben', 'suggestedKurs', 'pendingKopfrechnen', 'pendingSchriftlich', 'pendingRaetsel', 'teilenFrei'];
     const BEREICH = { any: 'Alles', vokabeln: 'Vokabeln', wissen: 'Wissen', lesen: 'Lesen', suchsel: 'Suchsel', sonst: 'Sonstiges' };
     const BEREICH_ICON = { any: '🧩', vokabeln: '📚', wissen: '🧠', lesen: '📖', suchsel: '🔎', sonst: '✨' };
     const VIEW_BEREICH = { quiz: 'wissen', vokabeln: 'vokabeln', lesen: 'lesen', 'suchsel-play': 'suchsel' };
@@ -148,12 +148,7 @@
                     const b = JSON.stringify(d[f] === undefined ? null : d[f]);
                     if (a !== b) { currentPlayer[f] = d[f] === undefined ? null : d[f]; anders = true; }
                 });
-                if (!anders) {
-                    // Geschenke, die schon beim Laden im Profil standen, trotzdem einbuchen
-                    const g = Array.isArray(currentPlayer.coinGeschenke) ? currentPlayer.coinGeschenke : [], e = currentPlayer.geschenkeErhalten || [];
-                    if (g.some(x => x && x.id && e.indexOf(x.id) === -1)) pruefeBelohnungen(true);
-                    return;
-                }
+                if (!anders) return;
                 ['renderPendingTestCard', 'renderAufgabenKarte', 'renderStudyGoalCard', 'renderTodayStatusCard']
                     .forEach(fn => { if (typeof window[fn] === 'function') { try { window[fn](); } catch (e) { } } });
                 pruefeBelohnungen(true);
@@ -573,20 +568,6 @@
     function pruefeBelohnungen(speichern) {
         if (typeof currentPlayer === 'undefined' || !currentPlayer) return;
         if (typeof isAnonGuest !== 'undefined' && isAnonGuest) return;
-        // Coin-Geschenke der Eltern einbuchen (einmalig je Geschenk)
-        try {
-            const gesch = Array.isArray(currentPlayer.coinGeschenke) ? currentPlayer.coinGeschenke : [];
-            const erh = Array.isArray(currentPlayer.geschenkeErhalten) ? currentPlayer.geschenkeErhalten : (currentPlayer.geschenkeErhalten = []);
-            let plus = 0;
-            gesch.forEach(g => { if (!g || !g.id || erh.indexOf(g.id) !== -1) return; erh.push(g.id); const n = Math.max(0, Math.round(+g.n || 0)); currentPlayer.coins = (currentPlayer.coins || 0) + n; plus += n; protokoll('belohnung', 'Geschenk von den Eltern', '+' + n + ' Coins'); });
-            if (erh.length > 50) erh.splice(0, erh.length - 50);
-            if (plus > 0) {
-                toast('🎁 Geschenk von deinen Eltern: +' + plus.toLocaleString('de-DE') + ' 🪙');
-                const c = document.getElementById('menu-coins'); if (c) c.innerText = currentPlayer.coins || 0;
-                try { if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } }); } catch (e) { }
-                if (!speichern && typeof savePlayerProgress === 'function') setTimeout(() => { try { savePlayerProgress(); } catch (e) { } }, 0);
-            }
-        } catch (e) { console.warn(e); }
         if (!currentPlayer.aufgaben) { if (speichern && typeof savePlayerProgress === 'function') savePlayerProgress(); return; }
         const auf = currentPlayer.aufgaben;
         const bel = currentPlayer.aufgabenBelohnt || (currentPlayer.aufgabenBelohnt = {});
@@ -966,8 +947,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             const lv = typeof getLevelInfo === 'function' ? getLevelInfo(p.xp || 0) : null;
             const letzte = (p.redeemedRewards || [])[0];
             html += `<div class="eb-card"><div class="eb-row">${ava(k, p)}
-                <div class="eb-sp"><b>${h(p.name)}</b><div class="eb-sub">${lv ? lv.current.icon + ' ' + h(lv.current.name) : ''}${letzte ? ' · zuletzt: ' + h(letzte.name) : ''}</div></div><b>${p.coins || 0} 🪙</b></div>
-                <button class="eb-mini" style="margin-top:8px" onclick="ebCoinsSchenken('${js(k)}')">🎁 Coins schenken</button></div>`;
+                <div class="eb-sp"><b>${h(p.name)}</b><div class="eb-sub">${lv ? lv.current.icon + ' ' + h(lv.current.name) : ''}${letzte ? ' · zuletzt: ' + h(letzte.name) : ''}</div></div><b>${p.coins || 0} 🪙</b></div></div>`;
         });
         html += `<button class="eb-btn" style="margin-top:8px" onclick="ebShop()">🛒 Shop, Anfragen &amp; Level verwalten</button>
             <div class="eb-sub" style="margin:10px 4px">Tipp: Beim Vergeben einer Aufgabe kannst du Coins als Belohnung festlegen. Das Kind bekommt sie automatisch, sobald die Aufgabe erledigt ist.</div>`;
@@ -981,7 +961,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             <div class="eb-sub">QR-Code und „Link kopieren“ gehen immer ohne PIN. Hier erlaubst du auch andere Apps ohne PIN.</div>` +
             ks.map(k => { const an = d[k].teilenFrei === true; return `<button type="button" class="eb-schalter" role="switch" aria-checked="${an}" onclick="ebTeilenFrei('${js(k)}')"><span>${h(d[k].name)}<small>${an ? 'darf ohne PIN teilen' : 'braucht die Eltern-PIN'}</small></span><i></i></button>`; }).join('') + `</div>`;
         return `<div style="margin-top:6px"><h1>Optionen</h1></div>
-            ${teilen}
+            ${window.LOKAL && LOKAL.aktiv ? zeile('💾', 'Spielstand sichern', "LOKAL.zumLogin()", 'Noch liegt alles nur auf diesem Gerät. Mit einem Konto ist es gesichert.') : teilen}
             ${zeile('👨‍👩‍👧', 'Profile &amp; Klassen', "switchView('family-hub')", 'Kinder anlegen, Klasse ändern')}
             ${zeile('🔒', 'Eltern-PIN, Lautstärke &amp; mehr', "switchView('einstellungen')", '')}
             ${zeile('📚', 'Inhalte', "ebInhalte()", 'Fragen · Vokabeln · Wörter durchsuchen')}
@@ -1526,17 +1506,6 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         planeRender();
     };
     window.ebNeuZeichnen = function () { planeRender(); };
-    window.ebCoinsSchenken = async function (k) {
-        const p = daten()[k]; if (!p || !currentParentUser) return;
-        const ein = typeof appPrompt === 'function' ? await appPrompt('Wie viele Coins bekommt ' + (p.name || 'das Kind') + ' geschenkt?', { titel: '🎁 Coins schenken', icon: '🎁', maxLen: 6, platzhalter: 'z. B. 100', okText: 'Schenken' }) : prompt('Wie viele Coins?');
-        const n = Math.round(+String(ein || '').replace(/\D/g, ''));
-        if (!n || n < 1) return;
-        if (n > 100000) { toast('Bitte höchstens 100.000 Coins auf einmal.', 'error'); return; }
-        const liste = (Array.isArray(p.coinGeschenke) ? p.coinGeschenke : []).concat([{ id: 'g' + Date.now(), n, t: Date.now() }]).slice(-20);
-        [p, ALL_PROFILES[k]].forEach(x => { if (x) x.coinGeschenke = liste; });
-        if (typeof activePlayerKey !== 'undefined' && activePlayerKey === k && currentPlayer) { currentPlayer.coinGeschenke = liste; pruefeBelohnungen(true); }
-        profilRef(k).update({ coinGeschenke: liste }).then(() => toast('🎁 ' + n.toLocaleString('de-DE') + ' Coins für ' + (p.name || 'das Kind') + ' – kommen beim nächsten Öffnen an.')).catch(e => typeof handleError === 'function' && handleError('ebGeschenk', e, 'Geschenk konnte nicht gespeichert werden.'));
-    };
     // Kind darf aus dem Teilen-Fenster (teilen.js) andere Apps ohne PIN öffnen
     window.ebTeilenFrei = function (k) {
         const p = daten()[k]; if (!p || !currentParentUser) return;

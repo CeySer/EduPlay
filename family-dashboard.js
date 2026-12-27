@@ -80,6 +80,7 @@
         }
 
         function logoutParent() {
+            if (LOKAL.aktiv) { LOKAL.zumLogin(); return; }   // ohne Konto: Eltern können sichern
             window.__eduplayDashUnlocked = false;
             auth.signOut();
         }
@@ -124,6 +125,9 @@
         //  beitritt. Nach dem Verlassen ist alles weg.
         // ------------------------------------------------------------
         function loginAsGuest() {
+            window.__gastWunsch = true;
+            if (LOKAL.aktiv) { LOKAL.zurueck(); switchView("coded-lobby-setup"); return; }
+            if (auth.currentUser && auth.currentUser.isAnonymous) { currentParentUser = auth.currentUser; startGuestSession(); return; }
             auth.signInAnonymously()
                 .catch(err => {
                     const code = String((err && err.code) || "");
@@ -191,12 +195,21 @@
         auth.onAuthStateChanged(function authWeiter(user) {
             // Anmeldung kann schneller sein als der Seitenaufbau
             if (typeof switchView !== "function") { window.addEventListener("load", function () { authWeiter(user); }, { once: true }); return; }
+            // Ohne Konto: Die anonyme Anmeldung dient nur für Runden mit Code (lokal.js)
+            if ((!user || user.isAnonymous) && LOKAL.aktiv) return;
+            if ((!user || user.isAnonymous) && LOKAL.hat() && !window.__gastWunsch) { LOKAL.starte(); return; }
+            if (user && user.isAnonymous && !window.__gastWunsch && !(window._pendingAufgabe && window._pendingAufgabe.length)
+                && !(typeof gemerkteLobby === "function" && gemerkteLobby())) user = null;
             if (user) {
                 currentParentUser = user;
                 if (user.isAnonymous) {
                     startGuestSession();
                     return;
                 }
+                LOKAL.beende();
+                LOKAL.kontoDa();
+                currentPlayer = null;
+                activePlayerKey = null;
                                 isAnonGuest = false;
                 // Ohne bestätigte Adresse kommt niemand an die Familiendaten.
                 // Gäste und Google-Anmeldungen sind ausgenommen.
@@ -206,6 +219,8 @@
                 }
                 loadFamilyProfiles();
             } else {
+                window.__gastWunsch = false;
+                LOKAL.ersteSeite();
                 currentParentUser = null;
                 isAnonGuest = false;
                 ALL_PROFILES = {};
@@ -256,7 +271,8 @@
                 if (typeof switchView !== "function") await new Promise(r => window.addEventListener("load", r, { once: true }));
                 renderFamilyHub();
                 switchView('family-hub');
-                setTimeout(function () {
+                if (LOKAL.hat()) setTimeout(LOKAL.uebernehmen, 700);
+                else setTimeout(function () {
                     if (typeof maybeShowWhatsNew === "function") maybeShowWhatsNew();
                 }, 600);
             } catch (e) {
@@ -1380,7 +1396,7 @@
 
         async function warnIfProfileOnOtherDevice(key) {
             try {
-                if (!currentParentUser || !key) return;
+                if (!currentParentUser || !key || LOKAL.aktiv) return;
                 const snap = await db.collection("parents").doc(currentParentUser.uid)
                     .collection("profiles").doc(key).get();
                 if (!snap.exists) return;

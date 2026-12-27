@@ -1758,7 +1758,7 @@ ${["23:59", "3", "2", "1", String(neuesJahr())].map((t, i) => `<text class="mh-z
         const [typ] = produktTeile(code), vb = PRODUKTE[typ].vb, s = Math.min(w / vb[2], h / vb[3]);
         return `<g transform="translate(${x + (w - vb[2] * s) / 2 - vb[0] * s} ${y + (h - vb[3] * s) - vb[1] * s}) scale(${s})">${produktBild(code)}</g>`;
     }
-    const produktSvg = (code, cls) => { const [typ] = produktTeile(code), vb = PRODUKTE[typ].vb; return `<svg viewBox="${vb.join(" ")}" class="${cls || ""}" xmlns="http://www.w3.org/2000/svg" overflow="visible">${produktBild(code)}</svg>`; };
+    const produktSvg = (code, cls) => { const [typ] = produktTeile(code), vb = PRODUKTE[typ].vb; return `<svg viewBox="${vb.join(" ")}" class="${cls || ""}" xmlns="http://www.w3.org/2000/svg" overflow="visible">${typ === "m" || typ === "f" ? produktBild(code) : glanz(produktBild(code))}</svg>`; };
     // ---------------- Läden: Einrichtung ----------------
     const LADENLISTE = [
         { id: "donutladen", name: "Donutladen", icon: "🍩", produkt: "d", farbe: "#ef8fb0", hell: "#ffe3ee", schild: "DONUTS", tapete: "donut", boden: "rosaschach", extra: [["donutmaschine", 1820, 600], ["kaffeemaschine", 1110, 444]] },
@@ -3406,7 +3406,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
             h = bildSchminke(v, { L: ST.look, mal: alles ? null : Q.malen.map(i => MAL_P[i]) });
             GESICHT_P.forEach((p, i) => { if (!Q.putzen.includes(i)) h += SCHOKO(p[0], p[1], i); });
         }
-        return `<svg class="st-svg" viewBox="${vb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${h}</svg>`;
+        return `<svg class="st-svg" viewBox="${vb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${typ === "m" || typ === "f" ? h : glanz(h)}</svg>`;
     }
     function studioBild() {
         const b = document.querySelector("#mh-modal .st-bild"); if (!b) return;
@@ -3669,7 +3669,8 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     const TRIB = (farbe, text, dach) => `${dach ? `<path d="M4 34 L30 4 H450 L476 34Z" fill="${farbe}" ${S}/><path d="M20 34 V190 M460 34 V190" stroke="#83869a" stroke-width="7"/>` : ""}<path d="M10 200 V120 H70 V90 H130 V60 H350 V90 H410 V120 H470 V200Z" fill="none"/><rect x="12" y="52" width="456" height="150" rx="6" fill="#aab3c0" ${S}/>${[0, 1, 2].map(r => `<rect x="12" y="${88 + r * 38}" width="456" height="10" fill="#8d97a6"/>${FANREIHE(15, 34, 62 + r * 38, 29.5, r)}`).join("")}<rect x="4" y="186" width="472" height="34" rx="6" fill="#fff8e8" ${S}/><text x="240" y="210" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="20" fill="${farbe}">${text}</text>`;
     const RT = (x, y, t, g, f) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="${g}" fill="${f || "#fff"}">${t}</text>`;
     const PAK = window.MHPakete || { ART: {}, KAT: [], RX: {}, GRUPPEN: [], PLAETZE: {}, FAHRTEN: {}, DAZU: {}, CSS: "" };
-    Object.assign(ART, PAK.ART); Object.assign(PLAETZE, PAK.PLAETZE);
+    const NEU = window.MHNeu || { ART: {}, RX: {}, PLAETZE: {}, FAHRTEN: {}, FAHRZEUGE: {}, OEFFNET: {} };
+    Object.assign(ART, PAK.ART); Object.assign(PLAETZE, PAK.PLAETZE, NEU.PLAETZE);
     Object.assign(ART, {
         tribuene: () => TRIB("#58b487", "TOOOR! ⚽ TOOOR!", true),
         renntribuene: () => TRIB("#e0433a", "🏁 VOLLGAS! 🏁", true),
@@ -3709,11 +3710,12 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         if (!window.MHSpiele) return;
         auswahl = null; werkzeug(); markiere();
         const neu = () => { zeichneZimmer(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); };
-        MHSpiele.start(name, {
-            D: () => D, speichern, klang: klang2, sfx, art: (id) => ART[id] ? ART[id]() : "", bonus: bonusCoins, figur: figurInner, ich: ichLook, leute: () => FIG_PRESETS.map(f => f[4]).filter(l => l && !l.erw && !(l.bart && l.bart !== "keine")), auto: bildAuto, fertig: neu,
-            tunen: () => bastelOeffnen(null, "v"), geschenk: (id) => { if (!KAT[id] || D.besitz.includes(id)) return false; D.besitz.push(id); return true; }
-        });
+        MHSpiele.start(name, spielCtx(neu));
     }
+    const spielCtx = (neu) => ({
+            D: () => D, speichern, klang: klang2, sfx, art: (id) => ART[id] ? ART[id]() : "", bonus: bonusCoins, figur: (L, e, Z) => `<!--f-->${figurInner(L, e, Z)}<!--/f-->`, ich: ichLook, leute: () => FIG_PRESETS.map(f => f[4]).filter(l => l && !l.erw && !(l.bart && l.bart !== "keine")), auto: bildAuto, fertig: neu,
+            tunen: () => bastelOeffnen(null, "v"), geschenk: (id) => { if (!KAT[id] || D.besitz.includes(id)) return false; D.besitz.push(id); return true; }
+    });
     // ---- Pizza und Torte in Arbeit ----
     const EIN_KREIS = (cx, cy, rx, ry, d) => { const l = []; for (let y = cy - ry; y <= cy + ry; y += d) for (let x = cx - rx; x <= cx + rx; x += d) if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) l.push([x, y]); return l; };
     const PIZZA_P = EIN_KREIS(60, 54, 46, 33, 11), KAESE_P = [[40, 40], [66, 34], [82, 56], [56, 64], [34, 62], [62, 48]], BELAG_P1 = [[30, 50], [44, 30], [64, 26], [84, 40], [88, 62], [70, 74], [46, 76], [58, 52]], BELAG_P2 = [[38, 40], [54, 38], [76, 32], [76, 56], [56, 66], [34, 66], [92, 52]];
@@ -4246,7 +4248,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         nageltrockner: ["Meine Nägel glänzen! 💅"], zapfsaeule: ["Einmal volltanken, bitte! ⛽"], reifenturm: ["So viele Reifen! 🛞"], hebebuehne: ["Hoch damit! 🔧"], werkbank: ["Ich bin Mechaniker! 🔧"], auto: ["Brumm, brumm! 🚗"], lackregal: ["Rot oder lieber Lila? 🤔", "So viele Farben!"], salonspiegel: ["Ich sehe toll aus! 😍"], standspiegel: ["Schick bin ich! 😎"], schminktisch: ["Noch etwas Glitzer! ✨"], trockenhaube: ["Schön warm da drunter! 💨"], waschsessel: ["Ahh, tut das gut! 🫧"],
         fritteuse: ["Pommes! Mein Lieblingsessen! 🍟"], obstwaage: ["Genau 750 Gramm! 🍎"], einkaufswagen: ["Alles eingekauft! 🛒"], kuehlregal: ["Brrr, ist das kalt! 🧊"], pfandautomat: ["Klirr! Wieder eine Flasche. ♻️"], kleiderstange: ["Das Kleid ist hübsch! 👗"], schmuckvitrine: ["Wie das funkelt! 💎"], etagere: ["Darf ich einen Cupcake? 🧁"], keksglas: ["Nur ein Keks … oder zwei! 🍪"], perlentopf: ["Blubb! Da kommen die Perlen. ⚫"], kugelbahn: ["Schau, wie sie rollt! 🔵"], hundewanne: ["Wasch dich, kleiner Hund! 🐶"], ballregal: ["Fang! 🏀"], obstkorb: ["Ich nehme die Erdbeere! 🍓"]
     };
-    Object.assign(FAHRTEN, PAK.FAHRTEN); Object.assign(FIGUR_DAZU, PAK.DAZU);
+    Object.assign(FAHRTEN, PAK.FAHRTEN, NEU.FAHRTEN); Object.assign(FIGUR_DAZU, PAK.DAZU);
     // Schaukel, Wippe, Federtier, Schaukelpferd: wer sitzt, schwingt wirklich mit (Drehpunkt, Ausschlag in Grad, Länge eines Schwungs)
     const SCHWINGER = { schaukel: { teil: ".mh-schaukeln", p: [110, 22], grad: 26, takt: 1500, n: 4, max: 1, sagt: ["Höher! Höher! 🎉", "Juhuuu!", "Ich fliege fast!"] }, wippe: { teil: ".mh-wippbrett", p: [100, 62], grad: 13, takt: 1200, n: 4, max: 2, sagt: ["Rauf und runter! 😄", "Jetzt du!", "Hui!"] }, federtier: { teil: ".mh-federn", p: [80, 128], grad: 13, takt: 720, n: 6, max: 1, sagt: ["Boing, boing! 🦊", "Hüa!"] }, ri_schaukel: { teil: null, p: [92, 146], grad: 12, takt: 1000, n: 4, max: 1, sagt: ["Hüa, mein Pferd! 🐴", "Auf zur Burg!"] } };
     function schwingen(o, el, k) {
@@ -4322,15 +4324,15 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     }
     function mitfahren(o, el, k) {
         const F = FAHRTEN[o.id], liste = figurenBei(o, k.w * tiefe(o) / 2 + 260).slice(0, o.id === "seilbahn" ? 1 : 3); if (!liste.length || ruhig()) return false;
-        const b = $("mh-buehne"), px = b.offsetWidth / W;
+        const b = $("mh-buehne"), px = b.offsetWidth / W, hatDreh = F.p.some(x => x.length > 3), nix = hatDreh ? "translate(0,0) rotate(0deg)" : "translate(0,0)";
         klang2(F.ton); if (o.id === "seilbahn") { el.classList.remove("spielt"); void el.offsetWidth; el.classList.add("spielt"); clearTimeout(el._spielt); el._spielt = setTimeout(() => el.classList.remove("spielt"), F.ms + 100); } else bewegung(el, "wackeln", 900);
         liste.forEach((f, i) => setTimeout(() => {
             const e = elVon(f); if (!e || !zimmer().dinge.includes(o)) return;
-            laeuftGerade["f" + f.u] = 1; const z = e.style.zIndex; e.style.zIndex = 8800; e.dataset.emo = "lacht";
-            const wege = F.p.map(([x, y, t]) => { const p = punktIn(o, x / k.w, y / k.h); return { transform: `translate(${(p.x - f.x) * px}px,${(p.y - f.y) * px}px)`, offset: t }; });
-            const a = e.animate([{ transform: "translate(0,0)", offset: 0 }, ...wege, { transform: "translate(0,0)", offset: 1 }], { duration: F.ms, easing: "linear" });
+            laeuftGerade["f" + f.u] = 1; const z = e.style.zIndex; e.style.zIndex = 8800; e.dataset.emo = "lacht"; if (hatDreh) e.style.transformOrigin = "50% 55%";
+            const wege = F.p.map(([x, y, t, dreh]) => { const p = punktIn(o, x / k.w, y / k.h); return { transform: `translate(${(p.x - f.x) * px}px,${(p.y - f.y) * px}px)` + (hatDreh ? ` rotate(${(dreh || 0) * (o.f ? -1 : 1)}deg)` : ""), offset: t }; });
+            const a = e.animate([{ transform: nix, offset: 0 }, ...wege, { transform: hatDreh ? nix.replace("0deg", (F.p[F.p.length - 1][3] || 0) * (o.f ? -1 : 1) + "deg") : nix, offset: 1 }], { duration: F.ms, easing: "linear" });
             if (F.fx) setTimeout(() => effekt(k, o, F.fx[0], F.fx[1]), F.ms * .86);
-            const ende = () => { delete laeuftGerade["f" + f.u]; const j = elVon(f); if (!j) return; j.style.zIndex = z; figurEmo(f, "lacht"); sprechblase(f, pick2(F.sagt)); };
+            const ende = () => { delete laeuftGerade["f" + f.u]; const j = elVon(f); if (!j) return; j.style.zIndex = z; j.style.transformOrigin = ""; figurEmo(f, "lacht"); sprechblase(f, pick2(F.sagt)); };
             a.onfinish = ende; a.oncancel = ende;
         }, o.id === "seilbahn" ? 0 : i * 500));
         return true;
@@ -4396,6 +4398,42 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         return true;
     }
     // Rückgabe true = erledigt
+    // Neue Berührungen (moebel-neu.js): Instrumente spielen, malen, Drei gewinnt, Fahrzeuge, Tür, Fotos
+    function moebelLebt(o, el, k) {
+        const art = k.art || o.id, hier = raum, da = () => raum === hier && zimmer().dinge.includes(o) && elVon(o);
+        if (window.MHSpiele && NEU.OEFFNET[art]) { bewegung(el, "wackeln", 700); setTimeout(() => { if (da()) sportSpiel(NEU.OEFFNET[art]); }, k.ton ? 700 : 350); return true; }
+        if (window.MHSpiele && MHSpiele.malen && (art === "staffelei" || art === "tafel")) {
+            auswahl = null; werkzeug(); markiere();
+            MHSpiele.malen(spielCtx(() => { zeichneZimmer(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); }), o, (b) => { if (JSON.stringify(b) === JSON.stringify(o.bild || [])) return; merke(); if (b.length) o.bild = b; else delete o.bild; speichern(); }, art === "tafel"); return true;
+        }
+        if (art === "fotorahmen") { o.foto = ((o.foto || 0) + 1) % 4; const n = neuZeichnen(o, "platsch"); klang2("klack"); effekt(k, o, "sterne", [0.5, 0.2]); speichern(); return !!n; }
+        if (art === "balkontuer") {
+            o.offen = o.offen ? 0 : 1; neuZeichnen(o); klang2(o.offen ? "knarz" : "klopf"); speichern();
+            if (o.offen) { effekt(k, o, "blaetter", [0.5, 0.4]); const f = figurBei(o, 420); if (f && !lookVon(f).liegt) { figurEmo(f, "lacht"); sprechblase(f, pick2(["Frische Luft! 🌤️", "Hallo Sonne! ☀️", "Hört ihr die Vögel? 🐦"])); } } return true;
+        }
+        if (art === "hundebett") { const h = zimmer().dinge.find(x => x.id === "hund"); if (h) { tierLaufen(h, o.x); setTimeout(() => { if (da() && elVon(h)) { sprechblase(h, "Mein Körbchen! 🐶💤"); effekt(KAT.hund, h, "zzz", [0.5, 0.1]); } }, 1700); } return false; }
+        if (NEU.FAHRZEUGE[art]) return losfahren(o, el, k, NEU.FAHRZEUGE[art]);
+        return false;
+    }
+    // Figur steigt auf und fährt eine Runde durchs Zimmer
+    function losfahren(o, el, k, F) {
+        if (laeuftGerade["r" + o.u]) return true; if (ruhig()) return false;
+        const sitzt = PLAETZE[k.art] ? zimmer().dinge.find(x => x.auf && x.auf.u === o.u) : null, f = sitzt || figurenBei(o, 520)[0]; if (!f) return false;
+        const hier = raum; laeuftGerade["r" + o.u] = 1;
+        if (!sitzt && PLAETZE[k.art]) { merke(); hinsetzen(f, { m: o, i: 0 }); speichern(); }
+        setTimeout(() => {
+            const e = elVon(f), v = elVon(o), b = $("mh-buehne"); if (raum !== hier || !e || !v || !b) { delete laeuftGerade["r" + o.u]; return; }
+            const px = b.offsetWidth / W, rechts = o.x < W / 2, weg = Math.min(760, rechts ? W - o.x - 120 : o.x - 120) * (rechts ? 1 : -1), auf = PLAETZE[k.art] ? { x: f.x, y: f.y } : punktIn(o, F.p[0] / k.w, F.p[1] / k.h), ax = (auf.x - f.x) * px, ay = (auf.y - f.y) * px;
+            const seite = !!o.f, vor = rechts ? !seite : seite, dreh = (an) => { v.style.scale = an ? "-1 1" : ""; if (PLAETZE[k.art]) e.style.scale = an ? "-1 1" : ""; }, ms = 4600, w = weg * px, h = F.huepf ? -70 * px : 0;
+            laeuftGerade["f" + f.u] = 1; const z = e.style.zIndex, zv = v.style.zIndex; v.style.zIndex = 8800; e.style.zIndex = 8801; e.dataset.emo = "lacht"; klang2(F.ton); dreh(!vor);
+            const bahn = (x0, y0, frei) => [{ transform: "translate(0,0)", offset: 0 }, { transform: `translate(${x0}px,${y0}px)`, offset: .1 }, { transform: `translate(${x0 + w * .45}px,${y0}px)`, offset: .28, easing: "ease-out" }, { transform: `translate(${x0 + w * .56}px,${y0 + h}px)`, offset: .34, easing: "ease-in" }, { transform: `translate(${x0 + w * .67}px,${y0}px)`, offset: .4 }, { transform: `translate(${x0 + w}px,${y0}px)`, offset: .52 }, { transform: `translate(${x0 + w}px,${y0}px)`, offset: .56 }, { transform: `translate(${x0}px,${y0}px)`, offset: .9 }, { transform: "translate(0,0)", offset: 1 }];
+            v.animate(bahn(0, 0), { duration: ms }); const a = e.animate(bahn(ax, ay), { duration: ms });
+            setTimeout(() => { if (raum === hier && elVon(o) === v) { dreh(vor); klang2(F.ton); } }, ms * .54);
+            const ende = () => { delete laeuftGerade["r" + o.u]; delete laeuftGerade["f" + f.u]; v.style.scale = ""; e.style.scale = ""; v.style.zIndex = zv; e.style.zIndex = z; if (raum !== hier || !elVon(f)) return; figurEmo(f, "lacht"); sprechblase(f, pick2(F.sagt)); };
+            a.onfinish = ende; a.oncancel = ende;
+        }, sitzt || !PLAETZE[k.art] ? 60 : 700);
+        return true;
+    }
     function ladenLebt(o, el, k) {
         const id = o.id;
         if (id === "kaffeemaschine") {
@@ -4426,6 +4464,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             return true;
         }
         if (id === "umkleide") return umziehen(o);
+        if (moebelLebt(o, el, k)) return true;
         if (MASCHINEN[id] && !(k.schalt && !istAn(o))) return maschine(o, el, k);
         if (SCHWINGER[id] && schwingen(o, el, k)) return true;
         if (FAHRTEN[id] && mitfahren(o, el, k)) return true;
@@ -4519,7 +4558,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         if (o.fuell === "smoothie" || o.fuell === "saft") h += `<path d="M${rx - 4} ${oy - 14} L${rx - 10} ${uy - 6}" stroke="#ef5a5a" stroke-width="3.5" stroke-linecap="round"/>`;
         return h;
     }
-    ART.tasse = (st, farbe, o) => `<path d="M8 14 H40 L36 46 H12Z" fill="#fff7ea"/>${fuellung(o, "tasse")}<path d="M8 14 H40 L36 46 H12Z" fill="none" ${S3}/><path d="M39 20 q12 2 2 16" fill="none" ${S3}/><rect x="14" y="30" width="20" height="6" rx="2" fill="#ef8fb0" opacity=".55"/>`;
+    ART.tasse = (st, farbe, o) => `<path d="M38 20 Q51 18 48 29 Q46 37 36 37" fill="none" stroke="${K}" stroke-width="8"/><path d="M38 20 Q51 18 48 29 Q46 37 36 37" fill="none" stroke="#fff7ea" stroke-width="3.5"/><path d="M8 14 H40 L36 46 H12Z" fill="#fff7ea" stroke="#fff7ea" stroke-width=".1"/>${fuellung(o, "tasse")}<path d="M9.300 25 H38.700 L37.700 33 H10.300Z" fill="#ef8fb0" opacity=".9"/><path d="M24 42 q-6 -4.500 -3 -7 q2 -1 3 1 q1 -2 3 -1 q3 2.500 -3 7Z" fill="#ef6f98"/><path d="M8 14 H40 L36 46 H12Z" fill="none" ${S3}/>${o && o.fuell ? "" : `<ellipse cx="24" cy="14" rx="16" ry="3" fill="#e2d5c3" ${S3}/>`}<path d="M13 20 L15 40" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".8"/>`;
     ART.glas = (st, farbe, o) => `<path d="M6 6 H34 L31 52 H9Z" fill="#e6f4fb" fill-opacity=".6"/>${fuellung(o, "glas")}<path d="M6 6 H34 L31 52 H9Z" fill="none" ${S3}/>${GLANZ("M11 12 L13 44", 3)}`;
     // Gefäße mit runder Form: Füllung wird auf die Form zugeschnitten
     let gefN = 0;
@@ -5427,6 +5466,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "gericht", versteckt: true, gruppe: "kueche", name: "Essen", art: "gericht", kat: "deko", w: 90, h: 56, oben: 12, preis: 0, mass: 0.95 },
         ...Object.entries(PRODUKTE).map(([t, P]) => ({ id: "pr_" + t, versteckt: true, gruppe: "laden", name: P.name, art: "produkt", kat: "deko", w: P.vb[2], h: P.vb[3] + P.vb[1], oben: -P.vb[1], preis: 0, mass: ({ y: 1.1, w: 0.95, k: 0.75, z: 0.65, v: 1.25, i: 0.75 })[t] || 0.5 }))
     ];
+    Object.assign(ART, NEU.ART);
     KATALOG.push(...PAK.KAT, ...SPORTORT_KAT.map(k => Object.assign({ neu: true }, k)), ...FIG_KATALOG, ...GERAET_KATALOG, ...NEUE_SACHEN, ...NEUE_LAEDEN_KAT, ...MEHR_MOEBEL,
         { id: "spielkasse", neu: true, aktion: true, oeffne: "kasse", dauer: 1450, fx: "muenzen", fxPos: [0.5, 0.6], fxVerz: 450, klang: "kasse", gruppe: "spiel", name: "Spiel-Kasse (Wechselgeld)", art: "ladenkasse", kat: "deko", w: 120, h: 88, preis: 30 });
     const KAT = Object.fromEntries(KATALOG.map(k => [k.id, k]));
@@ -5661,10 +5701,11 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     }
 
     // ---------------- Hilfen ----------------
+    const glanz = (t) => window.MHGlanz ? MHGlanz(t) : t;
     function svgVon(k, extra, farbe, o) {
         const st = STOFF[farbe] || (k.stoff ? STOFF[k.stoff] : null);
         const oben = k.oben || 0;
-        return `<svg viewBox="0 ${-oben} ${k.w} ${k.h + oben}" ${extra || ""} xmlns="http://www.w3.org/2000/svg" overflow="visible">${ART[k.art](st, farbe, o)}</svg>`;
+        return `<svg viewBox="0 ${-oben} ${k.w} ${k.h + oben}" ${extra || ""} xmlns="http://www.w3.org/2000/svg" overflow="visible">${k.figur ? ART[k.art](st, farbe, o) : glanz(ART[k.art](st, farbe, o))}</svg>`;
     }
     function muster(id, def, hoehe) {
         const gh = def.gh || def.g;
@@ -5853,7 +5894,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 @keyframes mh-bandAnim{to{transform:translateX(-16px)}}
 #view-haus .mh-puls{animation:mh-pulsAnim .45s ease-in-out infinite;transform-origin:45px 104px}
 @keyframes mh-pulsAnim{50%{transform:scale(1.08)}}
-#view-haus .mh-drehen{animation:mh-drehenAnim 4s linear infinite;transform-origin:50px 64px}
+#view-haus .mh-obj .mh-drehen{animation:mh-drehenAnim 4s linear infinite;transform-origin:50px 64px}
 @keyframes mh-drehenAnim{to{transform:rotate(360deg)}}
 #view-haus .mh-spots{animation:mh-blinkenAnim 1.2s steps(2) infinite}
 #view-haus .mh-blinken{animation:mh-blinkenAnim 1s steps(2) infinite}
@@ -7141,7 +7182,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         salonspiegel: ["wackeln", "sterne", "pling", "Schick!"], shampooregal: ["wackeln", "blasen", "plitsch"], trikotstaender: ["wackeln", "", "rascheln"], schuhwand: ["wackeln", "", "quietsch"], proteindose: ["huepfen", "", "klopf", "Power!"], wasserspender: ["", "blasen", "blubb"], spinde: ["wackeln", "", "knarz"],
         hantelrack: ["zittern", "", "klong", "Puh, schwer!"], kettlebell: ["huepfen", "", "klong", "Hau ruck!"], yogamatte: ["quetschen", "", "", "Ommm …"], yogamatte_lila: ["quetschen", "", "", "Ommm …"], springseil: ["schwingen", "", "wusch"], medizinball: ["hoch", "", "plumps"], fussball: ["hoch", "", "boing", "Tor!"], tennisschlaeger: ["schwingen", "", "pingpong"], skateboard: ["zittern", "", "klack", "Cool!"], pokal: ["huepfen", "sterne", "jubel", "Gewonnen!"], medaillen: ["schwingen", "sterne", "pling"], trikotrahmen: ["schwingen", "sterne", "jubel"], sporttasche: ["huepfen", "", "plumps"], sportschuhe: ["huepfen", "", "quietsch", "Los geht's!"],
         lichtschalter: ["druecken", "", "klopf"]
-    };    Object.assign(RX, PAK.RX);
+    };    Object.assign(RX, NEU.RX, PAK.RX);
 
     Object.assign(RX, NEU_RX);
     const TIERE = { katze: "miau", hund: "wuff" };
@@ -7685,7 +7726,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     const NEU_IDS = new Set(["glas", "saftpresse", "milchkanne"]);
     const PANEL_FARBEN = [["#f59e0b", "#ef4444"], ["#6366f1", "#a855f7"], ["#0ea5e9", "#14b8a6"], ["#22c55e", "#0d9488"], ["#ec4899", "#f97316"], ["#8b5cf6", "#3b82f6"], ["#eab308", "#f97316"], ["#14b8a6", "#6366f1"]];
     const istNeu = (k) => NEU_IDS.has(k.id) || !!k.figur || !!k.neu;
-    const machtWas = (k) => !!(k.figur || k.schalt || k.aktion || k.ton || k.oeffne || k.tagnacht || TIERE[k.id] || SPENDER[k.art] || BEHAELTER[k.art] || MASCHINEN[k.id] || SCHWINGER[k.id] || FAHRTEN[k.id] || FIGUR_DAZU[k.id] || ["badewanne", "giesskanne", "toaster", "mikrowelle", "herd", "waschmaschine"].includes(k.art));
+    const machtWas = (k) => !!(k.figur || k.schalt || k.aktion || k.ton || k.oeffne || k.tagnacht || TIERE[k.id] || SPENDER[k.art] || BEHAELTER[k.art] || MASCHINEN[k.id] || SCHWINGER[k.id] || FAHRTEN[k.id] || NEU.OEFFNET[k.art] || NEU.FAHRZEUGE[k.art] || ["staffelei", "tafel", "fotorahmen", "balkontuer"].includes(k.art) || FIGUR_DAZU[k.id] || ["badewanne", "giesskanne", "toaster", "mikrowelle", "herd", "waschmaschine"].includes(k.art));
     function panelCss() {
         if ($("mh-panel-css")) return;
         const st = document.createElement("style"); st.id = "mh-panel-css";

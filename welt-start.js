@@ -83,13 +83,13 @@
     }
     function tore() {
         const q = p(), f = (q && q.figur) || look || Figur.PRESETS[0][4], name = q && q.name ? q.name.split(" ")[0] : "";
-        neu(); V.className = "ws-tore"; V.innerHTML = `<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+        neu(); V.className = "ws-tore"; V.innerHTML = (window.MHGlanz || (t => t))(`<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" overflow="visible">
 <rect x="-900" y="-1200" width="2600" height="1600" fill="#9fd8f7"/>${wolke(110, 60, 1)}${wolke(400, 42, 1.200)}${wolke(690, 70, .9)}${wolke(-160, 90, 1.200)}${wolke(960, 60, 1.200)}
 <path d="M-900 300 Q-200 200 180 290 Q420 220 640 288 Q900 210 1700 300 V2600 H-900Z" fill="#a9dd86" ${S}/><path d="M-900 336 H1700 V2600 H-900Z" fill="#8fd06a"/><path d="M-900 336 H1700" stroke="${K}" stroke-width="3.500"/>
 <path d="M330 420 Q300 366 176 344 H232 Q370 356 400 392 Q430 356 568 344 H624 Q500 366 470 420 L540 2600 H260Z" fill="#f2d8a4" ${S3}/>
 ${tor("m", 176)}${tor("a", 624)}
-<g id="ws-lauf"><g class="ws-ich"><ellipse cx="400" cy="392" rx="44" ry="8" fill="#000" opacity=".16"/><svg x="336" y="184" width="128" height="212" viewBox="-16 -10 152 250" overflow="visible">${Figur.inner(f, "lacht")}</svg></g></g></svg>
-<div class="ws-kopf"><button class="ws-x" data-x aria-label="Zurück">✕</button><h2>${name ? esc(name) + ", wohin" : "Wohin"} geht’s heute?</h2><button class="ws-x" data-u aria-label="Umziehen">👕</button></div>`;
+<g id="ws-lauf"><g class="ws-ich"><ellipse cx="400" cy="392" rx="44" ry="8" fill="#000" opacity=".16"/><svg x="336" y="184" width="128" height="212" viewBox="-16 -10 152 250" overflow="visible"><!--f-->${Figur.inner(f, "lacht")}<!--/f--></svg></g></g></svg>
+`) + `<div class="ws-kopf"><button class="ws-x" data-x aria-label="Zurück">✕</button><h2>${name ? esc(name) + ", wohin" : "Wohin"} geht’s heute?</h2><button class="ws-x" data-u aria-label="Umziehen">👕</button></div>`;
         V.querySelector("[data-x]").onclick = () => { ton("tap"); weg(); };
         V.querySelector("[data-u]").onclick = () => { if (laeuft) return; ton("tap"); Figur.editor({ look: (p() || {}).figur || f, titel: "Umziehen", okText: "Fertig!", onSave: async (n) => { if (!n) return; look = n; speichere(n); if (p()) p().figur = n; if (V) tore(); } }); };
         V.querySelectorAll("[data-tor]").forEach(t => { const los = () => gehe(t); t.addEventListener("click", los); t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") los(); }); });

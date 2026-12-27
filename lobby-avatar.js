@@ -868,7 +868,7 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
                 } else if (providers.includes("google.com")) {
                     await currentParentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
                 } else {
-                    showToast("PIN-Reset für diesen Login ist nicht möglich.", "error", "pin");
+                    showToast(LOKAL.aktiv ? "Ohne Konto lässt sich die PIN nicht zurücksetzen. Mit einem Konto geht es." : "PIN-Reset für diesen Login ist nicht möglich.", "error", "pin");
                     switchView('family-hub');
                     return;
                 }

@@ -18,11 +18,14 @@
     const trikot = (L, f) => Object.assign({}, L, { oben: "trikot", obenF: f, unten: "shorts", untenF: f === "weiss" ? "schwarz" : "weiss", schuh: "stutzen", schuhe: "schwarz", extra: L.extra === "brille" ? "brille" : "keine", sitz: false });
     const ballSvg = `<circle r="20" fill="#fff" ${S}/><path d="M0 -9 L8.500 -2.800 L5.300 7.300 H-5.300 L-8.500 -2.800Z" fill="${K}"/><path d="M0 -9 V-19 M8.500 -2.800 L18 -6 M5.300 7.300 L11 15.500 M-5.300 7.300 L-11 15.500 M-8.500 -2.800 L-18 -6" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;
 
+    // Licht und Schatten (glanz.js), auch für nachträglich eingesetzte Teile
+    const gl = (t) => window.MHGlanz ? MHGlanz(t) : t, IH = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+    const neuG = () => { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); Object.defineProperty(g, "innerHTML", { set(v) { IH.set.call(g, gl(v)); }, get() { return IH.get.call(g); }, configurable: true }); return g; };
     // ---------------- Bühne ----------------
     function buehne(titel, svg, unten) {
         stopp();
         const alt = V; V = document.createElement("div"); V.className = "sp-voll";
-        V.innerHTML = `<div class="sp-kopf"><button type="button" class="sp-zu" aria-label="Schließen">✕</button><b>${titel}</b><span class="sp-stand"></span></div><div class="sp-feld"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${svg || ""}</svg><div class="sp-ruf"></div></div>${unten ? `<div class="sp-unten">${unten}</div>` : ""}`;
+        V.innerHTML = `<div class="sp-kopf"><button type="button" class="sp-zu" aria-label="Schließen">✕</button><b>${titel}</b><span class="sp-stand"></span></div><div class="sp-feld"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${gl(svg || "")}</svg><div class="sp-ruf"></div></div>${unten ? `<div class="sp-unten">${unten}</div>` : ""}`;
         document.getElementById("view-haus").appendChild(V); if (alt) alt.remove();
         V.querySelector(".sp-zu").onclick = () => { tap(); zu(); };
         return V;
@@ -245,7 +248,7 @@
         function neuesDing() {
             const frei = Math.floor(rnd(0, 4)), n = 1 + (Math.random() < .35 + lv * .06 ? 1 : 0), l = [0, 1, 2, 3].filter(i => i !== frei).sort(() => Math.random() - .5).slice(0, n);
             l.forEach(i => ding(pick(["huetchen", "huetchen", "reifen", "oel"]), i)); if (Math.random() < .5) ding(Math.random() < .42 ? "turbo" : "stern", frei);
-            function ding(art, i) { const e = document.createElementNS("http://www.w3.org/2000/svg", "g"); e.innerHTML = HINDER[art]; dg.appendChild(e); dinge.push({ art, d: naechst, y: BAHN[i], e, id: uid++ }); }
+            function ding(art, i) { const e = neuG(); e.innerHTML = HINDER[art]; dg.appendChild(e); dinge.push({ art, d: naechst, y: BAHN[i], e, id: uid++ }); }
             naechst += rnd(400, 560) - lv * 14;
         }
         malen(); stand("");
@@ -330,8 +333,9 @@
     document.head.appendChild(st);
     window.MHSpiele = {
         start(name, ctx) { C = ctx; if (MHSpiele.extra && MHSpiele.extra[name]) return MHSpiele.extra[name](); if (/^renn/.test(name)) return name === "rennen" ? rennen() : rennMenu(); if (name === "boxenstopp") return boxenstopp(null); if (name === "turnier") return turnier(0); if (["elfer", "frei", "torwart", "wand"].includes(name)) return serie(name); fussballMenu(); },
+        kontext(ctx) { C = ctx; },
         _zu: zu, _v: () => V,
         // Helfer für ort-spiele.js
-        _h: { K, S, rnd, pick, klem, sport, spaeter, ton, tap, STOFF, figur, trikot, buehne, zu, el, stand, ruf, lauf, punkt, seite, neuRekord, kreise, C: () => C }
+        _h: { K, S, rnd, pick, klem, sport, spaeter, ton, tap, STOFF, figur, trikot, buehne, zu, el, stand, ruf, lauf, punkt, seite, neuRekord, kreise, gl, neuG, C: () => C }
     };
 })();

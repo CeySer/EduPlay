@@ -11,6 +11,8 @@
         const buch = stil() === "buch";
         document.documentElement.classList.toggle("stil-buch", buch);
         document.documentElement.classList.toggle("sb-nacht", !!(document.body && document.body.classList.contains("dark-theme")));
+        // Eigenes dunkles Design beim Browser anmelden, sonst dunkelt er (z. B. Samsung) selbst nach
+        document.documentElement.style.colorScheme = document.body && document.body.classList.contains("dark-theme") ? "dark" : "only light";
         const mt = document.querySelector('meta[name="theme-color"]');
         if (mt) mt.setAttribute("content", buch ? (document.body && document.body.classList.contains("dark-theme") ? "#1d2547" : "#fff3df") : "#090d18");
         knoepfe();

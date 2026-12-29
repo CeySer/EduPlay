@@ -101,6 +101,15 @@
             // Kleines Schild statt großer Blase, wenn Eddi von sich aus Hilfe anbietet
             + "#eddi-schild{position:fixed;left:14px;bottom:104px;z-index:61;background:#ffcf3f;color:#3d2b29;border:2.5px solid #3d2b29;border-radius:999px;box-shadow:0 3px 0 #3d2b29;padding:5px 12px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;animation:eddiAuf .3s cubic-bezier(.3,1.6,.6,1),eddiSchild 2.6s ease-in-out .6s infinite}"
             + "@keyframes eddiSchild{0%,80%,100%{transform:rotate(0)}85%,95%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}}"
+            // Vor dem Antworten sitzt Eddi oben zwischen „Beenden“ und „Melden“ (nichts verdecken),
+            // danach unten links bei Erklärung und „Nächste Frage“
+            + "#eddi-blase{width:max-content}"
+            + "body.eddi-oben #eddi{position:absolute;bottom:auto;top:calc(66px + env(safe-area-inset-top));width:60px;height:66px}"
+            + "body.eddi-oben #eddi-blase{position:absolute;bottom:auto;top:calc(138px + env(safe-area-inset-top));transform-origin:50% 0}"
+            + "body.eddi-oben #eddi-blase:before{left:50%;margin-left:-11px;bottom:auto;top:-15px;border-width:0 11px 13px;border-color:transparent transparent #3d2b29}"
+            + "body.eddi-oben #eddi-blase:after{left:50%;margin-left:-7px;bottom:auto;top:-8px;border-width:0 7px 9px;border-color:transparent transparent #fffdf6}"
+            + "body.eddi-oben #eddi-schild{position:absolute;bottom:auto;top:calc(138px + env(safe-area-inset-top))}"
+            + "body.eddi-unten{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}"
             + "@media (prefers-reduced-motion:reduce){#eddi *,#eddi,#eddi-blase,#eddi-schild,.eddi-svg *{animation:none!important}}";
         document.head.appendChild(st);
     }
@@ -363,12 +372,16 @@
             haken();
             const an = sichtbar();
             eddiEl.classList.toggle("eddi-weg", !an);
+            if (!an) document.body.classList.remove("eddi-oben", "eddi-unten");
             // Am breiten Bildschirm an die App-Spalte heften, nicht an den Fensterrand
             if (an) {
                 const m = document.querySelector("main");
-                const links = m ? Math.max(12, Math.round(m.getBoundingClientRect().left) + 8) : 12;
-                eddiEl.style.left = links + "px";
-                blaseEl.style.left = schildEl.style.left = (links + 2) + "px";
+                const r = m ? m.getBoundingClientRect() : { left: 0, width: window.innerWidth }, mitte = Math.round(r.left + r.width / 2);
+                const oben = !beantwortet(), links = Math.max(12, Math.round(r.left) + 8);
+                eddiEl.style.left = (oben ? mitte - 30 : links) + "px";
+                blaseEl.style.left = schildEl.style.left = (oben ? mitte : links + 2) + "px";
+                blaseEl.style.translate = schildEl.style.translate = oben ? "-50% 0" : "";
+                document.body.classList.toggle("eddi-oben", oben); document.body.classList.toggle("eddi-unten", !oben);
                 regung();
             }
             if (!an && !(blaseEl.classList.contains("eddi-weg") && schildEl.classList.contains("eddi-weg"))) schweige();

@@ -12,7 +12,7 @@
 //  würde ihn nur stören.
 // ============================================================
 
-const CACHE = 'eduplay-v295';
+const CACHE = 'eduplay-v297';
 
 // Alles, was die App zum Starten braucht. Die Fragen-Dateien landen
 // beim ersten Laden automatisch im Cache (siehe unten), damit diese
@@ -80,6 +80,7 @@ const GRUNDGERUEST = [
     './sport-spiele.js',
     './ort-spiele.js',
     './welt-pakete.js',
+    './welt-szenen.js',
     './welt-start.js',
     './mein-haus.js',
     './kopf-duell.js',

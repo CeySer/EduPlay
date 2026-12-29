@@ -920,12 +920,17 @@ const { code, ref } = await reserveAndCreateLobby((code) => Object.assign({}, lo
 
 
         // Theme beim Laden wiederherstellen (Standard = Light)
-        // Theme: Standard = Hell (Dunkel nur, wenn so gewählt)
+        // Theme: eigene Wahl, sonst wie das Gerät
         document.addEventListener('DOMContentLoaded', function () {
             try {
-                if (localStorage.getItem('eduplayTheme') === 'dark') {
-                    document.body.classList.add('dark-theme');
-                }
+                // Ohne eigene Wahl richtet sich das Aussehen nach dem Gerät (hell/dunkel)
+                const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+                const nachGeraet = function () {
+                    let wahl = null; try { wahl = localStorage.getItem('eduplayTheme'); } catch (e) { }
+                    document.body.classList.toggle('dark-theme', wahl ? wahl === 'dark' : !!(mq && mq.matches));
+                };
+                nachGeraet();
+                if (mq && mq.addEventListener) mq.addEventListener('change', nachGeraet);
             } catch (e) { }
             if (typeof updatePushToggleUI === "function") updatePushToggleUI();
             // QR-/Deep-Link: ?join=ABCD (Online) oder ?tv=ABCD (TV)

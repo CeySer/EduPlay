@@ -10,11 +10,11 @@
     <style>:root{color-scheme:only light}</style>
     <title>EduPlay Hub - Familien Edition v2.39</title>
 
-    <link rel="stylesheet" href="styles.css?v=13.3">
+    <link rel="stylesheet" href="styles.css?v=13.4">
     <link rel="stylesheet" href="tailwind-build.css?v=1">
     <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="stil-buch.css?v=10">
-    <script src="stil.js?v=1"></script>
+    <script src="stil.js?v=2"></script>
 
     <!-- ==========================================================
     SCHALTER: Bereiche, die vorerst nicht gezeigt werden.
@@ -59,6 +59,9 @@
 </head>
 
 <body>
+    <script>/* Hell oder dunkel vor dem ersten Bild setzen */
+        (function () { try { var w = localStorage.getItem("eduplayTheme"), d = w ? w === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; if (d) { document.body.classList.add("dark-theme"); document.documentElement.classList.add("sb-nacht"); document.documentElement.style.colorScheme = "dark"; } } catch (e) { } })();
+    </script>
 
     <!-- ============================================================
     ANIMIERTER HINTERGRUND
@@ -2781,16 +2784,16 @@ VIEW: QUIZ SETUP
     <script src="vendor/qrcode-generator-1.4.4.js"></script>
     <script src="qr-bild.js?v=1"></script>
     <script src="teilen.js?v=1"></script>
-    <script src="app-config.js?v=13.37"></script>
+    <script src="app-config.js?v=13.38"></script>
     <script src="app-ui.js?v=9.5"></script>
-    <script src="figur.js?v=12"></script>
+    <script src="figur.js?v=13"></script>
     <script src="lokal.js?v=2"></script>
     <script src="family-dashboard.js?v=11.64"></script>
     <script src="ui-common.js?v=9.7"></script>
     <script src="frage-melden.js?v=3"></script>
     <script src="quiz-core.js?v=10.23"></script>
     <script src="quiz-kette.js?v=2"></script>
-    <script src="eddi.js?v=4"></script>
+    <script src="eddi.js?v=5"></script>
     <!-- Die neun Kurs-Dateien (zusammen rund 2 MB) werden nicht mehr hier
          geladen, sondern von lektionen-loader.js im Leerlauf nachgeholt bzw.
          spaetestens beim ersten Antippen von "Kurse". Die Dateiliste und die
@@ -2811,7 +2814,7 @@ VIEW: QUIZ SETUP
     <script src="kopfrechnen.js?v=11"></script>
     <script src="schriftlich.js?v=10"></script>
     <script src="rechenraetsel.js?v=22"></script>
-    <script src="lernzeit.js?v=20"></script>
+    <script src="lernzeit.js?v=21"></script>
     <script src="wort-scan.js?v=1"></script>
     <script src="wortlisten.js?v=2"></script>
     <script src="spur-kern.js?v=1"></script>
@@ -2824,8 +2827,9 @@ VIEW: QUIZ SETUP
     <script src="sport-spiele.js?v=3"></script>
     <script src="ort-spiele.js?v=3"></script>
     <script src="moebel-neu.js?v=1"></script>
-    <script src="welt-pakete.js?v=1"></script>
-    <script src="mein-haus.js?v=59"></script>
+    <script src="welt-pakete.js?v=2"></script>
+    <script src="welt-szenen.js?v=1"></script>
+    <script src="mein-haus.js?v=60"></script>
     <script src="welt-start.js?v=2"></script>
     <script src="kopf-duell.js?v=8"></script>
     <script src="kopf-arena.js?v=11"></script>
@@ -2834,7 +2838,7 @@ VIEW: QUIZ SETUP
     <script src="quiz-stufen.js?v=2"></script>
     <script src="karteikasten.js?v=5"></script>
     <script src="klassenarbeit.js?v=2"></script>
-    <script src="lobby-avatar.js?v=11.62"></script>
+    <script src="lobby-avatar.js?v=11.63"></script>
     <script src="duell-runden.js?v=1"></script>
     <script src="gluecksrad.js?v=2"></script>
     <script src="eltern-bereich.js?v=29"></script>

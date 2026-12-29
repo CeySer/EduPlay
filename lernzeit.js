@@ -736,6 +736,13 @@ ${log ? `<div class="space-y-0.5">${log}</div>` : ""}
 .lz-eltern .lz-knoepfe button{flex:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800;cursor:pointer}
 .lz-eltern .lz-ueben{margin-left:6px;background:#6366f1;color:#fff;border:0;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;cursor:pointer}
 .lz-eltern .lz-warn{margin-top:4px;background:rgba(245,158,11,.15);border:1px solid rgba(251,191,36,.4);color:#fcd34d;border-radius:10px;padding:4px 10px;font-size:12px;font-weight:800}
+/* Quiz: nichts über den Antworten. Zeit klein in die Kopfzeile, runder Knopf weg */
+body:has(#view-quiz:not(.hidden)) #lz-pill{position:absolute;left:auto;right:66px;top:calc(13px + env(safe-area-inset-top));bottom:auto;transform:none;min-width:0;max-width:calc(100% - 215px);padding:6px 12px;border-radius:999px;box-shadow:none;z-index:101;pointer-events:none}
+body:has(#view-quiz:not(.hidden)) #lz-pill .lz-txt{font-size:13px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body:has(#view-quiz:not(.hidden)) #lz-pill .lz-balken,body:has(#view-quiz:not(.hidden)) #lz-pill small,body:has(#view-quiz:not(.hidden)) #lz-pill .lz-hin{display:none}
+body:has(#view-quiz:not(.hidden)) #lz-pill.falsch .lz-txt::after{content:" · zählt nicht"}
+body:has(#view-quiz:not(.hidden)) #fabContainer{display:none}
+body.lz-pill-an:has(#view-quiz:not(.hidden)){padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #lz-pill.pause{background:rgba(107,114,128,.9)}
 body.lz-pill-an{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 #lz-hinweis{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:16px}

@@ -2962,6 +2962,10 @@ body:not(.dark-theme) #view-family-hub .inline-flex[class*="text-indigo"] {
     background: rgba(99, 102, 241, 0.12) !important;
     border-color: rgba(99, 102, 241, 0.28) !important;
 }
+body.dark-theme #view-family-hub h1.bg-clip-text {
+    background-image: linear-gradient(90deg, #a5b4fc, #f0abfc, #f9a8d4) !important;
+    -webkit-text-fill-color: transparent;
+}
 body:not(.dark-theme) #view-family-hub h1.bg-clip-text {
     background-image: linear-gradient(90deg, #4f46e5, #a21caf, #db2777) !important;
     -webkit-text-fill-color: transparent;

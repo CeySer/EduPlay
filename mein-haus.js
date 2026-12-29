@@ -1295,17 +1295,6 @@ ${[[16, 54], [36, 30], [60, 18], [80, 14], [100, 18], [124, 30], [144, 54]].map(
     const bein = (x, y1, y2) => `<rect x="${x - 6}" y="${y1}" width="12" height="${y2 - y1}" rx="3" fill="#4a4d5a" ${S3}/>`;
     const figur = (x, y, f) => `<rect x="${x - 4}" y="${y - 2}" width="8" height="12" rx="3" fill="${f}" ${S3}/><circle cx="${x}" cy="${y - 6}" r="4" fill="#f6d2b6" ${S3}/>`;
     Object.assign(ART, {
-        spielautomat: () => `
-<rect x="18" y="40" width="114" height="232" rx="14" fill="#e66a6a" ${S}/><rect x="26" y="48" width="98" height="216" rx="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>
-<rect x="28" y="6" width="94" height="42" rx="14" fill="#ffcf3f" ${S}/><text x="75" y="35" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#e66a6a">JACKPOT</text>
-${lichter(34, 116, 56, 7)}
-<rect x="30" y="66" width="90" height="58" rx="8" fill="#fffaf0" ${S3}/>${walze(36, 1)}${walze(63, 2)}${walze(90, 3)}<path d="M61 70 V120 M88 70 V120" stroke="#d3ccc0" stroke-width="2"/><path d="M30 95 H120" stroke="#e66a6a" stroke-width="2" opacity=".5"/>
-<rect x="30" y="136" width="90" height="30" rx="7" fill="#4a4d5a" ${S3}/><circle cx="50" cy="151" r="8" fill="#58b487" ${S3}/><circle cx="75" cy="151" r="8" fill="#ffcf3f" ${S3}/><circle cx="100" cy="151" r="8" fill="#5b8def" ${S3}/>
-<rect x="64" y="176" width="22" height="8" rx="4" fill="#3d2b29"/>
-<rect x="38" y="204" width="74" height="40" rx="8" fill="#3d2b29"/><circle cx="58" cy="234" r="7" fill="#ffcf3f" ${S3}/><circle cx="72" cy="238" r="7" fill="#f4ca62" ${S3}/><circle cx="88" cy="235" r="7" fill="#ffcf3f" ${S3}/>
-<rect x="126" y="140" width="14" height="22" rx="4" fill="#83869a" ${S3}/>
-<g class="mh-hebel"><path d="M134 150 V72" stroke="#c4c8d2" stroke-width="7" stroke-linecap="round"/><path d="M134 150 V72" stroke="${K}" stroke-width="2" opacity=".3"/><circle cx="134" cy="66" r="12" fill="#e66a6a" ${S3}/><circle cx="130" cy="62" r="3.5" fill="#fff" opacity=".6"/></g>`,
-
         flipper: () => `
 <path d="M42 248 L50 176 M188 248 L180 176" stroke="#4a4d5a" stroke-width="9" stroke-linecap="round"/><path d="M42 248 L50 176 M188 248 L180 176" stroke="${K}" stroke-width="2" opacity=".4"/>
 <rect x="52" y="8" width="126" height="84" rx="10" fill="#8f7cf0" ${S}/><rect x="62" y="18" width="106" height="40" rx="6" fill="#2c2350" ${S3}/>
@@ -3342,6 +3331,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
 #mh-modal .st-bild svg.st-svg{width:100%;height:100%;display:block;max-width:none!important;max-height:none!important;pointer-events:none}
 #mh-modal .st-tool{position:absolute;font-size:2.3rem;pointer-events:none;transform:translate(-50%,-78%);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 #mh-modal .st-hand{position:absolute;left:50%;top:46%;font-size:2.2rem;pointer-events:none;animation:st-hand 1.3s ease-in-out infinite alternate;z-index:2}@keyframes st-hand{from{transform:translate(-120%,0) rotate(-12deg)}to{transform:translate(50%,14%) rotate(10deg)}}
+#mh-modal .st-puls{animation:st-puls 1s ease-in-out infinite alternate}@keyframes st-puls{from{transform:scale(.86)}to{transform:scale(1.12)}}#mh-modal .st-finger{animation:st-fing .7s ease-in-out infinite alternate}@keyframes st-fing{to{transform:translateY(5%)}}@media (prefers-reduced-motion:reduce){#mh-modal .st-puls,#mh-modal .st-finger{animation:none}}
 #mh-modal .st-balken{height:12px;border:2.5px solid #3d2b29;border-radius:99px;background:#fff;overflow:hidden;margin:4px 0}#mh-modal .st-balken i{display:block;height:100%;background:#58b487;transition:width .2s}
 #mh-modal .st-blase{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#fff;border:2.5px solid #3d2b29;border-radius:14px;padding:4px 10px;font-weight:900;font-size:.85rem;color:#3d2b29;z-index:4;width:max-content;max-width:92%;animation:st-auf .3s cubic-bezier(.3,1.6,.6,1);pointer-events:none}@keyframes st-auf{from{transform:translateX(-50%) scale(.5);opacity:0}}
 #mh-modal .st-bild.hops svg.st-svg{animation:st-hops .6s ease}@keyframes st-hops{35%{transform:translateY(-7%) scale(1.03,.98)}65%{transform:translateY(0) scale(1.03,.96)}}
@@ -3383,6 +3373,15 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         studioZeichnen();
     }
     const studioCode = () => ST.typ + ":" + ST.v.map(x => Array.isArray(x) ? x.join("+") : x).join(":");
+    // Zeigt, wohin man tippen muss: blinkender Kreis an jeder offenen Stelle, Finger an der ersten
+    function tippZeichen(vb) {
+        const s = STUDIO[ST.typ].schritte.find(x => x.id === ST.schritt);
+        if (!s || s.art !== "stueck" || ST.fertig[s.id] || studioGesperrt(s)) return "";
+        if (s.ohne && s.reihen && s.reihen.some(ri => ST.v[ri] === s.ohne)) return "";
+        const b = Math.min(vb[2], vb[3]), Q = ST.punkte[s.id] || [], da = new Set(), r = Math.max(b * .06, Math.min(s.r * .8, b * (s.zeig ? .15 : .11)));
+        const l = stP(s).filter((_, i) => !Q.includes(i)).map(q => s.zeig || q).filter(q => { const k = q.join(); if (da.has(k)) return false; da.add(k); return true; });
+        return l.map(([x, y], i) => `<g class="st-ziel" transform="translate(${x} ${y})"><g class="st-puls"><circle r="${r}" fill="#ffcf3f" fill-opacity=".28" stroke="#fff" stroke-width="${b * .03}"/><circle r="${r}" fill="none" stroke="#e0433a" stroke-width="${b * .016}" stroke-dasharray="${b * .04} ${b * .03}"/></g>${i ? "" : `<text class="st-finger" x="0" y="${b * .1}" text-anchor="middle" font-size="${b * .15}">👆</text>`}</g>`).join("");
+    }
     function studioBildSvg() {
         const { typ, v, punkte: Q } = ST, vb = stVb(STUDIO[typ]);
         let h = "";
@@ -3406,7 +3405,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
             h = bildSchminke(v, { L: ST.look, mal: alles ? null : Q.malen.map(i => MAL_P[i]) });
             GESICHT_P.forEach((p, i) => { if (!Q.putzen.includes(i)) h += SCHOKO(p[0], p[1], i); });
         }
-        return `<svg class="st-svg" viewBox="${vb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${typ === "m" || typ === "f" ? h : glanz(h)}</svg>`;
+        return `<svg class="st-svg" viewBox="${vb.join(" ")}" xmlns="http://www.w3.org/2000/svg">${typ === "m" || typ === "f" ? h : glanz(h)}${tippZeichen(vb)}</svg>`;
     }
     function studioBild() {
         const b = document.querySelector("#mh-modal .st-bild"); if (!b) return;
@@ -4149,7 +4148,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             A_("pulver", "🥄", "Sorte", "stueck", "Sorte aussuchen und drei Löffel hinein!", "Drei Löffel – perfekt! 🥄", { p: [[40, 60], [40, 60], [40, 60]], r: 100, nach: "milch", reihen: [1], sagt: ["Eins!", "Zwei!"], pflicht: "Es fehlt noch das Pulver! 🥄" }),
             A_("schuetteln", "💪", "Schütteln", "rub", "Deckel drauf! Jetzt kräftig rauf und runter schütteln!", "Was für Muskeln! 💪", { p: SHAKE_P, r: 15, nach: "pulver", tool: "💪", ton: "rascheln", pflicht: "Schüttel noch den Shake! 💪" }),
             A_("becher", "🥤", "Becher", "wahl", "Worin soll der Shake sein?", "", { nach: "schuetteln", reihen: [0] }),
-            A_("dazu", "🍌", "Dazu", "stueck", "Aussuchen und daneben tippen!", "Volle Kraft! ⚡", { p: [[50, 80]], r: 120, nach: "schuetteln", reihen: [2], ohne: "keine", pflicht: "Leg noch etwas dazu – oder nimm „Nichts“!" })] },
+            A_("dazu", "🍌", "Dazu", "stueck", "Aussuchen und auf den Kreis tippen!", "Volle Kraft! ⚡", { p: [[50, 80]], r: 120, zeig: [92, 84], nach: "schuetteln", reihen: [2], ohne: "keine", pflicht: "Leg noch etwas dazu – oder nimm „Nichts“!" })] },
         o: { vb: [-16, -8, 142, 140], schritte: [
             A_("form", "👗", "Teil", "wahl", "Was wollen wir nähen?", "", { reihen: [0] }),
             A_("schneiden", "✂️", "Schneiden", "rub", "Schneide mit dem Finger an der Linie entlang!", "Sauber ausgeschnitten! ✂️", { p: NAHT_O, r: 15, tool: T_SCHERE, ton: "rascheln", pflicht: "Schneide erst den Stoff! ✂️" }),
@@ -5256,7 +5255,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "tasse", gruppe: "kueche", name: "Tasse", art: "tasse", kat: "deko", w: 52, h: 48, preis: 5, oben: 12, mass: 1.35 },
         { id: "brot", gruppe: "kueche", name: "Brot", art: "brot", kat: "deko", w: 98, h: 46, preis: 10, mass: 0.7 },
         { id: "schmuckkasten", gruppe: "deko", name: "Schmuckkästchen", art: "schmuckkasten", kat: "deko", w: 76, h: 56, preis: 20, mass: 0.6 },
-        { id: "spielautomat", aktion: true, dauer: 1850, fx: "muenzen", fxPos: [0.5, 0.78], fxVerz: 1800, klang: "muenzen", gruppe: "spass", name: "Spielautomat", art: "spielautomat", kat: "boden", w: 150, h: 274, preis: 120 },
+        { id: "spielautomat", aktion: true, dauer: 2100, fx: "pluesch", fxPos: [0.29, 0.72], fxVerz: 1850, klang: "greifer", gruppe: "spass", name: "Greifautomat", art: "greifautomat", kat: "boden", w: 170, h: 326, preis: 120, versteckt: true },
         { id: "flipper", aktion: true, dauer: 1700, fx: "sterne", fxPos: [0.5, 0.2], fxVerz: 300, klang: "pling", gruppe: "spass", name: "Flipper", art: "flipper", kat: "boden", w: 230, h: 250, preis: 140 },
         { id: "greifautomat", aktion: true, dauer: 2100, fx: "pluesch", fxPos: [0.29, 0.72], fxVerz: 1850, klang: "greifer", gruppe: "spass", name: "Greifautomat", art: "greifautomat", kat: "boden", w: 170, h: 326, preis: 150 },
         { id: "popcorn", aktion: true, dauer: 1500, fx: "popcorn", fxPos: [0.5, 0.3], fxVerz: 150, klang: "plopp", gruppe: "spass", name: "Popcornmaschine", art: "popcorn", kat: "boden", w: 132, h: 240, preis: 90 },
@@ -5578,16 +5577,16 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "bad", name: "Bad", icon: "🛁", preis: 250, tapete: "fliesen_bad", boden: "fliesen_blau", geschenk: [["badewanne", 1100, 560], ["waschbecken", 1360, 520], ["ente", 1050, 470]] },
         { id: "garten", name: "Garten", icon: "🌳", preis: 400, tapete: "himmel", boden: "wiese", geschenk: [["baum", 900, 470], ["zaun", 1250, 440], ["zaun", 1490, 440], ["blumenbeet", 1300, 600], ["mondsonne", 1700, 250]] },
         { id: "spielzimmer", name: "Spielzimmer", icon: "🎨", preis: 350, tapete: "regenbogen", boden: "teppichboden", geschenk: [["tipi", 1100, 560], ["bausteine", 1320, 610], ["fenster", 1500, 345]] },
-        { id: "turnhalle", name: "Turnhalle", icon: "🏀", preis: 400, tapete: "halle", boden: "hallenboden", geschenk: [["sprossenwand", 900, 460], ["basketballkorb", 1300, 470], ["turnmatte", 1100, 620]] },
-        { id: "kletterhalle", name: "Kletterhalle", icon: "🧗", preis: 450, tapete: "beton", boden: "sportmatte", geschenk: [["kletterwand", 1000, 450], ["weichboden", 1000, 520], ["schaumwuerfel", 1350, 600]] },
-        { id: "garage", name: "Garage", icon: "🔧", preis: 450, tapete: "ziegel", boden: "betonboden", geschenk: [["auto", 1150, 600], ["werkbank", 1500, 520], ["werkzeugwand", 1500, 300]] },
+        { id: "turnhalle", name: "Turnhalle", icon: "🏀", preis: 400, tapete: "halle", boden: "hallenboden", geschenk: [["sprossenwand", 900, 460], ["basketballkorb", 1300, 470], ["turnmatte", 1100, 620], ["sprungkasten", 660, 560], ["ballwagen", 1590, 540], ["ringe", 430, 190], ["balancierbalken", 1800, 620], ["minitrampolin", 380, 620], ["gymnastikball", 2010, 540]] },
+        { id: "kletterhalle", name: "Kletterhalle", icon: "🧗", preis: 450, tapete: "beton", boden: "sportmatte", geschenk: [["kletterwand", 1000, 450], ["weichboden", 1000, 520], ["schaumwuerfel", 1350, 600], ["kletternetz", 1540, 470], ["kletterseil", 1300, 440], ["klimmzugstange", 640, 250], ["trampolin", 580, 610], ["schaumwuerfel", 1800, 620], ["ballwagen", 2060, 540]] },
+        { id: "garage", name: "Garage", icon: "🔧", preis: 450, tapete: "ziegel", boden: "betonboden", geschenk: [["auto", 1150, 600], ["werkbank", 1500, 520], ["werkzeugwand", 1500, 300], ["reifen", 740, 510], ["werkzeugkasten", 1430, 625], ["fahrrad", 480, 590], ["kanister", 660, 560], ["roller", 1900, 560]] },
         { id: "schwimmbad", name: "Schwimmbad", icon: "🏊", preis: 500, tapete: "tuerkis", boden: "fliesen_weiss", geschenk: [["pool", 1200, 560], ["sprungbrett", 930, 540], ["schwimmreif", 1250, 600]] },
         { id: "musik", name: "Musikzimmer", icon: "🎵", preis: 400, tapete: "noten", boden: "dunkel", geschenk: [["schlagzeug", 1100, 540], ["mikrofon", 1300, 560], ["lautsprecher", 1450, 520]] },
-        { id: "weltraum", name: "Weltraum", icon: "🚀", preis: 500, tapete: "weltall", boden: "metall", geschenk: [["konsole", 1100, 540], ["astronaut", 1350, 600], ["planet", 1250, 220]] },
-        { id: "schloss", name: "Schloss", icon: "🏰", preis: 500, tapete: "schloss", boden: "marmor", geschenk: [["thron", 1200, 520], ["roterteppich", 1200, 630], ["kronleuchter", 1200, 200]] },
+        { id: "weltraum", name: "Weltraum", icon: "🚀", preis: 500, tapete: "weltall", boden: "metall", geschenk: [["konsole", 1100, 540], ["astronaut", 1350, 600], ["planet", 1250, 220], ["teleskop", 780, 520], ["roboter", 1600, 600], ["alien", 560, 600], ["rakete", 1880, 530], ["ufo", 380, 250]] },
+        { id: "schloss", name: "Schloss", icon: "🏰", preis: 500, tapete: "schloss", boden: "marmor", geschenk: [["thron", 1200, 520], ["roterteppich", 1200, 630], ["kronleuchter", 1200, 200], ["ruestung", 960, 490], ["ruestung", 1440, 490], ["schatztruhe", 1660, 600], ["ri_drache", 640, 610], ["kamin", 1980, 480], ["ri_fahne", 1650, 300]] },
         { id: "tierarzt", name: "Tierarzt", icon: "🐶", preis: 400, tapete: "streifen", boden: "fliesen_weiss", geschenk: [["behandlungstisch", 1150, 560], ["medizinschrank", 1400, 500], ["hundekorb", 900, 620]] },
         { id: "baeckerei", name: "Bäckerei", icon: "🥐", preis: 400, tapete: "baeckerei", boden: "terrakotta", geschenk: [["theke", 1150, 580], ["steinofen", 1450, 500], ["brotregal", 850, 500]] },
-        { id: "spielhalle", name: "Spielhalle", icon: "🎪", preis: 450, tapete: "arcade", boden: "arcadeboden", geschenk: [["spielautomat", 950, 520], ["popcorn", 1200, 540], ["kicker", 1450, 600]] },
+        { id: "spielhalle", name: "Spielhalle", icon: "🎪", preis: 450, tapete: "arcade", boden: "arcadeboden", geschenk: [["greifautomat", 1010, 500], ["popcorn", 1390, 500], ["kicker", 1200, 620], ["flipper", 560, 560], ["airhockey", 1860, 610], ["ga_automat", 1640, 510], ["suessigkeitenautomat", 800, 500], ["ledhallo", 1940, 150], ["discokugel", 1530, 120]] },
         ...LADENLISTE.map(l => ({ id: l.id, name: l.name, icon: l.icon, preis: l.preis || 400, tapete: l.tapete, boden: l.boden, laden: !l.draussen, geschenk: l.draussen ? l.extra : [...LADEN_BASIS, ...l.extra] }))
     ];
     // Zwei Welten, ein Stand: Coins, Figuren und Gegenstände sind gemeinsam. Alles, was hier nicht steht, gehört zu „Meine Welt“
@@ -5653,6 +5652,20 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         if (r.boden) { z.boden = r.boden; if (!D.boeden.includes(r.boden)) D.boeden.push(r.boden); }
         for (const [gid, x, y] of (r.geschenk || [])) { if (!D.besitz.includes(gid)) D.besitz.push(gid); const o = { u: uidN++, id: gid, x, y, f: 0 }; grenzen(o); z.dinge.push(o); }
     }
+    // Einmalig (29.12.2026): schon gekaufte Abenteuer-Räume bekommen die neue Einrichtung dazu – nur dort, wo Platz ist
+    function abenteuerAuffuellen() {
+        if (D.szenen) return; D.szenen = 1;
+        ["garage", "turnhalle", "kletterhalle", "weltraum", "schloss", "spielhalle"].forEach(id => {
+            const r = RAEUME.find(x => x.id === id), z = D.zimmer[id]; if (!r || !z || !D.raeume.includes(id)) return;
+            r.geschenk.forEach(([gid, x, y]) => {
+                if (z.dinge.some(o => o.id === gid && Math.abs(o.x - x) < 300) || z.dinge.some(o => o.id === "spielautomat") && gid === "greifautomat") return;
+                if (!D.besitz.includes(gid)) D.besitz.push(gid);
+                const k = KAT[gid], o = { u: uidN++, id: gid, x, y, f: 0 }; if (!k) return; grenzen(o);
+                if (z.dinge.some(q => KAT[q.id] && (KAT[q.id].kat === "wand" || KAT[q.id].kat === "decke") === (k.kat === "wand" || k.kat === "decke") && KAT[q.id].kat !== "teppich" && k.kat !== "teppich" && Math.abs(q.x - o.x) < (KAT[q.id].w + k.w) * .36 && Math.abs(q.y - o.y) < 110)) return;
+                z.dinge.push(o);
+            });
+        });
+    }
     let ladeVersuche = 0;
     function laden() {
         let d = null;
@@ -5685,6 +5698,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         d.besitz.forEach(id => { if (/^fig_/.test(id)) kleiderGeben(id); });
         // Umkleide im Sportladen für alle, die ihn schon haben (einmalig)
         if (d.raeume.includes("sportladen") && !d.probeSport) { d.probeSport = 1; const z = d.zimmer.sportladen; if (!d.besitz.includes("umkleide")) d.besitz.push("umkleide"); if (!z.dinge.some(x => x.id === "umkleide")) { const n = { u: uidN++, id: "umkleide", x: 2320, y: 610, f: 0 }; grenzen(n); z.dinge.push(n); } }
+        abenteuerAuffuellen();
         doppelteWeg();
     }
     let speichernT = 0;
@@ -5805,6 +5819,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .mh-wand{top:0;height:${BODEN / H * 100}%}
 #view-haus .mh-boden{top:${BODEN / H * 100}%;bottom:0}
 #view-haus .mh-licht{inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(61,43,41,.18),rgba(61,43,41,0) 14%),linear-gradient(90deg,rgba(61,43,41,.12),rgba(61,43,41,0) 8%,rgba(61,43,41,0) 92%,rgba(61,43,41,.12));z-index:5000}
+@media (max-width:560px) and (orientation:portrait){#view-haus .mh-oben{flex-wrap:wrap}#view-haus .mh-raeume{order:9;flex:0 0 100%!important;max-width:100%}#view-haus .mh-coins{margin-left:auto}}
 #view-haus .mh-leiste{position:absolute;left:0;right:0;top:${(BODEN - 8) / H * 100}%;height:${18 / H * 100}%;background:#fffaf0;border-top:3px solid var(--mh-k);border-bottom:3px solid var(--mh-k)}
 #view-haus .mh-bodenschatten{position:absolute;left:0;right:0;top:${(BODEN + 10) / H * 100}%;height:6%;background:linear-gradient(180deg,rgba(61,43,41,.22),rgba(61,43,41,0));pointer-events:none}
 #view-haus .mh-obj{position:absolute;cursor:grab;touch-action:none;transform-origin:50% 100%}
@@ -5981,14 +5996,6 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .mh-schweben{animation:mh-schwebenAnim 3s ease-in-out infinite alternate}
 #view-haus .mh-schweben.s2{animation-delay:-1.5s}
 @keyframes mh-schwebenAnim{to{transform:translateY(-7px)}}
-/* Spielautomat */
-#view-haus .mh-obj.spielt .mh-walze{animation:mh-walzeAnim .22s linear 4}
-#view-haus .mh-obj.spielt .mh-walze.w2{animation-iteration-count:6}
-#view-haus .mh-obj.spielt .mh-walze.w3{animation-iteration-count:8}
-@keyframes mh-walzeAnim{to{transform:translateY(-138px)}}
-#view-haus .mh-hebel{transform-origin:134px 150px}
-#view-haus .mh-obj.spielt .mh-hebel{animation:mh-hebelAnim .7s ease-in-out}
-@keyframes mh-hebelAnim{35%,55%{transform:scaleY(-.75)}}
 /* Flipper */
 #view-haus .mh-obj.spielt .mh-kugel{animation:mh-kugelAnim 1.6s ease-in-out}
 @keyframes mh-kugelAnim{10%{transform:translate(0,-60px)}22%{transform:translate(-38px,-34px)}34%{transform:translate(-92px,-30px)}46%{transform:translate(-50px,-12px)}58%{transform:translate(-75px,0)}70%{transform:translate(-40px,-62px)}82%{transform:translate(-90px,-50px)}}
@@ -6582,7 +6589,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         r.innerHTML = `
 <div class="mh-voll" id="mh-voll">
 <div class="mh-rahmen"><div class="mh-haus" id="mh-haus"><div class="mh-buehne" id="mh-buehne"></div></div><div class="mh-tuer l" id="mh-tuer-l" onclick="MeinHaus._nachbar(-1)"><div class="mh-tuer-bild"><div id="mh-vor-l"></div></div><span class="mh-tuer-name" id="mh-tuer-nl"></span></div><div class="mh-tuer r" id="mh-tuer-r" onclick="MeinHaus._nachbar(1)"><div class="mh-tuer-bild"><div id="mh-vor-r"></div></div><span class="mh-tuer-name" id="mh-tuer-nr"></span></div><button class="mh-korb" id="mh-korb" onclick="MeinHaus._korb()" aria-label="Figuren-Korb"></button><button class="mh-pfeil" id="mh-links" style="left:8px" aria-label="Nach links" onclick="MeinHaus._schieb(-1)">‹</button><button class="mh-pfeil" id="mh-rechts" style="right:8px" aria-label="Nach rechts" onclick="MeinHaus._schieb(1)">›</button><div class="mh-lage"><i id="mh-lage"></i></div></div>
-<div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><button class="mh-rund mh-figknopf" aria-label="Figuren" onclick="MeinHaus._figuren()">🧒</button><button class="mh-rund" aria-label="Wetter" onclick="MeinHaus._wetterWahl()">🌦️</button><button class="mh-rund" id="mh-zeitknopf" aria-label="Tageszeit" onclick="MeinHaus._zeitWahl()">${ZEIT_ICON[tageszeitJetzt()]}</button><button class="mh-rund" aria-label="Entdecker-Album" onclick="MeinHaus._album()">📖</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
+<div class="mh-oben"><button class="mh-rund" aria-label="Zurück" onclick="MeinHaus._zurueck()">✕</button><button class="mh-rund leer" id="mh-undo" aria-label="Rückgängig" onclick="MeinHaus._undo()">↩️</button><button class="mh-rund mh-figknopf" aria-label="Figuren" onclick="MeinHaus._figuren()">🧒</button><button class="mh-rund" aria-label="Wetter" onclick="MeinHaus._wetterWahl()">🌦️</button><button class="mh-rund" id="mh-zeitknopf" aria-label="Tageszeit" onclick="MeinHaus._zeitWahl()">${ZEIT_ICON[tageszeitJetzt()]}</button><button class="mh-rund" aria-label="Entdecker-Album" onclick="MeinHaus._album()">📖</button><button class="mh-rund" id="mh-paketknopf" aria-label="Pakete" onclick="MeinHaus._pakete()">🎁</button><div class="mh-raeume" id="mh-raeume"></div>${document.fullscreenEnabled ? '<button class="mh-rund" aria-label="Vollbild" onclick="MeinHaus._vollbild()">⛶</button>' : ""}<div class="mh-coins">🪙 <span id="mh-coins">${coins().toLocaleString("de-DE")}</span></div></div>
 <button class="mh-plus" onclick="MeinHaus._menu(true)"><b>＋</b> Einrichten</button>
 <div class="mh-schublade" id="mh-schublade"><div class="mh-sl-kopf"><h3>Einrichten</h3><button class="mh-leeren" onclick="MeinHaus._leerenFrage()">🧹 Zimmer leer räumen</button><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._menu(false)">✕</button></div>
 <div class="mh-sl-inhalt"><div class="mh-tabs" id="mh-tabs"></div><div id="mh-panel"></div></div></div>
@@ -6874,6 +6881,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         if (ziel) { const alt = raum; raum = rid; try { zeichneZimmerIn(ziel, true); } catch (x) { } finally { raum = alt; } return; }
         zeichneZimmerIn($("mh-buehne"), false);
     }
+    function szenenCss() { if ($("mh-szenen-css")) return; const st = document.createElement("style"); st.id = "mh-szenen-css"; st.textContent = MHSzenen.CSS; document.head.appendChild(st); }
     function zeichneZimmerIn(b, vorschau) {
         const z = zimmer();
         const tp = TAPETEN.find(t => t.id === z.tapete) || TAPETEN[0], bd = BOEDEN.find(t => t.id === z.boden) || BOEDEN[0];
@@ -6883,8 +6891,11 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         b.className = (vorschau ? "mh-vorschau " : "") + "mh-buehne" + (tz || zeit === "nacht" ? " nacht" : "") + (tz === 2 ? " zu" : "") + (!tz && (zeit === "morgen" || zeit === "abend") ? " t-" + zeit : "") + " w-" + wetterJetzt() + (ladenHier ? " laden" : "");
         if (ladenHier) b.style.setProperty("--lf", aktLaden().farbe);
         if (z.dinge.some(o => o.id === "mondsonne")) b.classList.add("hat-ms");
-        b.innerHTML = `<div class="mh-wand">${muster("mh-tp", tp)}</div>${ladenHier ? '<div class="mh-markise"></div>' : ""}<div class="mh-boden">${muster("mh-bd", bd)}</div>
-<div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
+        const SZ = window.MHSzenen, rr = SZ && SZ.hat(raum) && RAEUME.find(r => r.id === raum), szW = rr && rr.tapete === z.tapete, szB = rr && rr.boden === z.boden;
+        if (szW || szB) szenenCss(); if (szW) b.classList.add("mit-szene", "sz-" + raum);
+        if (!vorschau && $("mh-paketknopf")) $("mh-paketknopf").style.display = weltVon(raum) === "a" ? "" : "none";
+        b.innerHTML = `<div class="mh-wand">${szW ? SZ.wand(raum) : muster("mh-tp", tp)}</div>${ladenHier ? '<div class="mh-markise"></div>' : ""}<div class="mh-boden">${szB ? SZ.boden(raum) : muster("mh-bd", bd)}</div>
+<div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : szW ? "" : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
         for (const o of z.dinge) b.appendChild(objEl(o));
         if (vorschau) {
             // eigene IDs für Muster/Verläufe, sonst zeigt die Vorschau die Tapete des aktuellen Zimmers
@@ -7720,7 +7731,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     const PK = PAK.GRUPPEN.map(g => g[0]).filter(g => g.startsWith("pk_"));
     Object.keys(RAUMGRUPPEN).forEach(id => { const g = RAUMGRUPPEN[id]; if (/kinder|spiel|teen|jugend/.test(id)) g.splice(2, 0, ...PK.filter(x => x !== "pk_kueche")); else if (/wohn|schlaf|flur|bad/.test(id)) g.splice(1, 0, "pk_moebel", "pk_gaming"); else if (/kueche/.test(id)) g.splice(1, 0, "pk_kueche"); });
     ["garten", "spielplatz"].forEach(id => RAUMGRUPPEN[id] && RAUMGRUPPEN[id].push("pk_camping", "pk_bau"));
-    [["dinopark", "pk_dino"], ["schloss", "pk_ritter"], ["garage", "pk_bau"], ["garage", "pk_polizei"], ["spielhalle", "pk_gaming"], ["feuerwache", "pk_polizei"], ["stadion", "pk_fussball"], ["sportplatz", "pk_fussball"], ["kinder", "betten"]].forEach(([id, g]) => { const r = RAUMGRUPPEN[id]; if (r && !r.includes(g)) r.push(g); });
+    [["dinopark", "pk_dino"], ["schloss", "pk_ritter"], ["garage", "pk_bau"], ["garage", "pk_polizei"], ["spielhalle", "pk_gaming"], ["feuerwache", "pk_polizei"], ["stadion", "pk_fussball"], ["sportplatz", "pk_fussball"], ["kinder", "betten"], ["garage", "pk_renn"], ["autowerkstatt", "pk_renn"], ["rennstrecke", "pk_renn"], ["stadion", "pk_star"], ["sportplatz", "pk_star"], ["dinopark", "pk_expe"], ["weltraum", "pk_all"]].forEach(([id, g]) => { const r = RAUMGRUPPEN[id]; if (r && !r.includes(g)) r.push(g); });
     let filter = "hier", bereichOffen = false;
     // Auswahlfenster (Dez 2026): erst große Bereichs-Kacheln, dann die Sachen des Bereichs
     const NEU_IDS = new Set(["glas", "saftpresse", "milchkanne"]);
@@ -7760,6 +7771,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
             return `<button class="mh-bt ${extra || ""}" style="background:linear-gradient(140deg,${f[0]},${f[1]})" onclick="MeinHaus._bereich('${g}')">${neu ? "<em>NEU</em>" : ""}<small>${l.length}</small><i>${m[1]}</i><b>${m[1]}</b>${m[2]}</button>`;
         };
         let h = `<div class="mh-bereiche">`;
+        if (tab === "laden" && PAK.ANGEBOTE) h += `<button class="mh-bt" style="grid-column:1/-1;min-height:64px;background:linear-gradient(120deg,#ef4444,#f59e0b 35%,#22c55e 65%,#6366f1)" onclick="MeinHaus._pakete()"><em>NEU</em><i>🎁</i><b>🏁🏆🦖🚀</b>Abenteuer-Pakete: Outfit, Kappe und Möbel zusammen</button>`;
         if (hier.length) h += kachel(["hier", "⭐ Passt in " + (RAUMNAME(raum) || "dieses Zimmer")], 0, "hier");
         h += reihen.map((r, i) => kachel(r, i + 1)).join("");
         h += kachel(["alle", "🔎 Alles ansehen"], reihen.length + 1) + `</div>`;
@@ -7839,6 +7851,66 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         funken(); speichern();
         const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE");
     }
+    // ---------------- Abenteuer-Pakete: Outfit + Kappe + Zubehör + Gegenstände (nur Coins) ----------------
+    const paketKleid = (A) => (((window.Figur && Figur.SETS) || []).find(q => q.id === A.id) || {}).kleid || {};
+    function paketStand(A) {
+        const p = spieler(), kl = paketKleid(A), F = window.Figur;
+        const alleT = F ? [...new Set([...F.teile(kl), ...A.mehr])] : [], fehltT = F ? alleT.filter(id => !F.gehoert(p, id)) : [], fehltD = A.dinge.filter(id => !D.besitz.includes(id));
+        const einzeln = fehltT.reduce((a, id) => a + F.teilPreis(id), 0) + fehltD.reduce((a, id) => a + KAT[id].preis, 0);
+        return { alleT, fehltT, fehltD, einzeln, preis: Math.round(einzeln * .7 / 10) * 10, alles: !fehltT.length && !fehltD.length };
+    }
+    const paketFigur = (A, emo) => { const L = Object.assign({}, ichLook(), paketKleid(A)); if (/^tuch/.test(L.frisur || "")) L.extra = "keine"; delete L.sitz; delete L.liegt; return `<svg viewBox="-20 -22 160 264" xmlns="http://www.w3.org/2000/svg">${figurInner(L, emo || "lacht")}</svg>`; };
+    function paketCss() {
+        if ($("mh-paket-css")) return; const st = document.createElement("style"); st.id = "mh-paket-css";
+        st.textContent = `#view-haus .mh-dialog.mh-paket{max-width:620px;padding:12px 14px;position:relative}
+#view-haus .mh-paket h3{margin:0 40px 8px;font-size:1.15rem}#view-haus .mh-paket .pk-zu{position:absolute;right:10px;top:8px;width:36px;height:36px;border-radius:50%;border:3px solid var(--mh-k);background:#fff;font-weight:900;cursor:pointer;color:var(--mh-k)}
+#view-haus .pk-liste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#view-haus .pk-k{position:relative;border:3px solid var(--mh-k);border-radius:18px;padding:6px 4px 8px;color:#fff;font-weight:900;font-family:inherit;font-size:.88rem;cursor:pointer;box-shadow:0 4px 0 var(--mh-k);text-shadow:0 1px 2px rgba(0,0,0,.45)}#view-haus .pk-k:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mh-k)}
+#view-haus .pk-k svg{display:block;width:100%;height:150px;overflow:visible}#view-haus .pk-p{display:inline-block;margin-top:4px;background:#ffcf3f;color:var(--mh-k);border:2px solid var(--mh-k);border-radius:99px;padding:1px 9px;font-size:.82rem;text-shadow:none}#view-haus .pk-p.hat{background:#c9f2d8}
+#view-haus .pk-ganz{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;text-align:left}
+#view-haus .pk-fig{border:3px solid var(--mh-k);border-radius:18px;display:flex;align-items:center;justify-content:center;min-height:210px}#view-haus .pk-fig svg{width:100%;height:230px;overflow:visible}
+#view-haus .pk-re b.pk-t{display:block;font-size:.86rem;margin:2px 0 4px}#view-haus .pk-teile{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}#view-haus .pk-teile span{border:2px solid var(--mh-k);border-radius:99px;background:#fff;padding:2px 8px;font-size:.76rem;font-weight:800}#view-haus .pk-teile span.hat,#view-haus .pk-d.hat{background:#c9f2d8}
+#view-haus .pk-dinge{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}#view-haus .pk-d{border:2.5px solid var(--mh-k);border-radius:14px;background:#fff;padding:5px 3px 4px;font-size:.68rem;font-weight:800;text-align:center;line-height:1.1}#view-haus .pk-d svg{display:block;width:100%;height:50px;margin-bottom:3px;overflow:visible}
+#view-haus .pk-preis{text-align:center;margin:8px 0 0;font-weight:900}#view-haus .pk-preis s{opacity:.55;margin-right:6px}#view-haus .pk-preis small{font-weight:700;opacity:.75}
+#view-haus .pk-fuss{display:flex;gap:8px;margin-top:8px}#view-haus .pk-fuss button{flex:1;margin:0;padding:10px 6px;font-size:.98rem}
+@media (max-width:560px){#view-haus .pk-liste{grid-template-columns:repeat(2,minmax(0,1fr))}#view-haus .pk-ganz{grid-template-columns:minmax(0,1fr)}#view-haus .pk-fig{min-height:0}#view-haus .pk-fig svg{height:170px}}
+@media (max-height:520px) and (orientation:landscape){#view-haus .mh-dialog.mh-paket{max-width:720px;padding:8px 12px}#view-haus .mh-paket h3{margin-bottom:5px;font-size:1rem}#view-haus .pk-fig{min-height:0}#view-haus .pk-fig svg{height:min(210px,52vh)}#view-haus .pk-k svg{height:min(160px,44vh)}#view-haus .pk-d svg{height:38px}#view-haus .pk-fuss button{padding:7px 6px;font-size:.9rem}#view-haus .pk-preis{margin-top:5px}}`;
+        document.head.appendChild(st);
+    }
+    const paketBox = (h) => { paketCss(); figCss(); $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-paket"><button class="pk-zu" aria-label="Schließen" onclick="MeinHaus._zu()">✕</button>${h}</div></div>`; };
+    const verlauf2 = (A) => `background:linear-gradient(160deg,${A.farbe[0]},${A.farbe[1]})`;
+    function pakete(id) {
+        sfx("tap"); const A = id && PAK.ANGEBOTE.find(a => a.id === id);
+        if (!A) return paketBox(`<h3>🎁 Abenteuer-Pakete</h3><div class="pk-liste">${PAK.ANGEBOTE.map(a => { const q = paketStand(a); return `<button class="pk-k" style="${verlauf2(a)}" onclick="MeinHaus._pakete('${a.id}')">${paketFigur(a)}${a.icon} ${a.name}<br><span class="pk-p${q.alles ? " hat" : ""}">${q.alles ? "✓ gehört dir" : "🪙 " + q.preis}</span></button>`; }).join("")}</div>`);
+        const q = paketStand(A), hab = coins(), fehlt = q.preis - hab, kl = paketKleid(A);
+        const namen = q.alleT.filter(t => !t.startsWith("stoff:")).map(t => { const [k, v] = t.split(":"); return `<span class="${q.fehltT.includes(t) ? "" : "hat"}">${q.fehltT.includes(t) ? "" : "✓ "}${Figur.teilName(k, v)}</span>`; }).join("") + (kl.schuhe === "gold" ? "<span>Goldschuhe</span>" : "");
+        paketBox(`<h3>${A.icon} Paket ${A.name}</h3><div class="pk-ganz"><div class="pk-fig" style="${verlauf2(A)}">${paketFigur(A)}</div><div class="pk-re"><b class="pk-t">👕 Zum Anziehen</b><div class="pk-teile">${namen}</div><b class="pk-t">🛋️ Für dein Zimmer</b><div class="pk-dinge">${A.dinge.map(d => `<div class="pk-d${q.fehltD.includes(d) ? "" : " hat"}">${svgVon(KAT[d])}${KAT[d].name}</div>`).join("")}</div></div></div>
+${q.alles ? `<p class="pk-preis">✓ Das alles gehört dir!</p><div class="pk-fuss"><button class="mh-ja" onclick="MeinHaus._paketAn('${A.id}')">👕 Anziehen</button><button class="mh-ja" onclick="MeinHaus._paketHin('${A.id}')">🛋️ Hinstellen</button></div>`
+                : `<p class="pk-preis"><s>🪙 ${q.einzeln}</s>🪙 ${q.preis} <small>· Du hast 🪙 ${hab.toLocaleString("de-DE")}</small></p>${fehlt > 0 ? `<p class="pk-preis" style="color:#c2410c;margin-top:2px">Dir fehlen noch ${fehlt} Coins. Lern noch ein bisschen!</p>` : ""}<div class="pk-fuss"><button class="mh-nein" onclick="MeinHaus._pakete()">‹ Alle Pakete</button>${fehlt > 0 ? "" : `<button class="mh-ja" onclick="MeinHaus._paketKauf('${A.id}')">Kaufen</button>`}</div>`}`);
+    }
+    function paketKauf(id) {
+        const A = PAK.ANGEBOTE.find(a => a.id === id), q = A && paketStand(A); if (!A || q.alles || coins() < q.preis) return pakete(id);
+        zahle(q.preis); D.besitz.push(...q.fehltD);
+        const p = spieler(); if (p && window.Figur) Figur.schrank(p).push(...q.fehltT);
+        speichern(); try { savePlayerProgress(); } catch (x) { } zeichnePanel(); sfx("win"); klang2("party"); funken();
+        const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE");
+        pakete(id);
+    }
+    async function paketAn(id) {
+        const A = PAK.ANGEBOTE.find(a => a.id === id), p = spieler(); if (!A || !paketStand(A).alles || !p) return;
+        const L = Object.assign({}, ichLook(), paketKleid(A)); if (window.Figur) Figur.passend(L);
+        p.figur = L; $("mh-modal").innerHTML = "";
+        Object.values(D.zimmer).forEach(z => z.dinge.forEach(o => { if (o.id === "fig_ich") delete o.look; }));
+        if (!zimmer().dinge.some(o => o.id === "fig_ich")) ichMitnehmen();
+        speichern(); zeichneZimmer(); klang2("party"); const o = zimmer().dinge.find(x => x.id === "fig_ich"); if (o) sprechblase(o, "Wow, ich sehe toll aus! " + A.icon);
+        if (typeof activePlayerKey !== "undefined" && activePlayerKey) { await Figur.speichern(activePlayerKey, L); try { Figur.menuScheibe(); } catch (x) { } }
+    }
+    function paketHin(id) {
+        const A = PAK.ANGEBOTE.find(a => a.id === id); if (!A) return; $("mh-modal").innerHTML = ""; merke();
+        const m = sichtMitte(), neu = A.dinge.filter(d => D.besitz.includes(d) && !zimmer().dinge.some(o => o.id === d));
+        neu.forEach((d, i) => { const k = KAT[d], o = { u: uidN++, id: d, x: Math.max(160, Math.min(W - 160, m + (i - (neu.length - 1) / 2) * 235)), y: k.kat === "wand" ? 300 : k.kat === "teppich" ? H - 20 : k.kat === "deko" ? H - 60 : H - 90 + (i % 2) * 50, f: 0 }; grenzen(o); zimmer().dinge.push(o); });
+        speichern(); auswahl = null; zeichneZimmer(); sfx("coin"); meldung(neu.length ? "✓ Alles steht im Zimmer. Schieb es, wohin du willst!" : "Steht schon alles hier 😊");
+    }
     function funken() {
         const b = $("mh-buehne"); if (!b) return;
         for (let i = 0; i < 12; i++) {
@@ -7868,6 +7940,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         _tab: (t) => { if (t !== tab) bereichOffen = false; tab = t; zeichneTabs(); zeichnePanel(); sfx("tap"); },
         _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken, _figur: figurEditor, _sitz: figurSitz, _ablegen: handAblegen, _raumFigur: raumFuerFigur, _salon: salonOeffnen,
         _flaeche: flaeche, _kauf: kaufDialog, _kaufen: kaufen, _zu: () => { $("mh-modal").innerHTML = ""; },
+        _pakete: pakete, _paketKauf: paketKauf, _paketAn: paketAn, _paketHin: paketHin,
         _bild: (code) => produktSvg(code), _svg: (id) => svgVon(KAT[id]), _ids: () => KATALOG.map(k => k.id),
         _stand: () => D,
         sicherungen: () => sicherungen().map(s => ({ t: s.t, n: s.n })),

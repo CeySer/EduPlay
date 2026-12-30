@@ -2876,6 +2876,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         ["zoe", "Zoe", 80, 0.86, { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
         ["mama", "Mama", 80, 1.08, { erw: true, typ: "w", haut: "mittel", haar: "braun", frisur: "lang", augen: "gruen", oben: "kleid", obenF: "gruen", schuhe: "schwarz", extra: "ohrringe" }],
         ["papa", "Papa", 80, 1.14, { erw: true, typ: "m", haut: "rosig", haar: "schwarz", frisur: "scheitel", augen: "braun", oben: "hemd", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "brille", bart: "dreitage" }],
+        ["baby", "Baby", 80, 0.56, { typ: "w", haut: "rosig", haar: "blond", frisur: "kurz", augen: "blau", oben: "strampler", obenF: "gelb", schuh: "barfuss", schuhe: "weiss", extra: "schnuller" }],
         ["oma", "Oma", 80, 1.02, { erw: true, typ: "w", haut: "hell", haar: "grau", frisur: "dutt", augen: "blau", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "brille" }],
         ["opa", "Opa", 80, 1.08, { erw: true, typ: "m", haut: "oliv", haar: "grau", frisur: "glatze", augen: "braun", oben: "polo", obenF: "orange", unten: "hose", untenF: "schwarz", schuhe: "schwarz", extra: "keine", bart: "schnurr" }],
         ["hana", "Hana", 80, 0.86, { typ: "w", haut: "hell", haar: "schwarz", frisur: "pony", augen: "braun", oben: "kleid", obenF: "tuerkis", schuhe: "weiss", extra: "haarreif" }],
@@ -2899,7 +2900,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     FIG_KATALOG.unshift({ id: "fig_ich", gruppe: "figuren", name: "Ich", art: "fig_ich", kat: "deko", w: 120, h: 240, preis: 0, mass: 0.86, figur: FIG_PRESETS[0][4], ich: true });
     function lookVon(o) {
         const k = KAT[o.id], p = o.auf && platzVon(o.auf);
-        return Object.assign({}, k.ich ? ichLook() : (k.figur || {}), k.fest ? {} : (o.look || {}), { sitz: !!(p && !p[2]), liegt: !!(p && p[2]) }, p && p[2] ? { decke: deckeVon(o.auf) } : {});
+        return Object.assign({}, k.ich ? ichLook() : (k.figur || {}), k.fest ? {} : (o.look || {}), o._probe || {}, { sitz: !!(p && !p[2]), liegt: !!(p && p[2]) }, p && p[2] ? { decke: deckeVon(o.auf) } : {});
     }
     // Zudecke in der Farbe des Bettes
     function deckeVon(auf) {
@@ -2954,7 +2955,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
 
     // ---------- In die Hand nehmen ----------
     const NICHT_HALTEN = ["toaster", "kaffee", "kaffeemaschine", "mikrowelle", "wasserkocher", "kasse", "ladenkasse", "spielkasse", "spielkonsole", "dvdplayer", "zimmerbrunnen", "nageltrockner", "gymnastikball", "kuerbis", "mixer", "waffeleisen", "reiskocher", "spiegelbuste", "brotkasten", "obstwaage", "saftpresse", "acaimixer", "xylophon", "plattenspieler"];
-    function haltbar(o) { const k = o && KAT[o.id]; return !!(k && k.kat === "deko" && !k.figur && !NICHT_HALTEN.includes(k.art) && !NICHT_HALTEN.includes(k.id) && (TIERE[k.id] || Math.max(k.w, k.h) * tiefe(o) <= 98)); }
+    function haltbar(o) { const k = o && KAT[o.id]; return !!(k && k.hand) || !!(k && k.kat === "deko" && !k.figur && !(TIERE[k.id] && k.w > 150) && !NICHT_HALTEN.includes(k.art) && !NICHT_HALTEN.includes(k.id) && (TIERE[k.id] || Math.max(k.w, k.h) * tiefe(o) <= 98)); }
     function figurUnter(o, p) {
         let best = null, bd = 1e9;
         zimmer().dinge.forEach(f => {
@@ -2968,8 +2969,8 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     }
     function handBild(o) {
         const it = o.hand, k = it && KAT[it.id]; if (!k) return null;
-        const hh = k.h + (k.oben || 0), f = Math.min(tiefe(it) / tiefe(o), (BEHAELTER[k.art] ? 54 : 84) / Math.max(k.w, hh));
-        return { svg: svgVon(k, `width="${k.w}" height="${hh}"`, it.c, it), w: k.w * f, h: hh * f, vb: `0 0 ${k.w} ${hh}` };
+        const hh = k.h + (k.oben || 0), f = k.halt ? k.halt / Math.max(k.w, hh) : Math.min(tiefe(it) / tiefe(o), (BEHAELTER[k.art] ? 54 : 84) / Math.max(k.w, hh));
+        return { svg: svgVon(k, `width="${k.w}" height="${hh}"`, it.c, it), w: k.w * f, h: hh * f, vb: `0 ${k.halt ? -(k.oben || 0) : 0} ${k.w} ${hh}`, dx: k.dx || 0, dy: k.dy || 0 };
     }
     function nimmInHand(f, o) {
         const z = zimmer(), i = z.dinge.findIndex(x => x.u === o.u); if (i < 0) return;
@@ -2994,6 +2995,8 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
             clearTimeout(el._emo); el._emo = setTimeout(() => { el.dataset.emo = "froh"; el.classList.remove("mund"); }, 1700);
             if (ton) klang(ton); sprechblase(o, text);
         };
+        const SP = window.MHSpass; if (SP && SP.HAND[id]) return SP.HAND[id](o, zeig);
+        if (SP && H_BALL.test(id) && SP.wirf(o, zeig)) return;
         if (B) {
             if (!it.fuell) return zeig("traurig", "Leer! Stell mich unter den Hahn oder die Kaffeemaschine. ☕");
             const g = it.fuell; it.n = (it.n || B.max) - 1; if (it.n <= 0) { it.fuell = null; it.n = 0; }
@@ -3041,6 +3044,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         const tasse = zimmer().dinge.find(c => c.fuell && KAT[c.id] && BEHAELTER[KAT[c.id].art] && Math.abs(c.x - o.x) < 200 && Math.abs(c.y - o.y) < 260);
         if (tasse && Math.random() < 0.7) { const ce = elVon(tasse); if (ce) { trinken(tasse, ce, KAT[tasse.id]); return; } }
         if (lookVon(o).liegt) { sprechblase(o, pick2(["Zzz … 😴", "Pssst, ich träume! 💤", "Noch fünf Minuten …"])); sfx("tap"); return; }
+        const SP = window.MHSpass, tu = SP && (SP.FIGUR[o.id] || SP.KOSTUEM[lookVon(o).oben]); if (tu && Date.now() - (el._tu || 0) > 2500 && Math.random() < 0.8) { el._tu = Date.now(); sfx("tap"); tu(o, el); return; }
         const emo = Math.random() < 0.5 ? "lacht" : "oh";
         el.dataset.emo = emo; bewegung(el, "fighops", 800); sfx("tap");
         if (nachtJetzt()) sprechblase(o, "Gähn … Gute Nacht! 😴");
@@ -4399,6 +4403,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     // Rückgabe true = erledigt
     // Neue Berührungen (moebel-neu.js): Instrumente spielen, malen, Drei gewinnt, Fahrzeuge, Tür, Fotos
     function moebelLebt(o, el, k) {
+        if (window.MHSpass && MHSpass.tippe[o.id]) { MHSpass.tippe[o.id](o, el, k); return true; }
         const art = k.art || o.id, hier = raum, da = () => raum === hier && zimmer().dinge.includes(o) && elVon(o);
         if (window.MHSpiele && NEU.OEFFNET[art]) { bewegung(el, "wackeln", 700); setTimeout(() => { if (da()) sportSpiel(NEU.OEFFNET[art]); }, k.ton ? 700 : 350); return true; }
         if (window.MHSpiele && MHSpiele.malen && (art === "staffelei" || art === "tafel")) {
@@ -6910,6 +6915,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         uhrStellen();
         try { tiereStarten(); } catch (x) { }
         try { kundeZeichnen(); } catch (x) { console.warn("kundschaft", x); }
+        try { if (window.MHSpass) MHSpass.raum(b); } catch (x) { console.warn("spass", x); }
         if (auswahl) werkzeug();
     }
     function objEl(o) {
@@ -6963,9 +6969,10 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         };
         b.addEventListener("pointerdown", ev => {
             if (ev.target.closest(".mh-werkzeug")) return;
+            const fd = ev.target.closest(".sp-fund"); if (fd) { ev.preventDefault(); MHSpass.fund(fd); return; }
             const el = ev.target.closest(".mh-obj");
             try { b.setPointerCapture(ev.pointerId); } catch (x) { }
-            if (!el) { pan = { sx: ev.clientX, sl: h.scrollLeft, bewegt: false }; return; }
+            if (!el) { pan = { sx: ev.clientX, sl: h.scrollLeft, bewegt: false, p: logisch(ev) }; return; }
             const o = zimmer().dinge.find(x => String(x.u) === el.dataset.u); if (!o) return;
             ev.preventDefault();
             const p = logisch(ev);
@@ -7006,7 +7013,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         const ende = () => {
             if (pan) {
                 const weiter = pan.weiter; b.style.transition = "transform .2s"; b.style.transform = ""; setTimeout(() => { b.style.transition = ""; }, 220);
-                if (!pan.bewegt) { auswahl = null; werkzeug(); markiere(); }
+                if (!pan.bewegt) { const leer = !auswahl; auswahl = null; werkzeug(); markiere(); if (leer && window.MHSpass) try { MHSpass.wand(pan.p); } catch (x) { console.warn("spass", x); } }
                 pan = null; if (weiter) gehNachbar(weiter); return;
             }
             if (!zieh) return;
@@ -7058,7 +7065,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         w.style.left = (Math.min(W - 70, Math.max(70, o.x)) / W * 100) + "%";
         if (o.y - h < 150) { w.style.top = (Math.min(H - 60, o.y) / H * 100) + "%"; w.style.transform = "translate(-50%, 12%)"; }
         else w.style.top = ((o.y - h) / H * 100) + "%";
-        w.innerHTML = (k.figur ? `${k.fest ? "" : `<button aria-label="Anziehen" title="Anziehen" onclick="MeinHaus._figur()">${HOODIE}</button>`}${o.auf ? `<button aria-label="Aufstehen" title="Aufstehen" onclick="MeinHaus._sitz()">🧍</button>` : ""}${k.figur ? `<button aria-label="In einen anderen Raum" title="In einen anderen Raum" onclick="MeinHaus._raumFigur()">🚪</button>` : ""}${o.hand ? `<button aria-label="Ablegen" title="Ablegen" onclick="MeinHaus._ablegen()">👐</button>` : ""}` : "") + (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
+        w.innerHTML = (k.figur ? `${k.fest ? "" : `<button aria-label="Anziehen" title="Anziehen" onclick="MeinHaus._figur()">${HOODIE}</button>`}${o.auf ? `<button aria-label="Aufstehen" title="Aufstehen" onclick="MeinHaus._sitz()">🧍</button>` : ""}${k.figur ? `<button aria-label="In einen anderen Raum" title="In einen anderen Raum" onclick="MeinHaus._raumFigur()">🚪</button>` : ""}${window.MHSpass && !lookVon(o).liegt ? `<button aria-label="Etwas in die Hand geben" title="Etwas in die Hand geben" onclick="MeinHaus._geben()">🎒</button>` : ""}${o.hand ? `<button aria-label="Ablegen" title="Ablegen" onclick="MeinHaus._ablegen()">👐</button>` : ""}` : "") + (k.stoff ? `<button aria-label="Farbe ändern" onclick="MeinHaus._farbe()">🎨</button>` : "") + `<button aria-label="Umdrehen" title="Umdrehen" onclick="MeinHaus._spiegeln()">↔️</button><button aria-label="Einpacken" onclick="MeinHaus._einpacken()">📦</button>`;
         $("mh-buehne").appendChild(w);
     }
     function istAn(o) { const k = KAT[o.id]; if (!k || !k.schalt) return true; return o.an === undefined ? !k.startAus : !!o.an; }
@@ -7111,6 +7118,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         obst: { n: 6, cls: "t-bonbon", txt: ["🍓", "🍌", "🫐", "🥝", "🍊", "🍎"], up: [80, 150], dx: [-110, 110], fall: [60, 140], d: 1.3 },
         pluesch: { n: 1, cls: "t-pluesch", txt: "🧸", up: [60, 80], dx: [-70, -50], fall: [60, 80], d: 1.5, gerichtet: true, r: [-25, 25] }
     };
+    if (window.MHSpass) Object.assign(TEILE, MHSpass.TEILE);
     const zufall = (a, b) => a + Math.random() * (b - a);
     // =====================================================================
     //  LEBENDIGES HAUS: Reaktionen, Kettenreaktionen, Geheimnisse, Haustiere
@@ -7196,7 +7204,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
     };    Object.assign(RX, NEU.RX, PAK.RX);
 
     Object.assign(RX, NEU_RX);
-    const TIERE = { katze: "miau", hund: "wuff" };
+    const TIERE = Object.assign({ katze: "miau", hund: "wuff" }, window.MHSpass ? MHSpass.TIERE : {});
     const MUSIK = ["karaoke", "lautsprecher", "plattenspieler", "soundbar", "schlagzeug", "radio", "klavier", "gitarre", "xylophon", "trompete", "mikrofon", "notenstaender"];
     const TANZEN = ["luftballons", "papagei", "pflanze", "teddy", "einhorn", "dino", "hase_pluesch", "alien", "roboter", "gartenzwerg", "ente", "rentier", "katze", "hund", "kraeuter", "vase", "astronaut"];
     const GEHEIM = [
@@ -7230,7 +7238,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         // Ist der Gegenstand ausgewählt, steht dort die Werkzeugleiste – Blase darüber, sonst darunter
         let y = o.y - (k.h + (k.oben || 0)) * s - 14; if (o.u === auswahl) { y -= 64; if (y < 40) y = Math.min(H - 8, o.y + 60); }
         n.style.top = (Math.max(30, y) / H * 100) + "%";
-        b.appendChild(n); setTimeout(() => n.remove(), 1900);
+        const ms = Math.max(1900, text.length * 72); if (ms > 1900) n.style.animationDuration = ms + "ms"; b.appendChild(n); setTimeout(() => n.remove(), ms);
     }
     function elVon(o) { return document.querySelector(`#view-haus .mh-obj[data-u="${o.u}"]`); }
     function nachtJetzt() { const b = $("mh-buehne"); return !!(b && b.classList.contains("nacht")); }
@@ -7315,6 +7323,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
     }
     // ---------- Haustiere ----------
     function tierAngetippt(o, el) {
+        if (window.MHSpass && MHSpass.FREUND[o.id]) { if (nachtJetzt() && Math.random() < 0.5) { effekt(KAT[o.id], o, "zzz", [0.3, 0.2]); return sprechblase(o, "Zzz … 💤"); } if (Date.now() - (el._tu || 0) < 1500) return; el._tu = Date.now(); el.classList.remove("schlaeft"); return MHSpass.FREUND[o.id](o, el); }
         const nacht = nachtJetzt();
         if (nacht && o.id === "katze") { effekt(KAT[o.id], o, "zzz", [0.3, 0.2]); effekt(KAT[o.id], o, "herzen", [0.5, 0.3]); klang2("zzz"); sprechblase(o, "Schnurr … 💤"); geheimnis("kuscheln"); return; }
         bewegung(el, "hoch", 900); effekt(KAT[o.id], o, "herzen", [0.5, 0.2]); klang2(TIERE[o.id]);
@@ -7346,7 +7355,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
             const r = Math.random();
             if (r < 0.6) tierLaufen(o, o.x + (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 260));
             else if (r < 0.8) { bewegung(el, "huepfen"); }
-            else { sprechblase(o, o.id === "katze" ? "Miau" : "Wuff"); }
+            else { sprechblase(o, window.MHSpass && MHSpass.RUF[o.id] ? pick2(MHSpass.RUF[o.id]) : o.id === "katze" ? "Miau" : "Wuff"); }
         });
     }
     function tiereStarten() { if (!tierUhr) tierUhr = setInterval(tiereTick, 1000); }
@@ -7366,7 +7375,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
 
     function effekt(k, o, typ, pos) {
         const t = TEILE[typ]; if (!t) return;
-        const b = $("mh-buehne"); if (!b || !b.contains(document.querySelector(`.mh-obj[data-u="${o.u}"]`))) return;
+        const b = $("mh-buehne"); if (!b || !o.frei && !b.contains(document.querySelector(`.mh-obj[data-u="${o.u}"]`))) return;
         const m = b.clientHeight / H, s = tiefe(o), [fx, fy, yAbs] = pos || [0.5, 0];
         const px = o.x + ((o.f ? 1 - fx : fx) - 0.5) * k.w * s, py = yAbs !== undefined ? yAbs : o.y - k.h * s * (1 - fy), richt = o.f ? -1 : 1;
         const farbe = BUNT[Math.floor(Math.random() * BUNT.length)];
@@ -7732,12 +7741,13 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     Object.keys(RAUMGRUPPEN).forEach(id => { const g = RAUMGRUPPEN[id]; if (/kinder|spiel|teen|jugend/.test(id)) g.splice(2, 0, ...PK.filter(x => x !== "pk_kueche")); else if (/wohn|schlaf|flur|bad/.test(id)) g.splice(1, 0, "pk_moebel", "pk_gaming"); else if (/kueche/.test(id)) g.splice(1, 0, "pk_kueche"); });
     ["garten", "spielplatz"].forEach(id => RAUMGRUPPEN[id] && RAUMGRUPPEN[id].push("pk_camping", "pk_bau"));
     [["dinopark", "pk_dino"], ["schloss", "pk_ritter"], ["garage", "pk_bau"], ["garage", "pk_polizei"], ["spielhalle", "pk_gaming"], ["feuerwache", "pk_polizei"], ["stadion", "pk_fussball"], ["sportplatz", "pk_fussball"], ["kinder", "betten"], ["garage", "pk_renn"], ["autowerkstatt", "pk_renn"], ["rennstrecke", "pk_renn"], ["stadion", "pk_star"], ["sportplatz", "pk_star"], ["dinopark", "pk_expe"], ["weltraum", "pk_all"]].forEach(([id, g]) => { const r = RAUMGRUPPEN[id]; if (r && !r.includes(g)) r.push(g); });
+    if (window.MHSpass) Object.keys(RAUMGRUPPEN).forEach(id => { if (!istLaden(id)) RAUMGRUPPEN[id].unshift(...MHSpass.GRUPPEN); });
     let filter = "hier", bereichOffen = false;
     // Auswahlfenster (Dez 2026): erst große Bereichs-Kacheln, dann die Sachen des Bereichs
     const NEU_IDS = new Set(["glas", "saftpresse", "milchkanne"]);
     const PANEL_FARBEN = [["#f59e0b", "#ef4444"], ["#6366f1", "#a855f7"], ["#0ea5e9", "#14b8a6"], ["#22c55e", "#0d9488"], ["#ec4899", "#f97316"], ["#8b5cf6", "#3b82f6"], ["#eab308", "#f97316"], ["#14b8a6", "#6366f1"]];
     const istNeu = (k) => NEU_IDS.has(k.id) || !!k.figur || !!k.neu;
-    const machtWas = (k) => !!(k.figur || k.schalt || k.aktion || k.ton || k.oeffne || k.tagnacht || TIERE[k.id] || SPENDER[k.art] || BEHAELTER[k.art] || MASCHINEN[k.id] || SCHWINGER[k.id] || FAHRTEN[k.id] || NEU.OEFFNET[k.art] || NEU.FAHRZEUGE[k.art] || ["staffelei", "tafel", "fotorahmen", "balkontuer"].includes(k.art) || FIGUR_DAZU[k.id] || ["badewanne", "giesskanne", "toaster", "mikrowelle", "herd", "waschmaschine"].includes(k.art));
+    const machtWas = (k) => !!(k.figur || k.tut || k.schalt || k.aktion || k.ton || k.oeffne || k.tagnacht || TIERE[k.id] || SPENDER[k.art] || BEHAELTER[k.art] || MASCHINEN[k.id] || SCHWINGER[k.id] || FAHRTEN[k.id] || NEU.OEFFNET[k.art] || NEU.FAHRZEUGE[k.art] || ["staffelei", "tafel", "fotorahmen", "balkontuer"].includes(k.art) || FIGUR_DAZU[k.id] || ["badewanne", "giesskanne", "toaster", "mikrowelle", "herd", "waschmaschine"].includes(k.art));
     function panelCss() {
         if ($("mh-panel-css")) return;
         const st = document.createElement("style"); st.id = "mh-panel-css";
@@ -7851,6 +7861,23 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         funken(); speichern();
         const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE");
     }
+    // ---------------- Spaß-Paket (welt-spass.js): Helfer und „In die Hand geben“ ----------------
+    if (window.MHSpass) MHSpass.init({
+        W, H, KAT, D: () => D, zimmer, elVon, neuZeichnen, setzePos, sprechblase, effekt, klang, klang2, bewegung, figurEmo, figurenBei, lookVon, speichern, bonus: bonusCoins, tiefe, ruhig, spiele, werkzeug,
+        raum: () => raum, raumName: (id) => RAUMNAME(id), nacht: nachtJetzt, toast: toastZeigen, laufen: tierLaufen, abenteuer: (r) => weltVon(r) === "a", orte: () => (D.raeume || []).filter(r => weltVon(r) === "a"),
+        effektAn: (x, y, typ) => effekt({ w: 1, h: 1 }, { x, y, id: "fig_ich", frei: 1 }, typ, [0.5, 0]), svg: (it) => svgVon(KAT[it.id], "", it.c, it), schenke: (n) => { zahle(-n); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); },
+        zu: () => { auswahl = null; werkzeug(); markiere(); }, ctx: () => spielCtx(() => { zeichneZimmer(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); }),
+        hinzu: (id, x, y, mehr) => { const o = Object.assign({ u: uidN++, id, x, y, f: 0 }, mehr || {}); if (!D.besitz.includes(id)) D.besitz.push(id); grenzen(o); zimmer().dinge.push(o); const el = objEl(o); el.classList.add("platsch"); $("mh-buehne").appendChild(el); return o; }
+    });
+    function geben(id) {
+        const f = zimmer().dinge.find(x => x.u === auswahl); if (!f || !KAT[f.id].figur) return;
+        if (id) {
+            const k = KAT[id]; if (!D.besitz.includes(id)) { if (coins() < k.preis) return; zahle(k.preis); D.besitz.push(id); sfx("coin"); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); }
+            merke(); $("mh-modal").innerHTML = ""; const alt = f.hand; f.hand = { id, f: 0 }; if (alt && alt.id !== id && !(KAT[alt.id] || {}).hand) legHin(f, alt); neuZeichnen(f); figurEmo(f, "lacht"); sprechblase(f, "Danke! Tipp mich an! 👆"); speichern(); werkzeug(); return;
+        }
+        sfx("tap"); const l = MHSpass.HANDIDS.map(i => KAT[i]), hab = l.filter(k => D.besitz.includes(k.id)), neu = l.filter(k => !D.besitz.includes(k.id)), karte = (k, mein) => { const geht = mein || coins() >= k.preis; return `<button class="pk-d${mein ? " hat" : ""}" style="font-family:inherit;color:inherit;cursor:pointer;${geht ? "" : "opacity:.5"}" ${geht ? "" : "disabled"} onclick="MeinHaus._geben('${k.id}')">${svgVon(k)}${k.name}${mein ? "" : `<br>🪙 ${k.preis}`}</button>`; };
+        paketBox(`<h3>🎒 Was soll in die Hand?</h3><div class="pk-re" style="max-height:62vh;overflow:auto;padding:2px">${hab.length ? `<b class="pk-t">Deine Sachen</b><div class="pk-dinge">${hab.map(k => karte(k, true)).join("")}</div>` : ""}${neu.length ? `<b class="pk-t" style="margin-top:8px">Neu kaufen (du hast 🪙 ${coins().toLocaleString("de-DE")})</b><div class="pk-dinge">${neu.map(k => karte(k)).join("")}</div>` : ""}</div>`);
+    }
     // ---------------- Abenteuer-Pakete: Outfit + Kappe + Zubehör + Gegenstände (nur Coins) ----------------
     const paketKleid = (A) => (((window.Figur && Figur.SETS) || []).find(q => q.id === A.id) || {}).kleid || {};
     function paketStand(A) {
@@ -7940,7 +7967,7 @@ ${q.alles ? `<p class="pk-preis">✓ Das alles gehört dir!</p><div class="pk-fu
         _tab: (t) => { if (t !== tab) bereichOffen = false; tab = t; zeichneTabs(); zeichnePanel(); sfx("tap"); },
         _hin: hinstellen, _spiegeln: spiegeln, _farbe: farbe, _einpacken: einpacken, _figur: figurEditor, _sitz: figurSitz, _ablegen: handAblegen, _raumFigur: raumFuerFigur, _salon: salonOeffnen,
         _flaeche: flaeche, _kauf: kaufDialog, _kaufen: kaufen, _zu: () => { $("mh-modal").innerHTML = ""; },
-        _pakete: pakete, _paketKauf: paketKauf, _paketAn: paketAn, _paketHin: paketHin,
+        _geben: geben, _pakete: pakete, _paketKauf: paketKauf, _paketAn: paketAn, _paketHin: paketHin,
         _bild: (code) => produktSvg(code), _svg: (id) => svgVon(KAT[id]), _ids: () => KATALOG.map(k => k.id),
         _stand: () => D,
         sicherungen: () => sicherungen().map(s => ({ t: s.t, n: s.n })),

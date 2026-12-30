@@ -1547,23 +1547,6 @@ const KINDER_MAERCHEN_QUESTIONS = [
     "explanation": "Der Panther Baghira findet Mogli als Baby und bringt ihn zu einer Wolfsfamilie."
   },
   {
-    "id": "k_dis_092",
-    "category": "kinder_maerchen_disney",
-    "area": "spass",
-    "subject": "kinder",
-    "question": "Wie heißt der Drache von Hicks in 'Drachenzähmen leicht gemacht'?",
-    "answers": [
-      "Ohnezahn",
-      "Sturmpfeil",
-      "Hakenzahn",
-      "Fleischklops"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Hicks' Drache ist der Nachtschatten Ohnezahn. Sturmpfeil gehört Astrid, Hakenzahn Rotzbakke und Fleischklops Fischbein."
-  },
-  {
     "id": "k_dis_093",
     "category": "kinder_maerchen_disney",
     "area": "spass",

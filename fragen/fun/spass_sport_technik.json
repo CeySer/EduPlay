@@ -170,23 +170,6 @@
     "explanation": "Weil sich schwarze Pixel bei OLED ganz abschalten, entsteht echtes Schwarz statt dunkles Grau."
   },
   {
-    "id": "tech_mc_012",
-    "category": "technik_gadgets",
-    "area": "software",
-    "subject": "wissen",
-    "question": "Wie heißt das freie, quelloffene Betriebssystem, das von Linus Torvalds 1991 entwickelt wurde?",
-    "answers": [
-      "Linux",
-      "MS-DOS",
-      "Windows",
-      "macOS"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Linux bildet heute die Basis für Android, Server-Infrastrukturen und Supercomputer."
-  },
-  {
     "id": "tech_mc_013",
     "category": "technik_gadgets",
     "area": "internet",

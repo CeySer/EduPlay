@@ -358,6 +358,7 @@
             // Aliase: zusammengeführte Fun-Kategorien
             if (key === "spass_nice_to_know") key = "schaetzen_nice_to_know";
             if (key === "spass_welt") key = "schaetzen_ungewoehnlich_welt";
+            if (key === "spass_sport_film") key = "film_serien";
 
             // Unterthema: Quiz-Pool + Lektionsfragen, ohne den Fach-Pool zu vermischen
             if (String(key).startsWith("topic:")) {
@@ -421,9 +422,6 @@
             { key: "spass_allgemein", label: "🏆 Allgemeinwissen" },
             { key: "spass_kleine", label: "🧸 Für die Kleinen (ganz leicht)" },
             { key: "spass_wuerdest_du", label: "🤔 Schätzfragen & Würdest du eher" },
-            { key: "spass_nice_to_know", label: "✨ Nice to Know" },
-            { key: "spass_welt", label: "🌍 Ungewöhnliches aus der Welt" },
-            { key: "spass_sport_film", label: "🎬 Sport & Film" },
             { key: "spass_musik", label: "🎵 Musik" },
             { key: "spass_essen", label: "🍕 Essen & Trinken" },
             { key: "spass_tiere", label: "🐾 Tiere" },
@@ -438,6 +436,11 @@
             { key: "kinder_maerchen_disney", label: "🏰 Märchen & Disney" },
             { key: "kinder_tiere_natur", label: "🌿 Tiere & Natur (Kinder)" },
             { key: "kinder_erstes_wissen", label: "📘 Erstes Wissen" },
+            { key: "schaetzen_nice_to_know", label: "✨ Nice to Know" },
+            { key: "schaetzen_ungewoehnlich_welt", label: "🌍 Ungewöhnliches aus der Welt" },
+            { key: "schaetzen_mensch_koerper", label: "🧍 Schätzen: Mensch und Körper" },
+            { key: "spass_stars_tv", label: "🌟 Stars und TV" },
+            { key: "spass_sport_leicht", label: "🏅 Sport leicht" },
             { key: "film_serien", label: "🎬 Film & Serien" },
             { key: "film_serien_zitate", label: "💬 Filmzitate" },
             { key: "geografie_geschichte", label: "🗺️ Geografie & Geschichte" },
@@ -457,11 +460,17 @@
             { key: "spass_internet", label: "🔒 Sicher im Internet" },
             { key: "spass_wahr_falsch", label: "✅ Wahr oder falsch?" },
             { key: "spass_umwelt", label: "🌱 Umwelt & Klima" },
+            { key: "spass_fussballregeln", label: "🟨 Fußballregeln für Schiris" },
+            { key: "spass_ritter", label: "🏰 Ritter und Burgen" },
+            { key: "spass_ozean", label: "🌊 Meer und Piraten" },
+            { key: "spass_koerper", label: "🫀 Mein Körper" },
+            { key: "spass_erste_hilfe", label: "🩹 Erste Hilfe und Notruf" },
             { key: "spass_berufe", label: "👷 Berufe" },
             { key: "spass_tuerkei", label: "🧿 Türkei entdecken" },
+            { key: "spass_staedte_karte", label: "🗺️ Städte auf der Karte" },
             { key: "spass_flaggen", label: "🚩 Flaggen raten" },
             { key: "spass_visuell", label: "👁️ Visuelle Rätsel" },
-            { key: "musik_hits", label: "🎵 Musik-Hits" },
+            { key: "musik_hits", label: "🎧 Musik leicht" },
             { key: "werbung_marken", label: "📺 Werbung & Marken" }
         ];
         function funCategoryList() {
@@ -2098,7 +2107,7 @@ const geladen = _questionCounts[key] || 0;
             'duel-setup': true, 'duel-play': true, 'duel-result': true, 'coded-lobby-setup': true,
             'wortraten-setup': true, 'wortraten-play': true, 'wortraten-result': true,
             'scrabble-setup': true, 'scrabble-play': true, 'scrabble-result': true,
-            'bingo': musikFrag("Bingo"), 'ka': musikFrag("KopfArena"), 'slf': musikFrag("SLF")
+            'bingo': musikFrag("Bingo"), 'ka': musikFrag("KopfArena"), 'slf': musikFrag("SLF"), 'stadtraten': musikFrag("StadtRaten")
         };
         const MUSIK_DATEI = "audio/bgm/froehlich.mp3";
         // Die Datei enthält die Melodie etwas länger als einmal. Ein Durchlauf

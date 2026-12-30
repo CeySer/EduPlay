@@ -194,9 +194,9 @@
     }
     function fussballMenu() {
         const s = sport(), k = (a, ic, n, t) => `<button data-a="${a}" class="sp-wahl"><i>${ic}</i><b>${n}</b><small>${t}</small></button>`, r = (x, n) => s[x] !== undefined ? `Rekord ${s[x]}/${n}` : "Noch kein Rekord";
-        seite("🏟️ Stadion", `<div class="sp-raster">${k("elfer", "🥅", "Elfmeter", r("elfer", 5))}${k("frei", "🌀", "Freistoß", r("frei", 5))}${k("torwart", "🧤", "Torwart", r("torwart", 8))}${k("wand", "🎯", "Torwand", r("wand", 6))}${k("turnier", "🏆", "Turnier", `${s.pokale || 0} Pokale`)}</div><div class="sp-farben"><b>Dein Trikot:</b>${Object.entries(STOFF).map(([id, c]) => `<button data-a="f:${id}" aria-label="${id}" style="background:${c}" class="${hf() === id ? "an" : ""}"></button>`).join("")}</div>`, a => {
+        seite("🏟️ Stadion", `<div class="sp-raster">${k("elfer", "🥅", "Elfmeter", r("elfer", 5))}${k("frei", "🌀", "Freistoß", r("frei", 5))}${k("torwart", "🧤", "Torwart", r("torwart", 8))}${k("wand", "🎯", "Torwand", r("wand", 6))}${k("turnier", "🏆", "Turnier", `${s.pokale || 0} Pokale`)}${MHSpiele.extra && MHSpiele.extra.dribbeln ? ["dribbeln|⚽|Dribbeln| P", "jonglieren|🤹|Jonglieren| Mal", "schiri|🟨|Schiri-Quiz|/8"].map(x => { const [a, i, t, e] = x.split("|"); return k(a, i, t, s[a] !== undefined ? `Rekord ${s[a]}${e}` : "Noch kein Rekord"); }).join("") : ""}</div><div class="sp-farben"><b>Dein Trikot:</b>${Object.entries(STOFF).map(([id, c]) => `<button data-a="f:${id}" aria-label="${id}" style="background:${c}" class="${hf() === id ? "an" : ""}"></button>`).join("")}</div>`, a => {
             if (a.startsWith("f:")) { s.trikot = a.slice(2); C.speichern(); return fussballMenu(); }
-            a === "turnier" ? turnier(0) : serie(a);
+            a === "turnier" ? turnier(0) : MHSpiele.extra && MHSpiele.extra[a] ? MHSpiele.extra[a]() : serie(a);
         });
     }
 

@@ -399,12 +399,12 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
     function tvKnoepfe() {
         const q = $("tvmode-quiz"); if (!q) return;
         const nav = q.parentElement;
-        [["tvmode-slf", "🏙️ Stadt-Land-Fluss", "SLF.tvStart()"], ["tvmode-bingo", "🎱 Bingo / Tombola", "Bingo.tvStart()"], ["tvmode-arena", "🚀 Kopfrechen-Rennen", "KopfArena.tvStart()"]].forEach(([id, t, f]) => {
+        [["tvmode-slf", "🏙️ Stadt-Land-Fluss", "SLF.tvStart()"], ["tvmode-bingo", "🎱 Bingo / Tombola", "Bingo.tvStart()"], ["tvmode-arena", "🚀 Kopfrechen-Rennen", "KopfArena.tvStart()"], ["tvmode-stadt", "🗺️ Städte raten", "StadtRaten.tvStart()"]].forEach(([id, t, f]) => {
             if ($(id)) return;
             const b = document.createElement("button"); b.id = id; b.textContent = t; b.setAttribute("onclick", f); nav.appendChild(b);
         });
         const hin = $("tvmode-hinweis");
-        if (!hin) { const p = document.createElement("p"); p.id = "tvmode-hinweis"; p.className = "text-xs text-gray-400"; p.style.marginTop = "-12px"; p.style.marginBottom = "14px"; p.textContent = "Stadt-Land-Fluss, Bingo / Tombola und Kopfrechen-Rennen starten direkt mit QR-Code im Vollbild."; nav.insertAdjacentElement("afterend", p); }
+        if (!hin) { const p = document.createElement("p"); p.id = "tvmode-hinweis"; p.className = "text-xs text-gray-400"; p.style.marginTop = "-12px"; p.style.marginBottom = "14px"; p.textContent = "Stadt-Land-Fluss, Bingo / Tombola, Kopfrechen-Rennen und Städte raten starten direkt mit QR-Code im Vollbild."; nav.insertAdjacentElement("afterend", p); }
     }
 
     // ---------- Zustand ----------
@@ -1352,7 +1352,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
     }
     // Einladungen / Wiedereinstieg (alle Spiele) auch in „Gegeneinander“ zeigen:
     // die Hinweis-Boxen aus dem Hauptmenü wandern mit und zurück.
-    const HINWEISE = ["letzte-lobbies-card", "open-duels-list", "open-tv-list", "slf-banner-box", "ka-banner-box", "bingo-banner-box"];
+    const HINWEISE = ["letzte-lobbies-card", "open-duels-list", "open-tv-list", "slf-banner-box", "ka-banner-box", "bingo-banner-box", "sr-banner-box"];
     function hinweiseVerschieben(v) {
         try {
             HINWEISE.forEach(id => { const el = $(id); if (el && !$("slf-anker-" + id)) { const a = document.createElement("span"); a.id = "slf-anker-" + id; a.style.display = "none"; el.insertAdjacentElement("beforebegin", a); } });

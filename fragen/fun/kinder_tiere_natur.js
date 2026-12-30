@@ -222,23 +222,6 @@ const KINDER_TIERE_NATUR_QUESTIONS = [
     "explanation": "Der Siebenpunkt-Marienkäfer ist ein bekannter Glücksbringer."
   },
   {
-    "id": "k_tn_014",
-    "category": "kinder_tiere_natur",
-    "area": "spass",
-    "subject": "kinder",
-    "question": "Welches Tier ist das größte lebende Säugetier der Welt?",
-    "answers": [
-      "Der Blauwal",
-      "Das Nashorn",
-      "Der Elefant",
-      "Die Giraffe"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Der Blauwal lebt im Ozean und wiegt bis zu 150 Tonnen."
-  },
-  {
     "id": "k_tn_015",
     "category": "kinder_tiere_natur",
     "area": "spass",

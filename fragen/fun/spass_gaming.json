@@ -85,23 +85,6 @@
     "explanation": "Ash reist mit Pikachu durch verschiedene Regionen, um der beste Pokémon-Trainer zu werden."
   },
   {
-    "id": "gam_mc_007",
-    "category": "gaming_popkultur",
-    "area": "gaming",
-    "subject": "wissen",
-    "question": "Welches Pokémon ist die Weiterentwicklung von Pikachu?",
-    "answers": [
-      "Pichu",
-      "Elekid",
-      "Raichu",
-      "Voltoball"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Pikachu entwickelt sich mit einem Donnerstein zu Raichu. Pichu ist dagegen seine Vorstufe."
-  },
-  {
     "id": "gam_mc_008",
     "category": "gaming_popkultur",
     "area": "gaming",
@@ -340,23 +323,6 @@
     "explanation": "Nur mit dem geraden Vierer-Längsstück (I-Block) schafft man ein 'Tetris' (4 Zeilen gleichzeitig)."
   },
   {
-    "id": "gam_mc_021",
-    "category": "gaming_popkultur",
-    "area": "gaming",
-    "subject": "wissen",
-    "question": "Wie heißt die Prinzessin, die Mario ständig vor Bowser retten muss?",
-    "answers": [
-      "Prinzessin Rosalina",
-      "Prinzessin Daisy",
-      "Prinzessin Peach",
-      "Prinzessin Zelda"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Prinzessin Peach herrscht über das Pilz-Königreich."
-  },
-  {
     "id": "gam_mc_022",
     "category": "gaming_popkultur",
     "area": "gaming",
@@ -372,23 +338,6 @@
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Kirby wurde 1992 von Masahiro Sakurai bei HAL Laboratory für Nintendo entwickelt. Er saugt Gegner ein und übernimmt ihre Fähigkeiten."
-  },
-  {
-    "id": "gam_mc_023",
-    "category": "gaming_popkultur",
-    "area": "gaming",
-    "subject": "wissen",
-    "question": "In welchem Rennspiel nutzt man Schildkrötenpanzer und Bananenschalen?",
-    "answers": [
-      "Gran Turismo",
-      "Forza Horizon",
-      "Need for Speed",
-      "Mario Kart"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Mario Kart ist der bekannteste Fun-Racer der Videospielgeschichte."
   },
   {
     "id": "gam_mc_024",
@@ -1394,23 +1343,6 @@
     "explanation": "Gumbas sehen zwar auch wie Pilze aus, sind aber Marios Gegner."
   },
   {
-    "id": "gam_ext_084",
-    "category": "gaming_popkultur",
-    "area": "gaming",
-    "subject": "wissen",
-    "question": "Welches Spiel ist bekannt für Battle Royale und Bau?",
-    "answers": [
-      "Among Us",
-      "Minecraft",
-      "Fall Guys",
-      "Fortnite"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Seit 2017. Neben dem Schießen kann man Wände und Rampen bauen – das unterscheidet es von anderen Battle Royales."
-  },
-  {
     "id": "gam_ext_085",
     "category": "gaming_popkultur",
     "area": "gaming",
@@ -1545,23 +1477,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Reihe läuft seit 1993. Nach dem Ende der Lizenz heißt sie seit 2023 EA Sports FC."
-  },
-  {
-    "id": "gam_ext_093",
-    "category": "gaming_popkultur",
-    "area": "gaming",
-    "subject": "wissen",
-    "question": "In welchem Spiel schleichen sich grüne Creeper an und explodieren?",
-    "answers": [
-      "Roblox",
-      "Terraria",
-      "Minecraft",
-      "Fortnite"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Der Creeper entstand aus einem Programmierfehler: Beim Schwein waren Höhe und Länge vertauscht."
   },
   {
     "id": "gam_ext_094",

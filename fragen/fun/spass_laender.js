@@ -1,22 +1,5 @@
-// Fun · spass_laender (66 Fragen)
+// Fun · spass_laender (61 Fragen)
 const SPASS_LAENDER_QUESTIONS = [
-  {
-    "id": "q1424",
-    "category": "spass_laender",
-    "area": "spass",
-    "subject": "laender",
-    "question": "Welche Farben hat die deutsche Flagge von oben nach unten?",
-    "answers": [
-      "Gold, Rot, Schwarz",
-      "Schwarz, Rot, Gold",
-      "Rot, Schwarz, Gold",
-      "Rot, Gold, Schwarz"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Die Reihenfolge ist Schwarz-Rot-Gold."
-  },
   {
     "id": "q1425",
     "category": "spass_laender",
@@ -33,23 +16,6 @@ const SPASS_LAENDER_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Die japanische Flagge heißt 'Hinomaru' – Sonnenscheibe."
-  },
-  {
-    "id": "q1426",
-    "category": "spass_laender",
-    "area": "spass",
-    "subject": "laender",
-    "question": "Wie heißt die Hauptstadt der Türkei?",
-    "answers": [
-      "Bursa",
-      "Ankara",
-      "Izmir",
-      "Istanbul"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Istanbul ist die größte Stadt, Hauptstadt ist aber Ankara."
   },
   {
     "id": "q1428",
@@ -188,23 +154,6 @@ const SPASS_LAENDER_QUESTIONS = [
     "explanation": "Die türkische Flagge zeigt einen weißen Halbmond und einen Stern."
   },
   {
-    "id": "q1152",
-    "category": "spass_laender",
-    "area": "spass",
-    "subject": "laender",
-    "question": "Wie heißt die Hauptstadt von Island?",
-    "answers": [
-      "Oslo",
-      "Helsinki",
-      "Kopenhagen",
-      "Reykjavík"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Reykjavík ist die nördlichste Hauptstadt der Welt."
-  },
-  {
     "id": "q1153",
     "category": "spass_laender",
     "area": "spass",
@@ -290,23 +239,6 @@ const SPASS_LAENDER_QUESTIONS = [
     "explanation": "Die argentinische Flagge zeigt eine Sonne mit 32 Strahlen."
   },
   {
-    "id": "q1159",
-    "category": "spass_laender",
-    "area": "spass",
-    "subject": "laender",
-    "question": "Wie heißt die Hauptstadt von Neuseeland?",
-    "answers": [
-      "Christchurch",
-      "Auckland",
-      "Wellington",
-      "Hamilton"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Wellington ist die Hauptstadt Neuseelands, nicht Auckland."
-  },
-  {
     "id": "laex_001",
     "category": "spass_laender",
     "area": "spass",
@@ -322,23 +254,6 @@ const SPASS_LAENDER_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "München ist die Hauptstadt von Bayern."
-  },
-  {
-    "id": "laex_002",
-    "category": "spass_laender",
-    "area": "spass",
-    "subject": "laender",
-    "question": "Aus welchem Land kommt die Pizza?",
-    "answers": [
-      "Türkei",
-      "Spanien",
-      "Griechenland",
-      "Italien"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Die berühmte Pizza Margherita stammt aus Neapel."
   },
   {
     "id": "laex_003",

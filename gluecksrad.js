@@ -28,10 +28,11 @@
         scrabble: { icon: "🔤", kurz: "Wörter", name: "Wort-Duell", farbe: "#ffcf3f", ansicht: "live" },
         slf: { icon: "🏙️", kurz: "Stadt-Land", name: "Stadt-Land-Fluss", farbe: "#ffb073", ansicht: "slf", zeiger: "slf_runden" },
         arena: { icon: "🧮", kurz: "Rechnen", name: "Kopfrechen-Duell", farbe: "#c9b0ff", ansicht: "ka", zeiger: "ka_runden" },
-        bingo: { icon: "🎱", kurz: "Bingo", name: "Bingo / Tombola", farbe: "#9be3b0", ansicht: "bingo", zeiger: "bingo_runden" }
+        bingo: { icon: "🎱", kurz: "Bingo", name: "Bingo / Tombola", farbe: "#9be3b0", ansicht: "bingo", zeiger: "bingo_runden" },
+        stadt: { icon: "🗺️", kurz: "Städte", name: "Städte raten", farbe: "#7fd6cf", ansicht: "stadtraten", zeiger: "stadt_runden" }
     };
     const ALLE = Object.keys(SPIELE);
-    const SPIEL_ANSICHTEN = ["live-duel-lobby", "live-duel-play", "live-duel-result", "slf", "ka", "bingo", "tv-quiz-host", "tv-quiz-player"];
+    const SPIEL_ANSICHTEN = ["live-duel-lobby", "live-duel-play", "live-duel-result", "slf", "ka", "bingo", "stadtraten", "tv-quiz-host", "tv-quiz-player"];
     const RUHE_ANSICHTEN = ["menu", "spielen", "guest-join", "coded-lobby-setup"];
 
     // ---------- kleine Helfer ----------
@@ -168,7 +169,7 @@ html.stil-buch .rad-wahl{background:var(--sb-karte);border:3px solid var(--sb-ko
 
     function miniRad() {
         const f = ALLE.map((k) => SPIELE[k].farbe), p = (g) => { const a = (g - 90) * Math.PI / 180; return (24 + 19 * Math.cos(a)).toFixed(1) + " " + (25 + 19 * Math.sin(a)).toFixed(1); };
-        return `<svg viewBox="0 0 48 48" style="display:block;width:100%;height:100%" stroke="#3d2b29" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">${f.map((c, i) => `<path d="M24 25L${p(i * 60)}A19 19 0 0 1 ${p(i * 60 + 60)}Z" fill="${c}"/>`).join("")}<circle cx="24" cy="25" r="4.5" fill="#fffaf0"/><path d="M18.5 1.5h11L24 11z" fill="#ff5a5f"/></svg>`;
+        return `<svg viewBox="0 0 48 48" style="display:block;width:100%;height:100%" stroke="#3d2b29" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">${f.map((c, i) => `<path d="M24 25L${p(i * 360 / f.length)}A19 19 0 0 1 ${p((i + 1) * 360 / f.length)}Z" fill="${c}"/>`).join("")}<circle cx="24" cy="25" r="4.5" fill="#fffaf0"/><path d="M18.5 1.5h11L24 11z" fill="#ff5a5f"/></svg>`;
     }
 
     // ---------- Seite einbauen ----------
@@ -392,6 +393,7 @@ html.stil-buch .rad-wahl{background:var(--sb-karte);border:3px solid var(--sb-ko
             if (art === "slf") await SLF.erstelle(tv === true);
             else if (art === "arena") await KopfArena._erstelle(tv === true);
             else if (art === "bingo") await Bingo._erstelle(tv === true);
+            else if (art === "stadt") await StadtRaten._erstelle(tv === true);
             else if (art === "quiz") {
                 openCodedLobbySetup("quiz"); setCodedLobbyTopicMode("spass");
                 const wert = (id, v) => { const x = $(id); if (x) { if (x.type === "checkbox") x.checked = v; else x.value = v; } };

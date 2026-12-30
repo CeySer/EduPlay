@@ -41,6 +41,16 @@
     const flucht = (d, s, w, k) => n(Math.ceil(W / d) + 13, i => { const x = (i - 6) * d; return l(`M${1200 + (x - 1200) * .8} 0 L${1200 + (x - 1200) * (k || 1.5)} 240`, s, w); });
 
     const S = {};
+    // ================= KIRMES (v300) =================
+    const rad = (x, y, q, d) => `<g transform="translate(${x} ${y})"><path d="M0 0 L${-q * .6} ${q * 1.35} M0 0 L${q * .6} ${q * 1.35}" stroke="#8a7bb8" stroke-width="10"/><g class="sz-rad" style="animation-duration:${d}s"><circle r="${q}" fill="none" stroke="#c7b8ea" stroke-width="9"/><circle r="${q * .6}" fill="none" stroke="#c7b8ea" stroke-width="5"/>${n(10, i => { const a = i * Math.PI / 5, X = Math.cos(a) * q, Y = Math.sin(a) * q; return l(`M0 0 L${X.toFixed(1)} ${Y.toFixed(1)}`, "#d8cdf2", 4) + c(X.toFixed(1), Y.toFixed(1), 13, ["#f2a3a0", "#ffe08a", "#a9c4f7", "#a5d9bf", "#f7c493"][i % 5]); })}</g></g>`;
+    const zeltE = (x, y, b, h, f) => `<g transform="translate(${x} ${y})">${r(-b / 2, -h, b, h, "#fff6e6")}${n(4, i => r(-b / 2 + b / 8 + i * b / 4 - b / 16, -h, b / 8, h, f))}${p(`M${-b / 2 - 14} ${-h} L0 ${-h - 78} L${b / 2 + 14} ${-h}Z`, f)}${p(`M${-b / 6} ${-h} L0 ${-h - 78} L${b / 6} ${-h}Z`, "#fff6e6")}${n(6, i => c(-b / 2 - 14 + (i + .5) * (b + 28) / 6, -h, (b + 28) / 12, i % 2 ? "#fff6e6" : f))}${r(-2, -h - 104, 4, 30, "#8a7bb8")}<g class="sz-winken" style="transform-origin:0 0">${p(`M2 ${-h - 104} l34 8 l-34 9Z`, "#ffcf3f")}</g></g>`;
+    S.kirmes = {
+        wand: () => `${himmel("szkH", ["#7f8fe6", "#d9a9e8", "#ffd3b8"])}${wolken()}${ballon(640, 90, "#ef5a5a", "#ffcf3f")}${ballon(1830, 120, "#58b487", "#fffaf0")}${huegel(300, 20, "#c9b3e0", 1, 260)}
+${rad(480, 190, 130, 60)}${rad(1980, 214, 104, 48)}${l("M1000 340 Q1080 90 1160 220 T1330 180 T1500 340", "#e6a6b8", 13)}${l("M1000 340 Q1080 90 1160 220 T1330 180 T1500 340", "#fff", 4, 'stroke-dasharray="4 12"')}${n(7, i => l(`M${1040 + i * 70} ${[250, 170, 220, 200, 186, 226, 290][i]} V350`, "#e6c1d6", 5))}
+${huegel(338, 10, "#a9d3a0", 3, 300)}${zeltE(120, 372, 180, 74, "#e88a86")}${zeltE(760, 376, 210, 84, "#8fb0f0")}${zeltE(1600, 374, 200, 80, "#8cc9a6")}${zeltE(2280, 376, 190, 80, "#f2b56a")}${n(9, i => baum(300 + i * 246 + zf(i) * 40, 384, .55 + zf(i + 3) * .2, "#8cc58a", "#b4dfa8"))}
+${n(3, k => { let h = ""; const x0 = k * 800; h += l(`M${x0} 20 Q${x0 + 200} 92 ${x0 + 400} 30 Q${x0 + 600} 92 ${x0 + 800} 20`, "#6b5a8f", 4); for (let i = 1; i < 16; i++) { const t = i / 16, u = (t * 2) % 1, y = t < .5 ? (1 - u) * (1 - u) * 20 + 2 * u * (1 - u) * 92 + u * u * 30 : (1 - u) * (1 - u) * 30 + 2 * u * (1 - u) * 92 + u * u * 20; h += c(x0 + t * 800, y + 9, 9, ["#ff8f86", "#ffd76a", "#8fc0ff", "#8fe0b0", "#ffb86a", "#c9b0ff"][i % 6], `class="sz-funkel" style="animation-delay:${(i % 5) * .22}s"`); } return h; })}${hecke(400, "#86bf83", "#a9d99a", 20)}`,
+        boden: () => `<defs>${lg("szkB", ["#8fcf86", "#7bbf74"])}</defs>${r(0, 0, W, 240, "url(#szkB)")}${p("M0 66 Q600 40 1200 62 T2400 56 V178 Q1800 200 1200 180 T0 190Z", "#f0dcb4")}${p("M0 78 Q600 54 1200 76 T2400 70 V166 Q1800 186 1200 166 T0 176Z", "#f7e8c8")}${n(60, i => { const x = zf(i + 11) * W, y = 84 + zf(i + 91) * 80; return `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="9" height="5" rx="1" fill="${["#ef5a5a", "#ffcf3f", "#58b487", "#5b8def", "#8f7cf0"][i % 5]}" opacity=".7" transform="rotate(${i * 37} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; })}${n(44, i => { const x = zf(i) * W, o = i % 2 ? 14 + zf(i + 50) * 30 : 200 + zf(i + 50) * 34; return l(`M${x.toFixed(0)} ${o.toFixed(0)} l5 -9 l5 9`, "#5fa85c", 3, 'opacity=".6"'); })}`
+    };
     // ================= TEMPO & SPORT =================
     S.garage = {
         wand: () => { let zi = ""; for (let i = 0; i < 90; i++) { const x = zf(i) * W, y = Math.floor(zf(i + 200) * 11) * 24 + 4; zi += r(Math.floor(x / 60) * 60 + 3, y + 3, 54, 18, zf(i + 50) > .5 ? "#d98b6c" : "#b9654a", 3, 'opacity=".55"'); }
@@ -151,7 +161,7 @@ ${n(26, i => c(30 + i * 94, 14, 6, ["#ff5fa8", "#7fe8ff", "#ffcf3f", "#8affc1"][
     };
 
     const CSS = `#view-haus .mit-szene .dx-wolken{display:none!important}#view-haus .mit-szene .mh-schneeboden{opacity:.75}
-#view-haus .sz-spielhalle.nacht .mh-dunkel,#view-haus .sz-stadion.nacht .mh-dunkel,#view-haus .sz-weltraum.nacht .mh-dunkel{opacity:.5}
+#view-haus .sz-kirmes.nacht .mh-dunkel,#view-haus .sz-spielhalle.nacht .mh-dunkel,#view-haus .sz-stadion.nacht .mh-dunkel,#view-haus .sz-weltraum.nacht .mh-dunkel{opacity:.5}
 @media (max-width:560px){#view-haus #mh-undo.leer{display:none}}
 #view-haus .sz{position:absolute;inset:0;width:100%;height:100%;display:block}
 #view-haus .sz-wolke{animation:sz-zieh 70s linear infinite alternate}@keyframes sz-zieh{to{transform:translateX(150px)}}
@@ -167,6 +177,7 @@ ${n(26, i => c(30 + i * 94, 14, 6, ["#ff5fa8", "#7fe8ff", "#ffcf3f", "#8affc1"][
 #view-haus .sz-duese{transform-box:fill-box;transform-origin:100% 50%;animation:sz-duese .18s linear infinite alternate}@keyframes sz-duese{to{transform:scaleX(.6)}}
 #view-haus .sz-schnuppe{opacity:0;animation:sz-schnuppe 9s linear infinite}@keyframes sz-schnuppe{0%,90%{opacity:0;transform:none}91%{opacity:1}97%{opacity:0;transform:translate(-300px,108px)}100%{opacity:0}}
 #view-haus .sz-fall{stroke-dasharray:22 14;animation:sz-fall .8s linear infinite}@keyframes sz-fall{to{stroke-dashoffset:-36}}
+#view-haus .sz-rad{transform-origin:0 0;animation:sz-rad 60s linear infinite}@keyframes sz-rad{to{transform:rotate(360deg)}}
 #view-haus .mh-vorschau .sz *{animation:none!important}
 @media (prefers-reduced-motion:reduce){#view-haus .sz *{animation:none!important}}`;
     const svg = (h, inhalt) => `<svg class="sz" viewBox="0 0 2400 ${h}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inhalt}</svg>`, merk = {};

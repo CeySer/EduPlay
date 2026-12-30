@@ -1583,20 +1583,6 @@ const K10_ERDKUNDE_QUESTIONS = [
     explanation: "CO₂ entsteht bei Verbrennung und Atmung."
   },
   {
-    id: "q10_ek_113",
-    category: "k10_erdkunde",
-    topic: "nachhaltigkeit",
-    area: "schule",
-    grade: 10,
-    subject: "erdkunde",
-    question: "Was ist der Treibhauseffekt?",
-    answers: ["Die schützende Schicht aus Ozon in der Stratosphäre", "Die Erwärmung der Atmosphäre durch Spurengase", "Die Abkühlung der Erde durch aufsteigende Wolken", "Die Bildung von Wolken durch feuchte, warme Luft"],
-    correct: 1,
-    difficulty: "leicht",
-    points: 5,
-    explanation: "Ohne natürlichen Treibhauseffekt wäre die Erde zu kalt."
-  },
-  {
     id: "q10_ek_114",
     category: "k10_erdkunde",
     topic: "nachhaltigkeit",
@@ -1639,20 +1625,6 @@ const K10_ERDKUNDE_QUESTIONS = [
     explanation: "Abholzung trägt zum Klimawandel und Artenverlust bei."
   },
   {
-    id: "q10_ek_117",
-    category: "k10_erdkunde",
-    topic: "nachhaltigkeit",
-    area: "schule",
-    grade: 10,
-    subject: "erdkunde",
-    question: "Was ist Desertifikation?",
-    answers: ["Die Zunahme des Anteils der Bevölkerung in Städten", "Die künstliche Bewässerung von trockenem Ackerland", "Die Ausbreitung von Wüsten und die Verödung von Land", "Das gezielte Anpflanzen von Wäldern auf freien Flächen"],
-    correct: 2,
-    difficulty: "mittel",
-    points: 5,
-    explanation: "Ursachen sind Klima und Übernutzung."
-  },
-  {
     id: "q10_ek_118",
     category: "k10_erdkunde",
     topic: "nachhaltigkeit",
@@ -1679,20 +1651,6 @@ const K10_ERDKUNDE_QUESTIONS = [
     difficulty: "leicht",
     points: 5,
     explanation: "Ernährungssicherheit ist ein globales Ziel."
-  },
-  {
-    id: "q10_ek_120",
-    category: "k10_erdkunde",
-    topic: "nachhaltigkeit",
-    area: "schule",
-    grade: 10,
-    subject: "erdkunde",
-    question: "Was ist der ökologische Fußabdruck?",
-    answers: ["Ein Maß für den durchschnittlichen Wasserverbrauch eines Haushalts", "Ein Maß für die insgesamt freigesetzte Menge an Kohlenstoffdioxid", "Ein Maß für den Ressourcenverbrauch und die Umweltbelastung", "Ein Maß für den jährlichen Stromverbrauch eines einzelnen Menschen"],
-    correct: 2,
-    difficulty: "leicht",
-    points: 5,
-    explanation: "Er zeigt die Belastung der Erde."
   },
   {
     id: "q10_ek_121",

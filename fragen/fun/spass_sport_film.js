@@ -1,8 +1,8 @@
-// Fun · spass_sport_film (148 Fragen)
+// Fun · spass_sport_film (106 Fragen)
 const SPASS_SPORT_FILM_QUESTIONS = [
   {
     "id": "q1337",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie lange dauert ein Basketballspiel in der NBA (reine Spielzeit)?",
@@ -18,25 +18,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏀 In der NBA besteht ein Spiel aus vier Vierteln zu je 12 Minuten (insgesamt 48 Minuten reine Spielzeit)."
   },
   {
-    "id": "q1005",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Alle wie viele Jahre finden die Olympischen Sommerspiele gewöhnlich statt?",
-    "answers": [
-      "Alle 2 Jahre",
-      "Alle 4 Jahre",
-      "Jedes Jahr",
-      "Alle 5 Jahre"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🥇 Die Olympischen Sommerspiele finden im vierjährigen Rhythmus (Olympiade) statt."
-  },
-  {
     "id": "q1006",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der bekannteste und begehrteste Filmpreis der USA?",
@@ -52,42 +35,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🎬 Der Oscar (offiziell Academy Award) ist der prestigeträchtigste Preis der Filmindustrie."
   },
   {
-    "id": "q1007",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "In welchem Sport bezeichnet ein 'Strike', dass alle Pins mit einem Wurf umfallen?",
-    "answers": [
-      "Tennis",
-      "Schwimmen",
-      "Golf",
-      "Bowling"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎳 Räumt man beim Bowling alle 10 Pins mit dem ersten Wurf ab, nennt man das Strike."
-  },
-  {
-    "id": "q1008",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie viele Minuten dauert eine reguläre Halbzeit beim Profi-Fußball?",
-    "answers": [
-      "45 Minuten",
-      "30 Minuten",
-      "60 Minuten",
-      "35 Minuten"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⚽ Ein reguläres Fußballspiel besteht aus zwei Halbzeiten à 45 Minuten."
-  },
-  {
     "id": "q1009",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Was versteht man im Film- und Serienbereich unter einem 'Cliffhanger'?",
@@ -103,25 +52,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🧗 Ein Cliffhanger lässt den Zuschauer in größter Spannung zurück, um die Fortsetzung abzuwarten."
   },
   {
-    "id": "q1010",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "In welcher Sportart entstand ursprünglich der Begriff 'Hattrick'?",
-    "answers": [
-      "Fußball",
-      "Eishockey",
-      "Cricket",
-      "Rugby"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🏏 Der Begriff stammt aus dem Cricket, als ein Bowler 1858 drei Wickets in Folge warf und dafür einen Hut erhielt."
-  },
-  {
     "id": "q1011",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Spielfelder hat ein klassisches Schachbrett insgesamt?",
@@ -138,7 +70,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1012",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welches legendäre Autorennen dauert exakt 24 Stunden lang an?",
@@ -154,42 +86,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏎️ Das 24-Stunden-Rennen von Le Mans in Frankreich gehört zu den berühmtesten Langstreckenrennen der Welt."
   },
   {
-    "id": "q1013",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie viel wiegt ein offizieller Golfball laut Reglement maximal?",
-    "answers": [
-      "ca. 25,0 Gramm",
-      "ca. 45,9 Gramm",
-      "ca. 100,0 Gramm",
-      "ca. 75,5 Gramm"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "⛳ Ein offizieller Golfball darf höchstens 45,93 Gramm wiegen."
-  },
-  {
-    "id": "q1014",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welcher Film gilt als der erste Spielfilm mit synchron gesprochenem Ton (1927)?",
-    "answers": [
-      "Vom Winde verweht",
-      "Metropolis",
-      "Der Jazzsänger",
-      "King Kong"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🎥 'Der Jazzsänger' (The Jazz Singer) leitete 1927 das Ende der Stummfilm-Ära ein."
-  },
-  {
     "id": "q1015",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Personen gehören beim Tennis zu einem Einzel-Match auf dem Platz?",
@@ -205,25 +103,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🎾 Im Tennis-Einzel stehen sich genau 2 Spieler gegenüber (beim Doppel sind es 4)."
   },
   {
-    "id": "q1016",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welche Sportart hat mit Test-Matches die längste reguläre Spieldauer (bis zu 5 Tage)?",
-    "answers": [
-      "Cricket",
-      "Baseball",
-      "Golf",
-      "American Football"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🏏 Ein internationales Test-Cricket-Match kann sich über bis zu fünf Tage erstrecken."
-  },
-  {
     "id": "q1017",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche drei Filme teilen sich den Rekord von jeweils 11 gewonnenen Oscars?",
@@ -239,25 +120,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏆 Alle drei Filme gewannen jeweils 11 Academy Awards – der Allzeit-Rekord."
   },
   {
-    "id": "q1018",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie viele Ringe zeigt das offizielle olympische Symbol?",
-    "answers": [
-      "4 Ringe",
-      "6 Ringe",
-      "5 Ringe",
-      "7 Ringe"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⭕ Die 5 Ringe stehen für die fünf miteinander verbundenen Kontinente."
-  },
-  {
     "id": "q1019",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welches Land führt den ewigen Medaillenspiegel der Olympischen Sommerspiele an?",
@@ -274,7 +138,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1020",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der fiktive Geheimagent mit der Kennnummer '007'?",
@@ -291,7 +155,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1021",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Sportart wird traditionell auf der berühmten Anlage in Wimbledon gespielt?",
@@ -307,25 +171,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🎾 Wimbledon ist das älteste und berühmteste Rasentennis-Turnier der Welt."
   },
   {
-    "id": "q1022",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie lang war das längste Tennis-Match der Geschichte (Isner vs. Mahut, 2010)?",
-    "answers": [
-      "6 Stunden und 30 Minuten",
-      "15 Stunden und 20 Minuten",
-      "11 Stunden und 5 Minuten",
-      "8 Stunden und 45 Minuten"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "⏱️ Das legendäre Match in Wimbledon dauerte über 3 Tage verteilt insgesamt 11 Stunden und 5 Minuten."
-  },
-  {
     "id": "q1023",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Film von James Cameron spielte als erster Kinofilm weltweit über zwei Milliarden Dollar ein?",
@@ -342,7 +189,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_021",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Aus wie vielen Spielern besteht ein Team auf dem Feld beim American Football?",
@@ -358,59 +205,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏈 Sowohl Offense als auch Defense haben beim American Football jeweils 11 Spieler auf dem Feld."
   },
   {
-    "id": "q_sf_022",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie nennt man die maximale Punktzahl von 180 Punkten bei 3 Darts im Dartsport?",
-    "answers": [
-      "Ein Bullseye-Volltreffer",
-      "One Hundred and Eighty",
-      "Eine perfekte Punktzahl",
-      "Der maximale Checkout-Wurf"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🎯 3-mal Triple 20 ergibt die Höchstpunktzahl 180."
-  },
-  {
-    "id": "q_sf_023",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "In welcher Disziplin ist Usain Bolt der Weltrekordhalter über 100 Meter (9,58 Sek.)?",
-    "answers": [
-      "Ein Marathon über 42 km",
-      "Ein Hürdenlauf über 110 Meter",
-      "Sprint",
-      "Ein Weitsprung in die Grube"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⚡ Der Jamaikaner Usain Bolt lief 2009 in Berlin unfassbare 9,58 Sekunden über 100 Meter."
-  },
-  {
-    "id": "q_sf_024",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welches Land gewann die Fußball-Weltmeisterschaft der Herren im Jahr 2014?",
-    "answers": [
-      "Brasilien",
-      "Argentinien",
-      "Frankreich",
-      "Deutschland"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🇩🇪 Deutschland besiegte Argentinien im Finale von Rio mit 1:0 durch ein Tor von Mario Götze."
-  },
-  {
     "id": "q_sf_025",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt das berühmteste Radrennen der Welt, das in Frankreich ausgetragen wird?",
@@ -426,25 +222,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🚴 Die Tour de France ist das bedeutendste Straßenradrennen der Welt."
   },
   {
-    "id": "q_sf_026",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie viele Versuche hat ein Kugelstoßer im Finale eines Wettkampfs üblicherweise?",
-    "answers": [
-      "3 Versuche",
-      "6 Versuche",
-      "4 Versuche",
-      "5 Versuche"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "👟 Im Finale technischer Disziplinen wie Kugelstoßen oder Weitsprung stehen jedem Athleten 6 Versuche zu."
-  },
-  {
     "id": "q_sf_027",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Formel-1-Fahrer teilt sich mit Michael Schumacher den Rekord von 7 Weltmeistertiteln?",
@@ -460,25 +239,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏎️ Lewis Hamilton sicherte sich 2020 seinen 7. WM-Titel und zog mit Michael Schumacher gleich."
   },
   {
-    "id": "q_sf_028",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "In welcher Höhe hängt der Basketballring (Oberkante) nach internationalem Standard?",
-    "answers": [
-      "2,80 Meter",
-      "3,25 Meter",
-      "3,50 Meter",
-      "3,05 Meter"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🏀 Der Korb hängt exakt 10 Fuß hoch, was umgerechnet 3,05 Metern entspricht."
-  },
-  {
     "id": "q_sf_029",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Farbe hat die Rote Karte beim Schiedsrichter im Fußball?",
@@ -495,7 +257,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_030",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Aus wie vielen Löchern besteht eine Standard-Runde beim Golf?",
@@ -511,25 +273,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "⛳ Eine vollständige Golfrunde geht über exakt 18 Löcher."
   },
   {
-    "id": "q_sf_031",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welche Mannschaft gewann den Super Bowl LVII im Jahr 2023?",
-    "answers": [
-      "Philadelphia Eagles",
-      "San Francisco 49ers",
-      "Kansas City Chiefs",
-      "New England Patriots"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🏈 Die Kansas City Chiefs um Star-Quarterback Patrick Mahomes gewannen ein spektakuläres Finale."
-  },
-  {
     "id": "q_sf_032",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Spieler stehen beim Handball pro Team gleichzeitig auf dem Spielfeld?",
@@ -546,7 +291,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_033",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welcher Sportart kämpfen Athleten um den berühmten 'Stanley Cup'?",
@@ -563,7 +308,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_034",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der Schwimmstil, bei dem man sich auf dem Rücken durchs Wasser bewegt?",
@@ -579,42 +324,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏊 Beim Rückenschwimmen liegt der Körper auf dem Rücken im Wasser."
   },
   {
-    "id": "q_sf_035",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie lang ist die offizielle Distanz eines Marathonlaufs?",
-    "answers": [
-      "40,000 Kilometer",
-      "50,125 Kilometer",
-      "42,195 Kilometer",
-      "38,500 Kilometer"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏃 Die exakte Marathondistanz beträgt 42,195 km."
-  },
-  {
-    "id": "q_sf_036",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Was bedeutet der Fachbegriff 'Birdie' beim Golfspielen?",
-    "answers": [
-      "Ein Schlag über dem Par-Wert des Lochs",
-      "Ein Fehlschlag direkt ins Rough hinein",
-      "Der erste Abschlag vom Holz-Tee aus",
-      "Ein Schlag unter Par für ein Loch"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "⛳ Ein Birdie bedeutet, dass man das Loch mit einem Schlag weniger als dem Vorgabewert (Par) abschließt."
-  },
-  {
     "id": "q_sf_037",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welchem Land fanden die Olympischen Sommerspiele 2008 statt?",
@@ -631,7 +342,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_038",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Boxer wurde als 'The Greatest' bekannt und erfand den berühmten 'Rope-a-Dope'-Stil?",
@@ -647,25 +358,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🥊 Muhammad Ali (geboren als Cassius Clay) gilt als Legende des Boxsports."
   },
   {
-    "id": "q_sf_039",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie viele Punkte ist ein Versuch (Try) im Rugby Union wert?",
-    "answers": [
-      "3 Punkte",
-      "6 Punkte",
-      "5 Punkte",
-      "7 Punkte"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🏉 Ein Try im Rugby bringt 5 Punkte, die anschließende Erhöhung (Conversion) weitere 2 Punkte."
-  },
-  {
     "id": "q_sf_040",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Farbe hat der Gürtel für den höchsten Schülergrad vor dem Schwarzen Gürtel im Judo?",
@@ -682,7 +376,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_041",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Regisseur drehte Filmklassiker wie 'Der weiße Hai', 'E.T.' und 'Jurassic Park'?",
@@ -699,7 +393,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_042",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der grüne Oger aus dem gleichnamigen Animationsfilm von DreamWorks?",
@@ -716,7 +410,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_043",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Star spielte die Hauptrolle des Piraten Captain Jack Sparrow?",
@@ -732,25 +426,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏴‍☠️ Johnny Depp prägte die Reihe 'Fluch der Karibik' als exzentrischer Jack Sparrow."
   },
   {
-    "id": "q_sf_044",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welcher sprechende Elefant ruft in deutschen Hörspielen 'Törööö'?",
-    "answers": [
-      "Der kleine blaue Elefant",
-      "Dumbo",
-      "Benjamin Blümchen",
-      "Elmar"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Benjamin Blümchen lebt im Neustädter Zoo. Die Hörspiele gibt es seit 1977."
-  },
-  {
     "id": "q_sf_045",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Automarke stellt die Zeitmaschine im Kultfilm 'Zurück in die Zukunft' dar?",
@@ -767,7 +444,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_046",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt die Heimatwelt von Thor in den Marvel-Filmen?",
@@ -784,7 +461,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_047",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welches berühmte Zitat stammt aus 'Star Wars: Das Imperium schlägt zurück'?",
@@ -801,7 +478,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_048",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wer spielte die Hauptrolle des Forrest Gump im gleichnamigen Meisterwerk von 1994?",
@@ -818,7 +495,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_049",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der kleine Clownfisch, der im Pixar-Klassiker von 2003 gesucht wird?",
@@ -835,7 +512,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_050",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Farbe haben die Schlümpfe?",
@@ -852,7 +529,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_051",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Sportart betreibt die Hauptfigur Rocky Balboa im berühmten Filmepos?",
@@ -869,7 +546,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_052",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißen die zwei Zauberer-Schulen neben Hogwarts in 'Harry Potter und der Feuerkelch'?",
@@ -886,7 +563,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_053",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Schauspieler spielte in der Filmreihe 'The Fast and the Furious' den Polizisten Brian O'Conner?",
@@ -902,25 +579,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏎️ Paul Walker spielte bis zu seinem tragischen Tod 2013 die Rolle des Brian O'Conner."
   },
   {
-    "id": "q_sf_054",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie heißt der Schiedsrichter beim Eishockey, der die Hauptverantwortung auf dem Eis trägt?",
-    "answers": [
-      "Der Linienrichter am Spielfeldrand",
-      "Hauptschiedsrichter",
-      "Der Zeitnehmer an der Bande",
-      "Der Torrichter hinter dem Tor"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🏒 Die zwei Referees leiten das Spiel auf dem Eis zusammen mit zwei Linesmen."
-  },
-  {
     "id": "q_sf_055",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der Hund von Micky Maus?",
@@ -936,25 +596,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "Pluto bellt nur. Goofy ist zwar auch ein Hund, läuft aber auf zwei Beinen und spricht."
   },
   {
-    "id": "q_sf_056",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "In welcher Sportart ist Dirk Nowitzki eine deutsche Legende?",
-    "answers": [
-      "Handball",
-      "Volleyball",
-      "Tennis",
-      "Basketball"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏀 Dirk Nowitzki spielte 21 Jahre für die Dallas Mavericks und gewann 2011 die NBA-Meisterschaft."
-  },
-  {
     "id": "q_sf_057",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Steine muss Thanos im Marvel Cinematic Universe für seinen Handschuh sammeln?",
@@ -971,7 +614,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_058",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Aus welchem Land stammt die Kampfsportart Taekwondo?",
@@ -988,7 +631,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_059",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher berühmte Filmheld führt Peitsche und Schlapphut als Markenzeichen?",
@@ -1005,7 +648,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_060",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welcher Disziplin gewann Steffi Graf insgesamt 22 Grand-Slam-Titel?",
@@ -1021,42 +664,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🎾 Steffi Graf ist eine der erfolgreichsten Tennisspielerinnen der Geschichte."
   },
   {
-    "id": "q_sf_061",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie heißt die höchste Spielklasse im deutschen Herren-Fußball?",
-    "answers": [
-      "Bundesliga",
-      "2. Bundesliga",
-      "3. Liga",
-      "Regionalliga"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "⚽ Die Bundesliga wurde 1963 gegründet."
-  },
-  {
-    "id": "q_sf_062",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welche Farbe hat der Ball beim klassischen Snooker für den Wert von 7 Punkten?",
-    "answers": [
-      "Blauer Ball",
-      "Schwarz",
-      "Brauner Ball",
-      "Grüner Ball"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🎱 Der schwarze Ball bringt mit 7 Punkten die höchste Wertung im Snooker."
-  },
-  {
     "id": "q_sf_063",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der gelbe Schwamm aus der Zeichentrickserie, der in Bikini Bottom lebt?",
@@ -1073,7 +682,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_064",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welches Land erfand die moderne Sportart Golf?",
@@ -1089,25 +698,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "⛳ Golf im heutigen Sinne entstand im 15. Jahrhundert in Schottland."
   },
   {
-    "id": "q_sf_065",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie heißt der mächtige Zauberer in der 'Der Herr der Ringe'-Trilogie?",
-    "answers": [
-      "Gandalf",
-      "Dumbledore",
-      "Merlin",
-      "Saruman"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🧙‍♂️ Gandalf der Graue (später der Weiße) führt die Gefährten an."
-  },
-  {
     "id": "q_sf_066",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Aus wie vielen Spielern besteht ein Beachvolleyball-Team auf dem Feld?",
@@ -1124,7 +716,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_067",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Marvel-Superheld besitzt einen Schild aus dem Metall Vibranium?",
@@ -1141,7 +733,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_068",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welcher Sportart wird der Begriff 'Slam Dunk' verwendet?",
@@ -1158,7 +750,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_069",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der kleine Hund von Obelix?",
@@ -1175,7 +767,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_070",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Streckenlänge hat eine Runde auf einer Leichtathletik-Laufbahn üblicherweise?",
@@ -1192,7 +784,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_071",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der Roboter aus Star Wars, der piepende Töne von sich gibt und kugelförmig rollt?",
@@ -1208,25 +800,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🤖 BB-8 feierte sein Debüt in 'Das Erwachen der Macht' (Episode VII)."
   },
   {
-    "id": "q_sf_072",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welches Land hat die meisten Fußball-Weltmeisterschaften der Herren gewonnen?",
-    "answers": [
-      "Deutschland (4-mal)",
-      "Italien (4-mal)",
-      "Argentinien (3-mal)",
-      "Brasilien (5-mal)"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🇧🇷 Brasilien gewann die WM in den Jahren 1958, 1962, 1970, 1994 und 2002."
-  },
-  {
     "id": "q_sf_073",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Film gewann 2020 als erster nicht-englischsprachiger Film den Oscar als Bester Film?",
@@ -1243,7 +818,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_074",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Runden umfasst ein regulärer Grand Prix in der Formel 1 meistens ungefähr?",
@@ -1259,42 +834,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏎️ Die Gesamtrennstrecke beträgt bei F1-Rennen rund 305 km (außer Monaco)."
   },
   {
-    "id": "q_sf_075",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie heißt der lebendige Schneemann aus dem Disney-Erfolgsfilm 'Die Eiskönigin'?",
-    "answers": [
-      "Sven",
-      "Kristoff",
-      "Olaf",
-      "Hans"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "☃️ Olaf liebt warme Umarmungen und den Sommer."
-  },
-  {
-    "id": "q_sf_076",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welches Team gewann die UEFA Champions League im Jahr 2020 ohne eine einzige Niederlage?",
-    "answers": [
-      "Real Madrid",
-      "FC Liverpool",
-      "Paris Saint-Germain",
-      "FC Bayern München"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "⚽ Bayern München gewann alle 11 Spiele der Champions-League-Saison 2019/20."
-  },
-  {
     "id": "q_sf_077",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welchem Pixar-Film verwandelt sich ein Junge namens Miguel in ein Skelett im Land der Toten?",
@@ -1311,7 +852,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_078",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Disziplinen beinhaltet der olympische Zehnkampf (Dekathlon)?",
@@ -1328,7 +869,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_079",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wer spielte die Rolle des Wolverine in den X-Men-Filmen über zwei Jahrzehnte hinweg?",
@@ -1345,7 +886,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_080",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viel wiegt ungefähr ein Curling-Stein?",
@@ -1362,7 +903,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_081",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche deutsche Tennisspielerin gewann 2016 die Australian Open und US Open?",
@@ -1378,25 +919,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🎾 Angelique Kerber stieg 2016 zur Nummer 1 der Weltrangliste auf."
   },
   {
-    "id": "q_sf_082",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie lautet der Name der KI in Stanley Kubricks '2001: Odyssee im Weltraum'?",
-    "answers": [
-      "JARVIS-KI",
-      "HAL 9000",
-      "Skynet-KI",
-      "R2-D2-Droide"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🔴 HAL 9000 ist der Bordcomputer mit dem ikonischen roten Kameraauge."
-  },
-  {
     "id": "q_sf_083",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Spieler hat ein Wasserball-Team inklusive Torwart auf dem Feld?",
@@ -1412,42 +936,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🤽 beim Wasserball spielen 6 Feldspieler und 1 Torwart im Becken."
   },
   {
-    "id": "q_sf_084",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "In welchem Zeichentrickfilm singt der Bär Balu das Lied 'Probier’s mal mit Gemütlichkeit'?",
-    "answers": [
-      "König der Löwen",
-      "Bärenbrüder",
-      "Aristocats",
-      "Das Dschungelbuch"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐻 'Das Dschungelbuch' erschien 1967 als einer der erfolgreichsten Disney-Filme."
-  },
-  {
-    "id": "q_sf_085",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie heißt die berühmte Trophäe, die der Gewinner der Herren-Fußball-WM erhält?",
-    "answers": [
-      "FIFA WM-Pokal",
-      "Jules-Rimet-Pokal",
-      "Champions-Schild",
-      "Goldener Schuh"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏆 Der Pokal aus 18-karätigem Gold zeigt zwei Figuren, die die Erdkugel tragen."
-  },
-  {
     "id": "q_sf_086",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welcher Kampfsportart trägt man einen speziellen Schutzanzug und ficht mit Florett oder Degen?",
@@ -1464,7 +954,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_087",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der Schauplatz und die Schule von Wednesday Addams in der Netflix-Serie 'Wednesday'?",
@@ -1480,25 +970,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🖤 In der Nevermore Academy lernen Außenseiter mit besonderen Fähigkeiten."
   },
   {
-    "id": "q_sf_088",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welche Farbe hat das Trikot des führenden Fahrers bei der Tour de France?",
-    "answers": [
-      "Grünes Trikot (Punktewertung)",
-      "Rosa Trikot (Bergwertung)",
-      "Rot-weißes Trikot (Sprint)",
-      "Gelbes Trikot (Maillot Jaune)"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🟡 Das Gelbe Trikot zeichnet den Gesamtführenden der Tour de France aus."
-  },
-  {
     "id": "q_sf_089",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wer führte Regie bei der epischen 'Der Herr der Ringe'-Filmtrilogie?",
@@ -1514,25 +987,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🇳🇿 Der neuseeländische Regisseur Peter Jackson drehte die Reihe in seiner Heimat."
   },
   {
-    "id": "q_sf_090",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie viele Punkte zählt ein erfolgreicher Wurf von jenseits der Dreierlinie im Basketball?",
-    "answers": [
-      "2 Punkte",
-      "3 Punkte",
-      "4 Punkte",
-      "1 Punkt"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏀 Ein Treffer außerhalb des Drei-Punkte-Bogens bringt exakt 3 Punkte."
-  },
-  {
     "id": "q_sf_091",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Hollywood-Star spielte den Archäologen Benjamin Franklin Gates in 'Vermächtnis der Tempelritter'?",
@@ -1549,7 +1005,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_092",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Aus welchem Land stammt der Kampfsport Judo?",
@@ -1566,7 +1022,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_093",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt das sprechende Auto im Serienklassiker 'Knight Rider'?",
@@ -1582,25 +1038,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🏎️ K.I.T.T. (Knight Industries Two Thousand) unterstützte Michael Knight (David Hasselhoff)."
   },
   {
-    "id": "q_sf_094",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "In welcher Disziplin hält der Schwimmer Michael Phelps den Rekord für die meisten olympischen Goldmedaillen (23)?",
-    "answers": [
-      "Wasserball",
-      "Schwimmen",
-      "Wasserspringen",
-      "Synchronschwimmen"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏊 Michael Phelps ist mit insgesamt 28 olympischen Medaillen der erfolgreichste Olympionike aller Zeiten."
-  },
-  {
     "id": "q_sf_095",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welches tierische Orakel sagte bei der Fußball-WM 2010 die deutschen Spielergebnisse voraus?",
@@ -1617,7 +1056,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_096",
-    "category": "spass_sport_film",
+    "category": "gaming_popkultur",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welches Rennspiel-Franchise von Nintendo kombinierte Kart-Rennen mit bekannten Spielfiguren?",
@@ -1634,7 +1073,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_097",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie nennt man im Tennis den Spielstand von 40:40?",
@@ -1650,25 +1089,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🎾 Bei 40:40 herrscht Einstand – ein Spieler benötigt danach zwei Punkte in Folge zum Spielgewinn."
   },
   {
-    "id": "q_sf_098",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie heißt der fiktive Staat in Afrika, den Black Panther regiert?",
-    "answers": [
-      "Genosha",
-      "Wakanda",
-      "Sokovia",
-      "Madripoor"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐾 Wakanda ist eine technologisch hochentwickelte Nation, verborgen im Herzen Afrikas."
-  },
-  {
     "id": "q_sf_099",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welcher Sportart gibt es die Wettkampfformen 'Großschanze' und 'Normalschanze'?",
@@ -1685,7 +1107,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_100",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Was trinken Asterix und die Gallier, um übermenschlich stark zu werden?",
@@ -1702,7 +1124,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_101",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt die Gartenschnecke, die im Animationsfilm von 2013 Rennen fährt?",
@@ -1719,7 +1141,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_102",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Disziplin gehört NICHT zum olympischen Biathlon?",
@@ -1736,7 +1158,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_103",
-    "category": "spass_sport_film",
+    "category": "gaming_popkultur",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt die Prinzessin in Nintendos 'Super Mario Bros.', die oft gerettet werden muss?",
@@ -1753,7 +1175,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_104",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Aus wie vielen Dritteln besteht ein reguläres Eishockeyspiel?",
@@ -1770,7 +1192,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_105",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Schauspielerin spielte Katniss Everdeen in den 'Die Tribute von Panem'-Filmen?",
@@ -1787,7 +1209,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_106",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher deutsche Trainer führte den FC Liverpool 2019 zum Champions-League-Sieg?",
@@ -1804,7 +1226,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_107",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der treue Gefährte von Han Solo in Star Wars, der der Spezies Wookiee angehört?",
@@ -1821,7 +1243,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_108",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welcher US-Stadt befindet sich der berühmte Madison Square Garden?",
@@ -1838,7 +1260,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_109",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der Oscar-gekrönte Film über den Bau der ersten Atombombe unter J. Robert Oppenheimer?",
@@ -1855,7 +1277,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_110",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Was beschreibt ein 'Home Run' beim Baseball?",
@@ -1872,7 +1294,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_111",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welches Tier ist das Maskottchen des Filmstudios Metro-Goldwyn-Mayer (MGM) im Intro?",
@@ -1888,25 +1310,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🦁 Der brüllende Löwe 'Leo the Lion' ist das Markenzeichen von MGM."
   },
   {
-    "id": "q_sf_112",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welche Strecke wird beim Ironman-Triathlon auf dem Rennrad absolviert?",
-    "answers": [
-      "90,0 Kilometer",
-      "120,5 Kilometer",
-      "210,0 Kilometer",
-      "180,2 Kilometer"
-    ],
-    "correct": 3,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🏊🚴🏃 Ein Langdistanz-Triathlon besteht aus 3,86 km Schwimmen, 180,2 km Radfahren und 42,2 km Laufen."
-  },
-  {
     "id": "q_sf_113",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt die kleine Meerjungfrau im bekannten Disney-Zeichentrickfilm?",
@@ -1922,25 +1327,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🧜‍♀️ Arielle träumt davon, auf dem Land unter den Menschen zu leben."
   },
   {
-    "id": "q_sf_114",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welche beiden Farben bilden die Flagge beim Zieleinlauf von Motorsportrennen?",
-    "answers": [
-      "Rot und Gelb gestreiftes Tuch",
-      "Schwarz und Weiß kariert",
-      "Blau und Gelb geteiltes Tuch",
-      "Schwarz und Rot kariertes Tuch"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🏁 Die schwarz-weiß karierte Flagge signalisiert das offizielle Ende des Rennens."
-  },
-  {
     "id": "q_sf_115",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Bei welcher Sportart kann man ein 'Hole-in-One' schaffen?",
@@ -1956,42 +1344,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "Dabei landet der Ball mit dem allerersten Schlag im Loch – bei langen Bahnen ein riesiger Glücksfall."
   },
   {
-    "id": "q_sf_116",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie nennt man den Torschützenkönig im englischen Profi-Fußball für den Gewinn des Titels?",
-    "answers": [
-      "Golden Ball",
-      "Golden Glove",
-      "Premier Shield",
-      "Golden Boot"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "⚽ Der 'Premier League Golden Boot' wird an den Spieler mit den meisten Saison-Toren verliehen."
-  },
-  {
-    "id": "q_sf_117",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "In welchem animationsstarken Film arbeiten Monster in einer Fabrik, um Kinder-Schreie als Energie zu sammeln?",
-    "answers": [
-      "Die Monster AG",
-      "Hotel Transsilvanien",
-      "Ich – Einfach unverbesserlich",
-      "Drachenzähmen leicht gemacht"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "👁️ Sulley und Mike Glotzkowski stellen fest, dass Kinderlachen viel mehr Energie liefert als Schreie."
-  },
-  {
     "id": "q_sf_118",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Aus welchem Land stammt das traditionelle Sumo-Ringen?",
@@ -2008,7 +1362,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q_sf_119",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Film von Christopher Nolan lässt Träume in Träumen verschachteln?",
@@ -2024,25 +1378,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "🌀 Leonardo DiCaprio führt ein Team an, das Ideen tief im Unterbewusstsein einpflanzt."
   },
   {
-    "id": "q_sf_120",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie viele Gelbe Karten führen beim Fußball in demselben Spiel zu einer Gelb-Roten Karte?",
-    "answers": [
-      "3 Gelbe Karten",
-      "4 Gelbe Karten",
-      "1 Gelbe Karte",
-      "2 Gelbe Karten"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🟨🟥 Die zweite Gelbe Karte im selben Spiel führt automatisch zur Gelb-Roten Karte und damit zum Platzverweis."
-  },
-  {
     "id": "q1339",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Spieler stehen beim Eishockey pro Team gleichzeitig auf dem Eis?",
@@ -2059,7 +1396,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1340",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der Gegenstand, der beim Badminton übers Netz geschlagen wird?",
@@ -2076,7 +1413,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1341",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Spieler hat eine Volleyball-Mannschaft in der Halle auf dem Feld?",
@@ -2093,7 +1430,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1342",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie hoch ist ein Fußballtor bis zur Unterkante der Latte?",
@@ -2110,7 +1447,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1343",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Sportart wird auf Pferden mit Schlägern und einem Ball gespielt?",
@@ -2127,7 +1464,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1344",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Bei welcher Wintersportart rast man bäuchlings mit dem Kopf voran den Eiskanal hinunter?",
@@ -2144,7 +1481,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1345",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welcher Stadt fanden 2024 die Olympischen Sommerspiele statt?",
@@ -2161,7 +1498,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1346",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt die Hauptfigur in 'Ich – Einfach unverbesserlich'?",
@@ -2178,7 +1515,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1347",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welchem Film wird die Häsin Judy Hopps Polizistin in einer Stadt voller Tiere?",
@@ -2195,7 +1532,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1348",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Schiedsrichter-Assistenten stehen bei einem Profi-Fußballspiel an den Seitenlinien?",
@@ -2212,7 +1549,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1349",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welchem Film veranstaltet der Koala Buster Moon einen Gesangswettbewerb?",
@@ -2229,7 +1566,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1350",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wo finden die Olympischen Sommerspiele 2028 statt?",
@@ -2245,25 +1582,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "Los Angeles ist dann nach 1932 und 1984 zum dritten Mal Gastgeber. 2032 folgt Brisbane."
   },
   {
-    "id": "q1351",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Wie viele Athleten nehmen an den Olympischen Spielen teil?",
-    "answers": [
-      "ca. 10.000",
-      "ca. 50.000",
-      "ca. 20.000",
-      "ca. 5.000"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Bei den Sommerspielen sind etwa 10.000 Athleten aus aller Welt dabei."
-  },
-  {
     "id": "q1352",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt die Prinzessin, die Shrek heiratet?",
@@ -2280,7 +1600,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1353",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Sportart war 2024 in Paris zum ersten Mal olympisch?",
@@ -2297,7 +1617,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1354",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt die Skisprung-Serie mit vier Springen rund um den Jahreswechsel?",
@@ -2314,7 +1634,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1355",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie lang ist ein olympisches Schwimmbecken?",
@@ -2331,7 +1651,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1356",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Schwimmstil ist normalerweise der schnellste?",
@@ -2348,7 +1668,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1110",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der Löwe in 'Madagascar'?",
@@ -2365,7 +1685,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1111",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Spieler hat eine Basketball-Mannschaft gleichzeitig auf dem Feld?",
@@ -2381,25 +1701,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "Wechseln darf man beim Basketball so oft man will."
   },
   {
-    "id": "q1112",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welcher dieser Filme ist am längsten?",
-    "answers": [
-      "Ben Hur (1959)",
-      "Titanic (1997)",
-      "Apocalypse Now (1979)",
-      "Findet Nemo (2003)"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Ben Hur dauert rund 3 Stunden 32 Minuten, Titanic etwa 3 Stunden 15 Minuten."
-  },
-  {
     "id": "q1113",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Sport ist in den USA am beliebtesten?",
@@ -2416,7 +1719,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1114",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "In welcher Sportart springt man einen 'Axel'?",
@@ -2433,7 +1736,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1115",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie viele Schachfiguren hat jeder Spieler zu Beginn?",
@@ -2450,7 +1753,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1116",
-    "category": "spass_sport_film",
+    "category": "fussball_sport",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welche Medaille bekommt der Zweitplatzierte bei Olympia?",
@@ -2466,25 +1769,8 @@ const SPASS_SPORT_FILM_QUESTIONS = [
     "explanation": "Ganz aus Gold sind auch die Goldmedaillen nicht: Sie bestehen größtenteils aus Silber mit einer Goldschicht."
   },
   {
-    "id": "q1117",
-    "category": "spass_sport_film",
-    "area": "spass",
-    "subject": "sport_film",
-    "question": "Welcher Sport hat den Begriff 'Touchdown'?",
-    "answers": [
-      "Rugby-League",
-      "American Football",
-      "Australian Football",
-      "Basketball"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Ein Touchdown ist der Hauptpunktwert im American Football."
-  },
-  {
     "id": "q1118",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Wie heißt der Elefant, der mit seinen großen Ohren fliegen kann?",
@@ -2501,7 +1787,7 @@ const SPASS_SPORT_FILM_QUESTIONS = [
   },
   {
     "id": "q1119",
-    "category": "spass_sport_film",
+    "category": "film_serien",
     "area": "spass",
     "subject": "sport_film",
     "question": "Welcher Film hat weltweit das höchste Einspielergebnis?",

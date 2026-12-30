@@ -1004,23 +1004,6 @@ const KINDER_WISSEN_QUESTIONS = [
     "explanation": "Der Gehweg ist meist etwas erhöht und durch eine Bordsteinkante von der Straße getrennt."
   },
   {
-    "id": "k_ew_061",
-    "category": "kinder_erstes_wissen",
-    "area": "spass",
-    "subject": "kinder",
-    "question": "Wie lautet die Notrufnummer der Polizei in Deutschland?",
-    "answers": [
-      "112",
-      "110",
-      "115",
-      "118"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Unter der 110 wählt man den Polizeinotruf."
-  },
-  {
     "id": "k_ew_062",
     "category": "kinder_erstes_wissen",
     "area": "spass",

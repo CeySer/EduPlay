@@ -1,4 +1,4 @@
-// Fun · spass_welt (132 Fragen)
+// Fun · spass_welt (131 Fragen)
 const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   {
     "id": "sch_ugw_001",
@@ -1685,7 +1685,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1336",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welches Land hat mehr Seen als der Rest der Welt zusammen?",
@@ -1702,7 +1702,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0983",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land gibt es einen See, der pink ist?",
@@ -1719,7 +1719,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0984",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welche Stadt liegt auf zwei Kontinenten?",
@@ -1736,7 +1736,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0985",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welcher Ort gilt als trockenster der Erde?",
@@ -1753,7 +1753,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0986",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Wie viele Menschen sprechen Chinesisch als Muttersprache?",
@@ -1770,7 +1770,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0987",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Warum liegen Samoa und Amerikanisch-Samoa fast einen ganzen Tag auseinander?",
@@ -1787,7 +1787,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0988",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "In welchem Land gibt es ein unterirdisches Hotel aus Salz?",
@@ -1804,7 +1804,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0989",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welches Land hieß früher Persien?",
@@ -1821,7 +1821,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0990",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land steht Angkor Wat, der größte Tempelkomplex der Welt?",
@@ -1838,7 +1838,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0991",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land geht die Sonne im Hochsommer im Norden gar nicht unter?",
@@ -1855,7 +1855,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0992",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welcher kleine Staat liegt komplett innerhalb von Italien – neben dem Vatikan?",
@@ -1872,7 +1872,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0993",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land stürzt der höchste Wasserfall der Erde, der Salto Ángel, in die Tiefe?",
@@ -1889,7 +1889,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0994",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Wo wurde das Schachspiel vermutlich erfunden?",
@@ -1906,7 +1906,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0995",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land feiert man den 'Tag der Toten' fröhlich mit bunten Zuckerschädeln?",
@@ -1923,7 +1923,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0996",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land steht das einzige der sieben antiken Weltwunder, das es heute noch gibt?",
@@ -1940,7 +1940,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0997",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land steht ein Hotel aus Eis, das jeden Winter neu gebaut wird?",
@@ -1957,7 +1957,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0998",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land fahren Autos auf der linken Straßenseite?",
@@ -1974,7 +1974,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q0999",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welches Land hat die meisten Einwohner in Afrika?",
@@ -1991,7 +1991,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1000",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "In welchem Land wurden 2016 rund 54 °C gemessen – einer der höchsten Werte der Erde?",
@@ -2008,7 +2008,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1001",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Welches Land hat eines der ältesten Parlamente der Welt, gegründet im Jahr 930?",
@@ -2025,7 +2025,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1002",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "In welchem Land gibt es einen See, der rot wird (Laguna Colorada)?",
@@ -2042,7 +2042,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1003",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land liegt die sagenumwobene Wüstenstadt Timbuktu?",
@@ -2059,7 +2059,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1100",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welches Land hat seine Armee im Jahr 1948 abgeschafft?",
@@ -2076,7 +2076,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1101",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welches Land hat eine Flagge mit einem Drachen?",
@@ -2093,7 +2093,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1102",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Zu welchem Land gehört die Osterinsel mit den riesigen Moai-Steinköpfen?",
@@ -2110,7 +2110,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1103",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welches Fabeltier ist das Nationaltier von Schottland?",
@@ -2127,7 +2127,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1104",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welches Land hat gleich drei Hauptstädte?",
@@ -2144,7 +2144,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1105",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welcher Stadt steht das 'Atomium', ein riesiges Modell eines Eisenkristalls?",
@@ -2161,7 +2161,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1106",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welche Stadt liegt auf über 100 kleinen Inseln, und statt Autos fahren dort Boote?",
@@ -2178,7 +2178,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1107",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Wo liegt das 'Bermuda-Dreieck'?",
@@ -2195,7 +2195,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1108",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: Welches Land hat eine quadratische Flagge mit weißem Kreuz auf Rot?",
@@ -2212,7 +2212,7 @@ const SPASS_UNGEWOEHNLICHES_QUESTIONS = [
   },
   {
     "id": "q1109",
-    "category": "spass_welt",
+    "category": "schaetzen_ungewoehnlich_welt",
     "area": "spass",
     "subject": "welt",
     "question": "Ungewöhnliches: In welchem Land leben Kängurus und Koalas in freier Wildbahn?",

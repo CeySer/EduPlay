@@ -1,4 +1,4 @@
-// Fun · spass_allgemein (284 Fragen)
+// Fun · spass_allgemein (253 Fragen)
 const SPASS_ALLGEMEIN_QUESTIONS = [
   {
     "id": "allg_001",
@@ -86,23 +86,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Der Eiffelturm steht in der französischen Hauptstadt Paris."
   },
   {
-    "id": "allg_006",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welches ist das größte und schwerste lebende Tier der Erde?",
-    "answers": [
-      "Der Elefant",
-      "Der Walhai",
-      "Der Blauwal",
-      "Das Nashorn"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Der Blauwal kann eine Länge von bis zu 30 Metern erreichen."
-  },
-  {
     "id": "allg_007",
     "category": "spass_allgemein",
     "area": "spass",
@@ -135,40 +118,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die fünf Ringe repräsentieren die fünf bewohnten Kontinente."
-  },
-  {
-    "id": "allg_009",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wie heißt die offizielle Hauptstadt der Republik Südkorea?",
-    "answers": [
-      "Incheon",
-      "Seoul",
-      "Busan",
-      "Daegu"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Seoul ist das politische und wirtschaftliche Zentrum Südkoreas."
-  },
-  {
-    "id": "allg_010",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wie viele Spieler stehen beim Fußball pro Team auf dem Platz?",
-    "answers": [
-      "12 Spieler",
-      "10 Spieler",
-      "9 Spieler",
-      "11 Spieler"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Eine Mannschaft besteht aus 10 Feldspielern und einem Torwart."
   },
   {
     "id": "allg_011",
@@ -324,23 +273,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Das vollständige bleibende Gebiss hat 32 Zähne inklusive Weisheitszähne."
   },
   {
-    "id": "allg_022",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Was stellt flächenmäßig das größte Organ des menschlichen Körpers dar?",
-    "answers": [
-      "Die Lunge",
-      "Die Haut",
-      "Die Leber",
-      "Der Darm"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Die Haut ist mit rund 1,8 bis 2 Quadratmetern das größte Organ."
-  },
-  {
     "id": "allg_023",
     "category": "spass_allgemein",
     "area": "spass",
@@ -356,23 +288,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Die Wüste Gobi liegt im Grenzgebiet von China und der Mongolei."
-  },
-  {
-    "id": "allg_024",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welcher Planet unseres Sonnensystems steht der Sonne am nächsten?",
-    "answers": [
-      "Der Jupiter",
-      "Die Venus",
-      "Der Mars",
-      "Der Merkur"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Merkur ist mit einer Entfernung von rund 58 Mio. km der innerste Planet."
   },
   {
     "id": "allg_025",
@@ -407,23 +322,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "23 lässt sich nur durch 1 und sich selbst teilen."
-  },
-  {
-    "id": "allg_027",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welcher Ozean bedeckt die größte Gesamtfläche auf unserer Erde?",
-    "answers": [
-      "Der Indik",
-      "Der Pazifik",
-      "Der Arktik",
-      "Der Atlantik"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der Pazifische Ozean ist der größte Ozean der Erde."
   },
   {
     "id": "allg_028",
@@ -577,23 +475,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Au leitet sich vom lateinischen Wort Aurum für Gold ab."
-  },
-  {
-    "id": "allg_038",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wie heißt die arktische Tierart, deren Haut unter dem Fell schwarz gefärbt ist?",
-    "answers": [
-      "Eisbär",
-      "Schneeleopard",
-      "Polarfuchs",
-      "Walross"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Die schwarze Haut des Eisbären absorbiert Sonnenwärme optimal."
   },
   {
     "id": "allg_039",
@@ -1140,23 +1021,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Die vier inneren Planeten (Merkur, Venus, Erde, Mars) sind Gesteinsplaneten."
   },
   {
-    "id": "allg_072",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welches ist das härteste natürliche Mineral auf der Erde?",
-    "answers": [
-      "Der Diamant",
-      "Der Saphir-Korund",
-      "Das Topas",
-      "Das Korund"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Diamant besitzt auf der Mohs-Skala den Höchstwert 10."
-  },
-  {
     "id": "allg_073",
     "category": "spass_allgemein",
     "area": "spass",
@@ -1259,23 +1123,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Der Obere See ist flächenmäßig der größte Süßwassersee der Erde."
   },
   {
-    "id": "allg_079",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welches Land hat die größte Bevölkerungszahl weltweit aufzuweisen?",
-    "answers": [
-      "Indien",
-      "Indonesien",
-      "USA",
-      "China"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Indien hat China als bevölkerungsreichstes Land abgelöst."
-  },
-  {
     "id": "allg_080",
     "category": "spass_allgemein",
     "area": "spass",
@@ -1308,23 +1155,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "60 Minuten mal 60 Sekunden ergeben exakt 3.600 Sekunden."
-  },
-  {
-    "id": "allg_082",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wer verfasste das berühmte Drama 'Romeo und Julia'?",
-    "answers": [
-      "William Shakespeare",
-      "Friedrich Schiller",
-      "Molière",
-      "Johann Goethe"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Shakespeare schrieb die Tragödie Ende des 16. Jahrhunderts."
   },
   {
     "id": "allg_084",
@@ -1461,40 +1291,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Neil Armstrong betrat am 21. Juli 1969 als erster Mensch den Mond."
-  },
-  {
-    "id": "allg_092",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wie lautet die Hauptstadt der Bundesrepublik Deutschland?",
-    "answers": [
-      "Frankfurt",
-      "München",
-      "Berlin",
-      "Hamburg"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Berlin ist seit der Wiedervereinigung 1990 die deutsche Bundeshauptstadt."
-  },
-  {
-    "id": "allg_093",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welches dieser Säugetiere legt Eier?",
-    "answers": [
-      "Der Koala",
-      "Schnabeltier",
-      "Känguru",
-      "Wombat"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Das Schnabeltier gehört zu den eierlegenden Ursäugern (Kloakentiere)."
   },
   {
     "id": "allg_094",
@@ -1665,23 +1461,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Kolumbus erreichte 1492 die karibischen Inseln."
-  },
-  {
-    "id": "allg_104",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "In welcher Stadt steht die berühmte Ruine des Kolosseums?",
-    "answers": [
-      "Neapel",
-      "Athen",
-      "Mailand",
-      "Rom"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Das Kolosseum ist das größte antike Amphitheater in Rom."
   },
   {
     "id": "allg_105",
@@ -1920,23 +1699,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "schwer",
     "points": 10,
     "explanation": "China und Russland haben jeweils 14 Nachbarländer auf dem Festland."
-  },
-  {
-    "id": "allg_119",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Aus welchem Land stammt die Tanzsportart Tango ursprünglich?",
-    "answers": [
-      "Puerto Rico",
-      "Paraguay",
-      "Spanien",
-      "Argentinien"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Tango entstand Ende des 19. Jahrhunderts in Argentinien und Uruguay."
   },
   {
     "id": "allg_120",
@@ -2228,23 +1990,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Die Adria liegt zwischen Italien und der Balkanhalbinsel."
   },
   {
-    "id": "allg_137",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wer erfand das Dynamit?",
-    "answers": [
-      "Thomas Edison",
-      "Nikola Tesla",
-      "Alexander Bell",
-      "Alfred Nobel"
-    ],
-    "correct": 3,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "Alfred Nobel erfand das Dynamit und stiftete den Nobelpreis."
-  },
-  {
     "id": "allg_138",
     "category": "spass_allgemein",
     "area": "spass",
@@ -2483,40 +2228,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "24 Stunden mal 60 Minuten ergeben 1.440 Minuten."
   },
   {
-    "id": "q0578",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wie heißt die Hauptstadt von Spanien?",
-    "answers": [
-      "Barcelona",
-      "Sevilla",
-      "Madrid",
-      "Valencia"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Madrid liegt fast genau in der Mitte des Landes auf einer Hochebene."
-  },
-  {
-    "id": "q0579",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welches Land hat auf der Landkarte die Form eines Stiefels?",
-    "answers": [
-      "Italien",
-      "Griechenland",
-      "Portugal",
-      "Kroatien"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Die Insel Sizilien sieht aus, als würde der Stiefel gegen einen Ball treten."
-  },
-  {
     "id": "q0581",
     "category": "spass_allgemein",
     "area": "spass",
@@ -2532,23 +2243,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Bienenwaben bestehen aus lauter Sechsecken – so passen sie lückenlos aneinander."
-  },
-  {
-    "id": "q0582",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wie heißt die Hauptstadt von Japan?",
-    "answers": [
-      "Kyoto",
-      "Tokio",
-      "Osaka",
-      "Seoul"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Im Großraum Tokio leben fast 40 Millionen Menschen – mehr als in jeder anderen Stadtregion der Welt."
   },
   {
     "id": "q0583",
@@ -2602,23 +2296,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Ein Würfel hat 8 Ecken, 12 Kanten und 6 Flächen."
   },
   {
-    "id": "q1276",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Was misst ein Thermometer?",
-    "answers": [
-      "Die Temperatur",
-      "Den Luftdruck",
-      "Die Windstärke",
-      "Die Luftfeuchtigkeit"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Den Luftdruck misst man mit einem Barometer."
-  },
-  {
     "id": "q1277",
     "category": "spass_allgemein",
     "area": "spass",
@@ -2634,23 +2311,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Der Bundesadler ist schwarz, mit roten Krallen, Schnabel und Zunge, auf goldenem Grund."
-  },
-  {
-    "id": "q1278",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welche Farben hat die deutsche Flagge von oben nach unten?",
-    "answers": [
-      "Schwarz, Gold, Rot",
-      "Rot, Schwarz, Gold",
-      "Schwarz, Rot, Gold",
-      "Gold, Rot, Schwarz"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Die Farben gehen auf die Freiheitsbewegung im 19. Jahrhundert zurück."
   },
   {
     "id": "q1279",
@@ -2753,23 +2413,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Damit ist Deutschland das Land mit den meisten Einwohnern in der Europäischen Union."
-  },
-  {
-    "id": "q1286",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wie lautet die Hauptstadt von Australien?",
-    "answers": [
-      "Perth",
-      "Sydney",
-      "Melbourne",
-      "Canberra"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Canberra ist die Hauptstadt, nicht Sydney oder Melbourne – ein häufiger Irrtum."
   },
   {
     "id": "q1287",
@@ -3316,23 +2959,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Der Mond leuchtet nicht selbst, sondern wird von der Sonne angestrahlt."
   },
   {
-    "id": "mc_all_012",
-    "category": "spass_allgemein",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Welcher Planet ist der größte in unserem Sonnensystem?",
-    "answers": [
-      "Saturn",
-      "Jupiter",
-      "Neptun",
-      "Erde"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "In den Jupiter würde die Erde über 1.300-mal hineinpassen."
-  },
-  {
     "id": "mc_all_013",
     "category": "spass_allgemein",
     "area": "geografie",
@@ -3656,23 +3282,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Spezielle Pigmentzellen in der Haut ermöglichen den schnellen Farbwechsel."
   },
   {
-    "id": "mc_all_032",
-    "category": "spass_allgemein",
-    "area": "mensch",
-    "subject": "wissen",
-    "question": "Auf welchem Kontinent liegt Ägypten?",
-    "answers": [
-      "Asien",
-      "Europa",
-      "Australien",
-      "Afrika"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Nur die Halbinsel Sinai im Osten zählt schon zu Asien."
-  },
-  {
     "id": "mc_all_033",
     "category": "spass_allgemein",
     "area": "geografie",
@@ -3894,40 +3503,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Der Mount Everest liegt im Himalaya an der Grenze von Nepal und China."
   },
   {
-    "id": "mc_all_046",
-    "category": "spass_allgemein",
-    "area": "physik",
-    "subject": "wissen",
-    "question": "Was misst man mit der Einheit 'Pascal' (Pa)?",
-    "answers": [
-      "Elektrischen Strom",
-      "Druck",
-      "Temperatur",
-      "Masse"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "Pascal ist die SI-Einheit für mechanischen Druck."
-  },
-  {
-    "id": "mc_all_047",
-    "category": "spass_allgemein",
-    "area": "biologie",
-    "subject": "wissen",
-    "question": "Welcher Fisch ist der größte bekannte Fisch der Welt?",
-    "answers": [
-      "Mantarochen",
-      "Weißer Hai",
-      "Riesenhai",
-      "Walhai"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Der Walhai ist ein friedlicher Planktonfresser und wird bis zu 12 Meter lang."
-  },
-  {
     "id": "mc_all_048",
     "category": "spass_allgemein",
     "area": "geschichte",
@@ -3994,40 +3569,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Montag bis Sonntag."
-  },
-  {
-    "id": "allx_002",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welche Farbe hat Gras?",
-    "answers": [
-      "Blau",
-      "Rot",
-      "Grün",
-      "Lila"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Der Farbstoff in den Blättern heißt Chlorophyll."
-  },
-  {
-    "id": "allx_003",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welches Tier gibt uns Milch?",
-    "answers": [
-      "Der Hund",
-      "Die Kuh",
-      "Das Huhn",
-      "Das Schwein"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Eine Kuh gibt am Tag oft mehr als 20 Liter."
   },
   {
     "id": "allx_004",
@@ -4285,23 +3826,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Bei brennendem Öl nimmt sie Löschschaum. Wasser wäre da gefährlich."
   },
   {
-    "id": "allx_019",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welche Nummer ruft man, wenn es brennt?",
-    "answers": [
-      "115",
-      "110",
-      "118",
-      "112"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "110 ist die Polizei. 112 gilt in ganz Europa."
-  },
-  {
     "id": "allx_020",
     "category": "spass_allgemein",
     "area": "spass",
@@ -4317,40 +3841,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Spinnen haben acht Beine und sind keine Insekten."
-  },
-  {
-    "id": "allx_021",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welches ist das größte Tier an Land?",
-    "answers": [
-      "Nilpferd",
-      "Nashorn",
-      "Elefant",
-      "Giraffe"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Ein großer Elefantenbulle wiegt über 6 Tonnen."
-  },
-  {
-    "id": "allx_022",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Was braucht eine Pflanze zum Wachsen?",
-    "answers": [
-      "Salz und Sand",
-      "Licht und Wasser",
-      "Milch und Zucker",
-      "Wind und Schnee"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Dazu kommen Luft und Nährstoffe aus der Erde."
   },
   {
     "id": "allx_023",
@@ -4385,23 +3875,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "schwer",
     "points": 10,
     "explanation": "Aufgeschrieben hat es sein Schüler Platon."
-  },
-  {
-    "id": "allx_025",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wer malte die „Sternennacht“?",
-    "answers": [
-      "Caspar David Friedrich",
-      "Vincent van Gogh",
-      "Paul Cézanne",
-      "Edvard Munch"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "Er malte sie 1889. Zu Lebzeiten verkaufte er kaum Bilder."
   },
   {
     "id": "allx_026",
@@ -4574,23 +4047,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "explanation": "Griechisch hat ein ganz eigenes Alphabet."
   },
   {
-    "id": "allx_036",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Wer entdeckte die Radioaktivität von Radium und Polonium?",
-    "answers": [
-      "Lise Meitner",
-      "Marie Curie",
-      "Otto Hahn",
-      "Max Planck"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "Sie bekam als erster Mensch zwei Nobelpreise."
-  },
-  {
     "id": "allx_037",
     "category": "spass_allgemein",
     "area": "spass",
@@ -4657,23 +4113,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "schwer",
     "points": 10,
     "explanation": "Für ihn ist das Glas halb leer."
-  },
-  {
-    "id": "allx_041",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "Welcher Fluss fließt durch London?",
-    "answers": [
-      "Moldau",
-      "Themse",
-      "Tiber",
-      "Seine"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "Seine: Paris, Tiber: Rom, Moldau: Prag."
   },
   {
     "id": "allx_042",
@@ -4776,23 +4215,6 @@ const SPASS_ALLGEMEIN_QUESTIONS = [
     "difficulty": "schwer",
     "points": 10,
     "explanation": "Die anderen befassen sich mit Insekten, Fischen und Reptilien."
-  },
-  {
-    "id": "allx_048",
-    "category": "spass_allgemein",
-    "area": "spass",
-    "subject": "allgemein",
-    "question": "In welcher Stadt wurde Wolfgang Amadeus Mozart geboren?",
-    "answers": [
-      "Innsbruck",
-      "Salzburg",
-      "Linz",
-      "Wien"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "Er kam dort 1756 zur Welt. Gestorben ist er in Wien."
   },
   {
     "id": "allx_049",

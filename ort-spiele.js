@@ -319,7 +319,7 @@
         });
     }
     function spMenu() {
-        seite("🏅 Sportplatz", `<div class="sp-raster">${karte("korb", "🏀", "Basketball", rek("korb", " P"))}${karte("tennis", "🎾", "Tennis", `${sport().tennisS || 0} Siege`)}${karte("bogen", "🏹", "Bogenschießen", rek("bogen", " P"))}${karte("skate", "🛹", "Skaten", rek("skate", " P"))}${karte("boxen", "🥊", "Boxen", rek("boxen", " P"))}</div>`, a => MHSpiele.extra[a]());
+        seite("🏅 Sportplatz", `<div class="sp-raster">${karte("korb", "🏀", "Basketball", rek("korb", " P"))}${karte("tennis", "🎾", "Tennis", `${sport().tennisS || 0} Siege`)}${karte("bogen", "🏹", "Bogenschießen", rek("bogen", " P"))}${karte("skate", "🛹", "Skaten", rek("skate", " P"))}${karte("boxen", "🥊", "Boxen", rek("boxen", " P"))}${MHSpiele.extra.huerden ? karte("huerden", "🏃", "Hürdenlauf", rek("huerden", " s")) : ""}</div>`, a => MHSpiele.extra[a]());
     }
 
     // =====================================================================

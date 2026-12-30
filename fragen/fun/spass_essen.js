@@ -1,4 +1,4 @@
-// Fun · spass_essen (140 Fragen)
+// Fun · spass_essen (139 Fragen)
 const SPASS_ESSEN_QUESTIONS = [
   {
     "id": "q_es_001",
@@ -1087,23 +1087,6 @@ const SPASS_ESSEN_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "Zuckerrohr wächst nur in warmen Ländern – bei uns wird Zucker aus Rüben gekocht."
-  },
-  {
-    "id": "q_es_065",
-    "category": "spass_essen",
-    "area": "spass",
-    "subject": "essen_trinken",
-    "question": "Welches Vitamin bildet der menschliche Körper mithilfe von Sonnenlicht in der Haut?",
-    "answers": [
-      "Vitamin D",
-      "Vitamin C",
-      "Vitamin B12",
-      "Vitamin A"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "☀️ Vitamin D3 wird durch UV-B-Strahlung in der Haut synthetisiert."
   },
   {
     "id": "q_es_066",

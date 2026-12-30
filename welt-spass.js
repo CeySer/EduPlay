@@ -316,5 +316,5 @@
 @media (prefers-reduced-motion:reduce){#view-haus .sp-fund,#view-haus [class^="sa-"],#view-haus [class^="ha-"],#view-haus .fg-fluegel,#view-haus .fr-lid{animation:none!important}}`;
         document.head.appendChild(s);
     }
-    window.MHSpass = { init: (a) => { A = a; css(); }, HAND, FREUND, TIERE, RUF, FIGUR, KOSTUEM, TEILE, tippe, wirf: (o, z) => wirf(o, z), raum, fund, wand, note, HANDIDS: HANDLISTE.map(h => h[0]), GRUPPEN: ["pk_hand", "pk_freunde", "pk_spass"] };
+    window.MHSpass = { KULISSE, ruf, flitzer, teilchen, alles, zaubere, melodie, tanz, WITZE, init: (a) => { A = a; css(); }, HAND, FREUND, TIERE, RUF, FIGUR, KOSTUEM, TEILE, tippe, wirf: (o, z) => wirf(o, z), raum, fund, wand, note, HANDIDS: HANDLISTE.map(h => h[0]), GRUPPEN: ["pk_hand", "pk_freunde", "pk_spass"] };
 })();

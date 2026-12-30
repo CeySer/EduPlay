@@ -2125,24 +2125,6 @@ const SPASS_ERFINDUNGEN_QUESTIONS = [
         "hint": "'Phono' heißt Ton, 'graph' heißt schreiben."
     },
     {
-        "id": "er2_026",
-        "category": "spass_erfindungen",
-        "area": "spass",
-        "subject": "wissen",
-        "question": "Was schützt Radfahrer am Kopf?",
-        "answers": [
-            "Der Helm",
-            "Die Mütze",
-            "Die Sonnenbrille",
-            "Der Schal"
-        ],
-        "correct": 0,
-        "difficulty": "leicht",
-        "points": 10,
-        "explanation": "🚴 Ein Helm schützt bei Stürzen den Kopf – Pflicht ist er in Deutschland nicht, aber sehr schlau.",
-        "hint": "Man trägt ihn auf dem Kopf und er ist hart."
-    },
-    {
         "id": "er2_027",
         "category": "spass_erfindungen",
         "area": "spass",

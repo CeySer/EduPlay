@@ -85,23 +85,6 @@
     "explanation": "Ohana ist das hawaiianische Wort für Familie – Lilo erklärt es dem kleinen Außerirdischen Stitch."
   },
   {
-    "id": "mix_mc_006",
-    "category": "film_serien",
-    "area": "zitate",
-    "subject": "wissen",
-    "question": "Welcher Geheimagent stellt sich gewöhnlich mit 'Mein Name ist Bond. [...] Bond.' vor?",
-    "answers": [
-      "James Bond",
-      "Jason Bourne",
-      "Jack Reacher",
-      "Johnny English"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Agent 007 stellt sich seit 1962 in allen Filmteilen so vor."
-  },
-  {
     "id": "mix_mc_007",
     "category": "film_serien",
     "area": "zitate",
@@ -134,23 +117,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Gollum bezeichnet den Einen Ring besessen als seinen 'Schatz'."
-  },
-  {
-    "id": "mix_mc_009",
-    "category": "film_serien",
-    "area": "zitate",
-    "subject": "wissen",
-    "question": "Welcher Zauberer ruft in 'Der Herr der Ringe' dem Feuerdämon Balrog entgegen: 'Du kannst nicht vorbei!'?",
-    "answers": [
-      "Saruman",
-      "Gandalf",
-      "Radagast",
-      "Elrond"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Gandalf stellt sich auf der Brücke von Khazad-dûm dem Balrog, damit die Gefährten fliehen können."
   },
   {
     "id": "mix_mc_0010",
@@ -216,7 +182,7 @@
       "Hercule Poirot"
     ],
     "correct": 2,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Inspektor Columbo entlarvte die Täter stets mit seiner scheinbar verwirrten Art kurz vor dem Weggehen."
   },
@@ -267,26 +233,9 @@
       "Die unendliche Geschichte"
     ],
     "correct": 1,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Dorothy schlägt dreimal die Hacken ihrer roten Schuhe zusammen und sagt den Satz, um nach Kansas zurückzukehren (1939)."
-  },
-  {
-    "id": "mix_mc_047",
-    "category": "film_serien",
-    "area": "zitate",
-    "subject": "wissen",
-    "question": "Welche KI spricht im Sci-Fi-Klassiker '2001: Odyssee im Weltraum' den Satz: 'Es tut mir leid, Dave. Das kann ich nicht tun'?",
-    "answers": [
-      "HAL 9000",
-      "Skynet",
-      "JARVIS",
-      "Mother"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "HAL 9000 verweigert dem Astronauten Dave Bowman den Wiedereintritt ins Raumschiff."
   },
   {
     "id": "mix_mc_048",
@@ -306,23 +255,6 @@
     "explanation": "Darth Vader sagt im Duell auf Bespin: 'Nein, ich bin dein Vater!'"
   },
   {
-    "id": "mix_mc_049",
-    "category": "film_serien",
-    "area": "zitate",
-    "subject": "wissen",
-    "question": "Aus welcher Comedy-Serie stammt der berühmte Ausruf 'Bazinga!'?",
-    "answers": [
-      "How I Met Your Mother",
-      "The Big Bang Theory",
-      "Friends",
-      "Two and a Half Men"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Sheldon Cooper nutzt 'Bazinga!' immer dann, wenn er jemanden erfolgreich reingelegt hat."
-  },
-  {
     "id": "mix_mc_050",
     "category": "film_serien",
     "area": "zitate",
@@ -335,7 +267,7 @@
       "Flashdance"
     ],
     "correct": 1,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Patrick Swayze als Johnny Castle holt Baby (Jennifer Grey) für den Schlusstanz auf die Bühne."
   },
@@ -355,23 +287,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Hermine verbessert Ron: Es heißt 'Levi-o-sa', nicht 'Levio-saa' – und lässt ihre Feder schweben."
-  },
-  {
-    "id": "film_ext_023",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Film handelt von einem Jungen und einem außerirdischen Freund, der nach Hause will?",
-    "answers": [
-      "E.T.",
-      "Close Encounters",
-      "Lilo & Stitch",
-      "Star Wars"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Steven Spielbergs Klassiker von 1982."
   },
   {
     "id": "film_ext_024",
@@ -406,23 +321,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Hogwarts School of Witchcraft and Wizardry."
-  },
-  {
-    "id": "film_ext_026",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Superheld ist Bruce Wayne?",
-    "answers": [
-      "Batman",
-      "Superman",
-      "Iron Man",
-      "Spider-Man"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Der Milliardär aus Gotham City hat keine Superkräfte – er arbeitet mit Technik, Training und Geld."
   },
   {
     "id": "film_ext_027",
@@ -471,7 +369,7 @@
       "Keanu Reeves"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Ethan Hunt wird von Tom Cruise gespielt."
   },
@@ -505,7 +403,7 @@
       "Um Kartenspiele"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Beth Harmon lernt im Waisenhaus Schach und spielt sich in den 1960ern an die Weltspitze. Der Titel ist eine Schacheröffnung."
   },
@@ -726,7 +624,7 @@
       "The Revenant"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Von 2002, nach einer wahren Geschichte: Frank Abagnale gab sich als Pilot, Arzt und Anwalt aus."
   },
@@ -794,7 +692,7 @@
       "The Good Doctor"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Seit 2005 – eine der am längsten laufenden Krankenhausserien überhaupt."
   },
@@ -882,23 +780,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die orange Maus und der kleine blaue Elefant sind seit 1971 im Fernsehen dabei."
-  },
-  {
-    "id": "film_ext_059",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Film zeigt Spider-Man in New York?",
-    "answers": [
-      "Spider-Man",
-      "Batman",
-      "Iron Man",
-      "Thor"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Peter Parker wird von einer Spinne gebissen und klettert seitdem an Hochhäusern hoch."
   },
   {
     "id": "film_ext_060",
@@ -998,7 +879,7 @@
       "Warrior"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Von 1976. Sylvester Stallone schrieb das Drehbuch selbst und bestand darauf, die Hauptrolle zu spielen."
   },
@@ -1100,7 +981,7 @@
       "Phantom Menace"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Yoda sagt es 1980 im Sumpf von Dagobah, während Luke bei ihm trainiert."
   },
@@ -1219,43 +1100,9 @@
       "Chicago Med"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Acht Staffeln ab 2004. Die Figur ist an Sherlock Holmes angelehnt – bis hin zum Namen des Assistenten Wilson."
-  },
-  {
-    "id": "film_ext_080",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Film zeigt die Reise von Miguel in die Welt der Toten?",
-    "answers": [
-      "Coco",
-      "Book of Life",
-      "Corpse Bride",
-      "Coraline"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Pixar, 2017. Der Film spielt am mexikanischen Feiertag Día de los Muertos."
-  },
-  {
-    "id": "film_ext_081",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "In welchem Film ist der Bösewicht ein Zauberer namens Voldemort?",
-    "answers": [
-      "Harry Potter",
-      "Lord of the Rings",
-      "The Chronicles of Narnia",
-      "His Dark Materials"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Voldemort wird in den Büchern meist nur 'Du-weißt-schon-wer' genannt."
   },
   {
     "id": "film_ext_082",
@@ -1321,26 +1168,9 @@
       "The Meg"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Von 1975. Weil der mechanische Hai ständig kaputtging, sieht man ihn kaum – das machte den Film erst spannend."
-  },
-  {
-    "id": "film_ext_087",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "In welchem Film ist die Hauptfigur ein Spielzeug-Cowboy?",
-    "answers": [
-      "Toy Story",
-      "Western Story",
-      "Rango",
-      "Spirit"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Woody ist die Lieblingspuppe von Andy und muss lernen, den neuen Buzz Lightyear zu akzeptieren."
   },
   {
     "id": "film_ext_088",
@@ -1389,26 +1219,9 @@
       "Luther"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Ab 2010 bei der BBC, mit Benedict Cumberbatch. Jede Folge ist fast so lang wie ein Spielfilm."
-  },
-  {
-    "id": "film_ext_093",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "In welchem Film lernt ein Oger eine Prinzessin kennen?",
-    "answers": [
-      "Shrek",
-      "Beauty and the Beast",
-      "Tangled",
-      "Brave"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Von 2001. Prinzessin Fiona verwandelt sich nachts selbst in eine Ogerin."
   },
   {
     "id": "film_ext_094",
@@ -1440,7 +1253,7 @@
       "Apollo 13"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "The Martian / Der Marsianer."
   },
@@ -1508,7 +1321,7 @@
       "Ip Man"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Von 1984. Mister Miyagi lässt Daniel erst ein Auto polieren – 'wax on, wax off' war schon Training."
   },
@@ -1525,26 +1338,9 @@
       "Superstore"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Ab 2005, gedreht wie eine Dokumentation. Vorbild war die britische Serie gleichen Namens."
-  },
-  {
-    "id": "film_ext_101",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Film zeigt einen sprechenden Esel namens Donkey?",
-    "answers": [
-      "Shrek",
-      "Tangled",
-      "Brave",
-      "Encanto"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Der sprechende Esel wird im Original von Eddie Murphy gesprochen."
   },
   {
     "id": "film_ext_102",
@@ -1576,7 +1372,7 @@
       "James Cameron"
     ],
     "correct": 0,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Christopher Nolan drehte außerdem die Batman-Trilogie mit Christian Bale und Dunkirk."
   },
@@ -1593,77 +1389,9 @@
       "Will Smith"
     ],
     "correct": 2,
-    "difficulty": "leicht",
+    "difficulty": "mittel",
     "points": 5,
     "explanation": "Tom Hanks spricht Woody, Tim Allen den Space-Ranger Buzz Lightyear."
-  },
-  {
-    "id": "film_ext_106",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welche kleine Fee streut in 'Peter Pan' Feenstaub, damit die Kinder fliegen können?",
-    "answers": [
-      "Wendy",
-      "Tiger Lily",
-      "Arielle",
-      "Tinkerbell"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Tinkerbell (deutsch auch 'Glöckchen') ist eifersüchtig auf Wendy, rettet Peter aber am Ende das Leben."
-  },
-  {
-    "id": "film_ext_107",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Film zeigt einen Roboter, der Müll sammelt und Eva trifft?",
-    "answers": [
-      "WALL-E",
-      "Robots",
-      "I, Robot",
-      "Bicentennial Man"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "WALL-E sammelt seit 700 Jahren allein den Müll auf der verlassenen Erde, bis die Sonde Eve landet."
-  },
-  {
-    "id": "film_ext_108",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "In welchem Film ist die Insel 'Isla Nublar' mit Dinosauriern?",
-    "answers": [
-      "Jurassic Park",
-      "King Kong",
-      "Lost World",
-      "Avatar"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Von 1993. Der Park liegt vor Costa Rica – Steven Spielberg mischte erstmals Computerbilder mit echten Modellen."
-  },
-  {
-    "id": "film_ext_110",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Wie heißt der Butler von Bruce Wayne alias Batman?",
-    "answers": [
-      "James",
-      "Alfred",
-      "Robin",
-      "Lucius"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Alfred Pennyworth kümmert sich seit Bruces Kindheit um ihn und kennt als einer der Wenigen sein Geheimnis."
   },
   {
     "id": "film_ext_111",
@@ -1715,23 +1443,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Disney, 1998. Mulan zieht anstelle ihres kranken Vaters in den Krieg gegen die Hunnen."
-  },
-  {
-    "id": "film_ext_114",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "In welchem Film ist der Bösewicht ein grüner Kobold in New York?",
-    "answers": [
-      "Spider-Man",
-      "Green Lantern",
-      "Hulk",
-      "Thor"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Green Goblin in Spider-Man."
   },
   {
     "id": "film_ext_115",
@@ -1834,23 +1545,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ab 2022 auf Netflix, mit Jenna Ortega. Die Figur stammt aus der Addams Family."
-  },
-  {
-    "id": "film_ext_122",
-    "category": "film_serien",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Film hat die Figur Thanos mit dem Infinity Gauntlet?",
-    "answers": [
-      "Avengers: Infinity War",
-      "Guardians of the Galaxy",
-      "Thor: Ragnarok",
-      "Doctor Strange"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Von 2018. Thanos sammelt sechs Infinity-Steine – am Ende des Films verliert er nicht."
   },
   {
     "id": "film_ext_123",
@@ -2040,108 +1734,6 @@
     "explanation": "Das 'I'm lovin' it' (Ich liebe es) von McDonald's startete 2003 als weltweite Kampagne."
   },
   {
-    "id": "mix_mc_021",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "question": "Aus welchem Kult-Song der Rockband Queen stammt die Textzeile 'Is this the real life? Is this just fantasy?'?",
-    "answers": [
-      "We Will Rock You",
-      "Bohemian Rhapsody",
-      "Don't Stop Me Now",
-      "Radio Ga Ga"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Bohemian Rhapsody erschien 1975 und gilt als eines der größten Meisterwerke der Pop-Geschichte."
-  },
-  {
-    "id": "mix_mc_022",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "question": "Welcher Popsänger landete 1982 mit dem Album und dem Song 'Thriller' einen Weltrekord?",
-    "answers": [
-      "Prince",
-      "Michael Jackson",
-      "George Michael",
-      "Stevie Wonder"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Michael Jackson stellte mit dem Album 'Thriller' bis heute unerreichte Verkaufsrekorde auf."
-  },
-  {
-    "id": "mix_mc_023",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "question": "Von welcher Band stammt der 90er-Jahre-Hit 'Smells Like Teen Spirit'?",
-    "answers": [
-      "Green Day",
-      "Nirvana",
-      "Pearl Jam",
-      "Red Hot Chili Peppers"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Kurt Cobain und Nirvana leiteten damit Anfang der 90er die 'Grunge'-Welle ein."
-  },
-  {
-    "id": "mix_mc_024",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "question": "Wer sang den Titelsong 'My Heart Will Go On' zum Film 'Titanic'?",
-    "answers": [
-      "Whitney Houston",
-      "Céline Dion",
-      "Mariah Carey",
-      "Madonna"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Céline Dion landete mit der emotionalen Ballade einen weltweiten Nummer-1-Hit."
-  },
-  {
-    "id": "mix_mc_025",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "question": "Welche schwedische Band sang 'Mamma Mia', 'Dancing Queen' und 'Waterloo'?",
-    "answers": [
-      "Roxette",
-      "ABBA",
-      "Ace of Base",
-      "Boney M."
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "ABBA prägte die Popmusik der 1970er-Jahre wie kaum eine andere Gruppe."
-  },
-  {
-    "id": "mix_mc_026",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "question": "Welche deutsche Sängerin hatte 1983 einen riesigen Hit mit '99 Luftballons'?",
-    "answers": [
-      "Nena",
-      "Sarah Connor",
-      "Lena",
-      "Blümchen"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Nena feierte mit '99 Luftballons' sogar in den US-Billboard-Charts riesige Erfolge."
-  },
-  {
     "id": "mix_mc_027",
     "category": "musik_hits",
     "area": "songtexte",
@@ -2159,23 +1751,6 @@
     "explanation": "Das Lied von 1966 bekam sogar einen eigenen Zeichentrickfilm."
   },
   {
-    "id": "mix_mc_028",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "question": "Welcher Popstar singt in ihrem Hit 'Shake It Off'?",
-    "answers": [
-      "Katy Perry",
-      "Taylor Swift",
-      "Lady Gaga",
-      "Rihanna"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Taylor Swift stürmte 2014 mit 'Shake It Off' aus ihrem Album 1989 die weltweiten Charts."
-  },
-  {
     "id": "mix_mc_029",
     "category": "musik_hits",
     "area": "songtexte",
@@ -2191,23 +1766,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Zum Lied gibt es einen eigenen Tanz, der 1996 auf Partys rund um die Welt getanzt wurde."
-  },
-  {
-    "id": "mix_mc_030",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "question": "Welche Band aus Norwegen hatte 1985 mit 'Take On Me' einen Welthit?",
-    "answers": [
-      "Roxette",
-      "Europe",
-      "a-ha",
-      "Ace of Base"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Das Musikvideo mit gezeichneten Comic-Szenen gehört zu den berühmtesten aller Zeiten."
   },
   {
     "id": "mix_mc_031",
@@ -2616,23 +2174,6 @@
     ],
     "correct": 2,
     "explanation": "Maui prahlt darin mit all den Taten, die er für die Menschen vollbracht hat."
-  },
-  {
-    "id": "mh_neu_006",
-    "category": "musik_hits",
-    "area": "songtexte",
-    "subject": "wissen",
-    "difficulty": "mittel",
-    "points": 5,
-    "question": "Welcher deutsche Sänger hatte Hits mit 'Chöre' und '194 Länder'?",
-    "answers": [
-      "Max Giesinger",
-      "Tim Bendzko",
-      "Wincent Weiss",
-      "Mark Forster"
-    ],
-    "correct": 3,
-    "explanation": "Mark Forster war auch jahrelang Coach bei 'The Voice Kids'."
   },
   {
     "id": "mh_neu_007",

@@ -1,22 +1,5 @@
 [
   {
-    "id": "ber_mc_001",
-    "category": "beruehmtheiten",
-    "area": "musik",
-    "subject": "wissen",
-    "question": "Welcher Popstar wird weltweit als 'King of Pop' bezeichnet?",
-    "answers": [
-      "Michael Jackson",
-      "Freddie Mercury",
-      "Elvis Presley",
-      "Prince"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Michael Jackson erlangte mit Alben wie 'Thriller' und seinem Moonwalk Legendenstatus."
-  },
-  {
     "id": "ber_mc_002",
     "category": "beruehmtheiten",
     "area": "wissenschaft",
@@ -49,23 +32,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Johnny Depp prägte die Kultfigur des schusseligen Piratenkapitäns."
-  },
-  {
-    "id": "ber_mc_005",
-    "category": "beruehmtheiten",
-    "area": "geschichte",
-    "subject": "wissen",
-    "question": "Wer war der erste Mensch, der 1969 den Mond betrat?",
-    "answers": [
-      "Neil Armstrong",
-      "Buzz Aldrin",
-      "Michael Collins",
-      "Yuri Gagarin"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Neil Armstrong sprach dabei die berühmten Worte: 'Ein kleiner Schritt für einen Menschen...'"
   },
   {
     "id": "ber_mc_006",
@@ -340,23 +306,6 @@
     "explanation": "Darwin veröffentlichte 1859 sein Epoche machendes Werk 'Über die Entstehung der Arten'."
   },
   {
-    "id": "ber_mc_023",
-    "category": "beruehmtheiten",
-    "area": "musik",
-    "subject": "wissen",
-    "question": "Welche Sängerin hat Hits wie 'Rolling in the Deep' und 'Hello' gesungen?",
-    "answers": [
-      "Beyoncé",
-      "Adele",
-      "Rihanna",
-      "Taylor Swift"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Die britische Sängerin Adele ist für ihre gewaltige Soul-Stimme bekannt."
-  },
-  {
     "id": "ber_mc_024",
     "category": "beruehmtheiten",
     "area": "film",
@@ -474,23 +423,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Angela Merkel amtierte von 2005 bis 2021 als Bundeskanzlerin."
-  },
-  {
-    "id": "ber_mc_031",
-    "category": "beruehmtheiten",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Schauspieler spielt seit 2016 Spider-Man im Marvel-Kinouniversum?",
-    "answers": [
-      "Timothée Chalamet",
-      "Tom Holland",
-      "Andrew Garfield",
-      "Tobey Maguire"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Tom Holland trat 2016 in 'The First Avenger: Civil War' zum ersten Mal als Spider-Man auf."
   },
   {
     "id": "ber_mc_032",
@@ -663,23 +595,6 @@
     "explanation": "Stephen Hawking forschte trotz schwerer Lähmung maßgeblich an Schwarzen Löchern."
   },
   {
-    "id": "ber_mc_044",
-    "category": "beruehmtheiten",
-    "area": "musik",
-    "subject": "wissen",
-    "question": "Wer komponierte die Oper 'Die Zauberflöte'?",
-    "answers": [
-      "Wolfgang Amadeus Mozart",
-      "Ludwig van Beethoven",
-      "Franz Schubert",
-      "Richard Wagner"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Mozart schrieb die Zauberflöte im Jahr 1791 kurz vor seinem Tod."
-  },
-  {
     "id": "ber_mc_045",
     "category": "beruehmtheiten",
     "area": "unternehmer",
@@ -695,23 +610,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Jeff Bezos startete Amazon 1994 ursprünglich als reinen Online-Buchladen."
-  },
-  {
-    "id": "ber_mc_046",
-    "category": "beruehmtheiten",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Regisseur drehte 'E.T.', 'Jurassic Park' und 'Der weiße Hai'?",
-    "answers": [
-      "Steven Spielberg",
-      "Tim Burton",
-      "George Lucas",
-      "James Cameron"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Steven Spielberg ist einer der erfolgreichsten Regisseure der Filmgeschichte und gewann drei Oscars."
   },
   {
     "id": "ber_mc_047",
@@ -765,23 +663,6 @@
     "explanation": "Jimi Hendrix revolutionierte das Spiel auf der E-Gitarre."
   },
   {
-    "id": "ber_mc_050",
-    "category": "beruehmtheiten",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welche britische Schauspielerin spielte die Rolle der Hermine Granger in den Harry-Potter-Filmen?",
-    "answers": [
-      "Keira Knightley",
-      "Emma Stone",
-      "Saoirse Ronan",
-      "Emma Watson"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Emma Watson verkörperte die schlaue Hexe Hermine über acht Filme hinweg."
-  },
-  {
     "id": "ber_mc_051",
     "category": "beruehmtheiten",
     "area": "literatur",
@@ -814,23 +695,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Kleopatra war die letzte Königin des ägyptischen Ptolemäerreiches."
-  },
-  {
-    "id": "ber_mc_053",
-    "category": "beruehmtheiten",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Schauspieler spielt den jungen Willy Wonka im Film 'Wonka' (2023)?",
-    "answers": [
-      "Leonardo DiCaprio",
-      "Timothée Chalamet",
-      "Gene Wilder",
-      "Johnny Depp"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Vor ihm spielten Gene Wilder (1971) und Johnny Depp (2005) den Schokoladenfabrikanten."
   },
   {
     "id": "ber_mc_055",
@@ -899,40 +763,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Martin Luther leitete damit die christliche Reformation ein."
-  },
-  {
-    "id": "ber_mc_059",
-    "category": "beruehmtheiten",
-    "area": "musik",
-    "subject": "wissen",
-    "question": "Wie heißt der weltbekannte südkoreanische Rapper des Hits 'Gangnam Style'?",
-    "answers": [
-      "PSY",
-      "G-Dragon",
-      "BTS",
-      "Rain"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "PSY knackte 2012 als Erster die Milliarde Aufrufe auf YouTube."
-  },
-  {
-    "id": "ber_mc_060",
-    "category": "beruehmtheiten",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Regisseur schuf das Science-Fiction-Epos 'Inception' und 'Interstellar'?",
-    "answers": [
-      "Denis Villeneuve",
-      "James Cameron",
-      "Ridley Scott",
-      "Christopher Nolan"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Christopher Nolan ist bekannt für visuell beeindruckende Blockbuster."
   },
   {
     "id": "ber_mc_061",
@@ -1103,23 +933,6 @@
     "difficulty": "schwer",
     "points": 15,
     "explanation": "Die sowjetische Kosmonautin umkreiste die Erde 48 Mal an Bord von Wostok 6."
-  },
-  {
-    "id": "ber_mc_072",
-    "category": "beruehmtheiten",
-    "area": "film",
-    "subject": "wissen",
-    "question": "Welcher Schauspieler wurde als 'Wolverine' in den X-Men-Filmen bekannt?",
-    "answers": [
-      "Ryan Reynolds",
-      "Hugh Jackman",
-      "Liev Schreiber",
-      "Chris Pratt"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Der australische Star Hugh Jackman verkörperte Wolverine über zwei Jahrzehnte."
   },
   {
     "id": "ber_mc_073",

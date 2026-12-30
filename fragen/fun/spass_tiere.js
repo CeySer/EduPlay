@@ -1,4 +1,4 @@
-// Fun · spass_tiere (139 Fragen)
+// Fun · spass_tiere (101 Fragen)
 const SPASS_TIERE_QUESTIONS = [
   {
     "id": "q_ti_001",
@@ -16,40 +16,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🐋 Der Blauwal kann bis zu 30 Meter lang und über 150 Tonnen schwer werden."
-  },
-  {
-    "id": "q_ti_002",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Landtier erreicht auf kurzen Strecken die höchste Laufgeschwindigkeit (bis zu 110 km/h)?",
-    "answers": [
-      "Löwe",
-      "Gepard",
-      "Gabelbock",
-      "Strauß"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐆 Der Gepard beschleunigt in wenigen Sekunden auf über 100 km/h."
-  },
-  {
-    "id": "q_ti_004",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Vogel ist bekannt dafür, rückwärts und auf der Stelle fliegen zu können?",
-    "answers": [
-      "Eisvogel",
-      "Mauersegler",
-      "Schwalbe",
-      "Kolibri"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐦 Kolibris schlagen bis zu 80 Mal pro Sekunde mit den Flügeln und beherrschen Schwirrflug."
   },
   {
     "id": "q_ti_005",
@@ -101,23 +67,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🦒 Trotz des enorm langen Halses hat eine Giraffe genau wie der Mensch nur 7 Halswirbel."
-  },
-  {
-    "id": "q_ti_008",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welche Vogelart legt im Verhältnis zu ihrer Körpergröße die größten Eier?",
-    "answers": [
-      "Strauß",
-      "Pinguin",
-      "Eulenvogel",
-      "Kiwi"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🇳🇿 Das Ei des neuseeländischen Kiwis nimmt fast 20 % des Körpervolumens des Weibchens ein."
   },
   {
     "id": "q_ti_009",
@@ -205,23 +154,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🐬 Der Orca gehört zur Familie der Delphine (Delphinidae)."
   },
   {
-    "id": "q_ti_014",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Tier schläft von allen Säugetieren pro Tag am längsten (bis zu 22 Stunden)?",
-    "answers": [
-      "Schläfrige Hauskatze",
-      "Faultier / Koala",
-      "Junger Löwe",
-      "Winterschlaf-Igel"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦥 Faultiere und Koalas verbringen fast den gesamten Tag schlafend oder ruhend."
-  },
-  {
     "id": "q_ti_015",
     "category": "spass_tiere",
     "area": "spass",
@@ -290,23 +222,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🕷️ Spinnentiere besitzen exakt 8 Beine, während Insekten 6 Beine haben."
   },
   {
-    "id": "q_ti_019",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Säugetier hat den stärksten Kieferschlag im Verhältnis zur Körpergröße?",
-    "answers": [
-      "Sibirischer Tiger",
-      "Amerikanischer Grizzly",
-      "Hyäne / Flusspferd",
-      "Grauer Timberwolf"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🦛 Das Flusspferd und die Tüpfelhyäne besitzen gewaltige Kieferkräfte (Knochenbrechen)."
-  },
-  {
     "id": "q_ti_020",
     "category": "spass_tiere",
     "area": "spass",
@@ -322,23 +237,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🦆 Das australische Schnabeltier legt Eier, säugt seine Jungen aber dennoch mit Milch."
-  },
-  {
-    "id": "q_ti_021",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Vogel kann seine Augen nicht bewegen, dafür aber den Kopf um bis zu 270 Grad drehen?",
-    "answers": [
-      "Eule",
-      "Falke",
-      "Adler",
-      "Specht"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦉 Eulen besitzen starr nach vorne gerichtete Röhrenaugen und extrem bewegliche Halswirbel."
   },
   {
     "id": "q_ti_022",
@@ -545,23 +443,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🦅 Der Bald Eagle ist seit 1782 das Wappentier der USA."
   },
   {
-    "id": "q_ti_034",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Insekt durchläuft die Metamorphose von der Raupe über die Puppe zum geflügelten Tier?",
-    "answers": [
-      "Heuschrecke",
-      "Schmetterling",
-      "Wanze",
-      "Silberfischchen"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦋 Die Umwandlung von der Raupe zum Schmetterling heißt vollständige Metamorphose."
-  },
-  {
     "id": "q_ti_035",
     "category": "spass_tiere",
     "area": "spass",
@@ -594,23 +475,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🦍 Männliche Silberrücken-Gorillas können bis zu 200 kg wiegen."
-  },
-  {
-    "id": "q_ti_037",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welche Vogelart kann im Flug schlafen und monatelang ununterbrochen in der Luft bleiben?",
-    "answers": [
-      "Mauersegler",
-      "Rauchschwalbe",
-      "Wanderalbatros",
-      "Weißstorch"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🐦 Mauersegler verbringen bis zu 10 Monate am Stück fliegend in der Luft."
   },
   {
     "id": "q_ti_038",
@@ -662,23 +526,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🐋 Buckelwale wandern jährlich von den sommerlichen Futtergründen zu den Tropen zur Fortpflanzung."
-  },
-  {
-    "id": "q_ti_041",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Säugetier hat eine stachelige Rüstung und rollt sich bei Gefahr zur Kugel zusammen?",
-    "answers": [
-      "Igel",
-      "Stachelschwein",
-      "Gürteltier",
-      "Ameisenigel"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦔 Ein ausgewachsener Igel besitzt rund 5.000 bis 8.000 Stacheln."
   },
   {
     "id": "q_ti_042",
@@ -749,23 +596,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🦁 Löwen leben und jagen in Rudeln aus verwandten Weibchen und dominanten Männchen."
   },
   {
-    "id": "q_ti_046",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Vogel nutzt Steine als Werkzeuge, um Straußeneier zu knacken?",
-    "answers": [
-      "Kolkrabe (Vogel)",
-      "Schmutzgeier",
-      "Nebelkrähe",
-      "Kormoran-Art"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🦅 Schmutzgeier lassen Steine gezielt aus dem Schnabel auf dicke Eierschalen fallen."
-  },
-  {
     "id": "q_ti_047",
     "category": "spass_tiere",
     "area": "spass",
@@ -834,23 +664,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🦇 Fledermäuse stoßen hochfrequente Töne aus und hören deren Echo ab."
   },
   {
-    "id": "q_ti_051",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches ist das schwerste Landsäugetier der Erde?",
-    "answers": [
-      "Nilpferd",
-      "Elefant",
-      "Grizzlybär",
-      "Breitmaulnashorn"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐘 Ein Afrikanischer Elefantenbulle kann bis zu 6 Tonnen wiegen."
-  },
-  {
     "id": "q_ti_052",
     "category": "spass_tiere",
     "area": "spass",
@@ -866,23 +679,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🐦 Die Nachtigall singt sowohl am Tag als auch tief in der Nacht."
-  },
-  {
-    "id": "q_ti_053",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Was verliert ein Hirsch jedes Jahr nach der Paarungszeit und wächst neu nach?",
-    "answers": [
-      "Geweih",
-      "Hörner",
-      "Hufe",
-      "Zähne"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦌 Hirschgeweihe bestehen aus Knochensubstanz und werden jährlich abgeworfen."
   },
   {
     "id": "q_ti_054",
@@ -953,23 +749,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🦫 Der Biber nutzt seine schuppige Kelle als lautstarkes Warnsignal."
   },
   {
-    "id": "q_ti_058",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welche Spinne ist die größte Vogelspinnenart der Welt?",
-    "answers": [
-      "Rote Schwarze Witwe",
-      "Goliath-Vogelspinne",
-      "Chilenische Tarantel",
-      "Europäische Kreuzspinne"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🕷️ Die Theraphosa blondi hat eine Beinspannweite von bis zu 30 cm."
-  },
-  {
     "id": "q_ti_059",
     "category": "spass_tiere",
     "area": "spass",
@@ -985,40 +764,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🦔 Pangoline rollen sich bei Gefahr zu einer unknackbaren Schuppenkugel zusammen."
-  },
-  {
-    "id": "q_ti_060",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Wie nennt man ein weibliches Rind, das noch kein Kalb geboren hat?",
-    "answers": [
-      "Milchkuh (Rind)",
-      "Kastrierter Ochse",
-      "Zuchtbulle",
-      "Färse / Kalbin"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🐄 Eine weibliche Kuh wird vor der ersten Kalbung als Färse bezeichnet."
-  },
-  {
-    "id": "q_ti_061",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Tier gilt als der kleinste Vogel der Welt?",
-    "answers": [
-      "Bienenelfe (Hummelkolibri)",
-      "Zaunkönig (Kleinvogel)",
-      "Sommergoldhähnchen (Vogel)",
-      "Andenkolibri (Kolibriart)"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🐦 Die Bienenelfe auf Kuba wird nur etwa 5 bis 6 cm groß und wiegt 2 Gram."
   },
   {
     "id": "q_ti_062",
@@ -1038,40 +783,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🦘 Der kräftige Schwanz dient Kängurus als Stütze und beim Springen zum Ausgleich."
   },
   {
-    "id": "q_ti_063",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welche Giftschlange Australiens gilt als die giftigste Landschlange der Welt?",
-    "answers": [
-      "Schwarze Mamba",
-      "Königskobra",
-      "Inlandtaipan",
-      "Taipan"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🐍 Ein einziger Biss des Inlandtaipans enthält genug Gift für über 100 Menschen."
-  },
-  {
-    "id": "q_ti_064",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Wie nennt man die Behausung einer Wildbiene oder Wespe aus Erdmaterial?",
-    "answers": [
-      "Alter Bienenstock",
-      "Hölzerne Klotzbeute",
-      "Sechseckige Wabe",
-      "Nest / Erdnest"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐝 Viele Wildbienenarten nisten im Erdboden."
-  },
-  {
     "id": "q_ti_065",
     "category": "spass_tiere",
     "area": "spass",
@@ -1087,23 +798,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🪼 Quallen bestehen zu 98 % aus Wasser und besitzen lediglich ein einfaches Nervennetz."
-  },
-  {
-    "id": "q_ti_066",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Süßwasserfisch hat keine Schuppen und fühlt sich glatt und schleimig an?",
-    "answers": [
-      "Junger Hecht",
-      "Aal / Wels",
-      "Großer Karpfen",
-      "Zanderfisch"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🐟 Aale und Welse besitzen eine dicke, schuppenlose Haut mit Schleimschicht."
   },
   {
     "id": "q_ti_067",
@@ -1123,57 +817,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🇦🇺 Känguru und Emu zieren das australische Wappen, weil beide Tiere schwer rückwärts gehen können."
   },
   {
-    "id": "q_ti_068",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Wie lautet die wissenschaftliche Bezeichnung für Wechselwarme Tiere (Reptilien, Amphibien)?",
-    "answers": [
-      "Ektotherm",
-      "Homoiotherm",
-      "Endotherm",
-      "Isotherm"
-    ],
-    "correct": 0,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🦎 Ektotherme Tiere passen ihre Körpertemperatur der Umgebung an."
-  },
-  {
-    "id": "q_ti_069",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Raubtier hat das dichteste Fell im Tierreich (bis zu 150.000 Haare pro cm²)?",
-    "answers": [
-      "Seeotter",
-      "Eisbär",
-      "Chinchilla",
-      "Polarfuchs"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🦦 Das extrem dichte Fell des Seeotters isoliert gegen eiskaltes Meerwasser."
-  },
-  {
-    "id": "q_ti_070",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Wie nennt man die Leuchtorgane von Glühwürmchen?",
-    "answers": [
-      "Fluoreszenz",
-      "Biolumineszenz",
-      "Phosphoreszenz",
-      "Infrarotstrahlung"
-    ],
-    "correct": 1,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🪲 Durch eine chemische Reaktion mit Luciferin erzeugen Glühwürmchen kaltes Licht."
-  },
-  {
     "id": "q_ti_071",
     "category": "spass_tiere",
     "area": "spass",
@@ -1189,23 +832,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🐱 Die Europäische Wildkatze sieht einer Hauskatze ähnlich, ist aber kräftiger und scheuer."
-  },
-  {
-    "id": "q_ti_072",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Vogel baut gigantische Lauben und verziert sie mit blauen Gegenständen, um Weibchen anzulocken?",
-    "answers": [
-      "Großer Paradiesvogel",
-      "Bunter Webervogel",
-      "Bunter Buntspecht",
-      "Seidenlaubenvogel"
-    ],
-    "correct": 3,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🐦 Männliche Laubenvögel sammeln blaue Plastikdeckel, Beeren und Blüten als Deko."
   },
   {
     "id": "q_ti_073",
@@ -1412,23 +1038,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🐶 Der Mops wurde im alten Kaiserreich China gezüchtet und kam im 16. Jh. nach Europa."
   },
   {
-    "id": "q_ti_085",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Wie nennt man den Flug-Körperschall von Stechmücken, der durch schnellen Flügelschlag entsteht?",
-    "answers": [
-      "Summen",
-      "Zischen",
-      "Zirpen",
-      "Brummen"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦟 Mücken schlagen bis zu 600 Mal pro Sekunde mit den Flügeln."
-  },
-  {
     "id": "q_ti_086",
     "category": "spass_tiere",
     "area": "spass",
@@ -1444,23 +1053,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🌊 Wanderalbatrosse gleiten stundenlang sturmfest über den Ozean."
-  },
-  {
-    "id": "q_ti_087",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches afrikanische Säugetier tötet statistisch gesehen die meisten Menschen pro Jahr?",
-    "answers": [
-      "Afrikanischer Löwe",
-      "Gefleckter Leopard",
-      "Flusspferd (Nilpferd)",
-      "Nilkrokodil (großes Reptil)"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🦛 Flusspferde verteidigen ihr Revier extrem aggressiv und sind sehr schnell."
   },
   {
     "id": "q_ti_088",
@@ -1495,23 +1087,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🦈 Haischuppen sind winzige Hautzähne (Dermaldentikel)."
-  },
-  {
-    "id": "q_ti_090",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Krustentier wirft bei Gefahr seine Schere ab, die später nachwachsen kann?",
-    "answers": [
-      "Kleine Garnele",
-      "Krabbe / Hummer",
-      "Stachliger Seeigel",
-      "Fünfarmiger Seestern"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦀 Die Selbstamputation (Autotomie) rettet Krebse vor Raubfeinden."
   },
   {
     "id": "q_ti_091",
@@ -1565,23 +1140,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🦡 Dachsbaue werden über Generationen hinweg ausgebaut."
   },
   {
-    "id": "q_ti_094",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches heimische Insekt erzeugt Töne, indem es seine Hinterbeine an den Vorderflügeln reibt?",
-    "answers": [
-      "Bunter Marienkäfer",
-      "Feldheuschrecke / Grille",
-      "Große Blaue Prachtlibelle",
-      "Große Blaue Libelle"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦗 Das Zirpen der Heuschrecken dient der Revierabgrenzung und Partnersuche."
-  },
-  {
     "id": "q_ti_095",
     "category": "spass_tiere",
     "area": "spass",
@@ -1599,23 +1157,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🐟 Lachse sind wandernde Fische (Anadromie) mit extrem starkem Geruchssinn."
   },
   {
-    "id": "q_ti_096",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Tier ist das kleinste Säugetier der Welt (gemessen am Gewicht von ca. 2 Gramm)?",
-    "answers": [
-      "Eurasische Zwergmaus",
-      "Etruskerspitzmaus",
-      "Gartenspitzmaus",
-      "Sibirischer Zwerghamster"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🐭 Die Etruskerspitzmaus wiegt unter 2 Gramm. Ihr Herz schlägt bis zu 1.500-mal pro Minute."
-  },
-  {
     "id": "q_ti_097",
     "category": "spass_tiere",
     "area": "spass",
@@ -1631,57 +1172,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🐝 Die Königin legt bis zu 2.000 Eier am Tag."
-  },
-  {
-    "id": "q_ti_098",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Bär lebt im tropischen Regenwald Südostasiens und hat einen hellen Fleck auf der Brust?",
-    "answers": [
-      "Südamerikanischer Brillenbär",
-      "Malaienbär (Sonnenbär)",
-      "Großer Panda (Bambusbär)",
-      "Nordamerikanischer Grizzly"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🐻 Der Malaienbär ist die kleinste Bärenart der Welt."
-  },
-  {
-    "id": "q_ti_099",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welche Wüstenechse spritzt bei Bedrohung Blut aus den Augenwinkeln?",
-    "answers": [
-      "Komodowaran",
-      "Dornteufel",
-      "Krötenechse",
-      "Gila-Krustenechse"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🦎 Die Krötenechse verwirrt Fressfeinde durch einen gezielten Blutstrahl aus den Augen."
-  },
-  {
-    "id": "q_ti_100",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Raubvogel besitzt ein extrem scharfes Sehvermögen und jagt Mäuse aus großer Höhe?",
-    "answers": [
-      "Stadttaube",
-      "Kleiner Haussperling",
-      "Schwarze Amsel",
-      "Mäusebussard / Turmfalke"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🦅 Greifvögel sehen Beute aus mehreren Hundert Metern Entfernung gestochen scharf."
   },
   {
     "id": "q_ti_101",
@@ -1716,40 +1206,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "leicht",
     "points": 10,
     "explanation": "🐸 Die Umwandlung umfasst den Verlust des Schwanzes und die Ausbildung von Beinen."
-  },
-  {
-    "id": "q_ti_103",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Hai betäubt Fische mit seiner langen, peitschenartigen Schwanzflosse?",
-    "answers": [
-      "Hammerhai",
-      "Schwertfisch",
-      "Fuchshai",
-      "Sägefisch"
-    ],
-    "correct": 2,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🦈 Der Fuchshai nutzt seine peitschenartige Schwanzflosse zur Jagd."
-  },
-  {
-    "id": "q_ti_104",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Aus welchem Grund rollen sich Gürteltiere bei Gefahr nicht immer zur Kugel?",
-    "answers": [
-      "Gürteltiere besitzen generell nur eine sehr dünne Panzerung",
-      "Sie flüchten lieber schnell in ihren unterirdischen Bau",
-      "Sie graben sich bei Gefahr sofort tief in den Boden ein",
-      "Nur das Drei-Binden-Gürteltier kann sich komplett einrollen"
-    ],
-    "correct": 3,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🦔 Fast alle Gürteltierarten drücken sich flach auf den Boden; nur das Kugelgürteltier rollt sich komplett zu."
   },
   {
     "id": "q_ti_105",
@@ -1854,23 +1310,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "💤 Der Siebenschläfer verschläft von Oktober bis Mai den Großteil des Jahres."
   },
   {
-    "id": "q_ti_111",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Mit welchem Tier teilt der Mensch rund 98 Prozent seines Erbguts?",
-    "answers": [
-      "Schimpanse",
-      "Hund",
-      "Elefant",
-      "Pferd"
-    ],
-    "correct": 0,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Schimpansen und Bonobos sind unsere nächsten Verwandten im Tierreich."
-  },
-  {
     "id": "q_ti_112",
     "category": "spass_tiere",
     "area": "spass",
@@ -1922,40 +1361,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🐛 Im Kokon vollzieht sich die Verwandlung."
   },
   {
-    "id": "q_ti_115",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welcher Vogel nutzt Erschütterungen im Boden, um Regenwürmer anzulocken?",
-    "answers": [
-      "Bunter Buntspecht",
-      "Nächtliche Waldohreule",
-      "Amsel / Silbermöwe",
-      "Schnelle Rauchschwalbe"
-    ],
-    "correct": 2,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🐦 Möwen 'trampeln' auf Rasenflächen, um Regengeräusche zu simulieren."
-  },
-  {
-    "id": "q_ti_116",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Säugetier bildet riesige Unterwasser-Labyrinthgänge im Schlamm von Teichen?",
-    "answers": [
-      "Europäischer Fischotter",
-      "Südamerikanische Nutria",
-      "Kleine Wassermaus",
-      "Bisamratte / Biber"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "🦫 Bisamratten und Biber verändern Wasserlandschaften prägend."
-  },
-  {
     "id": "q_ti_117",
     "category": "spass_tiere",
     "area": "spass",
@@ -1973,23 +1378,6 @@ const SPASS_TIERE_QUESTIONS = [
     "explanation": "🐋 Buckelwal-Gesänge können sich über hunderte Kilometer im Ozean ausbreiten."
   },
   {
-    "id": "q_ti_118",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Insekt hat die höchste Lebenserwartung unter allen Insekten (Königinnen bis zu 30 Jahre)?",
-    "answers": [
-      "Ameisenarbeiterin",
-      "Termitenkönigin",
-      "Bienenkönigin",
-      "Maikäfer"
-    ],
-    "correct": 1,
-    "difficulty": "schwer",
-    "points": 10,
-    "explanation": "🐜 Termitenköniginnen können mehrere Jahrzehnte alt werden."
-  },
-  {
     "id": "q_ti_119",
     "category": "spass_tiere",
     "area": "spass",
@@ -2005,23 +1393,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "🦩 Über die unbefiederten Beine geht viel Wärme verloren; ein eingezogenes Bein spart Energie."
-  },
-  {
-    "id": "q_ti_120",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Raubtier hat ein geflecktes Fell, das als Tarnung im Licht- und Schattenspiel des Dschungels dient?",
-    "answers": [
-      "Afrikanischer Löwe",
-      "Schneller Gepard",
-      "Amerikanischer Puma",
-      "Leopard / Jaguar"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "🐆 Die Fleckenmuster (Rosetten) bieten hervorragende Tarnung auf Bäumen."
   },
   {
     "id": "q1412",
@@ -2056,23 +1427,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Der Blauwal ist das größte Tier, das je auf der Erde gelebt hat."
-  },
-  {
-    "id": "q1414",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Welches Tier hat den stärksten Biss?",
-    "answers": [
-      "Afrikalöwe",
-      "Grauer Wolf",
-      "Braunbär",
-      "Krokodil"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Das Salzwasserkrokodil erreicht die höchste gemessene Beißkraft."
   },
   {
     "id": "q1415",
@@ -2294,23 +1648,6 @@ const SPASS_TIERE_QUESTIONS = [
     "difficulty": "mittel",
     "points": 10,
     "explanation": "Ein Straußenei wiegt etwa 1,5 Kilogramm – so viel wie rund 24 Hühnereier."
-  },
-  {
-    "id": "q1146",
-    "category": "spass_tiere",
-    "area": "spass",
-    "subject": "tiere",
-    "question": "Wie viele 'Herzen' hat ein Regenwurm?",
-    "answers": [
-      "Keins",
-      "Eins",
-      "20 Paar",
-      "5 Paar"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Fünf Paar muskulöse Gefäßbögen pumpen sein Blut – deshalb sagt man, der Regenwurm habe zehn Herzen."
   },
   {
     "id": "q1147",

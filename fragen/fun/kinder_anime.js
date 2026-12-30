@@ -511,23 +511,6 @@ const KINDER_ANIME_QUESTIONS = [
     "explanation": "Adrien wird mithilfe von Plagg zum Helden Cat Noir."
   },
   {
-    "id": "k_ani_031",
-    "category": "kinder_anime_cartoons",
-    "area": "spass",
-    "subject": "kinder",
-    "question": "Wie heißt der zehnjährige Junge und Anführer der Paw Patrol?",
-    "answers": [
-      "Rocky",
-      "Chase",
-      "Ryder",
-      "Marshall"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Ryder leitet die Einsätze der Fellfreunde an."
-  },
-  {
     "id": "k_ani_032",
     "category": "kinder_anime_cartoons",
     "area": "spass",

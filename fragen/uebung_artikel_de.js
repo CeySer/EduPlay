@@ -488,24 +488,6 @@ const ARTIKEL_DE_QUESTIONS = [
     "explanation": "Es heißt: der Saft."
   },
   {
-    "id": "art1_028",
-    "category": "k1_deutsch_artikel",
-    "area": "schule",
-    "grade": 1,
-    "subject": "deutsch",
-    "topic": "artikel",
-    "question": "Welcher Artikel passt? ___ Schule",
-    "answers": [
-      "der",
-      "die",
-      "das"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Es heißt: die Schule."
-  },
-  {
     "id": "art1_029",
     "category": "k1_deutsch_artikel",
     "area": "schule",

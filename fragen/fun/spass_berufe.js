@@ -205,23 +205,6 @@ const SPASS_BERUFE_QUESTIONS = [
     "explanation": "Im Frühling ist am meisten zu tun."
   },
   {
-    "id": "ber2_013",
-    "category": "spass_berufe",
-    "area": "spass",
-    "subject": "berufe",
-    "question": "Wer leitet ein Fußballspiel mit Pfeife und Karten?",
-    "answers": [
-      "Schiedsrichter",
-      "Kapitän",
-      "Cheftrainer",
-      "Stadionsprecher"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Er hat bei jeder Entscheidung das letzte Wort auf dem Platz."
-  },
-  {
     "id": "ber2_014",
     "category": "spass_berufe",
     "area": "spass",

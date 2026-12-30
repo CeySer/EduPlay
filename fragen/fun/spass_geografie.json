@@ -68,23 +68,6 @@
     "explanation": "Der Ausbruch des Vesuvs konservierte die Stadt unter meterhohen Ascheschichten."
   },
   {
-    "id": "geo_mc_007",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Wie heißt die Hauptstadt von Japan?",
-    "answers": [
-      "Kyoto",
-      "Osaka",
-      "Tokio",
-      "Hiroshima"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Tokio ist die Hauptstadt und das wirtschaftliche Zentrum Japans."
-  },
-  {
     "id": "geo_mc_008",
     "category": "geografie_geschichte",
     "area": "geschichte",
@@ -185,23 +168,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Gutenbergs Buchdruck ermöglichte die Massenproduktion von Schriften und Wissen."
-  },
-  {
-    "id": "geo_mc_015",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Wie heißt die Hauptstadt von Kanada?",
-    "answers": [
-      "Toronto",
-      "Vancouver",
-      "Montreal",
-      "Ottawa"
-    ],
-    "correct": 3,
-    "difficulty": "mittel",
-    "points": 10,
-    "explanation": "Ottawa liegt in der Provinz Ontario und ist die offizielle Bundeshauptstadt."
   },
   {
     "id": "geo_mc_016",
@@ -357,23 +323,6 @@
     "explanation": "Der Atlantik ist der zweitgrößte Ozean. Mit dem Flugzeug dauert die Überquerung etwa acht Stunden."
   },
   {
-    "id": "geo_ext_033",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Welcher Ozean ist der größte?",
-    "answers": [
-      "Pazifik",
-      "Atlantik",
-      "Indischer Ozean",
-      "Südlicher Ozean"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Der Pazifik bedeckt allein etwa ein Drittel der Erdoberfläche – mehr als alle Landflächen zusammen."
-  },
-  {
     "id": "geo_ext_035",
     "category": "geografie_geschichte",
     "area": "geografie",
@@ -389,23 +338,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Brasilien ist das größte Land Südamerikas und das einzige dort, in dem Portugiesisch gesprochen wird."
-  },
-  {
-    "id": "geo_ext_037",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Welches Land hat die Form eines Stiefels?",
-    "answers": [
-      "Italien",
-      "Griechenland",
-      "Spanien",
-      "Portugal"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Der Stiefel tritt gewissermaßen nach Sizilien. Die Insel liegt genau an der Spitze."
   },
   {
     "id": "geo_ext_038",
@@ -629,23 +561,6 @@
     "explanation": "Der bekannteste ist Tutanchamun – sein Grab wurde 1922 fast unberührt mit goldener Totenmaske gefunden."
   },
   {
-    "id": "geo_ext_058",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Wo stehen die Pyramiden von Gizeh?",
-    "answers": [
-      "Ägypten",
-      "Mexiko",
-      "Peru",
-      "Sudan"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Die drei großen Pyramiden entstanden vor rund 4.500 Jahren am Westrand von Kairo."
-  },
-  {
     "id": "geo_ext_059",
     "category": "geografie_geschichte",
     "area": "geografie",
@@ -712,23 +627,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Er krönte sich 1804 selbst und wurde nach der Niederlage bei Waterloo 1815 nach St. Helena verbannt."
-  },
-  {
-    "id": "geo_ext_063",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "In welchem Land liegt die Stadt Istanbul?",
-    "answers": [
-      "Türkei",
-      "Griechenland",
-      "Bulgarien",
-      "Syrien"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Istanbul ist die größte Stadt der Türkei – Hauptstadt ist aber Ankara."
   },
   {
     "id": "geo_ext_064",
@@ -833,23 +731,6 @@
     "explanation": "Der Turm wurde 1889 zur Weltausstellung gebaut und sollte eigentlich nach 20 Jahren wieder abgerissen werden."
   },
   {
-    "id": "geo_ext_071",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Welche Stadt ist für Big Ben bekannt?",
-    "answers": [
-      "London",
-      "Paris",
-      "Dublin",
-      "Edinburgh"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Big Ben ist streng genommen die Glocke im Turm des britischen Parlaments, nicht der Turm selbst."
-  },
-  {
     "id": "geo_ext_072",
     "category": "geografie_geschichte",
     "area": "geografie",
@@ -935,23 +816,6 @@
     "explanation": "Bis 1990 waren es elf, dann kamen fünf neue Länder aus der DDR dazu."
   },
   {
-    "id": "geo_ext_078",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Welcher Fluss fließt durch Köln?",
-    "answers": [
-      "Rhein",
-      "Elbe",
-      "Donau",
-      "Main"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Der Rhein ist mit rund 1.230 Kilometern der wichtigste Verkehrsfluss Europas."
-  },
-  {
     "id": "geo_ext_079",
     "category": "geografie_geschichte",
     "area": "geografie",
@@ -1003,23 +867,6 @@
     "explanation": "Mit 2.962 Metern ist sie Deutschlands höchster Berg. Der Gipfel liegt genau auf der Grenze zu Österreich."
   },
   {
-    "id": "geo_ext_082",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Welches Land liegt nördlich von Deutschland?",
-    "answers": [
-      "Dänemark",
-      "Niederlande",
-      "Polen",
-      "Schweden"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Dänemark ist der einzige Landnachbar im Norden – die Grenze ist nur rund 68 Kilometer lang."
-  },
-  {
     "id": "geo_ext_083",
     "category": "geografie_geschichte",
     "area": "geografie",
@@ -1069,57 +916,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Die Nordsee liegt im Westen, die Ostsee im Osten. Verbunden sind beide durch den Nord-Ostsee-Kanal."
-  },
-  {
-    "id": "geo_ext_096",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Welche Stadt ist die Hauptstadt der Ukraine?",
-    "answers": [
-      "Kiew",
-      "Lwiw",
-      "Odessa",
-      "Charkiw"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Kiew liegt am Fluss Dnepr und ist eine der ältesten Städte Osteuropas."
-  },
-  {
-    "id": "geo_ext_097",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "Welche Stadt ist die Hauptstadt von Russland?",
-    "answers": [
-      "Moskau",
-      "Sankt Petersburg",
-      "Nowosibirsk",
-      "Kasan"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Moskau hat über zwölf Millionen Einwohner. Im Zentrum liegen Kreml und Roter Platz."
-  },
-  {
-    "id": "geo_ext_103",
-    "category": "geografie_geschichte",
-    "area": "geografie",
-    "subject": "wissen",
-    "question": "In welchem Land liegt der größte Teil des Amazonas-Regenwaldes?",
-    "answers": [
-      "Brasilien",
-      "Peru",
-      "Kolumbien",
-      "Venezuela"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Rund 60 Prozent des Regenwaldes liegen in Brasilien, der Rest verteilt sich auf acht weitere Länder."
   },
   {
     "id": "geo_ext_104",

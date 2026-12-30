@@ -1,4 +1,4 @@
-// Fun · spass_nice_to_know (131 Fragen)
+// Fun · spass_nice_to_know (130 Fragen)
 const SPASS_NICE_TO_KNOW_QUESTIONS = [
   {
     "id": "sch_ntk_001",
@@ -936,23 +936,6 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
     "explanation": "Deutschland gehört zu den Spitzenreitern: Pro Kopf werden jährlich etwa 9,0 bis 9,2 kg Schokolade nascht."
   },
   {
-    "id": "sch_ntk_056",
-    "category": "schaetzen_nice_to_know",
-    "area": "spass",
-    "subject": "schaetzen",
-    "question": "Wie viele Spielfelder befinden sich auf einem klassischen Schachbrett?",
-    "answers": [
-      "32 Felder",
-      "56 Felder",
-      "48 Felder",
-      "64 Felder"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Das quadratische Brett besteht aus 8 × 8 Feldern, was genau 64 abwechselnd helle und dunkle Felder ergibt."
-  },
-  {
     "id": "sch_ntk_057",
     "category": "schaetzen_nice_to_know",
     "area": "spass",
@@ -1702,7 +1685,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1335",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie viele Geschmacksrichtungen kann die Zunge unterscheiden?",
@@ -1719,7 +1702,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0961",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum ist der Himmel blau?",
@@ -1736,7 +1719,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0962",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie viele Herzschläge hat ein Mensch etwa pro Tag?",
@@ -1753,7 +1736,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0963",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wann ist ein Mensch etwas größer – morgens oder abends?",
@@ -1770,7 +1753,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0964",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie viele Zellen hat der menschliche Körper ungefähr?",
@@ -1787,7 +1770,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0965",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum gähnen Menschen ansteckend?",
@@ -1804,7 +1787,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0966",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Warum friert warmes Wasser manchmal schneller als kaltes? (Mpemba-Effekt)",
@@ -1821,7 +1804,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0967",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Wie viele Bienen braucht man für ein Glas Honig (500 g)?",
@@ -1838,7 +1821,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0968",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum hört man im Weltall keine Geräusche?",
@@ -1855,7 +1838,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0969",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Warum haben Seekühe manchmal Algen auf der Haut?",
@@ -1872,7 +1855,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0970",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie entsteht ein Regenbogen?",
@@ -1889,7 +1872,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0971",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum bekommen wir Gänsehaut?",
@@ -1906,7 +1889,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0972",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Was ist der größte Baum der Welt (Volumen)?",
@@ -1923,7 +1906,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0973",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Welches Tier hat das schwerste Gehirn?",
@@ -1940,7 +1923,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0974",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Was trifft man eigentlich, wenn man sich den 'Musikantenknochen' stößt?",
@@ -1957,7 +1940,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0975",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Was ist das häufigste Element in der Erdkruste?",
@@ -1974,7 +1957,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0977",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Welches Gewürz war früher wertvoller als Gold?",
@@ -1991,7 +1974,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0978",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie heißt der Farbstoff, der unsere Haut in der Sonne bräunt?",
@@ -2008,7 +1991,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0979",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Welches Tier hat Fingerabdrücke, die unseren sehr ähnlich sind?",
@@ -2025,7 +2008,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0980",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum schmeckt Essen bei Schnupfen nach weniger?",
@@ -2042,7 +2025,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q0981",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum ist Meerwasser salzig?",
@@ -2059,7 +2042,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1090",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie viel Speichel bildet ein Mensch ungefähr pro Tag?",
@@ -2076,7 +2059,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1091",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie viele Minuten braucht ein Ei zum Kochen (hart)?",
@@ -2093,7 +2076,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1092",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Welches Tier kann am längsten ohne Wasser auskommen?",
@@ -2110,7 +2093,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1093",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Welches Organ kann nachwachsen, wenn ein Teil entfernt wurde?",
@@ -2127,7 +2110,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1094",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Was misst man in Lichtjahren?",
@@ -2144,7 +2127,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1095",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum sind Flamingos rosa?",
@@ -2161,7 +2144,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1096",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie heißt der hellste Stern am Nachthimmel?",
@@ -2178,7 +2161,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1097",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Wie viele Sterne kann man mit bloßem Auge sehen?",
@@ -2195,7 +2178,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1098",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum landen Katzen meist auf den Füßen?",
@@ -2212,7 +2195,7 @@ const SPASS_NICE_TO_KNOW_QUESTIONS = [
   },
   {
     "id": "q1099",
-    "category": "spass_nice_to_know",
+    "category": "schaetzen_nice_to_know",
     "area": "spass",
     "subject": "nice_to_know",
     "question": "Nice to know: Warum sind Eisbären nicht wirklich weiß?",

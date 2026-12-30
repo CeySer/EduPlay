@@ -1,22 +1,5 @@
-// Fun · Deutschland entdecken (40 Fragen)
+// Fun · Deutschland entdecken (39 Fragen)
 const SPASS_DEUTSCHLAND_QUESTIONS = [
-  {
-    "id": "deu_001",
-    "category": "spass_deutschland",
-    "area": "spass",
-    "subject": "deutschland",
-    "question": "Wie heißt die Hauptstadt von Deutschland?",
-    "answers": [
-      "Köln",
-      "Hamburg",
-      "Berlin",
-      "München"
-    ],
-    "correct": 2,
-    "difficulty": "leicht",
-    "points": 10,
-    "explanation": "Berlin ist zugleich ein eigenes Bundesland."
-  },
   {
     "id": "deu_002",
     "category": "spass_deutschland",

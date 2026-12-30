@@ -1,22 +1,5 @@
 [
   {
-    "id": "anim_merged_002",
-    "category": "kinder_anime_cartoons",
-    "area": "pixar",
-    "subject": "wissen",
-    "question": "Welche Art von Fisch ist der kleine 'Nemo' im Pixar-Film 'Findet Nemo'?",
-    "answers": [
-      "Doktorfisch",
-      "Clownfisch",
-      "Kugelfisch",
-      "Goldfisch"
-    ],
-    "correct": 1,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Nemo und sein Vater Marlin sind leuchtend orange-weiß gestreifte Clownfische."
-  },
-  {
     "id": "anim_merged_003",
     "category": "kinder_anime_cartoons",
     "area": "zeichentrick_serien",
@@ -83,23 +66,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Ursprünglich nutzen die Monster Kinderschreie als Stromquelle, bevor sie Lachen als viel stärker entdecken."
-  },
-  {
-    "id": "anim_merged_007",
-    "category": "kinder_anime_cartoons",
-    "area": "zeichentrick_serien",
-    "subject": "wissen",
-    "question": "Welche Farbe hat die Haut der Simpsons-Figuren in der Kultserie?",
-    "answers": [
-      "Grün",
-      "Blau",
-      "Rosa",
-      "Gelb"
-    ],
-    "correct": 3,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Erfinder Matt Groening wählte Gelb, damit die Serie beim Zappen im TV sofort ins Auge fällt."
   },
   {
     "id": "anim_merged_008",
@@ -610,23 +576,6 @@
     "difficulty": "leicht",
     "points": 5,
     "explanation": "Thomas trägt die Nummer 1 und fährt auf der Insel Sodor."
-  },
-  {
-    "id": "anim_merged_039",
-    "category": "kinder_anime_cartoons",
-    "area": "disney",
-    "subject": "wissen",
-    "question": "Welches Experiment mit der Nummer 626 landet als blaues außerirdisches 'Lilo & Stitch' auf Hawaii?",
-    "answers": [
-      "Stitch",
-      "Pleakley",
-      "Jumba",
-      "Gantu"
-    ],
-    "correct": 0,
-    "difficulty": "leicht",
-    "points": 5,
-    "explanation": "Lilo nimmt den Zerstörungswütigen Stitch als Hund auf und lehrt ihn den Sinn von 'Ohana' (Familie)."
   },
   {
     "id": "anim_merged_040",

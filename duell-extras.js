@@ -69,7 +69,10 @@
 .dx-stufe{width:100%;box-sizing:border-box;border:3px solid #3d2b29;border-bottom:0;border-radius:14px 14px 0 0;color:#3d2b29;font-weight:900;text-align:center;padding-top:4px;font-size:1.3rem;line-height:1.15}
 .dx-podest.gross{max-width:min(720px,100%);gap:14px}.dx-podest.gross .dx-platz{max-width:210px}
 .dx-podest.gross .fig{height:clamp(110px,28vh,250px)}.dx-podest.gross .p1 .fig{height:clamp(132px,34vh,300px)}
+.dx-podest.gross .p1 .dx-stufe{height:120px}.dx-podest.gross .p2 .dx-stufe{height:92px}.dx-podest.gross .p3 .dx-stufe{height:72px}.dx-podest.gross .dx-stufe small{font-size:1rem}
 .dx-podest.gross .nm{font-size:clamp(1rem,1.7vw,1.6rem)}.dx-podest.gross .dx-stufe{font-size:clamp(1.3rem,2vw,2rem)}
+.dx-fan{flex:0 1 150px;min-width:70px;display:flex;flex-direction:column;align-items:center;gap:8px}.dx-fan .eddi{width:100%;animation:dxHuepf 1s ease-in-out infinite}.dx-fan .eddi svg{width:100%;height:auto;display:block}
+.dx-fan span{background:#fffaf0;color:#3d2b29;border:3px solid #3d2b29;border-radius:14px;padding:5px 10px;font-weight:900;font-size:clamp(.8rem,1.3vw,1.15rem);line-height:1.15;text-align:center}
 .dx-platz .eddi{height:100%;display:flex;align-items:flex-end;justify-content:center}.dx-platz .eddi svg{width:100%;height:auto;max-height:100%}
 .dx-stufe small{display:block;font-size:.8rem;font-weight:800}
 .dx-platz.p1 .dx-stufe{height:84px;background:#ffd43b}.dx-platz.p2 .dx-stufe{height:62px;background:#e5e7eb}.dx-platz.p3 .dx-stufe{height:48px;background:#f4b183}
@@ -209,7 +212,7 @@ ${q.explanation ? `<div class="dx-erkl">💡 ${q.explanation}</div>` : ""}${type
     function podest(liste, gross) {
         css(); const top = liste.slice(0, 3), r = (p) => 1 + liste.filter((x) => (x.score || 0) > (p.score || 0)).length;
         const reihe = top.length === 3 ? [top[1], top[0], top[2]] : top.length === 2 ? [top[1], top[0]] : top;
-        return `<div class="dx dx-podest${gross ? " gross" : ""}">${reihe.map((p) => { const n = r(p); return `<div class="dx-platz p${n}"><div class="fig">${p.eddi ? eddiBild() : ganz(p)}</div><div class="nm">${h(p.name)}</div><div class="dx-stufe">${["🥇", "🥈", "🥉"][n - 1]}<small>${p.text != null ? h(p.text) : (p.score || 0) + " Pkt."}</small></div></div>`; }).join("")}</div>`;
+        return `<div class="dx dx-podest${gross ? " gross" : ""}">${gross && !liste.some((p) => p.eddi) ? `<div class="dx-fan"><span>Super gespielt!</span>${eddiBild()}</div>` : ""}${reihe.map((p) => { const n = r(p); return `<div class="dx-platz p${n}"><div class="fig">${p.eddi ? eddiBild() : ganz(p)}</div><div class="nm">${h(p.name)}</div><div class="dx-stufe">${["🥇", "🥈", "🥉"][n - 1]}<small>${p.text != null ? h(p.text) : (p.score || 0) + " Pkt."}</small></div></div>`; }).join("")}</div>`;
     }
     function eddiBild() { try { if (window.Eddi && Eddi.svg) return `<div class="eddi">${Eddi.svg(true)}</div>`; } catch (e) { } return '<div class="eddi" style="font-size:64px;line-height:1.2">🦉</div>'; }
     // Siegerehrung für alle Spiele. liste: [{k?, name, p, figur?, text?}] in Reihenfolge der Plätze.

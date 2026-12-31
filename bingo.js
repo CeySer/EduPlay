@@ -23,7 +23,7 @@
     // Auswahl Bingo ↔ Tombola: Tombola = Karte 9, Bingo = zuletzt gewählte Größe
     function spielWahl(x, fn) {
         const t = Number(x.groesse) === 9;
-        return `<div class="bg-grid2"><div class="bg-chip ${t ? "" : "an"}" style="font-size:1rem;padding:12px" onclick="${fn}('groesse','${x.bingoGroesse || 3}')">🎱 Bingo</div><div class="bg-chip ${t ? "an" : ""}" style="font-size:1rem;padding:12px" onclick="${fn}('groesse','9')">🎟️ Tombola</div></div>`;
+        return `<div class="bg-grid2"><div class="bg-chip ${t ? "" : "an"}" style="font-size:1rem;padding:12px" onclick="${fn}('groesse','${x.bingoGroesse || 5}')">🎱 Bingo</div><div class="bg-chip ${t ? "an" : ""}" style="font-size:1rem;padding:12px" onclick="${fn}('groesse','9')">🎟️ Tombola</div></div>`;
     }
     function poolGroesse(n) { return n === 9 ? 30 : 2 * n * n; }
     function kartenName(n) { return n === 9 ? "Tombola-Schein (3 Reihen)" : "Karte " + n + " × " + n; }
@@ -71,12 +71,12 @@
     }
     function setzeStufe(id) { try { localStorage.setItem("bgStufe:" + ich(), id); } catch (x) { } }
 
-    let cfg = { art: "rechnen", groesse: 3, ziel: 1, tempo: 12, eddi: "mittel", stufen: false, einGewinn: true, aufpassen: false, verlauf: true, reihum: [] };
+    let cfg = { v: 2, art: "rechnen", groesse: 5, ziel: 1, tempo: 12, eddi: "mittel", stufen: false, einGewinn: true, aufpassen: false, verlauf: true, reihum: [] };
     const SCHALTER = ["stufen", "einGewinn", "aufpassen", "verlauf"];
     const PREIS = { 1: "🥉 1 Reihe", 2: "🥈 2 Reihen", 9: "🏆 Volle Karte" };
     function stufenListe(x) { return x.stufen ? [1, 2, 9] : [Number(x.ziel) || 1]; }
     function preisName(x, idx) { const l = stufenListe(x); return x.stufen ? PREIS[l[idx]] : "🏆 " + ZIELE[l[idx]]; }
-    try { const g = JSON.parse(localStorage.getItem("bgCfg") || "null"); if (g && ARTEN[g.art]) cfg = Object.assign(cfg, g); } catch (x) { }
+    try { const g = JSON.parse(localStorage.getItem("bgCfg") || "null"); if (g && ARTEN[g.art]) { if (g.v !== 2) { g.v = 2; if (g.groesse !== 9) g.groesse = 5; g.bingoGroesse = 5; } cfg = Object.assign(cfg, g); } } catch (x) { }
     const merkeCfg = () => { try { localStorage.setItem("bgCfg", JSON.stringify(cfg)); } catch (x) { } };
 
     // ---------- Karte ----------

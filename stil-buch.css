@@ -472,3 +472,15 @@ body:not(.dark-theme) :is(#duel-turn-title, #wortraten-turn-title, #scrabble-tur
     ::-webkit-scrollbar-thumb:hover, html.stil-buch ::-webkit-scrollbar-thumb:hover, html.stil-buch::-webkit-scrollbar-thumb:hover { background: #5b21b6 !important; }
     @supports not selector(::-webkit-scrollbar) { html, html.stil-buch, html.stil-buch * { scrollbar-color: #7c3aed #ead9bf; } }
 }
+
+/* ============================================================
+   Startseite „Heute für dich“: helle Karten mit dickem Rahmen
+   (vorher grau mit kaum lesbarer Schrift)
+   ============================================================ */
+html.stil-buch body #heute-bereich .sd-karte { background: var(--surface-card) !important; border: 3px solid var(--sb-k) !important; border-left: 12px solid var(--sd-akzent, #6366f1) !important; border-radius: 18px !important; box-shadow: 0 4px 0 var(--sb-k), 0 0 0 0 transparent !important; }
+html.stil-buch body:not(.dark-theme) #heute-bereich .sd-karte { background: #fffaf0 !important; }
+html.stil-buch body #heute-bereich .sd-karte :is(.font-bold, .font-black, .text-white):not(button) { color: var(--text-primary) !important; text-shadow: none !important; }
+html.stil-buch body #heute-bereich .sd-karte :is(.text-xs, .text-sm.text-gray-300, [class*="text-[11px]"]):not(button) { color: var(--text-secondary) !important; opacity: 1 !important; text-shadow: none !important; }
+html.stil-buch body #heute-bereich .sd-karte > :is(.sd-akt, .sd-los) { border: 3px solid var(--sb-k) !important; color: #fff !important; }
+html.stil-buch body:not(.dark-theme) #heute-bereich .continue-card-close { background: #f0dfc4 !important; color: #3d2b29 !important; }
+html.stil-buch body #view-menu .sd-kachel.sd-gelb.sd-gelb { box-shadow: 0 4px 0 var(--sb-k) !important; }

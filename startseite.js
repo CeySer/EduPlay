@@ -52,7 +52,7 @@ html body .sd-gelb *,html body #view-menu .sd-kachel .sd-sub{color:#fff!importan
     }
 
     function kacheln(menu) {
-        menu.querySelectorAll(':scope > button[onclick^="switchView("]').forEach(b => {
+        menu.querySelectorAll(':scope > button[onclick*="switchView("]').forEach(b => {
             if (b.classList.contains("sd-kachel")) return;
             const spans = b.querySelectorAll(":scope > span");
             if (spans.length < 2) return;

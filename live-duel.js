@@ -2619,8 +2619,8 @@
             } else if (type === "vokabel") {
                 html = `
                     <select id="switch-vokabel-dir" class="input-modern font-bold">
-                        <option value="de2f">🇩🇪 → Fremdsprache</option>
-                        <option value="f2de">Fremdsprache → 🇩🇪</option>
+                        <option value="de2f">Deutsch → Englisch</option>
+                        <option value="f2de">Englisch → Deutsch</option>
                         <option value="mix" selected>🔀 Gemischt</option>
                     </select>
                     <div id="switch-vokabel-checkboxes" class="grid grid-cols-2 gap-2 max-h-40 overflow-y-auto"></div>

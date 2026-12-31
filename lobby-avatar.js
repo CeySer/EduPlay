@@ -25,29 +25,33 @@
                     return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch];
                 });
             };
-            const langLabel = { en: 'EN', tr: 'TR' };
-            let html = '';
-            let firstVal = "";
-            Object.keys(VOCABULARY_DATABASE).forEach(lang => {
-                Object.keys(VOCABULARY_DATABASE[lang] || {}).forEach(level => {
-                    const set = VOCABULARY_DATABASE[lang][level];
-                    const n = (set && set.words || []).length;
-                    if (!n) return;
-                    const val = "vocab:" + lang + ":" + level;
-                    if (!firstVal) firstVal = val;
-                    const pref = (lang === "en" && (level === "k5" || level === "k6" || level === "k1"));
-                    html += `
-                        <label class="flex items-center gap-2 bg-white/5 border border-white/5 rounded-lg p-2 text-xs font-bold text-gray-300 cursor-pointer hover:bg-white/10 transition">
-                            <input type="checkbox" value="${val}" class="vokabel-group-check w-4 h-4 accent-emerald-500"${pref ? " checked" : ""}>
-                            <span class="truncate">${langLabel[lang] || lang.toUpperCase()} · ${safe(set.label || level)}</span>
-                        </label>`;
-                });
-            });
-            box.innerHTML = html || '<div class="text-xs text-gray-500 col-span-2">Keine Vokabeln geladen</div>';
-            if (firstVal && !box.querySelector(".vokabel-group-check:checked")) {
-                const first = box.querySelector(".vokabel-group-check");
-                if (first) first.checked = true;
-            }
+            const LAND = { en: "Englisch", tr: "Türkisch" }, BILD = { k1: "🐶", k2: "👕", k3: "⏰", k4: "🏙️", k5: "🏠", k6: "🎡", k7: "✈️", k8: "🌱", k9: "📰", k10: "💼" };
+            const FARBE = [["#f59e0b", "#ef4444"], ["#6366f1", "#a855f7"], ["#0ea5e9", "#14b8a6"], ["#22c55e", "#0d9488"], ["#ec4899", "#f97316"], ["#8b5cf6", "#3b82f6"], ["#eab308", "#f97316"], ["#14b8a6", "#6366f1"]];
+            const gruppen = [];
+            Object.keys(VOCABULARY_DATABASE).forEach(lang => Object.keys(VOCABULARY_DATABASE[lang] || {}).forEach(level => {
+                const set = VOCABULARY_DATABASE[lang][level], n = (set && set.words || []).length; if (!n) return;
+                const t = String(set.label || level).split(" · ");
+                gruppen.push({ val: "vocab:" + lang + ":" + level, lang, level, n, titel: t[0], sub: t.slice(1).join(" · ") });
+            }));
+            if (!gruppen.length) { box.innerHTML = '<div class="text-xs text-gray-500 col-span-2">Keine Vokabeln geladen</div>'; return; }
+            const MERK = "eduplayVokabelGruppen", alleDa = (l) => l.filter(v => gruppen.some(g => g.val === v));
+            let wahl = []; try { wahl = alleDa(JSON.parse(localStorage.getItem(MERK) || "[]")); } catch (e) { /* */ }
+            if (!wahl.length) { const k = parseInt((typeof currentPlayer !== "undefined" && currentPlayer || {}).grade, 10) || 5; wahl = alleDa(["vocab:en:k" + Math.min(10, k)]); if (!wahl.length) wahl = [gruppen[0].val]; }
+            const sprachen = gruppen.map(g => g.lang).filter((l, i, a) => a.indexOf(l) === i);
+            box.className = "vk-wahl";
+            box.innerHTML = '<button type="button" class="tw-allesk"></button>' + sprachen.map(l => (sprachen.length > 1 ? `<div class="tw-gruppe"><span>${safe(LAND[l] || l)}</span></div>` : "") + '<div class="tw-raster">' + gruppen.filter(g => g.lang === l).map((g, i) => {
+                const f = FARBE[i % FARBE.length];
+                return `<label class="tw-kachel" style="--ta:${f[0]};--tb:${f[1]};--tr:${f[0]}80;--t1:${f[0]}33;--t2:${f[1]}1a"><input type="checkbox" value="${g.val}" class="vokabel-group-check"${wahl.indexOf(g.val) >= 0 ? " checked" : ""}><b>${BILD[g.level] || "📘"}</b><span>${safe(g.titel)}</span><small>${safe(g.sub)}</small><small>${g.n} Wörter</small></label>`;
+            }).join("") + "</div>").join("");
+            const felder = Array.from(box.querySelectorAll(".vokabel-group-check")), alles = box.querySelector(".tw-allesk");
+            const male = () => {
+                felder.forEach(f => f.parentElement.classList.toggle("an", f.checked)); const an = felder.every(f => f.checked), n = felder.filter(f => f.checked).length;
+                alles.classList.toggle("an", an); alles.innerHTML = `<b>${an ? "✓" : "🎲"}</b><span>${an ? "Alles gemischt" : "Alles mischen"}<small>${an ? "Alle Klassen" : n > 1 ? n + " Klassen gewählt" : "Oder mehrere Klassen antippen"}</small></span>`;
+                try { localStorage.setItem(MERK, JSON.stringify(felder.filter(f => f.checked).map(f => f.value))); } catch (e) { /* */ }
+            };
+            felder.forEach(f => { f.onchange = () => { if (!felder.some(x => x.checked)) f.checked = true; male(); }; });
+            alles.onclick = () => { const an = felder.every(f => f.checked); felder.forEach((f, i) => { f.checked = an ? i === 0 : true; }); male(); };
+            male();
         }
 
         function codedLobbyRef(code) {

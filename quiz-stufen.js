@@ -50,10 +50,10 @@
         let f = $("qs-fuss");
         if (!f) { f = document.createElement("div"); f.id = "qs-fuss"; f.className = "qs-fuss"; knopf.parentNode.insertBefore(f, knopf); f.innerHTML = '<div id="qs-gewaehlt" class="tw-marken"></div><span class="qs-titel">Wie viele Fragen?</span><div id="qs-runde" class="qs-runde"></div>'; f.appendChild(knopf); }
         const n = o.wahl.size, m = $("qs-gewaehlt"); f.style.display = n ? "" : "none"; m.innerHTML = "";
-        o.wahl.forEach(k => { const s = document.createElement("span"); s.className = "tw-marke"; const t = document.createElement("span"); t.textContent = ThemenWahl.name(k); const x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", t.textContent + " entfernen"); x.onclick = () => { o.wahl.delete(k); F.zeichne(); fuss(); }; s.append(t, x); m.appendChild(s); });
+        ThemenWahl.bund(Array.from(o.wahl)).forEach(g => { const s = document.createElement("span"); s.className = "tw-marke"; const t = document.createElement("span"); t.textContent = g.name; const x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", t.textContent + " entfernen"); x.onclick = () => { g.keys.forEach(k => o.wahl.delete(k)); F.zeichne(); fuss(); }; s.append(t, x); m.appendChild(s); });
         const r = $("qs-runde"); r.innerHTML = "";
         LIMITS.forEach(v => { const b = document.createElement("button"); b.type = "button"; b.textContent = v ? String(v) : "Alle"; if (v === limit()) b.className = "an"; b.onclick = () => { try { localStorage.setItem(LIMIT_KEY, String(v)); } catch (e) { /* */ } fuss(); }; r.appendChild(b); });
-        schwebe(knopf); knopf.disabled = !n; knopf.textContent = n > 1 ? `Starten 🚀 · ${n} gemischt` : "Starten 🚀";
+        schwebe(knopf); knopf.disabled = !n; knopf.textContent = n > 1 ? "Starten 🚀 · " + ThemenWahl.mengeText(Array.from(o.wahl)) : "Starten 🚀";
     }
     // Start-Knopf, der unten mitläuft, solange der echte noch nicht zu sehen ist
     let sicht = false, wache = null;
@@ -62,7 +62,7 @@
         if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "qs-schwebe"; b.onclick = () => window.quizStufenStart(); document.body.appendChild(b); }
         if (!wache && window.IntersectionObserver) { wache = new IntersectionObserver(l => { sicht = l[l.length - 1].isIntersecting; schwebe(knopf); }, { rootMargin: "0px 0px -30px 0px" }); wache.observe(knopf); }
         const v = $("view-quiz-setup"), n = o ? o.wahl.size : 0; b.style.display = n && !sicht && v && v.offsetParent !== null ? "" : "none";
-        b.textContent = n > 1 ? `Starten 🚀 · ${n} gemischt` : "Starten 🚀";
+        b.textContent = n > 1 ? "Starten 🚀 · " + ThemenWahl.mengeText(Array.from(o.wahl)) : "Starten 🚀";
     }
     function zeichne() { if (!bauen()) return; F.zeichne(); fuss(); }
     window.quizStufenStart = function () { if (o && o.wahl.size && typeof startQuiz === "function") startQuiz(Array.from(o.wahl)); };

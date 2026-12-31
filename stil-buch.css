@@ -458,3 +458,17 @@ html.stil-buch body #eb-root h1 { color: #f4f1ff !important; }
 
 /* „… ist dran!“ im Wort-Duell und Wort-Rätsel: war im hellen Design weiß auf hell */
 body:not(.dark-theme) :is(#duel-turn-title, #wortraten-turn-title, #scrabble-turn-title) { color: #3d2b29 !important; text-shadow: none !important; }
+
+/* ============================================================
+   Bildlaufleiste am Computer (Maus): breit und gut zu sehen.
+   Handy und Tablet bleiben unverändert.
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) {
+    html, html.stil-buch, html.stil-buch * { scrollbar-color: auto; }
+    ::-webkit-scrollbar { width: 13px; height: 13px; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { width: 20px; height: 16px; }
+    ::-webkit-scrollbar-track, html.stil-buch ::-webkit-scrollbar-track, html.stil-buch::-webkit-scrollbar-track { background: #ead9bf !important; border-radius: 0; }
+    ::-webkit-scrollbar-thumb, html.stil-buch ::-webkit-scrollbar-thumb, html.stil-buch::-webkit-scrollbar-thumb { background: #7c3aed !important; border: 3px solid #ead9bf; border-radius: 12px; min-height: 60px; }
+    ::-webkit-scrollbar-thumb:hover, html.stil-buch ::-webkit-scrollbar-thumb:hover, html.stil-buch::-webkit-scrollbar-thumb:hover { background: #5b21b6 !important; }
+    @supports not selector(::-webkit-scrollbar) { html, html.stil-buch, html.stil-buch * { scrollbar-color: #7c3aed #ead9bf; } }
+}

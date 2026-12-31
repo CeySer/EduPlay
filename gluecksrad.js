@@ -29,7 +29,7 @@
         slf: { icon: "🏙️", kurz: "Stadt-Land", name: "Stadt-Land-Fluss", farbe: "#ffb073", ansicht: "slf", zeiger: "slf_runden" },
         arena: { icon: "🧮", kurz: "Rechnen", name: "Kopfrechen-Duell", farbe: "#c9b0ff", ansicht: "ka", zeiger: "ka_runden" },
         bingo: { icon: "🎱", kurz: "Bingo", name: "Bingo / Tombola", farbe: "#9be3b0", ansicht: "bingo", zeiger: "bingo_runden" },
-        stadt: { icon: "🗺️", kurz: "Städte", name: "Städte raten", farbe: "#7fd6cf", ansicht: "stadtraten", zeiger: "stadt_runden" }
+        stadt: { icon: "🗺️", kurz: "Städte", name: "Städte und Länder", farbe: "#7fd6cf", ansicht: "stadtraten", zeiger: "stadt_runden" }
     };
     const ALLE = Object.keys(SPIELE);
     const SPIEL_ANSICHTEN = ["live-duel-lobby", "live-duel-play", "live-duel-result", "slf", "ka", "bingo", "stadtraten", "tv-quiz-host", "tv-quiz-player"];

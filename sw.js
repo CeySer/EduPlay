@@ -12,7 +12,7 @@
 //  würde ihn nur stören.
 // ============================================================
 
-const CACHE = 'eduplay-v305';
+const CACHE = 'eduplay-v306';
 
 // Alles, was die App zum Starten braucht. Die Fragen-Dateien landen
 // beim ersten Laden automatisch im Cache (siehe unten), damit diese
@@ -58,6 +58,7 @@ const GRUNDGERUEST = [
     './gluecksrad.js',
     './menue-chips.js',
     './themen-wahl.js',
+    './mehr-einstellen.js',
     './quiz-stufen.js',
     './stadtraten.js',
     './stadtraten-daten.js',

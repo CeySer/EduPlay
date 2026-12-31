@@ -295,6 +295,7 @@ html.sb-nacht.stil-buch .bg-tombola{background:#efbf3e}
         multiStart();
     }
     function oeffne(modus) { SEITE = modus === "online" || modus === "reihum" ? modus : null; einbauen(); stoppAlles(); if (typeof switchView === "function") switchView("bingo"); startSeite(); beobachteOffene(true); }
+    const mehr = (id, kurz, h) => window.Mehr ? Mehr.html(id, kurz.filter(Boolean).map(t => String(t).replace(/<[^>]*>/g, " ").trim()).join(" · "), h) : h;
     function startSeite() {
         breit(false);
         const chips = (feld, obj) => Object.keys(obj).map(k => `<div class="bg-chip ${String(cfg[feld]) === k ? "an" : ""}" onclick="Bingo._set('${feld}','${k}')">${obj[k]}</div>`).join("");
@@ -304,13 +305,14 @@ html.sb-nacht.stil-buch .bg-tombola{background:#efbf3e}
  <div class="bg-h">🎱 Bingo / Tombola</div>
  <div class="bg-sub" style="text-align:center">Kugeln am Fernseher – Karte auf dem Handy</div>
  <div class="bg-lbl" style="margin-top:8px">Spiel</div>${spielWahl(cfg, "Bingo._set")}
+${mehr("bingo", [cfg.groesse === 9 ? "" : KARTEN[cfg.groesse], ARTEN[cfg.art].titel, TEMPI[cfg.tempo]], `
  ${cfg.groesse === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOLA_TEXT}</div>` : `<div class="bg-lbl">Karte</div><div class="bg-grid3">${chips("groesse", KARTEN)}</div>`}
  <div class="bg-lbl">Art</div><div class="bg-grid2">${Object.keys(ARTEN).map(k => `<div class="bg-chip ${cfg.art === k ? "an" : ""}" onclick="Bingo._set('art','${k}')">${ARTEN[k].icon} ${ARTEN[k].titel}</div>`).join("")}</div>
  <div class="bg-sub" style="margin-top:8px">${e(ARTEN[cfg.art].text)}</div>
  ${cfg.stufen ? "" : `<div class="bg-lbl">Gewonnen bei</div><div class="bg-grid3">${chips("ziel", ZIELE)}</div>`}
  <div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(cfg, "Bingo._set")}</div>
  <div class="bg-lbl">Neue Kugel alle</div><div class="bg-grid3">${chips("tempo", TEMPI)}</div>
- ${cfg.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(holeStufe())}</select>` : ""}
+ ${cfg.art === "rechnen" ? `<div class="bg-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="Bingo._stufe(this.value)">${optionen(holeStufe())}</select>` : ""}`)}
 </div>
 ${spielKarte()}`);
         renderOffene();
@@ -756,12 +758,12 @@ ${M.sp.map(k => `<div class="bg-karte" style="padding:10px"><div class="bg-multi
     function lobbyBlock(d, code) {
         const ch = (f, obj) => Object.keys(obj).map(k => `<div class="bg-chip ${String(d[f]) === k ? "an" : ""}" onclick="Bingo._lobbySet('${f}','${k}')">${obj[k]}</div>`).join("");
         return `<div class="bg-lbl">Spiel</div>${spielWahl(d, "Bingo._lobbySet")}
-${Number(d.groesse) === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOLA_TEXT}</div>` : `<div class="bg-lbl">Karte</div><div class="bg-grid3">${ch("groesse", KARTEN)}</div>`}
+${mehr("bingoLobby", [Number(d.groesse) === 9 ? "" : KARTEN[d.groesse], ARTEN[d.art].titel, TEMPI[d.tempo]], `${Number(d.groesse) === 9 ? `<div class="bg-sub" style="margin-top:6px">${TOMBOLA_TEXT}</div>` : `<div class="bg-lbl">Karte</div><div class="bg-grid3">${ch("groesse", KARTEN)}</div>`}
 <div class="bg-lbl">Art</div><div class="bg-grid2">${Object.keys(ARTEN).map(k => `<div class="bg-chip ${d.art === k ? "an" : ""}" onclick="Bingo._lobbySet('art','${k}')">${ARTEN[k].icon} ${ARTEN[k].titel}</div>`).join("")}</div>
 <div class="bg-sub" style="margin:6px 0">${e(ARTEN[d.art].text)}</div>
 <div class="bg-lbl">Gewonnen bei · Tempo</div>
 ${d.stufen ? "" : `<div class="bg-grid3" style="margin-top:6px">${ch("ziel", ZIELE)}</div>`}<div class="bg-grid3" style="margin-top:6px">${ch("tempo", TEMPI)}</div>
-<div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(d, "Bingo._lobbySet")}</div>
+<div class="bg-lbl">Extras</div><div class="bg-grid3">${schalterHtml(d, "Bingo._lobbySet")}</div>`)}
 <div class="bg-qr" style="margin-top:14px"><img alt="QR-Code" src="${qrBildUrl(joinLink(code))}">
 <div><div class="bg-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="bg-code">${e(code)}</div>
 <button type="button" class="btn-secondary text-sm py-2.5 px-4" style="margin-top:4px" onclick="Bingo._teilen()">📤 Link teilen</button></div></div>

@@ -157,6 +157,7 @@
         if (typeof switchView === "function") switchView("ka");
         startSeite(); beobachteOffene(true);
     }
+    const mehr = (id, kurz, h) => window.Mehr ? Mehr.html(id, kurz.filter(Boolean).map(t => e(t)).join(" · "), h) : h;
     function startSeite() {
         breit(false);
         const modi = Object.keys(MODI).map(k => `<div class="ka-chip ${cfg.modus === k ? "an" : ""}" onclick="KopfArena._set('modus','${k}')">${MODI[k].icon} ${MODI[k].titel}</div>`).join("");
@@ -170,9 +171,9 @@
  <div class="ka-sub" style="text-align:center">Jeder rechnet in seiner eigenen Stufe – so haben Klein und Groß die gleiche Chance.</div>
  <div class="ka-lbl">Spielart</div><div class="ka-grid2">${modi}</div>
  <div class="ka-sub" style="margin-top:8px">${e(MODI[cfg.modus].text)}</div>
- ${MODI[cfg.modus].zeit ? `<div class="ka-lbl">Zeit</div><div class="ka-grid3">${zeiten}</div>` : ""}
- <div class="ka-lbl">Runden</div><div class="ka-grid2">${runden}</div>
  <div class="ka-lbl">Deine Stufe</div><select class="input-modern font-bold text-sm" style="width:100%" onchange="KopfArena._stufeNehmen(this.value,true)">${optionen(holeStufe())}</select>
+ ${mehr("ka", [MODI[cfg.modus].zeit ? cfg.sek + " s" : "", cfg.runden === 1 ? "1 Runde" : "Best of 3"], `${MODI[cfg.modus].zeit ? `<div class="ka-lbl">Zeit</div><div class="ka-grid3">${zeiten}</div>` : ""}
+ <div class="ka-lbl">Runden</div><div class="ka-grid2">${runden}</div>`)}
 </div>
 ${spielKarte(tempo)}`);
         renderOffene();
@@ -781,8 +782,8 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         const link = joinLink(code);
         return `<div class="ka-lbl">Spielart</div><div class="ka-grid3">${Object.keys(MODI).map(k => `<div class="ka-chip ${d.modus === k ? "an" : ""}" onclick="KopfArena._lobbySet('modus','${k}')">${MODI[k].icon} ${MODI[k].titel}</div>`).join("")}</div>
 <div class="ka-sub" style="margin:6px 0">${e(MODI[d.modus].text)}</div>
-${MODI[d.modus].zeit ? `<div class="ka-grid3">${[30, 60, 90].map(z => `<div class="ka-chip ${d.sek === z ? "an" : ""}" onclick="KopfArena._lobbySet('sek',${z})">${z} s</div>`).join("")}</div>` : ""}
-<div class="ka-grid2" style="margin-top:8px">${[[1, "1 Runde"], [3, "Best of 3"]].map(([z, t]) => `<div class="ka-chip ${d.runden === z ? "an" : ""}" onclick="KopfArena._lobbySet('runden',${z})">${t}</div>`).join("")}</div>
+${mehr("kaLobby", [MODI[d.modus].zeit ? d.sek + " s" : "", d.runden === 1 ? "1 Runde" : "Best of 3"], `${MODI[d.modus].zeit ? `<div class="ka-grid3">${[30, 60, 90].map(z => `<div class="ka-chip ${d.sek === z ? "an" : ""}" onclick="KopfArena._lobbySet('sek',${z})">${z} s</div>`).join("")}</div>` : ""}
+<div class="ka-grid2" style="margin-top:8px">${[[1, "1 Runde"], [3, "Best of 3"]].map(([z, t]) => `<div class="ka-chip ${d.runden === z ? "an" : ""}" onclick="KopfArena._lobbySet('runden',${z})">${t}</div>`).join("")}</div>`)}
 <div class="ka-qr" style="margin-top:14px"><img alt="QR-Code" src="${qrBildUrl(link)}">
 <div><div class="ka-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="ka-code">${e(code)}</div>
 <button type="button" class="btn-secondary text-sm py-2.5 px-4" style="margin-top:4px" onclick="KopfArena._teilen()">📤 Link teilen</button></div></div>

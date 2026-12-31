@@ -399,12 +399,12 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
     function tvKnoepfe() {
         const q = $("tvmode-quiz"); if (!q) return;
         const nav = q.parentElement;
-        [["tvmode-slf", "🏙️ Stadt-Land-Fluss", "SLF.tvStart()"], ["tvmode-bingo", "🎱 Bingo / Tombola", "Bingo.tvStart()"], ["tvmode-arena", "🚀 Kopfrechen-Rennen", "KopfArena.tvStart()"], ["tvmode-stadt", "🗺️ Städte raten", "StadtRaten.tvStart()"]].forEach(([id, t, f]) => {
+        [["tvmode-slf", "🏙️ Stadt-Land-Fluss", "SLF.tvStart()"], ["tvmode-bingo", "🎱 Bingo / Tombola", "Bingo.tvStart()"], ["tvmode-arena", "🚀 Kopfrechen-Rennen", "KopfArena.tvStart()"], ["tvmode-stadt", "🗺️ Städte und Länder", "StadtRaten.tvStart()"]].forEach(([id, t, f]) => {
             if ($(id)) return;
             const b = document.createElement("button"); b.id = id; b.textContent = t; b.setAttribute("onclick", f); nav.appendChild(b);
         });
         const hin = $("tvmode-hinweis");
-        if (!hin) { const p = document.createElement("p"); p.id = "tvmode-hinweis"; p.className = "text-xs text-gray-400"; p.style.marginTop = "-12px"; p.style.marginBottom = "14px"; p.textContent = "Stadt-Land-Fluss, Bingo / Tombola, Kopfrechen-Rennen und Städte raten starten direkt mit QR-Code im Vollbild."; nav.insertAdjacentElement("afterend", p); }
+        if (!hin) { const p = document.createElement("p"); p.id = "tvmode-hinweis"; p.className = "text-xs text-gray-400"; p.style.marginTop = "-12px"; p.style.marginBottom = "14px"; p.textContent = "Stadt-Land-Fluss, Bingo / Tombola, Kopfrechen-Rennen sowie Städte und Länder starten direkt mit QR-Code im Vollbild."; nav.insertAdjacentElement("afterend", p); }
     }
 
     // ---------- Zustand ----------
@@ -445,6 +445,7 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
         startSeite();
         beobachteOffene(true);
     }
+    const mehr = (id, kurz, h) => window.Mehr ? Mehr.html(id, kurz.filter(Boolean).map(t => e(t)).join(" · "), h) : h;
     function startSeite() {
         S = null;
         const profile = (typeof ALL_PROFILES !== "undefined") ? Object.keys(ALL_PROFILES) : [];
@@ -461,12 +462,13 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
 <div class="slf-karte">
  <div class="slf-h">Stadt · Land · Fluss</div>
  <div class="slf-sub">Glücksrad dreht – Buchstabe – schnell Wörter finden!</div>
+ ${mehr("slf", [STUFEN[cfg.stufe].label.split(" – ")[0], cfg.runden + " Runden", cfg.sek + " s"], `
  <div class="slf-lbl">Stufe</div><div style="display:grid;gap:6px">${stufen}</div>
  <div class="slf-lbl">Kategorien (3–6)</div><div class="slf-grid2">${katChips}</div>
  <div class="slf-lbl">Zeit pro Runde</div><div class="slf-grid2" style="grid-template-columns:repeat(4,1fr)">${zeiten}</div>
  <div class="slf-lbl">Runden</div><div class="slf-grid3">${runden}</div>
  <div class="slf-lbl">Hilfe pro Spieler</div><div class="slf-sub" style="margin-bottom:6px">🐣 Karten ziehen (Kl. 1) · 🧩 Wort aus Silben bauen (Kl. 2) · 🦉 Eddi gibt bis zu 3 Tipps, je −3 Punkte (Kl. 3–5) · ✍️ Normal. Nach Alter vorgewählt – antippen zum Wechseln.</div><div class="slf-grid2">${hilfeChips || '<div class="slf-sub">Keine Profile</div>'}</div>
- ${SEITE === "reihum" ? "" : `<div class="slf-lbl">„Stopp!“ (am eigenen Handy)</div><div class="slf-grid2"><div class="slf-chip ${cfg.stopp !== false ? "an" : ""}" onclick="SLF.set('stopp',true)">⏰ An – wer fertig ist, ruft Stopp, die anderen haben noch 10 s</div><div class="slf-chip ${cfg.stopp === false ? "an" : ""}" onclick="SLF.set('stopp',false)">⏳ Aus – alle haben die volle Zeit</div></div>`}
+ ${SEITE === "reihum" ? "" : `<div class="slf-lbl">„Stopp!“ (am eigenen Handy)</div><div class="slf-grid2"><div class="slf-chip ${cfg.stopp !== false ? "an" : ""}" onclick="SLF.set('stopp',true)">⏰ An – wer fertig ist, ruft Stopp, die anderen haben noch 10 s</div><div class="slf-chip ${cfg.stopp === false ? "an" : ""}" onclick="SLF.set('stopp',false)">⏳ Aus – alle haben die volle Zeit</div></div>`}`)}
 </div>
 ${spielKarte(spieler)}
 <div class="slf-sub" style="padding:0 8px 8px">Punkte: 10 für ein Wort · 5 wenn jemand dasselbe hat · 20 wenn nur du etwas hast. Unbekannte Wörter prüfen die Mitspieler. Mitspielen per QR-Code geht auch ohne eigenes Konto.</div>`);
@@ -1051,10 +1053,10 @@ ${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "le
     async function rundeBeenden() { const d = O.data; if (d && d.status === "schreiben") await O.ref.update({ deadline: Date.now() - 1600 }); }
     function lobbyBlock(d, code) {
         const link = joinLink(code);
-        return `<div class="slf-lbl">Stufe</div><div class="slf-grid2">${Object.keys(STUFEN).map(k => `<div class="slf-chip ${d.stufe === k ? "an" : ""}" onclick="SLF._lobbySet('stufe','${k}')">${e(STUFEN[k].label.split(" – ")[0])}</div>`).join("")}</div>
+        return `${mehr("slfLobby", [STUFEN[d.stufe] ? STUFEN[d.stufe].label.split(" – ")[0] : "", d.runden + " Runden", d.sek + " s"], `<div class="slf-lbl">Stufe</div><div class="slf-grid2">${Object.keys(STUFEN).map(k => `<div class="slf-chip ${d.stufe === k ? "an" : ""}" onclick="SLF._lobbySet('stufe','${k}')">${e(STUFEN[k].label.split(" – ")[0])}</div>`).join("")}</div>
 <div class="slf-lbl">Kategorien (3–6)</div><div class="slf-grid3" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))">${Object.keys(KAT).map(k => `<div class="slf-chip ${d.kats.indexOf(k) >= 0 ? "an" : ""}" onclick="SLF._lobbySet('kat','${k}')">${e(KAT[k])}</div>`).join("")}</div>
 <div class="slf-lbl">Zeit · Runden · Stopp</div><div class="slf-grid3" style="grid-template-columns:repeat(4,1fr)">${[60, 90, 120, 180].map(z => `<div class="slf-chip ${d.sek === z ? "an" : ""}" onclick="SLF._lobbySet('sek',${z})">${z < 120 ? z + " s" : z / 60 + " min"}</div>`).join("")}</div>
-<div class="slf-grid3" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr));margin:6px 0 12px">${[3, 5, 7].map(z => `<div class="slf-chip ${d.runden === z ? "an" : ""}" onclick="SLF._lobbySet('runden',${z})">${z} Runden</div>`).join("")}<div class="slf-chip ${d.stoppAn !== false ? "an" : ""}" onclick="SLF._lobbySet('stoppAn',true)">⏰ Stopp an</div><div class="slf-chip ${d.stoppAn === false ? "an" : ""}" onclick="SLF._lobbySet('stoppAn',false)">⏳ Stopp aus</div></div>
+<div class="slf-grid3" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr));margin:6px 0 12px">${[3, 5, 7].map(z => `<div class="slf-chip ${d.runden === z ? "an" : ""}" onclick="SLF._lobbySet('runden',${z})">${z} Runden</div>`).join("")}<div class="slf-chip ${d.stoppAn !== false ? "an" : ""}" onclick="SLF._lobbySet('stoppAn',true)">⏰ Stopp an</div><div class="slf-chip ${d.stoppAn === false ? "an" : ""}" onclick="SLF._lobbySet('stoppAn',false)">⏳ Stopp aus</div></div>`)}
 <div class="slf-qr-box"><img alt="QR-Code" src="${qrBildUrl(link)}">
 <div><div class="slf-sub">Mit dem Handy scannen<br>oder in der App unter „Mit Freunden spielen“ eingeben:</div><div class="slf-code">${e(code)}</div>
 <button class="btn-secondary text-sm py-2 px-3" onclick="SLF._teilen('${e(code)}')">🔗 Link teilen</button></div></div>

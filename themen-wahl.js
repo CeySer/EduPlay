@@ -59,6 +59,16 @@
         }
         return m ? topicName(m[2]) : String(k).replace(/^spass_/, "");
     }
+    // „Alles mischen“: ein ganzer Bereich (alle Spaß-Themen oder eine ganze Klasse)
+    const alleVon = (a) => faecher(a).filter(f => anzahl(f.key)).map(f => f.key);
+    const alleName = (a) => a.value === "spass" ? "Alle Spaß-Themen" : "Ganze " + a.label.replace(/\s*\(.*/, "").replace(/^(\d+)\.?\s*Klasse/, "Klasse $1").replace(/^Fach · /, "");
+    // fasst eine Auswahl für die Anzeige zusammen: [{name, keys}]
+    function bund(w) {
+        let rest = w.slice(); const out = [];
+        if (rest.length > 2) bereiche("alle").forEach(a => { if (a.value === "quer") return; const k = alleVon(a); if (k.length > 2 && k.every(x => rest.indexOf(x) >= 0)) { out.push({ name: "🎲 " + alleName(a), keys: k, alle: true }); rest = rest.filter(x => k.indexOf(x) < 0); } });
+        return out.concat(rest.map(k => ({ name: name(k), keys: [k] })));
+    }
+    const mengeText = (w) => { const b = bund(w); return b.some(x => x.alle) ? (b.length > 1 ? "bunt gemischt" : "alles gemischt") : w.length + " gemischt"; };
     const fachKeys = (f) => [f.key].concat(f.subs.map(u => u.key));
     const gehoert = (k, f) => fachKeys(f).indexOf(k) >= 0 || String(k).indexOf("topic:" + f.key + ":") === 0;
 
@@ -94,6 +104,10 @@ html.stil-buch .tw-blatt{background:#fff3df}html.sb-nacht.stil-buch .tw-blatt{ba
 .tw-reiter button.an{background:var(--accent);border-color:var(--accent);color:#fff}
 html.stil-buch .tw-reiter button.an{background:#7c3aed;border-color:#3d2b29}
 .tw-reiter i{font-style:normal;margin-left:6px;padding:1px 7px;border-radius:999px;background:#16a34a;color:#fff;font-size:.74rem}
+.tw-allesk{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 12px;margin:2px 0 12px;border-radius:16px;border:3px solid #3d2b29;background:linear-gradient(135deg,#f59e0b,#ec4899 55%,#7c3aed);color:#fff;font-weight:900;font-size:1.05rem;min-height:58px;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 4px 0 #3d2b29}
+.tw-allesk b{font-size:1.6rem}.tw-allesk small{display:block;font-size:.74rem;font-weight:700}.tw-allesk.an{background:#16a34a}
+.vk-wahl{text-align:left}.vk-wahl.vk-wahl.vk-wahl label.tw-kachel.an.an{background:linear-gradient(140deg,var(--ta),var(--tb))!important;border-color:#3d2b29!important}
+.vk-wahl .tw-kachel{cursor:pointer;min-height:112px}.vk-wahl .tw-kachel input{position:absolute;opacity:0;width:1px;height:1px}.vk-wahl .tw-kachel:focus-within{outline:3px solid var(--accent)}.vk-wahl .tw-kachel small:last-child{opacity:.8}
 .tw-gruppe{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;font-weight:900;font-size:.95rem}.tw-gruppe:first-child{margin-top:4px}
 .tw-gruppe button{font-size:.76rem;font-weight:800;padding:7px 12px;border-radius:999px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);min-height:36px}
 .tw-raster{display:grid;grid-template-columns:1fr 1fr;gap:9px}@media(min-width:600px){.tw-raster{grid-template-columns:repeat(3,1fr)}}
@@ -180,7 +194,12 @@ html.stil-buch .tw-fertig{border:3px solid #3d2b29;box-shadow:0 4px 0 #3d2b29;ba
                 return;
             }
             if (!t) { I.innerHTML = '<div class="tw-info">Themen werden geladen …</div>'; return; }
-            const F = faecher(t);
+            const F = faecher(t), K = alleVon(t);
+            if (K.length > 2 && t.value !== "quer") {
+                const an = K.every(k => o.wahl.has(k)), b = document.createElement("button"); b.type = "button"; b.className = "tw-allesk" + (an ? " an" : ""); b.setAttribute("aria-pressed", an);
+                b.innerHTML = `<b>${an ? "✓" : "🎲"}</b><span>${an ? "Alles gemischt" : "Alles mischen"}<small>${e(alleName(t))} · ${K.reduce((n, k) => n + anzahl(k), 0).toLocaleString("de-DE")} Fragen</small></span>`;
+                b.onclick = () => { F.forEach(f => Array.from(o.wahl).forEach(k => { if (gehoert(k, f)) o.wahl.delete(k); })); if (!an) K.forEach(k => o.wahl.add(k)); fertig(); }; I.appendChild(b);
+            }
             if (t.value === "spass") {
                 const da = new Set(); let i = 0;
                 GRUPPEN.forEach(g => { const li = g[1].map(k => F.find(f => f.key === k)).filter(f => f && anzahl(f.key)); li.forEach(f => da.add(f.key)); if (li.length) { gruppe(I, g[0], li, i); i += 3; } });
@@ -200,7 +219,7 @@ html.stil-buch .tw-fertig{border:3px solid #3d2b29;box-shadow:0 4px 0 #3d2b29;ba
         d.innerHTML = `<div class="tw-oben"><div class="tw-kopf"><b>Themen wählen</b><button type="button" class="tw-zu" aria-label="Schließen">✕</button></div><input class="tw-suche" type="search" placeholder="🔍 Thema suchen …" aria-label="Thema suchen"><div class="tw-reiter"></div></div><div class="tw-mitte"></div><div class="tw-unten"><div class="tw-stand"><span></span><span><button type="button">🎲 Überrasch mich</button><button type="button">Leeren</button></span></div><button type="button" class="tw-fertig"></button></div>`;
         document.body.appendChild(d); const ueber = document.body.style.overflow; document.body.style.overflow = "hidden";
         const q = (s) => d.querySelector(s), st = q(".tw-stand span"), fe = q(".tw-fertig");
-        const stand = () => { const n = wahl.size; st.textContent = n ? "Antippen fügt hinzu" : "Tippe an, was du magst"; fe.disabled = !n; fe.textContent = n ? "Fertig · " + (n === 1 ? "1 Thema" : n + " Themen gemischt") : "Noch nichts gewählt"; };
+        const stand = () => { const n = wahl.size; st.textContent = n ? "Antippen fügt hinzu" : "Tippe an, was du magst"; fe.disabled = !n; fe.textContent = n ? "Fertig · " + (n === 1 ? "1 Thema" : bund(Array.from(wahl)).some(x => x.alle) ? mengeText(Array.from(wahl)) : n + " Themen gemischt") : "Noch nichts gewählt"; };
         const o = { reiter: q(".tw-reiter"), inhalt: q(".tw-mitte"), mode: "alle", wahl, tab, nachher: stand }, F = Flaeche(o);
         const zu = () => { d.remove(); document.body.style.overflow = ueber; document.removeEventListener("keydown", esc); document.removeEventListener("fragen-nachgeladen", F.zeichne); if (alt && alt.focus) try { alt.focus({ preventScroll: true }); } catch (x) { /* */ } };
         const esc = (ev) => { if (ev.key === "Escape") zu(); };
@@ -221,9 +240,9 @@ html.stil-buch .tw-fertig{border:3px solid #3d2b29;box-shadow:0 4px 0 #3d2b29;ba
     const vorgeladen = {};
     function lade(keys) { const neu = keys.filter(k => !vorgeladen[k]); if (!neu.length || typeof ladeFragenFuer !== "function") return Promise.resolve(); neu.forEach(k => vorgeladen[k] = 1); return ladeFragenFuer(neu).catch(() => neu.forEach(k => delete vorgeladen[k])); }
     function zeichneOrt(k) {
-        const o = ORTE[k], w = wahlVon(k), sig = w.join("|"); if (o.sig === sig) return; o.sig = sig; lade(w);
-        o.box.innerHTML = `<h4><span>Themen</span><span>${w.length > 1 ? w.length + " gemischt" : ""}</span></h4><div class="tw-marken">${w.map((x, i) => `<span class="tw-marke ${w.length < 2 ? "fest" : ""}"><span>${e(name(x))}</span>${w.length > 1 ? `<button type="button" data-i="${i}" aria-label="${e(ohneEmoji(name(x)))} entfernen">✕</button>` : ""}</span>`).join("") || '<span class="tw-info">Noch kein Thema gewählt</span>'}</div><div class="tw-knoepfe"><button type="button" class="tw-knopf">＋ Themen wählen</button><button type="button" class="tw-knopf leise" aria-label="Zufällige Themen">🎲</button></div>`;
-        o.box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { w.splice(+b.dataset.i, 1); setzeOrt(k, w); });
+        const o = ORTE[k], w = wahlVon(k), B = bund(w), sig = w.join("|"); if (o.sig === sig) return; o.sig = sig; lade(w);
+        o.box.innerHTML = `<h4><span>Themen</span><span>${w.length > 1 ? mengeText(w) : ""}</span></h4><div class="tw-marken">${B.map((x, i) => `<span class="tw-marke ${B.length < 2 ? "fest" : ""}"><span>${e(x.name)}</span>${B.length > 1 ? `<button type="button" data-i="${i}" aria-label="${e(ohneEmoji(x.name))} entfernen">✕</button>` : ""}</span>`).join("") || '<span class="tw-info">Noch kein Thema gewählt</span>'}</div><div class="tw-knoepfe"><button type="button" class="tw-knopf">＋ Themen wählen</button><button type="button" class="tw-knopf leise" aria-label="Zufällige Themen">🎲</button></div>`;
+        o.box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { const weg = B[+b.dataset.i].keys; setzeOrt(k, w.filter(x => weg.indexOf(x) < 0)); });
         const kn = o.box.querySelectorAll(".tw-knopf"), tab = () => { const z = wahlVon(k)[0], a = bereiche("alle").find(x => faecher(x).some(f => gehoert(z, f))); return a ? a.value : "spass"; };
         kn[0].onclick = () => oeffne(wahlVon(k), l => setzeOrt(k, l), tab());
         kn[1].onclick = () => setzeOrt(k, zufall("alle", tab(), 3));
@@ -250,5 +269,5 @@ html.stil-buch .tw-fertig{border:3px solid #3d2b29;box-shadow:0 4px 0 #3d2b29;ba
     }
     function start() { einbauen(); haken(); lauf(); setInterval(lauf, 300); document.addEventListener("datenbanken-geladen", () => Object.keys(ORTE).forEach(k => ORTE[k].sig = null)); }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-    window.ThemenWahl = { oeffne, Flaeche, zufall, name, faecher, themen, bereiche, lade, _wahl: wahlVon, _setze: setzeOrt };
+    window.ThemenWahl = { oeffne, Flaeche, zufall, name, faecher, themen, bereiche, bund, mengeText, lade, _wahl: wahlVon, _setze: setzeOrt };
 })();

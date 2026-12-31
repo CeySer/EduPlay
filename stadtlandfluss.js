@@ -319,9 +319,9 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
         k.wort.classList.add("text-slate-950");
         k.bingo.style.background = "linear-gradient(135deg,#06b6d4,#8b5cf6)";
         k.bingo.innerHTML = '<span class="text-2xl">🎱</span> Bingo / Tombola';
-        gruppe("🧠 Quiz & Wissen", [k.quiz, k.vokabel]);
-        gruppe("🔤 Wörter", [k.wort, k.raetsel, k.slf]);
-        gruppe("🧮 Rechnen & Glück", [k.kopf, k.bingo]);
+        gruppe("🧠 Wissen", [k.quiz]);          // „Städte raten“ kommt aus stadtraten.js dazu
+        gruppe("🔤 Wörter", [k.vokabel, k.wort, k.raetsel, k.slf]);
+        gruppe("🔢 Zahlen", [k.kopf, k.bingo]);
         k.wort.classList.remove("text-white"); k.wort.classList.add("text-slate-950");
         alteGrids.forEach(g => { if (g && g.id !== "view-spielen" && !g.children.length) g.remove(); });
         box.setAttribute("data-fertig", "1");

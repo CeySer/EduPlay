@@ -1,5 +1,20 @@
 
 
+        // ============================================================
+        //  TESTPHASE: alles frei, keine Coins zu sehen.
+        //  Vor der Veröffentlichung auf false stellen – dann sind Preise,
+        //  Coins und der Belohnungs-Shop wieder da.
+        // ============================================================
+        window.GRATIS = true;
+        if (window.GRATIS) {
+            document.documentElement.classList.add("ohne-coins");
+            document.head.insertAdjacentHTML("beforeend", "<style>html.ohne-coins .nur-coins,html.ohne-coins .player-coins,html.ohne-coins .mh-coins,html.ohne-coins .rr-coins,html.ohne-coins #view-schriftlich .sr-coins{display:none!important}</style>");
+            document.addEventListener("DOMContentLoaded", () => {
+                const t = window.showToast; if (typeof t !== "function") return;
+                window.showToast = function (m, ...rest) { return t.call(this, typeof m === "string" ? m.replace(/\s*[·:(]?\s*[+−-]\s*\d[\d.]*\s*(🪙|Coins?)\)?/g, "") : m, ...rest); };
+            });
+        } else document.head.insertAdjacentHTML("beforeend", "<style>.nur-gratis{display:none!important}</style>");
+
         let OFFLINE_MODUS_AKTIV = false;
         let hubWatchUnsub = null;
 
@@ -2762,7 +2777,7 @@ const geladen = _questionCounts[key] || 0;
             },
             {
                 title: "⭐ Belohnungen & Tipps",
-                body: "Coins und Abzeichen sammeln, Belohnungen einlösen. Blitz-Übung und „Weitermachen“ helfen beim Dranbleiben. Viel Spaß!"
+                body: (window.GRATIS ? "Abzeichen sammeln und dein Haus einrichten. " : "Coins und Abzeichen sammeln, Belohnungen einlösen. ") + "Blitz-Übung und „Weitermachen“ helfen beim Dranbleiben. Viel Spaß!"
             }
         ];
         let onboardStep = 0;

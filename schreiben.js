@@ -33,7 +33,7 @@
         const g = Math.max(0, Math.min(n, TAG_MAX - (d.heute || 0)));
         d.heute = (d.heute || 0) + g; p.coins = (p.coins || 0) + g;
         try { if (typeof updateMenuGamification === "function") updateMenuGamification(); } catch (x) { }
-        return g;
+        return window.GRATIS ? 0 : g;
     }
     function sag(t, immer) {
         try { if (typeof speakText === "function" && (immer || typeof vorleseModus === "undefined" || vorleseModus === "auto")) speakText(t); } catch (x) { }
@@ -60,7 +60,7 @@
 ${naechstes ? `<button class="sb-weiter" onclick="Schreiben.los('${naechstes}')"><span class="sb-gross">${Spur.bild(naechstes, "#fff")}</span><span><b>Weiter geht’s!</b><small>${tab === "abc" ? "Buchstabe " + naechstes : "Zahl " + naechstes}</small></span><em>▶</em></button>` : `<p class="sb-fertig">🏆 Alles geschafft! Üben kannst du trotzdem weiter.</p>`}
 ${tab === "abc" && name ? `<button class="sb-name" onclick="Schreiben.los('name')"><b>✏️ Mein Name</b><span>${name.map(z => Spur.bild(z, "#3d2b29")).join("")}</span>${sterne(st.name || 0)}</button>` : ""}
 <div class="sb-gitter">${liste.map((z, i) => `<button class="sb-kachel${st[z] ? " da" : ""}" style="--f:${FARBEN[i % FARBEN.length]}" onclick="Schreiben.los('${z}')" aria-label="${tab === "abc" ? "Buchstabe" : "Zahl"} ${z}"><span>${Spur.bild(z, "var(--f)")}${tab === "abc" && z !== "ß" ? Spur.bild(klein(z), "var(--f)") : ""}</span>${sterne(st[z] || 0)}</button>`).join("")}</div>
-<p class="sb-hinweis">Beim ersten Mal gibt es 5 🪙, beim Üben 2 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
+<p class="sb-hinweis nur-coins">Beim ersten Mal gibt es 5 🪙, beim Üben 2 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
     }
 
     // ---------------- Eine Übung ----------------

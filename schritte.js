@@ -244,7 +244,7 @@ ${Z.stufe < 2 ? `<button type="button" class="sf-klein" data-neu="1">🔄 Nochma
     function belohnt(id) {
         try {
             if (!currentPlayer) return ""; const h = new Date().toISOString().slice(0, 10), m = currentPlayer.hilfeTag && currentPlayer.hilfeTag.t === h ? currentPlayer.hilfeTag : (currentPlayer.hilfeTag = { t: h, l: [] });
-            if (m.l.includes(id) || m.l.length >= 12) return ""; m.l.push(id); addXP(5); return " +5 🪙";
+            if (m.l.includes(id) || m.l.length >= 12) return ""; m.l.push(id); addXP(5); return window.GRATIS ? "" : " +5 🪙";
         } catch (e) { return ""; }
     }
     const stumm = () => { try { speechSynthesis.cancel(); } catch (e) { } };

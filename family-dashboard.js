@@ -2981,12 +2981,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-3 gap-1.5 mt-3">
+                            <div class="grid gap-1.5 mt-3" style="grid-template-columns:repeat(auto-fit,minmax(80px,1fr))">
                                 <div class="rounded-xl bg-white/5 border border-white/5 py-2 text-center">
                                     <div class="text-[10px] text-gray-500 font-bold">Streak</div>
                                     <div class="text-sm font-black text-orange-300">🔥 ${streak}</div>
                                 </div>
-                                <div class="rounded-xl bg-white/5 border border-white/5 py-2 text-center">
+                                <div class="rounded-xl bg-white/5 border border-white/5 py-2 text-center nur-coins">
                                     <div class="text-[10px] text-gray-500 font-bold">Coins</div>
                                     <div class="text-sm font-black text-yellow-400">🪙 ${p.coins || 0}</div>
                                 </div>
@@ -3359,7 +3359,7 @@
                                     <span class="text-yellow-400 text-sm">${lvl.current.icon} ${lvl.current.name}</span>
                                 </div>
                                 <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs mt-1">
-                                    <span class="text-yellow-400 font-bold">🪙 ${p.coins || 0}</span>
+                                    <span class="text-yellow-400 font-bold nur-coins">🪙 ${p.coins || 0}</span>
                                     <span class="text-gray-400">🔥 ${p.streak ? p.streak.count : 0}d Streak</span>
                                     <span class="${accuracy >= 80 ? 'text-emerald-400' : accuracy >= 50 ? 'text-yellow-400' : 'text-rose-400'}">${accuracy}% Treffer</span>
                                 </div>

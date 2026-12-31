@@ -248,7 +248,7 @@
             zeigeTipp(q, false);
             return;
         }
-        const hatSpieler = (typeof currentPlayer !== "undefined" && currentPlayer);
+        const hatSpieler = !window.GRATIS && (typeof currentPlayer !== "undefined" && currentPlayer);
         const coins = hatSpieler ? (currentPlayer.coins || 0) : 0;
         if (hatSpieler && coins < PREIS) {
             sage("Hu-huu! Ein Tipp kostet " + PREIS + " 🪙 – du hast " + coins + ". Spar noch ein bisschen!", 3500);
@@ -257,7 +257,7 @@
         laune("denkt", 5000); beweg("neig");
         const art = q.hint ? "dir einen Tipp geben" : "zwei falsche Antworten wegnehmen";
         sage("Soll ich dir helfen? Ich kann " + art + "."
-            + "<br><button type='button' class='eddi-knopf eddi-ja' id='eddi-ja'>Ja! (" + (hatSpieler ? PREIS + " 🪙" : "gratis") + ")</button>"
+            + "<br><button type='button' class='eddi-knopf eddi-ja' id='eddi-ja'>Ja!" + (window.GRATIS ? "" : " (" + (hatSpieler ? PREIS + " 🪙" : "gratis") + ")") + "</button>"
             + "<button type='button' class='eddi-knopf eddi-nein' id='eddi-nein'>Nein danke</button>");
         document.getElementById("eddi-ja").onclick = function (ev) {
             ev.stopPropagation();

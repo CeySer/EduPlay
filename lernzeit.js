@@ -321,7 +321,7 @@
         p.coins = (p.coins || 0) + FOKUS_COINS;
         try { if (typeof updateMenuGamification === "function") updateMenuGamification(); } catch (x) { }
         try { if (typeof showToast === "function") showToast(`🔥 ${FOKUS_SEK / 60} Minuten am Stück gelernt! +${FOKUS_COINS} 🪙`, "success"); } catch (x) { }
-        try { if (window.Eddi) Eddi.sage(`🔥 Fokus-Serie! ${FOKUS_SEK / 60} Minuten am Stück – super konzentriert! +${FOKUS_COINS} 🪙`, 4000); } catch (x) { }
+        try { if (window.Eddi) Eddi.sage(`🔥 Fokus-Serie! ${FOKUS_SEK / 60} Minuten am Stück – super konzentriert!${window.GRATIS ? "" : ` +${FOKUS_COINS} 🪙`}`, 4000); } catch (x) { }
         speichern();
     }
     // ---------- Lernauftrag zählen, erledigen, beenden ----------

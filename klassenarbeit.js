@@ -554,7 +554,7 @@
             <div class="ka-note" style="color:${notenFarbe(n)}">${n}</div>
             <div class="text-lg font-black">${NOTEN_TEXT[n]}</div>
             <div class="text-sm text-gray-300">${(Math.round(pkt * 2) / 2).toString().replace(".", ",")} von ${max} Punkten · ${prozent} % · ${Math.floor(sek / 60)}:${String(sek % 60).padStart(2, "0")} Min.</div>
-            ${lohn ? `<div class="text-sm font-bold text-amber-300">+${lohn} Coins</div>` : ""}
+            ${lohn && !window.GRATIS ? `<div class="text-sm font-bold text-amber-300">+${lohn} Coins</div>` : ""}
           </div>
           ${fehler.length ? `<div class="glass-card p-4 space-y-2"><div class="text-sm font-black">📌 Das solltest du noch üben (${fehler.length})</div>${fehlerHtml}
              <p class="text-[11px] text-gray-500">Diese Aufgaben kommen beim nächsten Üben zuerst dran.</p></div>`

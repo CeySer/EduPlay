@@ -586,7 +586,7 @@
             const st = aufgabeStatus(a, currentPlayer);
             if (st.code !== 'erledigt') return;
             bel[id] = Date.now();
-            protokoll('aufgabe', 'Aufgabe erledigt: ' + (a.titel || ''), a.coins > 0 ? '+' + a.coins + ' Coins' : '');
+            protokoll('aufgabe', 'Aufgabe erledigt: ' + (a.titel || ''), a.coins > 0 && !window.GRATIS ? '+' + a.coins + ' Coins' : '');
             if (a.coins > 0) {
                 currentPlayer.coins = (currentPlayer.coins || 0) + a.coins;
                 currentPlayer.xp = (currentPlayer.xp || 0) + a.coins;
@@ -594,7 +594,7 @@
             }
         });
         if (summe > 0) {
-            toast('✅ Aufgabe erledigt: +' + summe + ' Coins!', 'success');
+            toast(window.GRATIS ? '✅ Aufgabe erledigt!' : '✅ Aufgabe erledigt: +' + summe + ' Coins!', 'success');
             const c = document.getElementById('menu-coins');
             if (c) c.innerText = currentPlayer.coins || 0;
         }
@@ -685,7 +685,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         const inhalt = (tabs[EB.tab] || renderUebersicht)();
         const navTab = EB.tab === 'kind' ? 'uebersicht' : EB.tab;
         const liveNeu = typeof window.lernzeitNeu === 'function' ? window.lernzeitNeu() : 0;
-        const nav = [['uebersicht', '🏠', 'Start'], ['live', '⏱️', 'Live'], ['aufgaben', '📋', 'Aufgaben'], ['verlauf', '🕒', 'Verlauf'], ['belohnungen', '🎁', 'Prämien'], ['einstellungen', '⚙️', 'Optionen']]
+        const nav = [['uebersicht', '🏠', 'Start'], ['live', '⏱️', 'Live'], ['aufgaben', '📋', 'Aufgaben'], ['verlauf', '🕒', 'Verlauf'], ['belohnungen', '🎁', 'Prämien'], ['einstellungen', '⚙️', 'Optionen']].filter(n => !(window.GRATIS && n[0] === 'belohnungen'))
             .map(n => `<button class="${n[0] === navTab ? 'eb-on' : ''}" onclick="ebTab('${n[0]}')"><b>${n[1]}${n[0] === 'live' && liveNeu ? `<i class="eb-navzahl">${liveNeu}</i>` : ''}</b>${n[2]}</button>`).join('');
         const scroll = window.scrollY;
         const kopf = `<div class="eb-row" style="padding-top:4px"><button class="eb-mini" onclick="ebZurApp()">‹ Zur App</button><span class="eb-sp" style="text-align:center;font-weight:900;color:#fbbf24">👨‍👩‍👧‍👦 Eltern-Bereich</span><button class="eb-mini" onclick="ebSperren()" title="Eltern-Bereich sperren">🔒</button></div>`;
@@ -803,7 +803,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             else if (a.faellig) zeile2.push('bis ' + datumKurz(a.faellig));
             if (a.st.ergebnis && a.typ !== 'test') zeile2.push(a.st.ergebnis);
         }
-        if (a.coins > 0) zeile2.push(a.st.code === 'erledigt' ? '🪙 ' + a.coins + ' Coins bekommen' : '🪙 +' + a.coins + ' Coins');
+        if (a.coins > 0 && !window.GRATIS) zeile2.push(a.st.code === 'erledigt' ? '🪙 ' + a.coins + ' Coins bekommen' : '🪙 +' + a.coins + ' Coins');
         const chip = a.st.code === 'erledigt' && a.st.ergebnis && a.typ !== 'zeit' ? '✓ ' + a.st.ergebnis : txt;
         return `<div class="eb-card" style="${a.st.code === 'ueberfaellig' ? 'border-color:rgba(239,68,68,.35)' : ''}">
             <div class="eb-row"><b class="eb-sp">${TYP_ICON[a.typ] || '📌'} ${h(a.titel)}</b><span class="eb-chip ${cls}" style="margin-top:0">${h(chip)}</span></div>
@@ -828,7 +828,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         const lv = typeof getLevelInfo === 'function' ? getLevelInfo(p.xp || 0) : null;
         let html = `<button class="eb-mini" style="margin-top:6px" onclick="ebTab('uebersicht')">‹ Übersicht</button>
             <div class="eb-row" style="margin-top:10px">${ava(k, p)}
-            <div class="eb-sp"><h1>${h(p.name)}</h1><div class="eb-sub">${[klasse(p), lv ? lv.current.icon + ' ' + lv.current.name : '', (p.coins || 0) + ' Coins'].filter(Boolean).join(' · ')}</div></div>
+            <div class="eb-sp"><h1>${h(p.name)}</h1><div class="eb-sub">${[klasse(p), lv ? lv.current.icon + ' ' + lv.current.name : '', window.GRATIS ? '' : (p.coins || 0) + ' Coins'].filter(Boolean).join(' · ')}</div></div>
             <button class="eb-mini" onclick="ebWizard(null,'${js(k)}')">＋ Aufgabe</button></div>
             <button class="eb-btn eb-sek" style="margin-top:10px" onclick="ebStatistik('${js(k)}')">📊 Ganze Statistik: Lernzeit, Tests, Kurse, Stärken &amp; Schwächen</button>`;
 
@@ -996,7 +996,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         if (window.WortListen) WortListen.edSchluss();
         if (typ === 'lektion' || typ === 'kurs') typ = 'lern';
         const ks = kinder();
-        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: [], rrK: null, srK: null, srRunden: 1, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
+        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: window.GRATIS ? 0 : 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: [], rrK: null, srK: null, srRunden: 1, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
         if (typ && kind) EB.wiz.schritt = 3;
         let m = document.getElementById('eb-modal');
         if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
@@ -1231,6 +1231,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             + `<div data-wl-editor></div><div class="eb-sub">Erledigt, sobald dein Kind beim Schreiben oder Diktat 80 % schafft.</div>`;
     }
     function coinsWahl() {
+        if (window.GRATIS) return '';
         const w = EB.wiz;
         return `<div class="eb-sub" style="margin-top:0">Belohnung bei Erledigung</div><div class="eb-seg">` + [0, 10, 20, 50, 100]
             .map(c => `<button data-was="coins" data-wert="${c}" class="${w.coins === c ? 'eb-on' : ''}" onclick="ebWiz('coins',${c})">${c ? '+' + c + ' 🪙' : 'keine'}</button>`).join('') + `</div>`;
@@ -1407,7 +1408,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             ? await appConfirm(`${p.name} bekommt einen Übungstest (10 Min.) zu „${katLabel(cat)}“. Ein offener Test wird dabei ersetzt.`, { titel: 'Üben lassen', icon: '🎯', okText: 'Zuweisen', abbrechenText: 'Abbrechen' })
             : confirm('Übungstest zuweisen?');
         if (!ok) return;
-        if (vergebeTest(k, [cat], 10, 'Üben: ', '', 20)) toast('Übungstest für ' + p.name + ' vergeben (+20 Coins bei Erledigung).');
+        if (vergebeTest(k, [cat], 10, 'Üben: ', '', 20)) toast('Übungstest für ' + p.name + ' vergeben' + (window.GRATIS ? '.' : ' (+20 Coins bei Erledigung).'));
     }
 
     function finde(k, id) {
@@ -1479,7 +1480,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             link += '?aufgabe=' + a.ids.map(x => (a.typ === 'lektion' ? 'L.' : 'K.') + x).join(',');
         }
         const frist = a.faellig ? ' – bis ' + datumKurz(a.faellig) : '';
-        const text = `⏰ Erinnerung für ${p.name}${frist}:\n• ${a.titel}${a.coins > 0 ? `\n🪙 +${a.coins} Coins, wenn erledigt` : ''}\n\nHier geht's los 👉 ${link}`;
+        const text = `⏰ Erinnerung für ${p.name}${frist}:\n• ${a.titel}${a.coins > 0 && !window.GRATIS ? `\n🪙 +${a.coins} Coins, wenn erledigt` : ''}\n\nHier geht's los 👉 ${link}`;
         if (navigator.share) navigator.share({ text }).catch(() => { });
         else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
     }

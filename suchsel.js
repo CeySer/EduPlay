@@ -458,7 +458,7 @@
             if (!b || !suchselState) return;
             const rest = SUCHSEL_MAX_TIPPS - (suchselState.tipps || 0);
             const offen = suchselState.words.length - suchselState.found.size;
-            b.innerText = rest > 0 ? `💡 Tipp (noch ${rest}) · −1 🪙` : "💡 Keine Tipps mehr";
+            b.innerText = rest > 0 ? `💡 Tipp (noch ${rest})${window.GRATIS ? "" : " · −1 🪙"}` : "💡 Keine Tipps mehr";
             b.disabled = rest <= 0 || offen <= 0 || suchselState.finished;
             b.style.opacity = b.disabled ? ".45" : "1";
         }
@@ -549,7 +549,7 @@
             const offen = suchselState.words.length - suchselState.found.size;
             if (offen <= 0) return;
             const ok = (typeof appConfirm === "function")
-                ? await appConfirm(`Die ${offen} restlichen Wörter werden im Gitter gezeigt. Dafür gibt's keine Coins mehr.`, {
+                ? await appConfirm(`Die ${offen} restlichen Wörter werden im Gitter gezeigt. ${window.GRATIS ? "" : "Dafür gibt's keine Coins mehr."}`, {
                     titel: "Suchsel auflösen?", icon: "🏳️", okText: "Auflösen", abbrechenText: "Weiter suchen", gefahr: true
                 })
                 : true;
@@ -604,7 +604,7 @@
             const title = gaveUp ? "Aufgelöst – nächstes Mal klappt's!" : "Alle Wörter gefunden!";
             const emoji = gaveUp ? "🏳️" : "🔍";
             const tippText = tipps ? ` · ${tipps} Tipp${tipps === 1 ? "" : "s"}` : "";
-            const summary = gaveUp ? `${foundCount}/${total} selbst gefunden${tippText} · +${coins} 🪙` : `${total} Wörter${tippText} · +${coins} 🪙`;
+            const summary = gaveUp ? `${foundCount}/${total} selbst gefunden${tippText}${window.GRATIS ? "" : ` · +${coins} 🪙`}` : `${total} Wörter${tippText}${window.GRATIS ? "" : ` · +${coins} 🪙`}`;
 
             const box = document.getElementById("test-result-content");
             if (box) {

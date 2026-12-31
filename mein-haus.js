@@ -3190,7 +3190,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog mh-bastel"><div class="mh-bastel-links"><div class="mh-bild mh-salonbild"></div><h3>${esc2(S2.name)} im Salon</h3>
 </div>
 <div class="mh-bastel-rechts">${kopfB}${w ? `<div class="st-auftrag"><svg viewBox="-16 -8 152 140" xmlns="http://www.w3.org/2000/svg">${figurInner(w, "froh")}</svg><span class="st-text"><small>Ich hätte gern:</small>${salonText(w)}</span></div>` : ""}<div class="sl-schritte">${SALON_SCHRITTE.map(([id, ic, n]) => `<button class="${sch === id ? "an" : ""}${S2.fertig[id] ? " ok" : ""}" data-s="${id}"><b>${ic}</b>${n}</button>`).join("")}</div>${inhalt}</div>
-<div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!${S2.f ? " · 🪙 " + SALON_PREIS : ""}</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
+<div class="mh-bastel-knoepfe"><button class="mh-ja" data-fertig="1">✨ Fertig!${S2.f && !window.GRATIS ? " · 🪙 " + SALON_PREIS : ""}</button><button class="mh-nein" onclick="MeinHaus._zu()">Abbrechen</button></div></div></div>`;
         salonBild();
         const m = $("mh-modal");
         m.querySelectorAll("[data-s]").forEach(x => x.onclick = () => { S2.schritt = x.dataset.s; sfx("tap"); salonZeichnen(); });
@@ -3256,7 +3256,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         klang("tada"); funken();
         const lob = perfekt ? `${esc2(S2.name)}: „Genau so wollte ich es – danke!“${g ? ` +${g} 🪙` : ""}` : `${esc2(S2.name)}: „Wow, ich sehe toll aus! 😍“`;
         $("mh-modal").innerHTML = `<div class="mh-modal"><div class="mh-dialog"><div class="mh-bild mh-salonbild" style="height:190px"></div><h3>${lob}</h3><p>Und jetzt?</p>
-<button class="mh-ja" data-ziel="bleib">🧒 Bleibt hier${D.besitz.includes("fig_" + S2.id) || !KAT["fig_" + S2.id].preis ? "" : " · 🪙 " + KAT["fig_" + S2.id].preis}</button><button class="mh-nein" data-ziel="tschuess">${S2.gast ? "👋 Tschüss, bis bald!" : "👋 Tschüss – nächste Kundin"}</button></div></div>`;
+<button class="mh-ja" data-ziel="bleib">🧒 Bleibt hier${D.besitz.includes("fig_" + S2.id) || !KAT["fig_" + S2.id].preis || window.GRATIS ? "" : " · 🪙 " + KAT["fig_" + S2.id].preis}</button><button class="mh-nein" data-ziel="tschuess">${S2.gast ? "👋 Tschüss, bis bald!" : "👋 Tschüss – nächste Kundin"}</button></div></div>`;
         salonBild("lacht");
         const m = $("mh-modal");
         m.querySelector('[data-ziel="bleib"]').onclick = () => {
@@ -5621,8 +5621,11 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     let D = null, raum = "wohn", tab = "sachen", auswahl = null, uidN = 1;
     const ich = () => (typeof activePlayerKey !== "undefined" && activePlayerKey) || "gast";
     const spieler = () => (typeof currentPlayer !== "undefined" && currentPlayer) ? currentPlayer : null;
-    function coins() { const p = spieler(); return p ? (p.coins || 0) : (window.__mhDemoCoins || 0); }
+    // Testphase (window.GRATIS in app-config.js): alles frei, nichts wird bezahlt oder angezeigt
+    const raumDa = (id) => !!window.GRATIS || D.raeume.includes(id);
+    function coins() { if (window.GRATIS) return 1e9; const p = spieler(); return p ? (p.coins || 0) : (window.__mhDemoCoins || 0); }
     function zahle(n) {
+        if (window.GRATIS) return;
         const p = spieler();
         if (p) { p.coins = (p.coins || 0) - n; try { savePlayerProgress(); } catch (x) { } try { if (typeof updateMenuGamification === "function") updateMenuGamification(); } catch (x) { } }
         else window.__mhDemoCoins = (window.__mhDemoCoins || 0) - n;
@@ -5696,7 +5699,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         if (!d.besitz.includes("mondsonne")) d.besitz.push("mondsonne");
         if (!d.msGeschenkt) { d.msGeschenkt = 1; const g = d.zimmer.garten; if (g && d.raeume.includes("garten") && !g.dinge.some(o => o.id === "mondsonne")) g.dinge.push({ u: 900000 + Math.floor(Math.random() * 99999), id: "mondsonne", x: 1700, y: 250, f: 0 }); }
         // Schmink-Studio gibt es nicht mehr (30.12.2026): Raum weg, Coins zurück
-        if (d.raeume.includes("schminkstudio")) { d.raeume = d.raeume.filter(r => r !== "schminkstudio"); setTimeout(() => { try { zahle(-400); speichern(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); toastZeigen("Das Schmink-Studio ist zu. Du bekommst 400 🪙 zurück!"); } catch (x) { } }, 1500); }
+        if (d.raeume.includes("schminkstudio")) { d.raeume = d.raeume.filter(r => r !== "schminkstudio"); setTimeout(() => { try { zahle(-400); speichern(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); toastZeigen("Das Schmink-Studio ist zu." + (window.GRATIS ? "" : " Du bekommst 400 🪙 zurück!")); } catch (x) { } }, 1500); }
         delete d.zimmer.schminkstudio; if (d.vitrinen) delete d.vitrinen.schminkstudio;
         for (const r of RAEUME) if (!d.zimmer[r.id]) d.zimmer[r.id] = { tapete: "creme", boden: "dielen", dinge: [] };
         for (const r of Object.values(d.zimmer)) for (const o of r.dinge) uidN = Math.max(uidN, (o.u || 0) + 1);
@@ -6617,7 +6620,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         const r = reiter || art(raum), w = r === "tempo" || r === "entdecken" ? "a" : "m", andere = w === "a" ? "m" : "a", liste = RAEUME.filter(x => art(x.id) === r);
         const tab = (id, t) => `<button class="${r === id ? "an" : ""}" onclick="MeinHaus._zimmerwahl('${id}')">${t}</button>`;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-raumdialog"><div class="mh-reiter">${w === "a" ? tab("tempo", "🏁 Tempo &amp; Sport") + tab("entdecken", "🦖 Entdecken") : tab("haus", "🏠 Zuhause") + tab("laeden", "🏙️ Läden") + tab("draussen", "🌳 Draußen")}</div>
-<div class="mh-zimmer">${liste.map(x => { const hat = D.raeume.includes(x.id); return `<button class="mh-zkarte ${x.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${x.id}')"><span class="mh-zicon">${x.icon}</span><b>${x.name}</b>${hat ? (x.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${x.preis} 🪙</small>`}</button>`; }).join("")}</div>
+<div class="mh-zimmer">${liste.map(x => { const hat = raumDa(x.id); return `<button class="mh-zkarte ${x.id === raum ? "an" : ""} ${hat ? "" : "zu"}" onclick="MeinHaus._zu();MeinHaus._raum('${x.id}')"><span class="mh-zicon">${x.icon}</span><b>${x.name}</b>${hat ? (x.id === raum ? "<small>Hier bist du</small>" : "") : `<small>🔒 ${x.preis} 🪙</small>`}</button>`; }).join("")}</div>
 ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙️ Straße von außen ansehen</button>` : ""}<div class="mh-garknoepfe" style="margin-top:8px"><button class="mh-nein" style="background:${andere === "a" ? "#5b8def;color:#fff" : "#ffcf3f"}" onclick="MeinHaus._welt('${andere}')">${WELTEN[andere].icon} Zu: ${WELTEN[andere].name}</button><button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div></div>`;
     }
     function zeichneRaeume() {
@@ -6684,7 +6687,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
         try { if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); } catch (x) { }
         try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (x) { }
         const r = $("mh-root"); if (r) r.innerHTML = "";
-        if (typeof switchView === "function") switchView("rewards");
+        if (typeof switchView === "function") switchView(window.GRATIS ? "menu" : "rewards");
     }
     function menu(auf) {
         menuAuf = auf; const s = $("mh-schublade"); if (s) s.classList.toggle("auf", !!auf);
@@ -6726,7 +6729,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
                 st.style.width = b.offsetWidth + "px"; st.style.height = "100%";
                 st.style.position = "absolute"; st.style.top = "0"; st.style[s === "l" ? "right" : "left"] = "0";
                 v.appendChild(st);
-                nm.innerHTML = n.zu ? `🔒 ${n.name}<small>🪙 ${n.preis}</small>` : (s === "l" ? `‹ ${n.icon} ${n.name}` : `${n.icon} ${n.name} ›`);
+                nm.innerHTML = n.zu && !window.GRATIS ? `🔒 ${n.name}<small>🪙 ${n.preis}</small>` : (s === "l" ? `‹ ${n.icon} ${n.name}` : `${n.icon} ${n.name} ›`);
             });
         }
         $("mh-tuer-l").classList.toggle("zeig", !!links && $("mh-tuer-l").classList.contains("da"));
@@ -6837,7 +6840,7 @@ ${ziele.length ? `<div class="mh-zimmer">${ziele.map(r => `<button class="mh-zka
         const karte = (inner, attr, name, unten) => `<button ${attr}><svg viewBox="-16 -10 152 250" xmlns="http://www.w3.org/2000/svg">${inner}</svg><span>${name}</span>${unten || ""}</button>`;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-korbdlg"><h3>🧒 Figuren</h3>
 ${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><div class="mh-korbliste">${l.map((it, i) => karte(figurInner(lookVon(it), "froh"), `data-k="${i}" aria-label="Figur rausholen"`, "")).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle aus dem Korb holen</button>` : ""}` : ""}
-${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Erwachsene"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.set ? "set" : k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = k.ich || !k.preis || D.besitz.includes(k.id), f = figurFinden(k.id), fr = f && f.r && RAEUME.find(x => x.id === f.r); return karte(figurInner(f ? Object.assign(lookVon(f.o), { sitz: false, liegt: false }) : k.ich ? ichLook() : Object.assign({}, k.figur, k.fest ? {} : (D.figLook || {})[k.id]), "froh"), `data-f="${k.id}" aria-label="Figur"`, k.set || k.ich ? k.name : "", f ? `<small class="mh-wo${f.r === raum ? " hier" : ""}">${f.korb ? "🧺 Korb" : f.r === raum ? "✓ Hier" : fr ? fr.icon + " " + fr.name : ""}</small>` : hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen holt die Figur in dieses Zimmer. Jede gibt es nur einmal – unter dem Bild steht, wo sie gerade ist. Kaufst du eine Figur, gehört dir auch ihre Kleidung – alle Figuren und dein Avatar können sie anziehen.</p>
+${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Erwachsene"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.set ? "set" : k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = window.GRATIS || k.ich || !k.preis || D.besitz.includes(k.id), f = figurFinden(k.id), fr = f && f.r && RAEUME.find(x => x.id === f.r); return karte(figurInner(f ? Object.assign(lookVon(f.o), { sitz: false, liegt: false }) : k.ich ? ichLook() : Object.assign({}, k.figur, k.fest ? {} : (D.figLook || {})[k.id]), "froh"), `data-f="${k.id}" aria-label="Figur"`, k.set || k.ich ? k.name : "", f ? `<small class="mh-wo${f.r === raum ? " hier" : ""}">${f.korb ? "🧺 Korb" : f.r === raum ? "✓ Hier" : fr ? fr.icon + " " + fr.name : ""}</small>` : hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen holt die Figur in dieses Zimmer. Jede gibt es nur einmal – unter dem Bild steht, wo sie gerade ist.${window.GRATIS ? "" : " Kaufst du eine Figur, gehört dir auch ihre Kleidung – alle Figuren und dein Avatar können sie anziehen."}</p>
 <p class="mh-figtipp">So kommt eine Figur in ein anderes Zimmer: antippen und 🚪 wählen. Oder zieh sie an den Rand auf den Durchgang oder in den 🧺 Korb unten links.<br>Auf Sofa, Stuhl oder Bett gezogen setzt oder legt sie sich hin. Kleine Dinge nimmt sie in die Hand: einfach auf die Figur ziehen und dann antippen!</p>
 <button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
         const raus = (idx) => {
@@ -7254,7 +7257,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
     function entdecken(id) {
         if (!D) return; D.entdeckt = D.entdeckt || {}; if (D.entdeckt[id]) return;
         D.entdeckt[id] = 1; const n = Object.keys(D.entdeckt).length;
-        let extra = ""; if (n % 25 === 0) { zahle(-10); extra = " · +10 🪙"; try { const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); } catch (x) { } }
+        let extra = ""; if (n % 25 === 0 && !window.GRATIS) { zahle(-10); extra = " · +10 🪙"; try { const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); } catch (x) { } }
         toastZeigen(`✨ Neu entdeckt: <b>${esc2(KAT[id] ? KAT[id].name : id)}</b> (${n})${extra}`);
         speichern();
     }
@@ -7263,7 +7266,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         const g = GEHEIM.find(x => x[0] === id); if (!g) return;
         D.geheim[id] = Date.now(); zahle(-10);
         try { const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); } catch (x) { }
-        setTimeout(() => { toastZeigen(`🔓 Geheimnis gefunden: <b>${g[1]} ${g[2]}</b> · +10 🪙`); klang2("party"); }, 700);
+        setTimeout(() => { toastZeigen(`🔓 Geheimnis gefunden: <b>${g[1]} ${g[2]}</b>${window.GRATIS ? "" : " · +10 🪙"}`); klang2("party"); }, 700);
         speichern();
     }
     const esc2 = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -7369,7 +7372,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         const probiert = besitz.filter(id => ent[id]).length;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-album"><h3>📖 Mein Entdecker-Album</h3>
 <p class="mh-al-info">Tippe deine Sachen an – jede macht etwas anderes! Ausprobiert: <b>${probiert} von ${besitz.length}</b></p>
-<h4>🔐 Geheimnisse (${Object.keys(geh).length} / ${GEHEIM.length}) · je +10 🪙</h4>
+<h4>🔐 Geheimnisse (${Object.keys(geh).length} / ${GEHEIM.length})${window.GRATIS ? "" : " · je +10 🪙"}</h4>
 <div class="mh-al-geheim">${GEHEIM.map(([id, ic, name, tipp]) => geh[id] ? `<div class="da"><span>${ic}</span><b>${name}</b><small>${tipp}</small></div>` : `<div><span>❓</span><b>???</b><small>${tipp}</small></div>`).join("")}</div>
 <h4>🧸 Deine Sachen</h4>
 <div class="mh-al-sachen">${besitz.map(id => `<div class="${ent[id] ? "da" : ""}" title="${esc2(KAT[id].name)}">${svgVon(KAT[id], 'width="44" height="40" preserveAspectRatio="xMidYMid meet"')}<small>${ent[id] ? esc2(KAT[id].name) : "?"}</small></div>`).join("")}</div>
@@ -7469,6 +7472,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
     // ---------------- Bestellungen, Kasse, Basteln (v2) ----------------
     const BESTELL_MAX = 30;
     function bonusCoins(n) {
+        if (window.GRATIS) return 0;
         const heute = new Date().toISOString().slice(0, 10);
         if (!D.bonusTag || D.bonusTag.tag !== heute) D.bonusTag = { tag: heute, coins: 0 };
         const g = Math.max(0, Math.min(n, BESTELL_MAX - D.bonusTag.coins));
@@ -7612,7 +7616,7 @@ ${tippen ? `<div class="mh-kein" id="mh-kein">${ein ? ein + " €" : "&nbsp;"}</
             const wert = tippen ? Math.round(parseFloat((ein || "x").replace(",", ".")) * 100) : summe();
             if (wert === soll) {
                 const g = bonusCoins(1); klang("kasse");
-                $("mh-modal").querySelector(".mh-dialog").innerHTML = `<div class="mh-kkunde gross">${kopf("lacht")}<div class="mh-kblase">Danke, stimmt genau! 😊</div></div><h3>✅ Richtig!</h3><p>${euro(geld)} − ${euro(preis)} = <b>${euro(soll)}</b></p><p>${g ? `+${g} 🪙` : "Für heute gibt es keine Bonus-Coins mehr – aber super gerechnet!"}</p><button class="mh-ja" onclick="MeinHaus._kasse()">Nächste Kundin</button><button class="mh-nein" onclick="MeinHaus._zu()">Fertig</button>`;
+                $("mh-modal").querySelector(".mh-dialog").innerHTML = `<div class="mh-kkunde gross">${kopf("lacht")}<div class="mh-kblase">Danke, stimmt genau! 😊</div></div><h3>✅ Richtig!</h3><p>${euro(geld)} − ${euro(preis)} = <b>${euro(soll)}</b></p><p>${g ? `+${g} 🪙` : window.GRATIS ? "Super gerechnet!" : "Für heute gibt es keine Bonus-Coins mehr – aber super gerechnet!"}</p><button class="mh-ja" onclick="MeinHaus._kasse()">Nächste Kundin</button><button class="mh-nein" onclick="MeinHaus._zu()">Fertig</button>`;
                 return;
             }
             fehler++; sfx("wrong");
@@ -7660,7 +7664,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     function strasse() {
         sfx("tap");
         $("mh-modal").innerHTML = `<div class="mh-strasse"><div class="mh-strasse-kopf"><button class="mh-rund" aria-label="Schließen" onclick="MeinHaus._zu()">✕</button><h3>🏙️ Einkaufsstraße</h3><button class="mh-heim" onclick="MeinHaus._zu();MeinHaus._raum('wohn')">🏠 Nach Hause</button></div>
-<div class="mh-strasse-reihe">${LADENLISTE.filter(l => weltVon(l.id) === "m").map(l => { const hat = D.raeume.includes(l.id); return `<button class="mh-laden${hat ? "" : " zu"}${l.id === raum ? " hier" : ""}" data-l="${l.id}" aria-label="${l.name}">${fassade(l, hat)}</button>`; }).join("")}</div></div>`;
+<div class="mh-strasse-reihe">${LADENLISTE.filter(l => weltVon(l.id) === "m").map(l => { const hat = raumDa(l.id); return `<button class="mh-laden${hat ? "" : " zu"}${l.id === raum ? " hier" : ""}" data-l="${l.id}" aria-label="${l.name}">${fassade(l, hat)}</button>`; }).join("")}</div></div>`;
         $("mh-modal").querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
             const id = b.dataset.l;
             if (!D.raeume.includes(id)) return kaufDialog("raum", id);
@@ -7801,7 +7805,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
         if (filter === "hier") { const g = RAUMGRUPPEN[raum] || []; return liste.filter(k => g.includes(k.gruppe || "deko")); }
         return liste.filter(k => (k.gruppe || "deko") === filter);
     }
-    const preisSchild = (p) => `<span class="mh-preis">${p ? "🪙 " + p : "gratis"}</span>`;
+    const preisSchild = (p) => window.GRATIS ? "" : `<span class="mh-preis">${p ? "🪙 " + p : "gratis"}</span>`;
     function zeichnePanel() {
         const p = $("mh-panel"); let h = "";
         if (tab === "sachen" || tab === "laden") {
@@ -7811,7 +7815,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
                 ? (k => `<button class="mh-karte" onclick="MeinHaus._hin('${k.id}')">${istNeu(k) ? '<span class="mh-neu">NEU</span>' : ""}<span class="mh-bild">${svgVon(k)}</span>${machtWas(k) ? '<span class="mh-tut" title="Macht was!">⚡</span>' : ""}<span class="mh-name">${k.name}</span></button>`)
                 : (k => `<button class="mh-karte" onclick="MeinHaus._kauf('ding','${k.id}')">${istNeu(k) ? '<span class="mh-neu">NEU</span>' : ""}${preisSchild(k.preis)}<span class="mh-bild">${svgVon(k)}</span>${machtWas(k) ? '<span class="mh-tut" title="Macht was!">⚡</span>' : ""}<span class="mh-name">${k.name}</span></button>`);
             if (!bereichOffen) {
-                h = alle.length ? `<p class="mh-hinweis" style="margin:0 0 8px">${tab === "laden" ? "Was möchtest du kaufen? Tippe auf einen Bereich." : "Was möchtest du hinstellen? Tippe auf einen Bereich."} <b>⚡</b> = macht was!</p>` + bereichsKacheln(alle) : `<div class="mh-leer">${tab === "laden" ? "Du hast schon alles! 🎉" : "Noch nichts da. Schau im Möbelhaus!"}</div>`;
+                h = alle.length ? `<p class="mh-hinweis" style="margin:0 0 8px">${tab === "laden" ? (window.GRATIS ? "Was möchtest du haben?" : "Was möchtest du kaufen?") + " Tippe auf einen Bereich." : "Was möchtest du hinstellen? Tippe auf einen Bereich."} <b>⚡</b> = macht was!</p>` + bereichsKacheln(alle) : `<div class="mh-leer">${tab === "laden" ? "Du hast schon alles! 🎉" : "Noch nichts da. Schau im Möbelhaus!"}</div>`;
                 p.innerHTML = h; return;
             }
             panelCss();
@@ -7837,6 +7841,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     // Wer eine Figur kauft, bekommt ihre Kleidung für alle Figuren und den Avatar dazu
     function kleiderGeben(id) { const k = KAT[id]; if (k && k.figur && !k.ich && window.Figur && Figur.schenke) Figur.schenke(spieler(), k.figur); }
     function kaufDialog(art, id) {
+        if (window.GRATIS) return kaufen(art, id);
         let name, preis, bild, zusatz = "";
         if (art === "ding") { const k = KAT[id]; name = k.name; preis = k.preis; bild = svgVon(k); if (k.figur) zusatz = "Ihre Kleidung und Frisur bekommst du dazu – für alle Figuren und deinen Avatar!"; }
         else if (art === "raum") { const r = RAEUME.find(x => x.id === id); name = r.name; preis = r.preis; bild = `<span style="font-size:5rem;line-height:1">${r.icon}</span>`; }
@@ -7878,8 +7883,8 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
             const k = KAT[id]; if (!D.besitz.includes(id)) { if (coins() < k.preis) return; zahle(k.preis); D.besitz.push(id); sfx("coin"); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); }
             merke(); $("mh-modal").innerHTML = ""; const alt = f.hand; f.hand = { id, f: 0 }; if (alt && alt.id !== id && !(KAT[alt.id] || {}).hand) legHin(f, alt); neuZeichnen(f); figurEmo(f, "lacht"); sprechblase(f, "Danke! Tipp mich an! 👆"); speichern(); werkzeug(); return;
         }
-        sfx("tap"); const l = MHSpass.HANDIDS.map(i => KAT[i]), hab = l.filter(k => D.besitz.includes(k.id)), neu = l.filter(k => !D.besitz.includes(k.id)), karte = (k, mein) => { const geht = mein || coins() >= k.preis; return `<button class="pk-d${mein ? " hat" : ""}" style="font-family:inherit;color:inherit;cursor:pointer;${geht ? "" : "opacity:.5"}" ${geht ? "" : "disabled"} onclick="MeinHaus._geben('${k.id}')">${svgVon(k)}${k.name}${mein ? "" : `<br>🪙 ${k.preis}`}</button>`; };
-        paketBox(`<h3>🎒 Was soll in die Hand?</h3><div class="pk-re" style="max-height:62vh;overflow:auto;padding:2px">${hab.length ? `<b class="pk-t">Deine Sachen</b><div class="pk-dinge">${hab.map(k => karte(k, true)).join("")}</div>` : ""}${neu.length ? `<b class="pk-t" style="margin-top:8px">Neu kaufen (du hast 🪙 ${coins().toLocaleString("de-DE")})</b><div class="pk-dinge">${neu.map(k => karte(k)).join("")}</div>` : ""}</div>`);
+        sfx("tap"); const l = MHSpass.HANDIDS.map(i => KAT[i]), hab = l.filter(k => D.besitz.includes(k.id)), neu = l.filter(k => !D.besitz.includes(k.id)), karte = (k, mein) => { const geht = mein || coins() >= k.preis; return `<button class="pk-d${mein ? " hat" : ""}" style="font-family:inherit;color:inherit;cursor:pointer;${geht ? "" : "opacity:.5"}" ${geht ? "" : "disabled"} onclick="MeinHaus._geben('${k.id}')">${svgVon(k)}${k.name}${mein || window.GRATIS ? "" : `<br>🪙 ${k.preis}`}</button>`; };
+        paketBox(`<h3>🎒 Was soll in die Hand?</h3><div class="pk-re" style="max-height:62vh;overflow:auto;padding:2px">${hab.length ? `<b class="pk-t">Deine Sachen</b><div class="pk-dinge">${hab.map(k => karte(k, true)).join("")}</div>` : ""}${neu.length ? `<b class="pk-t" style="margin-top:8px">${window.GRATIS ? "Noch mehr Sachen" : `Neu kaufen (du hast 🪙 ${coins().toLocaleString("de-DE")})`}</b><div class="pk-dinge">${neu.map(k => karte(k)).join("")}</div>` : ""}</div>`);
     }
     // ---------------- Abenteuer-Pakete: Outfit + Kappe + Zubehör + Gegenstände (nur Coins) ----------------
     const paketKleid = (A) => (((window.Figur && Figur.SETS) || []).find(q => q.id === A.id) || {}).kleid || {};
@@ -7911,11 +7916,12 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
     const verlauf2 = (A) => `background:linear-gradient(160deg,${A.farbe[0]},${A.farbe[1]})`;
     function pakete(id) {
         sfx("tap"); const A = id && PAK.ANGEBOTE.find(a => a.id === id);
-        if (!A) return paketBox(`<h3>🎁 Abenteuer-Pakete</h3><div class="pk-liste">${PAK.ANGEBOTE.map(a => { const q = paketStand(a); return `<button class="pk-k" style="${verlauf2(a)}" onclick="MeinHaus._pakete('${a.id}')">${paketFigur(a)}${a.icon} ${a.name}<br><span class="pk-p${q.alles ? " hat" : ""}">${q.alles ? "✓ gehört dir" : "🪙 " + q.preis}</span></button>`; }).join("")}</div>`);
+        if (!A) return paketBox(`<h3>🎁 Abenteuer-Pakete</h3><div class="pk-liste">${PAK.ANGEBOTE.map(a => { const q = paketStand(a); return `<button class="pk-k" style="${verlauf2(a)}" onclick="MeinHaus._pakete('${a.id}')">${paketFigur(a)}${a.icon} ${a.name}<br><span class="pk-p${q.alles ? " hat" : ""}">${window.GRATIS ? "Ansehen" : q.alles ? "✓ gehört dir" : "🪙 " + q.preis}</span></button>`; }).join("")}</div>`);
+        if (window.GRATIS && !paketStand(A).alles) return paketKauf(id);
         const q = paketStand(A), hab = coins(), fehlt = q.preis - hab, kl = paketKleid(A);
         const namen = q.alleT.filter(t => !t.startsWith("stoff:")).map(t => { const [k, v] = t.split(":"); return `<span class="${q.fehltT.includes(t) ? "" : "hat"}">${q.fehltT.includes(t) ? "" : "✓ "}${Figur.teilName(k, v)}</span>`; }).join("") + (kl.schuhe === "gold" ? "<span>Goldschuhe</span>" : "");
         paketBox(`<h3>${A.icon} Paket ${A.name}</h3><div class="pk-ganz"><div class="pk-fig" style="${verlauf2(A)}">${paketFigur(A)}</div><div class="pk-re"><b class="pk-t">👕 Zum Anziehen</b><div class="pk-teile">${namen}</div><b class="pk-t">🛋️ Für dein Zimmer</b><div class="pk-dinge">${A.dinge.map(d => `<div class="pk-d${q.fehltD.includes(d) ? "" : " hat"}">${svgVon(KAT[d])}${KAT[d].name}</div>`).join("")}</div></div></div>
-${q.alles ? `<p class="pk-preis">✓ Das alles gehört dir!</p><div class="pk-fuss"><button class="mh-ja" onclick="MeinHaus._paketAn('${A.id}')">👕 Anziehen</button><button class="mh-ja" onclick="MeinHaus._paketHin('${A.id}')">🛋️ Hinstellen</button></div>`
+${q.alles ? `${window.GRATIS ? "" : `<p class="pk-preis">✓ Das alles gehört dir!</p>`}<div class="pk-fuss"><button class="mh-ja" onclick="MeinHaus._paketAn('${A.id}')">👕 Anziehen</button><button class="mh-ja" onclick="MeinHaus._paketHin('${A.id}')">🛋️ Hinstellen</button></div>`
                 : `<p class="pk-preis"><s>🪙 ${q.einzeln}</s>🪙 ${q.preis} <small>· Du hast 🪙 ${hab.toLocaleString("de-DE")}</small></p>${fehlt > 0 ? `<p class="pk-preis" style="color:#c2410c;margin-top:2px">Dir fehlen noch ${fehlt} Coins. Lern noch ein bisschen!</p>` : ""}<div class="pk-fuss"><button class="mh-nein" onclick="MeinHaus._pakete()">‹ Alle Pakete</button>${fehlt > 0 ? "" : `<button class="mh-ja" onclick="MeinHaus._paketKauf('${A.id}')">Kaufen</button>`}</div>`}`);
     }
     function paketKauf(id) {
@@ -7944,7 +7950,7 @@ ${q.alles ? `<p class="pk-preis">✓ Das alles gehört dir!</p><div class="pk-fu
     function funken() {
         const b = $("mh-buehne"); if (!b) return;
         for (let i = 0; i < 12; i++) {
-            const s = document.createElement("span"); s.className = "mh-funken"; s.textContent = ["✨", "⭐", "🪙"][i % 3];
+            const s = document.createElement("span"); s.className = "mh-funken"; s.textContent = ["✨", "⭐", window.GRATIS ? "💛" : "🪙"][i % 3];
             s.style.left = (sichtMitte() / W * 100) + "%"; s.style.top = "45%"; s.style.setProperty("--dx", (Math.cos(i / 12 * 6.28) * 160) + "px"); s.style.setProperty("--dy", (Math.sin(i / 12 * 6.28) * 110) + "px");
             b.appendChild(s); setTimeout(() => s.remove(), 950);
         }

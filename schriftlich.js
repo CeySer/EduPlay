@@ -205,7 +205,7 @@
         const g = Math.max(0, Math.min(n, TAG_MAX - (d.heute || 0)));
         d.heute = (d.heute || 0) + g; p.coins = (p.coins || 0) + g;
         try { if (typeof updateMenuGamification === "function") updateMenuGamification(); } catch (x) { }
-        return g;
+        return window.GRATIS ? 0 : g;
     }
     function startKlasse() {
         try { if (typeof playerGrade === "function") { const g = +playerGrade(spieler()); if (g >= 6) return 6; if (g === 5) return 5; if (g === 4) return 4; if (g) return 3; } } catch (x) { }
@@ -223,7 +223,7 @@
 <div class="sr-chips">${Object.entries(STUFEN).map(([k, t]) => `<button class="sr-chip ${+k === klasse ? "an" : ""}" onclick="Schriftlich.klasse(${k})">${t}</button>`).join("")}</div>
 <div class="sr-arten">${Object.entries(ARTEN).map(([id, A]) => { const st = d.sterne[id + "_" + klasse] || 0; return `<button class="sr-art" style="--f:${A.farbe}" onclick="Schriftlich.runde('${id}')"><span class="sr-arti">${A.icon}</span><b>${A.name}</b><small>${A.text}</small><span class="sr-sterne">${"★".repeat(st)}${"☆".repeat(3 - st)}</span></button>`; }).join("")}</div>
 <button class="sr-eigen" onclick="Schriftlich.eigene()">✍️ Eigene Aufgabe eingeben <small>z. B. aus dem Schulbuch</small></button>
-<p class="sr-hinweis">${RUNDE} Aufgaben pro Runde. Für jede Aufgabe ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
+<p class="sr-hinweis">${RUNDE} Aufgaben pro Runde.<span class="nur-coins"> Für jede Aufgabe ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</span></p></div>`;
     }
     function runde(art, eigene) {
         sfx("tap");
@@ -342,8 +342,8 @@
         if (!S.eigene && !warGeraten) { const c = coinsGeben((ohneHilfe ? 5 : 3) + (S.ue && !S.ueGeholfen ? 1 : 0)); S.coins += c; const d = daten(); if (selbst) d.geloest++; speichern(); }
         let ueTxt = "";
         if (S.ue) { const abst = Math.abs(e - S.ue.soll); ueTxt = ` Überschlag ${S.ue.soll} – ${abst <= Math.max(10, S.ue.soll * 0.15) ? "passt gut! 👍" : "liegt ein Stück weg, das ist beim Runden okay."}`; }
-        if (!S.ue && S.ueMoeglich) ueTxt = " 📐 Denk beim nächsten Mal an den Überschlag – damit merkst du Fehler schneller (und es gibt 1 🪙 extra).";
-        else if (S.ue && !S.ueGeholfen && !S.eigene) ueTxt += " +1 🪙 für den Überschlag.";
+        if (!S.ue && S.ueMoeglich) ueTxt = " 📐 Denk beim nächsten Mal an den Überschlag – damit merkst du Fehler schneller" + (window.GRATIS ? "." : " (und es gibt 1 🪙 extra).");
+        else if (S.ue && !S.ueGeholfen && !S.eigene && !window.GRATIS) ueTxt += " +1 🪙 für den Überschlag.";
         blase(`${ohneHilfe ? "🎉 Super, ganz allein!" : selbst ? "🎉 Geschafft!" : warGeraten ? "🎲 Am Ende richtig, aber geraten – das zählt nicht als gelöst." : "👍 Am Ende richtig! Mit so vielen Versuchen zählt es noch nicht als gelöst."} ${erg}.${ueTxt}`, "gut");
         klangGut();
         knoepfe(!!probeVon(a));

@@ -497,7 +497,7 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                             <div class="label">Fortschritt</div>
                             <div class="sub">Lernzeit · Tests</div>
                         </div>
-                        <div id="dash-admin-rewards" class="dash-admin-tab" onclick="switchDashAdminTab('rewards')">
+                        <div id="dash-admin-rewards" class="dash-admin-tab nur-coins" onclick="switchDashAdminTab('rewards')">
                             <span class="icon">🎁</span>
                             <div class="label">Belohnungen</div>
                             <div class="sub">Level · Coins · Shop</div>
@@ -1618,12 +1618,12 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-4 gap-2 mt-4">
+                    <div class="grid gap-2 mt-4" style="grid-template-columns:repeat(auto-fit,minmax(64px,1fr))">
                         <div class="bg-white/5 rounded-xl py-2 text-center">
                             <div id="menu-streak" class="text-sm font-black text-orange-400">🔥 0 Tage</div>
                             <div class="text-[10px] font-bold text-gray-500">Lernserie</div>
                         </div>
-                        <div class="bg-white/5 rounded-xl py-2 text-center">
+                        <div class="bg-white/5 rounded-xl py-2 text-center nur-coins">
                             <div class="text-sm font-black text-amber-400">🪙 <span id="menu-coins">0</span></div>
                             <div class="text-[10px] font-bold text-gray-500">Coins</div>
                         </div>
@@ -1681,13 +1681,13 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                 </button>
 
                 <!-- 5. Belohnungen -->
-                <button onclick="switchView('rewards')"
+                <button onclick="window.GRATIS&&window.WeltStart?WeltStart.oeffne():switchView('rewards')"
                     class="w-full flex items-center gap-4 p-5 rounded-2xl text-left shadow-lg transition hover:scale-[1.02]"
                     style="background:linear-gradient(140deg,#f59e0b,#fbbf24);color:#0b1020;">
-                    <span class="text-4xl shrink-0">🎁</span>
+                    <span class="text-4xl shrink-0"><span class="nur-coins">🎁</span><span class="nur-gratis">🏡</span></span>
                     <span>
-                        <span class="block text-lg font-black">Belohnungen &amp; Spiele</span>
-                        <span class="block text-xs font-bold" style="color:rgba(11,16,32,0.65)">Coins gegen Wünsche und Spielzeit tauschen</span>
+                        <span class="block text-lg font-black"><span class="nur-coins">Belohnungen &amp; Spiele</span><span class="nur-gratis">Meine Welt &amp; Abenteuer-Welt</span></span>
+                        <span class="block text-xs font-bold" style="color:rgba(11,16,32,0.65)"><span class="nur-coins">Coins gegen Wünsche und Spielzeit tauschen</span><span class="nur-gratis">Einrichten, Figuren, Rennen fahren, alles frei</span></span>
                     </span>
                 </button>
 
@@ -1904,8 +1904,8 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                     <span class="text-3xl shrink-0">⏱️</span>
                     <span>
                         <span class="block text-base font-black">Fokus-Timer</span>
-                        <span class="block text-xs font-bold text-cyan-100/80">Konzentriert lernen, Coins
-                            verdienen</span>
+                        <span class="block text-xs font-bold text-cyan-100/80">Konzentriert lernen<span class="nur-coins">, Coins
+                            verdienen</span></span>
                     </span>
                 </button>
             </div>
@@ -1916,7 +1916,7 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
             ========================================================== -->
             <div id="view-rewards" class="view hidden space-y-4">
                 <button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('menu')">Zurück</button>
-                <div class="glass-card p-5">
+                <div class="glass-card p-5 nur-coins">
                     <h3 class="text-xl font-black text-purple-400 mb-1">🎁 Belohnungen</h3>
                     <p class="text-xs text-gray-400 mb-4">Du hast <span id="rewards-coin-balance"
                             class="text-yellow-400 font-bold">0</span> Coins und <span id="rewards-zeit-balance"
@@ -1967,7 +1967,7 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                         style="background:var(--gradient-green);box-shadow:0 4px 24px rgba(16,185,129,0.3);">
                         Speichern
                     </button>
-                    <p class="text-[10px] text-gray-600 text-center">Coins, Abzeichen und der Lernfortschritt bleiben
+                    <p class="text-[10px] text-gray-600 text-center">Abzeichen und der Lernfortschritt bleiben
                         beim Bearbeiten unangetastet.</p>
                     <button onclick="deleteEditedPlayer()"
                         class="btn-secondary w-full text-center text-sm text-rose-400"
@@ -2217,7 +2217,7 @@ HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
                     <button type="button" class="btn-secondary text-xs py-2 px-3"
                         onclick="setFocusDuration(parseInt(document.getElementById('fokus-custom-min').value,10)||15)">OK</button>
                 </div>
-                <p id="fokus-reward-hint" class="text-xs text-gray-500 mt-2">Belohnung: +20 Coins</p>
+                <p id="fokus-reward-hint" class="nur-coins text-xs text-gray-500 mt-2">Belohnung: +20 Coins</p>
             </div>
             <div id="timer-display" class="text-6xl font-mono font-black text-white py-4">15:00</div>
             <p id="fokus-status" class="hidden text-xs font-bold"></p>
@@ -2784,16 +2784,16 @@ VIEW: QUIZ SETUP
     <script src="vendor/qrcode-generator-1.4.4.js"></script>
     <script src="qr-bild.js?v=1"></script>
     <script src="teilen.js?v=1"></script>
-    <script src="app-config.js?v=13.42"></script>
+    <script src="app-config.js?v=13.43"></script>
     <script src="app-ui.js?v=9.5"></script>
-    <script src="figur.js?v=15"></script>
+    <script src="figur.js?v=16"></script>
     <script src="lokal.js?v=2"></script>
-    <script src="family-dashboard.js?v=11.64"></script>
+    <script src="family-dashboard.js?v=11.65"></script>
     <script src="ui-common.js?v=9.7"></script>
     <script src="frage-melden.js?v=3"></script>
     <script src="quiz-core.js?v=10.23"></script>
     <script src="quiz-kette.js?v=2"></script>
-    <script src="eddi.js?v=5"></script>
+    <script src="eddi.js?v=6"></script>
     <!-- Die neun Kurs-Dateien (zusammen rund 2 MB) werden nicht mehr hier
          geladen, sondern von lektionen-loader.js im Leerlauf nachgeholt bzw.
          spaetestens beim ersten Antippen von "Kurse". Die Dateiliste und die
@@ -2801,27 +2801,27 @@ VIEW: QUIZ SETUP
     <script src="lektionen-loader.js?v=1.54"></script>
     <script src="videos.js?v=34"></script>
     <script src="vocab.js?v=9.2"></script>
-    <script src="suchsel.js?v=1.3"></script>
+    <script src="suchsel.js?v=1.4"></script>
     <script src="duel-scrabble.js?v=9.7"></script>
     <script src="wortraten.js?v=9.9"></script>
-    <script src="tv-cast.js?v=23"></script>
+    <script src="tv-cast.js?v=24"></script>
     <script src="duell-extras.js?v=2"></script>
     <script src="live-duel.js?v=10.28"></script>
     <script src="slf-woerter.js?v=2"></script>
     <script src="slf-tipps.js?v=1"></script>
-    <script src="stadtlandfluss.js?v=26"></script>
-    <script src="app-misc.js?v=8.9"></script>
-    <script src="kopfrechnen.js?v=11"></script>
-    <script src="schriftlich.js?v=10"></script>
-    <script src="rechenraetsel.js?v=22"></script>
-    <script src="lernzeit.js?v=21"></script>
+    <script src="stadtlandfluss.js?v=27"></script>
+    <script src="app-misc.js?v=8.10"></script>
+    <script src="kopfrechnen.js?v=12"></script>
+    <script src="schriftlich.js?v=11"></script>
+    <script src="rechenraetsel.js?v=23"></script>
+    <script src="lernzeit.js?v=22"></script>
     <script src="wort-scan.js?v=1"></script>
-    <script src="wortlisten.js?v=2"></script>
+    <script src="wortlisten.js?v=3"></script>
     <script src="spur-kern.js?v=1"></script>
-    <script src="schreiben.js?v=1"></script>
+    <script src="schreiben.js?v=2"></script>
     <script src="lernraum.js?v=12"></script>
     <script src="lektion-raetsel.js?v=3"></script>
-    <script src="schritte.js?v=1"></script>
+    <script src="schritte.js?v=2"></script>
     <script src="mitmachen.js?v=1"></script>
     <script src="glanz.js?v=1"></script>
     <script src="sport-spiele.js?v=4"></script>
@@ -2829,10 +2829,10 @@ VIEW: QUIZ SETUP
     <script src="moebel-neu.js?v=1"></script>
     <script src="welt-pakete.js?v=2"></script>
     <script src="welt-szenen.js?v=3"></script>
-    <script src="welt-spass.js?v=2"></script>
+    <script src="welt-spass.js?v=3"></script>
     <script src="welt-kirmes.js?v=1"></script>
     <script src="kirmes-spiele.js?v=1"></script>
-    <script src="mein-haus.js?v=63"></script>
+    <script src="mein-haus.js?v=64"></script>
     <script src="welt-start.js?v=2"></script>
     <script src="kopf-duell.js?v=8"></script>
     <script src="kopf-arena.js?v=11"></script>
@@ -2840,13 +2840,13 @@ VIEW: QUIZ SETUP
     <script src="menue-chips.js?v=3"></script>
     <script src="themen-wahl.js?v=1"></script>
     <script src="quiz-stufen.js?v=3"></script>
-    <script src="stadtraten.js?v=2"></script>
+    <script src="stadtraten.js?v=3"></script>
     <script src="karteikasten.js?v=5"></script>
-    <script src="klassenarbeit.js?v=2"></script>
+    <script src="klassenarbeit.js?v=3"></script>
     <script src="lobby-avatar.js?v=11.63"></script>
     <script src="duell-runden.js?v=1"></script>
     <script src="gluecksrad.js?v=3"></script>
-    <script src="eltern-bereich.js?v=29"></script>
+    <script src="eltern-bereich.js?v=30"></script>
     <script src="startseite.js?v=3"></script>
     <script src="konto-loeschen.js?v=8.9"></script>
     <script src="email-bestaetigung.js?v=9"></script>

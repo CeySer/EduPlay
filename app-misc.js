@@ -211,7 +211,7 @@
                 'vokabeln': 'Vokabel-Trainer',
                 'lesen': 'Lesen lernen',
                 'fokus': 'Fokus-Timer',
-                'rewards': 'Belohnungen',
+                'rewards': window.GRATIS ? 'Spiele' : 'Belohnungen',
                 'duel-setup': 'Duell',
                 'duel-play': 'Duell-Spiel',
                 'scrabble-setup': 'Wort-Duell',

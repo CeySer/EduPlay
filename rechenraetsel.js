@@ -3527,7 +3527,7 @@
         const g = Math.max(0, Math.min(n, TAG_MAX - (d.heute || 0)));
         d.heute = (d.heute || 0) + g; p.coins = (p.coins || 0) + g;
         try { if (typeof updateMenuGamification === "function") updateMenuGamification(); } catch (x) { }
-        return g;
+        return window.GRATIS ? 0 : g;
     }
     function root() { return $("rr-root"); }
 
@@ -3557,7 +3557,7 @@ ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>$
 <div class="rr-klassen en">${Object.keys(STU).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${+k === klasse ? "Klasse " + k : k}</button>`).join("")}</div>
 <div class="rr-typen">${KT[klasse].map(id => karte(id).replace('class="rr-typ"', `class="rr-typ${(NEU[klasse] || []).includes(id) ? " neu" : ""}"`)).join("")}</div>
 <button class="rr-mix" onclick="Raetsel.runde('${KT[klasse].join("+")}')">🎲 Bunte Mischung Klasse ${klasse}</button>
-<p class="rr-hinweis">Für jedes Rätsel ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
+<p class="rr-hinweis nur-coins">Für jedes Rätsel ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
     }
 
     // ---------------- Aufgabe der Eltern sichtbar machen ----------------

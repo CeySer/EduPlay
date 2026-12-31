@@ -218,7 +218,7 @@ body.leiter-vollbild #view-stadtraten{padding:0 6px}
         }
         const su = document.querySelector("#view-lernen button[onclick=\"switchView('suchsel-setup')\"]");
         if (su && !$("sr-lernen-btn")) {
-            const b = document.createElement("button"); b.id = "sr-lernen-btn"; b.className = su.className; b.setAttribute("onclick", "StadtRaten.oeffne('lernen','hier')"); b.style.background = "linear-gradient(140deg,#16a34a,#0ea5e9)";
+            const b = document.createElement("button"); b.id = "sr-lernen-btn"; b.className = su.className; b.setAttribute("onclick", "StadtRaten.oeffne('lernen')"); b.style.background = "linear-gradient(140deg,#16a34a,#0ea5e9)";
             b.innerHTML = '<span class="text-3xl shrink-0">🗺️</span><span><span class="block text-base font-black">Städte raten</span><span class="block text-xs font-bold" style="opacity:.85">Städte auf der Karte finden</span></span>';
             su.insertAdjacentElement("afterend", b);
         }
@@ -227,12 +227,14 @@ body.leiter-vollbild #view-stadtraten{padding:0 6px}
     const hoch = () => { const v = $("view-stadtraten"); if (v && v.scrollIntoView) v.scrollIntoView({ block: "start" }); };
 
     // ---------- Startseite ----------
+    // Im Lernraum nur zum Alleinspielen, mit anderen unter „Gegeneinander“
+    const allein = () => zurueck === "lernen";
     let S = null, zurueck = "spielen", versuche = 0;
     function oeffne(von, mit) { zurueck = von === "lernen" ? "lernen" : "spielen"; if (mit && MIT[mit]) cfg.mit = mit; einbauen(); vorgaben(); S = null; if (O.ref) { trenne(); breit(false); } if (typeof switchView === "function") switchView("stadtraten"); startSeite(); lade().catch(() => { }); }
     function spieler() {
-        const P = profile(); let l = cfg.sp.filter(k => P[k]).map(k => ({ key: k, name: P[k].name || k }));
-        if (!l.length && !cfg.gaeste) l = [{ key: ich(), name: ((typeof currentPlayer !== "undefined" && currentPlayer) || {}).name || "Du" }];
-        for (let i = 1; i <= cfg.gaeste; i++) l.push({ key: "", name: "Gast " + i });
+        const P = profile(); let l = (allein() ? [] : cfg.sp).filter(k => P[k]).map(k => ({ key: k, name: P[k].name || k }));
+        if (!l.length && (allein() || !cfg.gaeste)) l = [{ key: ich(), name: ((typeof currentPlayer !== "undefined" && currentPlayer) || {}).name || "Du" }];
+        for (let i = 1; i <= (allein() ? 0 : cfg.gaeste); i++) l.push({ key: "", name: "Gast " + i });
         return l.slice(0, 6);
     }
     const MIT = { hier: ["🔄", "Dieses Gerät", "allein oder reihum"], handy: ["📱", "Eigene Handys", "jeder bei sich"], tv: ["📺", "Fernseher", "Karte ganz groß"] };
@@ -245,13 +247,13 @@ body.leiter-vollbild #view-stadtraten{padding:0 6px}
 <div class="sr-lbl">Runden</div><div class="sr-g sr-g3">${[5, 10, 15].map(k => chip("runden", k, k)).join("")}</div>${mitZeit ? `<div class="sr-lbl">Zeit pro Runde</div><div class="sr-g sr-g3">${[[20, "⚡ 20 s"], [30, "🙂 30 s"], [60, "🐢 60 s"]].map(x => chip("sek", x[0], x[1])).join("")}</div>` : ""}`;
     }
     function startSeite() {
-        const P = profile(), sp = spieler(), hier = cfg.mit === "hier";
+        const P = profile(), sp = spieler(), hier = allein() || cfg.mit === "hier";
         const alleP = Object.keys(P);
         zeige(`<div class="sr-kopf"><button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('${zurueck}')">Zurück</button><span>🗺️ Städte raten</span></div>
-<div id="sr-offen" class="space-y-2"></div><div class="sr-karte"><div class="sr-lbl">Womit spielt ihr?</div><div class="sr-g sr-g3">${Object.keys(MIT).map(k => `<button type="button" class="sr-chip ${cfg.mit === k ? "an" : ""}" onclick="StadtRaten._set('mit','${k}')"><b>${MIT[k][0]}</b>${MIT[k][1]}<small>${MIT[k][2]}</small></button>`).join("")}</div>
-${hier ? `<div class="sr-lbl">Wer spielt mit? (reihum, bis 6)</div><div class="sr-g sr-g3">${alleP.map((k, i) => `<button type="button" class="sr-chip ${sp.some(s => s.key === k) ? "an" : ""}" onclick="StadtRaten._sp(${i})">${e(P[k].name || k)}</button>`).join("")}
+<div id="sr-offen" class="space-y-2"></div><div class="sr-karte">${allein() ? "" : `<div class="sr-lbl">Womit spielt ihr?</div><div class="sr-g sr-g3">${Object.keys(MIT).map(k => `<button type="button" class="sr-chip ${cfg.mit === k ? "an" : ""}" onclick="StadtRaten._set('mit','${k}')"><b>${MIT[k][0]}</b>${MIT[k][1]}<small>${MIT[k][2]}</small></button>`).join("")}</div>`}
+${hier && !allein() ? `<div class="sr-lbl">Wer spielt mit? (reihum, bis 6)</div><div class="sr-g sr-g3">${alleP.map((k, i) => `<button type="button" class="sr-chip ${sp.some(s => s.key === k) ? "an" : ""}" onclick="StadtRaten._sp(${i})">${e(P[k].name || k)}</button>`).join("")}
 <button type="button" class="sr-chip ${cfg.gaeste ? "an" : ""}" onclick="StadtRaten._gast()">👤 Gäste: ${cfg.gaeste}</button></div>` : ""}${einst(cfg, "StadtRaten._set", !hier)}</div>
-<button class="sr-btn" onclick="StadtRaten._los()">${cfg.mit === "tv" ? "Am Fernseher starten 📺" : cfg.mit === "handy" ? "Runde eröffnen 📱" : (sp.length > 1 ? "Los geht's zu " + ["", "", "zweit", "dritt", "viert", "fünft", "sechst"][sp.length] : "Los geht's") + " 🚀"}</button>
+<button class="sr-btn" onclick="StadtRaten._los()">${!hier && cfg.mit === "tv" ? "Am Fernseher starten 📺" : !hier ? "Runde eröffnen 📱" : (sp.length > 1 ? "Los geht's zu " + ["", "", "zweit", "dritt", "viert", "fünft", "sechst"][sp.length] : "Los geht's") + " 🚀"}</button>
 <p class="sr-klein">Karten: Natural Earth · Städtedaten: GeoNames (CC BY 4.0)</p>`); maleOffene();
     }
     function setze(f, v) { cfg[f] = f === "lvl" || f === "runden" || f === "sek" ? Number(v) : v; merke(); sfx("tap"); startSeite(); }
@@ -264,8 +266,8 @@ ${hier ? `<div class="sr-lbl">Wer spielt mit? (reihum, bis 6)</div><div class="s
 
     // ---------- Spiel ----------
     async function los() {
-        if (cfg.mit === "handy") return erstelle(false);
-        if (cfg.mit === "tv") return tvStart();
+        if (!allein() && cfg.mit === "handy") return erstelle(false);
+        if (!allein() && cfg.mit === "tv") return tvStart();
         zeige('<div class="sr-karte" style="text-align:center;font-weight:800">🗺️ Karte wird geladen …</div>');
         try { await lade(); } catch (x) { toast("Die Karte konnte nicht geladen werden. Bist du online?", "error"); return startSeite(); }
         const st = ziehe(cfg.runden), arten = ["tippen", "vier", "schreiben"], ohne = klasse() && klasse() <= 3 ? ["tippen", "vier"] : arten;
@@ -576,7 +578,7 @@ ${m ? `<div class="sr-karte">${L.map(p => `<div class="sr-zeile"><i style="backg
     }
     function knoepfe() {
         const g = document.querySelector("#gg-gruppen[data-fertig] .grid");
-        if (g && !$("sr-menu-btn")) { const b = document.createElement("button"); b.id = "sr-menu-btn"; b.className = "p-4 rounded-2xl text-white font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02] col-span-2"; b.style.background = "linear-gradient(135deg,#0ea5e9,#16a34a)"; b.setAttribute("onclick", "StadtRaten.oeffne('spielen','handy')"); b.innerHTML = '<span class="text-2xl">🗺️</span> Städte raten'; g.appendChild(b); }
+        if (g && !$("sr-menu-btn")) { const b = document.createElement("button"); b.id = "sr-menu-btn"; b.className = "p-4 rounded-2xl text-white font-black shadow-lg text-sm flex flex-col items-center gap-1 transition hover:scale-[1.02]"; b.style.background = "linear-gradient(135deg,#0ea5e9,#16a34a)"; b.setAttribute("onclick", "StadtRaten.oeffne('spielen','handy')"); b.innerHTML = '<span class="text-2xl">🗺️</span> Städte raten'; g.querySelectorAll(".col-span-2").forEach(x => x.classList.remove("col-span-2")); g.appendChild(b); }
         const t = $("open-tv-list"); if (t && !$("sr-banner-box")) { const d = document.createElement("div"); d.id = "sr-banner-box"; d.className = "space-y-2"; t.insertAdjacentElement("afterend", d); }
         return !!$("sr-menu-btn") && !!$("sr-banner-box");
     }

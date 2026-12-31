@@ -158,7 +158,7 @@ ${l.length ? l.map(x => {
         R = null; E = null; clearTimeout(uhr); sfx("tap");
         const a = offene(ich()).find(y => y.listeId === id), de = l.art === "de";
         root().innerHTML = kopf(h(l.name), "WortListen.start()") + `<div class="wl-inhalt">
-${a ? `<p class="wl-auf">⭐ <b>Aufgabe:</b> Schaffe beim ${de ? "Diktat" : "Schreiben"} mindestens ${ZIEL} %.${a.coins ? " Dafür gibt es " + a.coins + " 🪙." : ""}</p>` : ""}
+${a ? `<p class="wl-auf">⭐ <b>Aufgabe:</b> Schaffe beim ${de ? "Diktat" : "Schreiben"} mindestens ${ZIEL} %.${a.coins && !window.GRATIS ? " Dafür gibt es " + a.coins + " 🪙." : ""}</p>` : ""}
 <div class="wl-modi">
 <button onclick="WortListen.runde('salat')" style="--f:#f2906c"><i>🔤</i><b>Buchstaben-Salat</b><small>Wörter richtig zusammensetzen</small></button>
 ${de ? "" : `<button onclick="WortListen.runde('quiz')" style="--f:#5b8def"><i>🧠</i><b>Quiz</b><small>Die richtige Übersetzung finden</small></button>`}
@@ -308,7 +308,7 @@ ${de ? "" : `<button onclick="WortListen.runde('quiz')" style="--f:#5b8def"><i>�
         const c = coins(gut); sfx("win"); speichern();
         const geschafft = auf && modus === "schreib" && pz >= ZIEL, id = l.id; R = null;
         root().innerHTML = kopf("Geschafft!", `WortListen.liste('${h(id)}')`) + `<div class="wl-spiel"><div class="wl-eddi">${window.Eddi && Eddi.svg ? Eddi.svg(pz >= 50 ? "jubel" : "froh") : "🦉"}</div>
-<div class="wl-proz">${pz} %</div><p class="wl-was">${gut} von ${ges} gleich richtig${c ? ` · <b>+${c} 🪙</b>` : ""}</p>
+<div class="wl-proz">${pz} %</div><p class="wl-was">${gut} von ${ges} gleich richtig${c && !window.GRATIS ? ` · <b>+${c} 🪙</b>` : ""}</p>
 ${geschafft ? '<p class="wl-auf">⭐ Aufgabe erledigt!</p>' : auf ? `<p class="wl-auf">Für deine Aufgabe brauchst du ${ZIEL} % beim ${l.art === "de" ? "Diktat" : "Schreiben"}.</p>` : ""}
 ${fehler.length ? `<div class="wl-tab"><p>Diese übst du am besten noch einmal:</p>${fehler.map(r => `<div><b>${h(r[0])}</b><span>${h(r[1])}</span></div>`).join("")}</div>` : ""}
 <button class="wl-gross" onclick="WortListen.runde('${modus}')">🔁 Noch einmal</button><button class="wl-kl" onclick="WortListen.liste('${h(id)}')">Zur Liste</button></div>`;

@@ -288,7 +288,7 @@
             currentPlayer.kopfTag.coins += g;
             if (typeof addXP === "function") addXP(g);
         }
-        return g;
+        return window.GRATIS ? 0 : g;
     }
 
     // ---------------- Styles + Ansicht ----------------
@@ -874,7 +874,7 @@
             if (sp !== lauf || (sp.modus === "blitz" && Date.now() >= sp.ende)) return;
             const rest = Math.ceil((bis - Date.now()) / 1000);
             if (rest <= 0) return naechste();
-            document.getElementById("kr-feedback").innerText = "🎲 Nicht raten! Rechne in Ruhe – weiter in " + rest + (sp.raten > 1 ? "\nDiese Runde gibt es keine Coins mehr." : "");
+            document.getElementById("kr-feedback").innerText = "🎲 Nicht raten! Rechne in Ruhe – weiter in " + rest + (sp.raten > 1 && !window.GRATIS ? "\nDiese Runde gibt es keine Coins mehr." : "");
             setTimeout(zeigen, 250);
         };
         setTimeout(zeigen, 900);
@@ -937,7 +937,7 @@
         if (geraten) {
             titel = "Runde zählt nicht"; emoji = "🎲";
             text = s.richtig + " richtig · " + s.falsch + " falsch";
-            extra.push("Zu oft geraten: keine Coins, keine Sterne, kein Rekord. Rechne in Ruhe oder nimm eine leichtere Stufe – du kannst das!");
+            extra.push("Zu oft geraten: " + (window.GRATIS ? "" : "keine Coins, ") + "keine Sterne, kein Rekord. Rechne in Ruhe oder nimm eine leichtere Stufe – du kannst das!");
         } else if (s.modus === "blitz") {
             const alt = d.rekorde[key] || 0;
             text = s.richtig + " richtig in " + BLITZ_SEK + " Sekunden" + (s.falsch ? " · " + s.falsch + " falsch" : "");
@@ -968,7 +968,7 @@
         }
         const c = geraten ? 0 : coinsGeben(s.richtig);
         if (c) extra.unshift("+" + c + " Coins");
-        else if (!geraten && s.richtig && currentPlayer && currentPlayer.kopfTag && currentPlayer.kopfTag.coins >= COINS_PRO_TAG) extra.push("Coin-Tageslimit erreicht – Üben lohnt sich trotzdem!");
+        else if (!geraten && s.richtig && currentPlayer && currentPlayer.kopfTag && currentPlayer.kopfTag.coins >= COINS_PRO_TAG && !window.GRATIS) extra.push("Coin-Tageslimit erreicht – Üben lohnt sich trotzdem!");
         if (!geraten) aufgabeAbhaken(s);
         if (typeof SFX !== "undefined" && SFX.win) SFX.win();
         speichern();

@@ -393,7 +393,7 @@ html.stil-buch .rad-wahl{background:var(--sb-karte);border:3px solid var(--sb-ko
             if (art === "slf") await SLF.erstelle(tv === true);
             else if (art === "arena") await KopfArena._erstelle(tv === true);
             else if (art === "bingo") await Bingo._erstelle(tv === true);
-            else if (art === "stadt") await StadtRaten._erstelle(tv === true);
+            else if (art === "stadt") await StadtRaten._erstelle(tv === true, true);
             else if (art === "quiz") {
                 openCodedLobbySetup("quiz"); setCodedLobbyTopicMode("spass");
                 const wert = (id, v) => { const x = $(id); if (x) { if (x.type === "checkbox") x.checked = v; else x.value = v; } };

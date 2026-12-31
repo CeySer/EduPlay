@@ -49,13 +49,13 @@
     const aufKarte = (art) => art === "tippen" || art === "flagge";
 
     // ---------- Einstellungen ----------
-    let cfg = { v: 2, typ: "stadt", reg: "D", was: "alle", art: "mix", lvl: 0, runden: 5, sek: 30, mit: "handy", sp: [], gaeste: 0 };
+    let cfg = { v: 2, typ: "stadt", reg: "D", was: "alle", art: "tippen", lvl: 0, runden: 5, sek: 30, mit: "handy", sp: [], gaeste: 0 };
     try { const g = JSON.parse(localStorage.getItem("srCfg") || "null"); if (g && REGION[g.reg]) cfg = Object.assign(cfg, g.v === 2 ? g : { reg: g.reg, sp: g.sp || [], gaeste: g.gaeste || 0 }); } catch (x) { /* */ }
     const merke = () => { try { localStorage.setItem("srCfg", JSON.stringify(cfg)); } catch (x) { /* */ } };
     const mitFlaggen = (c) => c.typ === "land" && c.reg !== "D";
     function vorgaben() {
         if (!STUFE[cfg.lvl]) cfg.lvl = 0; if (!TYP2[cfg.typ]) cfg.typ = "stadt";
-        if (!ART[cfg.art] || (cfg.art === "flagge" && !mitFlaggen(cfg))) cfg.art = "mix";
+        if (!ART[cfg.art] || (cfg.art === "flagge" && !mitFlaggen(cfg))) cfg.art = "tippen";
     }
     let gemerkt = {}; try { gemerkt = JSON.parse(localStorage.getItem("srStufe") || "{}") || {}; } catch (x) { /* */ }
     function stufeVon(k) {
@@ -307,7 +307,7 @@ body.leiter-vollbild #view-stadtraten{padding:0 6px}
     // Im Lernraum nur zum Alleinspielen, mit anderen unter „Gegeneinander“
     const allein = () => zurueck === "lernen";
     let S = null, zurueck = "spielen", versuche = 0;
-    function oeffne(von, mit) { zurueck = von === "lernen" ? "lernen" : "spielen"; if (mit) cfg.mit = mit === "hier" ? "hier" : "handy"; einbauen(); vorgaben(); S = null; if (O.ref) { trenne(); breit(false); } if (typeof switchView === "function") switchView("stadtraten"); startSeite(); lade().catch(() => { }); }
+    function oeffne(von, mit) { zurueck = von === "lernen" ? "lernen" : "spielen"; if (mit) cfg.mit = mit === "hier" ? "hier" : "handy"; cfg.art = "tippen"; einbauen(); vorgaben(); S = null; if (O.ref) { trenne(); breit(false); } if (typeof switchView === "function") switchView("stadtraten"); startSeite(); lade().catch(() => { }); }
     function spieler() {
         const P = profile(); let l = (allein() ? [] : cfg.sp).filter(k => P[k]).map(k => ({ key: k, name: P[k].name || k }));
         if (!l.length && (allein() || !cfg.gaeste)) l = [{ key: ich(), name: ((typeof currentPlayer !== "undefined" && currentPlayer) || {}).name || "Du" }];
@@ -438,7 +438,7 @@ ${hier ? "" : '<p class="sr-klein" style="font-size:.85rem">Danach kommen die an
 ${m ? `<div class="sr-karte">${L.map(p => `<div class="sr-zeile"><i style="background:${p.farbe}"></i><span>${1 + L.filter(q => q.punkte > p.punkte).length}. ${e(p.name)}<small>${p.siege}-mal am nächsten dran</small></span><em>${p.punkte} Punkte</em></div>`).join("")}</div>` : ""}
 <button class="sr-btn" onclick="StadtRaten._los()">🔁 Nochmal</button><button class="sr-btn grau" onclick="StadtRaten._start()">Zur Auswahl</button>`); hoch(); S = null;
     }
-    function tvStart() { if (!online()) return toast("Dafür brauchst du Internet und ein Konto.", "error"); if (window.EduVollbild) EduVollbild.an(); erstelle(true); }
+    function tvStart() { if (!online()) return toast("Dafür brauchst du Internet und ein Konto.", "error"); if (window.EduVollbild) EduVollbild.an(); erstelle(true, true); }
     async function ende() { if (typeof appConfirm === "function" && S) { const ok = await appConfirm("Das Spiel wird beendet.", { titel: "Aufhören?", okText: "Beenden", abbrechenText: "Weiterspielen" }); if (!ok) return; } S = null; startSeite(); }
 
 
@@ -465,7 +465,8 @@ ${m ? `<div class="sr-karte">${L.map(p => `<div class="sr-zeile"><i style="backg
     const wahl = (d) => ({ typ: d.typ || "stadt", reg: d.reg, was: d.was, art: d.art, lvl: d.lvl, runden: d.runden, sek: d.sek || 30 });
     const neuerSpieler = (d) => { const l = leute(d), p = (typeof currentPlayer !== "undefined" && currentPlayer) || {}; let f = 0; while (l.some(k => d.players[k].f === f) && f < 11) f++; return { name: p.name || "Spieler", figur: (window.DX ? DX.profilDaten().figur : null) || null, f, stufe: stufeVon(ich()), seit: Date.now(), lastSeen: Date.now(), punkte: 0, siege: 0, tipp: null }; };
 
-    async function erstelle(tv) {
+    async function erstelle(tv, neu) {
+        if (neu) cfg.art = "tippen";   // jede neue Runde startet mit „Auf die Karte tippen“
         vorgaben(); einbauen();
         if (!online()) return toast("Dafür brauchst du Internet und ein Konto.", "error");
         if (!tv && !((typeof currentPlayer !== "undefined" && currentPlayer) && ich())) return toast("Bitte zuerst oben deinen Spieler auswählen!", "error");

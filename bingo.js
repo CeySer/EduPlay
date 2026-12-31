@@ -205,6 +205,14 @@
 .bg-hand-verlauf{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
 .bg-hand-verlauf:empty,#bg-fb:empty{display:none}
 #bg-karte-box .bg-feld{max-width:min(100%,calc(100vh - 400px));max-width:min(100%,calc(100dvh - 400px));min-width:min(100%,240px);margin:0 auto}
+.bg-links>*+*,.bg-rechts>*+*,.bg-links+.bg-rechts{margin-top:12px}
+/* Laptop: Kugel links, Karte und Knopf rechts, alles ohne Scrollen */
+@media(min-width:760px) and (min-height:520px){
+.bg-spiel:has(.bg-feld){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.bg-spiel:has(.bg-feld) .bg-rechts{margin-top:0;width:min(340px,calc(100vh - 265px));width:min(340px,calc(100dvh - 265px))}
+.bg-spiel #bg-karte-box .bg-feld{max-width:none;min-width:0}
+.bg-spiel .bg-tombola{max-width:480px;margin-left:auto;margin-right:auto}
+}
 .bg-hand-verlauf span{min-width:28px;height:28px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.78rem;color:#fff;background:var(--c,#475569)}
 .bg-hand-verlauf span.txt{background:var(--bg-elevated);color:var(--text-secondary);border:1px solid var(--border-color)}
 .bg-multi-kopf{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:900;color:var(--text-primary)}
@@ -420,16 +428,16 @@ ${spielKarte()}`);
         else { b.disabled = false; b.textContent = rufWort(kRuf()) + "!"; }
     }
     function spielHtml(kopf, oben) {
-        return `${kopf}${oben || ""}
+        return `${kopf}<div class="bg-spiel"><div class="bg-links">${oben || ""}
 <div class="bg-karte" style="text-align:center;padding:10px 12px">
  <div class="bg-sub">Kugel <b id="bg-nr">0</b> · <b id="bg-ziel">Jetzt: ${G.preis}</b>${G.aufpassen ? " · 👀 nur aktuelle Kugel" : ""}</div>
  <div id="bg-aufgabe" class="bg-aufgabe"></div>
  <div id="bg-hand-verlauf" class="bg-hand-verlauf"></div>
  <div id="bg-fb" class="bg-sub" style="font-weight:800;margin-top:4px"></div>
  <button id="bg-tipp-btn" class="btn-secondary text-xs py-1.5 px-3" style="display:none;margin-top:6px" onclick="Bingo._tippZeigen()">💡 Tipp</button>
-</div>
-<div id="bg-karte-box">${karteHtml(K)}</div>
-<button id="bg-bingo-btn" class="bg-bingo-btn" onclick="Bingo._bingo()">${rufWort(kRuf())}!</button>`;
+</div></div>
+<div class="bg-rechts"><div id="bg-karte-box">${karteHtml(K)}</div>
+<button id="bg-bingo-btn" class="bg-bingo-btn" onclick="Bingo._bingo()">${rufWort(kRuf())}!</button></div></div>`;
     }
     function verpasstHtml() {
         const v = K && G ? verpasst(K, G.gez) : [];

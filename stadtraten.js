@@ -279,6 +279,7 @@ html.stil-buch .sr-btn:not(.grau){background:#ffcf3f;color:#3d2b29;border:3px so
 @media(min-width:760px){.sr-tv{grid-template-columns:minmax(0,3fr) minmax(230px,1fr)}.sr-riesig{font-size:clamp(1.5rem,3.4vw,3rem);margin-bottom:8px}.sr-gross{height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:260px}.sr-gross.sr-hoch{height:calc(100vh - 150px);height:calc(100dvh - 150px)}.sr-tv .sr-zeile{font-size:1rem}.sr-tv .sr-qr img{width:220px;height:220px}.sr-tv .sr-code{font-size:3.4rem}}
 body.leiter-vollbild #view-stadtraten{padding:0 6px}
 .sr-klein{font-size:.72rem;color:var(--text-secondary);text-align:center}
+@media(min-width:760px) and (min-height:561px){.sr-feld:not(.sr-gross){height:min(520px,calc(100vh - 340px));height:min(520px,calc(100dvh - 340px))}}
 @media(orientation:landscape) and (max-height:560px){#stadtraten-root:has(>.sr-feld){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 12px;align-items:start}#stadtraten-root:has(>.sr-feld)>*{margin-top:0;grid-column:2}#stadtraten-root:has(>.sr-feld)>.sr-feld{grid-column:1;grid-row:1/span 9;height:calc(100vh - 30px);height:calc(100dvh - 30px);min-height:200px}}
 `;
     function einbauen() {

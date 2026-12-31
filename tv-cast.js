@@ -303,6 +303,7 @@
                 const data = doc.data();
                 data.players = bereinigeTVPlayers(data.players || {});
                 tvSpielerCache = data.players;
+                SpielPause.quiz(data);
                 tvZeigeReaktionen(data.players);
                 if (data.status === "waiting") {
                     if (data.teams && isTVHost) {
@@ -367,12 +368,12 @@
                             : 55;
                         const secs = data.mode === "scrabble" ? scrSecs : (data.answerSeconds || 30);
                         tvGameRef.update({
-                            answerDeadline: Date.now() + secs * 1000,
+                            answerDeadline: SpielPause.quizJetzt() + secs * 1000,
                             answerDurationMs: secs * 1000
                         }).catch(() => { });
                     }
                     const restSek = data.answerDeadline
-                        ? Math.max(0, Math.ceil((data.answerDeadline - Date.now()) / 1000))
+                        ? Math.max(0, Math.ceil((data.answerDeadline - SpielPause.quizJetzt()) / 1000))
                         : null;
                     const counterEl = document.getElementById("tv-answer-counter");
                     if (counterEl) {
@@ -383,7 +384,7 @@
                             + (wegCount > 0 ? ` · ${wegCount} kurz weg` : "");
                     }
                     starteTVRundenTimer(data);
-                    const fristAbgelaufen = data.answerDeadline && Date.now() >= data.answerDeadline;
+                    const fristAbgelaufen = data.answerDeadline && SpielPause.quizJetzt() >= data.answerDeadline;
                     // Faire Runde: sobald der/die Dran-Spieler(in) geantwortet hat, wird aufgelöst
                     const _fq = (data.mode === "quiz" && Array.isArray(tvQuestions)) ? tvQuestions[data.currentQuestionIndex || 0] : null;
                     const fairFertig = !!(_fq && _fq.fuer && data.players[_fq.fuer] && data.players[_fq.fuer].hasAnswered);
@@ -668,6 +669,12 @@
         function starteTVRundenTimer(data) {
             if (!data || !data.answerDeadline) return;
             const deadline = data.answerDeadline;
+            if (data.halt && data.halt.an) {   // Pause: Balken anhalten, beim Weiter neu starten
+                const b = document.getElementById("tv-kahoot-timer-bar");
+                if (b && _tvBarDeadlineKey) { const w = getComputedStyle(b).width; b.style.transition = "none"; b.style.width = w; }
+                _tvBarDeadlineKey = null;
+                return;
+            }
             _tvLiveDeadline = deadline;
             const barKey = String(deadline) + ":" + (data.currentQuestionIndex || data.currentRound || 0);
 
@@ -677,7 +684,7 @@
                 try {
                     const bar = document.getElementById("tv-kahoot-timer-bar");
                     if (bar) {
-                        const remainMs = Math.max(200, deadline - Date.now());
+                        const remainMs = Math.max(200, deadline - SpielPause.quizJetzt());
                         const fullMs = data.answerDurationMs
                             || ((data.mode === "scrabble")
                                 ? ((typeof SCRABBLE_ANSWER_SECONDS !== "undefined" && data.difficulty && SCRABBLE_ANSWER_SECONDS[data.difficulty])
@@ -698,7 +705,7 @@
             tvFristTicker = setInterval(() => {
                 if (!tvGameRef) return stoppeTVRundenTimer();
                 const ende = _tvLiveDeadline || 0;
-                const rest = Math.max(0, Math.ceil((ende - Date.now()) / 1000));
+                const rest = Math.max(0, Math.ceil((ende - SpielPause.quizJetzt()) / 1000));
                 const el = document.getElementById("tv-answer-counter");
                 if (el && el.innerText.indexOf("noch ") !== -1) {
                     el.innerText = el.innerText.replace(/noch \d+s/, "noch " + rest + "s");
@@ -711,7 +718,7 @@
                         if (!d.exists) { isResolving = false; return; }
                         const frisch = d.data();
                         if (frisch.status !== "playing" || frisch.showAnswer) { isResolving = false; return; }
-                        if (frisch.answerDeadline && Date.now() < frisch.answerDeadline - 400) {
+                        if (frisch.answerDeadline && SpielPause.quizJetzt() < frisch.answerDeadline - 400) {
                             isResolving = false;
                             starteTVRundenTimer(frisch);
                             return;
@@ -1414,6 +1421,7 @@
             renderTVAutoControls(left);
             if (!tvAutoAdvanceOn) return;
             tvAutoAdvanceInterval = setInterval(() => {
+                if (SpielPause.quizAn()) return;
                 left--;
                 window._tvAutoLeft = left;
                 renderTVAutoControls(left);
@@ -1858,7 +1866,7 @@
                 roundSolvedBy: null,
                 roundSolvedByName: "",
                 lastSolveAttempt: null,
-                wrTurnDeadline: Date.now() + 25000,
+                wrTurnDeadline: SpielPause.quizJetzt() + 25000,
                 usedWords,
                 players,
                 theme: data.theme || "schneemann",
@@ -1967,7 +1975,7 @@
             }
             // Zug-Timer: Deadline in Firestore (überlebt Snapshots)
             if (isTVHost && !data.roundOver && !data.wrTurnDeadline) {
-                tvGameRef.update({ wrTurnDeadline: Date.now() + 25000, wrTurnDurationMs: 25000 }).catch(function () {});
+                tvGameRef.update({ wrTurnDeadline: SpielPause.quizJetzt() + 25000, wrTurnDurationMs: 25000 }).catch(function () {});
             }
             if (data.roundOver) {
                 scheduleTVWrAutoAdvance(data);
@@ -1989,7 +1997,7 @@
 
         function startTVWrTurnTimer(data) {
             tvWrZug = data.wrTurnDeadline || 0;
-            const deadline = data.wrTurnDeadline || (Date.now() + 25000);
+            const deadline = data.wrTurnDeadline || (SpielPause.quizJetzt() + 25000);
             const key = "t:" + (data.turnIndex || 0) + ":" + deadline + ":" + (data.currentRound || 0);
             // Gleicher Zug → Timer nicht neu starten (sonst nie Ablauf)
             if (tvWrTimerKey === key && tvWrTurnTimerId) {
@@ -2000,7 +2008,7 @@
             function paint() {
                 const el = document.getElementById("tv-wr-turn-timer");
                 const bar = document.getElementById("tv-wr-timer-bar");
-                const leftMs = Math.max(0, deadline - Date.now());
+                const leftMs = Math.max(0, deadline - SpielPause.quizJetzt());
                 const left = Math.ceil(leftMs / 1000);
                 if (el) el.textContent = left > 0 ? ("⏱ Zug: " + left + "s") : "⏱ Zeit um…";
                 if (bar) {
@@ -2037,6 +2045,7 @@
             };
             malen("Nächste Runde in " + left + "s…");
             tvWrAutoAdvanceId = setInterval(function () {
+                if (SpielPause.quizAn()) return;
                 left--;
                 malen(left > 0 ? ("Nächste Runde in " + left + "s…") : "Weiter…");
                 if (left <= 0) {
@@ -2090,7 +2099,7 @@
                 // Alter Loesungsversuch muss weg, sonst steht der Tipp aus Runde 1
                 // noch in Runde 3 neben einem voellig anderen Wort.
                 lastSolveAttempt: null,
-                wrTurnDeadline: Date.now() + 25000,
+                wrTurnDeadline: SpielPause.quizJetzt() + 25000,
                 usedWords
             };
             Object.keys(data.players || {}).forEach(function (k) {
@@ -2129,7 +2138,7 @@
                     } else {
                         update.turnIndex = (cur + 1) % order.length;
                         update.turnKey = order[update.turnIndex];
-                        update.wrTurnDeadline = Date.now() + 25000;
+                        update.wrTurnDeadline = SpielPause.quizJetzt() + 25000;
                     }
                     txn.update(tvGameRef, update);
                 });
@@ -2264,7 +2273,7 @@
                             update.turnKey = ordnung[update.turnIndex];
                             // Frist mitgeben: sonst erbt der Naechste die Restzeit des
                             // Vorgaengers und wird nach zwei Sekunden uebersprungen.
-                            update.wrTurnDeadline = Date.now() + 25000;
+                            update.wrTurnDeadline = SpielPause.quizJetzt() + 25000;
                         }
                         if (roundOver) update.wrTurnDeadline = null;
                         txn.update(tvGameRef, update);
@@ -2328,9 +2337,9 @@
                         const cur = order.indexOf(key);
                         update.turnIndex = cur >= 0 ? (cur + 1) % order.length : 0;
                         update.turnKey = order[update.turnIndex];
-                        update.wrTurnDeadline = Date.now() + 25000;
+                        update.wrTurnDeadline = SpielPause.quizJetzt() + 25000;
                     } else if (!roundOver && isHit) {
-                        update.wrTurnDeadline = Date.now() + 25000;
+                        update.wrTurnDeadline = SpielPause.quizJetzt() + 25000;
                     }
                     if (roundOver) update.wrTurnDeadline = null;
                     txn.update(tvGameRef, update);
@@ -2778,6 +2787,7 @@
                         return;
                     }
                     const data = doc.data();
+                    SpielPause.quiz(data);
                     const myData = (data.players || {})[activePlayerKey];
                     if (myData && data.status !== "finished" && !myData.coinsClaimed) {
                         tvCoinsClaimedLocal.delete(tvGameRef.id + ":" + activePlayerKey);
@@ -2871,7 +2881,7 @@
                                         return `<p class="text-center text-gray-400 font-bold mb-2">⏳ ${esc(name)} ist dran…</p>`;
                                     })();
                                 const _tl = data.wrTurnDeadline
-                                    ? Math.max(0, Math.ceil((data.wrTurnDeadline - Date.now()) / 1000))
+                                    ? Math.max(0, Math.ceil((data.wrTurnDeadline - SpielPause.quizJetzt()) / 1000))
                                     : 0;
                                 const timerLine = (!data.roundOver && data.wrTurnDeadline)
                                     ? `<p id="tv-wr-player-timer" class="text-center text-sky-300 font-black text-sm mb-1">⏱ ${_tl}s</p>`
@@ -3078,7 +3088,7 @@
             const malen = function () {
                 const el = document.getElementById("tv-wr-player-timer");
                 if (!el) return;
-                const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+                const left = Math.max(0, Math.ceil((deadline - SpielPause.quizJetzt()) / 1000));
                 el.textContent = left > 0 ? ("⏱ " + left + "s") : "⏱ Zeit um…";
             };
             malen();

@@ -451,6 +451,7 @@ ${m ? `<div class="sr-karte">${L.map(p => `<div class="sr-zeile"><i style="backg
     // ============================================================
     const TYP = "stadt", LEITER = "leiter", STALE = 45000, LOESUNG_MS = 15000;
     const O = { ref: null, rolle: null, data: null, unsub: null, beat: null, tick: null, key: "", html: "", bis: 0, wach: null };
+    const PZ = SpielPause.neu({ root: "stadtraten-root", doc: () => O.data, ref: () => O.ref, online: (d) => d.status === "spiel", lokal: () => false, leitung: () => O.rolle === "leiter" });
     const online = () => typeof db !== "undefined" && typeof currentParentUser !== "undefined" && currentParentUser;
     const lobbyRef = (c) => db.collection("lobbies").doc(c);
     const zeiger = () => db.collection("parents").doc(currentParentUser.uid).collection("stadt_runden");
@@ -461,7 +462,8 @@ ${m ? `<div class="sr-karte">${L.map(p => `<div class="sr-zeile"><i style="backg
     const rechnetHier = (d) => !!d && ((d.createdBy === LEITER && O.rolle === "leiter") || istHost(d));
     const farbeVon = (p) => FARBEN[(p.f || 0) % FARBEN.length];
     const initial = (n) => String(n || "?").charAt(0).toUpperCase();
-    const sprich = (t) => { try { if (typeof speakText === "function") speakText(t); } catch (x) { /* */ } };
+    // Vorlesen in den Spielen ist aus (Wunsch 31.12.) – Aufrufe bleiben stehen, falls es wiederkommt
+    function sprich() { }
     function joinLink(code) { if (typeof buildInviteLink === "function") { try { return buildInviteLink(code, "join"); } catch (x) { /* */ } } return location.origin + location.pathname + "?join=" + encodeURIComponent(code); }
     function breit(an) { if (!an && window.EduVollbild && document.body.classList.contains("leiter-vollbild")) EduVollbild.aus(); const s = $("app-shell"); if (s) { s.classList.toggle("max-w-md", !an); s.classList.toggle("max-w-none", !!an); } }
     const wahl = (d) => ({ typ: d.typ || "stadt", reg: d.reg, was: d.was, art: d.art, lvl: d.lvl, runden: d.runden, sek: d.sek || 30 });
@@ -542,27 +544,27 @@ ${m ? `<div class="sr-karte">${L.map(p => `<div class="sr-zeile"><i style="backg
         const merk = Object.assign({}, cfg); Object.assign(cfg, wahl(d));
         const L = aktive(d).map(k => d.players[k].stufe || "profi"); let st, opt, art;
         try { st = ziehe(d.runden, L.every(x => x === "klein") ? 2 : 3); opt = st.map(s => optionen(s).map(x => x.name).join("|")); art = mischeArten(cfg, st, L.indexOf("profi") >= 0); } finally { Object.assign(cfg, merk); }
-        const u = { status: "spiel", phase: "frage", rundeId: "s" + Date.now().toString(36), r: 0, startTs: Date.now(), st: st.map(s => s.name), opt, arten: art, loesung: [], weiterTs: 0 };
+        const u = { status: "spiel", phase: "frage", rundeId: "s" + Date.now().toString(36), r: 0, startTs: PZ.jetzt(), st: st.map(s => s.name), opt, arten: art, loesung: [], weiterTs: 0 };
         leute(d).forEach(k => { u["players." + k + ".punkte"] = 0; u["players." + k + ".siege"] = 0; u["players." + k + ".tipp"] = null; });
         await O.ref.update(u).catch(x => { console.warn(x); toast("Das hat nicht geklappt.", "error"); });
     }
     const tippVon = (d, k) => { const t = d.players[k].tipp; return t && t.id === d.rundeId && t.r === d.r ? t : null; };
-    async function naechsteRunde() { const d = O.data; if (!d || !rechnetHier(d) || d.phase !== "loesung") return; await O.ref.update(d.r + 1 < d.st.length ? { phase: "frage", r: d.r + 1, startTs: Date.now(), loesung: [] } : { status: "ende" }).catch(() => { }); }
+    async function naechsteRunde() { const d = O.data; if (!d || !rechnetHier(d) || d.phase !== "loesung") return; await O.ref.update(d.r + 1 < d.st.length ? { phase: "frage", r: d.r + 1, startTs: PZ.jetzt(), loesung: [] } : { status: "ende" }).catch(() => { }); }
     async function werte(d) {
         const T = leute(d).filter(k => tippVon(d, k) || da(d.players[k])).map(k => Object.assign({ k, name: d.players[k].name, f: d.players[k].f || 0, stufe: d.players[k].stufe || "profi" }, tippVon(d, k) || { km: null }));
-        T.forEach(t => { t.z = zaehlt(t.km, t.stufe); }); const kms = T.map(t => t.z).filter(x => x != null), best = kms.length ? Math.min(...kms) : null, u = { phase: "loesung", weiterTs: Date.now() + LOESUNG_MS };
+        T.forEach(t => { t.z = zaehlt(t.km, t.stufe); }); const kms = T.map(t => t.z).filter(x => x != null), best = kms.length ? Math.min(...kms) : null, u = { phase: "loesung", weiterTs: PZ.jetzt() + LOESUNG_MS };
         T.forEach(t => { t.plus = (best != null && t.z != null && t.z - best < 1 ? 2 : 0) + (t.genau && !t.hilfe ? 1 : 0); const p = d.players[t.k]; if (t.plus) u["players." + t.k + ".punkte"] = (p.punkte || 0) + t.plus; if (t.plus >= 2) u["players." + t.k + ".siege"] = (p.siege || 0) + 1; });
         u.loesung = T.sort((a, b) => (a.z == null ? 1e9 : a.z) - (b.z == null ? 1e9 : b.z)).map(t => ({ k: t.k, stufe: t.stufe, z: t.z, name: t.name, f: t.f, lon: t.lon == null ? null : t.lon, lat: t.lat == null ? null : t.lat, ort: t.ort || "", km: t.km, genau: !!t.genau, hilfe: !!t.hilfe, plus: t.plus }));
         await O.ref.update(u);
     }
     let rechnet = false;
     async function uhr() {
-        const d = O.data; if (!d || !O.ref) return; const jetzt = Date.now();
+        const d = O.data; if (!d || !O.ref) return; const jetzt = PZ.jetzt(), echt = Date.now();
         const z = $("sr-uhr"); if (z && d.status === "spiel") { const r = Math.max(0, Math.ceil(((d.phase === "frage" ? O.bis : O.weiter) - jetzt) / 1000)); const t = (d.phase === "frage" ? "⏱ " : "Weiter in ") + r + (d.phase === "frage" ? "" : " s"); if (z.textContent !== t) { z.textContent = t; z.classList.toggle("knapp", d.phase === "frage" && r <= 5); if (d.phase === "frage" && r <= 5 && r > 0 && S && S.online && !S.fertig) sfx("tick"); } }
         // Zeit um: einen gesetzten Punkt trotzdem abgeben
         if (d.status === "spiel" && d.phase === "frage" && jetzt >= O.bis && S && S.online && !S.fertig) { if (S.pin) antwort(S.pin, ""); else antwort(null, ""); }
         if (rechnet) return;
-        if (O.rolle === "spieler" && !rechnetHier(d) && jetzt - (d.hostLastSeen || 0) > STALE + 5000 && aktive(d)[0] === ich()) { rechnet = true; try { await O.ref.update({ createdBy: ich(), hostLastSeen: jetzt }); } catch (x) { /* */ } finally { rechnet = false; } return; }
+        if (O.rolle === "spieler" && !rechnetHier(d) && echt - (d.hostLastSeen || 0) > STALE + 5000 && aktive(d)[0] === ich()) { rechnet = true; try { await O.ref.update({ createdBy: ich(), hostLastSeen: echt }); } catch (x) { /* */ } finally { rechnet = false; } return; }
         if (!rechnetHier(d) || d.status !== "spiel") return;
         try {
             rechnet = true;
@@ -592,8 +594,8 @@ ${m ? `<div class="sr-karte">${L.map(p => `<div class="sr-zeile"><i style="backg
         if (O.key === key) { stand(); return; }
         O.key = key; O.html = "";
         if (d.status === "ende") return maleEnde(d, tv);
-        const voll = (d.sek || 30) * 1000, rest = (d.startTs || 0) + voll - Date.now();
-        if (d.phase === "frage") O.bis = Date.now() + (rest > 1500 && rest < voll ? rest : voll); else O.weiter = Date.now() + LOESUNG_MS;
+        const voll = (d.sek || 30) * 1000, rest = (d.startTs || 0) + voll - PZ.jetzt();
+        if (d.phase === "frage") O.bis = PZ.jetzt() + (rest > 1500 && rest < voll ? rest : voll); else O.weiter = PZ.jetzt() + LOESUNG_MS;
         const s = vorrat(d.reg, d.typ).find(x => x.name === d.st[d.r]), art = d.arten[d.r];
         if (d.phase === "loesung") return maleLoesung(d, s, art, tv);
         if (tv) return maleTvFrage(d, s, art);
@@ -681,7 +683,7 @@ ${m ? `<div class="sr-karte">${L.map(p => `<div class="sr-zeile"><i style="backg
     function init() { einbauen(); const ok = haken(), kn = knoepfe(); try { if (typeof GUEST_ALLOWED_VIEWS !== "undefined" && GUEST_ALLOWED_VIEWS.indexOf("stadtraten") < 0) GUEST_ALLOWED_VIEWS.push("stadtraten"); } catch (x) { /* */ } if (!ok || !kn || !$("sr-reihum-btn") || !$("sr-lernen-btn")) { if (versuche++ < 100) setTimeout(init, 600); } }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(init, 300)); else setTimeout(init, 300);
 
-    window.StadtRaten = { oeffne, _set: setze, _sp: waehle, _gast: gaeste, _stufe: stufeWeiter, _meine: meine, _mehr: (a) => { mehrAuf = a; }, _abstand: abstand, _vorrat: vorrat, _los: los, _start: startSeite, _frage: frage, _hilfe: hilfe, _weiter: weiter, _ende: ende, tvStart, _erstelle: erstelle, _raus: verlassen, _starten: starten, _lset: lobbySet, _onext: naechsteRunde, _teilen: teilen, _code: beitreten, _leitung: leitung,
+    window.StadtRaten = { _online: () => O, _loesen: () => { trenne(); S = null; }, oeffne, _set: setze, _sp: waehle, _gast: gaeste, _stufe: stufeWeiter, _meine: meine, _mehr: (a) => { mehrAuf = a; }, _abstand: abstand, _vorrat: vorrat, _los: los, _start: startSeite, _frage: frage, _hilfe: hilfe, _weiter: weiter, _ende: ende, tvStart, _erstelle: erstelle, _raus: verlassen, _starten: starten, _lset: lobbySet, _onext: naechsteRunde, _teilen: teilen, _code: beitreten, _leitung: leitung,
         _nochmal: () => { if (O.ref && rechnetHier(O.data)) O.ref.update({ status: "lobby", loesung: [] }).catch(() => { }); }, _musik: () => !O.ref || rechnetHier(O.data), _O: O,
         _pin: () => { if (S && S.pin) antwort(S.pin, ""); }, _opt: (i) => { const o = S.opt[S.r][i]; antwort(o, o.name); }, _text: schreiben, _pass: () => antwort(null, ""), _erkenne: erkenne, _s: () => S, _km: km, _px: px, _geo: geo };
 })();

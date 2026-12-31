@@ -777,7 +777,7 @@
         if (modus === "trick") nachTrickModus = trickDanach || nachTrickModus || "runde";
         sp = {
             modus: modus, stufe: akt.stufe, reihe: akt.reihe, richtig: 0, falsch: 0, nr: 0,
-            start: Date.now(), ende: modus === "blitz" ? Date.now() + BLITZ_SEK * 1000 : 0,
+            start: SpielPause.kopf.jetzt(), ende: modus === "blitz" ? SpielPause.kopf.jetzt() + BLITZ_SEK * 1000 : 0,
             eingabe: "", aufgabe: null, sperre: false, falschListe: [],
             fehlerListe: modus === "fehler" ? d.fehler.slice(0, RUNDE_N) : null
         };
@@ -791,7 +791,7 @@
             timer = setInterval(function () {
                 const v = document.getElementById("view-kopfrechnen");
                 if (!sp || !v || v.classList.contains("hidden")) { stoppeTimer(); sp = null; return; }
-                const rest = Math.max(0, sp.ende - Date.now());
+                const rest = Math.max(0, sp.ende - SpielPause.kopf.jetzt());
                 document.getElementById("kr-bar").style.width = (rest / (BLITZ_SEK * 10)) + "%";
                 document.getElementById("kr-play-info").innerText = "⚡ " + Math.ceil(rest / 1000) + " s";
                 if (rest <= 0) { stoppeTimer(); fertig(); }
@@ -803,7 +803,7 @@
         if (sp.modus !== "blitz" && sp.nr >= sp.gesamt) return fertig();
         sp.aufgabe = neueAufgabe();
         if (!sp.aufgabe) return fertig();
-        sp.nr++; sp.eingabe = ""; sp.sperre = false; sp.probiert = false; sp.t0 = Date.now(); sp.tippGezeigt = false;
+        sp.nr++; sp.eingabe = ""; sp.sperre = false; sp.probiert = false; sp.t0 = SpielPause.kopf.jetzt(); sp.tippGezeigt = false;
         const kt = document.getElementById("kr-task"); kt.innerText = frageText(sp.aufgabe.t);
         kt.style.fontSize = sp.aufgabe.t.length > 24 ? "26px" : (sp.aufgabe.t.length > 15 ? "32px" : "");
         const inp = document.getElementById("kr-input"); inp.className = "kr-input"; inp.innerHTML = "&nbsp;";
@@ -864,15 +864,15 @@
     // Rate-Erkennung wie im Duell: 3 schnelle Fehler unter den letzten 5 Antworten → Tasten kurz gesperrt
     function rateCheck(ok) {
         const v = sp.verlauf = sp.verlauf || [];
-        v.push(!ok && Date.now() - (sp.t0 || 0) < 5000);
+        v.push(!ok && SpielPause.kopf.jetzt() - (sp.t0 || 0) < 5000);
         if (v.length > 5) v.shift();
         if (ok || v.filter(Boolean).length < 3) return false;
         sp.verlauf = []; sp.raten = (sp.raten || 0) + 1;
         try { if (typeof lernzeitRaten === "function") lernzeitRaten("view-kopfrechnen", 3); } catch (x) { }
-        const lauf = sp, bis = Date.now() + (sp.raten > 1 ? 6000 : 4000);
+        const lauf = sp, bis = SpielPause.kopf.jetzt() + (sp.raten > 1 ? 6000 : 4000);
         const zeigen = function () {
-            if (sp !== lauf || (sp.modus === "blitz" && Date.now() >= sp.ende)) return;
-            const rest = Math.ceil((bis - Date.now()) / 1000);
+            if (sp !== lauf || (sp.modus === "blitz" && SpielPause.kopf.jetzt() >= sp.ende)) return;
+            const rest = Math.ceil((bis - SpielPause.kopf.jetzt()) / 1000);
             if (rest <= 0) return naechste();
             document.getElementById("kr-feedback").innerText = "🎲 Nicht raten! Rechne in Ruhe – weiter in " + rest + (sp.raten > 1 && !window.GRATIS ? "\nDiese Runde gibt es keine Coins mehr." : "");
             setTimeout(zeigen, 250);
@@ -913,7 +913,7 @@
         if (!uebersprungen && rateCheck(ok)) return;
         setTimeout(function () {
             if (!sp) return;
-            if (sp.modus === "blitz" && Date.now() >= sp.ende) return;
+            if (sp.modus === "blitz" && SpielPause.kopf.jetzt() >= sp.ende) return;
             naechste();
         }, ok ? 280 : (sp.tippGezeigt ? 2600 : 1300));
     }
@@ -931,7 +931,7 @@
         const s = sp; sp = null;
         const d = daten();
         const key = s.stufe + (s.reihe ? ":" + s.reihe : "");
-        const sek = Math.round((Date.now() - s.start) / 1000);
+        const sek = Math.round((SpielPause.kopf.jetzt() - s.start) / 1000);
         let titel = "Geschafft!", emoji = "🎉", text = "", extra = [];
         const geraten = (s.raten || 0) >= 2;
         if (geraten) {

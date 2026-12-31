@@ -192,7 +192,8 @@
         });
         return a;
     }
-    function sprich(t) { try { if (typeof speakText === "function") speakText(t); else { const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (x) { } }
+    // Vorlesen in den Spielen ist aus (Wunsch 31.12.) – Aufrufe bleiben stehen, falls es wiederkommt
+    function sprich() { }
 
     // ---------- Stil + Ansichten ----------
     const CSS = `
@@ -416,10 +417,11 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
     const merkeCfg = () => { try { localStorage.setItem("slfCfg", JSON.stringify(cfg)); } catch (x) { } };
     let S = null;          // lokales Spiel (solo / reihum)
     let O = { ref: null, unsub: null, data: null, beat: null, tick: null, sync: null, xpGegeben: "", animB: "", tvRef: null, tvUnsub: null, offenUnsub: null };
+    const PZ = SpielPause.neu({ root: "slf-root", doc: () => O.data, ref: () => O.ref, online: (d) => d.status === "schreiben" || d.status === "pruefen", lokal: () => !!$("slf-zeit"), leitung: () => O.rolle === "leiter" });
     let timer = null;
 
     function root() { return $("slf-root"); }
-    function restS(ende) { return Math.max(0, Math.ceil((ende - Date.now()) / 1000)) + " s"; }
+    function restS(ende) { return Math.max(0, Math.ceil((ende - PZ.jetzt()) / 1000)) + " s"; }
     function zeige(html) { const r = root(); if (r) r.innerHTML = html; }
     function stopTimer() { if (timer) { clearInterval(timer); timer = null; } zeitPille(null); }
     // Schwebende Zeit-Anzeige: erscheint, wenn der Zähler oben aus dem Bild gescrollt ist (z. B. Tastatur offen)
@@ -577,8 +579,8 @@ ${spielKarte(spieler)}
         }).join("");
     }
     function schreibeLokal(k) {
-        S.aktuell = k; S.formStart = Date.now();
-        const ende = Date.now() + S.sek * 1000; S.ende = ende;
+        S.aktuell = k; S.formStart = PZ.jetzt();
+        const ende = PZ.jetzt() + S.sek * 1000; S.ende = ende;
         zeige(`<div class="slf-karte">
  <div class="slf-kopf"><span>Runde ${S.runde}/${S.runden} · ${e(profilName(k))}</span><span id="slf-zeit" class="slf-zeit">${restS(ende)}</span></div>
  <div class="slf-buchstabe" style="width:80px;height:80px;font-size:2.8rem;border-radius:22px;margin:8px auto 12px">${S.b}</div>
@@ -587,7 +589,7 @@ ${spielKarte(spieler)}
         const erstes = root().querySelector("input"); if (erstes) setTimeout(() => erstes.focus(), 50);
         eddiTick();
         timer = setInterval(() => {
-            const rest = Math.max(0, Math.ceil((S.ende - Date.now()) / 1000));
+            const rest = Math.max(0, Math.ceil((S.ende - PZ.jetzt()) / 1000));
             const el = $("slf-zeit"); if (el) { el.textContent = rest + " s"; el.classList.toggle("knapp", rest <= 10); }
             zeitPille(rest + " s", rest <= 10, S && S.b); eddiTick();
             if (rest <= 10 && rest > 0) sfx("tick");
@@ -619,14 +621,14 @@ ${spielKarte(spieler)}
         if (S && S.aktuell) return { b: S.b, t: S.tipps[S.aktuell], start: S.formStart, speichern: () => { } };
         const d = O.data; if (!d || !d.players[ich()]) return null;
         O.tipps = O.tipps || {};
-        return { b: d.buchstabe, t: O.tipps, start: O.formStart || Date.now(), speichern: (kat, t) => { const u = {}; u["players." + ich() + ".tipps." + kat] = t; O.ref.update(u).catch(() => { }); } };
+        return { b: d.buchstabe, t: O.tipps, start: O.formStart || PZ.jetzt(), speichern: (kat, t) => { const u = {}; u["players." + ich() + ".tipps." + kat] = t; O.ref.update(u).catch(() => { }); } };
     }
     function genutzt(t) { return Object.keys(t || {}).reduce((a, k) => a + (t[k].n || 0), 0); }
     function eddiTick() {
         const kopf = $("slf-eddi-kopf"); if (!kopf) return;
         const c = tippKontext(); if (!c) return;
         const zu = !!root().querySelector(".slf-feld input:disabled");
-        const warte = Math.max(0, Math.ceil((c.start + TIPP_AB * 1000 - Date.now()) / 1000));
+        const warte = Math.max(0, Math.ceil((c.start + TIPP_AB * 1000 - PZ.jetzt()) / 1000));
         const rest = TIPP_MAX - genutzt(c.t);
         kopf.querySelector("span").textContent = warte > 0 ? `Eddi denkt mit … Tipps gibt es in ${warte} s` : (rest > 0 ? `Eddi hilft dir: noch ${rest} Tipp${rest === 1 ? "" : "s"} (je −${TIPP_ABZUG} Punkte)` : "Keine Eddi-Tipps mehr in dieser Runde");
         root().querySelectorAll(".slf-eddi-btn").forEach(btn => {
@@ -639,7 +641,7 @@ ${spielKarte(spieler)}
     function eddiTipp(kat) {
         const c = tippKontext(); if (!c) return;
         if (root().querySelector(".slf-feld input:disabled")) return;
-        if (Date.now() < c.start + TIPP_AB * 1000) return toast("Denk erst selbst nach – Eddi hilft gleich!");
+        if (PZ.jetzt() < c.start + TIPP_AB * 1000) return toast("Denk erst selbst nach – Eddi hilft gleich!");
         if (genutzt(c.t) >= TIPP_MAX) return toast("Keine Eddi-Tipps mehr in dieser Runde.");
         const alt = c.t[kat];
         let t;
@@ -974,14 +976,14 @@ ${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "le
         const d = O.data; if (!d) return;
         const u = {}; u["players." + ich() + ".fertig"] = true;
         if (d.stoppAn === false && !d.erster) u.erster = ich();
-        if (!d.stopp && d.stoppAn !== false) { u.stopp = { name: (d.players[ich()] || {}).name || "", zeit: Date.now() }; u.deadline = Math.min(d.deadline, Date.now() + STOPP_REST_MS); }
+        if (!d.stopp && d.stoppAn !== false) { u.stopp = { name: (d.players[ich()] || {}).name || "", zeit: PZ.jetzt() }; u.deadline = Math.min(d.deadline, PZ.jetzt() + STOPP_REST_MS); }
         O.ref.update(u).catch(() => { });
     }
     async function onlineStart() {
         const d = O.data; if (!d) return;
         if (!aktiveSpieler(d).length) return toast("Es ist noch niemand beigetreten.", "error");
         const b = waehleBuchstaben(d.stufe, d.kats, d.benutzt || []);
-        const u = { status: "schreiben", runde: (d.runde || 0) + 1, buchstabe: b, benutzt: (d.benutzt || []).concat([b]), deadline: Date.now() + d.sek * 1000 + 3000, stopp: null, erster: null, ergebnis: null, pruefliste: null };
+        const u = { status: "schreiben", runde: (d.runde || 0) + 1, buchstabe: b, benutzt: (d.benutzt || []).concat([b]), deadline: PZ.jetzt() + d.sek * 1000 + 3000, stopp: null, erster: null, ergebnis: null, pruefliste: null };
         Object.keys(d.players).forEach(k => { u["players." + k + ".antworten"] = {}; u["players." + k + ".fertig"] = false; u["players." + k + ".stimmen"] = {}; u["players." + k + ".tipps"] = {}; });
         await O.ref.update(u).catch(x => console.warn(x));
     }
@@ -999,12 +1001,12 @@ ${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "le
             const sp = aktiveSpieler(d);
             if (d.status === "schreiben") {
                 const alleFertig = sp.length && sp.every(k => d.players[k].fertig);
-                if (Date.now() > d.deadline + 1500 || alleFertig) await auswerten(d);
+                if (PZ.jetzt() > d.deadline + 1500 || alleFertig) await auswerten(d);
             } else if (d.status === "pruefen") {
                 const liste = d.pruefliste || [];
                 const alleAbgestimmt = liste.every(it => sp.filter(k => k !== it.key).every(k => (d.players[k].stimmen || {})[it.id] !== undefined));
-                if (alleAbgestimmt || Date.now() > (d.pruefDeadline || 0)) await berechne(d, true);
-            } else if (d.status === "ergebnis" && O.rolle === "spieler" && d.createdBy === ich() && Date.now() - (d.ergebnisZeit || 0) > 20000) {
+                if (alleAbgestimmt || PZ.jetzt() > (d.pruefDeadline || 0)) await berechne(d, true);
+            } else if (d.status === "ergebnis" && O.rolle === "spieler" && d.createdBy === ich() && PZ.jetzt() - (d.ergebnisZeit || 0) > 20000) {
                 await onlineWeiter();   // ohne Spielleiter: automatisch weiter
             }
         } finally { rechnerArbeit = false; }
@@ -1021,7 +1023,7 @@ ${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "le
         const z = zeilenAus(d), liste = [];
         const mehrere = Object.keys(z).length > 1;
         Object.keys(z).forEach(k => d.kats.forEach(kat => { if (z[k][kat].status === "unbekannt" && mehrere) liste.push({ id: k + "|" + kat, key: k, name: d.players[k].name, kat, wort: z[k][kat].wort }); }));
-        if (liste.length) await O.ref.update({ status: "pruefen", pruefliste: liste, pruefDeadline: Date.now() + PRUEF_MS });
+        if (liste.length) await O.ref.update({ status: "pruefen", pruefliste: liste, pruefDeadline: PZ.jetzt() + PRUEF_MS });
         else await berechne(d, false);
     }
     async function berechne(d, mitStimmen) {
@@ -1040,7 +1042,7 @@ ${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "le
         const neuGespielt = [];
         Object.keys(z).forEach(k => d.kats.forEach(kat => { if (z[k][kat].gilt) neuGespielt.push(z[k][kat].wort); }));
         if (mitStimmen && O.rolle === "leiter") merkeEigene(Object.keys(z).reduce((a, k) => a.concat(d.kats.filter(kat => z[k][kat].status === "geprueft").map(kat => ({ kat, wort: z[k][kat].wort }))), []));
-        const u = { status: "ergebnis", ergebnisZeit: Date.now(), ergebnis: { buchstabe: d.buchstabe, zeilen: z, pkt, bonus }, gespielt: (d.gespielt || []).concat(neuGespielt).slice(-200) };
+        const u = { status: "ergebnis", ergebnisZeit: PZ.jetzt(), ergebnis: { buchstabe: d.buchstabe, zeilen: z, pkt, bonus }, gespielt: (d.gespielt || []).concat(neuGespielt).slice(-200) };
         Object.keys(pkt).forEach(k => { if (d.players[k]) u["players." + k + ".punkte"] = (d.players[k].punkte || 0) + pkt[k]; });
         await O.ref.update(u);
     }
@@ -1050,7 +1052,7 @@ ${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "le
         else await onlineStart();
     }
     async function pruefenBeenden() { const d = O.data; if (d && d.status === "pruefen") await berechne(d, true); }
-    async function rundeBeenden() { const d = O.data; if (d && d.status === "schreiben") await O.ref.update({ deadline: Date.now() - 1600 }); }
+    async function rundeBeenden() { const d = O.data; if (d && d.status === "schreiben") await O.ref.update({ deadline: PZ.jetzt() - 1600 }); }
     function lobbyBlock(d, code) {
         const link = joinLink(code);
         return `${mehr("slfLobby", [STUFEN[d.stufe] ? STUFEN[d.stufe].label.split(" – ")[0] : "", d.runden + " Runden", d.sek + " s"], `<div class="slf-lbl">Stufe</div><div class="slf-grid2">${Object.keys(STUFEN).map(k => `<div class="slf-chip ${d.stufe === k ? "an" : ""}" onclick="SLF._lobbySet('stufe','${k}')">${e(STUFEN[k].label.split(" – ")[0])}</div>`).join("")}</div>
@@ -1139,7 +1141,7 @@ ${me.team && TEAMS[me.team] ? `<div class="slf-h" style="color:${TEAMS[me.team].
             }
             if (O.animFertig !== schl) return;
             if (!$("slf-on-form") || $("slf-on-form").getAttribute("data-r") !== schl) {
-                O.letztesHtml = ""; O.formStart = Date.now();
+                O.letztesHtml = ""; O.formStart = PZ.jetzt();
                 zeige(kopf + `<div class="slf-karte" id="slf-on-form" data-r="${schl}">
  <div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span id="slf-zeit" class="slf-zeit">${restS(d.deadline)}</span></div>
  <div class="slf-buchstabe" style="width:80px;height:80px;font-size:2.8rem;border-radius:22px;margin:8px auto 12px">${d.buchstabe}</div>
@@ -1150,7 +1152,7 @@ ${me.team && TEAMS[me.team] ? `<div class="slf-h" style="color:${TEAMS[me.team].
                 stopTimer();
                 timer = setInterval(() => {
                     const dd = O.data; if (!dd || dd.status !== "schreiben") return stopTimer();
-                    const rest = Math.max(0, Math.ceil((dd.deadline - Date.now()) / 1000));
+                    const rest = Math.max(0, Math.ceil((dd.deadline - PZ.jetzt()) / 1000));
                     const el = $("slf-zeit"); if (el) { el.textContent = rest + " s"; el.classList.toggle("knapp", rest <= 10); }
                     zeitPille(rest + " s", rest <= 10, dd.buchstabe); eddiTick();
                     if (rest <= 10 && rest > 0) sfx("tick");
@@ -1233,7 +1235,7 @@ ${d.stopp ? `<div style="font-size:1.4rem;font-weight:900;color:var(--danger);te
 <button class="slf-btn grau" style="margin-top:16px" onclick="SLF._rundeBeenden()">⏹ Runde jetzt beenden</button>`;
             if (!timer) timer = setInterval(() => {
                 const dd = O.data; if (!dd || dd.status !== "schreiben") return stopTimer();
-                const r = Math.max(0, Math.ceil((dd.deadline - Date.now()) / 1000));
+                const r = Math.max(0, Math.ceil((dd.deadline - PZ.jetzt()) / 1000));
                 const el = $("slf-leiter-zeit"); if (el) { el.textContent = r + " s"; el.style.color = r <= 10 ? "var(--danger)" : ""; }
                 if (r <= 10 && r > 0) sfx("tick");
             }, 500);
@@ -1374,7 +1376,7 @@ ${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF
     function init() { einbauen(); const a = haken(), b = hakenJoin(); if (!a || !b) setTimeout(init, 500); }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
-    window.SLF = { _musik: () => O.rolle !== "spieler" || istHost(O.data),
+    window.SLF = { _online: () => O, _loesen: () => { stopTimer(); trenne(); }, _musik: () => O.rolle !== "spieler" || istHost(O.data),
         oeffne, kat, stufe, set, reihumSpieler, solo, reihumStart, erstelle, _startLokal: startLokal,
         raus: () => { stopTimer(); switchView("spielen"); },
         _startSeite: startSeite, _los: (k) => dreheUndSchreibe(k), hilfe, _hilfeOnline: hilfeOnline, _eddiTipp: eddiTipp, _eingabe: eingabe,

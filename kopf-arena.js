@@ -31,7 +31,8 @@
     const sfx = (n) => { try { if (typeof SFX !== "undefined" && SFX[n]) SFX[n](); } catch (x) { } };
     const rnd = (a) => a[Math.floor(Math.random() * a.length)];
     const zufall = (a, b) => a + Math.random() * (b - a);
-    function sprich(t) { try { if (typeof speakText === "function") speakText(t); else { const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (x) { } }
+    // Vorlesen in den Spielen ist aus (Wunsch 31.12.) – Aufrufe bleiben stehen, falls es wiederkommt
+    function sprich() { }
     function mmss(ms) { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
     function zahl(n) { return (Math.round(n * 1000) / 1000).toString().replace(".", ",").replace("-", "−"); }
     function ich() { return (typeof activePlayerKey !== "undefined" && activePlayerKey) || ""; }
@@ -214,7 +215,7 @@ ${spielKarte(tempo)}`);
     //      hoehe, tSerie, fertig, zielZeit, fehler[], aufgabe, eingabe, sperre, buzzQ, buzzGesperrt }
     let R = null, rTick = null, beiAenderung = null;
     function neueRunde(modus, sek, st, startAb) {
-        const start = startAb || Date.now() + VORLAUF;
+        const start = startAb || PZ.jetzt() + VORLAUF;
         const dauer = modus === "ziel" ? ZIEL_MAX : (modus === "leben" ? LEBEN_MAX : (modus === "buzzer" ? 3600 : sek)) * 1000;
         R = { modus, sek, stufe: st, startStufe: st, start, ende: start + dauer, richtig: 0, falsch: 0, pkt: 0, serie: 0, maxSerie: 0, leben: LEBEN, aus: false, ausZeit: 0, hoehe: 0, tSerie: 0, fertig: false, zielZeit: 0, fehler: [], aufgabe: null, eingabe: "", sperre: false, gestartet: false, buzzQ: -1 };
         return R;
@@ -236,7 +237,7 @@ ${oben || ""}
 </div>`;
     }
     function overlay(h) { const o = $("ka-overlay"); if (!o) return; if (h) { o.innerHTML = h; o.style.display = "flex"; } else o.style.display = "none"; }
-    function laeuft() { return R && !R.fertig && !R.aus && Date.now() >= R.start && Date.now() < R.ende; }
+    function laeuft() { return R && !R.fertig && !R.aus && PZ.jetzt() >= R.start && PZ.jetzt() < R.ende; }
     function anzeigen() {
         if (!R) return;
         const st = $("ka-stufe"); if (st) st.textContent = stufeName(R.stufe);
@@ -292,11 +293,11 @@ ${oben || ""}
             if (inp) { inp.className = "ka-input falsch"; inp.innerText = zahl(a.l); }
             if (fb && !fb.innerText) fb.innerText = window.KOPF_LOESUNG ? KOPF_LOESUNG(a.t, a.l) : a.t + " = " + zahl(a.l);
             sfx("wrong");
-            if (R.modus === "leben") { R.leben--; if (R.leben <= 0) { R.aus = true; R.ausZeit = Date.now() - R.start; } }
+            if (R.modus === "leben") { R.leben--; if (R.leben <= 0) { R.aus = true; R.ausZeit = PZ.jetzt() - R.start; } }
             if (R.modus === "treppe") { const l = treppenListe(), i = l.indexOf(R.stufe); if (i > 0) { R.stufe = l[i - 1]; R.hoehe--; if (fb) fb.innerText = "⬇️ " + stufeName(R.stufe) + " · " + (window.KOPF_LOESUNG ? KOPF_LOESUNG(a.t, a.l) : ""); } }
         }
         anzeigen();
-        if (R.modus === "ziel" && R.richtig >= ZIEL) { R.fertig = true; R.zielZeit = Date.now() - R.start; R.pkt = R.richtig; }
+        if (R.modus === "ziel" && R.richtig >= ZIEL) { R.fertig = true; R.zielZeit = PZ.jetzt() - R.start; R.pkt = R.richtig; }
         if (R.modus === "buzzer") { if (beiAenderung) beiAenderung("buzz", ok); return; }
         if (beiAenderung) beiAenderung(ok ? "richtig" : "falsch");
         if (R.fertig || R.aus) return rundeVorbei();
@@ -314,7 +315,7 @@ ${oben || ""}
         if (rTick) clearInterval(rTick);
         rTick = setInterval(() => {
             if (!R) return;
-            const now = Date.now(), z = $("ka-zeit"), bar = $("ka-bar");
+            const now = PZ.jetzt(), z = $("ka-zeit"), bar = $("ka-bar");
             if (now < R.start) { overlay(`<div style="font-size:15px;opacity:.8">Gleich geht's los!</div><div style="font-size:72px;line-height:1">${Math.ceil((R.start - now) / 1000)}</div>`); return; }
             if (R.fertig || R.aus) { if (extra) extra(now); return; }
             if (!R.gestartet) { R.gestartet = true; overlay(""); if (R.modus !== "buzzer") naechsteAufgabe(); anzeigen(); sfx("tap"); }
@@ -425,15 +426,15 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
             ed.richtig++; ed.serie++;
             if (S.modus !== "buzzer") ed.pkt += ed.serie > 5 && S.modus !== "ziel" ? 2 : 1;
             if (S.modus === "treppe" && ++ed.tSerie >= TREPPE_SCHRITT) { ed.tSerie = 0; ed.hoehe++; }
-            if (S.modus === "ziel" && ed.richtig >= ZIEL) ed.zielZeit = Date.now() - R.start;
+            if (S.modus === "ziel" && ed.richtig >= ZIEL) ed.zielZeit = PZ.jetzt() - R.start;
         } else {
             ed.falsch++; ed.serie = 0; ed.tSerie = 0;
-            if (S.modus === "leben" && --ed.leben <= 0) { ed.aus = true; ed.ausZeit = Date.now() - R.start; }
+            if (S.modus === "leben" && --ed.leben <= 0) { ed.aus = true; ed.ausZeit = PZ.jetzt() - R.start; }
             if (S.modus === "treppe") ed.hoehe--;
         }
         // Treppe: Eddi wird oben langsamer
         const faktor = S.modus === "treppe" ? 1 + Math.max(0, ed.hoehe) * 0.12 : 1;
-        ed.naechste = Date.now() + zufall(S.tempo.min, S.tempo.max) * faktor;
+        ed.naechste = PZ.jetzt() + zufall(S.tempo.min, S.tempo.max) * faktor;
         return ok;
     }
     function soloTick(now) {
@@ -463,7 +464,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
     }
     function neueBuzzFrage() {
         R.buzzGesperrt = false; naechsteAufgabe();
-        S.eddi.naechste = Date.now() + zufall(S.tempo.min, S.tempo.max);
+        S.eddi.naechste = PZ.jetzt() + zufall(S.tempo.min, S.tempo.max);
         const info = $("ka-buzz-info"); if (info) info.textContent = "🔔 Frage " + S.buzz.q + "/" + BUZZER_FRAGEN;
         soloStrecke();
     }
@@ -474,7 +475,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         const fb = $("ka-fb"); if (fb) fb.innerText = "❌ Falsch – bei dieser Frage bist du raus.";
     }
     function buzzGewinner(wer) {
-        const b = S.buzz; b.gewinner = wer || "keiner"; b.gewinnerZeit = Date.now(); R.sperre = true;
+        const b = S.buzz; b.gewinner = wer || "keiner"; b.gewinnerZeit = PZ.jetzt(); R.sperre = true;
         if (wer === "ich") { b.serie = (b.serieWer === "ich" ? (b.serie || 0) + 1 : 1); b.serieWer = "ich"; const p = b.serie >= 3 ? 2 : 1; R.pkt += p; }
         else if (wer === EDDI) { b.serie = (b.serieWer === EDDI ? (b.serie || 0) + 1 : 1); b.serieWer = EDDI; S.eddi.pkt += b.serie >= 3 ? 2 : 1; }
         else { b.serieWer = null; b.serie = 0; }
@@ -558,7 +559,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         if (rTick) { clearInterval(rTick); rTick = null; }
         RH.erg[k] = { pkt: r.pkt, richtig: r.richtig, falsch: r.falsch, zielZeit: r.zielZeit, aus: r.aus, ausZeit: r.aus ? r.ausZeit : 0, hoehe: r.hoehe };
         const letzter = RH.idx >= RH.spieler.length - 1;
-        const zusammen = RH.modus === "ziel" ? (r.zielZeit ? `🎯 ${ZIEL} richtig in ${mmss(r.zielZeit)}` : `${r.richtig} richtig`) : (RH.modus === "leben" ? `❤️ ${mmss(r.ausZeit || (Date.now() - r.start))} durchgehalten · ${r.richtig} richtig` : (RH.modus === "treppe" ? `🪜 ${(r.hoehe > 0 ? "+" : "") + r.hoehe} Stufen · ${r.richtig} richtig` : `${r.pkt} Punkte · ${r.richtig} richtig`));
+        const zusammen = RH.modus === "ziel" ? (r.zielZeit ? `🎯 ${ZIEL} richtig in ${mmss(r.zielZeit)}` : `${r.richtig} richtig`) : (RH.modus === "leben" ? `❤️ ${mmss(r.ausZeit || (PZ.jetzt() - r.start))} durchgehalten · ${r.richtig} richtig` : (RH.modus === "treppe" ? `🪜 ${(r.hoehe > 0 ? "+" : "") + r.hoehe} Stufen · ${r.richtig} richtig` : `${r.pkt} Punkte · ${r.richtig} richtig`));
         const html = rhKopf() + `<div class="ka-karte" style="text-align:center"><div class="ka-h">${e(pName(k))}</div><div style="font-size:1.4rem;font-weight:900;color:var(--accent);margin:6px 0">${zusammen}</div><div class="ka-sub">${r.maxSerie >= 5 ? "🔥 Beste Serie: " + r.maxSerie : ""}</div></div>`
             + rekordHtml(RH.modus, r.startStufe, RH.sek, r, k) + fehlerHtml(r)
             + `<button class="ka-btn" onclick="KopfArena._rhWeiter()">${letzter ? "🏆 Ergebnis der Runde" : "Weiter an " + e(pName(RH.spieler[RH.idx + 1])) + " ➜"}</button>`;
@@ -585,6 +586,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
     //  ONLINE: Spielleitung + Handys  (lobbies/{CODE}, type "kopfarena")
     // ============================================================
     const O = { ref: null, rolle: null, data: null, unsub: null, beat: null, tick: null, sendT: null, letzt: 0, html: "", rundeId: "" };
+    const PZ = SpielPause.neu({ root: "ka-root", doc: () => O.data, ref: () => O.ref, online: (d) => d.status === "spiel", lokal: () => !!$("ka-zeit") && !!R && !R.fertig && !R.aus, leitung: () => O.rolle === "leiter" });
     function lobbyRef(c) { return db.collection("lobbies").doc(c); }
     function zeiger() { return db.collection("parents").doc(currentParentUser.uid).collection("ka_runden"); }
     function anwesend(p) { return p && (!p.lastSeen || Date.now() - p.lastSeen < HOST_STALE); }
@@ -696,9 +698,9 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
                 await db.runTransaction(async (t) => {
                     const s = await t.get(O.ref); const b = (s.data() || {}).buzz;
                     if (!b || b.q !== q || b.gewinner) return;
-                    t.update(O.ref, { "buzz.gewinner": k, "buzz.gewinnerName": name, "buzz.zeit": Date.now() });
+                    t.update(O.ref, { "buzz.gewinner": k, "buzz.gewinnerName": name, "buzz.zeit": PZ.jetzt() });
                 });
-            } else await O.ref.update({ "buzz.gewinner": k, "buzz.gewinnerName": name, "buzz.zeit": Date.now() });
+            } else await O.ref.update({ "buzz.gewinner": k, "buzz.gewinnerName": name, "buzz.zeit": PZ.jetzt() });
         } catch (x) { }
     }
 
@@ -707,9 +709,9 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
         const d = O.data; if (!d) return;
         const sp = aktive(d); if (!sp.length) return toast("Es ist noch niemand beigetreten.", "error");
         const id = "r" + Date.now().toString(36);
-        const u = { status: "spiel", runde: (d.runde || 0) + 1, rundeId: id, rundeTs: Date.now(), buzz: d.modus === "buzzer" ? { q: 0, gewinner: null } : null, ergebnis: null };
+        const u = { status: "spiel", runde: (d.runde || 0) + 1, rundeId: id, rundeTs: PZ.jetzt(), buzz: d.modus === "buzzer" ? { q: 0, gewinner: null } : null, ergebnis: null };
         Object.keys(d.players).forEach(k => { u["players." + k + ".r"] = null; u["players." + k + ".spaet"] = null; });
-        O.leiterStart = Date.now() + VORLAUF;
+        O.leiterStart = PZ.jetzt() + VORLAUF;
         await O.ref.update(u).catch(x => console.warn(x));
     }
     let rechnet = false;
@@ -722,7 +724,7 @@ ${spielHtml('<div class="ka-karte" id="ka-solo-strecke" style="padding:10px 12px
             rechnet = true;
             const sp = aktive(d).filter(k => d.players[k].spaet !== d.rundeId);
             const start = O.leiterStart || (d.rundeTs + VORLAUF);
-            const now = Date.now();
+            const now = PZ.jetzt();
             if (d.modus === "buzzer") {
                 const b = d.buzz || {};
                 if (now < start) return;
@@ -792,7 +794,7 @@ ${mehr("kaLobby", [MODI[d.modus].zeit ? d.sek + " s" : "", d.runden === 1 ? "1 R
     function setModusLobby(f, v) { const d = O.data; if (!d || d.status !== "lobby" || !(O.rolle === "leiter" || istHost(d))) return; const u = {}; u[f] = v; O.ref.update(u).catch(() => { }); cfg[f] = v; merkeCfg(); }
     function leiterUhr(d) {
         const el = $("ka-leiter-zeit"); if (!el) return;
-        const start = O.leiterStart || (d.rundeTs + VORLAUF), now = Date.now();
+        const start = O.leiterStart || (d.rundeTs + VORLAUF), now = PZ.jetzt();
         if (now < start) { el.textContent = Math.ceil((start - now) / 1000); return; }
         if (MODI[d.modus].zeit) { const r = Math.max(0, Math.ceil((start + d.sek * 1000 - now) / 1000)); el.textContent = r + " s"; el.style.color = r <= 5 ? "var(--danger)" : ""; }
         else if (d.modus === "buzzer") { const b = d.buzz || {}; el.textContent = b.q ? "🔔 " + b.q + "/" + BUZZER_FRAGEN : ""; }
@@ -869,7 +871,7 @@ ${lobbyBlock(d, O.ref.id)}
     function buzzAnzeige() {
         const d = O.data; if (!d || !R || d.modus !== "buzzer" || d.status !== "spiel") return;
         const b = d.buzz || {}, info = $("ka-buzz-info");
-        if (b.q && R.buzzQ !== b.q && Date.now() >= R.start) {
+        if (b.q && R.buzzQ !== b.q && PZ.jetzt() >= R.start) {
             R.buzzQ = b.q; R.bRaus = false; naechsteAufgabe(); overlay("");
         }
         if (!info) return;
@@ -984,7 +986,7 @@ ${d.modus === "buzzer" ? `<div class="ka-buzz" id="ka-buzz-text">${buzzText}</di
     // nach stadtlandfluss.js einhaken (dessen Wrapper bleibt darunter erhalten)
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(init, 50)); else setTimeout(init, 50);
 
-    window.KopfArena = { _musik: () => O.rolle !== "spieler" || istHost(O.data),
+    window.KopfArena = { _online: () => O, _loesen: () => { stoppAlles(); trenne(); }, _musik: () => O.rolle !== "spieler" || istHost(O.data),
         tvStart: () => { if (window.EduVollbild) EduVollbild.an(); erstelle(true); },
         oeffne, t: taste,
         _set: set, _start: () => { stoppAlles(); startSeite(); }, _stufeNehmen: stufeNehmen, _alt: alt,

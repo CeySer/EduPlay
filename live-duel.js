@@ -307,12 +307,12 @@
             const start = data.type === "quiz" && data.currentIndex === 0 && (vorStatus === "waiting" || vorStatus === "finished");
             const plus = start ? LD_COUNTDOWN : 0;
             // fair = Runde von Anfang an gesehen (nicht erst nach Neuladen dazugekommen)
-            ldGezeigt = { key: key, t: performance.now() + plus, wall: Date.now() + plus, fair: !!vorStatus };
+            ldGezeigt = { key: key, t: SpielPause.quizJetzt() + plus, wall: SpielPause.quizJetzt() + plus, fair: !!vorStatus };
             ldSendet = "";
             if (start && window.DX) DX.countdown();
         }
         function ldAntwortMs(data) {
-            return ldGezeigt.fair && ldGezeigt.key === ldRundenKey(data) ? Math.max(0, Math.round(performance.now() - ldGezeigt.t)) : null;
+            return ldGezeigt.fair && ldGezeigt.key === ldRundenKey(data) ? Math.max(0, Math.round(SpielPause.quizJetzt() - ldGezeigt.t)) : null;
         }
         // Schnellster mit richtiger Antwort; alte App-Versionen ohne answerMs: wie früher nach Uhrzeit
         function ldErster(players, richtig) {
@@ -550,6 +550,7 @@
                     return;
                 }
                 ldLetzteDaten = doc.data();
+                SpielPause.quiz(ldLetzteDaten);
                 renderLiveDuelFromSnapshot(ldLetzteDaten);
             }, (err) => {
                 // Früher blieb die Verbindung nach einem Fehler still tot
@@ -581,7 +582,7 @@
             const el = document.getElementById("live-duel-countdown");
             const playEl = document.getElementById("live-duel-play-content");
             const tick = () => {
-                const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+                const left = Math.max(0, Math.ceil((deadline - SpielPause.quizJetzt()) / 1000));
                 if (el) el.innerText = left > 0 ? left + "s" : "⏰";
                 if (left > 0 && left <= 5) {
                     SFX.tick();
@@ -861,8 +862,8 @@
                     // dadurch griff answerSeconds (Dropdown bzw. Schwierigkeit beim
                     // Wort-Duell) nie, weil answerDeadline zu dem Zeitpunkt schon gesetzt war.
                     const _secs = data.answerSeconds || (data.type === "quiz" ? 20 : 30);
-                    const _vorlauf = data.type === "quiz" && ldGezeigt.fair ? Math.max(0, ldGezeigt.wall - Date.now()) : 0;
-                    liveDuelRef.update({ answerDeadline: Date.now() + _vorlauf + _secs * 1000 });
+                    const _vorlauf = data.type === "quiz" && ldGezeigt.fair ? Math.max(0, ldGezeigt.wall - SpielPause.quizJetzt()) : 0;
+                    liveDuelRef.update({ answerDeadline: SpielPause.quizJetzt() + _vorlauf + _secs * 1000 });
                 } else {
                     clearLiveDuelTimers();
                     const cd = document.getElementById("live-duel-countdown");
@@ -915,12 +916,12 @@
                     const rk = (liveDuelRef ? liveDuelRef.id : "") + ":" + data.type + ":" + (isQuiz ? data.currentIndex : data.currentRound);
                     if (rk !== liveDuelRevealKey) {
                         liveDuelRevealKey = rk;
-                        liveDuelRevealDeadline = Date.now() + dauer * 1000;
+                        liveDuelRevealDeadline = SpielPause.quizJetzt() + dauer * 1000;
                     }
                     const cdEl = () => document.getElementById("live-duel-auto-countdown");
-                    let zuletzt = Date.now();
+                    let zuletzt = SpielPause.quizJetzt();
                     const tick = () => {
-                        const jetzt = Date.now();
+                        const jetzt = SpielPause.quizJetzt();
                         // Pausiert: Frist mitschieben, damit nach dem Fortsetzen nicht sofort weitergeht
                         if (!liveDuelAutoAdvanceOn) liveDuelRevealDeadline += jetzt - zuletzt;
                         zuletzt = jetzt;
@@ -1136,7 +1137,7 @@
                     [`players.${activePlayerKey}.answeredAt`]: Date.now(),
                     [`players.${activePlayerKey}.answerMs`]: ms
                 };
-                if (!data.answerDeadline) update.answerDeadline = Date.now() + (data.answerSeconds || 20) * 1000;
+                if (!data.answerDeadline) update.answerDeadline = SpielPause.quizJetzt() + (data.answerSeconds || 20) * 1000;
                 await liveDuelRef.update(update);
             } catch (e) {
                 console.warn("Antwort", e);
@@ -1302,7 +1303,7 @@
                 [`players.${activePlayerKey}.score`]: prev + pts,
                 [`players.${activePlayerKey}.scoredThisRound`]: true
             };
-            if (!data.answerDeadline) update.answerDeadline = Date.now() + (data.answerSeconds || 20) * 1000;
+            if (!data.answerDeadline) update.answerDeadline = SpielPause.quizJetzt() + (data.answerSeconds || 20) * 1000;
             await liveDuelRef.update(update);
         }
 
@@ -1436,9 +1437,9 @@
             // ob er selbst gerade dran ist, sonst bekommt ein Zug des
             // Mitspielers nie eine Deadline (vorher: "isMyTurn && isLiveDuelCreator",
             // das griff nur, wenn ausgerechnet der Ersteller selbst dran war).
-            if (isLiveDuelCreator && !data.roundOver && data.wrSolving && (Date.now() - (data.wrSolving.ts || 0)) > 30000) {
+            if (isLiveDuelCreator && !data.roundOver && data.wrSolving && (SpielPause.quizJetzt() - (data.wrSolving.ts || 0)) > 30000) {
                 const secs0 = typeof WORTRAETSEL_TURN_SECONDS !== "undefined" ? WORTRAETSEL_TURN_SECONDS : 25;
-                liveDuelRef.update({ wrSolving: null, wrTurnDeadline: Date.now() + secs0 * 1000 }).catch(() => { });
+                liveDuelRef.update({ wrSolving: null, wrTurnDeadline: SpielPause.quizJetzt() + secs0 * 1000 }).catch(() => { });
             }
             // M8: Runde vorbei (auch wenn ein Mitspieler sie beendet hat) → Host schaltet automatisch weiter
             if (isLiveDuelCreator && data.roundOver && !wrLiveAutoAdvanceTimer) {
@@ -1447,7 +1448,7 @@
             if (!data.roundOver && !data.wrSolving && isLiveDuelCreator) {
                 if (!data.wrTurnDeadline) {
                     const secs = typeof WORTRAETSEL_TURN_SECONDS !== "undefined" ? WORTRAETSEL_TURN_SECONDS : 25;
-                    liveDuelRef.update({ wrTurnDeadline: Date.now() + secs * 1000 }).catch(() => { });
+                    liveDuelRef.update({ wrTurnDeadline: SpielPause.quizJetzt() + secs * 1000 }).catch(() => { });
                 }
             }
             if (data.wrTurnDeadline && !data.roundOver && !data.wrSolving) {
@@ -1525,9 +1526,9 @@
                             const order = (data.order || []).filter(k => players[k] && !players[k].pending);
                             const curIdx = order.indexOf(key);
                             update.turnIndex = order.length > 0 ? (curIdx + 1) % order.length : 0;
-                            update.wrTurnDeadline = Date.now() + ((typeof WORTRAETSEL_TURN_SECONDS !== "undefined") ? WORTRAETSEL_TURN_SECONDS : 25) * 1000;
+                            update.wrTurnDeadline = SpielPause.quizJetzt() + ((typeof WORTRAETSEL_TURN_SECONDS !== "undefined") ? WORTRAETSEL_TURN_SECONDS : 25) * 1000;
                         } else {
-                            update.wrTurnDeadline = Date.now() + ((typeof WORTRAETSEL_TURN_SECONDS !== "undefined") ? WORTRAETSEL_TURN_SECONDS : 25) * 1000;
+                            update.wrTurnDeadline = SpielPause.quizJetzt() + ((typeof WORTRAETSEL_TURN_SECONDS !== "undefined") ? WORTRAETSEL_TURN_SECONDS : 25) * 1000;
                         }
                     }
                     txn.update(liveDuelRef, update);
@@ -1565,13 +1566,13 @@
                     if (!snap.exists) return;
                     const data = snap.data();
                     if (data.status !== "playing" || data.type !== "wortraten" || data.roundOver) return;
-                    if (data.wrSolving && (Date.now() - (data.wrSolving.ts || 0)) < 30000) return;
+                    if (data.wrSolving && (SpielPause.quizJetzt() - (data.wrSolving.ts || 0)) < 30000) return;
                     const order = (data.order || []).filter(k => data.players && data.players[k] && !data.players[k].pending);
                     if (order.length === 0) return;
                     const key = wrLiveActivePlayerKey(data);
                     const curIdx = order.indexOf(key);
                     const turnIndex = (curIdx + 1) % order.length;
-                    txn.update(liveDuelRef, { turnIndex, wrTurnDeadline: Date.now() + ((typeof WORTRAETSEL_TURN_SECONDS !== "undefined") ? WORTRAETSEL_TURN_SECONDS : 25) * 1000 });
+                    txn.update(liveDuelRef, { turnIndex, wrTurnDeadline: SpielPause.quizJetzt() + ((typeof WORTRAETSEL_TURN_SECONDS !== "undefined") ? WORTRAETSEL_TURN_SECONDS : 25) * 1000 });
                 });
             } catch (e) { handleError("wrLiveSkipTurn", e, "Der Zug konnte nicht weitergegeben werden."); }
         }
@@ -1583,7 +1584,7 @@
                 const name = (currentPlayer && currentPlayer.name) || "Spieler";
                 await liveDuelRef.update({
                     wrTurnDeadline: null,
-                    wrSolving: { by: activePlayerKey, name: name, ts: Date.now() }
+                    wrSolving: { by: activePlayerKey, name: name, ts: SpielPause.quizJetzt() }
                 });
             } catch (e) { /* */ }
             let tipp;
@@ -1607,7 +1608,7 @@
                     const d = snap.exists ? snap.data() : null;
                     if (d && d.status === "playing" && !d.roundOver && isLiveDuelCreator) {
                         const secs = typeof WORTRAETSEL_TURN_SECONDS !== "undefined" ? WORTRAETSEL_TURN_SECONDS : 25;
-                        await liveDuelRef.update({ wrTurnDeadline: Date.now() + secs * 1000 });
+                        await liveDuelRef.update({ wrTurnDeadline: SpielPause.quizJetzt() + secs * 1000 });
                     }
                 } catch (e) { /* */ }
                 return;
@@ -1770,7 +1771,7 @@
                 roundOver: false,
                 roundSolved: false,
                 usedWords,
-                wrTurnDeadline: Date.now() + ((typeof WORTRAETSEL_TURN_SECONDS !== "undefined") ? WORTRAETSEL_TURN_SECONDS : 25) * 1000
+                wrTurnDeadline: SpielPause.quizJetzt() + ((typeof WORTRAETSEL_TURN_SECONDS !== "undefined") ? WORTRAETSEL_TURN_SECONDS : 25) * 1000
             });
         }
 

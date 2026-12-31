@@ -11,7 +11,15 @@
     const rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[Math.floor(Math.random() * l.length)], klem = (x, a, b) => Math.max(a, Math.min(b, x));
     let C = null, V = null, raf = 0, zeiten = [];
     const sport = () => (C.D().sport = C.D().sport || {});
-    const spaeter = (f, ms) => { const v = V, t = setTimeout(() => { if (V && V === v) f(); }, ms); zeiten.push(t); };
+    let pausiert = false, pzMs = 0, pzAb = 0;
+    const uhr = () => (pausiert ? pzAb : performance.now()) - pzMs;   // Stoppuhr ohne Pausen
+    // zählt in kleinen Schritten, damit die Zeit in der Pause stehen bleibt
+    const spaeter = (f, ms) => { const v = V; let rest = ms, zul = performance.now(); const e = { id: 0 }; const w = () => { const n = performance.now(); if (!pausiert) rest -= n - zul; zul = n; if (V !== v || !V) return; if (rest <= 4 && !pausiert) return f(); e.id = setTimeout(w, pausiert ? 100 : Math.min(100, Math.max(4, rest))); }; e.id = setTimeout(w, Math.min(100, ms)); zeiten.push(e); };
+    function pause(an) {
+        if (!V || pausiert === an) return; if (an) pzAb = performance.now(); else pzMs += performance.now() - pzAb; pausiert = an; tap(); V.classList.toggle("sp-pausiert", an); const d = V.querySelector(".sp-decke");
+        if (!an) { if (d) d.remove(); return; }
+        const n = document.createElement("div"); n.className = "sp-decke"; n.innerHTML = `<div class="sp-karte"><h3>Pause</h3><button type="button" class="sp-weiter">Weiter</button></div>`; n.querySelector("button").onclick = () => pause(false); V.appendChild(n);
+    }
     const ton = (a) => { try { C.klang(a); } catch (e) { } }, tap = () => { try { C.sfx("tap"); } catch (e) { } };
     const STOFF = { rot: "#ef5a5a", blau: "#4f8ef0", gelb: "#ffd34d", gruen: "#5cc07a", weiss: "#f4f1ec", schwarz: "#3a3646", orange: "#f7a04a", lila: "#9b6fe0" };
     const figur = (L, x, y, s, emo, id) => `<g ${id ? `id="${id}"` : ""} transform="translate(${x - 60 * s} ${y - 236 * s}) scale(${s})">${C.figur(L, emo || "froh")}</g>`;
@@ -25,18 +33,18 @@
     function buehne(titel, svg, unten) {
         stopp();
         const alt = V; V = document.createElement("div"); V.className = "sp-voll";
-        V.innerHTML = `<div class="sp-kopf"><button type="button" class="sp-zu" aria-label="Schließen">✕</button><b>${titel}</b><span class="sp-stand"></span></div><div class="sp-feld"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${gl(svg || "")}</svg><div class="sp-ruf"></div></div>${unten ? `<div class="sp-unten">${unten}</div>` : ""}`;
+        V.innerHTML = `<div class="sp-kopf"><button type="button" class="sp-zu" aria-label="Schließen">✕</button><b>${titel}</b><span class="sp-stand"></span><button type="button" class="sp-pz" aria-label="Pause" hidden><svg width="16" height="18" viewBox="0 0 13 14"><rect x="1" y="1" width="4" height="12" rx="1.5" fill="currentColor"/><rect x="8" y="1" width="4" height="12" rx="1.5" fill="currentColor"/></svg></button></div><div class="sp-feld"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${gl(svg || "")}</svg><div class="sp-ruf"></div></div>${unten ? `<div class="sp-unten">${unten}</div>` : ""}`;
         document.getElementById("view-haus").appendChild(V); if (alt) alt.remove();
-        V.querySelector(".sp-zu").onclick = () => { tap(); zu(); };
+        V.querySelector(".sp-zu").onclick = () => { tap(); zu(); }; V.querySelector(".sp-pz").onclick = () => pause(true);
         return V;
     }
-    function stopp() { cancelAnimationFrame(raf); raf = 0; zeiten.forEach(clearTimeout); zeiten = []; }
+    function stopp() { cancelAnimationFrame(raf); raf = 0; zeiten.forEach(t => clearTimeout(t.id)); zeiten = []; pausiert = false; }
     function zu() { stopp(); if (V) V.remove(); V = null; try { C.fertig(); } catch (e) { } }
     const el = (id) => V && V.querySelector("#" + id), stand = (h) => { const e = V && V.querySelector(".sp-stand"); if (e) e.innerHTML = h; };
     function ruf(t, art) { const e = V && V.querySelector(".sp-ruf"); if (!e) return; e.className = "sp-ruf"; void e.offsetWidth; e.textContent = t; e.className = "sp-ruf da " + (art || ""); }
     function lauf(fn) {
         cancelAnimationFrame(raf); let t0 = performance.now(); const v = V;
-        const f = (t) => { if (V !== v || !v.isConnected) return; if (!v.offsetParent && v.offsetWidth === 0) return zu(); const dt = Math.max(0, Math.min(.05, (t - t0) / 1000)); t0 = t; if (fn(dt) !== false) raf = requestAnimationFrame(f); };
+        const f = (t) => { if (V !== v || !v.isConnected) return; if (!v.offsetParent && v.offsetWidth === 0) return zu(); const dt = Math.max(0, Math.min(.05, (t - t0) / 1000)); t0 = t; const pz = v.querySelector(".sp-pz"); if (pz && pz.hidden) pz.hidden = false; if (pausiert) { raf = requestAnimationFrame(f); return; } if (fn(dt) !== false) raf = requestAnimationFrame(f); };
         raf = requestAnimationFrame(f);
     }
     function punkt(ev) { const s = V.querySelector("svg"), m = s.getScreenCTM(); const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()); return { x: p.x, y: p.y }; }
@@ -288,8 +296,8 @@
             });
         }
         function pit() {
-            ruf("Boxenstopp!"); const haus = V, t0 = performance.now();
-            spaeter(() => boxenstopp(() => { const s2 = (performance.now() - t0) / 1000; zeit += s2; rivalen.forEach(r => { let rest = s2; const p = Math.min(Math.max(0, r.pit), rest); if (r.d < RUNDE_L * 2) { const h = Math.min(rest, (RUNDE_L * 2 - r.d) / r.v); r.d += h * r.v; rest -= h; if (rest > 0) { r.war = true; r.pit = 4.4; const q = Math.min(r.pit, rest); r.pit -= q; rest -= q; } } else { r.pit -= p; rest -= p; } r.d += rest * r.v; }); tempo = 120; ruf("Weiter!", "ja"); schleife(); }, haus), 650);
+            ruf("Boxenstopp!"); const haus = V, t0 = uhr();
+            spaeter(() => boxenstopp(() => { const s2 = (uhr() - t0) / 1000; zeit += s2; rivalen.forEach(r => { let rest = s2; const p = Math.min(Math.max(0, r.pit), rest); if (r.d < RUNDE_L * 2) { const h = Math.min(rest, (RUNDE_L * 2 - r.d) / r.v); r.d += h * r.v; rest -= h; if (rest > 0) { r.war = true; r.pit = 4.4; const q = Math.min(r.pit, rest); r.pit -= q; rest -= q; } } else { r.pit -= p; rest -= p; } r.d += rest * r.v; }); tempo = 120; ruf("Weiter!", "ja"); schleife(); }, haus), 650);
         }
         function ende() {
             const p = platz(), t = Math.round(zeit * 10) / 10; ton(p === 1 ? "tada" : "pling"); if (p < 3) ton("jubel");
@@ -309,21 +317,21 @@
         const boxHaus = `<rect x="-300" y="-140" width="820" height="246" fill="#e9eef5"/>${Array.from({ length: 20 }, (_, i) => `<rect x="${-300 + i * 42}" y="-140" width="21" height="246" fill="#dbe3ee"/>`).join("")}<rect x="-300" y="78" width="820" height="26" fill="#ee5350"/><path d="M-300 78 H520" stroke="#fff" stroke-width="4"/><rect x="-300" y="104" width="820" height="160" fill="#767b8b"/>${Array.from({ length: 28 }, (_, i) => `<rect x="${-300 + i * 30}" y="104" width="15" height="7" fill="#fff"/><rect x="${-285 + i * 30}" y="111" width="15" height="7" fill="#fff"/><rect x="${-285 + i * 30}" y="104" width="15" height="7" fill="${K}"/><rect x="${-300 + i * 30}" y="111" width="15" height="7" fill="${K}"/>`).join("")}<path d="M-300 104 H520" ${s2}/>
 <rect x="52" y="-31" width="90" height="26" rx="8" fill="#ffcf3f" ${s2}/><text x="97" y="-12" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="18" fill="${K}">BOX 7</text><rect x="-50" y="-22" width="62" height="42" rx="5" fill="#dca677" ${s2}/><path d="M-40 -12 V8 M-40 -12 h-4 M-40 -12 h4" stroke="#5b6478" stroke-width="4" stroke-linecap="round"/><path d="M-26 -12 V10" stroke="#ee5350" stroke-width="5" stroke-linecap="round"/><path d="M-14 -12 h12 M-8 -12 V10" stroke="#4f86ee" stroke-width="5" stroke-linecap="round"/><rect x="186" y="-24" width="58" height="40" rx="5" fill="#2f4258" ${s2}/><path d="M192 6 l10 -12 l9 7 l12 -18 l14 10" stroke="#6fe08a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 ${reif(-42, 92, 13)}${reif(-14, 92, 13)}${reif(-28, 68, 13)}${reif(214, 92, 13)}${reif(242, 92, 13)}${reif(228, 68, 13)}${helfer.map((l, i) => `<g class="sp-fan f${i + 1}">${kopf(Object.assign({}, l, { extra: "cap" }), [-12, 178][i], 22, 36)}</g>`).join("")}`;
-        const RX = [47, 145], schritt = [0, 0]; let tank = 0, haelt = false, t0 = performance.now(), zu2 = false;
+        const RX = [47, 145], schritt = [0, 0]; let tank = 0, haelt = false, t0 = uhr(), zu2 = false;
         const T = ["Tippe auf das alte Rad!", "Neues Rad dran!", "Festschrauben!", "✓"];
         const zeichne = () => {
             box.innerHTML = `<svg viewBox="-60 -34 320 176">${gl(boxHaus)}<g class="${schritt[0] > 2 && schritt[1] > 2 ? "" : "sp-heben"}">${C.auto(v, { rad: schritt.map(x => Math.min(2, x)), wer: selbst })}</g>${RX.map((x, i) => schritt[i] < 3 ? `<circle cx="${x}" cy="94" r="27" fill="none" stroke="#ffcf3f" stroke-width="5" class="sp-puls"/><text x="${x}" y="137" text-anchor="middle" font-family="Fredoka,Arial" font-weight="700" font-size="11.500" fill="#fff">${["Rad ab!", "Neues Rad!", "Schraube!"][schritt[i]]}</text>` : `<text x="${x}" y="137" text-anchor="middle" font-size="15">✅</text>`).join("")}${RX.map((x, i) => `<rect data-rad="${i}" x="${x - 42}" y="52" width="84" height="88" fill="transparent"/>`).join("")}</svg><button type="button" class="sp-tank"><i style="width:${tank * 100}%"></i><span>${tank >= 1 ? "⛽ Voll!" : "⛽ Gedrückt halten: tanken"}</span></button>`;
             box.querySelectorAll("[data-rad]").forEach(e => e.onpointerdown = () => { const i = +e.dataset.rad; if (schritt[i] > 2) return; schritt[i]++; ton(["", "klack", "plopp", "klack"][schritt[i]] || "klack"); zeichne(); pruef(); });
             const b = box.querySelector(".sp-tank"); b.onpointerdown = (e) => { haelt = true; try { b.setPointerCapture(e.pointerId); } catch (x) { } }; b.onpointerup = b.onpointercancel = () => { haelt = false; }; b.oncontextmenu = (e) => e.preventDefault();
         };
-        const pruef = () => { if (zu2 || schritt.some(x => x < 3) || tank < 1) return; zu2 = true; const s = Math.round((performance.now() - t0) / 100) / 10; ton("tada"); if (imRennen) { box.classList.add("weg"); spaeter(() => { box.remove(); weiter(); }, 350); return; } const rek = neuRekord("box", s, true), c = s < 7 ? C.bonus(1) : 0; spaeter(() => seite("🛞 Boxenstopp", `<div class="sp-gross">⏱️</div><h3>${String(s).replace(".", ",")} Sekunden</h3><p>${rek ? "🏅 Neuer Rekord!" : `Bestzeit: ${String(sport().box).replace(".", ",")} s`}${c ? ` · +${c} 🪙` : ""}</p><button data-a="n" class="sp-gelb">🔄 Nochmal</button><button data-a="z">Zurück</button>`, a => a === "n" ? boxenstopp(null) : rennMenu()), 500); };
+        const pruef = () => { if (zu2 || schritt.some(x => x < 3) || tank < 1) return; zu2 = true; const s = Math.round((uhr() - t0) / 100) / 10; ton("tada"); if (imRennen) { box.classList.add("weg"); spaeter(() => { box.remove(); weiter(); }, 350); return; } const rek = neuRekord("box", s, true), c = s < 7 ? C.bonus(1) : 0; spaeter(() => seite("🛞 Boxenstopp", `<div class="sp-gross">⏱️</div><h3>${String(s).replace(".", ",")} Sekunden</h3><p>${rek ? "🏅 Neuer Rekord!" : `Bestzeit: ${String(sport().box).replace(".", ",")} s`}${c ? ` · +${c} 🪙` : ""}</p><button data-a="n" class="sp-gelb">🔄 Nochmal</button><button data-a="z">Zurück</button>`, a => a === "n" ? boxenstopp(null) : rennMenu()), 500); };
         zeichne();
-        lauf(dt => { if (zu2) return false; if (haelt && tank < 1) { tank = Math.min(1, tank + dt / 1.6); const i = box.querySelector(".sp-tank i"); if (i) i.style.width = tank * 100 + "%"; if (tank >= 1) { haelt = false; ton("pling"); zeichne(); pruef(); } } if (!imRennen) stand(`⏱️ ${((performance.now() - t0) / 1000).toFixed(1).replace(".", ",")} s`); });
+        lauf(dt => { if (zu2) return false; if (haelt && tank < 1) { tank = Math.min(1, tank + dt / 1.6); const i = box.querySelector(".sp-tank i"); if (i) i.style.width = tank * 100 + "%"; if (tank >= 1) { haelt = false; ton("pling"); zeichne(); pruef(); } } if (!imRennen) stand(`⏱️ ${((uhr() - t0) / 1000).toFixed(1).replace(".", ",")} s`); });
     }
 
     const st = document.createElement("style");
     st.textContent = `#view-haus .sp-voll{position:fixed;inset:0;z-index:9700;display:flex;flex-direction:column;background:#5cb85f;font-family:Fredoka,Nunito,sans-serif;color:${K};user-select:none;-webkit-user-select:none}
-.sp-voll *{box-sizing:border-box}.sp-kopf{display:flex;align-items:center;gap:10px;padding:6px max(10px,env(safe-area-inset-left));background:#fff8e8;border-bottom:3px solid ${K};font-weight:700;color:${K}}.sp-kopf>b{white-space:nowrap}.sp-zu{width:38px;height:38px;border-radius:50%;border:3px solid ${K};background:#ffd9d2;font-weight:900;color:${K};font-size:1rem;cursor:pointer}
+.sp-voll *{box-sizing:border-box}.sp-pz{margin-left:8px;width:38px;height:38px;border-radius:50%;border:3px solid ${K};background:#ffcf3f;color:${K};display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}.sp-pz[hidden]{display:none}.sp-decke{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(255,241,222,.94)}.sp-decke .sp-karte{text-align:center;min-width:240px}.sp-weiter{margin-top:8px;padding:12px 34px;border-radius:16px;border:3px solid ${K};background:#3fb984;color:#fff;font-weight:900;font-size:1.15rem;cursor:pointer;box-shadow:0 4px 0 ${K}}.sp-pausiert *{animation-play-state:paused!important}.sp-kopf{display:flex;align-items:center;gap:10px;padding:6px max(10px,env(safe-area-inset-left));background:#fff8e8;border-bottom:3px solid ${K};font-weight:700;color:${K}}.sp-kopf>b{white-space:nowrap}.sp-zu{width:38px;height:38px;border-radius:50%;border:3px solid ${K};background:#ffd9d2;font-weight:900;color:${K};font-size:1rem;cursor:pointer}
 .sp-stand{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:.95rem;flex-wrap:wrap;justify-content:flex-end}.sp-stand i{width:15px;height:15px;border-radius:50%;border:2.5px solid ${K};background:#fff;display:inline-block}.sp-stand i.ja{background:#58b487}.sp-stand i.nein{background:#e66a6a}.sp-stand b{margin:0 4px}
 .sp-feld{position:relative;flex:1;min-height:0;overflow:hidden}.sp-feld>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none!important;max-height:none!important;display:block}.sp-wischen{touch-action:none;cursor:pointer}
 .sp-ruf{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.4);opacity:0;font-weight:700;font-size:min(clamp(1.8rem,8vh,3.6rem),9.5vw);color:#fff;-webkit-text-stroke:7px ${K};paint-order:stroke fill;pointer-events:none;white-space:nowrap;z-index:5}.sp-ruf.da{animation:sp-ruf 1.25s cubic-bezier(.3,1.6,.6,1) forwards}.sp-ruf.ja{color:#ffcf3f}.sp-ruf.nein{color:#ffd9d2}@keyframes sp-ruf{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%,75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}

@@ -728,6 +728,7 @@
             document.getElementById("scrabble-timer").innerText = timeLeft;
             clearInterval(scrabbleTimerInterval);
             scrabbleTimerInterval = setInterval(() => {
+                if (SpielPause.scrabble.an()) return;
                 timeLeft--;
                 document.getElementById("scrabble-timer").innerText = timeLeft;
                 if (timeLeft > 0 && timeLeft <= 5) SFX.tick();
@@ -980,12 +981,12 @@
 
             const timing = getActionTiming(scrabbleState.difficulty);
             // Erste Aenderung nach fester firstChange-Zeit
-            scrabbleState.nextChangeTime = Date.now() + timing.firstChange * 1000;
+            scrabbleState.nextChangeTime = SpielPause.scrabble.jetzt() + timing.firstChange * 1000;
 
             // Alle 500ms pruefen ob Zeit fuer Aenderung gekommen ist
             scrabbleState.changeInterval = setInterval(() => {
                 if (!scrabbleState || !scrabbleState.actionMode) { stopActionMode(); return; }
-                if (Date.now() >= scrabbleState.nextChangeTime) {
+                if (SpielPause.scrabble.jetzt() >= scrabbleState.nextChangeTime) {
                     changeLettersRandomly();
                     scheduleNextChange();
                     scrabbleState.changeCount++;
@@ -1003,7 +1004,7 @@
         function scheduleNextChange() {
             // Abstand zufaellig, aber im festen Rahmen (mit Mindestabstand)
             const timing = getActionTiming(scrabbleState.difficulty);
-            scrabbleState.nextChangeTime = Date.now() + actionRandomGap(timing) * 1000;
+            scrabbleState.nextChangeTime = SpielPause.scrabble.jetzt() + actionRandomGap(timing) * 1000;
         }
 
         function changeLettersRandomly() {

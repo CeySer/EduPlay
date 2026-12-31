@@ -154,7 +154,7 @@
                 selectingCells: [],
                 dragging: false,
                 dragStart: null,
-                startedAt: Date.now(),
+                startedAt: SpielPause.suchsel.jetzt(),
                 timerInterval: null,
                 finished: false,
                 tipps: 0,
@@ -523,7 +523,7 @@
             if (!suchselState) return;
             const el = document.getElementById("suchsel-timer");
             if (!el) return;
-            const sec = Math.floor((Date.now() - suchselState.startedAt) / 1000);
+            const sec = Math.floor((SpielPause.suchsel.jetzt() - suchselState.startedAt) / 1000);
             const m = String(Math.floor(sec / 60)).padStart(2, "0");
             const s = String(sec % 60).padStart(2, "0");
             el.innerText = `${m}:${s}`;
@@ -586,7 +586,7 @@
             if (!suchselState || suchselState.finished) return;
             suchselState.finished = true;
             stopSuchselTimer();
-            const seconds = Math.max(1, Math.floor((Date.now() - suchselState.startedAt) / 1000));
+            const seconds = Math.max(1, Math.floor((SpielPause.suchsel.jetzt() - suchselState.startedAt) / 1000));
             const total = suchselState.words.length;
             const foundCount = suchselState.found.size;
             const gaveUp = !!suchselState.gaveUp;

@@ -2638,6 +2638,7 @@ ${[[70, 30, 0], [52, 58, -40], [90, 62, 40], [48, 96, -55], [94, 100, 55], [60, 
         kuechenrolle: () => `<rect x="16" y="6" width="8" height="70" fill="#83869a" ${S3}/><rect x="8" y="16" width="44" height="54" rx="10" fill="#fffaf0" ${S}/><path d="M14 26 H46 M14 40 H46 M14 54 H46" stroke="#bfe6fb" stroke-width="3"/><rect x="4" y="74" width="52" height="8" rx="3" fill="#83869a" ${S3}/>`,
         espresso: () => `<path d="M14 30 L18 74 H46 L50 30Z" fill="#cfd3da" ${S}/><path d="M18 30 L24 8 H40 L46 30Z" fill="#cfd3da" ${S}/><path d="M50 40 Q62 44 54 60" stroke="${K}" stroke-width="6" fill="none"/><circle cx="32" cy="5" r="4" fill="#3d2b29"/><g class="mh-dampf" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M24 -2 q-4 -6 0 -10"/></g>`,
         backblech: () => `<rect x="4" y="20" width="132" height="22" rx="4" fill="#83869a" ${S}/>${[24, 52, 80, 108].map((x, i) => `<g transform="translate(${x - 12} 6) scale(.24)">${bildKeks([["rund", "stern", "herz", "baer"][i], ["keine", "rosa", "weiss", "schoko"][i], ["schokodrops", "streusel", "zucker", "smiley"][i]])}</g>`).join("")}`,
+        whirlpool: () => `<ellipse cx="150" cy="60" rx="140" ry="34" fill="#4fc0ee" ${S}/>`,
         badewanne_frei: () => `<path d="M10 40 Q10 120 70 120 H150 Q210 120 210 40Z" fill="#fffaf0" ${S}/><path d="M22 44 Q22 108 72 108 H148 Q198 108 198 44Z" fill="#bfe6fb" opacity=".7"/>
 <rect x="2" y="32" width="216" height="14" rx="7" fill="#fffaf0" ${S}/><path d="M30 120 l-8 14 h14Z M190 120 l8 14 h-14Z" fill="#c9a227" ${S3}/>
 <path d="M200 32 V8 Q200 0 190 0 H176" stroke="${K}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M200 32 V8 Q200 0 190 0 H176" stroke="#c9a227" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -2688,6 +2689,7 @@ ${[70, 190].map(x => `<ellipse cx="${x}" cy="54" rx="36" ry="9" fill="#bfe6fb" $
         { id: "kuechenrolle", neu: true, gruppe: "kueche", name: "Küchenrolle", art: "kuechenrolle", kat: "deko", w: 60, h: 84, preis: 10, mass: 0.7 },
         { id: "espresso", neu: true, aktion: true, dauer: 1400, klang: "blubb", gruppe: "kueche", name: "Espresso-Kanne", art: "espresso", kat: "deko", w: 64, h: 76, preis: 15, mass: 0.7 },
         { id: "backblech", neu: true, gruppe: "kueche", name: "Backblech mit Plätzchen", art: "backblech", kat: "deko", w: 140, h: 44, preis: 15, mass: 0.75 },
+        { id: "whirlpool", neu: true, schalt: true, gruppe: "bad", auch: ["wasser", "garten"], name: "Whirlpool", art: "whirlpool", kat: "boden", w: 300, h: 172, preis: 220 },
         { id: "badewanne_frei", neu: true, schalt: true, klang: "plaetschern", gruppe: "bad", name: "Freistehende Badewanne", art: "badewanne_frei", kat: "boden", w: 220, h: 136, preis: 90 },
         { id: "doppelwaschtisch", neu: true, gruppe: "bad", name: "Doppel-Waschtisch", art: "doppelwaschtisch", kat: "boden", w: 260, h: 132, preis: 70 },
         { id: "dusche_vorhang", neu: true, schalt: true, klang: "plaetschern", gruppe: "bad", name: "Dusche mit Vorhang", art: "dusche_vorhang", kat: "boden", w: 170, h: 246, preis: 70 },
@@ -2873,11 +2875,11 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         ["emma", "Emma", 80, 0.86, { typ: "w", haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
         ["amir", "Amir", 80, 0.86, { typ: "m", haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
         ["zoe", "Zoe", 80, 0.86, { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
-        ["mama", "Mama", 80, 1.08, { erw: true, typ: "w", haut: "mittel", haar: "braun", frisur: "lang", augen: "gruen", oben: "kleid", obenF: "gruen", schuhe: "schwarz", extra: "ohrringe" }],
-        ["papa", "Papa", 80, 1.14, { erw: true, typ: "m", haut: "rosig", haar: "schwarz", frisur: "scheitel", augen: "braun", oben: "hemd", obenF: "blau", unten: "hose", untenF: "jeans", schuhe: "schwarz", extra: "brille", bart: "dreitage" }],
         ["baby", "Baby", 80, 0.56, { typ: "w", haut: "rosig", haar: "blond", frisur: "kurz", augen: "blau", oben: "strampler", obenF: "gelb", schuh: "barfuss", schuhe: "weiss", extra: "schnuller" }],
-        ["oma", "Oma", 80, 1.02, { erw: true, typ: "w", haut: "hell", haar: "grau", frisur: "dutt", augen: "blau", oben: "tshirt", obenF: "lila", unten: "rock", untenF: "blau", schuhe: "schwarz", extra: "brille" }],
-        ["opa", "Opa", 80, 1.08, { erw: true, typ: "m", haut: "oliv", haar: "grau", frisur: "glatze", augen: "braun", oben: "polo", obenF: "orange", unten: "hose", untenF: "schwarz", schuhe: "schwarz", extra: "keine", bart: "schnurr" }],
+        ["noah", "Noah", 80, 0.86, { typ: "m", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "hoodie", obenF: "orange", unten: "hose", untenF: "jeans", schuhe: "weiss", extra: "keine" }],
+        ["leo", "Leo", 80, 0.86, { typ: "m", haut: "hell", haar: "blond", frisur: "igel", augen: "blau", oben: "tshirt", obenF: "rot", unten: "shorts", untenF: "blau", schuhe: "gelb", extra: "keine" }],
+        ["emir", "Emir", 80, 0.86, { typ: "m", haut: "mittel", haar: "schwarz", frisur: "scheitel", augen: "gruen", oben: "polo", obenF: "tuerkis", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "keine" }],
+        ["jonas", "Jonas", 80, 0.86, { typ: "m", haut: "rosig", haar: "braun", frisur: "kurz", augen: "blau", oben: "hemd", obenF: "gelb", unten: "shorts", untenF: "jeans", schuhe: "blau", extra: "cap" }],
         ["hana", "Hana", 80, 0.86, { typ: "w", haut: "hell", haar: "schwarz", frisur: "pony", augen: "braun", oben: "kleid", obenF: "tuerkis", schuhe: "weiss", extra: "haarreif" }],
         ["aylin", "Aylin", 80, 0.86, { typ: "w", haut: "oliv", haar: "braun", frisur: "lang", augen: "gruen", oben: "hoodie", obenF: "lila", unten: "leggings", untenF: "schwarz", schuhe: "rosa", extra: "ohrringe" }],
         ["sofia", "Sofia", 80, 0.86, { typ: "w", haut: "mittel", haar: "rot", frisur: "dutt", augen: "blau", oben: "streifen", obenF: "rosa", unten: "rock", untenF: "blau", schuhe: "gelb", extra: "blume" }],
@@ -2892,13 +2894,18 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     FIG_SETS.forEach(x => FIG_PRESETS.push(["set_" + x.id, x.icon + " " + x.name, x.preis, 0.86, Object.assign({}, x.figur, x.kleid)]));
     const FIG_KATALOG = FIG_PRESETS.map(([id, name, preis, mass, look]) => {
         ART["fig_" + id] = () => figurInner(look, "froh");
-        return { id: "fig_" + id, gruppe: "figuren", name: id.startsWith("set_") ? name : "Figur", set: id.startsWith("set_"), art: "fig_" + id, kat: "deko", w: 120, h: 240, preis, mass, figur: look, versteckt: FIG_ALT.includes(id), fest: ["mama", "papa", "oma", "opa"].includes(id) };
+        return { id: "fig_" + id, gruppe: "figuren", name: id.startsWith("set_") ? name : "Figur", set: id.startsWith("set_"), art: "fig_" + id, kat: "deko", w: 120, h: 240, preis, mass, figur: look, versteckt: FIG_ALT.includes(id), fest: false };
     });
     function ichLook() { return (typeof currentPlayer !== "undefined" && currentPlayer && currentPlayer.figur) || FIG_PRESETS[0][4]; }
     ART.fig_ich = () => figurInner(ichLook(), "froh");
     FIG_KATALOG.unshift({ id: "fig_ich", gruppe: "figuren", name: "Ich", art: "fig_ich", kat: "deko", w: 120, h: 240, preis: 0, mass: 0.86, figur: FIG_PRESETS[0][4], ich: true });
     function lookVon(o) {
         const k = KAT[o.id], p = o.auf && platzVon(o.auf);
+        if (p && p[3]) {
+            const L = Object.assign({}, k.ich ? ichLook() : (k.figur || {}), k.fest ? {} : (o.look || {}), o._probe || {}), tuch = /^tuch/.test(L.frisur || "");
+            if (!["taucher", "nixe"].includes(L.oben)) Object.assign(L, { oben: tuch ? "sportlang" : "streifen", unten: "shorts" }, tuch ? {} : { obenF: { m: "blau", w: "rosa" }[L.typ] || L.obenF });
+            return Object.assign(L, { extra: ["brille", "schleife", "ohrringe", "blume"].includes(L.extra) ? L.extra : "keine", hals: "keine", ruecken: "keine", sitz: false, liegt: false });
+        }
         return Object.assign({}, k.ich ? ichLook() : (k.figur || {}), k.fest ? {} : (o.look || {}), o._probe || {}, { sitz: !!(p && !p[2]), liegt: !!(p && p[2]) }, p && p[2] ? { decke: deckeVon(o.auf) } : {});
     }
     // Zudecke in der Farbe des Bettes
@@ -2917,10 +2924,21 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         relaxsessel: [[72, 98]], hochstuhl: [[48, 86]], tritthocker: [[45, 16]], wippe: [[32, 54], [168, 54]], picknick: [[60, 24], [170, 24]],
         bett: [[130, 130, 1]], etagenbett: [[118, 86, 1], [118, 220, 1]], himmelbett: [[142, 186, 1]], doppelbett: [[160, 136, 1]], kinderbett: [[118, 114, 1]], hochbett: [[124, 112, 1]], liege: [[106, 56, 1]], haengematte: [[122, 86, 1]]
     };
+    // Baden: [x, Höhe vom Beckenrand, 0, Art] – die Figur schaut nur oben heraus
+    const BADEN = {
+        badewanne: [[78, 32, 0, "schaum"], [164, 32, 0, "schaum"]], badewanne_frei: [[104, 32, 0, "schaum"]], whirlpool: [[74, 52, 0, "sprudel"], [226, 52, 0, "sprudel"], [150, 46, 0, "sprudel"]],
+        planschbecken: [[74, 36, 0, "wasser"], [146, 36, 0, "wasser"]], pool: [[100, 46, 0, "wasser"], [215, 50, 0, "wasser"], [325, 46, 0, "wasser"]], wellenbecken: [[95, 46, 0, "wasser"], [180, 50, 0, "wasser"]]
+    };
+    Object.assign(PLAETZE, BADEN);
+    const BADE_LINIE = 152;   // bis hierhin (von 240) ist die Figur über Wasser
+    const badet = (o) => { const p = o && o.auf && platzVon(o.auf); return p && p[3] || ""; };
+    const gaesteIn = (m) => zimmer().dinge.filter(x => x.auf && x.auf.u === m.u && badet(x));
+    const BADE_SAGEN = { schaum: ["Schön warm! 🛁", "So viel Schaum! 🫧", "Plitsch platsch!", "La la la … 🎶", "Ich hab einen Schaumbart! 😄"], sprudel: ["Das kitzelt! 😂", "Blubber, blubber! 🫧", "Herrlich entspannt! 😌", "Hier will ich bleiben!"], wasser: ["Plitsch, platsch! 💦", "Das Wasser ist toll!", "Ich tauche gleich! 🤿", "Wer spritzt mit? 💦"] };
     function platzVon(auf) { const m = PLAETZE[auf.art]; return m && m[auf.i]; }
     function platzPunkt(m, i) { const k = KAT[m.id], s = tiefe(m), p = PLAETZE[k.art][i]; return { x: m.x + (p[0] - k.w / 2) * s * (m.f ? -1 : 1), y: m.y - (k.h - p[1]) * s, liegt: !!p[2] }; }
     function aufPlatz(o, m) {
         const p = platzPunkt(m, o.auf.i), fs = tiefe(o);
+        if (badet(o)) { o.x = p.x; o.y = p.y + (240 - BADE_LINIE) * fs; return; }
         o.x = p.x + (p.liegt ? (m.f ? 1 : -1) * 10 * fs : 0); o.y = p.y + (p.liegt ? 70 : 31) * fs;
         if (p.liegt) o.f = m.f ? 1 : 0;
     }
@@ -2942,6 +2960,12 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         o.auf = { u: z.m.u, i: z.i, art: KAT[z.m.id].art }; aufPlatz(o, z.m);
         const el = neuZeichnen(o), p = platzVon(o.auf), mel = elVon(z.m);
         if (el) { el.classList.add("platsch"); if (!p[2]) { el.dataset.emo = "lacht"; setTimeout(() => { el.dataset.emo = "froh"; }, 1300); } }
+        if (p[3]) {
+            const m = z.m, k = KAT[m.id]; klang("plitsch"); effekt(k, m, p[3] === "wasser" ? "tropfen" : "blasen", [PLAETZE[k.art][z.i][0] / k.w, 0.1]);
+            if (k.art === "badewanne" && !m.voll) { m.voll = 1; neuZeichnen(m); klang("plaetschern"); }
+            if (k.schalt && !istAn(m)) { const e = elVon(m); if (e) schalten(m, e); }
+            return sprechblase(o, pick2(BADE_SAGEN[p[3]]));
+        }
         if (mel) bewegung(mel, "wackeln", 700);
         sprechblase(o, p[2] ? "Zzz … 😴" : pick2(["Ah, gemütlich! 😌", "Hier sitze ich gut!", "Mein Platz! 😊", "Setz dich zu mir!"]));
     }
@@ -3019,11 +3043,19 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
         const o = zimmer().dinge.find(x => x.u === auswahl); if (!o || !o.hand) return;
         merke(); const it = o.hand; delete o.hand; neuZeichnen(o); legHin(o, it); sfx("tap"); speichern(); werkzeug();
     }
-    function figurSvg(o) { const L = lookVon(o); return `<svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" overflow="visible">${figurInner(L, "alle", { hand: handBild(o) })}</svg>`; }
+let badeN = 0;
+    function figurSvg(o) {
+        const L = lookVon(o), b = badet(o); if (!b) return `<svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" overflow="visible">${figurInner(L, "alle", { hand: handBild(o) })}</svg>`;
+        const R = BADE_LINIE, id = "bd" + (badeN++), bl = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f4fbff" stroke="${K}" stroke-width="2.6"/><path d="M${x - r * .5} ${y} Q${x - r * .45} ${y - r * .55} ${x} ${y - r * .55}" stroke="#a5dcf5" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+        const davor = b === "schaum" ? [[12, R - 5, 10], [108, R - 4, 10], [30, R - 1, 13], [92, R, 13], [50, R + 3, 12], [71, R + 2, 13]].map(x => bl(...x)).join("")
+            : `<ellipse cx="60" cy="${R}" rx="46" ry="8" fill="${b === "sprudel" ? "#8fdcff" : "#7fd0f5"}"/><path d="M16 ${R + 1} Q60 ${R + 13} 104 ${R + 1}" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".9"/>` + (b === "sprudel" ? [[24, R, 7], [40, R + 4, 5], [82, R + 3, 7], [98, R - 2, 5]].map(x => bl(...x)).join("") : "");
+        return `<svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" overflow="visible"><clipPath id="${id}"><rect x="-90" y="-120" width="300" height="${R + 120}"/></clipPath><g clip-path="url(#${id})">${figurInner(L, "alle", {})}</g>${davor}</svg>`;
+    }
     function figCss() {
         if ($("mh-fig-css")) return;
         const st = document.createElement("style"); st.id = "mh-fig-css";
-        st.textContent = `#view-haus .mh-fig .fg-m{display:none}#view-haus .mh-fig[data-emo="froh"] .fg-m-froh,#view-haus .mh-fig[data-emo="lacht"] .fg-m-lacht,#view-haus .mh-fig[data-emo="oh"] .fg-m-oh,#view-haus .mh-fig[data-emo="isst"] .fg-m-isst,#view-haus .mh-fig[data-emo="traurig"] .fg-m-traurig,#view-haus .mh-fig.liegt[data-emo="froh"] .fg-m-schlaf{display:inline}
+        st.textContent = `#view-haus .mh-obj.badet.rx-fighops,#view-haus .mh-obj.badet.rx-fighops svg{animation:none!important}
+#view-haus .mh-fig .fg-m{display:none}#view-haus .mh-fig[data-emo="froh"] .fg-m-froh,#view-haus .mh-fig[data-emo="lacht"] .fg-m-lacht,#view-haus .mh-fig[data-emo="oh"] .fg-m-oh,#view-haus .mh-fig[data-emo="isst"] .fg-m-isst,#view-haus .mh-fig[data-emo="traurig"] .fg-m-traurig,#view-haus .mh-fig.liegt[data-emo="froh"] .fg-m-schlaf{display:inline}
 #view-haus .mh-fig.liegt[data-emo="froh"] .fg-m-froh{display:none}
 #view-haus .mh-fig.mund .fg-arm-mund{display:inline!important}#view-haus .mh-fig.mund .fg-arm-halt{display:none}
 #view-haus .mh-fig .fg-kopf{transform-box:view-box;transform-origin:60px 118px;animation:fg-wipp 7s ease-in-out infinite;animation-delay:var(--bd,0s)}#view-haus .mh-fig.liegt .fg-kopf{animation:none}
@@ -3039,6 +3071,10 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     }
     const FIG_SAGEN = ["Hallo! 👋", "Hihi! 😄", "Was spielen wir? 🎲", "Ich hab Hunger! 🍕", "Juhu! 🎉", "Schick, oder? 💇", "Kitzelt! 😂", "Ich bin müde … 😴", "Lass uns tanzen! 💃", "Hast du Lust auf Eis? 🍦"];
     function figurAngetippt(o, el) {
+        if (badet(o)) {
+            el.dataset.emo = "lacht"; clearTimeout(el._emo); el._emo = setTimeout(() => { el.dataset.emo = "froh"; }, 1600);
+            effekt(KAT[o.id], o, badet(o) === "wasser" ? "tropfen" : "blasen", [0.5, 0.45]); klang(badet(o) === "sprudel" ? "blubb" : "plitsch"); sprechblase(o, pick2(BADE_SAGEN[badet(o)])); return;
+        }
         if (o.hand && KAT[o.hand.id] && !lookVon(o).liegt) { handBenutzen(o); return; }
         const tasse = zimmer().dinge.find(c => c.fuell && KAT[c.id] && BEHAELTER[KAT[c.id].art] && Math.abs(c.x - o.x) < 200 && Math.abs(c.y - o.y) < 260);
         if (tasse && Math.random() < 0.7) { const ce = elVon(tasse); if (ce) { trinken(tasse, ce, KAT[tasse.id]); return; } }
@@ -4612,10 +4648,10 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     ];
     // Spender: was kommt raus, wo (Anteil von Breite/Höhe), zur Seite gießen?
     const SPENDER = {
-        kaffee: { g: "kaffee", aus: [39 / 66, 30 / 88], klang: "kaffee", hinweis: "Stell eine Tasse unter die Maschine! ☕" },
+        kaffee: { g: "kaffee", aus: [44 / 66, 37 / 88], klang: "kaffee", hinweis: "Stell eine Tasse unter die Maschine! ☕" },
         kaffeemaschine: { g: "kaffee", aus: [0.5, 68 / 126], klang: "kaffee" },
         spuele: { g: "wasser", aus: [118 / 190, 22 / 168], klang: "plaetschern" },
-        waschbecken: { g: "wasser", aus: [72 / 110, 34 / 198], klang: "plaetschern", immer: true },
+        waschbecken: { g: "wasser", aus: [78 / 110, 39 / 198], klang: "plaetschern", immer: true, lang: 16 },
         wasserspender: { g: "wasser", aus: [45 / 90, 124 / 220], klang: "plaetschern", immer: true, hinweis: "Stell ein Glas unter den Hahn! 💧" },
         teekanne: { g: "tee", aus: [82 / 90, 10 / 62], klang: "plaetschern", seite: "rechts", kippen: true, hinweis: "Stell eine Tasse rechts daneben! 🫖" },
         wasserkocher: { g: "tee", aus: [2 / 80, 8 / 74], klang: "plaetschern", seite: "links", kippen: true, kochen: true },
@@ -4681,7 +4717,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         const c = behaelterBei(P, seite);
         if (sp.kippen) bewegung(el, seite === "links" ? "kippl" : "kippr", 1700);
         if (!c) {
-            if (sp.immer) { strahl(P, { x: P.x, y: P.y + 70 * tiefe(o) }, GETRAENK[sp.g][1], 1100); klang(sp.klang); }
+            if (sp.immer) { strahl(P, { x: P.x, y: P.y + (sp.lang || 70) * tiefe(o) }, GETRAENK[sp.g][1], 1100); klang(sp.klang); }
             if (sp.hinweis) setTimeout(() => sprechblase(o, sp.hinweis), 300);
             return false;
         }
@@ -4839,6 +4875,15 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     // Rückgabe true = Berührung ist erledigt (keine Standard-Reaktion)
     function geraetBeruehrt(o, el, k) {
         const art = k.art || o.id, an = istAn(o);
+        if (BADEN[art]) {
+            const g = gaesteIn(o);
+            if (art === "whirlpool") { klang(an ? "blubb" : "plopp"); if (an) effekt(k, o, "blasen", [0.5, 0.2]); }
+            if (g.length && !(art === "badewanne" && !o.voll)) {
+                g.forEach(f => figurEmo(f, "lacht")); if (art !== "whirlpool") { effekt(k, o, badet(g[0]) === "wasser" ? "tropfen" : "blasen", [0.5, 0.2]); klang("plitsch"); }
+                sprechblase(g[Math.floor(Math.random() * g.length)], art === "whirlpool" && !an ? "Mach wieder an! 🫧" : pick2(BADE_SAGEN[badet(g[0])])); setTimeout(() => g.forEach(f => { if (elVon(f)) figurEmo(f, "froh"); }), 1600); return true;
+            }
+            if (art === "whirlpool") { if (an && mehrfach("wp" + o.u, 1, 99999)) sprechblase(o, "Zieh eine Figur hinein! 🫧"); return true; }
+        }
         if (BEHAELTER[art]) {
             if (o.fuell) return trinken(o, el, k);
             if (mehrfach("leer" + o.u, 1, 99999)) sprechblase(o, !["tasse", "becher"].includes(art) ? "Füll mich am Hahn oder mit einer Kanne! 💧" : "Füll mich an der Kaffeemaschine! ☕");
@@ -4874,8 +4919,8 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         if (art === "badewanne") {
             const f = figurBei(o, 200);
             if (!o.voll) {
-                const P = punktIn(o, 232 / 260, 14 / 148);
-                strahl(P, { x: P.x - 10, y: P.y + 60 * tiefe(o) }, "#8fd0f5", 1600); klang("plaetschern");
+                const P = punktIn(o, 248 / 260, 14 / 148);
+                strahl(P, { x: P.x, y: P.y + 16 * tiefe(o) }, "#8fd0f5", 1600); klang("plaetschern");
                 setTimeout(() => { merke(); o.voll = 1; neuZeichnen(o, "platsch"); speichern(); sprechblase(o, "🛁 Die Wanne ist voll!"); }, 1500);
             } else if (f) {
                 const fe = elVon(f); if (fe) { fe.dataset.emo = "lacht"; bewegung(fe, "fighops", 800); setTimeout(() => { fe.dataset.emo = "froh"; }, 1600); }
@@ -5691,6 +5736,12 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             if (best && best.d && best.d.zimmer) { d = JSON.parse(JSON.stringify(best.d)); setTimeout(() => { try { meldung("🌍 Deine Welt wurde aus der Sicherung wiederhergestellt."); } catch (x) { } }, 600); }
         }
         if (!d || !d.zimmer) d = neuerStand();
+        // Mama, Papa, Oma und Opa gibt es nicht mehr (1.1.2027): aus Zimmern, Korb und Besitz nehmen, Sachen aus der Hand bleiben da
+        {
+            const weg = (o) => /^fig_(mama|papa|oma|opa)$/.test((o && o.id) || o || "");
+            for (const r of Object.values(d.zimmer)) { const hand = r.dinge.filter(o => weg(o) && o.hand).map(o => Object.assign({}, o.hand, { u: 800000 + Math.floor(Math.random() * 99999), x: o.x, y: o.y, f: 0 })); r.dinge = r.dinge.filter(o => !weg(o)).concat(hand); }
+            if (Array.isArray(d.korb)) d.korb = d.korb.filter(o => !weg(o)); if (Array.isArray(d.besitz)) d.besitz = d.besitz.filter(o => !weg(o));
+        }
         if ((d.v || 1) < 2) { for (const r of Object.values(d.zimmer)) for (const o of r.dinge) o.x += 640; d.v = 2; }
         if (d.v < 3) {
             for (const r of Object.values(d.zimmer)) for (const o of r.dinge) {
@@ -6619,9 +6670,11 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         $("mh-haus").addEventListener("scroll", lage, { passive: true });
         if (!drehHinweisGesehen) $("mh-drehen").classList.add("zeigen");
     }
+    // Kein eigenes Ladenspiel, gehören in der Auswahl aber zu den Läden
+    const WIE_LADEN = ["tierarzt", "baeckerei"];
     function zimmerwahl(reiter) {
         sfx("tap");
-        const art = (id) => ABENTEUER.tempo.includes(id) ? "tempo" : ABENTEUER.entdecken.includes(id) ? "entdecken" : istLaden(id) ? "laeden" : (istDraussenOrt(id) || id === "garten") ? "draussen" : "haus";
+        const art = (id) => ABENTEUER.tempo.includes(id) ? "tempo" : ABENTEUER.entdecken.includes(id) ? "entdecken" : istLaden(id) || WIE_LADEN.includes(id) ? "laeden" : (istDraussenOrt(id) || id === "garten") ? "draussen" : "haus";
         const r = reiter || art(raum), w = r === "tempo" || r === "entdecken" ? "a" : "m", andere = w === "a" ? "m" : "a", liste = RAEUME.filter(x => art(x.id) === r);
         const tab = (id, t) => `<button class="${r === id ? "an" : ""}" onclick="MeinHaus._zimmerwahl('${id}')">${t}</button>`;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-breit mh-raumdialog"><div class="mh-reiter">${w === "a" ? tab("tempo", "🏁 Tempo &amp; Sport") + tab("entdecken", "🦖 Entdecken") : tab("haus", "🏠 Zuhause") + tab("laeden", "🏙️ Läden") + tab("draussen", "🌳 Draußen")}</div>
@@ -6631,7 +6684,7 @@ ${r === "laeden" ? `<button class="mh-nein" onclick="MeinHaus._strasse()">🏙�
     function zeichneRaeume() {
         const r = RAEUME.find(x => x.id === raum) || RAEUME[0];
         const wa = weltVon(raum) === "a" ? "m" : "a"; D.letzter = D.letzter || {}; D.letzter[weltVon(raum)] = raum;
-        $("mh-raeume").innerHTML = `<button class="mh-raum an" onclick="MeinHaus._zimmerwahl()">${r.icon} ${r.name} <span style="opacity:.6">▾</span></button>` + (weltVon(raum) === "a" ? "" : (istLaden(raum) || istDraussenOrt(raum)) ? `<button class="mh-rund mh-stadtknopf" aria-label="Nach Hause" onclick="MeinHaus._raum('wohn')">🏠</button>` : `<button class="mh-rund mh-stadtknopf" aria-label="Einkaufsstraße" onclick="MeinHaus._strasse()">🏙️</button>`) + `<button class="mh-rund mh-weltknopf" aria-label="${WELTEN[wa].name}" onclick="MeinHaus._welt('${wa}')">${WELTEN[wa].icon}</button>`;
+        $("mh-raeume").innerHTML = `<button class="mh-raum an" onclick="MeinHaus._zimmerwahl()">${r.icon} ${r.name} <span style="opacity:.6">▾</span></button>` + (weltVon(raum) === "a" ? "" : (istLaden(raum) || istDraussenOrt(raum) || WIE_LADEN.includes(raum)) ? `<button class="mh-rund mh-stadtknopf" aria-label="Nach Hause" onclick="MeinHaus._raum('wohn')">🏠</button>` : `<button class="mh-rund mh-stadtknopf" aria-label="Einkaufsstraße" onclick="MeinHaus._strasse()">🏙️</button>`) + `<button class="mh-rund mh-weltknopf" aria-label="${WELTEN[wa].name}" onclick="MeinHaus._welt('${wa}')">${WELTEN[wa].icon}</button>`;
     }
     function zimmer() { return D.zimmer[raum]; }
     const WETTER = [["auto", "🔄", "Passend zur Jahreszeit"], ["sonne", "☀️", "Sonne"], ["wolken", "⛅", "Wolkig"], ["regen", "🌧️", "Regen"], ["gewitter", "⛈️", "Gewitter"], ["sturm", "🌬️", "Sturm & Wind"], ["schnee", "❄️", "Schnee"], ["regenbogen", "🌈", "Regenbogen"], ["nebel", "🌫️", "Nebel"]];
@@ -6845,7 +6898,7 @@ ${ziele.length ? `<div class="mh-zimmer">${ziele.map(r => `<button class="mh-zka
         const karte = (inner, attr, name, unten) => `<button ${attr}><svg viewBox="-16 -10 152 250" xmlns="http://www.w3.org/2000/svg">${inner}</svg><span>${name}</span>${unten || ""}</button>`;
         $("mh-modal").innerHTML = `<div class="mh-modal" onclick="if(event.target===this)MeinHaus._zu()"><div class="mh-dialog mh-korbdlg"><h3>🧒 Figuren</h3>
 ${l.length ? `<p class="mh-figtitel">🧺 Im Korb – antippen holt sie her</p><div class="mh-korbliste">${l.map((it, i) => karte(figurInner(lookVon(it), "froh"), `data-k="${i}" aria-label="Figur rausholen"`, "")).join("")}</div>${l.length > 1 ? `<button class="mh-ja" data-alle="1">Alle aus dem Korb holen</button>` : ""}` : ""}
-${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", "👦 Jungs"], ["fest", "👪 Erwachsene"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.set ? "set" : k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = window.GRATIS || k.ich || !k.preis || D.besitz.includes(k.id), f = figurFinden(k.id), fr = f && f.r && RAEUME.find(x => x.id === f.r); return karte(figurInner(f ? Object.assign(lookVon(f.o), { sitz: false, liegt: false }) : k.ich ? ichLook() : Object.assign({}, k.figur, k.fest ? {} : (D.figLook || {})[k.id]), "froh"), `data-f="${k.id}" aria-label="Figur"`, k.set || k.ich ? k.name : "", f ? `<small class="mh-wo${f.r === raum ? " hier" : ""}">${f.korb ? "🧺 Korb" : f.r === raum ? "✓ Hier" : fr ? fr.icon + " " + fr.name : ""}</small>` : hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen holt die Figur in dieses Zimmer. Jede gibt es nur einmal – unter dem Bild steht, wo sie gerade ist.${window.GRATIS ? "" : " Kaufst du eine Figur, gehört dir auch ihre Kleidung – alle Figuren und dein Avatar können sie anziehen."}</p>
+${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", "👦 Jungs"]].map(([t, titel]) => `<p class="mh-figtitel">${titel}</p><div class="mh-korbliste">${figs.filter(k => (k.set ? "set" : k.fest ? "fest" : k.ich ? (window.Figur && Figur.typVon ? Figur.typVon(ichLook()) : "w") : (k.figur.typ || "w")) === t).map(k => { const hat = window.GRATIS || k.ich || !k.preis || D.besitz.includes(k.id), f = figurFinden(k.id), fr = f && f.r && RAEUME.find(x => x.id === f.r); return karte(figurInner(f ? Object.assign(lookVon(f.o), { sitz: false, liegt: false }) : k.ich ? ichLook() : Object.assign({}, k.figur, k.fest ? {} : (D.figLook || {})[k.id]), "froh"), `data-f="${k.id}" aria-label="Figur"`, k.set || k.ich ? k.name : "", f ? `<small class="mh-wo${f.r === raum ? " hier" : ""}">${f.korb ? "🧺 Korb" : f.r === raum ? "✓ Hier" : fr ? fr.icon + " " + fr.name : ""}</small>` : hat ? "" : `<b class="mh-figpreis">🪙 ${k.preis}</b>`); }).join("")}</div>`).join("")}<p class="mh-figtipp">Antippen holt die Figur in dieses Zimmer. Jede gibt es nur einmal – unter dem Bild steht, wo sie gerade ist.${window.GRATIS ? "" : " Kaufst du eine Figur, gehört dir auch ihre Kleidung – alle Figuren und dein Avatar können sie anziehen."}</p>
 <p class="mh-figtipp">So kommt eine Figur in ein anderes Zimmer: antippen und 🚪 wählen. Oder zieh sie an den Rand auf den Durchgang oder in den 🧺 Korb unten links.<br>Auf Sofa, Stuhl oder Bett gezogen setzt oder legt sie sich hin. Kleine Dinge nimmt sie in die Hand: einfach auf die Figur ziehen und dann antippen!</p>
 <button class="mh-nein" onclick="MeinHaus._zu()">Schließen</button></div></div>`;
         const raus = (idx) => {
@@ -6898,6 +6951,8 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         zeichneZimmerIn($("mh-buehne"), false);
     }
     function szenenCss() { if ($("mh-szenen-css")) return; const st = document.createElement("style"); st.id = "mh-szenen-css"; st.textContent = MHSzenen.CSS; document.head.appendChild(st); }
+    // Regen und Schnee nur draußen, auch wenn drinnen die Himmel-Tapete hängt
+    const imFreien = () => raum === "garten" || istDraussenOrt(raum);
     function zeichneZimmerIn(b, vorschau) {
         const z = zimmer();
         const tp = TAPETEN.find(t => t.id === z.tapete) || TAPETEN[0], bd = BOEDEN.find(t => t.id === z.boden) || BOEDEN[0];
@@ -6911,7 +6966,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         if (szW || szB) szenenCss(); if (szW) b.classList.add("mit-szene", "sz-" + raum);
         if (!vorschau && $("mh-paketknopf")) $("mh-paketknopf").style.display = weltVon(raum) === "a" ? "" : "none";
         b.innerHTML = `<div class="mh-wand">${szW ? SZ.wand(raum) : muster("mh-tp", tp)}</div>${ladenHier ? '<div class="mh-markise"></div>' : ""}<div class="mh-boden">${szB ? SZ.boden(raum) : muster("mh-bd", bd)}</div>
-<div class="mh-bodenschatten"></div>${tp.ohneLeiste ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : szW ? "" : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
+<div class="mh-bodenschatten"></div>${tp.ohneLeiste && imFreien() ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : szW ? "" : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
         for (const o of z.dinge) b.appendChild(objEl(o));
         if (vorschau) {
             // eigene IDs für Muster/Verläufe, sonst zeigt die Vorschau die Tapete des aktuellen Zimmers
@@ -6933,7 +6988,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         const k = KAT[o.id], el = document.createElement("div");
         el.className = "mh-obj" + (istAn(o) ? "" : " aus") + (["baum", "pflanze", "blumenbeet", "vogelhaus", "palme", "kaktus", "blume", "tannenbaum"].includes((KAT[o.id] || {}).art) ? " mh-pflanze" : ""); el.dataset.u = o.u; el.dataset.id = o.id;
         geraetCss(); lebtCss();
-        if (k.figur) { figCss(); el.classList.add("mh-fig"); if (lookVon(o).liegt) el.classList.add("liegt"); el.dataset.emo = "froh"; el.style.setProperty("--bd", (o.u % 7) * 0.7 + "s"); }
+        if (k.figur) { figCss(); el.classList.add("mh-fig"); if (lookVon(o).liegt) el.classList.add("liegt"); const bd = badet(o); if (bd) { el.classList.add("badet"); el.style.clipPath = `inset(-60% -80% ${((240 - BADE_LINIE - (bd === "schaum" ? 0 : 9)) / 240 * 100).toFixed(1)}% -80%)`; } el.dataset.emo = "froh"; el.style.setProperty("--bd", (o.u % 7) * 0.7 + "s"); }
         el.innerHTML = (k.kat === "boden" ? '<div class="mh-schatten"></div>' : "") + (k.figur ? figurSvg(o) : svgVon(k, o.f ? 'style="transform:scaleX(-1)"' : "", o.c, o));
         setzePos(el, o);
         return el;
@@ -7716,7 +7771,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     function hinstellen(id) {
         const k = KAT[id]; if (!k) return;
         if (k.figur && figurHolen(id)) return;
-        if (k.draussen && !(TAPETEN.find(t => t.id === zimmer().tapete) || {}).ohneLeiste) { sfx("tap"); meldung("🎆 " + k.name + " geht nur draußen – stell es im Garten auf!"); return; }
+        if (k.draussen && !imFreien()) { sfx("tap"); meldung("🎆 " + k.name + " geht nur draußen – stell es im Garten auf!"); return; }
         merke();
         const y = k.kat === "decke" ? k.h : k.kat === "wand" ? 300 : k.kat === "teppich" ? H - 40 : k.kat === "deko" ? H - 120 : H - 70;
         const o = { u: uidN++, id, x: sichtMitte() + (Math.random() - 0.5) * 80, y, f: 0 };
@@ -7741,7 +7796,8 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     function gruppiert(liste, karte) {
         const eigene = LADENLISTE.some(l => l.id === raum) ? aktLaden().grp || "l_" + aktLaden().produkt : "";
         const vorne = eigene ? (istLaden(raum) ? [eigene, "laden"] : [eigene]) : [];
-        return [...vorne.map(v => GRUPPEN.find(([g]) => g === v)), ...GRUPPEN.filter(([g]) => !vorne.includes(g))].map(([g, titel]) => { const l = liste.filter(k => (k.gruppe || "deko") === g); return l.length ? `<h4 class="mh-gruppe">${titel}</h4><div class="mh-grid">${l.map(karte).join("")}</div>` : ""; }).join("");
+        const rg = RAUMGRUPPEN[raum] || [], platz = (g) => { const i = rg.indexOf(g); return i < 0 ? 999 : i; };
+        return [...vorne.map(v => GRUPPEN.find(([g]) => g === v)), ...GRUPPEN.filter(([g]) => !vorne.includes(g)).sort((a, b) => platz(a[0]) - platz(b[0]))].filter(Boolean).map(([g, titel]) => { const l = liste.filter(k => (k.gruppe || "deko") === g); return l.length ? `<h4 class="mh-gruppe">${titel}</h4><div class="mh-grid">${l.map(karte).join("")}</div>` : ""; }).join("");
     }
     const RAUMGRUPPEN = { wohn: ["weihnachten", "halloween", "silvester", "moebel", "tische", "licht", "technik", "fenster", "wand", "deko", "tiere"], kueche: ["kueche", "tische", "licht", "fenster", "deko"], kinder: ["weihnachten", "halloween", "silvester", "betten", "moebel", "spiel", "sport", "licht", "technik", "fenster", "wand", "deko"], bad: ["bad", "licht", "fenster"], garten: ["garten", "silvester", "halloween", "spass", "weihnachten", "tiere", "sport"], spielzimmer: ["spiel", "spass", "tische", "licht", "technik", "wand", "fenster"], turnhalle: ["sport"], kletterhalle: ["sport"], garage: ["garage", "l_v"], schwimmbad: ["wasser", "garten"], musik: ["musik", "technik"], weltraum: ["weltraum", "technik"], schloss: ["schloss", "fenster", "wand"], tierarzt: ["praxis", "tiere"], baeckerei: ["baecker", "kueche"], spielhalle: ["spass", "licht", "technik", "tische", "halloween", "silvester"] };
     LADENLISTE.forEach(l => { RAUMGRUPPEN[l.id] = l.draussen ? [l.grp || "l_" + l.produkt, "garten", "spass", "sport", "wasser", "silvester"] : ["laden", "l_" + l.produkt, "tische", "licht"]; });
@@ -7753,7 +7809,19 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     Object.keys(RAUMGRUPPEN).forEach(id => { const g = RAUMGRUPPEN[id]; if (/kinder|spiel|teen|jugend/.test(id)) g.splice(2, 0, ...PK.filter(x => x !== "pk_kueche")); else if (/wohn|schlaf|flur|bad/.test(id)) g.splice(1, 0, "pk_moebel", "pk_gaming"); else if (/kueche/.test(id)) g.splice(1, 0, "pk_kueche"); });
     ["garten", "spielplatz"].forEach(id => RAUMGRUPPEN[id] && RAUMGRUPPEN[id].push("pk_camping", "pk_bau"));
     [["dinopark", "pk_dino"], ["schloss", "pk_ritter"], ["garage", "pk_bau"], ["garage", "pk_polizei"], ["spielhalle", "pk_gaming"], ["feuerwache", "pk_polizei"], ["stadion", "pk_fussball"], ["sportplatz", "pk_fussball"], ["kinder", "betten"], ["garage", "pk_renn"], ["autowerkstatt", "pk_renn"], ["rennstrecke", "pk_renn"], ["stadion", "pk_star"], ["sportplatz", "pk_star"], ["dinopark", "pk_expe"], ["weltraum", "pk_all"], ["kirmes", "pk_zirkus"], ["schwimmbad", "pk_meer"], ["wasserpark", "pk_pirat"], ["wasserpark", "pk_meer"], ["turnhalle", "pk_fussball"], ["kinder", "pk_pirat"]].forEach(([id, g]) => { const r = RAUMGRUPPEN[id]; if (r && !r.includes(g)) r.push(g); });
-    if (window.MHSpass) Object.keys(RAUMGRUPPEN).forEach(id => { if (!istLaden(id)) RAUMGRUPPEN[id].unshift(...MHSpass.GRUPPEN); });
+    // „Passt hierher“: zuerst die Sachen des Raums, dann Pakete, dann Feste. Nichts, was nicht hierher gehört.
+    {
+        const ALLG = ["pk_hand", "pk_freunde", "pk_spass"], FEST = ["weihnachten", "halloween", "silvester", "winter", "ramadan"], SPASSRAUM = ["kinder", "spielzimmer", "garten", "spielplatz", "spielhalle", "wohn"];
+        const rang = (g) => FEST.includes(g) ? 3 : g === "pk_spass" ? 2 : g.startsWith("pk_") ? 1 : 0;
+        RAUMGRUPPEN.bad = ["bad", "licht", "fenster", "deko"]; RAUMGRUPPEN.schwimmbad = ["wasser", "garten", "pk_meer"]; RAUMGRUPPEN.wasserpark = ["l_w", "wasser", "garten", "pk_pirat", "pk_meer"];
+        RAUMGRUPPEN.musik = ["musik", "technik", "licht"]; RAUMGRUPPEN.baeckerei = ["baecker", "kueche", "tische", "licht"];
+        ["autowerkstatt", "spielzeugladen"].forEach(id => { const g = RAUMGRUPPEN[id]; if (id === "spielzeugladen") g.splice(2, 0, "spiel"); });
+        Object.keys(ABENTEUER).forEach(w => ABENTEUER[w].forEach(id => { const g = RAUMGRUPPEN[id]; if (g && g.includes("wasser")) RAUMGRUPPEN[id] = g.filter(x => !["wasser", "silvester", "spass", "garten"].includes(x) || (x === "spass" && id === "kirmes")).concat("garten").filter((x, i, l) => x !== "sport" || ["stadion", "sportplatz"].includes(id)); }));
+        Object.keys(RAUMGRUPPEN).forEach(id => {
+            const g = RAUMGRUPPEN[id].filter((x, i, l) => l.indexOf(x) === i && !ALLG.includes(x)); if (SPASSRAUM.includes(id)) g.push("pk_spass");
+            RAUMGRUPPEN[id] = g.map((x, i) => [x, i]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
+        });
+    }
     let filter = "hier", bereichOffen = false;
     // Auswahlfenster (Dez 2026): erst große Bereichs-Kacheln, dann die Sachen des Bereichs
     const NEU_IDS = new Set(["glas", "saftpresse", "milchkanne"]);
@@ -7763,7 +7831,8 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     function panelCss() {
         if ($("mh-panel-css")) return;
         const st = document.createElement("style"); st.id = "mh-panel-css";
-        st.textContent = `#view-haus .mh-bereiche{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:2px 0 6px}
+        st.textContent = `#view-haus .mh-bkopf{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-weight:900;font-size:1rem;color:#3d2b29}#view-haus .mh-bkopf button{flex:none;padding:8px 13px;min-height:40px;border-radius:999px;border:2.5px solid #3d2b29;background:#fff;color:#3d2b29;font:inherit;font-size:.85rem;cursor:pointer}
+#view-haus .mh-bereiche{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:2px 0 6px}
 #view-haus .mh-bt{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:84px;padding:9px 10px;border-radius:16px;border:2.5px solid var(--mh-k);color:#fff;text-align:left;cursor:pointer;box-shadow:0 3px 0 var(--mh-k);font-weight:900;font-size:.82rem;line-height:1.15;font-family:inherit}
 #view-haus .mh-bt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--mh-k)}
 #view-haus .mh-bt b{font-size:1.75rem;line-height:1;margin-bottom:6px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
@@ -7785,7 +7854,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
         const eigene = LADENLISTE.some(l => l.id === raum) ? aktLaden().grp || "l_" + aktLaden().produkt : "";
         const reihen = GRUPPEN.filter(([g]) => da.has(g));
         reihen.sort((a, b) => ((b[0] === eigene) - (a[0] === eigene)) || (rg.includes(b[0]) - rg.includes(a[0])) || (rg.indexOf(a[0]) - rg.indexOf(b[0])));
-        const hier = alle.filter(k => rg.includes(k.gruppe || "deko"));
+        const hier = alle.filter(k => rg.includes(k.gruppe || "deko") || (k.auch || []).some(x => rg.includes(x)));
         const kachel = ([g, titel], i, extra) => {
             const m = titel.match(/^(\S+)\s+(.*)$/) || [null, "📦", titel];
             const l = g === "alle" ? alle : g === "hier" ? hier : alle.filter(k => (k.gruppe || "deko") === g);
@@ -7794,7 +7863,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
         };
         let h = `<div class="mh-bereiche">`;
         if (tab === "laden" && PAK.ANGEBOTE) h += `<button class="mh-bt" style="grid-column:1/-1;min-height:64px;background:linear-gradient(120deg,#ef4444,#f59e0b 35%,#22c55e 65%,#6366f1)" onclick="MeinHaus._pakete()"><em>NEU</em><i>🎁</i><b>🏁🏆🦖🚀</b>Abenteuer-Pakete: Outfit, Kappe und Möbel zusammen</button>`;
-        if (hier.length) h += kachel(["hier", "⭐ Passt in " + (RAUMNAME(raum) || "dieses Zimmer")], 0, "hier");
+        if (hier.length) h += kachel(["hier", "⭐ Passt hierher"], 0, "hier");
         h += reihen.map((r, i) => kachel(r, i + 1)).join("");
         h += kachel(["alle", "🔎 Alles ansehen"], reihen.length + 1) + `</div>`;
         return h;
@@ -7807,7 +7876,7 @@ ${hat ? `<rect x="150" y="174" width="54" height="20" rx="5" fill="#58b487" ${S3
     }
     function gefiltert(liste) {
         if (filter === "alle") return liste;
-        if (filter === "hier") { const g = RAUMGRUPPEN[raum] || []; return liste.filter(k => g.includes(k.gruppe || "deko")); }
+        if (filter === "hier") { const g = RAUMGRUPPEN[raum] || []; return liste.filter(k => g.includes(k.gruppe || "deko") || (k.auch || []).some(x => g.includes(x))); }
         return liste.filter(k => (k.gruppe || "deko") === filter);
     }
     const preisSchild = (p) => window.GRATIS ? "" : `<span class="mh-preis">${p ? "🪙 " + p : "gratis"}</span>`;

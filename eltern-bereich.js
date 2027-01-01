@@ -29,7 +29,7 @@
     const BEREICH = { any: 'Alles', vokabeln: 'Vokabeln', wissen: 'Wissen', lesen: 'Lesen', suchsel: 'Suchsel', sonst: 'Sonstiges' };
     const BEREICH_ICON = { any: '🧩', vokabeln: '📚', wissen: '🧠', lesen: '📖', suchsel: '🔎', sonst: '✨' };
     const VIEW_BEREICH = { quiz: 'wissen', vokabeln: 'vokabeln', lesen: 'lesen', 'suchsel-play': 'suchsel' };
-    const TYP_ICON = { zeit: '⏱', test: '📝', lektion: '📚', kurs: '🎓', schwaeche: '🎯', schriftlich: '✏️', raetsel: '🧩', kopf: '🧮', liste: '📝' };
+    const TYP_ICON = { zeit: '⏱', test: '📝', lektion: '📚', kurs: '🎓', schwaeche: '🎯', schriftlich: '✏️', raetsel: '🧩', kopf: '🧮', liste: '📝', wissen: '🧠' };
     const STATUS = {
         offen: ['offen', ''], begonnen: ['begonnen', 'eb-c-yel'], ueberfaellig: ['überfällig', 'eb-c-red'],
         erledigt: ['erledigt', 'eb-c-grn'], weg: ['ersetzt', '']
@@ -185,6 +185,14 @@
             r.fort = s.fertig ? 1 : s.best / 100; r.ergebnis = s.versucht ? 'bestes Ergebnis ' + s.best + ' %' : '';
             if (s.fertig) { r.code = 'erledigt'; r.fertigAm = s.am; return r; }
             if (s.versucht) r.code = 'begonnen';
+            if (a.faellig && a.faellig < heute) r.code = 'ueberfaellig';
+            return r;
+        }
+        if (a.typ === 'wissen') {
+            const s = window.WissenAufgabe ? WissenAufgabe.stand(a, p) : { r: 0, g: 0, ziel: a.ziel || 10 };
+            r.fort = s.r / s.ziel; r.ergebnis = s.g ? s.r + ' von ' + s.ziel + ' richtig' : '';
+            if (s.fertig) { r.code = 'erledigt'; r.fort = 1; r.fertigAm = s.am; r.ergebnis = s.ziel + ' richtige bei ' + s.g + ' Fragen'; return r; }
+            if (s.g) r.code = 'begonnen';
             if (a.faellig && a.faellig < heute) r.code = 'ueberfaellig';
             return r;
         }
@@ -979,6 +987,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
     // ---------- Assistent „Neue Aufgabe“ ----------
     const WIZ_TYPEN = [
         ['liste', '📝', 'Eigene Liste', 'Vokabeln oder Diktat-Wörter selbst eintragen'],
+        ['wissen', '🧠', 'Wissens-Quiz', 'Dinos, Weltraum, Länder oder Schulfächer'],
         ['raetsel', '🧩', 'Rätsel', 'Mathe, Deutsch oder Englisch (Kl. 1–10)'],
         ['zeit', '⏱', 'Lernzeit', 'z. B. 20 Min. Vokabeln heute'],
         ['test', '📝', 'Test', 'Themen wählen, Zeitlimit'],
@@ -988,7 +997,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
     ];
     const RR_FACH = [['mathe', '🔢 Mathe'], ['de', '📖 Deutsch'], ['en', '🇬🇧 Englisch']];
-    const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel' || t === 'liste';
+    const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel' || t === 'liste' || t === 'wissen';
     const SR_ART = { plus: '➕ Plus', minus: '➖ Minus', mal: '✖️ Mal', geteilt: '➗ Geteilt' };
     const SR_STUFE = { 3: 'Klasse 3', 4: 'Klasse 4', 5: 'Klasse 5+' };
     function ebWizard(typ, kind) {
@@ -996,7 +1005,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         if (window.WortListen) WortListen.edSchluss();
         if (typ === 'lektion' || typ === 'kurs') typ = 'lern';
         const ks = kinder();
-        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: window.GRATIS ? 0 : 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: [], rrK: null, srK: null, srRunden: 1, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
+        EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: window.GRATIS ? 0 : 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: [], rrK: null, srK: null, srRunden: 1, wKat: [], wZiel: 10, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
         if (typ && kind) EB.wiz.schritt = 3;
         let m = document.getElementById('eb-modal');
         if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
@@ -1149,6 +1158,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' || w.typ === 'lern' ? '' : coinsWahl();
             if (w.typ === 'lern') body += lernAuswahlHtml(w, d[w.kinder[0]]);
             if (w.typ === 'liste') body += listeHtml(w, d);
+            if (w.typ === 'wissen') body += wissenHtml(w);
             if (w.typ === 'raetsel') {
                 const KMAX = 10, KMIN = 1;
                 if (!w.rrK) { const kl = typeof playerGrade === 'function' ? +playerGrade(d[w.kinder[0]]) : 0; w.rrK = Math.max(KMIN, Math.min(KMAX, kl || 2)); }
@@ -1184,7 +1194,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
                     const sw = schwaechen(d[k], 3);
                     body += `<div class="eb-opt" style="cursor:default;display:block"><b>${h(d[k].name)}</b><div class="eb-sub" style="margin-top:4px">${sw.length ? sw.map(x => h(katLabel(x.cat)) + ' (' + Math.round(x.pct * 100) + ' %)').join(' · ') : 'Noch zu wenig geübt – keine Schwäche erkennbar.'}</div></div>`;
                 });
-            } else if (w.typ === 'lern' || w.typ === 'liste') {
+            } else if (w.typ === 'lern' || w.typ === 'liste' || w.typ === 'wissen') {
                 // Auswahl steht schon oben (lernAuswahlHtml)
             } else {
                 const kind = w.kinder[0];
@@ -1223,6 +1233,17 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         });
         return alle;
     }
+    function wissenHtml(w) {
+        const b = window.ThemenWahl ? ThemenWahl.bund(w.wKat) : [];
+        return `<div class="eb-sub">Themen</div>` + (b.length ? `<div>` + b.map(x => `<span class="eb-chip" style="display:inline-block;font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(99,102,241,.25);margin:0 5px 6px 0">${h(x.name)}</span>`).join('') + `</div>` : '')
+            + `<button class="eb-btn ${b.length ? 'eb-sek' : ''}" onclick="ebWissenThemen()">${b.length ? 'Themen ändern' : '＋ Themen wählen'}</button>
+            <div class="eb-sub">Ziel: richtige Antworten</div><div class="eb-seg">` + [10, 20, 30].map(x => `<button data-was="wZiel" data-wert="${x}" class="${w.wZiel === x ? 'eb-on' : ''}" onclick="ebWiz('wZiel',${x})">${x}</button>`).join('') + `</div>
+            <div class="eb-sub">Bis wann?</div>` + faelligWahl() + `<div class="eb-sub">Ohne Zeitdruck, mit Erklärung nach jeder Frage. Dein Kind kann jederzeit aufhören und später weitermachen.</div>`;
+    }
+    window.ebWissenThemen = function () {
+        const w = EB.wiz; if (!w || !window.ThemenWahl) return;
+        ThemenWahl.oeffne(w.wKat, l => { if (EB.wiz !== w) return; w.wKat = l; renderWiz(); }, 'spass');
+    };
     function listeHtml(w, d) {
         if (!window.WortListen) return '';
         if (!WortListen.edAktiv()) WortListen.edStart(null);
@@ -1344,6 +1365,16 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             w.kinder.forEach(k => {
                 if (!d[k] || !currentParentUser) return;
                 speichereAufgabe(k, { typ: 'liste', listeId: l.id, name: l.name, art: l.art, w: l.w, titel: 'Liste: ' + l.name, erstellt: Date.now(), faellig: w.faellig || '', coins: w.coins });
+                if (activePlayerKey === k && currentPlayer && ALL_PROFILES[k]) currentPlayer.aufgaben = ALL_PROFILES[k].aufgaben;
+                ok++;
+            });
+            try { if (typeof renderAufgabenKarte === 'function') renderAufgabenKarte(); } catch (e) { }
+        } else if (w.typ === 'wissen') {
+            if (!w.wKat.length) { toast('Bitte mindestens ein Thema wählen.', 'error'); return; }
+            const na = ThemenWahl.bund(w.wKat).map(x => x.name);
+            w.kinder.forEach(k => {
+                if (!d[k] || !currentParentUser) return;
+                speichereAufgabe(k, { typ: 'wissen', kat: w.wKat.slice(), ziel: w.wZiel, titel: 'Quiz: ' + na.slice(0, 2).join(', ') + (na.length > 2 ? ' +' + (na.length - 2) : ''), erstellt: Date.now(), faellig: w.faellig || '', coins: w.coins });
                 if (activePlayerKey === k && currentPlayer && ALL_PROFILES[k]) currentPlayer.aufgaben = ALL_PROFILES[k].aufgaben;
                 ok++;
             });

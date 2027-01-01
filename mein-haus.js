@@ -4744,6 +4744,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         const fertig = garFertig(o), oben = k.oben || 0, ding = Object.assign({}, g.ding, { roh: !fertig && g.ding.id === "gericht" && !g.warm, kalt: 1 });
         return `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="4" fill="${fertig ? "#ffe7a8" : "#ffb347"}"/><path d="M${x + 3} ${y + h - 4} H${x + b - 3}" stroke="#83869a" stroke-width="2"/><g class="${fertig ? "" : "mh-gart"}">${svgVon(k, `x="${x + 3}" y="${y + 2}" width="${b - 6}" height="${h - 5}"`, ding.c, ding)}</g><path d="M${x + 5} ${y + 9} L${x + 12} ${y + 3}" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><circle cx="${x + b - 5}" cy="${y + 5}" r="3" fill="${fertig ? "#58b487" : "#e0433a"}" stroke="#fff" stroke-width="1.2"/>`;
     }
+    window.MHGar = garDrin;   // für die neuen Zeichnungen von Herd und Mikrowelle
     const istGarGeraet = (k) => !!k && ["herd", "mikrowelle"].includes(k.art), garDing = (u) => zimmer().dinge.find(x => x.u === u);
     function garUhr(o) {
         const u = o.u; clearTimeout(garUhr["t" + u]);

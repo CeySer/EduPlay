@@ -15,7 +15,7 @@
     const mische = (l) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
     const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const zahl = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    const TAG_MAX = 80;
+    const TAG_MAX = 160;
     const ZR = { 1: 20, 2: 100, 3: 1000, 4: 1000 };
     const STUFEN = { 1: "Klasse 1", 2: "Klasse 2", 3: "Klasse 3", 4: "Klasse 4" };
     const OPZ = { "+": "+", "-": "−", "*": "·", "/": ":" };
@@ -3557,7 +3557,7 @@ ${offen.length ? `<div class="rr-auftrag"><b>📋 Aufgabe von deinen Eltern</b>$
 <div class="rr-klassen en">${Object.keys(STU).map(k => `<button class="${+k === klasse ? "an" : ""}" onclick="Raetsel.klasse(${k})">${+k === klasse ? "Klasse " + k : k}</button>`).join("")}</div>
 <div class="rr-typen">${KT[klasse].map(id => karte(id).replace('class="rr-typ"', `class="rr-typ${(NEU[klasse] || []).includes(id) ? " neu" : ""}"`)).join("")}</div>
 <button class="rr-mix" onclick="Raetsel.runde('${KT[klasse].join("+")}')">🎲 Bunte Mischung Klasse ${klasse}</button>
-<p class="rr-hinweis nur-coins">Für jedes Rätsel ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
+<p class="rr-hinweis nur-coins">Für jedes Rätsel ohne Hilfe gibt es 10 🪙, mit Hilfe 5 🪙 (höchstens ${TAG_MAX} am Tag).</p></div>`;
     }
 
     // ---------------- Aufgabe der Eltern sichtbar machen ----------------
@@ -3874,7 +3874,7 @@ ${R.eigene.map(e => `<div class="rr-fach eigen" data-eigen="${e.id}"><input clas
         const geraten = S.raten >= 3, selbst = selbstGeloest(), ohne = selbst && S.hilfenR === 0;
         if (geraten) S.rundeRaten++;
         S.erg[S.nr - 1] = selbst ? 1 : geraten ? 2 : 0;
-        const c = geraten ? 0 : coinsGeben(ohne ? 5 : 3); S.coins += c;
+        const c = geraten ? 0 : coinsGeben(ohne ? 10 : 5); S.coins += c;
         const d = daten(); if (selbst) d.geloest++; speichern();
         sfx("correct");
         const letzte = S.nr >= S.plan.length, at = letzte ? auftragVon() : null;

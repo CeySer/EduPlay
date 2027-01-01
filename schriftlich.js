@@ -11,7 +11,7 @@
     const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const ziff = (n, p) => Math.floor(n / Math.pow(10, p)) % 10;
     const len = (n) => String(n).length;
-    const TAG_MAX = 80;
+    const TAG_MAX = 160;
     const RUNDE = 5;
 
     // ---------------- Aufgaben erzeugen ----------------
@@ -223,7 +223,7 @@
 <div class="sr-chips">${Object.entries(STUFEN).map(([k, t]) => `<button class="sr-chip ${+k === klasse ? "an" : ""}" onclick="Schriftlich.klasse(${k})">${t}</button>`).join("")}</div>
 <div class="sr-arten">${Object.entries(ARTEN).map(([id, A]) => { const st = d.sterne[id + "_" + klasse] || 0; return `<button class="sr-art" style="--f:${A.farbe}" onclick="Schriftlich.runde('${id}')"><span class="sr-arti">${A.icon}</span><b>${A.name}</b><small>${A.text}</small><span class="sr-sterne">${"★".repeat(st)}${"☆".repeat(3 - st)}</span></button>`; }).join("")}</div>
 <button class="sr-eigen" onclick="Schriftlich.eigene()">✍️ Eigene Aufgabe eingeben <small>z. B. aus dem Schulbuch</small></button>
-<p class="sr-hinweis">${RUNDE} Aufgaben pro Runde.<span class="nur-coins"> Für jede Aufgabe ohne Hilfe gibt es 5 🪙, mit Hilfe 3 🪙 (höchstens ${TAG_MAX} am Tag).</span></p></div>`;
+<p class="sr-hinweis">${RUNDE} Aufgaben pro Runde.<span class="nur-coins"> Für jede Aufgabe ohne Hilfe gibt es 10 🪙, mit Hilfe 5 🪙 (höchstens ${TAG_MAX} am Tag).</span></p></div>`;
     }
     function runde(art, eigene) {
         sfx("tap");
@@ -339,7 +339,7 @@
         const warGeraten = (S.aRaten || 0) >= 3, selbst = !warGeraten && S.hilfen + S.aUnsicher < Math.max(2, Math.ceil(S.blatt.schritte.length / 4)), ohneHilfe = selbst && S.hilfen === 0;
         if (!S.eigene) S.erg[S.nr - 1] = selbst ? 1 : warGeraten ? 2 : 0;
         S.rundeHilfen += S.hilfen; S.rundeRaten = (S.rundeRaten || 0) + (warGeraten ? 1 : 0);
-        if (!S.eigene && !warGeraten) { const c = coinsGeben((ohneHilfe ? 5 : 3) + (S.ue && !S.ueGeholfen ? 1 : 0)); S.coins += c; const d = daten(); if (selbst) d.geloest++; speichern(); }
+        if (!S.eigene && !warGeraten) { const c = coinsGeben((ohneHilfe ? 10 : 5) + (S.ue && !S.ueGeholfen ? 1 : 0)); S.coins += c; const d = daten(); if (selbst) d.geloest++; speichern(); }
         let ueTxt = "";
         if (S.ue) { const abst = Math.abs(e - S.ue.soll); ueTxt = ` Überschlag ${S.ue.soll} – ${abst <= Math.max(10, S.ue.soll * 0.15) ? "passt gut! 👍" : "liegt ein Stück weg, das ist beim Runden okay."}`; }
         if (!S.ue && S.ueMoeglich) ueTxt = " 📐 Denk beim nächsten Mal an den Überschlag – damit merkst du Fehler schneller" + (window.GRATIS ? "." : " (und es gibt 1 🪙 extra).");

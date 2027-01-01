@@ -39,16 +39,20 @@
         return V;
     }
     function stopp() { cancelAnimationFrame(raf); raf = 0; zeiten.forEach(t => clearTimeout(t.id)); zeiten = []; pausiert = false; }
-    function zu() { stopp(); if (V) V.remove(); V = null; try { C.fertig(); } catch (e) { } }
+    function zu() { stopp(); bezahlt = false; if (V) V.remove(); V = null; try { C.fertig(); } catch (e) { } }
     const el = (id) => V && V.querySelector("#" + id), stand = (h) => { const e = V && V.querySelector(".sp-stand"); if (e) e.innerHTML = h; };
     function ruf(t, art) { const e = V && V.querySelector(".sp-ruf"); if (!e) return; e.className = "sp-ruf"; void e.offsetWidth; e.textContent = t; e.className = "sp-ruf da " + (art || ""); }
+    // Bezahlt wird beim ersten Loslaufen einer Runde; Menü und Ergebnis (seite) beenden sie
+    let bezahlt = false;
     function lauf(fn) {
+        if (!bezahlt && C && C.runde) { const n = C.runde(); if (n < 0) { setTimeout(zu, 0); return; } bezahlt = true; if (n) setTimeout(() => ruf("−" + n + " 🪙"), 250); }
         cancelAnimationFrame(raf); let t0 = performance.now(); const v = V;
         const f = (t) => { if (V !== v || !v.isConnected) return; if (!v.offsetParent && v.offsetWidth === 0) return zu(); const dt = Math.max(0, Math.min(.05, (t - t0) / 1000)); t0 = t; const pz = v.querySelector(".sp-pz"); if (pz && pz.hidden) pz.hidden = false; if (pausiert) { raf = requestAnimationFrame(f); return; } if (fn(dt) !== false) raf = requestAnimationFrame(f); };
         raf = requestAnimationFrame(f);
     }
     function punkt(ev) { const s = V.querySelector(".sp-feld svg"), m = s.getScreenCTM(); const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()); return { x: p.x, y: p.y }; }
     function seite(titel, h, fertig) {
+        bezahlt = false;
         buehne(titel); const f = V.querySelector(".sp-feld"); f.classList.add("sp-seite"); f.innerHTML = `<div class="sp-karte">${h}</div>`;
         f.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { tap(); fertig(b.dataset.a, b); });
     }

@@ -2870,28 +2870,30 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     function figurInner(L, emo, Z) { return window.Figur && Figur.inner ? Figur.inner(L, emo, Z) : ""; }
     const FIG_PRESETS = [
         ["mia", "Mia", 0, 0.86, { typ: "w", haut: "hell", haar: "blond", frisur: "zoepfe", augen: "blau", oben: "kleid", obenF: "rosa", schuhe: "rot", extra: "schleife" }],
-        ["lina", "Lina", 80, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "locken", augen: "braun", oben: "tshirt", obenF: "gelb", unten: "rock", untenF: "lila", schuhe: "weiss", extra: "haarreif" }],
+        ["lina", "Lina", 200, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "locken", augen: "braun", oben: "tshirt", obenF: "gelb", unten: "rock", untenF: "lila", schuhe: "weiss", extra: "haarreif" }],
         ["ben", "Ben", 0, 0.86, { typ: "m", haut: "rosig", haar: "rot", frisur: "kurz", augen: "gruen", oben: "hoodie", obenF: "gruen", unten: "hose", untenF: "jeans", schuhe: "blau", extra: "keine" }],
-        ["emma", "Emma", 80, 0.86, { typ: "w", haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
-        ["amir", "Amir", 80, 0.86, { typ: "m", haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
-        ["zoe", "Zoe", 80, 0.86, { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
-        ["baby", "Baby", 80, 0.56, { typ: "w", haut: "rosig", haar: "blond", frisur: "kurz", augen: "blau", oben: "strampler", obenF: "gelb", schuh: "barfuss", schuhe: "weiss", extra: "schnuller" }],
-        ["noah", "Noah", 80, 0.86, { typ: "m", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "hoodie", obenF: "orange", unten: "hose", untenF: "jeans", schuhe: "weiss", extra: "keine" }],
-        ["leo", "Leo", 80, 0.86, { typ: "m", haut: "hell", haar: "blond", frisur: "igel", augen: "blau", oben: "tshirt", obenF: "rot", unten: "shorts", untenF: "blau", schuhe: "gelb", extra: "keine" }],
-        ["emir", "Emir", 80, 0.86, { typ: "m", haut: "mittel", haar: "schwarz", frisur: "scheitel", augen: "gruen", oben: "polo", obenF: "tuerkis", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "keine" }],
-        ["jonas", "Jonas", 80, 0.86, { typ: "m", haut: "rosig", haar: "braun", frisur: "kurz", augen: "blau", oben: "hemd", obenF: "gelb", unten: "shorts", untenF: "jeans", schuhe: "blau", extra: "cap" }],
-        ["hana", "Hana", 80, 0.86, { typ: "w", haut: "hell", haar: "schwarz", frisur: "pony", augen: "braun", oben: "kleid", obenF: "tuerkis", schuhe: "weiss", extra: "haarreif" }],
-        ["aylin", "Aylin", 80, 0.86, { typ: "w", haut: "oliv", haar: "braun", frisur: "lang", augen: "gruen", oben: "hoodie", obenF: "lila", unten: "leggings", untenF: "schwarz", schuhe: "rosa", extra: "ohrringe" }],
-        ["sofia", "Sofia", 80, 0.86, { typ: "w", haut: "mittel", haar: "rot", frisur: "dutt", augen: "blau", oben: "streifen", obenF: "rosa", unten: "rock", untenF: "blau", schuhe: "gelb", extra: "blume" }],
-        ["ella", "Ella", 80, 0.86, { typ: "w", haut: "rosig", haar: "blond", frisur: "pferd", augen: "gruen", oben: "tshirt", obenF: "gelb", unten: "shorts", untenF: "jeans", schuhe: "blau", extra: "cap" }],
-        ["nora", "Nora", 80, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "zoepfe", augen: "braun", oben: "latz", obenF: "rot", schuhe: "weiss", extra: "schleife" }],
-        ["leni", "Leni", 80, 0.86, { typ: "w", haut: "hell", haar: "braun", frisur: "locken", augen: "grau", oben: "kleid", obenF: "lila", schuhe: "rosa", extra: "krone", faerb: "straehnen", haar2: "rosa" }]
+        ["emma", "Emma", 200, 0.86, { typ: "w", haut: "mittel", haar: "braun", frisur: "pferd", augen: "braun", oben: "streifen", obenF: "tuerkis", unten: "shorts", untenF: "jeans", schuhe: "gelb", extra: "keine" }],
+        ["amir", "Amir", 200, 0.86, { typ: "m", haut: "oliv", haar: "schwarz", frisur: "kurz", augen: "braun", oben: "streifen", obenF: "blau", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "brille" }],
+        ["zoe", "Zoe", 200, 0.86, { typ: "w", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "latz", obenF: "lila", schuhe: "rosa", extra: "blume" }],
+        ["baby", "Baby", 200, 0.56, { typ: "w", haut: "rosig", haar: "blond", frisur: "kurz", augen: "blau", oben: "strampler", obenF: "gelb", schuh: "barfuss", schuhe: "weiss", extra: "schnuller" }],
+        ["noah", "Noah", 200, 0.86, { typ: "m", haut: "dunkel", haar: "schwarz", frisur: "afro", augen: "braun", oben: "hoodie", obenF: "orange", unten: "hose", untenF: "jeans", schuhe: "weiss", extra: "keine" }],
+        ["leo", "Leo", 200, 0.86, { typ: "m", haut: "hell", haar: "blond", frisur: "igel", augen: "blau", oben: "tshirt", obenF: "rot", unten: "shorts", untenF: "blau", schuhe: "gelb", extra: "keine" }],
+        ["emir", "Emir", 200, 0.86, { typ: "m", haut: "mittel", haar: "schwarz", frisur: "scheitel", augen: "gruen", oben: "polo", obenF: "tuerkis", unten: "hose", untenF: "schwarz", schuhe: "rot", extra: "keine" }],
+        ["jonas", "Jonas", 200, 0.86, { typ: "m", haut: "rosig", haar: "braun", frisur: "kurz", augen: "blau", oben: "hemd", obenF: "gelb", unten: "shorts", untenF: "jeans", schuhe: "blau", extra: "cap" }],
+        ["hana", "Hana", 200, 0.86, { typ: "w", haut: "hell", haar: "schwarz", frisur: "pony", augen: "braun", oben: "kleid", obenF: "tuerkis", schuhe: "weiss", extra: "haarreif" }],
+        ["aylin", "Aylin", 200, 0.86, { typ: "w", haut: "oliv", haar: "braun", frisur: "lang", augen: "gruen", oben: "hoodie", obenF: "lila", unten: "leggings", untenF: "schwarz", schuhe: "rosa", extra: "ohrringe" }],
+        ["sofia", "Sofia", 200, 0.86, { typ: "w", haut: "mittel", haar: "rot", frisur: "dutt", augen: "blau", oben: "streifen", obenF: "rosa", unten: "rock", untenF: "blau", schuhe: "gelb", extra: "blume" }],
+        ["ella", "Ella", 200, 0.86, { typ: "w", haut: "rosig", haar: "blond", frisur: "pferd", augen: "gruen", oben: "tshirt", obenF: "gelb", unten: "shorts", untenF: "jeans", schuhe: "blau", extra: "cap" }],
+        ["nora", "Nora", 200, 0.86, { typ: "w", haut: "braun", haar: "schwarz", frisur: "zoepfe", augen: "braun", oben: "latz", obenF: "rot", schuhe: "weiss", extra: "schleife" }],
+        ["leni", "Leni", 200, 0.86, { typ: "w", haut: "hell", haar: "braun", frisur: "locken", augen: "grau", oben: "kleid", obenF: "lila", schuhe: "rosa", extra: "krone", faerb: "straehnen", haar2: "rosa" }]
     ];
     const FIG_ALT = [];
     const FIG_MAEDCHEN = FIG_PRESETS.filter(p => p[4].typ === "w");
     // Kleider-Sets aus figur.js: jedes Set bringt seine eigene Figur mit
     const FIG_SETS = ((window.Figur && Figur.SETS) || []).filter(x => x.figur);
-    FIG_SETS.forEach(x => FIG_PRESETS.push(["set_" + x.id, x.icon + " " + x.name, x.preis, 0.86, Object.assign({}, x.figur, x.kleid)]));
+    // Preise (1.1.2027): schlichte Kleidung 200, Sets 300, Kostüme mit eigener Fähigkeit 450 Coins. 10 Coins = eine richtige Quizfrage
+    const figPreis = (x) => { const SP = window.MHSpass; return SP && (SP.KOSTUEM[x.kleid.oben] || SP.FIGUR["fig_set_" + x.id]) ? 450 : x.preis <= 130 ? 200 : Math.max(300, x.preis); };
+    FIG_SETS.forEach(x => FIG_PRESETS.push(["set_" + x.id, x.icon + " " + x.name, figPreis(x), 0.86, Object.assign({}, x.figur, x.kleid)]));
     const FIG_KATALOG = FIG_PRESETS.map(([id, name, preis, mass, look]) => {
         ART["fig_" + id] = () => figurInner(look, "froh");
         return { id: "fig_" + id, gruppe: "figuren", name: id.startsWith("set_") ? name : "Figur", set: id.startsWith("set_"), art: "fig_" + id, kat: "deko", w: 120, h: 240, preis, mass, figur: look, versteckt: FIG_ALT.includes(id), fest: false };
@@ -3754,9 +3756,12 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         const neu = () => { zeichneZimmer(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); };
         MHSpiele.start(name, spielCtx(neu));
     }
+    const SPIEL_PREIS = 1;
     const spielCtx = (neu) => ({
             D: () => D, speichern, klang: klang2, sfx, art: (id) => ART[id] ? ART[id]() : "", bonus: bonusCoins, figur: (L, e, Z) => `<!--f-->${figurInner(L, e, Z)}<!--/f-->`, ich: ichLook, leute: () => FIG_PRESETS.map(f => f[4]).filter(l => l && !l.erw && !(l.bart && l.bart !== "keine")), auto: bildAuto, fertig: neu,
-            tunen: () => bastelOeffnen(null, "v"), geschenk: (id) => { if (!KAT[id] || D.besitz.includes(id)) return false; D.besitz.push(id); return true; }
+            tunen: () => bastelOeffnen(null, "v"),
+            // Eine Spielrunde kostet 1 Coin (in der Gratis-Phase nichts)
+            runde: () => { if (window.GRATIS) return 0; if (coins() < SPIEL_PREIS) { setTimeout(() => meldung("🪙 Eine Runde kostet " + SPIEL_PREIS + " Coin. Lern eine Aufgabe, dann geht es los!"), 60); return -1; } zahle(SPIEL_PREIS); speichern(); return SPIEL_PREIS; }, geschenk: (id) => { if (!KAT[id] || D.besitz.includes(id)) return false; D.besitz.push(id); return true; }
     });
     // ---- Pizza und Torte in Arbeit ----
     const EIN_KREIS = (cx, cy, rx, ry, d) => { const l = []; for (let y = cy - ry; y <= cy + ry; y += d) for (let x = cx - rx; x <= cx + rx; x += d) if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) l.push([x, y]); return l; };
@@ -7948,7 +7953,7 @@ ${fehlt > 0 ? `<p style="color:#c2410c">Dir fehlen noch ${fehlt} Coins. Lern noc
         W, H, KAT, D: () => D, zimmer, elVon, neuZeichnen, setzePos, sprechblase, effekt, klang, klang2, bewegung, figurEmo, figurenBei, lookVon, speichern, bonus: bonusCoins, tiefe, ruhig, spiele, werkzeug,
         raum: () => raum, raumName: (id) => RAUMNAME(id), nacht: nachtJetzt, toast: toastZeigen, laufen: tierLaufen, abenteuer: (r) => weltVon(r) === "a", orte: () => (D.raeume || []).filter(r => weltVon(r) === "a"),
         effektAn: (x, y, typ) => effekt({ w: 1, h: 1 }, { x, y, id: "fig_ich", frei: 1 }, typ, [0.5, 0]), svg: (it) => svgVon(KAT[it.id], "", it.c, it), schenke: (n) => { zahle(-n); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); },
-        zu: () => { auswahl = null; werkzeug(); markiere(); }, ctx: () => spielCtx(() => { zeichneZimmer(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); }),
+        zu: () => { auswahl = null; werkzeug(); markiere(); }, ctx: () => Object.assign(spielCtx(() => { zeichneZimmer(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); }), { runde: null }),
         hinzu: (id, x, y, mehr) => { const o = Object.assign({ u: uidN++, id, x, y, f: 0 }, mehr || {}); if (!D.besitz.includes(id)) D.besitz.push(id); grenzen(o); zimmer().dinge.push(o); const el = objEl(o); el.classList.add("platsch"); $("mh-buehne").appendChild(el); return o; }
     });
     function geben(id) {

@@ -185,6 +185,7 @@ body:has(#view-bingo:not(.hidden) :is(.bg-feld,.bg-tombola)) #fabContainer{displ
 .bg-btn.grau{background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-color)}.bg-btn:disabled{opacity:.45}
 .bg-zeile{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg-elevated);margin-bottom:6px;font-weight:800;color:var(--text-primary)}
 .bg-feld{display:grid;gap:6px}
+.bg-wort{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .bg-buchst{height:30px;border-radius:10px;background:var(--c);color:#fff;font-weight:900;font-size:1.25rem;line-height:1;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 2px rgba(0,0,0,.45);user-select:none}
 html.stil-buch .bg-buchst{border:3px solid #3d2b29;text-shadow:1.5px 0 #3d2b29,-1.5px 0 #3d2b29,0 1.5px #3d2b29,0 -1.5px #3d2b29,1px 1px #3d2b29,-1px 1px #3d2b29,1px -1px #3d2b29,-1px -1px #3d2b29}
 .bg-zelle{aspect-ratio:1;border-radius:14px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:relative;transition:transform .12s}
@@ -366,8 +367,8 @@ ${spielKarte()}`);
                 : `<div class="bg-zelle ${K.mark[i] ? "an" : ""}" style="--c:${FARBEN[i % 9]}" data-i="${i}" onclick="${klick(i)}">${zahl(v)}</div>`).join("")}</div>`;
         }
         const n = K.n, fs = n === 3 ? "1.8rem" : (n === 4 ? "1.4rem" : "1.1rem");
-        const kopf = n === 5 ? [0, 4, 6, 2, 7].map((f, i) => `<div class="bg-buchst" style="--c:${FARBEN[f]}">${"BINGO"[i]}</div>`).join("") : "";
-        return `<div class="bg-feld${n === 5 ? " mitkopf" : ""}" style="grid-template-columns:repeat(${n},1fr)">${kopf}${K.werte.map((v, i) => i === K.frei
+        const wort = [0, 4, 6, 2, 7].map((f, i) => `<div class="bg-buchst" style="--c:${FARBEN[f]}">${"BINGO"[i]}</div>`).join(""), kopf = n === 5 ? wort : `<div class="bg-wort">${wort}</div>`;
+        return `<div class="bg-feld mitkopf" style="grid-template-columns:repeat(${n},1fr)">${kopf}${K.werte.map((v, i) => i === K.frei
             ? `<div class="bg-zelle frei">⭐</div>`
             : `<div class="bg-zelle ${K.mark[i] ? "an" : ""}" style="font-size:${fs}" data-i="${i}" onclick="${klick(i)}">${zahl(v)}</div>`).join("")}</div>`;
     }

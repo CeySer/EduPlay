@@ -195,7 +195,7 @@ body:has(#wx-leiste) #fabContainer{display:none}
         if (!darf) return;
         if (MODULE[a.kind]) {
             const r = $(MODULE[a.kind].root); if (!r || ["lobby", "ende"].indexOf(a.data.status) < 0 || r.querySelector(".wx-knopf")) return;
-            const z = Array.from(r.querySelectorAll("button")).filter(b => /Nochmal|Los geht|Glücksrad drehen/.test(b.textContent)).pop(); if (!z) return;
+            const z = Array.from(r.querySelectorAll("button")).filter(b => /Nochmal|Los geht|Buchstabe ziehen/.test(b.textContent)).pop(); if (!z) return;
             const b = knopf(z.className.replace(/\bpz-knopf\b/, "") + " grau"); b.style.marginTop = "8px"; z.after(b);
         } else if (a.kind === "live") {
             const v = $("view-live-duel-lobby"), s = $("live-duel-start-btn"), q = $("view-live-duel-result");

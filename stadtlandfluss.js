@@ -463,7 +463,7 @@ body.leiter-vollbild #app-shell{max-width:100%!important;padding-top:env(safe-ar
 <div id="slf-offen"></div>
 <div class="slf-karte">
  <div class="slf-h">Stadt · Land · Fluss</div>
- <div class="slf-sub">Glücksrad dreht – Buchstabe – schnell Wörter finden!</div>
+ <div class="slf-sub">Buchstabe ziehen und schnell Wörter finden!</div>
  ${mehr("slf", [STUFEN[cfg.stufe].label.split(" – ")[0], cfg.runden + " Runden", cfg.sek + " s"], `
  <div class="slf-lbl">Stufe</div><div style="display:grid;gap:6px">${stufen}</div>
  <div class="slf-lbl">Kategorien (3–6)</div><div class="slf-grid2">${katChips}</div>
@@ -546,7 +546,7 @@ ${spielKarte(spieler)}
     function animiereBuchstabe(b, fertig, ziel) {
         stopTimer();
         const r = ziel || root(); if (!r) return;
-        r.innerHTML = '<div class="slf-karte" style="text-align:center;padding:30px 10px"><div class="slf-sub">Das Glücksrad dreht …</div><div id="slf-rad" class="slf-buchstabe dreht">?</div></div>';
+        r.innerHTML = '<div class="slf-karte" style="text-align:center;padding:30px 10px"><div class="slf-sub">Der Buchstabe wird gezogen …</div><div id="slf-rad" class="slf-buchstabe dreht">?</div></div>';
         const basis = BUCHST_KIDS; let n = 0;
         const iv = setInterval(() => {
             const el = r.querySelector("#slf-rad"); if (!el) return clearInterval(iv);
@@ -1120,12 +1120,12 @@ ${window.DX && DX.siegerPodest ? DX.siegerPodest(liste, { gross: O.rolle === "le
 ${lobbyBlock(d, O.ref.id)}
 <div class="slf-lbl">Dabei (${Object.keys(d.players).length})</div><div>${Object.keys(d.players).map(k => `<span class="slf-chip an" style="display:inline-block;margin:3px">${hIcon(d.players[k].hilfe)}${e(d.players[k].name)}</span>`).join("")}</div>
 <div class="slf-lbl">Meine Hilfe</div><div class="slf-grid3" style="grid-template-columns:repeat(4,1fr)">${HILFE_REIHE.map(h => `<div class="slf-chip ${hilfeArt(me.hilfe) === h ? "an" : ""}" onclick="SLF._hilfeOnline('${h}')">${HILFE[h].icon}<br><small>${HILFE[h].name}</small></div>`).join("")}</div>
-<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineStart()">🎡 Glücksrad drehen!</button></div>`);
+<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineStart()">🔤 Buchstabe ziehen!</button></div>`);
         }
         if (d.status === "lobby") {
-            return zeigeOnline(kopf + `<div class="slf-karte" style="text-align:center;padding:30px 16px"><div style="font-size:3rem">🎡</div><div class="slf-h">Du bist dabei!</div>
+            return zeigeOnline(kopf + `<div class="slf-karte" style="text-align:center;padding:30px 16px"><div style="font-size:3rem">🔤</div><div class="slf-h">Du bist dabei!</div>
 <div class="slf-sub" style="margin:8px 0">${e(stufeVon(d.stufe).label)} · ${d.runden} Runden · ${d.sek} s · Stopp ${d.stoppAn !== false ? "an" : "aus"}</div>
-<div class="slf-sub">${ohneTV ? "Warte auf " + e(hostName) + " – gleich dreht sich das Glücksrad …" : "Schau auf den Bildschirm der Spielleitung – gleich dreht sich das Glücksrad …"}</div>
+<div class="slf-sub">${ohneTV ? "Warte auf " + e(hostName) + " – gleich wird der Buchstabe gezogen …" : "Schau auf den Bildschirm der Spielleitung – gleich wird der Buchstabe gezogen …"}</div>
 ${me.team && TEAMS[me.team] ? `<div class="slf-h" style="color:${TEAMS[me.team].farbe};margin-top:10px">${TEAMS[me.team].icon} Du bist in ${TEAMS[me.team].name}</div>` : ""}
 <div style="margin-top:14px">${Object.keys(d.players).map(k => `<span class="slf-chip an" style="display:inline-block;margin:3px">${d.players[k].team && TEAMS[d.players[k].team] ? TEAMS[d.players[k].team].icon + " " : ""}${hIcon(d.players[k].hilfe)}${e(d.players[k].name)}</span>`).join("")}</div>
 <div class="slf-lbl">Meine Hilfe</div><div class="slf-grid3" style="grid-template-columns:repeat(4,1fr)">${HILFE_REIHE.map(h => `<div class="slf-chip ${hilfeArt(me.hilfe) === h ? "an" : ""}" onclick="SLF._hilfeOnline('${h}')">${HILFE[h].icon}<br><small>${HILFE[h].name}</small></div>`).join("")}</div>
@@ -1179,7 +1179,7 @@ ${liste.length ? liste.map(it => { const v = meine[it.id]; return `<div class="s
                 const bonusName = d.ergebnis.bonus && d.players[d.ergebnis.bonus] ? d.players[d.ergebnis.bonus].name : "";
                 return zeigeOnline(kopf + `<div class="slf-karte"><div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span>Buchstabe ${d.ergebnis.buchstabe} · du +${meinePkt}</span></div>
 ${tabelle(d.ergebnis.zeilen, d.kats, sp, d.ergebnis.pkt, summe, { bonus: d.ergebnis.bonus, bonusName })}
-${host ? `<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineWeiter()">${d.runde >= d.runden ? "🏆 Endergebnis" : "🎡 Nächste Runde"}</button>` : `<div class="slf-sub" style="margin-top:10px;text-align:center">Warte auf ${e(hostName)} …</div>`}</div>`);
+${host ? `<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineWeiter()">${d.runde >= d.runden ? "🏆 Endergebnis" : "➡️ Nächste Runde"}</button>` : `<div class="slf-sub" style="margin-top:10px;text-align:center">Warte auf ${e(hostName)} …</div>`}</div>`);
             }
             return zeigeOnline(kopf + `<div class="slf-karte" style="text-align:center"><div class="slf-sub">Runde ${d.runde}/${d.runden} · Buchstabe ${d.ergebnis.buchstabe}</div>
 <div style="font-size:2.6rem;font-weight:900;color:var(--accent);margin:6px 0">+${meinePkt}</div>
@@ -1219,7 +1219,7 @@ ${d.status !== "ende" ? `<div class="slf-sub" style="margin-top:10px">Später da
             mitte = `<div class="slf-h" style="font-size:1.8rem">🏙️ Stadt · Land · Fluss</div>
 ${lobbyBlock(d, code)}
 <div class="slf-sub" style="margin:12px 0">Dieser Bildschirm spielt nicht mit – stell ihn so hin, dass alle ihn sehen (z. B. Tablet oder Fernseher).</div>
-<button class="slf-btn" ${aktiveSpieler(d).length ? "" : "disabled"} onclick="SLF._onlineStart()">🎡 Glücksrad drehen!</button>`;
+<button class="slf-btn" ${aktiveSpieler(d).length ? "" : "disabled"} onclick="SLF._onlineStart()">🔤 Buchstabe ziehen!</button>`;
         } else if (d.status === "schreiben") {
             const schl = d.runde + d.buchstabe;
             if (O.animB !== schl) {
@@ -1250,7 +1250,7 @@ ${(d.pruefliste || []).map(it => { const stimmen = sp.filter(k => k !== it.key &
             if (O.rvRunde !== rvKey(d)) starteAufdecken(d, sp.length);
             const bonusName = d.ergebnis.bonus && d.players[d.ergebnis.bonus] ? d.players[d.ergebnis.bonus].name : "";
             mitte = `<div class="slf-kopf"><span>Runde ${d.runde}/${d.runden}</span><span>Buchstabe ${d.ergebnis.buchstabe}</span></div>${tabelle(d.ergebnis.zeilen, d.kats, sp, d.ergebnis.pkt, summe, { rv: aufdecken, bonus: aufdecken ? null : d.ergebnis.bonus, bonusName })}
-${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF._rvAlles()">⏩ Alles zeigen</button>` : `<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineWeiter()">${d.runde >= d.runden ? "🏆 Endergebnis" : "🎡 Nächste Runde"}</button>`}`;
+${aufdecken ? `<button class="slf-btn grau" style="margin-top:12px" onclick="SLF._rvAlles()">⏩ Alles zeigen</button>` : `<button class="slf-btn" style="margin-top:12px" onclick="SLF._onlineWeiter()">${d.runde >= d.runden ? "🏆 Endergebnis" : "➡️ Nächste Runde"}</button>`}`;
         } else if (d.status === "ende") {
             const titel = endTitel(d, liste);
             if (O.xpGegeben !== "leiter" + d.createdAt + d.runde) { O.xpGegeben = "leiter" + d.createdAt + d.runde; jubel(true); setTimeout(() => sprich(titel + (d.fakt ? " Wusstest du? " + d.fakt.text : "")), 700); }

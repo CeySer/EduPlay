@@ -2038,8 +2038,8 @@ ${["#e04f5f", "#f6aec7", "#a98bf0", "#5b8def", "#5fd0c4", "#ffd84d", "#e8b33f", 
         { id: "acailaden", name: "Açaí-Bowl", icon: "🥣", produkt: "a", farbe: "#9b59b6", hell: "#f3e8fa", schild: "AÇAÍ", tapete: "acaiwand", boden: "dielen", extra: [["acaimixer", 1110, 444], ["obstkorb", 1820, 610]] },
         { id: "supermarkt", name: "Supermarkt", icon: "🛒", produkt: "k", farbe: "#3b82f6", hell: "#e6f0ff", schild: "MARKT", tapete: "marktwand", boden: "ladenfliesen", extra: [["obstwaage", 1110, 444], ["supermarktregal", 1840, 560], ["kuehlregal", 2100, 560], ["einkaufswagen", 2320, 610], ["pfandautomat", 300, 560]] },
         { id: "spielzeugladen", name: "Spielzeugladen", icon: "🧸", produkt: "z", farbe: "#e8a317", hell: "#fff6d6", schild: "SPIELZEUG", tapete: "spielzeugwand", boden: "teppichboden", extra: [["spielzeugregal", 1840, 560], ["kugelbahn", 2120, 600]] },
-        { id: "spielplatz", name: "Spielplatz", icon: "🛝", produkt: "y", draussen: true, preis: 350, farbe: "#58b487", hell: "#e8f6ee", schild: "SPIELPLATZ", tapete: "himmel", boden: "wiese", extra: [["sandburgplatz", 1200, 620], ["schaukel", 820, 560], ["rutsche", 1560, 570], ["karussell", 1900, 600], ["wippe", 520, 620], ["klettergeruest", 2170, 560], ["mondsonne", 1700, 250]] },
-        { id: "wasserpark", name: "Wasserpark", icon: "💦", produkt: "w", draussen: true, preis: 500, farbe: "#38bdf8", hell: "#e0f6ff", schild: "WASSERPARK", tapete: "himmel", boden: "parkfliesen", extra: [["ringstation", 1220, 600], ["wasserrutsche", 820, 560], ["wellenbecken", 1600, 630], ["wasserpilz", 1980, 580], ["sprungturm", 2230, 560], ["spritzpistole", 520, 630], ["mondsonne", 1700, 250]] }
+        { id: "spielplatz", name: "Spielplatz", icon: "🛝", produkt: "y", draussen: true, preis: 350, farbe: "#58b487", hell: "#e8f6ee", schild: "SPIELPLATZ", tapete: "himmel", boden: "wiese", extra: [["sandburgplatz", 1200, 620], ["schaukel", 820, 560], ["rutsche", 1560, 570], ["karussell", 1900, 600], ["wippe", 520, 620], ["klettergeruest", 2170, 560]] },
+        { id: "wasserpark", name: "Wasserpark", icon: "💦", produkt: "w", draussen: true, preis: 500, farbe: "#38bdf8", hell: "#e0f6ff", schild: "WASSERPARK", tapete: "himmel", boden: "parkfliesen", extra: [["ringstation", 1220, 600], ["wasserrutsche", 820, 560], ["wellenbecken", 1600, 630], ["wasserpilz", 1980, 580], ["sprungturm", 2230, 560], ["spritzpistole", 520, 630]] }
     );
     const istDraussenOrt = (id) => LADENLISTE.some(l => l.id === id && l.draussen);
     LADENLISTE.filter(l => l.draussen).forEach(l => l.extra.push(["spielkasse", 1000, 560]));
@@ -5348,7 +5348,6 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "gluecksschwein", aktion: true, dauer: 1100, klang: "oink", gruppe: "silvester", name: "Glücksschwein", art: "gluecksschwein", kat: "deko", w: 100, h: 84, preis: 20, mass: 0.8 },
         { id: "kleeblatt", aktion: true, dauer: 1050, fx: "sterne", fxPos: [0.5, 0.3], fxVerz: 400, klang: "pling", gruppe: "silvester", name: "Glücksklee", art: "kleeblatt", kat: "deko", w: 70, h: 90, preis: 15, mass: 0.75 },
         { id: "lichtschalter", gruppe: "licht", name: "Lichtschalter (alle Lampen)", art: "lichtschalter", kat: "wand", w: 46, h: 66, preis: 15 },
-        { id: "mondsonne", tagnacht: 2, gruppe: "garten", name: "Sonne & Mond (Tag/Nacht)", art: "mondsonne", kat: "wand", w: 110, h: 110, preis: 0 },
         { id: "ladentuer", schalt: true, aktion: true, dauer: 1000, klang: "dingdong", gruppe: "laden", name: "Ladentür", art: "ladentuer", kat: "boden", w: 140, h: 290, preis: 40 },
         { id: "schaufenster", gruppe: "laden", name: "Schaufenster", art: "schaufenster", kat: "wand", w: 320, h: 210, preis: 60 },
         { id: "ladenvitrine", aktion: true, dauer: 500, oeffne: "vitrine", gruppe: "laden", name: "Vitrine", art: "ladenvitrine", kat: "boden", w: 220, h: 206, preis: 80 },
@@ -5635,7 +5634,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "kueche", name: "Küche", icon: "🍳", preis: 200, tapete: "kacheln", boden: "schach", geschenk: [["kuehlschrank", 956, 512], ["spuele", 1116, 512], ["herd", 1280, 512], ["fenster", 1620, 345], ["esstisch", 1620, 614], ["stuhl", 1515, 603], ["stuhl", 1725, 603]] },
         { id: "kinder", name: "Kinderzimmer", icon: "🧸", preis: 300, tapete: "herzen", boden: "teppichboden", geschenk: [["bett_rosa", 1100, 560], ["teddy", 1300, 600], ["fenster", 1500, 345]] },
         { id: "bad", name: "Bad", icon: "🛁", preis: 250, tapete: "fliesen_bad", boden: "fliesen_blau", geschenk: [["badewanne", 1100, 560], ["waschbecken", 1360, 520], ["ente", 1050, 470]] },
-        { id: "garten", name: "Garten", icon: "🌳", preis: 400, tapete: "himmel", boden: "wiese", geschenk: [["baum", 900, 470], ["zaun", 1250, 440], ["zaun", 1490, 440], ["blumenbeet", 1300, 600], ["mondsonne", 1700, 250]] },
+        { id: "garten", name: "Garten", icon: "🌳", preis: 400, tapete: "himmel", boden: "wiese", geschenk: [["baum", 900, 470], ["zaun", 1250, 440], ["zaun", 1490, 440], ["blumenbeet", 1300, 600]] },
         { id: "spielzimmer", name: "Spielzimmer", icon: "🎨", preis: 350, tapete: "regenbogen", boden: "teppichboden", geschenk: [["tipi", 1100, 560], ["bausteine", 1320, 610], ["fenster", 1500, 345]] },
         { id: "turnhalle", name: "Turnhalle", icon: "🏀", preis: 400, tapete: "halle", boden: "hallenboden", geschenk: [["sprossenwand", 900, 460], ["basketballkorb", 1300, 470], ["turnmatte", 1100, 620], ["sprungkasten", 660, 560], ["ballwagen", 1590, 540], ["ringe", 430, 190], ["balancierbalken", 1800, 620], ["minitrampolin", 380, 620], ["gymnastikball", 2010, 540]] },
         { id: "kletterhalle", name: "Kletterhalle", icon: "🧗", preis: 450, tapete: "beton", boden: "sportmatte", geschenk: [["kletterwand", 1000, 450], ["weichboden", 1000, 520], ["schaumwuerfel", 1350, 600], ["kletternetz", 1540, 470], ["kletterseil", 1300, 440], ["klimmzugstange", 640, 250], ["trampolin", 580, 610], ["schaumwuerfel", 1800, 620], ["ballwagen", 2060, 540]] },
@@ -5655,7 +5654,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
     const WELTEN = { m: { name: "Meine Welt", icon: "🏠", start: "wohn" }, a: { name: "Abenteuer-Welt", icon: "🏁", start: "garage" } };
     { const r = [...ABENTEUER.tempo, ...ABENTEUER.entdecken]; RAEUME.sort((a, b) => r.indexOf(a.id) - r.indexOf(b.id)); }
     const START = {
-        besitz: ["mondsonne", "sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster", "auto", "werkbank", "werkzeugwand"],
+        besitz: ["sofa_blau", "couchtisch", "stehlampe", "teppich", "fenster", "auto", "werkbank", "werkzeugwand"],
         tapeten: ["creme", "ziegel"], boeden: ["dielen", "betonboden"], raeume: ["wohn", "garage"],
         zimmer: {
             wohn: { tapete: "creme", boden: "dielen", dinge: [["fenster", 1080, 345], ["fenster", 1640, 345], ["teppich", 1210, 594], ["sofa_blau", 1210, 540], ["couchtisch", 1210, 615], ["stehlampe", 1440, 548]] },
@@ -5757,8 +5756,12 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
             d.v = 3;
         }
         d.vitrinen = d.vitrinen || {};
-        if (!d.besitz.includes("mondsonne")) d.besitz.push("mondsonne");
-        if (!d.msGeschenkt) { d.msGeschenkt = 1; const g = d.zimmer.garten; if (g && d.raeume.includes("garten") && !g.dinge.some(o => o.id === "mondsonne")) g.dinge.push({ u: 900000 + Math.floor(Math.random() * 99999), id: "mondsonne", x: 1700, y: 250, f: 0 }); }
+        {   // „Sonne & Mond“ ist raus (1.1.2027): Wetter und Tageszeit stehen oben in der Leiste
+            const ms = (o) => ((o && o.id) || o) === "mondsonne";
+            for (const z of Object.values(d.zimmer || {})) if (z && Array.isArray(z.dinge) && z.dinge.some(ms)) { z.dinge = z.dinge.filter(o => !ms(o)); z.tz = 0; }
+            if (Array.isArray(d.korb)) d.korb = d.korb.filter(o => !ms(o));
+            d.besitz = d.besitz.filter(o => !ms(o));
+        }
         // Schmink-Studio gibt es nicht mehr (30.12.2026): Raum weg, Coins zurück
         if (d.raeume.includes("schminkstudio")) { d.raeume = d.raeume.filter(r => r !== "schminkstudio"); setTimeout(() => { try { zahle(-400); speichern(); const c = $("mh-coins"); if (c) c.textContent = coins().toLocaleString("de-DE"); toastZeigen("Das Schmink-Studio ist zu." + (window.GRATIS ? "" : " Du bekommst 400 🪙 zurück!")); } catch (x) { } }, 1500); }
         delete d.zimmer.schminkstudio; if (d.vitrinen) delete d.vitrinen.schminkstudio;
@@ -6375,7 +6378,6 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .ms-wind{animation:mh-windAnim 1.4s ease-in-out infinite}
 #view-haus .ms-wolke,#view-haus .ms-grau,#view-haus .ms-dunkel{animation:mh-wolkeMsAnim 5s ease-in-out infinite alternate}
 @keyframes mh-wolkeMsAnim{to{transform:translateX(8px)}}
-#view-haus .hat-ms .dx-sonne{display:none!important}
 #view-haus .mh-modus{display:flex;gap:6px;margin-bottom:6px}
 #view-haus .mh-modus button{flex:1;border:2.5px solid var(--mh-k);border-radius:999px;background:#fff;color:var(--mh-k);font-weight:900;font-size:.82rem;padding:6px 8px;cursor:pointer;font-family:inherit}
 #view-haus .mh-modus button.an{background:#ffcf3f;box-shadow:0 2px 0 var(--mh-k)}
@@ -6966,7 +6968,6 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         const zk = !vorschau && $("mh-zeitknopf"); if (zk) zk.textContent = ZEIT_ICON[zeit];
         b.className = (vorschau ? "mh-vorschau " : "") + "mh-buehne" + (tz || zeit === "nacht" ? " nacht" : "") + (tz === 2 ? " zu" : "") + (!tz && (zeit === "morgen" || zeit === "abend") ? " t-" + zeit : "") + " w-" + wetterJetzt() + (ladenHier ? " laden" : "");
         if (ladenHier) b.style.setProperty("--lf", aktLaden().farbe);
-        if (z.dinge.some(o => o.id === "mondsonne")) b.classList.add("hat-ms");
         const SZ = window.MHSzenen, rr = SZ && SZ.hat(raum) && RAEUME.find(r => r.id === raum), szW = rr && rr.tapete === z.tapete, szB = rr && rr.boden === z.boden;
         if (szW || szB) szenenCss(); if (szW) b.classList.add("mit-szene", "sz-" + raum);
         if (!vorschau && $("mh-paketknopf")) $("mh-paketknopf").style.display = weltVon(raum) === "a" ? "" : "none";

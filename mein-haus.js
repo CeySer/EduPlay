@@ -2980,7 +2980,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
 
     // ---------- In die Hand nehmen ----------
     const NICHT_HALTEN = ["toaster", "kaffee", "kaffeemaschine", "mikrowelle", "wasserkocher", "kasse", "ladenkasse", "spielkasse", "spielkonsole", "dvdplayer", "zimmerbrunnen", "nageltrockner", "gymnastikball", "kuerbis", "mixer", "waffeleisen", "reiskocher", "spiegelbuste", "brotkasten", "obstwaage", "saftpresse", "acaimixer", "xylophon", "plattenspieler"];
-    function haltbar(o) { const k = o && KAT[o.id]; return !!(k && k.hand) || !!(k && k.kat === "deko" && !k.figur && !(TIERE[k.id] && k.w > 150) && !NICHT_HALTEN.includes(k.art) && !NICHT_HALTEN.includes(k.id) && (TIERE[k.id] || Math.max(k.w, k.h) * tiefe(o) <= 98)); }
+    function haltbar(o) { const k = o && KAT[o.id]; return !!(k && k.hand) || !!(k && k.kat === "deko" && !k.figur && !(TIERE[k.id] && k.w > 150) && !NICHT_HALTEN.includes(k.art) && !NICHT_HALTEN.includes(k.id) && (TIERE[k.id] || Math.max(k.w, k.h) * tiefe(o) / (k.groesser || 1) <= 98)); }
     function figurUnter(o, p) {
         let best = null, bd = 1e9;
         zimmer().dinge.forEach(f => {
@@ -2994,7 +2994,7 @@ ${[66, 114].map(y => `<rect x="24" y="${y}" width="122" height="4" fill="${HOLZL
     }
     function handBild(o) {
         const it = o.hand, k = it && KAT[it.id]; if (!k) return null;
-        const hh = k.h + (k.oben || 0), f = k.halt ? k.halt / Math.max(k.w, hh) : Math.min(tiefe(it) / tiefe(o), (BEHAELTER[k.art] ? 54 : 84) / Math.max(k.w, hh));
+        const hh = k.h + (k.oben || 0), f = k.halt ? k.halt / Math.max(k.w, hh) : Math.min(tiefe(it) / (k.groesser || 1) / tiefe(o), (BEHAELTER[k.art] ? 54 : 84) / Math.max(k.w, hh));
         return { svg: svgVon(k, `width="${k.w}" height="${hh}"`, it.c, it), w: k.w * f, h: hh * f, vb: `0 ${k.halt ? -(k.oben || 0) : 0} ${k.w} ${hh}`, dx: k.dx || 0, dy: k.dy || 0 };
     }
     function nimmInHand(f, o) {
@@ -5528,6 +5528,12 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
         { id: "spielkasse", neu: true, aktion: true, oeffne: "kasse", dauer: 1450, fx: "muenzen", fxPos: [0.5, 0.6], fxVerz: 450, klang: "kasse", gruppe: "spiel", name: "Spiel-Kasse (Wechselgeld)", art: "ladenkasse", kat: "deko", w: 120, h: 88, preis: 30 });
     const KAT = Object.fromEntries(KATALOG.map(k => [k.id, k]));
     Object.entries(NEU.MASS || {}).forEach(([id, m]) => { if (KAT[id]) { KAT[id].w = m[0]; KAT[id].h = m[1]; } });
+    // Kleine Sachen größer zeigen: je kleiner, desto mehr. Becher und Gläser bleiben, sonst passen sie nicht unter den Hahn; Küchenschränke bleiben, sonst stehen sie ungleich hoch
+    for (const k of KATALOG) {
+        if (k.figur || BEHAELTER[k.art] || (k.kat === "boden" && k.gruppe === "kueche")) continue;
+        const ziel = k.kat === "deko" ? 115 : k.kat === "boden" ? 160 : k.kat === "wand" ? 110 : 0, g = Math.max(k.w, k.h) * (k.mass || 1);
+        if (g < ziel) { k.groesser = Math.min(1.6, Math.sqrt(ziel / g)); k.mass = (k.mass || 1) * k.groesser; }
+    }
     const GRUPPEN = [["moebel", "🛋️ Möbel"], ["betten", "🛏️ Betten"], ["tische", "🪑 Tische & TV-Möbel"], ["licht", "💡 Licht & LED"], ["technik", "🎮 Technik"], ["fenster", "🪟 Fenster"], ["kueche", "🍳 Küche"], ["spiel", "🧸 Spielsachen"], ["bad", "🛁 Bad"], ["spass", "🎪 Spaß & Automaten"], ["laden", "🏪 Laden-Einrichtung"], ["l_d", "🍩 Donut-Sachen"], ["l_t", "🎂 Torten-Sachen"], ["l_e", "🍦 Eis-Sachen"], ["l_p", "🍕 Pizza-Sachen"], ["l_b", "🧋 Bubble-Tea-Sachen"], ["l_g", "🍔 Burger-Sachen"], ["l_s", "💐 Blumen-Sachen"], ["l_n", "💅 Nagel-Sachen"], ["l_a", "🥣 Açaí-Sachen"], ["l_k", "🛒 Supermarkt-Sachen"], ["l_z", "🧸 Spielzeug-Sachen"], ["l_y", "🛝 Spielplatz"], ["l_w", "💦 Wasserpark"], ["l_u", "🍣 Sushi-Sachen"], ["l_f", "💇 Friseur-Sachen"], ["l_j", "⚽ Sportladen-Sachen"], ["l_q", "🏋️ Fitness-Sachen"], ["halloween", "🎃 Halloween"], ["silvester", "🎆 Silvester"], ["weihnachten", "🎄 Weihnachten"], ["garten", "🌳 Garten"], ["tiere", "🐾 Tiere"], ["sport", "🏀 Sport, Fitness & Klettern"], ["garage", "🔧 Garage"], ["wasser", "🏊 Schwimmbad"], ["musik", "🎵 Musik"], ["weltraum", "🚀 Weltraum"], ["schloss", "🏰 Schloss"], ["praxis", "🩺 Tierarzt"], ["baecker", "🥐 Bäckerei"], ["wand", "🖼️ Für die Wand"], ["deko", "🪴 Deko"]];
     GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "garten"), 0, ["winter", "❄️ Winter"]);
     GRUPPEN.splice(GRUPPEN.findIndex(g => g[0] === "winter"), 0, ["ramadan", "🌙 Ramadan"]);
@@ -5949,7 +5955,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .mh-aus{display:none}
 #view-haus .mh-obj.aus .mh-aus{display:inline}
 #view-haus .mh-obj.aus .mh-an{display:none}
-#view-haus .mh-obj.aus *{animation-play-state:paused!important}
+#view-haus .mh-obj.aus svg *{animation-play-state:paused!important}
 #view-haus .mh-strahl{animation:mh-strahlAnim .35s linear infinite}
 @keyframes mh-strahlAnim{50%{opacity:.6}}
 #view-haus .mh-funkeln{animation:mh-funkelnAnim 1.6s ease-in-out infinite}

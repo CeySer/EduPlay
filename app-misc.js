@@ -189,6 +189,14 @@
             }
         }
 
+        // Logo oben: immer ins Hauptmenü (laufender Test fragt vorher nach)
+        function logoMenue() {
+            const v = getCurrentView();
+            if (v === 'menu') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+            if (v === 'quiz' && typeof testMode !== 'undefined' && testMode) { leaveQuiz('menu'); return; }
+            handleFabClick();
+        }
+
         // Hilft, die aktuelle View zu erkennen
         function getCurrentView() {
             const views = document.querySelectorAll('.view');

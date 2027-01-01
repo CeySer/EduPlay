@@ -127,9 +127,9 @@ HEADER FÜR FAMILY HUB
 HEADER FÜR HAUPTMENÜ (UND ANDERE VIEWS)
 ========================================================== -->
         <header id="header-menu" class="app-header hidden">
-            <div class="title-area">
-                <span class="logo" onclick="LOKAL.aktiv ? switchView('family-hub') : logoutParent()" style="cursor: pointer;"
-                    title="Startseite">EduPlay</span> <span class="version">v2.39</span>
+            <div class="title-area" role="button" tabindex="0" onclick="logoMenue()" onkeydown="if(event.key==='Enter')logoMenue()" style="cursor: pointer;"
+                title="Zum Hauptmenü">
+                <span class="logo">EduPlay</span> <span class="version">v2.39</span>
             </div>
             <div class="header-actions">
                 <button onclick="openDrawer()" title="Menü" aria-label="Menü öffnen">
@@ -2827,7 +2827,7 @@ VIEW: QUIZ SETUP
     <script src="slf-woerter.js?v=2"></script>
     <script src="slf-tipps.js?v=1"></script>
     <script src="stadtlandfluss.js?v=31"></script>
-    <script src="app-misc.js?v=8.11"></script>
+    <script src="app-misc.js?v=8.12"></script>
     <script src="kopfrechnen.js?v=13"></script>
     <script src="schriftlich.js?v=12"></script>
     <script src="rechenraetsel.js?v=23"></script>
@@ -2867,7 +2867,7 @@ VIEW: QUIZ SETUP
     <script src="duell-runden.js?v=1"></script>
     <script src="gluecksrad.js?v=5"></script>
     <script src="spiel-wechsel.js?v=2"></script>
-    <script src="eltern-bereich.js?v=31"></script>
+    <script src="eltern-bereich.js?v=34"></script>
     <script src="wissen-aufgabe.js?v=1"></script>
     <script src="startseite.js?v=4"></script>
     <script src="konto-loeschen.js?v=8.9"></script>

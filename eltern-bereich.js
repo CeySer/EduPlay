@@ -20,7 +20,7 @@
 
     const EB = {
         tab: 'uebersicht', kind: null, live: null, liveUnsub: null, eigenUnsub: null,
-        renderTimer: null, filterAuf: 'alle', filterKind: 'alle', filterArt: 'alle',
+        renderTimer: null, filterKind: 'alle', filterArt: 'alle',
         wiz: null, altFormular: null, stand: {}, duellGeloggt: {}
     };
     window.__EB = EB;
@@ -253,9 +253,17 @@
         return r;
     }
 
+    // Von den Eltern aus der Liste genommen (Feld aufgabenWeg: {schlüssel: Zeit}). Als Map, damit ein
+    // älterer Stand auf dem Gerät des Kindes nichts zurückholt.
+    const wegKey = (typ, x) => typ + '_' + String(x).replace(/[^a-zA-Z0-9]/g, '');
+    function ueberall(k, fn) {
+        const o = new Set([ALL_PROFILES[k], EB.live && EB.live[k], activePlayerKey === k ? currentPlayer : null]);
+        o.forEach(x => { if (x) fn(x); });
+    }
+
     // Alle Aufgaben eines Kindes: gespeicherte + noch offene Altzuweisungen ohne Eintrag.
     function aufgabenVon(k, p) {
-        const liste = [];
+        const liste = [], weg = p.aufgabenWeg || {};
         const auf = p.aufgaben || {};
         Object.keys(auf).forEach(id => { if (auf[id]) liste.push(Object.assign({ id, kind: k }, auf[id])); });
         const hatTest = liste.some(a => a.typ === 'test' && p.pendingTest && a.ref === p.pendingTest.createdAt);
@@ -285,20 +293,20 @@
             liste.push({ id: 'alt-kr-' + x.id, kind: k, typ: 'kopf', alt: true, srId: x.id, titel: 'Kopfrechnen: ' + (x.title || x.id),
                 erstellt: Date.parse(x.createdAt) || 0, faellig: x.faellig || '', srErledigt: x.erledigt || 0, srRunden: x.runden || 1 });
         });
-        (p.kopfNotices || []).slice(0, 5).forEach((n, i) => {
-            liste.push({ id: 'alt-krn-' + i, kind: k, typ: 'kopf', alt: true, fertig: true, srNr: i, titel: 'Kopfrechnen: ' + n.title, erstellt: n.at || 0, sterne: 0 });
+        (p.kopfNotices || []).filter(n => n && !weg[wegKey('kopf', n.at || n.title)]).slice(0, 5).forEach((n, i) => {
+            liste.push({ id: 'alt-krn-' + i, kind: k, typ: 'kopf', alt: true, fertig: true, wegId: n.at || n.title, titel: 'Kopfrechnen: ' + n.title, erstellt: n.at || 0, sterne: 0 });
         });
-        (p.rrNotices || []).slice(0, 5).forEach((n, i) => {
-            liste.push({ id: 'alt-rrn-' + i, kind: k, typ: 'raetsel', alt: true, fertig: true, srNr: i, titel: 'Rätsel: ' + n.title + (n.ges ? ' · ' + n.gel + ' von ' + n.ges + ' gelöst' : ''), erstellt: n.at || 0, sterne: n.sterne || 0 });
+        (p.rrNotices || []).filter(n => n && !weg[wegKey('raetsel', n.at || n.title)]).slice(0, 5).forEach((n, i) => {
+            liste.push({ id: 'alt-rrn-' + i, kind: k, typ: 'raetsel', alt: true, fertig: true, wegId: n.at || n.title, titel: 'Rätsel: ' + n.title + (n.ges ? ' · ' + n.gel + ' von ' + n.ges + ' gelöst' : ''), erstellt: n.at || 0, sterne: n.sterne || 0 });
         });
-        (p.srNotices || []).slice(0, 5).forEach((n, i) => {
-            liste.push({ id: 'alt-srn-' + i, kind: k, typ: 'schriftlich', alt: true, fertig: true, srNr: i, titel: 'Schriftlich: ' + n.title + (n.ges ? ' · ' + n.gel + ' von ' + n.ges + ' gelöst' : ''), erstellt: n.at || 0, sterne: n.sterne || 0 });
+        (p.srNotices || []).filter(n => n && !weg[wegKey('schriftlich', n.at || n.title)]).slice(0, 5).forEach((n, i) => {
+            liste.push({ id: 'alt-srn-' + i, kind: k, typ: 'schriftlich', alt: true, fertig: true, wegId: n.at || n.title, titel: 'Schriftlich: ' + n.title + (n.ges ? ' · ' + n.gel + ' von ' + n.ges + ' gelöst' : ''), erstellt: n.at || 0, sterne: n.sterne || 0 });
         });
         const g = p.studyGoal;
-        if (g && g.minutes && (!g.day || g.day === tag())
+        if (g && g.minutes && (!g.day || g.day === tag()) && !weg[wegKey('zeit', g.createdAt)]
             && !liste.some(a => a.typ === 'zeit' && a.tag === (g.day || tag()))) {
             liste.push({ id: 'alt-zeit', kind: k, typ: 'zeit', alt: true, minuten: g.minutes, bereich: g.activity || 'any',
-                tag: g.day || tag(), titel: g.minutes + ' Min. ' + (BEREICH[g.activity] || 'Lernen'), erstellt: Date.parse(g.createdAt) || 0, notiz: g.note || '' });
+                tag: g.day || tag(), titel: g.minutes + ' Min. ' + (BEREICH[g.activity] || 'Lernen'), erstellt: Date.parse(g.createdAt) || 0, notiz: g.note || '', wegId: g.createdAt });
         }
         liste.forEach(a => { a.st = aufgabeStatus(a, p); });
         return liste;
@@ -646,6 +654,19 @@
 #eb-root .eb-tl{border-left:2px solid rgba(255,255,255,.1);margin-left:8px;padding-left:14px}
 #eb-root .eb-it{position:relative;margin:0 0 14px}#eb-root .eb-it:before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:#6366f1}
 #eb-root .eb-it.eb-k-spiel:before,#eb-root .eb-it.eb-k-belohnung:before{background:#f59e0b}#eb-root .eb-it.eb-k-test:before{background:#22c55e}#eb-root .eb-it.eb-k-aufgabe:before{background:#10b981}
+#eb-root .eb-ak{padding:4px 14px}#eb-root .eb-ak button{font-family:inherit;color:inherit;cursor:pointer}#eb-root .eb-ak em{font-style:normal;color:#9aa0c3;flex-shrink:0}
+#eb-root .eb-akk{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:10px 0;text-align:left;font-size:17px;min-height:60px}#eb-root .eb-akk b{flex:1;min-width:0;overflow-wrap:anywhere}
+html #eb-root#eb-root .eb-akc .eb-c-red{background:#b91c1c!important;color:#fff!important}html #eb-root#eb-root .eb-akc .eb-c-grn{background:#15803d!important;color:#fff!important}html #eb-root#eb-root .eb-akc .eb-c-ind{background:#4f46e5!important;color:#fff!important}
+#eb-root .eb-akc{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;flex-shrink:1}#eb-root .eb-akc .eb-chip{margin:0;white-space:nowrap}
+#eb-root .eb-az{border-top:1px solid rgba(255,255,255,.1)}#eb-root .eb-azk{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;padding:11px 0;text-align:left;font-weight:800;font-size:15px;min-height:52px}
+#eb-root .eb-azk i{font-style:normal;font-size:20px;width:24px;text-align:center;flex-shrink:0}#eb-root .eb-azk span{flex:1;min-width:0;overflow-wrap:anywhere}#eb-root .eb-azk small{display:block;font-weight:600;font-size:13px;color:#b8bfe6;margin-top:1px}
+#eb-root .eb-rot .eb-azk small{color:#fca5a5}#eb-root .eb-fertig .eb-azk{font-weight:700}#eb-root .eb-az .eb-bar{height:5px;margin:-3px 0 10px 35px}
+#eb-root .eb-azb{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px}#eb-root .eb-az .eb-azb{padding-left:35px}#eb-root .eb-azb .eb-mini{font-size:13px;padding:10px 12px}
+#eb-root .eb-plus{width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.1);padding:13px 0;font-weight:800;font-size:14px;color:#c7d2fe!important;text-align:left}
+#eb-root .eb-fk{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.1);padding:13px 0;font-weight:800;font-size:14px;color:#b8bfe6}
+#eb-modal .eb-wg{font-size:13px;font-weight:800;color:#b8bfe6;margin:16px 2px 7px}#eb-modal .eb-wr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#eb-modal .eb-wr button{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.06);color:#eef0ff;font:inherit;font-weight:800;font-size:14px;line-height:1.2;padding:12px 11px;min-height:56px;text-align:left;cursor:pointer}
+#eb-modal .eb-wr i{font-style:normal;font-size:22px;flex-shrink:0}#eb-modal .eb-wr span{min-width:0;overflow-wrap:break-word}
 #eb-root .eb-days{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
 #eb-root .eb-days div{flex:1;text-align:center;font-size:11px;color:#9aa0c3;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 #eb-root .eb-days i{display:block;border-radius:6px 6px 2px 2px;background:linear-gradient(#8b5cf6,#6366f1);margin-bottom:4px;min-height:2px}
@@ -796,33 +817,6 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         return out;
     }
 
-    function aufgabeKarte(a, mitName) {
-        const d = daten(); const p = d[a.kind] || {};
-        const [txt, cls] = STATUS[a.st.code] || STATUS.offen;
-        const offen = a.st.code !== 'erledigt' && a.st.code !== 'weg';
-        let zeile2 = [];
-        if (mitName) zeile2.push(h(p.name || ''));
-        if (a.st.code === 'erledigt') {
-            if (a.st.fertigAm) zeile2.push('erledigt ' + tagName(a.st.fertigAm).replace(/^(Heute|Gestern)$/, m => m.toLowerCase()) + ' ' + uhrzeit(a.st.fertigAm));
-            if (a.st.dauer) zeile2.push(minuten(a.st.dauer));
-            if (a.typ === 'zeit' && a.st.ergebnis) zeile2.push(a.st.ergebnis + ' gelernt');
-        } else {
-            if (a.typ === 'zeit') zeile2.push(a.tag === tag() ? 'heute' : datumKurz(a.tag));
-            else if (a.faellig) zeile2.push('bis ' + datumKurz(a.faellig));
-            if (a.st.ergebnis && a.typ !== 'test') zeile2.push(a.st.ergebnis);
-        }
-        if (a.coins > 0 && !window.GRATIS) zeile2.push(a.st.code === 'erledigt' ? '🪙 ' + a.coins + ' Coins bekommen' : '🪙 +' + a.coins + ' Coins');
-        const chip = a.st.code === 'erledigt' && a.st.ergebnis && a.typ !== 'zeit' ? '✓ ' + a.st.ergebnis : txt;
-        return `<div class="eb-card" style="${a.st.code === 'ueberfaellig' ? 'border-color:rgba(239,68,68,.35)' : ''}">
-            <div class="eb-row"><b class="eb-sp">${TYP_ICON[a.typ] || '📌'} ${h(a.titel)}</b><span class="eb-chip ${cls}" style="margin-top:0">${h(chip)}</span></div>
-            <div class="eb-sub" style="margin-top:3px">${zeile2.join(' · ')}</div>
-            ${offen && a.st.fort > 0 && a.st.fort < 1 ? `<div class="eb-bar" style="margin-top:8px"><i style="width:${Math.round(a.st.fort * 100)}%"></i></div>` : ''}
-            <div class="eb-row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
-                ${offen ? `<button class="eb-mini" onclick="ebErinnern('${js(a.kind)}','${js(a.id)}')">📤 Erinnern</button>` : ''}
-                <button class="eb-mini" onclick="ebEntfernen('${js(a.kind)}','${js(a.id)}')">${offen ? '↩️ Zurücknehmen' : '🗑 Aus Liste'}</button>
-            </div></div>`;
-    }
-
     function verlaufEintrag(e, name) {
         const icon = { lernen: '📘', test: '📝', lektion: '📚', spiel: '🎮', belohnung: '🎁', aufgabe: '✅' }[e.k] || '•';
         return `<div class="eb-it eb-k-${h(e.k)}"><b>${icon} ${name ? h(name) + ' · ' : ''}${h(e.ti)}</b><div class="eb-sub">${uhrzeit(e.t)}${e.d ? ' · ' + h(e.d) : ''}</div></div>`;
@@ -880,7 +874,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             return (r[a.st.code] - r[b.st.code]) || ((b.st.fertigAm || b.erstellt || 0) - (a.st.fertigAm || a.erstellt || 0));
         });
         html += `<div class="eb-h2">Aufgaben</div>`;
-        html += auf.length ? auf.slice(0, 6).map(a => aufgabeKarte(a, false)).join('') : `<div class="eb-card eb-sub">Keine Aufgaben. Über „＋ Aufgabe“ kannst du eine vergeben.</div>`;
+        html += auf.length ? `<div class="eb-card eb-ak">` + auf.slice(0, 6).map(aufgabeZeile).join('') + `</div>` : `<div class="eb-card eb-sub">Keine Aufgaben. Über „＋ Aufgabe“ kannst du eine vergeben.</div>`;
         if (auf.length > 6) html += `<button class="eb-btn eb-sek" onclick="ebAufgabenFuer('${js(k)}')">Alle ${auf.length} Aufgaben</button>`;
 
         // Letzte Aktivität
@@ -900,24 +894,51 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         return html;
     }
 
-    function renderAufgaben() {
-        const alle = alleAufgaben().filter(a => EB.filterKind === 'alle' || a.kind === EB.filterKind);
-        const zahl = c => alle.filter(a => a.st.code === c).length;
-        const f = EB.filterAuf;
-        const d = daten();
-        let html = `<div class="eb-row" style="margin-top:6px"><div class="eb-sp"><h1>Aufgaben</h1><div class="eb-sub">Alles, was du vergeben hast – mit Status</div></div></div>
-            <button class="eb-btn eb-amb" style="margin-top:12px;font-size:17px;padding:15px 14px;box-shadow:0 6px 18px rgba(245,158,11,.35)" onclick="ebWizard()">＋ Neue Aufgabe zuteilen</button>`;
-        html += `<div class="eb-seg" style="margin-top:12px">` + [['alle', 'Alle ' + alle.filter(a => a.st.code !== 'weg').length], ['offen', 'Offen ' + zahl('offen')], ['begonnen', 'Begonnen ' + zahl('begonnen')], ['ueberfaellig', 'Überfällig ' + zahl('ueberfaellig')], ['erledigt', 'Erledigt ' + zahl('erledigt')]]
-            .map(x => `<button class="${f === x[0] ? 'eb-on' : ''}" onclick="ebFilter('auf','${x[0]}')">${x[1]}</button>`).join('') + `</div>`;
-        const ks = kinder();
-        if (ks.length > 1) {
-            html += `<div class="eb-seg">` + [['alle', 'Alle Kinder']].concat(ks.map(k => [k, d[k].name]))
-                .map(x => `<button class="${EB.filterKind === x[0] ? 'eb-on' : ''}" onclick="ebFilter('kind','${js(x[0])}')">${h(x[1])}</button>`).join('') + `</div>`;
+    // Eine kurze Zeile je Aufgabe; Antippen öffnet die Knöpfe
+    function aufgabeZeile(a) {
+        const key = a.kind + '|' + a.id, auf = EB.aufAktiv === key, fertig = a.st.code === 'erledigt', rot = a.st.code === 'ueberfaellig';
+        let u = [];
+        if (fertig) {
+            const am = a.st.fertigAm || a.erstellt;
+            if (am) u.push(tagName(am)); if (a.st.ergebnis) u.push(a.st.ergebnis); if (a.st.dauer) u.push(minuten(a.st.dauer));
+        } else {
+            if (a.st.ergebnis && a.typ !== 'test') u.push(a.st.ergebnis);
+            if (rot) u.push('war bis ' + datumKurz(a.faellig || a.tag)); else if (a.typ === 'zeit') u.push(a.tag === tag() ? 'heute' : datumKurz(a.tag)); else if (a.faellig) u.push(a.faellig === tag() ? 'bis heute' : 'bis ' + datumKurz(a.faellig));
         }
-        const liste = alle.filter(a => f === 'alle' ? a.st.code !== 'weg' : a.st.code === f);
-        html += liste.length ? liste.map(a => aufgabeKarte(a, true)).join('') : `<div class="eb-card eb-sub">Hier ist gerade nichts.</div>`;
-        return html;
+        if (a.coins > 0 && !window.GRATIS) u.push('🪙 ' + a.coins);
+        const r = `'${js(a.kind)}','${js(a.id)}'`;
+        return `<div class="eb-az ${rot ? 'eb-rot' : ''} ${fertig ? 'eb-fertig' : ''}"><button type="button" class="eb-azk" aria-expanded="${auf}" onclick="ebAufZeile(${r})"><i>${fertig ? '✅' : TYP_ICON[a.typ] || '📌'}</i><span>${h(a.titel)}<small>${rot ? '⚠️ überfällig · ' : ''}${h(u.join(' · ') || 'noch nicht angefangen')}</small></span><em>${auf ? '▴' : '▾'}</em></button>
+            ${!fertig && a.st.fort > 0 && a.st.fort < 1 ? `<div class="eb-bar"><i style="width:${Math.round(a.st.fort * 100)}%"></i></div>` : ''}
+            ${auf ? `<div class="eb-azb">${fertig ? '' : `<button class="eb-mini" onclick="ebErinnern(${r})">📤 Erinnern</button>`}<button class="eb-mini" onclick="ebEntfernen(${r})">🗑 Entfernen</button></div>` : ''}</div>`;
     }
+    const WOCHE = 7 * 864e5;
+    const frischFertig = a => a.st.code === 'erledigt' && Date.now() - (a.st.fertigAm || a.erstellt || Date.now()) < WOCHE;
+    function renderAufgaben() {
+        const d = daten(), alle = alleAufgaben(), ks = kinder(), Z = EB.aufZu || (EB.aufZu = {});
+        const teile = ks.map(k => {
+            const m = alle.filter(a => a.kind === k), offen = m.filter(a => a.st.code !== 'erledigt' && a.st.code !== 'weg');
+            return { k, offen, rot: offen.filter(a => a.st.code === 'ueberfaellig').length, fertig: m.filter(frischFertig) };
+        }).sort((x, y) => (y.rot > 0) - (x.rot > 0) || (y.offen.length > 0) - (x.offen.length > 0));
+        return `<div style="margin-top:6px"><h1>Aufgaben</h1></div>
+            <button class="eb-btn eb-amb" style="margin-top:10px;font-size:17px;padding:15px 14px" onclick="ebWizard()">＋ Neue Aufgabe</button>` + teile.map(t => {
+            const auf = Z[t.k] !== undefined ? Z[t.k] : t.offen.length > 0, fa = (EB.fertigAuf || {})[t.k], n = t.offen.length - t.rot;
+            const chips = (t.rot ? `<span class="eb-chip eb-c-red">${t.rot} überfällig</span>` : '') + (n ? `<span class="eb-chip eb-c-ind">${n} offen</span>` : '') + (!t.offen.length ? (t.fertig.length ? '<span class="eb-chip eb-c-grn">alles erledigt</span>' : '<span class="eb-chip">keine Aufgaben</span>') : '');
+            return `<div class="eb-card eb-ak"><button type="button" class="eb-akk" aria-expanded="${auf}" onclick="ebAufKind('${js(t.k)}',${!auf})">${ava(t.k, d[t.k])}<b>${h(d[t.k].name)}</b><span class="eb-akc">${chips}</span><em>${auf ? '▴' : '▾'}</em></button>` + (!auf ? '' :
+                t.offen.map(aufgabeZeile).join('') + (t.offen.length ? '' : `<div class="eb-sub" style="padding:10px 2px 4px">Gerade nichts offen.</div>`) +
+                `<button type="button" class="eb-plus" onclick="ebWizard(null,'${js(t.k)}')">＋ Aufgabe für ${h(d[t.k].name)}</button>` +
+                (t.fertig.length ? `<button type="button" class="eb-fk" aria-expanded="${!!fa}" onclick="ebAufFertig('${js(t.k)}')"><span>Erledigt (${t.fertig.length})</span><em>${fa ? '▴' : '▾'}</em></button>` +
+                    (fa ? t.fertig.map(aufgabeZeile).join('') + `<div class="eb-azb"><button class="eb-mini" onclick="ebFertigeWeg('${js(t.k)}')">🗑 Alle erledigten entfernen</button></div><div class="eb-sub" style="padding:0 2px 4px">Verschwinden nach 7 Tagen von selbst.</div>` : '') : '')) + `</div>`;
+        }).join('');
+    }
+    window.ebAufKind = (k, auf) => { (EB.aufZu || (EB.aufZu = {}))[k] = auf; render(); };
+    window.ebAufFertig = k => { const f = EB.fertigAuf || (EB.fertigAuf = {}); f[k] = !f[k]; render(); };
+    window.ebAufZeile = (k, id) => { const x = k + '|' + id; EB.aufAktiv = EB.aufAktiv === x ? null : x; render(); };
+    window.ebFertigeWeg = async k => {
+        const l = aufgabenVon(k, daten()[k] || {}).filter(a => a.st.code === 'erledigt' || a.st.code === 'weg'); if (!l.length) return;
+        const ok = typeof appConfirm === 'function' ? await appConfirm('Alle erledigten Aufgaben aus der Liste nehmen? Ergebnisse und Statistik bleiben erhalten.', { titel: 'Aufräumen', icon: '🗑', okText: 'Entfernen', abbrechenText: 'Behalten' }) : confirm('Entfernen?');
+        if (!ok) return;
+        for (const a of l) await ebEntfernen(k, a.id, a);
+    };
 
     function renderLive() {
         return `<div style="margin-top:6px"><h1>Live</h1><div class="eb-sub">Wer gerade lernt, offene Aufgaben und Meldungen</div></div><div id="lz-live-tab" style="margin-top:12px"><div class="eb-card eb-sub">Lädt …</div></div>`;
@@ -985,16 +1006,10 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
     }
 
     // ---------- Assistent „Neue Aufgabe“ ----------
-    const WIZ_TYPEN = [
-        ['liste', '📝', 'Eigene Liste', 'Vokabeln oder Diktat-Wörter selbst eintragen'],
-        ['wissen', '🧠', 'Wissens-Quiz', 'Dinos, Weltraum, Länder oder Schulfächer'],
-        ['raetsel', '🧩', 'Rätsel', 'Mathe, Deutsch oder Englisch (Kl. 1–10)'],
-        ['zeit', '⏱', 'Lernzeit', 'z. B. 20 Min. Vokabeln heute'],
-        ['test', '📝', 'Test', 'Themen wählen, Zeitlimit'],
-        ['lern', '🎓', 'Kurse', 'ganzer Kurs oder einzelne Lektionen daraus'],
-        ['schwaeche', '🎯', 'Schwächen üben', 'Test aus den schwächsten Themen'],
-        ['schriftlich', '✏️', 'Schriftlich rechnen', 'Plus, Minus, Mal, Geteilt untereinander'],
-        ['kopf', '🧮', 'Kopfrechnen', 'Stufe, 1×1-Reihe, Blitz- oder Übungsrunde']
+    const WIZ_GRUPPEN = [
+        ['Lernen', [['lern', '🎓', 'Kurse'], ['liste', '📝', 'Eigene Liste'], ['zeit', '⏱', 'Lernzeit']]],
+        ['Üben', [['kopf', '🧮', 'Kopfrechnen'], ['schriftlich', '✏️', 'Schriftlich rechnen'], ['raetsel', '🧩', 'Rätsel'], ['schwaeche', '🎯', 'Schwächen üben']]],
+        ['Abfragen', [['wissen', '🧠', 'Wissens-Quiz'], ['test', '📋', 'Test']]]
     ];
     const RR_FACH = [['mathe', '🔢 Mathe'], ['de', '📖 Deutsch'], ['en', '🇬🇧 Englisch']];
     const istMulti = t => t === 'zeit' || t === 'schwaeche' || t === 'schriftlich' || t === 'raetsel' || t === 'liste' || t === 'wissen';
@@ -1006,6 +1021,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         if (typ === 'lektion' || typ === 'kurs') typ = 'lern';
         const ks = kinder();
         EB.wiz = { schritt: typ ? 2 : 1, typ: typ || null, kinder: kind ? [kind] : (ks.length === 1 ? [ks[0]] : []), coins: window.GRATIS ? 0 : 20, minuten: 20, bereich: 'any', notiz: '', faellig: '', kat: {}, srArt: ['plus'], rrTyp: [], rrK: null, srK: null, srRunden: 1, wKat: [], wZiel: 10, lLek: [], lKurs: [], lK: null, lFach: null, lAuf: null, lTeilen: false };
+        EB.wiz.fest = !!kind;
         if (typ && kind) EB.wiz.schritt = 3;
         let m = document.getElementById('eb-modal');
         if (!m) { m = document.createElement('div'); m.id = 'eb-modal'; document.body.appendChild(m); }
@@ -1150,12 +1166,13 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         const multi = istMulti(w.typ);
         let body = '';
         if (w.schritt === 1) {
-            body = WIZ_TYPEN.map(t => `<div class="eb-opt ${w.typ === t[0] ? 'eb-on' : ''}" onclick="ebWiz('typ','${t[0]}')"><b class="eb-i">${t[1]}</b><div><b>${t[2]}</b><div class="eb-sub" style="margin:0">${t[3]}</div></div></div>`).join('');
+body = WIZ_GRUPPEN.map(g => `<div class="eb-wg">${g[0]}</div><div class="eb-wr">` + g[1].map(t => `<button type="button" onclick="ebWiz('typ','${t[0]}')"><i>${t[1]}</i><span>${t[2]}</span></button>`).join('') + `</div>`).join('');
         } else if (w.schritt === 2) {
             body = `<div class="eb-sub" style="margin-top:0">${multi ? 'Mehrere möglich.' : 'Ein Kind – Themen und Lektionen richten sich nach der Klasse.'}</div>` +
                 ks.map(k => `<div class="eb-opt ${w.kinder.indexOf(k) !== -1 ? 'eb-on' : ''}" onclick="ebWiz('kind','${js(k)}')">${ava(k, d[k])}<div><b>${h(d[k].name)}</b> <span class="eb-sub">${klasse(d[k])}</span></div></div>`).join('');
         } else {
             body = w.typ === 'schriftlich' || w.typ === 'raetsel' || w.typ === 'lern' ? '' : coinsWahl();
+            if (multi && ks.length > 1) body = `<div class="eb-sub" style="margin-top:0">Für <b style="color:#eef0ff">${w.kinder.map(k => h((d[k] || {}).name || '')).join(', ')}</b></div>` + body;
             if (w.typ === 'lern') body += lernAuswahlHtml(w, d[w.kinder[0]]);
             if (w.typ === 'liste') body += listeHtml(w, d);
             if (w.typ === 'wissen') body += wissenHtml(w);
@@ -1207,7 +1224,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
                 }, 0);
             }
         }
-        const kannWeiter = (w.schritt === 1 && w.typ) || (w.schritt === 2 && w.kinder.length);
+        const kannWeiter = w.schritt === 2 && w.kinder.length;
         const eigenerAbschluss = w.schritt === 3 && (istMulti(w.typ) || w.typ === 'lern');
         const altSheet = m.querySelector('.eb-sheet'), altScroll = altSheet ? altSheet.scrollTop : 0, wizKey = w.schritt + ':' + w.typ;
         const gleicheAnsicht = m.dataset.wk === wizKey;
@@ -1218,7 +1235,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             ${body}
             <div style="display:flex;gap:8px;margin-top:14px">
                 ${w.schritt > 1 ? `<button class="eb-btn eb-sek" onclick="ebWiz('schritt',-1)">Zurück</button>` : ''}
-                ${w.schritt < 3 ? `<button class="eb-btn" ${kannWeiter ? '' : 'disabled style="opacity:.4"'} onclick="ebWiz('schritt',1)">Weiter</button>` : ''}
+                ${w.schritt === 2 ? `<button class="eb-btn" ${kannWeiter ? '' : 'disabled style="opacity:.4"'} onclick="ebWiz('schritt',1)">Weiter</button>` : ''}
                 ${eigenerAbschluss ? `<button class="eb-btn" onclick="ebWizFertig()">Vergeben ✓</button>` : ''}
             </div></div>`;
         if (w.typ === 'liste' && w.schritt === 3 && window.WortListen) WortListen.edZeichne();
@@ -1271,7 +1288,7 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         const n = document.getElementById('eb-wiz-notiz');
         if (n) w.notiz = n.value;
         if (w.typ === 'liste' && window.WortListen) WortListen.edLesen();
-        if (was === 'typ') { w.typ = wert; if (!(istMulti(w.typ)) && w.kinder.length > 1) w.kinder = [w.kinder[0]]; }
+        if (was === 'typ') { w.typ = wert; if (!(istMulti(w.typ)) && w.kinder.length > 1) w.kinder = [w.kinder[0]]; w.schritt = w.kinder.length === 1 && (w.fest || kinder().length === 1) ? 3 : 2; }
         else if (was === 'kind') {
             const multi = istMulti(w.typ);
             if (!multi) w.kinder = [wert];
@@ -1447,17 +1464,25 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
         return d[k] ? aufgabenVon(k, d[k]).find(a => a.id === id) : null;
     }
 
-    async function ebEntfernen(k, id) {
-        const a = finde(k, id);
+    function blendeAus(k, typ, x) {
+        const key = wegKey(typ, x), t = Date.now();
+        ueberall(k, o => { o.aufgabenWeg = Object.assign({}, o.aufgabenWeg || {}, { [key]: t }); });
+        profilRef(k).update({ ['aufgabenWeg.' + key]: t }).catch(e => typeof handleError === 'function' && handleError('ebAusblenden', e, 'Entfernen hat nicht geklappt.'));
+        planeRender();
+    }
+    async function ebEntfernen(k, id, still) {
+        const a = still || finde(k, id);
         if (!a) return;
         const offen = a.st.code !== 'erledigt' && a.st.code !== 'weg';
         if (a.typ === 'schriftlich' || a.typ === 'raetsel' || a.typ === 'kopf') {
             const p = daten()[k] || {};
             const F = { schriftlich: ['pendingSchriftlich', 'srNotices', 'offeneSchriftlich'], raetsel: ['pendingRaetsel', 'rrNotices', 'offeneRaetsel'], kopf: ['pendingKopfrechnen', 'kopfNotices', 'offeneKopfrechnen'] }[a.typ];
-            const feld = offen ? F[0] : F[1];
+            const feld = F[0];
             const offL = typeof window[F[2]] === 'function' ? window[F[2]](p) : [];
-            const liste = offen ? offL.filter(x => x.id !== a.srId) : (p[feld] || []).filter((x, i) => i !== a.srNr);
-            p[feld] = liste; if (ALL_PROFILES[k]) ALL_PROFILES[k][feld] = liste;
+            if (!offen) { blendeAus(k, a.typ, a.wegId); return; }
+            const liste = offL.filter(x => x.id !== a.srId);
+            ueberall(k, x => { x[feld] = liste; });
+            try { renderAufgabenKarte(); } catch (x) { }
             profilRef(k).update({ [feld]: liste }).catch(() => { });
             planeRender();
             return;
@@ -1468,12 +1493,14 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
             if (a.typ === 'zeit') {
                 const ok = typeof appConfirm === 'function' ? await appConfirm('Lernzeit-Auftrag zurücknehmen?', { titel: 'Zurücknehmen', icon: '↩️', okText: 'Zurücknehmen', abbrechenText: 'Behalten' }) : confirm('Zurücknehmen?');
                 if (!ok) return;
-                if (ALL_PROFILES[k]) ALL_PROFILES[k].studyGoal = null;
-                if (activePlayerKey === k && currentPlayer) currentPlayer.studyGoal = null;
-                profilRef(k).update({ studyGoal: null }).catch(() => { });
+                // nur den Auftrag von heute zurücknehmen, nicht einen neueren
+                const sg = (p || {}).studyGoal;
+                if (sg && (a.alt || !a.ref || sg.createdAt === a.ref)) { ueberall(k, x => { x.studyGoal = null; }); profilRef(k).update({ studyGoal: null }).catch(() => { }); }
             } else if (a.typ === 'test') {
                 await zuweisungZuruecknehmen('pendingTest', k);
+                const pt = (daten()[k] || {}).pendingTest;
                 if (ALL_PROFILES[k] && ALL_PROFILES[k].pendingTest && ALL_PROFILES[k].pendingTest.createdAt === a.ref) return; // abgebrochen
+                if (pt && pt.createdAt === a.ref) ueberall(k, x => { x.pendingTest = null; });
             } else {
                 // Einmal fragen, dann nur die noch offenen Lektionen/Kurse dieser Aufgabe austragen
                 // (bereits erledigte stehen nicht mehr in der Liste – daran scheiterte es vorher)
@@ -1490,14 +1517,19 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
                 }
                 ['renderPendingLessonCard', 'renderPendingKursCard', 'renderDashLessonNotices', 'renderDashKursNotices'].forEach(fn => { try { if (typeof window[fn] === 'function') window[fn](); } catch (x) { } });
             }
-        } else if (!a.alt) {
+        } else if (!still) {
             const ok = typeof appConfirm === 'function' ? await appConfirm('Eintrag aus der Liste entfernen?', { titel: 'Aus Liste', icon: '🗑', okText: 'Entfernen', abbrechenText: 'Behalten' }) : confirm('Entfernen?');
             if (!ok) return;
         }
         if (!a.alt) {
-            if (ALL_PROFILES[k] && ALL_PROFILES[k].aufgaben) delete ALL_PROFILES[k].aufgaben[id];
-            if (EB.live && EB.live[k] && EB.live[k].aufgaben) delete EB.live[k].aufgaben[id];
-            profilRef(k).update({ ['aufgaben.' + id]: firebase.firestore.FieldValue.delete() }).catch(() => { });
+            ueberall(k, x => { if (x.aufgaben) { x.aufgaben = Object.assign({}, x.aufgaben); delete x.aufgaben[id]; } });
+            profilRef(k).update({ ['aufgaben.' + id]: firebase.firestore.FieldValue.delete() }).catch(e => typeof handleError === 'function' && handleError('ebEntfernen', e, 'Entfernen hat nicht geklappt.'));
+            try { renderAufgabenKarte(); } catch (x) { }
+        }
+        if (a.typ === 'zeit' && !offen) {
+            const sg = (daten()[k] || {}).studyGoal;
+            if (sg && sg.createdAt && (sg.day || tag()) === a.tag) blendeAus(k, 'zeit', sg.createdAt);
+            else if (a.alt) blendeAus(k, 'zeit', a.wegId);
         }
         planeRender();
     }
@@ -1592,8 +1624,8 @@ body:not(.dark-theme) #eb-modal .eb-alt .eb-sub{color:#5e4a40}
     };
     window.ebTab = function (t) { EB.tab = t; EB._behalteScroll = false; render(); window.scrollTo(0, 0); };
     window.ebKind = function (k) { EB.kind = k; EB.tab = 'kind'; EB._behalteScroll = false; render(); window.scrollTo(0, 0); };
-    window.ebFilter = function (art, wert) { if (art === 'auf') EB.filterAuf = wert; if (art === 'kind') EB.filterKind = wert; if (art === 'art') EB.filterArt = wert; render(); };
-    window.ebAufgabenFuer = function (k) { EB.filterKind = k; EB.filterAuf = 'alle'; window.ebTab('aufgaben'); };
+    window.ebFilter = function (art, wert) { if (art === 'kind') EB.filterKind = wert; if (art === 'art') EB.filterArt = wert; render(); };
+    window.ebAufgabenFuer = function (k) { (EB.aufZu || (EB.aufZu = {}))[k] = true; window.ebTab('aufgaben'); };
     window.ebVerlaufFuer = function (k) { EB.filterKind = k; EB.filterArt = 'alle'; window.ebTab('verlauf'); };
     window.ebWizard = ebWizard;
     window.ebWiz = ebWiz;

@@ -16,8 +16,8 @@
     const pfote = (x, y, f, w, h) => `<ellipse cx="${x}" cy="${y}" rx="${w || 10}" ry="${h || 7}" fill="${f}" ${S3}/>${L(`M${x - 3.5} ${y + 1} v4 M${x + 3.5} ${y + 1} v4`, 1.8, K)}`;
     // Rad mit Reifenprofil und Speichenfelge
     const rad = (x, y, r) => `<g class="tz-rad"><circle cx="${x}" cy="${y}" r="${r}" fill="#2f323e" ${S}/><circle cx="${x}" cy="${y}" r="${r * .82}" fill="none" stroke="#565a6b" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * .62}" fill="#dfe6ee" ${S3}/>${[0, 72, 144, 216, 288].map(a => `<path d="M${x - r * .09} ${y - r * .16} L${x - r * .15} ${y - r * .52} H${x + r * .15} L${x + r * .09} ${y - r * .16}Z" fill="#8f9bb0" transform="rotate(${a} ${x} ${y})"/>`).join("")}<circle cx="${x}" cy="${y}" r="${r * .17}" fill="#ffcf3f" ${S2}/></g>`;
-    // eigene Figur als Fahrer (nur der Kopf), sonst leer
-    const fahrer = (x, y, g) => { try { const p = typeof currentPlayer !== "undefined" && currentPlayer; if (!p || !p.figur || !window.Figur) return ""; const t = Figur.kopf(p.figur); return "<!--f-->" + t.replace(/^\s*<svg[^>]*>/, `<svg x="${x}" y="${y}" width="${g}" height="${g}" viewBox="-6 1 132 132" overflow="hidden">`) + "<!--/f-->"; } catch (e) { return ""; } };
+    // Fahrzeuge im Zimmer sind leer (Wunsch 1.1.2027): die eigene Figur steht ja schon im Raum
+    const fahrer = () => "";
 
     Object.assign(N.ART, {
         katze: () => { const F = "#f7a556", D = "#dd7f33", W = "#fff6ea"; return `${schatten(60, 88, 48)}

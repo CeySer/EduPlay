@@ -26,17 +26,34 @@
             }
         }
 
+        // Platz der richtigen Antwort: gleichmäßig verteilt und nie dreimal hintereinander derselbe.
+        // Reiner Zufall legt sie sonst öfter mehrmals in Folge auf dieselbe Stelle.
+        const _platzTopf = {}, _platzLetzte = [];
+        function naechsterPlatz(n) {
+            let t = _platzTopf[n];
+            if (!t || !t.length) {
+                t = _platzTopf[n] = [];
+                for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) t.push(i);
+                for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; }
+            }
+            const [a, b] = _platzLetzte;
+            let k = t.findIndex(x => !(x === a && x === b));
+            const p = k < 0 ? (a + 1 + Math.floor(Math.random() * (n - 1))) % n : t.splice(k, 1)[0];
+            if (k < 0) t.pop();
+            _platzLetzte.unshift(p); _platzLetzte.length = 2;
+            return p;
+        }
+
         function shuffleAnswers(q) {
-            if (!q || !Array.isArray(q.answers) || q.noShuffle) return q;
-            const order = q.answers.map((_, i) => i);
+            if (!q || !Array.isArray(q.answers) || q.answers.length < 2 || q.noShuffle || !(q.correct >= 0 && q.correct < q.answers.length)) return q;
+            const order = q.answers.map((_, i) => i).filter(i => i !== q.correct);
             for (let i = order.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [order[i], order[j]] = [order[j], order[i]];
             }
-            return Object.assign({}, q, {
-                answers: order.map(i => q.answers[i]),
-                correct: order.indexOf(q.correct)
-            });
+            const platz = naechsterPlatz(q.answers.length);
+            order.splice(platz, 0, q.correct);
+            return Object.assign({}, q, { answers: order.map(i => q.answers[i]), correct: platz });
         }
 
         function prepareQuestions(list) {

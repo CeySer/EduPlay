@@ -500,10 +500,10 @@
         if (!teile.length && !neu) return "";
         return `${teile.join("")}<b class="lz-zs-glocke">🔔${neu ? `<i>${neu}</i>` : ""}</b><em>Lernzeit ›</em>`;
     }
+    // Reiter vorwählen, dann den Eltern-Bereich öffnen (fragt bei Bedarf selbst nach der PIN)
     window.lernzeitTabOeffnen = function () {
-        try { if (typeof window.ebTab === "function") { window.ebTab("live"); return; } } catch (x) { }
-        try { if (typeof switchView === "function") switchView("eltern"); } catch (x) { }
-        setTimeout(() => { try { if (typeof window.ebTab === "function") window.ebTab("live"); } catch (x) { } }, 300);
+        try { if (typeof window.ebTab === "function") window.ebTab("live"); } catch (x) { }
+        if (typeof switchView === "function") switchView("eltern");
     };
     window.lernzeitNeu = function () { return meldungen.filter(m => m.t > gesehen()).length; };
     window.lernzeitRender = function () { elternRender(); };

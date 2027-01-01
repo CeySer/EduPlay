@@ -179,7 +179,7 @@ ${tab === "abc" && name ? `<button class="sb-name" onclick="Schreiben.los('name'
 #view-schreiben .sb-eddi{width:120px;font-size:5rem}#view-schreiben .sb-eddi svg{width:100%;height:auto;display:block}
 #view-schreiben .sb-zeig{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%}#view-schreiben .sb-zeig .spur-bild{height:min(96px,22vw)}
 #view-schreiben .sb-ende .sb-st{font-size:2.6rem}#view-schreiben .sb-ende p{font-weight:800;font-size:1.1rem;margin:0;color:var(--k)}
-@media (orientation:landscape) and (max-height:520px){#view-schreiben .sb-ueben{display:grid;grid-template-columns:auto 1fr;justify-items:center;align-items:center;max-width:760px}#view-schreiben .sb-blatt{grid-row:1/4;width:auto;height:calc(100dvh - 146px);min-width:0}#view-schreiben .sb-kopf{padding:4px 14px}#view-schreiben .sb-rund{width:40px;height:40px}body:has(.sb-blatt):not(:has(#view-schreiben.hidden)) #lz-pill{left:auto;right:12px;bottom:auto;top:8px;transform:scale(.72);transform-origin:top right}}
+@media (orientation:landscape) and (max-height:520px){#view-schreiben .sb-ueben{display:grid;grid-template-columns:auto 1fr;justify-items:center;align-items:center;max-width:760px}#view-schreiben .sb-blatt{grid-row:1/4;width:auto;height:calc(100dvh - 146px);min-width:0}#view-schreiben .sb-kopf{padding:4px 14px}#view-schreiben .sb-rund{width:40px;height:40px}body:has(.sb-blatt):not(:has(#view-schreiben.hidden)) #lz-pill:not(.oben){left:auto;right:12px;bottom:auto;top:8px;transform:scale(.72);transform-origin:top right}}
 @media (max-height:700px) and (orientation:portrait){#view-schreiben .sb-blatt{width:min(100%,calc(100dvh - 370px))}}
 `;
     window.Schreiben = {

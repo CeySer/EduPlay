@@ -10,7 +10,7 @@
     <style>:root{color-scheme:only light}</style>
     <title>EduPlay Hub - Familien Edition v2.39</title>
 
-    <link rel="stylesheet" href="styles.css?v=13.4">
+    <link rel="stylesheet" href="styles.css?v=13.5">
     <link rel="stylesheet" href="tailwind-build.css?v=1">
     <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="stil-buch.css?v=12">
@@ -2493,35 +2493,53 @@ VIEW: QUIZ SETUP
             VIEW: VOKABEL-TRAINER
             ========================================================== -->
     <div id="view-vokabeln" class="view hidden space-y-4">
-        <div class="flex items-center justify-between gap-2">
-            <button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('menu')">Zurück</button>
-            <span id="vocab-streak-badge" class="hidden badge-pill text-amber-400 font-bold">🔥 0</span>
+        <div id="vok-wahl" class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <button class="btn-secondary text-sm py-2.5 px-4" onclick="switchView('lernen')">Zurück</button>
+            </div>
+            <div class="glass-card p-5 text-center space-y-3">
+                <h2 class="text-2xl font-black text-indigo-400" id="vocab-title">📖 Vokabel-Trainer</h2>
+                <div id="lang-selector" class="dash-sub-nav hidden">
+                    <button id="lang-btn-en" class="active" onclick="setLanguage('en')">🇬🇧 Englisch</button>
+                </div>
+                <div class="vok-label">Wie üben?</div>
+                <div class="dash-sub-nav">
+                    <button id="vmode-flashcards" class="active" onclick="setVocabMode('flashcards')">🃏 Kärtchen</button>
+                    <button id="vmode-mc" onclick="setVocabMode('mc')">🎯 Auswahl</button>
+                    <button id="vmode-typing" onclick="setVocabMode('typing')">✍️ Tippen</button>
+                </div>
+                <div class="vok-label">In welche Richtung?</div>
+                <div class="dash-sub-nav">
+                    <button id="vdir-df" class="active" onclick="setVocabDir('df')">Deutsch → Englisch</button>
+                    <button id="vdir-fd" onclick="setVocabDir('fd')">Englisch → Deutsch</button>
+                </div>
+                <div class="vok-label">Klasse</div>
+                <select id="category-dropdown" class="input-modern text-sm font-bold"
+                    onchange="selectCategory(this.value)"></select>
+                <div class="vok-label" id="vok-label-thema">Thema</div>
+                <select id="vocab-topic-filter" class="input-modern text-sm font-bold"
+                    onchange="selectVocabTopic(this.value)">
+                    <option value="">Alle Themen der Klasse</option>
+                </select>
+            </div>
+            <div id="vok-start"><button class="btn-primary w-full text-center" onclick="startVocab()">Los geht's!</button></div>
         </div>
-        <div class="glass-card p-5 text-center space-y-3">
-            <h2 class="text-2xl font-black text-indigo-400" id="vocab-title">📖 Vokabel-Trainer</h2>
-            <div id="lang-selector" class="dash-sub-nav hidden">
-                <button id="lang-btn-en" class="active" onclick="setLanguage('en')">🇬🇧 Englisch</button>
+        <div id="vok-ueben" class="hidden space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <button class="btn-secondary text-sm py-2.5 px-4" onclick="vocabZurWahl()">Zurück</button>
+                <span id="vocab-streak-badge" class="hidden badge-pill text-amber-400 font-bold">🔥 0</span>
             </div>
-            <div class="dash-sub-nav">
-                <button id="vmode-flashcards" class="active" onclick="setVocabMode('flashcards')">🃏
-                    Kärtchen</button>
-                <button id="vmode-mc" onclick="setVocabMode('mc')">🎯 Auswahl</button>
-                <button id="vmode-typing" onclick="setVocabMode('typing')">✍️ Tippen</button>
+            <div class="glass-card p-5 text-center space-y-3">
+                <h2 class="text-lg font-black text-indigo-400" id="vok-ueben-titel"></h2>
+                <div class="vocab-progress-track">
+                    <div id="vocab-progress-bar" class="vocab-progress-fill"></div>
+                </div>
+                <div class="text-xs font-bold" style="color:var(--text-muted)">Wort
+                    <span id="current-index-display" class="text-blue-400">1</span> /
+                    <span id="total-display">0</span>
+                </div>
+                <div id="vokabel-box" class="vocab-box relative"></div>
             </div>
-            <select id="category-dropdown" class="input-modern text-sm font-bold"
-                onchange="selectCategory(this.value)"></select>
-            <select id="vocab-topic-filter" class="input-modern text-sm font-bold mt-2"
-                onchange="selectVocabTopic(this.value)">
-                <option value="">Alle Themen der Klasse</option>
-            </select>
-            <div class="vocab-progress-track">
-                <div id="vocab-progress-bar" class="vocab-progress-fill"></div>
-            </div>
-            <div class="text-xs font-bold" style="color:var(--text-muted)">Wort
-                <span id="current-index-display" class="text-blue-400">1</span> /
-                <span id="total-display">0</span>
-            </div>
-            <div id="vokabel-box" class="vocab-box relative"></div>
         </div>
     </div>
 
@@ -2798,7 +2816,7 @@ VIEW: QUIZ SETUP
          ?v=-Nummern stehen jetzt in lektionen-loader.js. -->
     <script src="lektionen-loader.js?v=1.54"></script>
     <script src="videos.js?v=34"></script>
-    <script src="vocab.js?v=9.2"></script>
+    <script src="vocab.js?v=9.3"></script>
     <script src="suchsel.js?v=1.5"></script>
     <script src="duel-scrabble.js?v=9.8"></script>
     <script src="wortraten.js?v=9.9"></script>
@@ -2809,16 +2827,16 @@ VIEW: QUIZ SETUP
     <script src="slf-woerter.js?v=2"></script>
     <script src="slf-tipps.js?v=1"></script>
     <script src="stadtlandfluss.js?v=31"></script>
-    <script src="app-misc.js?v=8.10"></script>
+    <script src="app-misc.js?v=8.11"></script>
     <script src="kopfrechnen.js?v=13"></script>
-    <script src="schriftlich.js?v=11"></script>
+    <script src="schriftlich.js?v=12"></script>
     <script src="rechenraetsel.js?v=23"></script>
-    <script src="lernzeit.js?v=22"></script>
+    <script src="lernzeit.js?v=23"></script>
     <script src="wort-scan.js?v=1"></script>
-    <script src="wortlisten.js?v=3"></script>
+    <script src="wortlisten.js?v=4"></script>
     <script src="spur-kern.js?v=1"></script>
-    <script src="schreiben.js?v=2"></script>
-    <script src="lernraum.js?v=12"></script>
+    <script src="schreiben.js?v=3"></script>
+    <script src="lernraum.js?v=13"></script>
     <script src="lektion-raetsel.js?v=3"></script>
     <script src="schritte.js?v=2"></script>
     <script src="mitmachen.js?v=1"></script>
@@ -2838,7 +2856,7 @@ VIEW: QUIZ SETUP
     <script src="kopf-arena.js?v=14"></script>
     <script src="bingo.js?v=25"></script>
     <script src="spiel-passt.js?v=1"></script>
-    <script src="menue-chips.js?v=3"></script>
+    <script src="menue-chips.js?v=4"></script>
     <script src="themen-wahl.js?v=2"></script>
     <script src="mehr-einstellen.js?v=1"></script>
     <script src="quiz-stufen.js?v=4"></script>

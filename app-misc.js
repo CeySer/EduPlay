@@ -264,16 +264,21 @@
             if (fabIcon) fabIcon.textContent = icon || '🚀';
             if (fabTooltip) fabTooltip.textContent = tooltip || 'Schnellstart';
 
-            // Badge anzeigen, wenn wir nicht im Hauptmenü sind
-            if (fabBadge) {
-                if (viewId !== 'menu' && viewId !== 'family-hub' && viewId !== 'auth') {
-                    fabBadge.style.display = 'flex';
-                    fabBadge.textContent = '1';
-                } else {
-                    fabBadge.style.display = 'none';
-                }
-            }
+            if (fabBadge) fabBadge.style.display = 'none';   // die „1“ hatte keine Bedeutung
+            const box = document.getElementById('fabContainer');
+            if (box) box.classList.remove('fab-weg');
         }
+
+        // Beim Scrollen nach unten macht der runde Knopf Platz, nach oben kommt er wieder
+        (function () {
+            let alt = 0;
+            window.addEventListener('scroll', () => {
+                const y = Math.max(0, window.scrollY), box = document.getElementById('fabContainer');
+                if (!box || Math.abs(y - alt) < 8) return;
+                box.classList.toggle('fab-weg', y > alt && y > 24);
+                alt = y;
+            }, { passive: true });
+        })();
 
         // Initialisiere den FAB beim Start
         function initFab() {

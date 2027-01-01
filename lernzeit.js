@@ -400,7 +400,7 @@
         if (!k || k.classList.contains("hidden") || k.offsetParent === null) { pillGescrollt = false; return; }
         if (pillGescrollt) return;
         pillGescrollt = true;
-        const unten = k.getBoundingClientRect().bottom, oben = el && el.offsetHeight ? el.getBoundingClientRect().top : innerHeight - 120;
+        const unten = k.getBoundingClientRect().bottom, oben = el && el.offsetHeight && !el.classList.contains("oben") ? el.getBoundingClientRect().top : innerHeight - 12;
         if (unten > oben - 12) k.scrollIntoView({ block: "center", behavior: "smooth" });
     }
     function pill(b) {
@@ -409,7 +409,10 @@
         if (!b || !p) { if (el) el.style.display = "none"; document.body.classList.remove("lz-pill-an"); return; }
         document.body.classList.add("lz-pill-an");
         pillPlatz(el);
-        if (!el) { el = document.createElement("div"); el.id = "lz-pill"; document.body.appendChild(el); }
+        if (!el) { el = document.createElement("div"); el.id = "lz-pill"; document.body.appendChild(el); el.addEventListener("click", () => { const k = el.querySelector(".lz-hin"); if (k && el.classList.contains("oben")) k.click(); }); }
+        const kopfz = [...document.querySelectorAll(".app-header")].find(h => h.getClientRects().length), heim = kopfz || document.body;
+        if (el.parentNode !== heim) heim.appendChild(el);
+        el.classList.toggle("oben", !!kopfz);
         const t = tag(p), a = auftrag(p), u = (x) => Math.floor(x / 60) + ":" + String(Math.floor(x % 60)).padStart(2, "0");
         el.style.display = "";
         el.classList.toggle("pause", pausiert);
@@ -418,13 +421,14 @@
         el.classList.toggle("falsch", !!offen && !hier);
         const icon = pausiert ? "⏸" : "⏱️";
         let txt, anteil, unten = "";
-        if (offen && hier) { txt = `📋 ${ZIEL_NAME[a.b]} · noch ${u(a.offen)}${a.z.n ? ` · ⚽ +${u(a.z.n)}` : ""}`; anteil = a.fertig / a.soll; }
+        if (offen && hier) { txt = kopfz ? `📋 noch ${u(a.offen)}` : `📋 ${ZIEL_NAME[a.b]} · noch ${u(a.offen)}${a.z.n ? ` · ⚽ +${u(a.z.n)}` : ""}`; anteil = a.fertig / a.soll; }
         else if (offen) {
             txt = `${icon} ${u(t.a)}`; anteil = a.fertig / a.soll;
             unten = imTest() ? `<small>📋 Tests zählen nicht für deine Lernzeit</small>` : `<small>📋 Zählt hier nicht für „${ZIEL_NAME[a.b]}“ (noch ${u(a.offen)})</small><button type="button" class="lz-hin" onclick="switchView('${ZIEL_START[a.b] || "lernen"}')">➜ Zu ${ZIEL_NAME[a.b]}</button>`;
         }
-        else if (a) { txt = `✅ Lernzeit geschafft · ${u(t.a)}`; anteil = 1; }
+        else if (a) { txt = kopfz ? `✅ ${u(t.a)}` : `✅ Lernzeit geschafft · ${u(t.a)}`; anteil = 1; }
         else { txt = `${icon} ${u(t.a)}`; anteil = (t.f || 0) >= FOKUS_MAX ? null : fokusSek / FOKUS_SEK; unten = anteil == null ? "" : `<small>🔥 Fokus ${u(fokusSek)} / ${FOKUS_SEK / 60}:00</small>`; }
+        el.classList.toggle("hin", /lz-hin/.test(unten)); el.title = kopfz && offen && !hier ? (imTest() ? "Tests zählen nicht für deine Lernzeit" : "Zählt hier nicht für " + ZIEL_NAME[a.b]) : "";
         const html = `<span class="lz-txt">${txt}</span>${anteil == null ? "" : `<span class="lz-balken${a ? "" : " fokus"}"><i style="width:${Math.round(Math.min(1, anteil) * 100)}%"></i></span>`}${unten}`;
         if (el.__html !== html) { el.__html = html; el.innerHTML = html; }
     }
@@ -736,15 +740,15 @@ ${log ? `<div class="space-y-0.5">${log}</div>` : ""}
 .lz-eltern .lz-knoepfe button{flex:1;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800;cursor:pointer}
 .lz-eltern .lz-ueben{margin-left:6px;background:#6366f1;color:#fff;border:0;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;cursor:pointer}
 .lz-eltern .lz-warn{margin-top:4px;background:rgba(245,158,11,.15);border:1px solid rgba(251,191,36,.4);color:#fcd34d;border-radius:10px;padding:4px 10px;font-size:12px;font-weight:800}
-/* Quiz: nichts über den Antworten. Zeit klein in die Kopfzeile, runder Knopf weg */
-body:has(#view-quiz:not(.hidden)) #lz-pill{position:absolute;left:auto;right:66px;top:calc(13px + env(safe-area-inset-top));bottom:auto;transform:none;min-width:0;max-width:calc(100% - 215px);padding:6px 12px;border-radius:999px;box-shadow:none;z-index:101;pointer-events:none}
-body:has(#view-quiz:not(.hidden)) #lz-pill .lz-txt{font-size:13px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-body:has(#view-quiz:not(.hidden)) #lz-pill .lz-balken,body:has(#view-quiz:not(.hidden)) #lz-pill small,body:has(#view-quiz:not(.hidden)) #lz-pill .lz-hin{display:none}
-body:has(#view-quiz:not(.hidden)) #lz-pill.falsch .lz-txt::after{content:" · zählt nicht"}
+/* Zeit klein in der Kopfzeile: nichts liegt mehr über den Aufgaben */
+#lz-pill.oben{position:absolute;left:auto;right:62px;top:50%;bottom:auto;transform:translateY(-50%);min-width:0;max-width:calc(100% - 190px);padding:4px 11px;gap:3px;border-radius:14px;box-shadow:none;z-index:1;font-size:14px;align-items:stretch}
+#lz-pill.oben .lz-txt{font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#lz-pill.oben .lz-balken{height:4px}#lz-pill.oben small,#lz-pill.oben .lz-hin{display:none}
+#lz-pill.oben.falsch{pointer-events:auto;cursor:pointer}#lz-pill.oben.falsch.hin .lz-txt::after{content:" ➜"}
+.app-header:has(#lz-pill.oben) .version{display:none}
 body:has(#view-quiz:not(.hidden)) #fabContainer{display:none}
-body.lz-pill-an:has(#view-quiz:not(.hidden)){padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #lz-pill.pause{background:rgba(107,114,128,.9)}
-body.lz-pill-an{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+body.lz-pill-an{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #lz-hinweis{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:16px}
 #lz-hinweis.an{display:flex}
 #lz-hinweis .lz-box{background:#fffaf0;color:#3d2b29;border:4px solid #3d2b29;border-radius:22px;padding:18px;max-width:340px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(61,43,41,.35);max-height:calc(100dvh - 32px);overflow-y:auto}

@@ -34,6 +34,11 @@ select.mc-weg{display:none!important}
 .mc-chips{display:grid;grid-template-columns:repeat(var(--mc-sp,2),minmax(0,1fr));gap:8px}
 .mc-chips.mc-lang{max-height:340px;overflow-y:auto;padding:2px 4px 4px 2px;-webkit-overflow-scrolling:touch}
 .mc-chips.mc-aus{display:none}
+#view-vokabeln .mc-chips.mc-lang{max-height:none;overflow:visible;padding:0}
+#view-vokabeln .vok-label{text-align:left;text-transform:uppercase;letter-spacing:.04em;font-size:.72rem;font-weight:800;color:var(--text-secondary);margin-top:14px!important}
+#view-vokabeln #vok-start{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(calc(100vw - 48px),420px);z-index:49}
+#view-vokabeln #vok-wahl{padding-bottom:20px}
+body:has(#view-vokabeln:not(.hidden) #vok-wahl:not(.hidden)) #fabContainer{display:none}
 .mc-chip{padding:10px 6px;border-radius:12px;border:2px solid var(--border-color);background:var(--bg-elevated);color:var(--text-primary);font-weight:800;font-size:.85rem;text-align:center;cursor:pointer;line-height:1.2;transition:border-color .12s,background .12s;-webkit-tap-highlight-color:transparent}
 .mc-gruppe{grid-column:1/-1;font-size:.68rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
 .mc-chip small{display:block;font-weight:700;font-size:.68rem;color:var(--text-secondary);margin-top:3px}

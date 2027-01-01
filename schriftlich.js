@@ -441,6 +441,7 @@
 #view-schriftlich .sr-kopf h2{margin:0;font-weight:900;font-size:1.2rem;flex:1}
 #view-schriftlich .sr-fort{font-weight:900;background:#fff;border:2.5px solid var(--k);border-radius:999px;padding:3px 10px;font-size:.85rem}
 #view-schriftlich .sr-rund{width:38px;height:38px;border-radius:13px;border:2.5px solid var(--k);background:#fff;font-size:1.05rem;font-weight:900;box-shadow:0 2px 0 var(--k);cursor:pointer}
+body #view-schriftlich .sr-kopf h2,body #view-schriftlich .sr-rund,body #view-schriftlich .sr-fort,body #view-schriftlich .sr-karte h3{color:var(--k)!important}
 #view-schriftlich .sr-inhalt{max-width:720px;margin:0 auto;padding:4px 14px 30px}
 #view-schriftlich .sr-sub{font-weight:700;opacity:.75;margin:0 0 10px}
 #view-schriftlich .sr-chips{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}

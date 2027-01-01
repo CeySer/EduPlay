@@ -5,7 +5,50 @@
             activeCategory = 'k1',
             vIndex = 0,
             vocabMode = 'flashcards',
+            vocabDir = 'df',                 // df = Deutsch → Fremdsprache, fd = umgekehrt
             currentVocabList = [];
+        try {
+            const m = localStorage.getItem("vokModus"), r = localStorage.getItem("vokRichtung");
+            if (["flashcards", "mc", "typing"].includes(m)) vocabMode = m;
+            if (r === "fd") vocabDir = "fd";
+        } catch (e) { }
+
+        const vocabZeigt = (id) => { const e = document.getElementById(id); return !!e && !e.classList.contains("hidden"); };
+        const vocabFrage = (w) => vocabDir === "fd" ? w.foreign : w.de;
+        const vocabAntwort = (w) => vocabDir === "fd" ? w.de : w.foreign;
+        const vocabKey = (w) => activeLang + "_" + activeCategory + "_" + w.foreign + (vocabDir === "fd" ? "~r" : "");
+
+        function vocabKnoepfe() {
+            ["flashcards", "mc", "typing"].forEach(m => { const e = document.getElementById("vmode-" + m); if (e) e.classList.toggle("active", m === vocabMode); });
+            ["df", "fd"].forEach(r => { const e = document.getElementById("vdir-" + r); if (e) e.classList.toggle("active", r === vocabDir); });
+            const t = document.getElementById("vocab-topic-filter"), l = document.getElementById("vok-label-thema");
+            if (t && l) l.classList.toggle("hidden", t.classList.contains("hidden"));
+        }
+        function setVocabDir(r) {
+            vocabDir = r === "fd" ? "fd" : "df";
+            try { localStorage.setItem("vokRichtung", vocabDir); } catch (e) { }
+            vocabKnoepfe();
+        }
+        function vocabSeite(ueben) {
+            const a = document.getElementById("vok-wahl"), b = document.getElementById("vok-ueben");
+            if (a) a.classList.toggle("hidden", ueben);
+            if (b) b.classList.toggle("hidden", !ueben);
+        }
+        function startVocab() {
+            vIndex = 0;
+            vocabAnswerStreak = 0;
+            currentVocabList = shuffleArray(vocabWordsFor(activeCategory, activeVocabTopic));
+            if (!currentVocabList.length) return;
+            const dd = document.getElementById("category-dropdown"), tf = document.getElementById("vocab-topic-filter");
+            const klasse = dd && dd.selectedOptions[0] ? dd.selectedOptions[0].text.split(/[:·(]/)[0].trim() : "";
+            const thema = activeVocabTopic && tf && tf.selectedOptions[0] ? tf.selectedOptions[0].text.replace(/^└\s*/, "").replace(/\s*\(\d+\)$/, "") : "Alle Themen";
+            const ti = document.getElementById("vok-ueben-titel");
+            if (ti) ti.textContent = (klasse ? klasse + " · " : "") + thema;
+            vocabSeite(true);
+            showVocabQuestion();
+            window.scrollTo(0, 0);
+        }
+        function vocabZurWahl() { vocabSeite(false); window.scrollTo(0, 0); }
 
         let vocabAnswerStreak = 0;
 
@@ -37,11 +80,8 @@
 
         function setVocabMode(m) {
             vocabMode = m;
-            ["flashcards", "mc", "typing"].forEach(mode => {
-                const el = document.getElementById("vmode-" + mode);
-                if (el) el.classList.toggle("active", mode === m);
-            });
-            showVocabQuestion();
+            try { localStorage.setItem("vokModus", m); } catch (e) { }
+            vocabKnoepfe();
         }
 
         const VOCAB_TOPIC_BUCKETS = {
@@ -92,22 +132,12 @@
             sel.classList.toggle("hidden", sel.options.length < 2);
         }
 
-        function selectVocabTopic(t) {
-            activeVocabTopic = t || "";
-            vIndex = 0;
-            vocabAnswerStreak = 0;
-            currentVocabList = shuffleArray(vocabWordsFor(activeCategory, activeVocabTopic));
-            showVocabQuestion();
-        }
+        function selectVocabTopic(t) { activeVocabTopic = t || ""; }
 
         function selectCategory(c) {
             activeCategory = c;
-            activeVocabTopic = "";
-            vIndex = 0;
-            vocabAnswerStreak = 0;
             fillVocabTopicFilter(c);
-            currentVocabList = shuffleArray(vocabWordsFor(activeCategory, ""));
-            showVocabQuestion();
+            vocabKnoepfe();
         }
 
         function leaveVocab() { switchView('family-hub'); }
@@ -149,8 +179,9 @@
             vIndex = 0;
             vocabAnswerStreak = 0;
             fillVocabTopicFilter(preselect);
-            currentVocabList = shuffleArray(vocabWordsFor(activeCategory, ""));
-            showVocabQuestion();
+            currentVocabList = [];
+            vocabKnoepfe();
+            vocabSeite(false);
         }
 
         function shuffleArray(array) {
@@ -231,15 +262,15 @@
 
             let lc = 0;
             list.forEach(i => {
-                if (sessionLearnedWords.has(activeLang + "_" + activeCategory + "_" + i.foreign)) lc++;
+                if (sessionLearnedWords.has(vocabKey(i))) lc++;
             });
             if (lc >= list.length) {
                 showToast("Wörter resettet!");
-                list.forEach(i => sessionLearnedWords.delete(activeLang + "_" + activeCategory + "_" + i.foreign));
+                list.forEach(i => sessionLearnedWords.delete(vocabKey(i)));
                 savePlayerProgress();
             }
             let sc = 0;
-            while (sessionLearnedWords.has(activeLang + "_" + activeCategory + "_" + list[vIndex].foreign) && sc < list.length) {
+            while (sessionLearnedWords.has(vocabKey(list[vIndex])) && sc < list.length) {
                 vIndex = (vIndex + 1) % list.length;
                 sc++;
             }
@@ -255,13 +286,13 @@
                         <div class="flip-card vocab-flip" onclick="this.classList.toggle('flipped')">
                             <div class="flip-card-inner">
                                 <div class="flip-card-front vocab-face vocab-face-front">
-                                    <span class="vocab-face-label">Deutsch</span>
-                                    <span class="vocab-face-word">${esc(w.de)}</span>
+                                    <span class="vocab-face-label">${vocabDir === "fd" ? "Englisch" : "Deutsch"}</span>
+                                    <span class="vocab-face-word">${esc(vocabFrage(w))}</span>
                                     <span class="vocab-face-hint">Tippen zum Umdrehen</span>
                                 </div>
                                 <div class="flip-card-back vocab-face vocab-face-back">
-                                    <span class="vocab-face-label">Übersetzung</span>
-                                    <span class="vocab-face-word">${esc(w.foreign)}</span>
+                                    <span class="vocab-face-label">${vocabDir === "fd" ? "Deutsch" : "Englisch"}</span>
+                                    <span class="vocab-face-word">${esc(vocabAntwort(w))}</span>
                                     ${vocabExtraHtml(w)}
                                 </div>
                             </div>
@@ -273,19 +304,24 @@
                         </div>
                     </div>`;
             } else if (vocabMode === "mc") {
-                let ops = [w.foreign];
-                let ow = shuffleArray(list.filter(x => x.foreign !== w.foreign));
-                for (let i = 0; i < 3 && i < ow.length; i++) ops.push(ow[i].foreign);
-                ops = shuffleArray(ops);
+                const richtig = vocabAntwort(w), ops0 = [richtig];
+                // keine zweite richtige Antwort anbieten (gleiches Wort auf einer der beiden Seiten)
+                const pool = list.length >= 4 ? list : vocabWordsFor(activeCategory, "");
+                for (const x of shuffleArray(pool)) {
+                    if (ops0.length >= 4) break;
+                    if (x.de === w.de || x.foreign === w.foreign || ops0.includes(vocabAntwort(x))) continue;
+                    ops0.push(vocabAntwort(x));
+                }
+                const ops = shuffleArray(ops0);
                 let h = `
                     <div class="vocab-card-wrap">
                         <div class="vocab-prompt">
                             <span class="vocab-face-label">Was heißt…</span>
-                            <span class="vocab-prompt-word">${esc(w.de)}</span>
+                            <span class="vocab-prompt-word">${esc(vocabFrage(w))}</span>
                         </div>
                         <div class="vocab-mc-grid" id="mc-options">`;
                 ops.forEach(o => {
-                    h += `<button type="button" class="vocab-mc-btn" onclick="checkVocabMC(this, '${esc(o).replace(/'/g, "\\'")}', '${esc(w.foreign).replace(/'/g, "\\'")}')">${esc(o)}</button>`;
+                    h += `<button type="button" class="vocab-mc-btn" data-ok="${o === richtig ? 1 : 0}" onclick="checkVocabMC(this)">${esc(o)}</button>`;
                 });
                 h += `</div>
                         <div id="mc-feedback" class="vocab-feedback hidden"></div>
@@ -297,12 +333,12 @@
                     <div class="vocab-card-wrap">
                         <div class="vocab-prompt">
                             <span class="vocab-face-label">Übersetze</span>
-                            <span class="vocab-prompt-word">${esc(w.de)}</span>
+                            <span class="vocab-prompt-word">${esc(vocabFrage(w))}</span>
                         </div>
                         <input type="text" id="vocab-typing-input" class="input-modern text-center text-lg"
-                            placeholder="Antwort tippen…" autocomplete="off"
-                            onkeypress="if(event.key==='Enter') checkVocabTyping('${esc(w.foreign).replace(/'/g, "\\'")}')">
-                        <button id="typing-check-btn" onclick="checkVocabTyping('${esc(w.foreign).replace(/'/g, "\\'")}')"
+                            placeholder="${vocabDir === "fd" ? "Auf Deutsch…" : "Auf Englisch…"}" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
+                            onkeypress="if(event.key==='Enter') checkVocabTyping()">
+                        <button id="typing-check-btn" onclick="checkVocabTyping()"
                             class="btn-primary w-full text-center mt-3" style="background:var(--gradient-green);box-shadow:0 4px 24px rgba(16,185,129,0.25);">Prüfen</button>
                         <div id="typing-feedback" class="vocab-feedback mt-3"></div>
                         <button id="typing-next-btn" onclick="nextVocab(false)" class="btn-primary w-full text-center hidden mt-3">Weiter ➔</button>
@@ -314,7 +350,8 @@
             }
         }
 
-        function checkVocabMC(btn, sel, cor) {
+        function checkVocabMC(btn) {
+            const cor = vocabAntwort(currentVocabList[vIndex]);
             const p = document.getElementById("mc-options");
             if (!p) return;
             let already = false;
@@ -325,8 +362,8 @@
 
             Array.from(p.children).forEach(b => {
                 b.disabled = true;
-                if (b.innerText === cor) b.classList.add("vocab-mc-correct");
-                else if (b.innerText === sel) b.classList.add("vocab-mc-wrong");
+                if (b.dataset.ok === "1") b.classList.add("vocab-mc-correct");
+                else if (b === btn) b.classList.add("vocab-mc-wrong");
                 else b.classList.add("vocab-mc-dim");
             });
 
@@ -335,7 +372,7 @@
             if (nextBtn) nextBtn.classList.remove("hidden");
             if (fb) fb.classList.remove("hidden");
 
-            if (sel === cor) {
+            if (btn.dataset.ok === "1") {
                 onVocabCorrect(2, { firstTry: true });
                 if (fb) {
                     fb.className = "vocab-feedback vocab-feedback-ok";
@@ -365,11 +402,20 @@
         }
         function vocabTippOk(val, cor, w) {
             const v = vocabNormTipp(val), ohneTo = v.replace(/^to /, "");
+            if (vocabDir === "fd") {
+                // Deutsch: Artikel, Klammern und Groß/Klein egal, bei „a / b“ oder „a, b“ reicht eins
+                const kern = (t) => vocabNormTipp(String(t || "").replace(/\([^)]*\)/g, " ").replace(/ß/g, "ss")).replace(/^(der|die|das|ein|eine|sich) /, "");
+                const mit = String(cor).replace(/[()]/g, "");
+                // „Trainer/in“: Trainer und Trainerin zählen beide
+                const voll = String(cor).replace(/\([^)]*\)/g, " ").replace(/(\S+)\/-?(in|innen)(?![a-zäöü])/g, "$1, $1$2");
+                return [cor, mit].concat(voll.split(/\s*[\/,;]\s*/)).map(kern).filter(Boolean).includes(kern(val));
+            }
             const ok = [cor].concat((w && w.alt) || []).map(vocabNormTipp);
             return ok.indexOf(v) !== -1 || ok.indexOf(ohneTo) !== -1;
         }
 
-        function checkVocabTyping(cor) {
+        function checkVocabTyping() {
+            const cor = vocabAntwort(currentVocabList[vIndex]);
             const i = document.getElementById("vocab-typing-input");
             if (!i) return;
             const val = i.value.trim().toLowerCase();
@@ -384,7 +430,7 @@
             const wObj = currentVocabList[vIndex];
             if (vocabTippOk(val, cor, wObj)) {
                 i.classList.add("vocab-input-ok");
-                sessionLearnedWords.add(activeLang + "_" + activeCategory + "_" + cor);
+                sessionLearnedWords.add(vocabKey(wObj));
                 onVocabCorrect(5, { firstTry: true });
                 if (fb) {
                     fb.className = "vocab-feedback vocab-feedback-ok";
@@ -404,7 +450,7 @@
 
         function nextVocab(known) {
             if (known) {
-                sessionLearnedWords.add(`${activeLang}_${activeCategory}_${currentVocabList[vIndex].foreign}`);
+                sessionLearnedWords.add(vocabKey(currentVocabList[vIndex]));
                 onVocabCorrect(2, { firstTry: false });
             }
             vIndex = (vIndex + 1) % currentVocabList.length;

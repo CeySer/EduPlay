@@ -41,7 +41,6 @@
             titel: "Englisch", icon: "🇬🇧", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", text: "Englisch üben, Karteikasten und Englisch-Rätsel",
             teile: [
                 { icon: "🃏", name: "Vokabeltrainer", text: "Englisch üben nach Klasse und Thema", farbe: "linear-gradient(140deg,#6366f1,#8b5cf6)", los: () => window.switchView && switchView("vokabeln") },
-                { icon: "📝", name: "Meine Listen", text: "Eigene Vokabeln eintragen und üben", farbe: "linear-gradient(140deg,#0ea5e9,#14b8a6)", los: () => window.WortListen && WortListen.oeffne(), offen: p => listenOffen(p) },
                 { icon: "🇬🇧", name: "Englisch-Rätsel", text: "Buchstaben-Salat, Kreuzworträtsel, Satz-Puzzle & mehr", farbe: "linear-gradient(140deg,#ec4899,#8b5cf6)", los: () => window.Raetsel && Raetsel.oeffne("en"), offen: p => rrAnz(p, true) },
                 { icon: "🗂️", name: "Karteikasten", text: "1×1 und Vokabeln sicher auswendig lernen", farbe: "linear-gradient(140deg,#14b8a6,#6366f1)", los: () => window.karteiOeffnen && karteiOeffnen(), faellig: p => { try { return typeof window.karteiFaellig === "function" ? window.karteiFaellig(p) : 0; } catch (x) { return 0; } } }
             ]
@@ -55,7 +54,7 @@
         titel: "Schreiben lernen", icon: "✍️", farbe: "linear-gradient(140deg,#14b8a6,#22c55e)", text: "Buchstaben, Zahlen und deinen Namen nachspuren", direkt: true,
         teile: [{ icon: "✍️", name: "Schreiben lernen", text: "", farbe: "", los: () => window.Schreiben && Schreiben.oeffne() }]
     };
-    const KINDER = { raetsel: ["raetsel"], kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video", "raetsel"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel", "listen"] };
+    const KINDER = { raetsel: ["raetsel"], kurse: ["kurse", "kurs-fach", "kurs-lektionen", "lektion-intro", "lektion-uebergang", "lektion-ergebnis", "videos", "video", "raetsel"], rechnen: ["kopfrechnen", "schriftlich", "raetsel"], vokabeln: ["vokabeln", "kartei", "raetsel"] };
     let hub = null;   // Bereich, aus dem das Kind gerade kommt
 
     function offenGesamt(id) {

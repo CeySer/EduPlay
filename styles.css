@@ -510,6 +510,9 @@
             position: relative;
         }
 
+        .fab-container { transition: transform .25s ease, opacity .25s ease; }
+        .fab-container.fab-weg { transform: translateY(90px); opacity: 0; pointer-events: none; }
+
         .fab:hover {
             transform: scale(1.06);
             box-shadow: 0 12px 48px rgba(99, 102, 241, 0.5);
@@ -562,14 +565,14 @@
         /* FAB für mobil optimieren */
         @media (max-width: 480px) {
             .fab-container {
-                bottom: 20px;
-                right: 20px;
+                bottom: 14px;
+                right: 14px;
             }
 
             .fab {
-                width: 56px;
-                height: 56px;
-                font-size: 24px;
+                width: 46px;
+                height: 46px;
+                font-size: 20px;
             }
 
             .fab .tooltip {

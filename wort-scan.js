@@ -125,7 +125,7 @@
 #ws .ws-r{position:relative;touch-action:none;line-height:0}#ws canvas{display:block;border-radius:6px}
 #ws .ws-k{position:absolute;border:3px solid #ffcf3f;box-shadow:0 0 0 9999px rgba(20,12,12,.6);border-radius:4px;cursor:move}#ws .ws-h{overflow:hidden;position:absolute;inset:0;border-radius:6px}
 #ws .ws-e{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center}#ws .ws-e::after{content:"";width:22px;height:22px;border-radius:50%;background:#ffcf3f;border:3px solid #fff;box-shadow:0 1px 4px #000}
-#ws .ws-f{display:flex;gap:10px;margin-top:10px}#ws .ws-f .ws-los{flex:1;background:#58b487;color:#fff}
+#ws .ws-f{display:flex;gap:10px;margin-top:10px}#ws .ws-f .ws-los{flex:1;background:#2e7d55;color:#fff}
 #ws .ws-l{width:min(320px,80vw);text-align:center}#ws .ws-bar{height:16px;border-radius:99px;background:#5a4643;overflow:hidden;margin-top:14px}#ws .ws-bar i{display:block;height:100%;width:4%;background:#ffcf3f;transition:width .3s}`;
     function oeffne(art, fertig) {
         const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.style.display = "none"; document.body.appendChild(i);

@@ -151,7 +151,7 @@ ${tab === "abc" && name ? `<button class="sb-name" onclick="Schreiben.los('name'
 #view-schreiben .sb-chips{display:flex;gap:8px;margin-bottom:12px}
 #view-schreiben .sb-chip{flex:1;border:2.5px solid var(--k);border-radius:999px;background:#fff;padding:10px;font-weight:900}
 #view-schreiben .sb-chip.an{background:#ffcf3f;box-shadow:0 2px 0 var(--k)}
-#view-schreiben .sb-weiter{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border-radius:20px;border:3px solid var(--k);background:#58b487;box-shadow:0 4px 0 var(--k);margin-bottom:12px}
+#view-schreiben .sb-weiter{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border-radius:20px;border:3px solid var(--k);background:#2e7d55;box-shadow:0 4px 0 var(--k);margin-bottom:12px}
 #view-schreiben .sb-weiter b,#view-schreiben .sb-weiter small,#view-schreiben .sb-weiter em{display:block;color:#fff}
 #view-schreiben .sb-weiter b{font-size:1.2rem;font-weight:900}#view-schreiben .sb-weiter small{font-weight:800;font-size:.95rem}
 #view-schreiben .sb-weiter em{margin-left:auto;font-style:normal;font-size:1.6rem}
@@ -174,7 +174,7 @@ ${tab === "abc" && name ? `<button class="sb-name" onclick="Schreiben.los('name'
 #view-schreiben .sb-tipp{margin:4px 0 0;font-weight:900;font-size:1.05rem;text-align:center;min-height:1.4em;color:var(--k)}
 #view-schreiben .sb-knoepfe{display:flex;gap:10px}
 #view-schreiben .sb-knopf{padding:11px 20px;border-radius:999px;border:2.5px solid var(--k);background:#fff;font-weight:900;font-size:1rem;box-shadow:0 3px 0 var(--k)}
-#view-schreiben .sb-knopf.haupt{background:#58b487;color:#fff;font-size:1.15rem;padding:14px 26px}
+#view-schreiben .sb-knopf.haupt{background:#2e7d55;color:#fff;font-size:1.15rem;padding:14px 26px}
 #view-schreiben .sb-ende{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 16px 30px;text-align:center}
 #view-schreiben .sb-eddi{width:120px;font-size:5rem}#view-schreiben .sb-eddi svg{width:100%;height:auto;display:block}
 #view-schreiben .sb-zeig{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%}#view-schreiben .sb-zeig .spur-bild{height:min(96px,22vw)}

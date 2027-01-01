@@ -338,7 +338,7 @@ ${fehler.length ? `<div class="wl-tab"><p>Diese übst du am besten noch einmal:<
 #view-listen .wl-tab>div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1.5px solid #eadfce}#view-listen .wl-tab>div:first-child{border-top:0}#view-listen .wl-tab p{margin:0;padding:10px 12px;font-weight:800;background:#fff3c9}
 #view-listen .wl-tab b{flex:1;font-weight:900;overflow-wrap:anywhere}#view-listen .wl-tab span{flex:1;font-weight:700;opacity:.85;overflow-wrap:anywhere}#view-listen .wl-tab button{border:0;background:none;font-size:1.2rem;padding:2px}
 #view-listen .wl-fuss{display:flex;gap:10px;justify-content:center;margin-top:14px}#view-listen .wl-fuss button,#view-listen .wl-kl{padding:10px 18px;border-radius:999px;border:2.5px solid var(--k);background:#fff;font-weight:900;box-shadow:0 2px 0 var(--k)}
-#view-listen .wl-gross{width:100%;padding:14px;border-radius:18px;border:3px solid var(--k);background:#58b487;color:#fff;font-weight:900;font-size:1.15rem;box-shadow:0 4px 0 var(--k);margin-top:14px}
+#view-listen .wl-gross{width:100%;padding:14px;border-radius:18px;border:3px solid var(--k);background:#2e7d55;color:#fff;font-weight:900;font-size:1.15rem;box-shadow:0 4px 0 var(--k);margin-top:14px}
 #view-listen .wl-balken{flex:1;height:14px;border-radius:99px;border:2.5px solid var(--k);background:#fff;overflow:hidden}#view-listen .wl-balken i{display:block;height:100%;background:#ffcf3f;transition:width .3s}
 #view-listen .wl-fort{font-weight:900}
 #view-listen .wl-spiel{max-width:560px;margin:0 auto;padding:10px 16px 110px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
@@ -346,7 +346,7 @@ ${fehler.length ? `<div class="wl-tab"><p>Diese übst du am besten noch einmal:<
 #view-listen .wl-ton{width:76px;height:76px;border-radius:50%;border:3px solid var(--k);background:#ffcf3f;font-size:2rem;box-shadow:0 4px 0 var(--k)}
 #view-listen .wl-blitz{min-height:2rem;font-size:1.7rem;font-weight:900;color:#2f6fd6}
 #view-listen .wl-antwort{width:100%;padding:14px;border-radius:16px;border:3px solid var(--k);background:#fff;font-size:1.5rem;font-weight:800;text-align:center}#view-listen .wl-antwort.falsch{background:#ffd9d9;animation:wl-wa .4s}
-#view-listen .wl-reihe{display:flex;gap:10px;width:100%;justify-content:center}#view-listen .wl-ok{flex:1;padding:12px;border-radius:999px;border:2.5px solid var(--k);background:#58b487;color:#fff;font-weight:900;font-size:1.1rem;box-shadow:0 3px 0 var(--k)}
+#view-listen .wl-reihe{display:flex;gap:10px;width:100%;justify-content:center}#view-listen .wl-ok{flex:1;padding:12px;border-radius:999px;border:2.5px solid var(--k);background:#2e7d55;color:#fff;font-weight:900;font-size:1.1rem;box-shadow:0 3px 0 var(--k)}
 #view-listen .wl-fb{min-height:2.6em;font-weight:900;font-size:1.1rem}#view-listen .wl-fb small{display:block;font-weight:700;opacity:.8}#view-listen .wl-loes{font-size:1.4rem;color:#1f7a4d;letter-spacing:.5px}#view-listen .wl-loes u{color:#d1344f;text-underline-offset:4px}
 #view-listen .wl-wahl{display:grid;gap:10px;width:100%}#view-listen .wl-wahl button{padding:14px;border-radius:16px;border:3px solid var(--k);background:#fff;font-weight:800;font-size:1.1rem;box-shadow:0 3px 0 var(--k);overflow-wrap:anywhere}#view-listen .wl-wahl .gut{background:#b9efc9}#view-listen .wl-wahl .schlecht{background:#ffd9d9}
 #view-listen .wl-legen,#view-listen .wl-steine{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%}

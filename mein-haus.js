@@ -6558,7 +6558,7 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .mh-nebelzug{animation:mh-wolkenzugAnim 6s ease-in-out infinite alternate}
 #view-haus .mh-draussen{position:absolute;inset:0;pointer-events:none}
 #view-haus .mh-draussen i{position:absolute;inset:0;display:none;z-index:4400}
-#view-haus .mh-draussen .dx-sonne,#view-haus .mh-draussen .dx-regenbogen,#view-haus .mh-draussen .dx-wolken{z-index:2}
+#view-haus .mh-draussen .dx-regenbogen,#view-haus .mh-draussen .dx-wolken{z-index:2}
 #view-haus .w-wolken .dx-wolken,#view-haus .w-regen .dx-wolken,#view-haus .w-schnee .dx-wolken,#view-haus .w-gewitter .dx-wolken,#view-haus .w-sturm .dx-wolken{display:block;bottom:auto;height:46%;background-image:radial-gradient(ellipse 82px 30px at 50% 72%,var(--dxw) 98%,transparent),radial-gradient(ellipse 44px 38px at 38% 56%,var(--dxw) 98%,transparent),radial-gradient(ellipse 52px 46px at 58% 50%,var(--dxw) 98%,transparent),radial-gradient(ellipse 82px 30px at 50% 72%,var(--dxw2) 98%,transparent),radial-gradient(ellipse 44px 38px at 38% 56%,var(--dxw2) 98%,transparent),radial-gradient(ellipse 52px 46px at 58% 50%,var(--dxw2) 98%,transparent);background-size:320px 120px,320px 120px,320px 120px,260px 110px,260px 110px,260px 110px;background-repeat:repeat-x;background-position:20px 0,20px 0,20px 0,170px 95px,170px 95px,170px 95px;--dxw:#f3f6f9;--dxw2:#e1e7ee;animation:dxWolken 14s ease-in-out infinite alternate}
 #view-haus .w-regen .dx-wolken,#view-haus .w-schnee .dx-wolken{--dxw:#b9c3cf;--dxw2:#a9b4c2}#view-haus .w-gewitter .dx-wolken,#view-haus .w-sturm .dx-wolken{--dxw:#646e80;--dxw2:#566072}
 #view-haus .w-sturm .dx-wolken{animation:dxSturmWolken 3s linear infinite}
@@ -6575,10 +6575,9 @@ ${[["#3f7be0", "r1"], ["#ffcf3f", "r2"]].map(([f, c]) => `<g class="mh-renner ${
 #view-haus .w-nebel .dx-nebel{display:block;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.75) 55%,rgba(255,255,255,.5))}
 #view-haus .w-sturm .dx-sturm{display:block;background-image:radial-gradient(13px 6px at 50% 50%,#58b487 90%,transparent),radial-gradient(12px 6px at 50% 50%,#e8a94a 90%,transparent),radial-gradient(12px 6px at 50% 50%,#d9823a 90%,transparent),linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent),linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);background-size:220px 160px,260px 190px,300px 140px,180px 3px,140px 2px;background-repeat:repeat,repeat,repeat,no-repeat,no-repeat;background-position:0 20px,90px 80px,160px 40px,-200px 22%,-200px 48%;animation:dxSturm 1.2s linear infinite}
 @keyframes dxSturm{to{background-position:220px 50px,350px 120px,460px 70px,110% 20%,110% 50%}}
-#view-haus .w-sonne .dx-sonne,#view-haus .w-wolken .dx-sonne,#view-haus .w-regenbogen .dx-sonne{display:block;inset:auto;top:4%;left:44%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#ffd84d 0 30%,#fff3b0 31% 42%,rgba(255,227,107,.3) 43% 60%,transparent 61%)}
 #view-haus .w-sonne .dx-warm,#view-haus .w-regenbogen .dx-warm{display:block;background:linear-gradient(180deg,rgba(255,231,163,.35),transparent 60%)}
 #view-haus .w-regenbogen .dx-regenbogen{display:block;inset:auto;left:6%;top:12%;width:44%;height:72%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse 50% 100% at 50% 100%,transparent 0 62%,rgba(151,117,250,.85) 62% 65.5%,rgba(77,171,247,.85) 65.5% 69%,rgba(105,219,124,.85) 69% 72.5%,rgba(255,212,59,.9) 72.5% 76%,rgba(255,169,77,.9) 76% 79.5%,rgba(255,107,107,.9) 79.5% 83%,transparent 83%)}
-#view-haus .mh-buehne.nacht .dx-sonne,#view-haus .mh-buehne.nacht .dx-regenbogen,#view-haus .mh-buehne.nacht .dx-warm{display:none!important}
+#view-haus .mh-buehne.nacht .dx-regenbogen,#view-haus .mh-buehne.nacht .dx-warm{display:none!important}
 #view-haus .w-sturm .mh-obj.mh-pflanze svg{animation:mh-pflanzeSturm .7s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes mh-pflanzeSturm{from{transform:rotate(1deg)}to{transform:rotate(7deg)}}
 #view-haus .mh-schneeboden{display:none;position:absolute;left:0;right:0;pointer-events:none}
@@ -6978,7 +6977,7 @@ ${[["set", "🎁 Figuren mit neuem Kleider-Set"], ["w", "👧 Mädchen"], ["m", 
         if (szW || szB) szenenCss(); if (szW) b.classList.add("mit-szene", "sz-" + raum);
         if (!vorschau && $("mh-paketknopf")) $("mh-paketknopf").style.display = weltVon(raum) === "a" ? "" : "none";
         b.innerHTML = `<div class="mh-wand">${szW ? SZ.wand(raum) : muster("mh-tp", tp)}</div>${ladenHier ? '<div class="mh-markise"></div>' : ""}<div class="mh-boden">${szB ? SZ.boden(raum) : muster("mh-bd", bd)}</div>
-<div class="mh-bodenschatten"></div>${tp.ohneLeiste && imFreien() ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-sonne"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : szW ? "" : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
+<div class="mh-bodenschatten"></div>${tp.ohneLeiste && imFreien() ? '<div class="mh-draussen"><i class="dx-wolken"></i><i class="dx-grau"></i><i class="dx-warm"></i><i class="dx-dunkel"></i><i class="dx-regenbogen"></i><i class="dx-nebel"></i><i class="dx-regen"></i><i class="dx-schnee"></i><i class="dx-sturm"></i><i class="dx-blitz"></i></div><div class="mh-schneeboden"></div>' : szW ? "" : '<div class="mh-leiste"></div>'}<div class="mh-licht"></div><div class="mh-dunkel"></div>`;
         for (const o of z.dinge) b.appendChild(objEl(o));
         if (vorschau) {
             // eigene IDs für Muster/Verläufe, sonst zeigt die Vorschau die Tapete des aktuellen Zimmers
